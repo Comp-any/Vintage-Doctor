@@ -56,3 +56,14 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   `GuiDialogDoctor.FoldedAtFirst` decides which sections start folded.
 - **Nothing client-side has been seen by a session** (the window, the hotkey, the frame-rate and settings checks):
   CI only runs a server. Say so when reporting, and ask the user to look.
+- **A Mods folder with two names** (1.9.1). A player's data folder's Mods can be a link to another folder the game
+  also looks in (the game's own Mods folder): the game then looks through one folder twice and logs "Multiple mods
+  share the mod ID" for every mod. `FolderScan.Read` tells folders apart by where they really are (`FolderScan.Real`,
+  links followed part by part) and reads such a folder once (`SameFolders` says which name was left out);
+  `FolderScan.Entry` is what makes two paths the same file (the folder as it really is, plus the name), and is how a
+  loaded mod is matched to its file. `Path.GetFullPath` only tidies a path's text and never follows a link, so don't
+  compare mod paths with it. `FolderScan.MoveOlderCopies` (the fix `doctor:move-duplicates`) never moves the copy
+  that stays. Tested by `SelfTest.LinkedFolders` and, with a real game, by `tools/ci_linked_server.sh` (a third
+  server; results in `linked/` on the results branch, `linked/verdict.txt` is judged, `linked/game-says.txt` is what
+  the game itself wrote).
+

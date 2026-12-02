@@ -96,6 +96,12 @@ namespace VintageDoctor
         public readonly List<string> Folders = new List<string>();
         public readonly List<ModFile> Files = new List<ModFile>();
         public readonly List<string> Errors = new List<string>();
+        /// <summary>
+        /// Folders that turned out to be one that was already looked through, under a second name (one is a symbolic
+        /// link or a junction to the other, or both lead to the same place): the name left out, and the name the folder
+        /// was read under. The game doesn't notice and finds every mod in such a folder twice.
+        /// </summary>
+        public readonly List<(string folder, string sameAs)> SameFolders = new List<(string, string)>();
 
         /// <summary>Mod ids found more than once, each with its copies, newest version first.</summary>
         public List<(string id, List<ModFile> copies)> Duplicates()
@@ -116,20 +122,29 @@ namespace VintageDoctor
         public static FolderScan Read(IEnumerable<string> folders, ModSnapshot mods)
         {
             var scan = new FolderScan();
-            var loadedPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            if (mods != null) foreach (ModEntry m in mods.Mods) if (!string.IsNullOrEmpty(m.SourcePath)) loadedPaths.Add(Full(m.SourcePath));
+            var realFolders = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            // A loaded mod is known by where its file really is: the game may have reached its folder under another
+            // name than the one the folder is read under here.
+            var loadedEntries = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (mods != null) foreach (ModEntry m in mods.Mods) if (!string.IsNullOrEmpty(m.SourcePath)) loadedEntries.Add(Entry(m.SourcePath, realFolders));
+            var read = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase); // where a folder really is -> the name it was read under
             foreach (string folder in folders.Where(f => !string.IsNullOrEmpty(f)).Select(Full).Distinct(StringComparer.OrdinalIgnoreCase))
             {
                 try
                 {
                     if (!Directory.Exists(folder)) continue;
+                    // One folder under two names is read once: read twice, every mod in it looks installed twice,
+                    // and moving "the older copy" away would move the only one.
+                    string real = Real(folder);
+                    if (read.TryGetValue(real, out string first)) { scan.SameFolders.Add((folder, first)); continue; }
+                    read[real] = folder;
                     scan.Folders.Add(folder);
                     foreach (string path in Directory.GetFileSystemEntries(folder))
                     {
                         ModFile f = Look(path);
                         if (f == null) continue;
                         f.Folder = folder;
-                        f.Loaded = loadedPaths.Contains(Full(path));
+                        f.Loaded = loadedEntries.Contains(Entry(path, realFolders));
                         scan.Files.Add(f);
                     }
                 }
@@ -142,6 +157,70 @@ namespace VintageDoctor
         {
             try { return System.IO.Path.GetFullPath(path).TrimEnd(System.IO.Path.DirectorySeparatorChar, System.IO.Path.AltDirectorySeparatorChar); }
             catch { return path; }
+        }
+
+        /// <summary>
+        /// Where a path really is: every symbolic link and junction in it followed (a folder on the way that is one, or
+        /// the last part), and ".." worked out. Two names for one folder give the same answer. When it can't be worked
+        /// out (an odd path, links that lead back to themselves) the plain full path is given.
+        /// </summary>
+        public static string Real(string path)
+        {
+            string full = Full(path);
+            try
+            {
+                string root = System.IO.Path.GetPathRoot(full);
+                if (string.IsNullOrEmpty(root)) return full;
+                var parts = new LinkedList<string>(Parts(full.Substring(root.Length)));
+                string current = root;
+                int hops = 0;
+                while (parts.Count > 0)
+                {
+                    string name = parts.First.Value;
+                    parts.RemoveFirst();
+                    string next = System.IO.Path.Combine(current, name);
+                    string target = null;
+                    try
+                    {
+                        FileSystemInfo info = Directory.Exists(next) ? (FileSystemInfo)new DirectoryInfo(next) : new FileInfo(next);
+                        target = info.LinkTarget; // null when it isn't a link
+                    }
+                    catch { /* can't tell: it counts as an ordinary name */ }
+                    if (target == null) { current = next; continue; }
+
+                    if (++hops > 40) return full;
+                    string resolved = System.IO.Path.GetFullPath(System.IO.Path.IsPathRooted(target) ? target : System.IO.Path.Combine(current, target));
+                    string resolvedRoot = System.IO.Path.GetPathRoot(resolved);
+                    var rest = Parts(resolved.Substring(resolvedRoot.Length));
+                    for (int i = rest.Length - 1; i >= 0; i--) parts.AddFirst(rest[i]);
+                    current = resolvedRoot;
+                }
+                return current.Length > root.Length ? current.TrimEnd(System.IO.Path.DirectorySeparatorChar, System.IO.Path.AltDirectorySeparatorChar) : current;
+            }
+            catch { return full; }
+        }
+
+        static string[] Parts(string path) =>
+            path.Split(new[] { System.IO.Path.DirectorySeparatorChar, System.IO.Path.AltDirectorySeparatorChar }, StringSplitOptions.RemoveEmptyEntries);
+
+        /// <summary>
+        /// The one entry of a folder that a path names: the folder as it really is (links followed), and the entry's own
+        /// name. A file that is itself a link stays itself, since moving it moves the link and not what it points to.
+        /// Two paths with the same answer are one and the same file or folder.
+        /// </summary>
+        public static string Entry(string path, Dictionary<string, string> realFolders = null)
+        {
+            string full = Full(path);
+            try
+            {
+                string dir = System.IO.Path.GetDirectoryName(full);
+                if (string.IsNullOrEmpty(dir)) return full;
+                string real;
+                if (realFolders == null) real = Real(dir);
+                else if (!realFolders.TryGetValue(dir, out real)) realFolders[dir] = real = Real(dir);
+                return System.IO.Path.Combine(real, System.IO.Path.GetFileName(full));
+            }
+            catch { return full; }
         }
 
         /// <summary>One entry of a Mods folder; null for things that are neither a mod nor a mistake (a text file, say).</summary>
@@ -337,6 +416,34 @@ namespace VintageDoctor
             backupPath = MoveAside(zipPath, backupFolder);
             File.Move(temp, zipPath);
             return changed;
+        }
+
+        /// <summary>
+        /// Of a mod's copies (newest first, as <see cref="Duplicates"/> gives them) moves every one but the first into
+        /// the backup folder. A copy that is the first one under another name stays where it is: a Mods folder reached
+        /// through a link has two names for every file, and moving "the other one" would move the only one. That is
+        /// looked at twice: by where the two really are, and then for real (if the copy that stays is gone once the
+        /// other was moved, they were one file, and it is put back). Returns the names moved; <paramref name="same"/>
+        /// gets the names left alone for being the copy that stays.
+        /// </summary>
+        public static List<string> MoveOlderCopies(IList<ModFile> copies, string backupFolder, List<string> same)
+        {
+            var moved = new List<string>();
+            ModFile keep = copies[0];
+            string keepEntry = Entry(keep.Path);
+            foreach (ModFile f in copies.Skip(1))
+            {
+                if (string.Equals(Entry(f.Path), keepEntry, StringComparison.OrdinalIgnoreCase)) { same.Add(f.Name); continue; }
+                string dest = MoveAside(f.Path, backupFolder);
+                if (!File.Exists(keep.Path) && !Directory.Exists(keep.Path))
+                {
+                    if (Directory.Exists(dest)) MoveDirectory(dest, f.Path); else File.Move(dest, f.Path);
+                    same.Add(f.Name);
+                    continue;
+                }
+                moved.Add(f.Name);
+            }
+            return moved;
         }
 
         /// <summary>Moves a file or folder out of the way into the doctor's backup folder (never deletes). Returns where it went.</summary>

@@ -180,12 +180,20 @@ jobs:
           find "$data/ModData/vintagedoctor/backups" -type f 2>/dev/null | sed "s#$data/##" > results/sick-backups.txt
           tail -5 results/sick-server-console.log
 
+      - name: Run a server whose Mods folder has two names
+        # The data folder's Mods is a link to the game's own Mods folder, so the game finds every mod twice. The doctor
+        # has to count each once, still find the mod that really is there twice, and move only that one's older copy
+        # (tools/ci_linked_server.sh; what the game wrote and the doctor's pages are in results/linked).
+        run: |
+          mkdir -p results
+          bash tools/ci_linked_server.sh "$VSDIR" "$PWD/results/vintagedoctor_${VERSION}.zip" "$PWD/results"
+
       - name: Collect results
         if: always()
         run: |
           mkdir -p results
           cp -r data/ModData/vintagedoctor/selftest results/selftest 2>/dev/null || true
-          rm -rf results/selftest/fixture-mods results/selftest/fixture-backups results/selftest/fixture-config results/selftest/inner-real.zip
+          rm -rf results/selftest/fixture-mods results/selftest/fixture-backups results/selftest/fixture-config results/selftest/inner-real.zip results/selftest/fixture-linked-*
           cp data/ModData/vintagedoctor/selftest/selftest.txt results/selftest.txt 2>/dev/null || true
           cp data/ModData/vintagedoctor/*.txt results/ 2>/dev/null || true
           cp data/ModData/vintagedoctor/state-server.json results/ 2>/dev/null || true
@@ -221,6 +229,9 @@ jobs:
           cat results/selftest-sick.txt
           if grep -q "^FAIL" results/selftest-sick.txt; then echo "::error::the sick-server test has failures"; exit 1; fi
           grep -q "^Self-test: .* 0 failed" results/selftest-sick.txt || { echo "::error::the sick-server test did not finish cleanly"; exit 1; }
+          [ -s results/linked/verdict.txt ] || { echo "::error::the server with a Mods folder under two names never ran (results/linked)"; exit 1; }
+          cat results/linked/verdict.txt
+          if grep -q "^FAIL" results/linked/verdict.txt; then echo "::error::the server with a Mods folder under two names has failures"; exit 1; fi
 
       - name: Publish the release
         if: env.RELEASE == 'true'

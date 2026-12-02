@@ -105,6 +105,16 @@ namespace VintageDoctor
                 x.FixButton("doctor:move-duplicates", id, x.T("btn-move-older", copies.Count - 1));
             }
 
+            // The same folder under two names (a link): said once, since the game itself counts every mod in it twice
+            // and anything that goes by the names would take one mod for two.
+            if (scan.SameFolders.Count > 0)
+            {
+                x.Info(x.T("folder-same"));
+                foreach (var (folder, sameAs) in scan.SameFolders) x.Detail(x.T("folder-same-line", Anonymise.Path(folder), Anonymise.Path(sameAs)));
+                x.Explain(x.T("folder-same-why"));
+                x.Advice(x.T("folder-same-advice"));
+            }
+
             // Mods that ask for a newer game than the one running.
             string game = GameVersion.ShortGameVersion;
             var tooNew = scan.Files.Where(f => !string.IsNullOrEmpty(f.GameDep) && f.GameDep != "*" && f.ReadError == null && Versions.Compare(f.GameDep, game) > 0).ToList();
@@ -117,8 +127,11 @@ namespace VintageDoctor
 
             if (Listed(x, full))
             {
-                string install = SafeFull(System.IO.Path.Combine(GamePaths.Binaries, "Mods"));
-                var inInstall = scan.Files.Where(f => string.Equals(SafeFull(f.Folder), install, StringComparison.OrdinalIgnoreCase)).ToList();
+                // By where the folder really is: a data folder's Mods that is a link to the game's own Mods folder
+                // keeps its mods in the install folder too (and the other way round it doesn't).
+                string install = SafeFull(System.IO.Path.Combine(FolderScan.Real(GamePaths.Binaries), "Mods"));
+                var installFolders = new HashSet<string>(scan.Folders.Where(d => string.Equals(FolderScan.Real(d), install, StringComparison.OrdinalIgnoreCase)), StringComparer.OrdinalIgnoreCase);
+                var inInstall = scan.Files.Where(f => installFolders.Contains(f.Folder)).ToList();
                 if (inInstall.Count > 0)
                 {
                     x.Info(x.T("folder-install", inInstall.Count));

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.1
+
+- **A mod is no longer said to be installed twice when it is one file in a Mods folder that has two names.** If the Mods folder in the game's data folder is a link to another folder the game also looks in (the game's own Mods folder, say), the game looks through one folder twice. The doctor did too, listed every mod as "installed 2 times" with the same file twice, and offered to move "the older one" out, which would have moved the only one (to the doctor's backups; nothing is ever deleted). Folders are now told apart by where they really are, with links followed, and a folder with two names is read once.
+- **The doctor says when a Mods folder has two names**, which names they are, and that the game then counts every mod in it twice. What the game writes at start-up about mods being there more than once is sorted the same way: only real spare copies are a warning.
+- **"Move the older one(s) out of the Mods folder" can't move the only copy.** Before a copy is moved it is checked that it isn't the copy that stays under another name, and after the move that the copy that stays is still there; otherwise it is put back and the fix says the mod is installed once.
+- Mods that sit in the game's own install folder are found by where their folder really is, so they are still pointed out when the data folder's Mods is a link to it.
+
 ## 1.9.0
 
 - **Network traffic.** The check-up and the performance page have a card for the network: what the server sends and receives (and for how many players), and what your game receives, averaged over the last minute, with the busiest second and the totals. It warns when the traffic stays over 1.5 MB/s for each player, which slow connections can't keep up with.

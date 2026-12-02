@@ -118,12 +118,12 @@ namespace VintageDoctor
             var dup = x.Ev?.Folder?.Duplicates().FirstOrDefault(d => string.Equals(d.id, x.Argument, StringComparison.OrdinalIgnoreCase));
             if (dup == null || dup.Value.copies == null || dup.Value.copies.Count < 2) return x.Failed(x.T("fix-noduplicates", x.Argument));
             string backups = Backups(x);
-            var moved = new List<string>();
-            foreach (ModFile f in dup.Value.copies.Skip(1))
-            {
-                try { FolderScan.MoveAside(f.Path, backups); moved.Add(f.Name); }
-                catch (Exception e) { return x.Failed(x.T("fix-move-failed", f.Name, e.Message)); }
-            }
+            List<string> moved;
+            var same = new List<string>();
+            try { moved = FolderScan.MoveOlderCopies(dup.Value.copies, backups, same); }
+            catch (Exception e) { return x.Failed(x.T("fix-move-failed", x.Argument, e.Message)); }
+            // Nothing to move: the "copies" were one file that the game reaches under two folder names
+            if (moved.Count == 0) return x.Failed(x.T("fix-duplicates-same", dup.Value.copies[0].Name));
             return x.T("fix-duplicates-done", dup.Value.copies[0].Name, string.Join(", ", moved), Anonymise.Short(backups));
         }
 

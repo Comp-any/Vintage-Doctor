@@ -124,6 +124,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("the log reader", () => LogReader(t, doctor));
             t.Guard("the crash reader", () => CrashReader(t));
             t.Guard("the Mods folder", () => ModsFolder(t, folder));
+            t.Guard("a Mods folder with two names", () => LinkedFolders(t, folder));
             t.Guard("config files", () => ConfigFiles(t, folder));
             t.Guard("known problems from JSON", () => KnownJson(t));
             t.Guard("the API", () => Api(t, doctor, sapi));
@@ -403,6 +404,74 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
 
         static string Info(string id, string version, string game = "1.22.0") =>
             "{ \"type\": \"content\", \"modid\": \"" + id + "\", \"name\": \"" + id + "\", \"version\": \"" + version + "\", \"dependencies\": { \"game\": \"" + game + "\", \"somelib\": \"1.0.0\" } }";
+
+        /// <summary>
+        /// One Mods folder under two names (the second a symbolic link to the first), which is what a player has whose
+        /// data folder's Mods is a link to the game's own Mods folder: the folder is read once, no mod is counted twice,
+        /// a mod the game loaded under the other name is still known as loaded, and moving "the older copies" never
+        /// moves the only copy.
+        /// </summary>
+        static void LinkedFolders(Run_ t, string folder)
+        {
+            string real = Path.Combine(folder, "fixture-linked-real"), link = Path.Combine(folder, "fixture-linked-name"), backups = Path.Combine(folder, "fixture-linked-backups");
+            Directory.CreateDirectory(real);
+            WriteZip(Path.Combine(real, "one_1.0.0.zip"), ("modinfo.json", Info("one", "1.0.0")));
+            WriteZip(Path.Combine(real, "pair_1.0.0.zip"), ("modinfo.json", Info("pair", "1.0.0")));
+            WriteZip(Path.Combine(real, "pair_1.1.0.zip"), ("modinfo.json", Info("pair", "1.1.0")));
+            try { Directory.CreateSymbolicLink(link, real); }
+            catch (Exception e) { t.Skip("a Mods folder with two names", "no link could be made here: " + e.Message); Directory.Delete(real, true); return; }
+            try
+            {
+                t.Check("linked: where a link really leads is found, and a plain folder is itself", string.Equals(FolderScan.Real(link), FolderScan.Real(real), StringComparison.Ordinal)
+                    && string.Equals(FolderScan.Real(Path.Combine(link, "one_1.0.0.zip")), FolderScan.Real(Path.Combine(real, "one_1.0.0.zip")), StringComparison.Ordinal)
+                    && FolderScan.Entry(Path.Combine(link, "one_1.0.0.zip")) == FolderScan.Entry(Path.Combine(real, "one_1.0.0.zip"))
+                    && FolderScan.Entry(Path.Combine(real, "one_1.0.0.zip")) != FolderScan.Entry(Path.Combine(real, "pair_1.0.0.zip")),
+                    FolderScan.Real(link) + " / " + FolderScan.Real(real));
+
+                // The game loaded the mods under the link's name; the folder is listed under both names
+                var mods = new ModSnapshot();
+                mods.Mods.Add(new ModEntry { Id = "one", Version = "1.0.0", SourcePath = Path.Combine(link, "one_1.0.0.zip") });
+                mods.Mods.Add(new ModEntry { Id = "pair", Version = "1.1.0", SourcePath = Path.Combine(link, "pair_1.1.0.zip") });
+                foreach (string[] order in new[] { new[] { real, link }, new[] { link, real } })
+                {
+                    FolderScan scan = FolderScan.Read(order, mods);
+                    var dups = scan.Duplicates();
+                    string said = scan.Files.Count + " files in " + scan.Folders.Count + " folder(s), " + scan.SameFolders.Count + " same; twice: " + string.Join(",", dups.Select(d => d.id + " x" + d.copies.Count));
+                    string which = order[0] == real ? "the folder first" : "the link first";
+                    t.Check("linked: one folder under two names is read once (" + which + ")", scan.Folders.Count == 1 && scan.Files.Count == 3 && scan.SameFolders.Count == 1
+                        && scan.SameFolders[0].folder == order[1] && scan.SameFolders[0].sameAs == order[0], said);
+                    t.Check("linked: a mod there once isn't counted twice, a mod there twice is counted twice (" + which + ")", dups.Count == 1 && dups[0].id == "pair" && dups[0].copies.Count == 2
+                        && dups[0].copies[0].Version == "1.1.0", said);
+                    t.Check("linked: a mod the game loaded under the folder's other name is known as loaded (" + which + ")",
+                        scan.Files.Count(f => f.Loaded) == 2 && scan.Files.Any(f => f.Name == "one_1.0.0.zip" && f.Loaded) && scan.Files.Any(f => f.Name == "pair_1.0.0.zip" && !f.Loaded),
+                        string.Join(",", scan.Files.Where(f => f.Loaded).Select(f => f.Name)));
+                }
+
+                // What the fix does when it is handed one file under two names all the same (the reading above no longer
+                // does that, but nothing may be lost if it ever comes about another way): nothing is moved.
+                ModFile viaReal = FolderScan.Look(Path.Combine(real, "one_1.0.0.zip")), viaLink = FolderScan.Look(Path.Combine(link, "one_1.0.0.zip"));
+                var same = new List<string>();
+                var moved = FolderScan.MoveOlderCopies(new List<ModFile> { viaLink, viaReal }, backups, same);
+                t.Check("linked fix: one file under two names is not moved away", moved.Count == 0 && same.Count == 1 && File.Exists(Path.Combine(real, "one_1.0.0.zip"))
+                    && (!Directory.Exists(backups) || Directory.GetFileSystemEntries(backups).Length == 0), moved.Count + " moved, " + same.Count + " the same");
+
+                // And the real thing still works: the older of two real copies is moved, the newer stays
+                FolderScan again = FolderScan.Read(new[] { link, real }, mods);
+                var pair = again.Duplicates().First(d => d.id == "pair");
+                same.Clear();
+                moved = FolderScan.MoveOlderCopies(pair.copies, backups, same);
+                t.Check("linked fix: of two real copies the older is moved to the backups, through the link too", moved.Count == 1 && moved[0] == "pair_1.0.0.zip" && same.Count == 0
+                    && File.Exists(Path.Combine(real, "pair_1.1.0.zip")) && !File.Exists(Path.Combine(real, "pair_1.0.0.zip")) && File.Exists(Path.Combine(backups, "pair_1.0.0.zip")),
+                    string.Join(",", moved) + " moved, " + same.Count + " the same");
+            }
+            finally
+            {
+                // Nothing of this is kept: a link among the results would point at a folder that is gone
+                try { Directory.Delete(link); } catch { }
+                try { Directory.Delete(real, true); } catch { }
+                try { if (Directory.Exists(backups)) Directory.Delete(backups, true); } catch { }
+            }
+        }
 
         static void ModsFolder(Run_ t, string folder)
         {

@@ -279,10 +279,29 @@ namespace VintageDoctor
             }
             if (log.DuplicateIds.Count > 0)
             {
-                x.Warn(x.T("start-duplicates", log.DuplicateIds.Count));
-                foreach (string d in log.DuplicateIds.Take(12)) x.Detail(Anonymise.Line(d));
-                x.Explain(x.T("start-duplicates-why"));
-                x.LinkButton(TopicFiles, "", x.T("btn-files"));
+                // The game says a mod is there more than once also when it reached one file under two folder names (a
+                // Mods folder that is a link): those aren't spare copies, and the Mods folder check says why.
+                var copies = log.DuplicateIds;
+                FolderScan folder = x.Ev.Folder;
+                if (folder != null && folder.SameFolders.Count > 0)
+                {
+                    var twice = new HashSet<string>(folder.Duplicates().Select(d => d.id), StringComparer.OrdinalIgnoreCase);
+                    copies = log.DuplicateIds.Where(d => twice.Contains(d.Split(':')[0])).ToList();
+                    int echoes = log.DuplicateIds.Count - copies.Count;
+                    if (echoes > 0)
+                    {
+                        x.Info(x.T("start-duplicates-same", echoes));
+                        x.Explain(x.T("folder-same-why"));
+                        x.LinkButton(TopicFiles, "", x.T("btn-files"));
+                    }
+                }
+                if (copies.Count > 0)
+                {
+                    x.Warn(x.T("start-duplicates", copies.Count));
+                    foreach (string d in copies.Take(12)) x.Detail(Anonymise.Line(d));
+                    x.Explain(x.T("start-duplicates-why"));
+                    x.LinkButton(TopicFiles, "", x.T("btn-files"));
+                }
             }
             if (log.CyclicDependencies != null)
             {
