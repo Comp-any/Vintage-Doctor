@@ -915,6 +915,14 @@
       "match": "specified in the ModInfo",
       "title": "A mod's icon can't be found",
       "explain": "The mod works; it only has no picture in the mod list."
+    },
+    {
+      "id": "recipes-unresolved",
+      "level": "info",
+      "match": " files, failed to resolve ",
+      "title": "The game left some recipes out",
+      "explain": "A recipe names an ingredient or a result that isn't in the game, so the game leaves that recipe out and the thing can't be made that way. The warnings in the log name each one, and the doctor lists them under the mod they belong to. Often it is a recipe written for another mod that isn't installed, and then nothing is wrong.",
+      "advice": "If something you expect to be able to make is missing, update the mod the recipe belongs to, or install the mod it was written for."
     }
   ],
   "harmless": [
@@ -931,7 +939,8 @@
     "can't join (invalid Playername",
     "s ping timeout for",
     "UDP: Server requested to fallback to use only TCP",
-    "Please be aware that as of"
+    "Please be aware that as of",
+    "JsonPatch Loader: "
   ],
   "harmlessFromMods": [
     "No Mod Config specified. Falling back to default settings",

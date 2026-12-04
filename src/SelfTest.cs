@@ -1144,7 +1144,10 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                     && crashy.Contains("Log deep scan: it wrote 1 kind(s) of ordinary line(s) that sound like trouble"), First(crashyDeep, "Log deep scan") + " / " + First(crashy, "Log deep scan"));
                 // What the game itself writes in ordinary lines on a server like this: listed here to see what else means nothing.
                 var said = (ev.Log?.Quiet ?? new List<QuietLine>()).Where(q => q.Mod == null).Select(q => LogScan.Shorten(q.Text, 90)).ToList();
-                t.Check("sick deep scan: the game's own ordinary lines that mean nothing are left out", !said.Any(s => s.Contains("serverconfig.json not found") || s.Contains("no errors")), said.Count + " unsigned: " + string.Join(" | ", said.Take(14)));
+                t.Check("sick deep scan: the game's own ordinary lines that mean nothing are left out, its count of patches too (the patches have their own cards)",
+                    !said.Any(s => s.Contains("serverconfig.json not found") || s.Contains("no errors") || s.Contains("JsonPatch Loader")), said.Count + " unsigned: " + string.Join(" | ", said.Take(14)));
+                t.Check("sick deep scan: the game's own count of recipes it left out is explained", deep.Contains(DoctorReport.InfoMark + " The game left some recipes out") && deep.Contains("failed to resolve 1 recipes"),
+                    First(deep, "The game left some recipes out") + " / " + First(deep, "failed to resolve"));
             }
 
             var counted = new DoctorReport();
@@ -1759,6 +1762,8 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
 21.11.2026 10:00:03 [Notification] Entity behavior tameable for entity quietmod:dog not found, will not load it.
 21.11.2026 10:00:03 [Notification] [RP Chat self-test] PASS the refusal has its text (missing: )
 21.11.2026 10:00:03 [Notification] All systems are go and nothing to report
+21.11.2026 10:00:03 [Notification] Connection to the list of servers timed out, trying again later
+21.11.2026 10:00:03 [Notification] JsonPatch Loader: 9 patches total, successfully applied 7 patches, missing files on 2 patches, no errors
 21.11.2026 10:00:03 [Warning] [quietmod] A real warning
 ";
 
@@ -1780,15 +1785,16 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
 
             LogScan log = LogScan.FromText(DeepFixtureLog, doctor.Snapshot());
             string Lines(IEnumerable<QuietLine> lines) => string.Join(" | ", lines.Select(q => "x" + q.Count + " [" + q.Mod + "] " + LogScan.Shorten(q.Text, 60)));
-            t.Check("deep scan: the ordinary lines of a log are gone through; the same line is one with a count, and the doctor's own are left out", log.OrdinaryLines == 16 && log.Quiet.Count == 6
+            t.Check("deep scan: the ordinary lines of a log are gone through; the same line is one with a count, and the doctor's own are left out", log.OrdinaryLines == 18 && log.Quiet.Count == 8
                 && log.Quiet.Any(q => q.Mod == "quietmod" && q.Count == 2 && q.Word == "Could not" && q.Level == "Notification") && log.Quiet.Any(q => q.Mod == "othermod" && q.Word == "Fallback")
                 && log.Quiet.Any(q => q.Mod == null && q.Level == "Event" && q.Text.Contains("failed to resolve 2")) && !log.Quiet.Any(q => q.Text.Contains("vintagedoctor"))
                 && log.Issues.Count == 1, log.OrdinaryLines + " ordinary lines, " + log.Quiet.Count + " kept: " + Lines(log.Quiet));
             var ev = new Evidence { Side = EnumAppSide.Server, Mods = doctor.Snapshot(), Log = log };
             ev.Apply(doctor.Known, new DoctorConfig());
             QuietLine creature = log.Quiet.FirstOrDefault(q => q.Text.StartsWith("Entity behavior"));
-            t.Check("deep scan: lines on the list of those that mean nothing are taken out, and one the doctor can explain is explained", log.Quiet.Count == 4 && !log.Quiet.Any(q => q.Text.Contains("serverconfig.json"))
-                && !log.Quiet.Any(q => q.Text.Contains("self-test")) && creature?.Known != null && creature.Known.Id == DoctorApi.ModId + ":creature-behaviour-missing", Lines(log.Quiet) + " / " + creature?.Known?.Id);
+            t.Check("deep scan: lines on the list of those that mean nothing are taken out, and one the doctor can explain is explained", log.Quiet.Count == 5 && !log.Quiet.Any(q => q.Text.Contains("serverconfig.json"))
+                && !log.Quiet.Any(q => q.Text.Contains("self-test")) && !log.Quiet.Any(q => q.Text.Contains("JsonPatch Loader")) && creature?.Known != null && creature.Known.Id == DoctorApi.ModId + ":creature-behaviour-missing"
+                && log.Quiet.FirstOrDefault(q => q.Text.Contains("failed to resolve 2"))?.Known?.Id == DoctorApi.ModId + ":recipes-unresolved", Lines(log.Quiet) + " / " + creature?.Known?.Id);
 
             string Page(bool full, string onlyMod, Evidence e)
             {
@@ -1798,16 +1804,18 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             }
             string page = Page(true, null, ev);
             File.WriteAllText(Path.Combine(folder, "deepscan-cards.txt"), page);
-            t.Check("deep scan page: each mod's lines under that mod, with how often", page.Contains("== Log deep scan ==") && page.Contains("went through 16 ordinary line(s)")
+            t.Check("deep scan page: each mod's lines under that mod, with how often", page.Contains("== Log deep scan ==") && page.Contains("went through 18 ordinary line(s)")
                 && page.Contains(DoctorReport.InfoMark + " Log deep scan: quietmod wrote 1 kind(s) of ordinary line(s) that sound like trouble (2 line(s))") && page.Contains("×2 [Notification] [quietmod] Could not read quietmod.json") == false
                 && page.Contains("×2 [quietmod] Could not read quietmod.json, using the defaults") && page.Contains("Log deep scan: othermod wrote 1 kind(s)") && page.Contains("[othermod] Fallback texture used for pipe-7"),
                 First(page, "quietmod wrote") + " / " + First(page, "Could not read"));
             t.Check("deep scan page: what no mod signs is listed last, and a line the doctor can explain has its card", page.Contains("Log deep scan: 1 kind(s) of ordinary line(s) that sound like trouble and no mod could be named for (1 line(s))")
-                && page.Contains("9 barrel recipes loaded from 2 files, failed to resolve 2 recipes") && page.Contains(DoctorReport.WarnMark + " A creature names a behaviour no mod has")
+                && page.Contains("Connection to the list of servers timed out") && page.Contains(DoctorReport.WarnMark + " A creature names a behaviour no mod has")
+                && page.Contains(DoctorReport.InfoMark + " The game left some recipes out") && page.Contains("9 barrel recipes loaded from 2 files, failed to resolve 2 recipes") && !page.Contains("JsonPatch Loader")
                 && page.IndexOf("no mod could be named for", StringComparison.Ordinal) > page.IndexOf("othermod wrote", StringComparison.Ordinal), First(page, "no mod could be named") + " / " + First(page, "A creature names"));
             string up = Page(false, null, ev), own = Page(false, "quietmod", ev), others = Page(false, "nosuchmod", ev);
             t.Check("deep scan: the check-up has what a mod can be named for, with a button to that mod's lines, and not what nobody signs", up.Contains("Log deep scan: quietmod wrote 1 kind(s)")
-                && up.Contains("Log deep scan: quietmod (/doctor deepscan quietmod)") && up.Contains("A creature names a behaviour no mod has") && !up.Contains("no mod could be named for") && !up.Contains("== Log deep scan"),
+                && up.Contains("Log deep scan: quietmod (/doctor deepscan quietmod)") && up.Contains("A creature names a behaviour no mod has") && !up.Contains("no mod could be named for") && !up.Contains("== Log deep scan")
+                && !up.Contains("The game left some recipes out"),
                 First(up, "quietmod") + " / " + First(up, "/doctor deepscan"));
             t.Check("deep scan: a mod's own page has its lines, another mod's nothing", own.Contains(DoctorReport.InfoMark + " Log deep scan: it wrote 1 kind(s) of ordinary line(s) that sound like trouble (2 line(s))")
                 && own.Contains("Could not read quietmod.json") && !own.Contains("othermod") && others.Trim().Length == 0, own.Replace("\n", " / "));
