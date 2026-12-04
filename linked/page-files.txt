@@ -1,0 +1,19 @@
+== The Mods folder ==
+⚠ linkpair is installed 2 times (1.1.0, 1.0.0)
+  linkpair_1.1.0.zip (1.1.0, loaded)
+  linkpair_1.0.0.zip (1.0.0)
+  The game loads only the newest. The game's own 1-click install leaves the old file next to the new one.
+  Move the 1 older one(s) out of the Mods folder (/doctor fix doctor:move-duplicates linkpair)
+• The game reaches one Mods folder under two names
+  ~/work/Vintage-Doctor/Vintage-Doctor/vs/Mods is the same folder as ~/work/Vintage-Doctor/Vintage-Doctor/data-linked/Mods
+  One of the two is a link to the other, or both lead to the same place. The game doesn't notice: it finds every mod in that folder twice, says each is there more than once, and loads it once. Nothing is wrong with the mods, and each is counted once here.
+  → Nothing needs doing. But a program or a mod that tidies the Mods folder can take the two names for two copies and remove one, and that removes the mod. If mods go missing, take the link away and keep one folder.
+• 4 mod(s) sit in the game's own install folder
+  vintagedoctor_1.11.0.zip
+  linkpair_1.0.0.zip
+  linkone_1.0.0.zip
+  linkpair_1.1.0.zip
+  They work, but updating or reinstalling the game can wipe that folder. The Mods folder in the game's data folder is the safe place.
+
+== Config files ==
+✓ 3 config file(s) read without a problem.

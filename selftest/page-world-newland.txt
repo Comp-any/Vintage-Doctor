@@ -1,0 +1,14 @@
+== The world and its save ==
+✓ 86.3 GB free where the world is saved.
+  The save file is 4 KB.
+✓ Nothing in this world comes from a mod that isn't installed.
+✓ Time runs at the normal pace.
+
+== Dimensions that mods keep ==
+✓ No mod keeps a dimension of its own.
+
+== Making new land ==
+✓ Nothing wrong found with how new land is made (0 group(s) of structures from mods, 0 structure file(s) of theirs).
+• How long making new land takes hasn't been measured this session.
+  A measured run has the game make a few pieces of land far from anyone, times every step the game and the mods take in it, and throws the land away again: nothing is saved and nothing in the world changes. It takes a few seconds, during which new land for players has to wait.
+  Measure making land (/doctor fix doctor:landmeasure)
