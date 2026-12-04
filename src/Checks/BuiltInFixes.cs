@@ -31,6 +31,7 @@ namespace VintageDoctor
             Add("doctor:move-duplicates", MoveDuplicates);
             Add("doctor:unwrap", Unwrap);
             Add("doctor:disable-mod", DisableMod);
+            Add("doctor:delete-crashes", DeleteCrashes);
             Add("doctor:profile", Profile);
             Add("doctor:netmeasure", NetMeasure);
             if (api.Side == EnumAppSide.Server)
@@ -226,6 +227,23 @@ namespace VintageDoctor
             if (n.Running) return x.T("fix-netmeasure-running", n.SecondsLeft);
             if (!n.Start(seconds)) return x.Failed(x.T("fix-netmeasure-failed", n.MeasureError ?? "?"));
             return x.T("fix-netmeasure-started", n.RunSeconds);
+        }
+
+        /// <summary>
+        /// Deletes this side's crash reports, the file client-crash.log or server-crash.log (1.10.1). The one thing the
+        /// doctor deletes rather than moves aside: a crash report that has been read and dealt with is only in the way,
+        /// and the button says what it does. The game makes the file again at its next crash.
+        /// </summary>
+        static string DeleteCrashes(DoctorFixContext x)
+        {
+            string file = Evidence.CrashFile(x.Api.Side);
+            string name = Path.GetFileName(file);
+            if (!File.Exists(file)) return x.T("fix-delete-crashes-none", name);
+            int count = 0;
+            try { count = CrashScan.Read(file, null).Entries.Count; } catch { }
+            File.Delete(file);
+            x.Doctor.CrashReportsDeleted();
+            return x.T("fix-delete-crashes-done", name, count);
         }
 
         /// <summary>Times the making of new land, step by step, on test land the game makes far away and throws away again (1.10.0).</summary>

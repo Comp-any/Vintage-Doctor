@@ -66,10 +66,11 @@ server's findings are shown to its admins only, under "On the server:".
 - Switch a mod off from the next start.
 - Remove the items lying on the ground when there are hundreds.
 - Turn down the graphics settings that cost the most frames.
+- Delete the crash reports once you have dealt with them (the game never empties that file itself).
 - Whatever other mods offer through the API.
 
-**Nothing is ever deleted.** Files go to `VintagestoryData/ModData/vintagedoctor/backups/<date and time>/`, from where
-you can put them back.
+**Nothing else is ever deleted.** Apart from the crash reports, whose button says that it deletes them, files go to
+`VintagestoryData/ModData/vintagedoctor/backups/<date and time>/`, from where you can put them back.
 
 ## Commands
 

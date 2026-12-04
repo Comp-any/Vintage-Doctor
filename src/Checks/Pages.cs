@@ -177,6 +177,7 @@ namespace VintageDoctor
             { "gui-scanning-long", '-' }, { "questions-console", '-' }, { "btn-crash", '-' }, { "btn-crash-all", '-' }, { "btn-open-logs", '-' },
             { "api-help", '-' }, { "api-counts", '-' }, { "guest-fix-working", '-' },
             { "wg-chunk-errors-where", '-' },
+            { "btn-delete-crash", '-' }, { "btn-delete-crashes", '-' }, { "fix-delete-crashes-done", '-' },
             { "tags-mod", 'm' }, { "tags-mod-maybe", 'm' }, { "tags-nomod", 'm' }, { "tags-ok", 'm' }, { "tags-why", '-' }, { "tags-advice-nomod", '-' }, { "tags-lang-why", '-' },
         };
         // log-texts-end

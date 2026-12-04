@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.1
+
+- **Delete crash reports.** The latest crash's card (on the check-up and on the crash reports' page) has a button that deletes the crash reports of that side: the file `client-crash.log` on your computer, or `server-crash.log` on the server. The game never empties that file itself, so old crashes stayed on the page for good. It is the one thing the doctor deletes rather than moves aside; the game makes the file again if it crashes.
+- A crash after the crash reports were deleted (by the button or by hand) is noticed as a new one, also when the new file is shorter than the old one was.
+
 ## 1.10.0
 
 - **Dimensions.** A dimension is a separate space of the world kept under a number, and the game keeps no list of who uses which. The world's page and the check-up now say which mod keeps which, and it is a problem when two mods use the same number (each one's land overwrites the other's) or a mod uses one of the game's own (1 and 2). Land and players in a dimension no mod has said is its own are listed too. Mods say theirs with a public `int[] DimensionsInUse` on a ModSystem, or through the doctor's API (`ClaimDimension`, API 4); Stacked Sky, Vintage Doors, Vintage Pools and Manifold are read as they are.

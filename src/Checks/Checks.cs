@@ -176,7 +176,9 @@ namespace VintageDoctor
                 foreach (string id in culprits.Take(3)) ModButtons(x, id, x.Ev.Mods?.Get(id) != null);
             }
             else x.Advice(x.T("crash-advice-nomod"));
-            if (latest) x.Buttons(DoctorReport.Open("bugreport", "", x.T("btn-bugreport")), x.LogToken(x.CrashLogName));
+            // The latest crash's card has the buttons for the file all of them are in: open it, or delete it.
+            if (latest) x.Buttons(DoctorReport.Open("bugreport", "", x.T("btn-bugreport")), x.LogToken(x.CrashLogName),
+                x.FixToken("doctor:delete-crashes", "", scan.Entries.Count > 1 ? x.T("btn-delete-crashes", scan.Entries.Count) : x.T("btn-delete-crash")));
         }
 
         static string ShortType(string type)

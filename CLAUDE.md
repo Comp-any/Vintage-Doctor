@@ -67,6 +67,9 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   game names the failing class from the step's own target). The test land is made with `PeekChunkColumn` (not saved, not sent).
 - **Dimensions**: mods say theirs with `int[] DimensionsInUse` on a ModSystem or `IDoctorApi.ClaimDimension` (API 4); what is loaded
   per dimension comes from `AllLoadedChunks` (a chunk's number divided down to its y, then by 1024), remembered for 20 s.
+- **Fixes move, they don't delete**, with one exception the user asked for (1.10.1): `doctor:delete-crashes` deletes this side's
+  crash log (`client-crash.log` / `server-crash.log`). After it `CrashReportsDeleted` resets the remembered size, so the next crash
+  counts as new.
 - **Window:** `VintageDoctorSystem.Landing` sends another mod's open-request with no argument to the check-up;
   `GuiDialogDoctor.FoldedAtFirst` decides which sections start folded.
 - **Nothing client-side has been seen by a session** (the window, the hotkey, the frame-rate and settings checks):

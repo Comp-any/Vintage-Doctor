@@ -443,6 +443,18 @@ namespace VintageDoctor
             catch (Exception e) { api.Logger.Warning("[vintagedoctor] Could not write {0}: {1}", name, e.Message); return null; }
         }
 
+        /// <summary>The crash reports were deleted on this side: there is no new crash to speak of any more, and the next one starts a new file.</summary>
+        public void CrashReportsDeleted()
+        {
+            NewCrashThisSession = false;
+            try
+            {
+                if (state != null && statePath != null) { state.CrashLogBytes = 0; state.Save(statePath); }
+            }
+            catch (Exception e) { api.Logger.Warning("[vintagedoctor] Could not keep the session notes: {0}", e.Message); }
+            ForgetEvidence();
+        }
+
         // ---------------------------------------------------------------- sessions
 
         /// <summary>Notes this session in the state file and reads what the last one left: did it end properly, is there a new crash report?</summary>
@@ -457,7 +469,9 @@ namespace VintageDoctor
                 PreviousUnclean = PreviousSession != null && !PreviousSession.CleanExit && string.IsNullOrEmpty(PreviousSession.ClosedBy);
                 long crashBytes = 0;
                 try { var fi = new FileInfo(Evidence.CrashFile(api.Side)); if (fi.Exists) crashBytes = fi.Length; } catch { }
-                NewCrashThisSession = state.CrashLogBytes >= 0 && crashBytes > state.CrashLogBytes;
+                // Longer than last time: the game added a report. Shorter, and not empty: the file was deleted (by the
+                // doctor's button, or by hand) and the game has written a new one since.
+                NewCrashThisSession = state.CrashLogBytes >= 0 && (crashBytes > state.CrashLogBytes || (crashBytes > 0 && crashBytes < state.CrashLogBytes));
                 state.CrashLogBytes = crashBytes;
                 thisSession = new SessionRecord
                 {

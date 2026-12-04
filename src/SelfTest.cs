@@ -1172,6 +1172,19 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Check("sick: after the fixes the Mods folder and the config files are clean", filesAfter.Contains("nothing wrong with them") && filesAfter.Contains("read without a problem"), First(filesAfter, DoctorReport.ProblemMark) + First(filesAfter, DoctorReport.WarnMark));
             int kept = Directory.Exists(Path.Combine(doctor.DataFolder, "backups")) ? Directory.GetFiles(Path.Combine(doctor.DataFolder, "backups"), "*", SearchOption.AllDirectories).Length : 0;
             t.Check("sick: everything that was moved is in the backups, nothing deleted", kept == 10, kept + " files in the backups");
+
+            // The crash reports are the one thing the doctor deletes outright, when its button is pressed.
+            string crashFile = Evidence.CrashFile(EnumAppSide.Server);
+            bool crashWasThere = File.Exists(crashFile);
+            string crashBefore = SickPage(doctor, sapi, after, folder, Checks.TopicCrash, "", "sick-crash-before-delete");
+            t.Check("sick fix: the latest crash's card has a button that deletes the crash reports", crashBefore.Contains("fix doctor:delete-crashes") && crashBefore.Contains("Delete this crash report"), First(crashBefore, "Delete"));
+            string rd = doctor.RunFix("doctor:delete-crashes", "", null, "en", after);
+            string crashAfter = SickPage(doctor, sapi, doctor.EvidenceNow(true), folder, Checks.TopicCrash, "", "sick-crash-after-delete");
+            t.Check("sick fix: it deletes the file and says how many reports were in it; the page then has none", crashWasThere && Ok(rd) && rd.Contains("Deleted server-crash.log, with 1 crash report(s) in it") && !File.Exists(crashFile)
+                && crashAfter.Contains("No crash reports") && !crashAfter.Contains("doctor:delete-crashes") && !doctor.NewCrashThisSession, rd + " / " + First(crashAfter, "crash"));
+            string rdAgain = doctor.RunFix("doctor:delete-crashes", "", null, "en", after);
+            t.Check("sick fix: asked again, it says there is nothing to delete", rdAgain.Contains("There is no server-crash.log to delete"), rdAgain);
+            t.Check("sick fix: nothing else in the Logs folder was touched", File.Exists(Path.Combine(Vintagestory.API.Config.GamePaths.Logs, "server-main.log")));
         }
 
         const string WorldGenFixtureLog = @"21.11.2026 10:00:00 [Notification] Server logger started.
