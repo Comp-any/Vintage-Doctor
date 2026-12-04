@@ -1803,6 +1803,8 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
                 ("JsonPatch Loader: 12 patches total, no errors", false), ("failed to resolve 0 recipes", false), ("failed to resolve 2 recipes", true), ("Loaded without any problems", false),
                 ("Checked 3 pipes: errors: 0", false), ("errors: 10", true), ("0 errors, 2 warnings", true), ("0 errors, 0 warnings", false), ("    Vintagestory.GameContent.ErrorReporter", false),
                 ("A world unbroken...", false), ("All systems are go", false), ("Loaded 14 machines", false), ("unknown key 'methodz', ignored", true), ("no such item: x", true), ("short", false),
+                ("21 without a value. Full list: /data/ModData/vintagee/emc-missing.csv. Give them values in the config", false), ("Wrote 3 lines to errors.log", false), ("The file config.json is missing.", true),
+                ("3 recipes failed/skipped", true), ("Could not open errors.log", true),
             };
             var wrong = sounds.Where(s => LogDeepScan.SoundsLikeTrouble(s.line, out _) != s.trouble).Select(s => s.line).ToList();
             t.Check("deep scan: which ordinary lines sound like trouble, and which only use the word to say there was none", wrong.Count == 0, string.Join(" | ", wrong));
@@ -1878,6 +1880,19 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             var missed = expect.Where(e => Explained(e.message) != (e.id == "-" ? "-" : me + e.id)).Select(e => e.id + " got " + Explained(e.message)).ToList();
             t.Check("known problems: the doctor's own list explains the game's messages about models, sounds, shaders, drops, creatures, mods' code and saves", doctor.Known.Count >= 80 && missed.Count == 0
                 && doctor.Known.Harmless.Count >= 15, doctor.Known.Count + " known, " + doctor.Known.Harmless.Count + " lines that mean nothing; wrong: " + string.Join(" | ", missed));
+
+            // Ordinary lines of real mods that sounded like trouble on a server with 63 mods and mean nothing (1.12.1).
+            var quiet = new[]
+            {
+                "[vintagee] EMC mapping time: base values and lists 61 ms, reading recipes 738 ms, guesses against recipes 45 ms, coverage and missing items 171 ms, origins 58 ms",
+                "[vintagee] EMC: crafting methods from vintagee: 2 methods, 19 recipes (server, code); 0 problems, 5 warnings (/emc diagnose methods vintagee)",
+                "[vintagee] EMC: 2 compatibility file(s) not loaded: Vintage Engineering (vintageengineering isn't loaded)",
+                "EMC: 2 compatibility file(s) not loaded: Vintage Engineering (vintageengineering isn't loaded)",
+                "[OverhaullibLegacyCompat] Enabled vanilla grinding wheel sharpening for 266 weapon items; added Buffable to 187 missing items.",
+            };
+            var stillShown = quiet.Where(q => !LogDeepScan.SoundsLikeTrouble(q, out _) || !LogDeepScan.Harmless(q, doctor.Known.Harmless)).ToList();
+            t.Check("deep scan: the lines of real mods that sounded like trouble on a 63-mod server and mean nothing are left out, and nothing else of those mods is", stillShown.Count == 0
+                && !LogDeepScan.Harmless("[vintagee] EMC: could not read its rules, using the ones it came with", doctor.Known.Harmless), string.Join(" | ", stillShown));
 
             // ---- the real server's own log
             Evidence real = doctor.EvidenceNow(true);

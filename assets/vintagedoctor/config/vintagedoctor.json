@@ -948,6 +948,10 @@
     "generating default one",
     "creating default",
     "Using default",
-    "skipped by prefix"
+    "skipped by prefix",
+    "EMC mapping time:",
+    "EMC: crafting methods from",
+    "compatibility file(s) not loaded",
+    "added Buffable to"
   ]
 }

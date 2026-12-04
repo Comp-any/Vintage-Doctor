@@ -52,6 +52,8 @@ namespace VintageDoctor
         static readonly Regex NoneBefore = new Regex(@"\b(?:no|0|zero|none|without|free of|not any)\s+(?:[\w-]+\s+){0,2}$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
         // "errors: 0", "failed to resolve 0 recipes"
         static readonly Regex NoneAfter = new Regex(@"^\w*(?:\s+[\w-]+){0,3}\s*[:=]?\s*\(?0\b(?![.,]\d)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+        // "Full list: ModData/x/emc-missing.csv.", "see errors.log": the word is part of a file's name.
+        static readonly Regex FileName = new Regex(@"\.[A-Za-z0-9]{2,5}[.,;:)\]'""]*$", RegexOptions.CultureInvariant | RegexOptions.Compiled);
         // A line that is nothing but a name ("    Vintagestory.GameContent.ErrorReporter"): an entry in a list the game prints.
         static readonly Regex OnlyAName = new Regex(@"^\s*[A-Za-z_][\w.+`]*\s*$", RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
@@ -66,16 +68,22 @@ namespace VintageDoctor
 
         /// <summary>
         /// Whether an ordinary line sounds like trouble: it has one of the words, and not only to say there was none
-        /// of it ("no errors", "failed to resolve 0 recipes").
+        /// of it ("no errors", "failed to resolve 0 recipes") or as part of a file's name ("emc-missing.csv").
         /// </summary>
         public static bool SoundsLikeTrouble(string text, out string word)
         {
             word = null;
             if (string.IsNullOrEmpty(text) || text.Length < 8) return false;
+            string whole = text;
             if (text.Length > Looked) text = text.Substring(0, Looked);
             if (OnlyAName.IsMatch(text)) return false;
             foreach (Match m in Trouble.Matches(text))
             {
+                // The word as part of a file's name says nothing about the line (taken from the whole line: a name may run past what is looked at).
+                int from = m.Index, to = m.Index + m.Length;
+                while (from > 0 && !char.IsWhiteSpace(whole[from - 1])) from--;
+                while (to < whole.Length && !char.IsWhiteSpace(whole[to])) to++;
+                if (to - from > m.Length && FileName.IsMatch(whole.Substring(from, to - from))) continue;
                 string before = text.Substring(Math.Max(0, m.Index - 40), Math.Min(40, m.Index));
                 if (NoneBefore.IsMatch(before)) continue;
                 int after = m.Index + m.Length;

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12.1
+
+- **Log deep scan: four more lines that mean nothing.** Tried on a server with 63 mods, the deep scan showed twelve ordinary lines, none of them trouble: Vintage-E's timing of its EMC mapping (one of its steps is called "coverage and missing items"), its count of crafting methods (which its own pages report), its note of compatibility files for mods that aren't installed, and Overhaul Lib's note that it added sharpening to items. They are on the list of lines that mean nothing now, and that server's deep scan is empty.
+- **Log deep scan: a word in a file's name doesn't count.** "Full list: .../emc-missing.csv" and "see errors.log" were taken for trouble because of the file's name.
+
 ## 1.12.0
 
 - **Sounds are checked** (`/doctor sounds`, and under each mod on the check-up and on its own page). The game says little about sounds: a name that leads to no file is only noticed at the moment the sound should play, and a sound file it can't read is passed over without a word. The doctor now goes through every sound the mods' blocks, items and creatures name, and every sound file the mods bring:
