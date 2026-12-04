@@ -1,0 +1,22 @@
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/data-linked:
+total 12
+drwxr-xr-x  3 runner runner 4096 Dec  4 12:51 .
+drwxr-xr-x 18 runner runner 4096 Dec  4 12:51 ..
+drwxr-xr-x  2 runner runner 4096 Dec  4 12:51 ModConfig
+lrwxrwxrwx  1 runner runner   55 Dec  4 12:51 Mods -> /home/runner/work/Vintage-Doctor/Vintage-Doctor/vs/Mods
+
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/vs/Mods:
+total 6356
+drwxr-xr-x 2 runner runner    4096 Dec  4 12:51 .
+drwxr-xr-x 5 runner runner    4096 Dec  4 12:49 ..
+-rw-r--r-- 1 runner runner  168960 Aug 16 15:52 VSCreativeMod.dll
+-rw-r--r-- 1 runner runner   56280 Aug 16 15:52 VSCreativeMod.pdb
+-rw-r--r-- 1 runner runner 1186816 Aug 16 15:52 VSEssentials.dll
+-rw-r--r-- 1 runner runner  420060 Aug 16 15:52 VSEssentials.pdb
+-rw-r--r-- 1 runner runner 3113472 Aug 16 15:52 VSSurvivalMod.dll
+-rw-r--r-- 1 runner runner 1129704 Aug 16 15:52 VSSurvivalMod.pdb
+-rw-r--r-- 1 runner runner     189 Aug 16 15:52 do_not_add_mods_here.txt
+-rw-r--r-- 1 runner runner     262 Dec  4 12:51 linkone_1.0.0.zip
+-rw-r--r-- 1 runner runner     264 Dec  4 12:51 linkpair_1.0.0.zip
+-rw-r--r-- 1 runner runner     264 Dec  4 12:51 linkpair_1.1.0.zip
+-rw-r--r-- 1 runner runner  394807 Dec  4 12:51 vintagedoctor_1.12.2.zip
