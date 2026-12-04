@@ -85,6 +85,14 @@ jobs:
           fi
           ls -la "$VSDIR/Lib/cairo-sharp.dll" "$VSDIR/VintagestoryAPI.dll" "$VSDIR/Lib/Newtonsoft.Json.dll" "$VSDIR/Lib/protobuf-net.dll" "$VSDIR/Lib/0Harmony.dll"
 
+      - name: Check the known messages against the game's own files
+        # Every text the doctor's list of known log messages looks for must be a text this version of the game can
+        # write (tools/check_known.py reads them out of the game's DLLs).
+        run: |
+          mkdir -p results
+          python3 tools/check_known.py "$VSDIR" | tee results/known-check.txt
+          test "${PIPESTATUS[0]}" -eq 0 || { echo "::error::a known message isn't one the game writes (results/known-check.txt)"; exit 1; }
+
       - name: Compile against the real game
         run: |
           set -o pipefail

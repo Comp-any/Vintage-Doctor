@@ -356,6 +356,8 @@ namespace VintageDoctor
             // Its lines in the log.
             if (log != null && log.For(m.Id).Any()) Log(x, true, m.Id);
             else if (log != null && log.Found) { x.Section(x.T("sec-log-mod", m.Name)); x.Ok(x.T("log-clean-mod", m.Name)); }
+            // What it said in ordinary lines that sounds like trouble (the log deep scan).
+            if (log != null && log.Quiet.Any(q => string.Equals(q.Mod, m.Id, StringComparison.OrdinalIgnoreCase))) Guarded(x, "log deep scan", () => DeepScan(x, false, m.Id));
 
             if (!x.Compact)
             {

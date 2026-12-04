@@ -170,6 +170,11 @@ namespace VintageDoctor.API
         /// <summary>Text the log line must contain; or a regular expression when <see cref="IsRegex"/> is set. Case is ignored.</summary>
         public string Match;
         public bool IsRegex;
+        /// <summary>
+        /// (API 5) Optional: other texts that mean the same thing. A line that contains <see cref="Match"/> or any of
+        /// these is this problem, so one explanation can cover a family of messages. In JSON, give "match" a list.
+        /// </summary>
+        public List<string> AlsoMatch;
         /// <summary>Optional: text that must also appear in the stack trace under the line.</summary>
         public string MatchStack;
         /// <summary>"server", "client" or "both" (the default): which log to look in.</summary>

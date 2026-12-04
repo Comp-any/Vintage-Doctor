@@ -151,6 +151,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("a mod closing the game on purpose", () => AnnouncedClose(t, doctor, sapi));
             t.Guard("the example mods", () => Examples(t, doctor, sapi, folder));
             t.Guard("new land and dimensions", () => WorldGenAndDimensions(t, doctor, sapi, folder));
+            t.Guard("the log deep scan", () => DeepScanTests(t, doctor, sapi, folder));
             if (ci) t.Guard("fixes on the real server", () => RealFixes(t, doctor, sapi));
             else t.Skip("fixes on the real server", "only with SelfTestOnStart");
 
@@ -628,7 +629,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
         static void Api(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi)
         {
             IDoctorApi api = DoctorApi.Get(sapi);
-            t.Check("api: other mods can find the doctor", api != null && api.ApiVersion == 4 && api.DoctorVersion == doctor.DoctorVersion);
+            t.Check("api: other mods can find the doctor", api != null && api.ApiVersion == 5 && api.DoctorVersion == doctor.DoctorVersion);
             if (api == null) return;
             const string me = "doctorselftest";
             bool fixRan = false;
@@ -1130,6 +1131,20 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                 string spWorld = string.Join("\n", sp.R.Lines.Select(l => new string(' ', l.Indent * 2) + l.Text));
                 t.Check("sick land: in a single-player game that card has a button that opens server-worldgen.log", spWorld.Contains("{{folder|logs|server-worldgen.log|Open server-worldgen.log}}") && !world.Contains("Open server-worldgen.log"),
                     First(spWorld, "server-worldgen.log"));
+            }
+
+            // ---- the log deep scan (1.11.0): the broken mod says in an ordinary line that something went wrong
+            {
+                string deep = SickPage(doctor, sapi, ev, folder, Checks.TopicDeepScan, "", "sick-deepscan");
+                string crashyDeep = Under(checkup, "Doctor Crashy");
+                t.Check("sick deep scan: a mod's ordinary line that sounds like trouble is found and shown under that mod; one that only says there were no errors isn't", deep.Contains("Log deep scan: Doctor Crashy wrote 1 kind(s) of ordinary line(s) that sound like trouble (1 line(s))")
+                    && deep.Contains("[doctorcrashy] Could not read its settings, carrying on with what it had") && !deep.Contains("Looked through 12 gadgets"),
+                    First(deep, "Doctor Crashy wrote") + " / " + First(deep, "Could not read its settings") + " / " + First(deep, "gadgets"));
+                t.Check("sick deep scan: the check-up has it under the mod's heading, and the mod's own page too", crashyDeep.Contains("Log deep scan: Doctor Crashy wrote 1 kind(s)") && crashyDeep.Contains("/doctor deepscan doctorcrashy")
+                    && crashy.Contains("Log deep scan: it wrote 1 kind(s) of ordinary line(s) that sound like trouble"), First(crashyDeep, "Log deep scan") + " / " + First(crashy, "Log deep scan"));
+                // What the game itself writes in ordinary lines on a server like this: listed here to see what else means nothing.
+                var said = (ev.Log?.Quiet ?? new List<QuietLine>()).Where(q => q.Mod == null).Select(q => LogScan.Shorten(q.Text, 90)).ToList();
+                t.Check("sick deep scan: the game's own ordinary lines that mean nothing are left out", !said.Any(s => s.Contains("serverconfig.json not found") || s.Contains("no errors")), said.Count + " unsigned: " + string.Join(" | ", said.Take(14)));
             }
 
             var counted = new DoctorReport();
@@ -1726,6 +1741,119 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             api.Unregister("doctorselftest2");
             t.Check("dimensions real: unregistering a mod takes its dimensions away", api.DimensionOwner(dim) == null && !doctor.DimensionClaims().Any(c => c.ModId.StartsWith(me)), string.Join(", ", doctor.DimensionClaims().Select(c => c.Dimension + " " + c.ModId)));
             t.Check("api: the page for mod authors says how to tell the doctor a dimension", doctor.BuildPage(evNow, null, "en", Pages.Api, "").PlainText(sapi.World).Contains("ClaimDimension"));
+        }
+
+        const string DeepFixtureLog = @"21.11.2026 10:00:00 [Notification] Server logger started.
+21.11.2026 10:00:00 [Notification] Game Version: v1.22.7 (Stable)
+21.11.2026 10:00:01 [Notification] serverconfig.json not found, creating new one
+21.11.2026 10:00:01 [Notification] JsonPatch Loader: 12 patches total, successfully applied 12 patches, unmet conditions on 0 patches, no errors
+21.11.2026 10:00:01 [Event] 5 grid recipes loaded from 3 files, failed to resolve 0 recipes
+21.11.2026 10:00:01 [Event] 9 barrel recipes loaded from 2 files, failed to resolve 2 recipes
+21.11.2026 10:00:01 [Notification]         Vintagestory.GameContent.ErrorReporter
+21.11.2026 10:00:02 [Notification] [quietmod] Could not read quietmod.json, using the defaults
+21.11.2026 10:00:02 [Notification] [quietmod] Could not read quietmod.json, using the defaults
+21.11.2026 10:00:02 [Notification] [quietmod] Loaded 14 machines without any problems
+21.11.2026 10:00:02 [Notification] [quietmod] Checked 3 pipes: errors: 0
+21.11.2026 10:00:02 [Notification] [othermod] Fallback texture used for pipe-7
+21.11.2026 10:00:02 [Notification] [vintagedoctor] Fix 'x' failed: nothing
+21.11.2026 10:00:03 [Notification] Entity behavior tameable for entity quietmod:dog not found, will not load it.
+21.11.2026 10:00:03 [Notification] [RP Chat self-test] PASS the refusal has its text (missing: )
+21.11.2026 10:00:03 [Notification] All systems are go and nothing to report
+21.11.2026 10:00:03 [Warning] [quietmod] A real warning
+";
+
+        /// <summary>
+        /// The log deep scan: which ordinary lines sound like trouble, which mean nothing all the same, whose they are,
+        /// and what the pages say; and the list of messages the doctor can explain, which grew by a sweep of the game's own.
+        /// </summary>
+        static void DeepScanTests(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi, string folder)
+        {
+            var sounds = new (string line, bool trouble)[]
+            {
+                ("Could not read the settings file", true), ("Failed to connect, retrying", true), ("Using fallback shader", true), ("Config outdated, migrating", true), ("3 recipes skipped", true),
+                ("JsonPatch Loader: 12 patches total, no errors", false), ("failed to resolve 0 recipes", false), ("failed to resolve 2 recipes", true), ("Loaded without any problems", false),
+                ("Checked 3 pipes: errors: 0", false), ("errors: 10", true), ("0 errors, 2 warnings", true), ("0 errors, 0 warnings", false), ("    Vintagestory.GameContent.ErrorReporter", false),
+                ("A world unbroken...", false), ("All systems are go", false), ("Loaded 14 machines", false), ("unknown key 'methodz', ignored", true), ("no such item: x", true), ("short", false),
+            };
+            var wrong = sounds.Where(s => LogDeepScan.SoundsLikeTrouble(s.line, out _) != s.trouble).Select(s => s.line).ToList();
+            t.Check("deep scan: which ordinary lines sound like trouble, and which only use the word to say there was none", wrong.Count == 0, string.Join(" | ", wrong));
+
+            LogScan log = LogScan.FromText(DeepFixtureLog, doctor.Snapshot());
+            string Lines(IEnumerable<QuietLine> lines) => string.Join(" | ", lines.Select(q => "x" + q.Count + " [" + q.Mod + "] " + LogScan.Shorten(q.Text, 60)));
+            t.Check("deep scan: the ordinary lines of a log are gone through; the same line is one with a count, and the doctor's own are left out", log.OrdinaryLines == 16 && log.Quiet.Count == 6
+                && log.Quiet.Any(q => q.Mod == "quietmod" && q.Count == 2 && q.Word == "Could not" && q.Level == "Notification") && log.Quiet.Any(q => q.Mod == "othermod" && q.Word == "Fallback")
+                && log.Quiet.Any(q => q.Mod == null && q.Level == "Event" && q.Text.Contains("failed to resolve 2")) && !log.Quiet.Any(q => q.Text.Contains("vintagedoctor"))
+                && log.Issues.Count == 1, log.OrdinaryLines + " ordinary lines, " + log.Quiet.Count + " kept: " + Lines(log.Quiet));
+            var ev = new Evidence { Side = EnumAppSide.Server, Mods = doctor.Snapshot(), Log = log };
+            ev.Apply(doctor.Known, new DoctorConfig());
+            QuietLine creature = log.Quiet.FirstOrDefault(q => q.Text.StartsWith("Entity behavior"));
+            t.Check("deep scan: lines on the list of those that mean nothing are taken out, and one the doctor can explain is explained", log.Quiet.Count == 4 && !log.Quiet.Any(q => q.Text.Contains("serverconfig.json"))
+                && !log.Quiet.Any(q => q.Text.Contains("self-test")) && creature?.Known != null && creature.Known.Id == DoctorApi.ModId + ":creature-behaviour-missing", Lines(log.Quiet) + " / " + creature?.Known?.Id);
+
+            string Page(bool full, string onlyMod, Evidence e)
+            {
+                var x = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Topic = Checks.TopicDeepScan, Ev = e, ListAll = true };
+                Checks.DeepScan(x, full, onlyMod);
+                return x.R.PlainText(sapi.World);
+            }
+            string page = Page(true, null, ev);
+            File.WriteAllText(Path.Combine(folder, "deepscan-cards.txt"), page);
+            t.Check("deep scan page: each mod's lines under that mod, with how often", page.Contains("== Log deep scan ==") && page.Contains("went through 16 ordinary line(s)")
+                && page.Contains(DoctorReport.InfoMark + " Log deep scan: quietmod wrote 1 kind(s) of ordinary line(s) that sound like trouble (2 line(s))") && page.Contains("×2 [Notification] [quietmod] Could not read quietmod.json") == false
+                && page.Contains("×2 [quietmod] Could not read quietmod.json, using the defaults") && page.Contains("Log deep scan: othermod wrote 1 kind(s)") && page.Contains("[othermod] Fallback texture used for pipe-7"),
+                First(page, "quietmod wrote") + " / " + First(page, "Could not read"));
+            t.Check("deep scan page: what no mod signs is listed last, and a line the doctor can explain has its card", page.Contains("Log deep scan: 1 kind(s) of ordinary line(s) that sound like trouble and no mod could be named for (1 line(s))")
+                && page.Contains("9 barrel recipes loaded from 2 files, failed to resolve 2 recipes") && page.Contains(DoctorReport.WarnMark + " A creature names a behaviour no mod has")
+                && page.IndexOf("no mod could be named for", StringComparison.Ordinal) > page.IndexOf("othermod wrote", StringComparison.Ordinal), First(page, "no mod could be named") + " / " + First(page, "A creature names"));
+            string up = Page(false, null, ev), own = Page(false, "quietmod", ev), others = Page(false, "nosuchmod", ev);
+            t.Check("deep scan: the check-up has what a mod can be named for, with a button to that mod's lines, and not what nobody signs", up.Contains("Log deep scan: quietmod wrote 1 kind(s)")
+                && up.Contains("Log deep scan: quietmod (/doctor deepscan quietmod)") && up.Contains("A creature names a behaviour no mod has") && !up.Contains("no mod could be named for") && !up.Contains("== Log deep scan"),
+                First(up, "quietmod") + " / " + First(up, "/doctor deepscan"));
+            t.Check("deep scan: a mod's own page has its lines, another mod's nothing", own.Contains(DoctorReport.InfoMark + " Log deep scan: it wrote 1 kind(s) of ordinary line(s) that sound like trouble (2 line(s))")
+                && own.Contains("Could not read quietmod.json") && !own.Contains("othermod") && others.Trim().Length == 0, own.Replace("\n", " / "));
+            var cleanEv = new Evidence { Side = EnumAppSide.Server, Mods = doctor.Snapshot(), Log = LogScan.FromText("21.11.2026 10:00:00 [Notification] Server logger started.\n21.11.2026 10:00:01 [Notification] All is well\n", doctor.Snapshot()) };
+            t.Check("deep scan: with nothing that sounds like trouble it says so", Page(true, null, cleanEv).Contains(DoctorReport.OkMark + " Log deep scan: no ordinary line of the log sounds like trouble.")
+                && Page(false, null, cleanEv).Contains("no ordinary line of the log sounds like trouble") && Page(false, "quietmod", cleanEv).Trim().Length == 0);
+            // The owner's own list of lines to leave out counts here too.
+            LogScan again = LogScan.FromText(DeepFixtureLog, doctor.Snapshot());
+            new Evidence { Side = EnumAppSide.Server, Mods = doctor.Snapshot(), Log = again }.Apply(doctor.Known, new DoctorConfig { IgnoreLogMessages = new List<string> { "quietmod.json" } });
+            t.Check("deep scan: a line the owner asked to be left out is left out", !again.Quiet.Any(q => q.Mod == "quietmod") && again.Quiet.Any(q => q.Mod == "othermod"), Lines(again.Quiet));
+
+            // ---- the lists: a mod's own file can give several texts for one explanation, and lines that mean nothing
+            var lists = new KnownProblems();
+            lists.LoadJson("listmod", "test", JObject.Parse("{ \"knownProblems\": [ { \"id\": \"pipes\", \"match\": [\"pipe network overflow\", \"pipe network underflow\"], \"level\": \"info\", \"title\": \"Pipes\" },"
+                + " { \"id\": \"bad\", \"match\": [\"a\", \"b\"], \"regex\": \"true\", \"title\": \"Two patterns\" } ], \"harmless\": [\"means nothing at all\"], \"harmlessFromMods\": [\"nor does this\"] }"));
+            KnownProblem second = lists.Match(new LogIssue { Level = "Error", Message = "[listmod] Pipe network UNDERFLOW in sector 3" }, EnumAppSide.Server);
+            t.Check("known problems: one explanation can have several texts, and a line with any of them is it", lists.Count == 1 && second != null && second.Id == "listmod:pipes" && second.AlsoMatch.Count == 1
+                && lists.Match(new LogIssue { Level = "Error", Message = "pipe network overflow" }, EnumAppSide.Server) == second && lists.Match(new LogIssue { Level = "Error", Message = "pipes are fine" }, EnumAppSide.Server) == null
+                && lists.LoadErrors.Count == 1 && lists.LoadErrors[0].Contains("regular expression"), lists.Count + " known, errors: " + string.Join(" | ", lists.LoadErrors));
+            t.Check("known problems: a file's lines that mean nothing are read, from both of its lists", lists.Harmless.SequenceEqual(new[] { "means nothing at all", "nor does this" }) && LogDeepScan.Harmless("It MEANS NOTHING at all, really", lists.Harmless)
+                && !LogDeepScan.Harmless("something else", lists.Harmless) && LogDeepScan.Harmless("[x self-test] PASS", null), string.Join(" | ", lists.Harmless));
+            // The doctor's own list after the sweep of the game's messages (tools/check_known.py holds each text to the game's own files).
+            string Explained(string message) => doctor.Known.Match(new LogIssue { Level = "Warning", Message = message }, EnumAppSide.Client)?.Id ?? "-";
+            string me = DoctorApi.ModId + ":";
+            var expect = new (string message, string id)[]
+            {
+                ("Audio File not found: game:sounds/creature/dog/bark", "sound-missing"), ("Audio File game:sounds/x.ogg is a stereo sound but loaded as a locational sound, will not attenuate correctly.", "sound-stereo"),
+                ("Entity shape for entity mymod:dog not found or errored, was supposed to be at mymod:shapes/dog.json. Entity will be invisible!", "shape-missing"),
+                ("Container block mymod:crate, type: big: Shape file mymod:shapes/crate.json not found!", "container-shape-missing"), ("Texture asset 'mymod:textures/a.png' not found (defined in x).", "texture-missing"),
+                ("Shader compile error in chunkopaque.fsh 0:12", "shader-broken"), ("Failed resolving a blocks itemdrop or smeltedstack with code wildcraftfruit:oilportion-olive in Liquid container", "drop-unresolved"),
+                ("Task with code meleeattack for entity mymod:dog does not exist, will skip it.", "creature-task"), ("Mod exception during event OnEntitySpawn. Will skip to next event", "mod-event-failed"),
+                ("Command /home already registered:", "command-twice"), ("Somecommand already registered: yes", "-"), ("Improperly configured mod. Server sends me channel name pipes, but no client side mod registered it.", "server-mod-mismatch"),
+                ("Failed deserializing a chunk. Not in repair mode, will exit.", "land-damaged"), ("Translation string format exception thrown for: \"{0} EMC/s\"", "language-file"),
+                ("Drink portion size 2 is greater than capacity 1.5 for x:mug", "drink-portion"), ("Nothing the doctor has heard of", "-"),
+            };
+            var missed = expect.Where(e => Explained(e.message) != (e.id == "-" ? "-" : me + e.id)).Select(e => e.id + " got " + Explained(e.message)).ToList();
+            t.Check("known problems: the doctor's own list explains the game's messages about models, sounds, shaders, drops, creatures, mods' code and saves", doctor.Known.Count >= 80 && missed.Count == 0
+                && doctor.Known.Harmless.Count >= 15, doctor.Known.Count + " known, " + doctor.Known.Harmless.Count + " lines that mean nothing; wrong: " + string.Join(" | ", missed));
+
+            // ---- the real server's own log
+            Evidence real = doctor.EvidenceNow(true);
+            string realPage = doctor.BuildPage(real, null, "en", Checks.TopicDeepScan, "").PlainText(sapi.World);
+            File.WriteAllText(Path.Combine(folder, "page-deepscan.txt"), realPage);
+            t.Check("deep scan real: the page is built from this server's log", realPage.Contains("== Log deep scan") && realPage.Contains("ordinary line(s)") && real.Log.OrdinaryLines > 50
+                && !realPage.Contains("stopped with an error"), real.Log.OrdinaryLines + " ordinary lines, " + real.Log.Quiet.Count + " sound like trouble: " + Lines(real.Log.Quiet.Take(12)));
+            t.Check("deep scan real: the check-up's questions lead to it", doctor.CheckUp(doctor.BuildPage(real, null, "en", Pages.Overview, ""), real, null, "en").PlainText(sapi.World).Contains("/doctor deepscan"));
         }
 
         /// <summary>The first line of a page that has a word in it, for a failed check's detail.</summary>

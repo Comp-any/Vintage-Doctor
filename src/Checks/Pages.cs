@@ -25,7 +25,7 @@ namespace VintageDoctor
         public static readonly string[] Topics =
         {
             Overview, Checks.TopicCrash, Checks.TopicStartup, Checks.TopicLog, Checks.TopicMods, Checks.TopicMod, Checks.TopicPerf, Checks.TopicFiles,
-            Checks.TopicPatches, Checks.TopicClashes, Checks.TopicChanges, Checks.TopicWorld, Checks.TopicItem, Checks.TopicBlock, Checks.TopicCraft, Checks.TopicHotkeys, Checks.TopicNetwork, BugReportTopic, Api
+            Checks.TopicPatches, Checks.TopicClashes, Checks.TopicChanges, Checks.TopicWorld, Checks.TopicItem, Checks.TopicBlock, Checks.TopicCraft, Checks.TopicHotkeys, Checks.TopicNetwork, Checks.TopicDeepScan, BugReportTopic, Api
         };
 
         public static string Canonical(string topic)
@@ -38,6 +38,7 @@ namespace VintageDoctor
                 case "crashes": case "crashed": return Checks.TopicCrash;
                 case "start": case "starting": return Checks.TopicStartup;
                 case "logs": case "errors": return Checks.TopicLog;
+                case "deep-scan": case "logdeepscan": case "log-deep-scan": case "scan": return Checks.TopicDeepScan;
                 case "lag": case "performance": case "slow": case "fps": case "tps": return Checks.TopicPerf;
                 case "folder": case "modsfolder": case "config": case "configs": return Checks.TopicFiles;
                 case "harmony": case "code": return Checks.TopicPatches;
@@ -102,6 +103,7 @@ namespace VintageDoctor
                     // The log's errors about formatting tags are on their own card, with whose text each was.
                     if (x.Ev.Log?.TagErrors.Count > 0) Checks.Guarded(x, "tags", () => Checks.TextTagsCheck(x, true, arg.Length > 0 && arg != "all" ? arg : null));
                     break;
+                case Checks.TopicDeepScan: Checks.Guarded(x, "log deep scan", () => Checks.DeepScan(x, true, arg.Length > 0 && arg != "all" ? arg : null)); break;
                 case Checks.TopicMods: Checks.Guarded(x, "mods", () => Checks.ModsPage(x)); break;
                 case Checks.TopicMod:
                     if (arg.Length == 0) Checks.Guarded(x, "mods", () => Checks.ModsPage(x));
@@ -178,6 +180,8 @@ namespace VintageDoctor
             { "api-help", '-' }, { "api-counts", '-' }, { "guest-fix-working", '-' },
             { "wg-chunk-errors-where", '-' },
             { "btn-delete-crash", '-' }, { "btn-delete-crashes", '-' }, { "fix-delete-crashes-done", '-' },
+            { "sec-deepscan", 'm' }, { "sec-deepscan-mod", 'm' }, { "deepscan-help", '-' }, { "deepscan-clean", '-' }, { "deepscan-clean-mod", '-' }, { "deepscan-mod", 'm' },
+            { "deepscan-nomod", 'm' }, { "deepscan-own", 'm' }, { "deepscan-why", '-' }, { "deepscan-nomod-why", '-' }, { "btn-deepscan", '-' }, { "btn-deepscan-mod", '-' }, { "q-deepscan", '-' },
             { "tags-mod", 'm' }, { "tags-mod-maybe", 'm' }, { "tags-nomod", 'm' }, { "tags-ok", 'm' }, { "tags-why", '-' }, { "tags-advice-nomod", '-' }, { "tags-lang-why", '-' },
         };
         // log-texts-end
@@ -329,6 +333,7 @@ namespace VintageDoctor
             if (!x.SameProcess) Checks.Guarded(x, "shutdown", () => Checks.Shutdown(x));
             Checks.Guarded(x, "startup", () => Checks.Startup(x, false));
             Checks.Guarded(x, "log", () => Checks.Log(x, false));
+            Checks.Guarded(x, "log deep scan", () => Checks.DeepScan(x, false));
             if (!x.SameProcess)
             {
                 Checks.Guarded(x, "folder", () => Checks.Folder(x, false));
@@ -357,6 +362,7 @@ namespace VintageDoctor
             Checks.Guarded(x, "shutdown", () => Checks.Shutdown(x));
             Checks.Guarded(x, "startup", () => Checks.Startup(x, false));
             Checks.Guarded(x, "log", () => Checks.Log(x, false));
+            Checks.Guarded(x, "log deep scan", () => Checks.DeepScan(x, false));
             Checks.Guarded(x, "folder", () => Checks.Folder(x, false));
             Checks.Guarded(x, "configs", () => Checks.Configs(x, false));
             Checks.Guarded(x, "performance", () => Checks.ClientPerformance(x, false));
@@ -700,6 +706,7 @@ namespace VintageDoctor
             if (hasClient) Line(DoctorReport.Open(Checks.TopicHotkeys, "", x.T("q-hotkeys")));
             Line(DoctorReport.Open(Checks.TopicStartup, "", x.T("q-startup")));
             Line(DoctorReport.Open(Checks.TopicLog, "", x.T("q-log")));
+            Line(DoctorReport.Open(Checks.TopicDeepScan, "", x.T("q-deepscan")));
             Line(DoctorReport.Open(Checks.TopicFiles, "", x.T("q-files")));
             Line(DoctorReport.Open(Checks.TopicClashes, "", x.T("q-clashes")));
             Line(DoctorReport.Open(Checks.TopicPatches, "", x.T("q-patches")));

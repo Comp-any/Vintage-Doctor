@@ -1,5 +1,5 @@
 {
-  "//": "Log messages Vintage Doctor explains by itself. Other mods add their own with a file of the same name and shape in assets/<their mod id>/config/ (see docs/api.md).",
+  "//": "Log messages Vintage Doctor explains by itself, and (\"harmless\") ordinary lines that mean nothing however they sound, for the log deep scan. Other mods add their own with a file of the same name and shape in assets/<their mod id>/config/ (see docs/api.md). tools/check_known.py checks every text here against the game's own files.",
   "knownProblems": [
     {
       "id": "shape-duplicate-attachment",
@@ -22,7 +22,8 @@
       "matchStack": "TranslationService",
       "level": "info",
       "title": "A translated text asks for more values than the game gives it",
-      "explain": "Only that text shows wrong (usually as its raw key). The mod's author or its translator can fix it."
+      "explain": "Only that text shows wrong (usually as its raw key). The mod's author or its translator can fix it.",
+      "source": "other"
     },
     {
       "id": "schematic-missing-blocks",
@@ -96,6 +97,848 @@
       "level": "info",
       "title": "An old unpacked copy of a mod couldn't be cleaned up",
       "explain": "The game unpacks mods into its Cache folder and clears old copies at start. Another program (an antivirus, a second copy of the game) held this one. It only wastes a little disk space."
+    },
+    {
+      "id": "shape-missing",
+      "level": "warning",
+      "match": [
+        "will be invisible",
+        "Will not be visible",
+        "Block animations not loaded!",
+        "likely the shape file was not found",
+        "Will use default shape",
+        "using cube shape",
+        "will use standard cube shape",
+        "Could not find shape ",
+        "Did not find required shape",
+        "Did not find required obj",
+        "Did not find required gltf",
+        "Smooth texture transition shape for block",
+        "Pit kiln model configs: Shape file",
+        "not found. Will try to default to another one.",
+        "Forge contents coal shape"
+      ],
+      "title": "A model a mod names isn't there, so something can't be drawn",
+      "explain": "The block, item, creature or piece of clothing the line names is invisible or drawn as a plain cube. The mod names a model file (a shape) that isn't in the game: it was made for another game version, needs another mod that isn't installed, or was packed wrongly.",
+      "advice": "Update the mod. If it is up to date, tell its author which file the line names."
+    },
+    {
+      "id": "container-shape-missing",
+      "level": "warning",
+      "regex": "true",
+      "match": "^Container block .+ Shape file .+ not found",
+      "title": "A model a mod names isn't there, so something can't be drawn",
+      "explain": "The container the line names is invisible or drawn as a plain cube. The mod names a model file (a shape) that isn't in the game: it was made for another game version, needs another mod that isn't installed, or was packed wrongly.",
+      "advice": "Update the mod. If it is up to date, tell its author which file the line names."
+    },
+    {
+      "id": "shape-odd",
+      "level": "info",
+      "match": [
+        "has mixed animation versions",
+        "Two or more animations use the same code",
+        "has a key frame element for which the referencing shape element",
+        "Exception thrown when trying to load shape file",
+        "Failed parsing shape model",
+        "requires step parent element with name"
+      ],
+      "title": "A model file is put together wrongly",
+      "explain": "That model may be drawn or animated wrongly, or not at all. Nothing else is affected; the model's author can fix the file."
+    },
+    {
+      "id": "texture-missing",
+      "level": "info",
+      "match": [
+        "but no such texture exists",
+        "no such texture found",
+        "but no matching texture found",
+        "Will use unknown texture",
+        "Could not find texture '",
+        "Pie mesh texture",
+        "Missing texture path for pie mesh",
+        "Texture asset '",
+        "but no such texture found",
+        "is invalid. The base property is null",
+        "No texture previously loaded for clutter block",
+        "Failed loading bitmap"
+      ],
+      "title": "A picture a mod names isn't there",
+      "explain": "Whatever uses it is drawn with the game's 'unknown' picture or not at all. Only looks are affected. The mod was made for another game version, needs another mod, or has a typing mistake in a file name."
+    },
+    {
+      "id": "texture-size",
+      "level": "info",
+      "match": [
+        "is not divisible by 4, will probably glitch when mipmapped",
+        "is not the same width and height as base texture in composite texture",
+        "Runtime reload with changing texture sizes is not supported"
+      ],
+      "title": "A picture has a size the game doesn't draw well",
+      "explain": "It may shimmer or look wrong from a distance. Only looks are affected; the mod's author can fix the file."
+    },
+    {
+      "id": "shader-broken",
+      "level": "problem",
+      "match": [
+        "Shader compile error in",
+        "Link error in shader program for pass",
+        "Vertex shader missing for shader",
+        "Fragment shader missing for shader",
+        "not found. Stack trace:",
+        "Error when loading shaders: Include file"
+      ],
+      "title": "A shader doesn't work",
+      "explain": "A shader is the small program the graphics card runs to draw the game. With one that doesn't work, things turn black or invisible, the picture is wrong, or the game crashes. It comes from a mod that changes shaders, or from a graphics driver too old for it.",
+      "advice": "Take out mods that change shaders, one at a time, until the line is gone, and update the graphics driver.",
+      "side": "client"
+    },
+    {
+      "id": "tesselation-failed",
+      "level": "warning",
+      "match": [
+        "Exception thrown when trying to tesselate block",
+        "Exception thrown during tesselation of block",
+        "Exception thrown during OnTesselation() of block entity",
+        "Failed tesselating entity",
+        "Cannot tesselate shape",
+        "Exception thrown trying to render player held item",
+        "Failed to generate plant container mesh"
+      ],
+      "title": "The game failed to build the model of a block or creature",
+      "explain": "That block or creature is invisible or drawn wrongly where you saw it. The error under the line names the code that failed, usually a mod's.",
+      "side": "client"
+    },
+    {
+      "id": "mesh-too-much",
+      "level": "warning",
+      "match": [
+        "exceeds default geometric complexity maximum",
+        "to the model data pool list, blocks will likely be invisible"
+      ],
+      "title": "A piece of land has too much detail to draw",
+      "explain": "Some blocks there may be invisible. It happens where very many detailed blocks stand close together (chiselled blocks, complex models from mods).",
+      "advice": "Spread such blocks out, or lower the detail in that spot.",
+      "side": "client"
+    },
+    {
+      "id": "sound-missing",
+      "level": "info",
+      "match": [
+        "Audio File not found:",
+        "Music File not found:",
+        "Could not load sound",
+        "sound file not found",
+        "EntityTalkUtil: No sounds found at",
+        "No files for cave music track part"
+      ],
+      "title": "A sound a mod names isn't there",
+      "explain": "Whatever should make it stays silent. Nothing else is affected. The mod names a sound file that isn't in the game, or the file isn't an .ogg file, the only kind the game plays."
+    },
+    {
+      "id": "sound-stereo",
+      "level": "info",
+      "match": "is a stereo sound but loaded as a locational sound",
+      "title": "A stereo sound is used as a sound with a place in the world",
+      "explain": "The game can only place mono sounds. This one plays at full loudness wherever you stand instead of getting quieter with distance.",
+      "advice": "The mod's author can fix it by saving the sound file as mono.",
+      "side": "client"
+    },
+    {
+      "id": "sound-too-many",
+      "level": "warning",
+      "match": "skipped because max concurrent sounds of 250 reached",
+      "title": "Too many sounds at once",
+      "explain": "More than 250 sounds were playing at the same time, so the game left some out. Something makes sounds far too often, usually one mod's block or creature, and that costs frame rate too.",
+      "side": "client"
+    },
+    {
+      "id": "audio-device",
+      "level": "warning",
+      "match": [
+        "Failed creating audio context",
+        "OpenAL Error during",
+        "OutOfMemory error detected. Sound dispose debug enabled"
+      ],
+      "title": "The game has trouble with the sound device",
+      "explain": "No sound, or sound that cuts out. This is usually the sound driver or the output device the game picked, not a mod.",
+      "side": "client"
+    },
+    {
+      "id": "type-half-read",
+      "level": "warning",
+      "match": [
+        "Will ignore most of the attributes",
+        "May lead to the whole type being ignored"
+      ],
+      "title": "A block, item or creature file has a mistake, and most of what it says is ignored",
+      "explain": "The thing still exists but without its special properties: it may look wrong, do nothing, or lack its drops. The error under the line says what is wrong in the file.",
+      "advice": "Update the mod; its author can fix the file."
+    },
+    {
+      "id": "type-inherit",
+      "level": "warning",
+      "match": "wants to inherit from",
+      "title": "A block or item file builds on another file that isn't there or can't be read",
+      "explain": "The game leaves the missing part out, so the block or item lacks everything it was to take over from the other file."
+    },
+    {
+      "id": "variants-missing",
+      "level": "warning",
+      "match": [
+        "does not exist (or is empty). Ignoring.",
+        "a variantgroup using a state list must have a code",
+        "code is null, so I won't load it",
+        "but did not explicitly declare a code for this"
+      ],
+      "title": "A block or item file names a list of variants that doesn't exist",
+      "explain": "Some or all variants of that block or item are missing from the game, for example the versions for each kind of wood or rock. Usually the list belongs to another mod that isn't installed."
+    },
+    {
+      "id": "drop-unresolved",
+      "level": "info",
+      "match": [
+        "Failed resolving a blocks",
+        "Unable to resolve liquid item code",
+        "Unable to resolve harvested block code",
+        "Failed resolving panning",
+        "BlockLootVessel: Failed resolving",
+        "Cannot resolve stack randomizer",
+        "Missing antler item of code",
+        "transformIntoBlock code"
+      ],
+      "title": "Something a block or creature should give names a thing that doesn't exist",
+      "explain": "That one result is left out: a drop when the block is broken or smelted, juice from squeezing, a harvest, what a pan or a cracked vessel gives. Usually the thing belongs to a mod that isn't installed or was renamed."
+    },
+    {
+      "id": "creative-stack",
+      "level": "info",
+      "match": "has a CreativeInventoryStack that could not be resolved",
+      "title": "An entry for the creative inventory names a thing that doesn't exist",
+      "explain": "Only that entry is missing from the creative inventory."
+    },
+    {
+      "id": "stack-deleted",
+      "level": "warning",
+      "match": [
+        "Cannot fix itemstack mapping",
+        "has a rusty gear stack of"
+      ],
+      "title": "Items were deleted because the game no longer knows them",
+      "explain": "A container or an inventory held things of a mod that is gone, or of a block that was renamed. The game couldn't tell what they were and removed them."
+    },
+    {
+      "id": "chisel-material",
+      "level": "info",
+      "match": [
+        "Cannot load chiseled block id mapping",
+        "Cannot load chiseled decor block id mapping",
+        "Cannot load support beam block id mapping"
+      ],
+      "title": "A chiselled block or support beam is made of a material that no longer exists",
+      "explain": "It is drawn wrongly. The material was a block of a mod that is gone or was renamed."
+    },
+    {
+      "id": "recipe-written-wrongly",
+      "level": "info",
+      "match": [
+        "has no output specified.",
+        "has no ingredient pattern.",
+        "has no ingredients.",
+        "has and incorrect ingredient pattern length.",
+        "but supplies no ingredient for it.",
+        "either Ingredients or Output are not specified",
+        "has no ingredient pattern or missing ingredient/output",
+        "does not resolve to any collectible"
+      ],
+      "title": "A recipe is written wrongly and is left out",
+      "explain": "That one thing can't be made the way the mod meant. Nothing else is affected; the mod's author can fix the recipe."
+    },
+    {
+      "id": "smithing-code",
+      "level": "info",
+      "match": "For 1.23 all smithing recipes need to have a unique, unchanging code",
+      "title": "A smithing recipe has no name of its own yet",
+      "explain": "It works in this game version. From game version 1.23 on every smithing recipe needs a code of its own, so the mod will need an update by then."
+    },
+    {
+      "id": "old-way",
+      "level": "info",
+      "match": [
+        "class is obsolete. Please, replace it with",
+        "is obsolete, please use GroundStack instead",
+        "This attribute is obsolete",
+        "Outdated json format for rideableGaitOrder",
+        "but lacks required AnimationAuthoritative behavior",
+        "does not define a litres attribute but a"
+      ],
+      "title": "A mod writes something the old way",
+      "explain": "It still works. The game is telling the mod's author to update the file before a later game version stops reading the old way."
+    },
+    {
+      "id": "wearable-values",
+      "level": "info",
+      "match": [
+        "Failed loading statModifiers",
+        "Failed loading defaultProtLoss",
+        "Failed loading protectionModifiers"
+      ],
+      "title": "A piece of clothing or armour has its values written wrongly",
+      "explain": "It protects or changes your stats less than the mod meant, or not at all."
+    },
+    {
+      "id": "creature-task",
+      "level": "warning",
+      "match": [
+        "does not exist, will skip it.",
+        "failed to instantiate task",
+        "Task does not have 'code' specified",
+        "Failed to parse task config",
+        "Failed initiate config for task",
+        "Invalid 'targetLightLevels' value",
+        "Invalid 'temperatureRange' value",
+        "invalid aiCreatureType",
+        "can only be created from code."
+      ],
+      "title": "A creature is missing part of its behaviour",
+      "explain": "One of the things the creature should do (flee, hunt, eat, wander) is written wrongly or needs code that isn't there, so it leaves that out. The creature may stand still or act oddly.",
+      "advice": "Update the mod the creature comes from, and any mod it needs."
+    },
+    {
+      "id": "creature-behaviour-missing",
+      "level": "warning",
+      "match": "not found, will not load it.",
+      "title": "A creature names a behaviour no mod has",
+      "explain": "The creature exists but lacks that part of itself: it may not take damage, breed, be tamed or be harvested, whatever the behaviour was for. Usually the mod that has the behaviour's code isn't installed."
+    },
+    {
+      "id": "creature-names-nothing",
+      "level": "info",
+      "match": [
+        "has defined InsideBlockCodes for its spawn conditions, but none of these blocks exists",
+        "has defined a companion spawn",
+        "but no such entity type found",
+        "but no such entity type was registered",
+        "ItemCreature: No such entity",
+        "ItemRowboat: No such entity",
+        "Dialogue system, unable to spawn",
+        "Thrown entity type code",
+        "No egg type specified for entity"
+      ],
+      "title": "A file names a creature or a block that doesn't exist",
+      "explain": "What the file says can't happen: the creature doesn't appear there, doesn't grow up into the other one, doesn't bring it along, or the item that should place it does nothing."
+    },
+    {
+      "id": "creature-removed",
+      "level": "warning",
+      "match": [
+        "Type is null! Will remove from chunk",
+        "Will remove from chunk, sorry!",
+        "it's Type is null!",
+        "Failed loading an entity (type",
+        "Maybe from an older game version or a missing mod."
+      ],
+      "title": "Creatures were removed from the world because the game no longer knows them",
+      "explain": "They belonged to a mod that is gone or was renamed, and are deleted from the land as it loads. Putting the mod back before that land is visited again keeps the rest."
+    },
+    {
+      "id": "creature-same-number",
+      "level": "info",
+      "match": [
+        "Duplicate entity id discovered",
+        "(duplicate entityid)! Will remove from chunk"
+      ],
+      "title": "Two creatures in the save had the same number",
+      "explain": "Usually left over from a game or server that was shut down hard. The game repairs it by itself; one creature may have been removed."
+    },
+    {
+      "id": "block-data-dropped",
+      "level": "warning",
+      "match": [
+        "Failed loading blockentity",
+        "Badly corrupted BlockEntity data in a chunk",
+        "Exception thrown when initializing a block entity",
+        "Exception thrown when trying to initialize a block entity",
+        "Error thrown trying to serialize block entity",
+        "Will delete block entity."
+      ],
+      "title": "What a block had stored couldn't be read or written, and is lost",
+      "explain": "A chest, machine or other block that keeps things lost what it held, at the place the line names. It happens when the block's mod changed how it stores things, is gone, or has a mistake in its code."
+    },
+    {
+      "id": "land-damaged",
+      "level": "problem",
+      "match": [
+        "Likely corrupted. Exception:",
+        "Failed deserializing a chunk",
+        "Failed deserializing a map chunk",
+        "Failed deserializing a map region",
+        "Loaded some but not all chunks of a column",
+        "Corrupted light data?",
+        "Unable to load client chunk at chunk coordinates",
+        "Seems to be a corrupt chunk."
+      ],
+      "title": "A piece of the saved world is damaged",
+      "explain": "The game couldn't read a piece of land from the save. In repair mode it replaces that piece with newly made land; otherwise it stops rather than lose more.",
+      "advice": "Make a copy of the save as it is now before anything else, then follow the game's wiki page 'Repairing a corrupt savegame or worldmap'."
+    },
+    {
+      "id": "save-damaged",
+      "level": "problem",
+      "match": [
+        "Database is possibly corrupted.",
+        "Failed opening savegame",
+        "Unable to open or create savegame.",
+        "Database integrity still bad",
+        "Unable to repair :("
+      ],
+      "title": "The save can't be opened, or is damaged",
+      "explain": "The world doesn't load. Either another game or server has the same save open, the game may not write to it, the disk is full, or the file is damaged.",
+      "advice": "Close anything else that uses the save and check the disk. If it is damaged, copy the file as it is and follow the game's wiki page 'Repairing a corrupt savegame or worldmap'."
+    },
+    {
+      "id": "save-too-slow",
+      "level": "warning",
+      "match": [
+        "Call to autosave, but server is already saving",
+        "Already saving, will ignore save this time",
+        "Unable to autosave, was not able to pause the server",
+        "Server was saving and a shutdown has begun"
+      ],
+      "title": "Saving takes longer than the time between two saves",
+      "explain": "The disk the world is on is too slow or too full for how much there is to save, or a part of the server was too busy to let it save. If the game is closed before a save finishes, what happened since the last one is lost."
+    },
+    {
+      "id": "server-pause-failed",
+      "level": "warning",
+      "match": [
+        "Server suspend requested, but reached max wait time",
+        "The following threads were not suspended"
+      ],
+      "title": "The server couldn't stop for a moment to save",
+      "explain": "A part of it was too busy or stuck. Once is nothing; again and again means saves may not be whole, and often points at a mod doing long work off the main thread."
+    },
+    {
+      "id": "player-data-lost",
+      "level": "problem",
+      "match": [
+        "Unable to deserlialize and init player data",
+        "Could not load a players inventory",
+        "Could not load an entityplayer",
+        "Failed to save player",
+        "Player had no entityplayer assigned to it"
+      ],
+      "title": "A player's saved things couldn't be read or written",
+      "explain": "That player may have lost their inventory or their place in the world, or what they did since the last good save isn't kept."
+    },
+    {
+      "id": "player-data-retry",
+      "level": "info",
+      "match": [
+        "Failed saving player data, will try again",
+        "Failed saving player group data, will try again",
+        "Failed saving player banned list, will try again",
+        "Failed saving player whitelist, will try again",
+        "Failed saving clientsettings.json, will try again"
+      ],
+      "title": "A small file couldn't be written, and the game tries again",
+      "explain": "Usually another program had the file open for a moment (a backup or a virus scanner). If the line keeps coming, the folder may not be writable or the disk is full."
+    },
+    {
+      "id": "map-data-lost",
+      "level": "info",
+      "match": [
+        "Failed loading map db section",
+        "Failed deserializing player map markers",
+        "Waypoint with no information loaded"
+      ],
+      "title": "Part of the saved map couldn't be read",
+      "explain": "A piece of the world map or some waypoints are missing. The land itself is fine, and the map fills in again as you walk there."
+    },
+    {
+      "id": "system-data-reset",
+      "level": "info",
+      "match": [
+        "Failed loading journalItemsByPlayerUid",
+        "Failed loading loreDiscoveryiesByPlayerUid",
+        "Failed loading tp locations",
+        "Failed loading temporal storm data",
+        "Failed loading survivalconfig.json",
+        "Failed loading LeafBlockDecay",
+        "Failed reading block reinforcments",
+        "privileges for the block reinforcement system",
+        "Failed loading timeswitchPos"
+      ],
+      "title": "Something the game remembers about this world couldn't be read and was started afresh",
+      "explain": "What it remembered is gone: journal entries, the places translocators lead to, when the next storm comes or which blocks are reinforced, depending on the line."
+    },
+    {
+      "id": "trader-stock",
+      "level": "info",
+      "match": [
+        "Failed deserializing TradeProperties for trader",
+        "Failed initializing trader inventory",
+        "Failed deserializing tradeProps attribute"
+      ],
+      "title": "A trader's goods couldn't be read",
+      "explain": "The trader gets a new stock. It usually follows adding or removing a mod that changes what traders sell."
+    },
+    {
+      "id": "player-at-nothing",
+      "level": "info",
+      "match": "is at position 0/0/0? Did something get corrupted",
+      "title": "A player's place in the world was lost",
+      "explain": "The game put them at the world's starting point instead."
+    },
+    {
+      "id": "deposit-wrong",
+      "level": "info",
+      "match": [
+        "Error in deposit variant in file",
+        "does not match any block! Please fix",
+        "Deposit will never spawn",
+        "has no inblock defined, it will never spawn",
+        "does not have a YPosRel definition",
+        "has no radius property defined. Defaulting to uniform radius",
+        "this is not supported, sorry. Defaulting to uniform radius",
+        "No block with code/wildcard"
+      ],
+      "title": "An ore deposit is written wrongly",
+      "explain": "That ore, or one of its kinds, doesn't appear in newly made land, or not the way the mod meant. Land that exists already isn't changed."
+    },
+    {
+      "id": "landform-twice",
+      "level": "problem",
+      "match": "Duplicated landform/mutation code detected in landforms.json",
+      "title": "Two mods add a landform under the same name, and the game stops",
+      "explain": "The game closes on purpose when it finds this.",
+      "advice": "Take out one of the mods that add or change landforms."
+    },
+    {
+      "id": "tree-wrong",
+      "level": "info",
+      "match": [
+        "Tree gen tree",
+        "TreeGen.growBranch() aborted, too many branches",
+        "references tree generator",
+        "Missing fruitTreeProperties for dynamic tree"
+      ],
+      "title": "A tree is described wrongly",
+      "explain": "That kind of tree doesn't grow in new land, or grows with parts missing."
+    },
+    {
+      "id": "worldgen-generator-gone",
+      "level": "problem",
+      "match": "This save game requires world generator",
+      "title": "This world was made by a world generator that isn't installed",
+      "explain": "No new land can be made: beyond what has been explored there is nothing. The generator belongs to a mod that was taken out.",
+      "advice": "Put the mod that made this world back."
+    },
+    {
+      "id": "story-no-room",
+      "level": "warning",
+      "match": "contains player edits, can not automatically add it your world",
+      "title": "A story location couldn't be added to this world because someone has built where it would go",
+      "explain": "The maps and quests that lead to it lead nowhere until it has a place.",
+      "advice": "Someone who may run server commands can place it: stand on open land far from where anyone has built and run the /wgen story setpos command the line names."
+    },
+    {
+      "id": "story-gone",
+      "level": "warning",
+      "match": [
+        "Could not find config for story structure",
+        "Could not find rock block code for"
+      ],
+      "title": "This world has a story location that no installed mod describes any more",
+      "explain": "It was added by a mod that is gone or changed. The land around it is made without what the location needs."
+    },
+    {
+      "id": "dungeon-wrong",
+      "level": "info",
+      "match": [
+        "Failed to generate dungeon",
+        "Could not find dungeon tile",
+        "Failed to find room:",
+        "has mintiles set to 0, will not generate anything",
+        "would reach out of bounds with tile",
+        "with duplicate tile code"
+      ],
+      "title": "A dungeon couldn't be built as its file says",
+      "explain": "That dungeon is missing or incomplete in new land."
+    },
+    {
+      "id": "structures-in-each-other",
+      "level": "info",
+      "match": [
+        "Probably overlapping ruins",
+        "Possibly overlapping ruins"
+      ],
+      "title": "Two structures were placed into each other",
+      "explain": "Where they overlap, chests and other blocks with contents may be empty or wrong. It happens now and then when many mods add structures."
+    },
+    {
+      "id": "structure-file-unread",
+      "level": "info",
+      "match": [
+        "Could not load schematic",
+        "Unable to decode block entity data in schematic",
+        "Worldgen hook event failed"
+      ],
+      "title": "A structure file couldn't be read whole",
+      "explain": "The structure isn't placed, or is placed with chests and machines that are empty."
+    },
+    {
+      "id": "game-file-missing",
+      "level": "warning",
+      "match": [
+        "file missing. Temporal stability system will be disabled",
+        "missing. Devastation area spawns will not work",
+        "file missing. Riftweather will be disabled",
+        "file missing. GearRenderer will be disabled",
+        "Failed loading config/colormap.json"
+      ],
+      "title": "A file the game itself needs is missing, and a part of the game is switched off",
+      "explain": "The game's own files are incomplete, or a mod replaced one of them with a broken copy.",
+      "advice": "If it began after adding a mod, take that mod out. Otherwise install the game again over itself."
+    },
+    {
+      "id": "old-game-files",
+      "level": "problem",
+      "match": "still contains old files from a previous game version",
+      "title": "The game was installed over an older version, and old files were left behind",
+      "explain": "Old files mixed with new ones break things in ways that are hard to trace.",
+      "advice": "Delete the game's own 'assets' folder (not your saves and not your mods) and install the game again."
+    },
+    {
+      "id": "mod-event-failed",
+      "level": "warning",
+      "match": [
+        "Mod exception during event",
+        "Mod exception during CanPlaceOrBreak",
+        "Mod exception: OnPlayerChat",
+        "Exception thrown during handling event",
+        "Mod exception during event TriggerWorldgenHook"
+      ],
+      "title": "A mod's code failed while reacting to something in the game",
+      "explain": "The game carried on, but what that mod should have done at that moment didn't happen. The lines under it name the mod's code."
+    },
+    {
+      "id": "command-failed",
+      "level": "warning",
+      "match": "caused an exception through a command.",
+      "title": "A chat command stopped with an error",
+      "explain": "The command didn't finish what it was doing. The lines under it name the command and the code that failed."
+    },
+    {
+      "id": "command-twice",
+      "level": "info",
+      "match": "^Command \\S+ already registered:",
+      "title": "Two mods add a chat command under the same name",
+      "explain": "Only the first one works under that name.",
+      "regex": "true"
+    },
+    {
+      "id": "block-code-failed",
+      "level": "warning",
+      "match": [
+        "Exception thrown in block.OnServerGameTick() for block code",
+        "Exception thrown when trying to tick a chunk.",
+        "Error ticking neighbour block update",
+        "Exception thrown when trying to interact with block",
+        "Exception when ticking Teleporter at",
+        "Exception when ticking Static Translocator at"
+      ],
+      "title": "A block's code failed while the game ran it",
+      "explain": "Blocks of that kind may stop growing, burning or changing as they should. If the line comes again and again it slows the server too."
+    },
+    {
+      "id": "physics-behind",
+      "level": "warning",
+      "match": [
+        "Over 400ms tick. Skipping",
+        "Error thrown while ticking physics"
+      ],
+      "title": "The server fell behind on moving things",
+      "explain": "Creatures and dropped items move in jumps. It goes with a server that has too much to do; the performance page shows what."
+    },
+    {
+      "id": "game-part-stopped",
+      "level": "problem",
+      "match": [
+        "Caught unhandled exception in thread",
+        "Caught unhandled exception in",
+        "Error thrown in worker thread management",
+        "Server suspend failed",
+        "The game probably cannot continue to launch."
+      ],
+      "title": "A part of the game stopped with an error it couldn't get past",
+      "explain": "The game closes after this. The crash report, or the lines under this one, name the code."
+    },
+    {
+      "id": "memory-nearly-full",
+      "level": "warning",
+      "match": "The server is currently using more than 90% of its maximum allowed memory",
+      "title": "The server is nearly out of the memory it may use",
+      "explain": "When it runs out it stops.",
+      "advice": "Give the server more memory, or lower how far players can see and how much land is kept loaded. The performance page shows what is loaded."
+    },
+    {
+      "id": "land-requests",
+      "level": "warning",
+      "match": "Requested chunks buffer is too small",
+      "title": "The server can't keep up with the land players ask for",
+      "explain": "Too many players move into new land at once for the server's settings. Some land loads late."
+    },
+    {
+      "id": "held-item-stuck",
+      "level": "info",
+      "match": "Excess (5000+) UseStep calls",
+      "title": "A held item was used for far too long in one go",
+      "explain": "A slow connection, or a mod's item that never finishes. The game stopped that one use."
+    },
+    {
+      "id": "gui-mistake",
+      "level": "info",
+      "match": [
+        "requested focus, but was not added yet",
+        "Exception thrown when trying to calculate world bounds for gui composite"
+      ],
+      "title": "A window of a mod has a programming mistake",
+      "explain": "That window may not open or may sit in the wrong place. Nothing else is affected.",
+      "side": "client"
+    },
+    {
+      "id": "server-mod-mismatch",
+      "level": "warning",
+      "match": [
+        "Improperly configured mod. Server sends me",
+        "the server does not know about, may cause issues"
+      ],
+      "title": "A mod on the server and in your game don't match",
+      "explain": "The server uses a mod, or a version of one, that your game doesn't have, or the other way round. What that mod sends is thrown away, so it doesn't work for you.",
+      "advice": "Install the same mods in the same versions as the server has.",
+      "side": "client"
+    },
+    {
+      "id": "server-sent-unknown",
+      "level": "warning",
+      "match": [
+        "but no such entity exists?. Ignoring",
+        "I don't have the entity class to type mapping",
+        "no idea how to instantiate that"
+      ],
+      "title": "The server sent something your game doesn't know",
+      "explain": "A creature or an inventory of a mod the server has and your game lacks, or has in another version. It is invisible to you.",
+      "advice": "Install the same mods in the same versions as the server has.",
+      "side": "client"
+    },
+    {
+      "id": "connection",
+      "level": "info",
+      "match": [
+        "The connection closed unexpectedly.",
+        "Error while connecting to server",
+        "Could not initiate connection",
+        "Unable to read srv record"
+      ],
+      "title": "The connection to the server was lost or couldn't be made",
+      "explain": "As a rule this isn't a mod: the server stopped, the network dropped, or the address is wrong.",
+      "side": "client"
+    },
+    {
+      "id": "login-server",
+      "level": "info",
+      "match": "Unable to connect to auth server",
+      "title": "The game's login server couldn't be reached",
+      "explain": "Players may not be able to join until it can be reached again. Check the server's internet connection."
+    },
+    {
+      "id": "server-list",
+      "level": "info",
+      "match": [
+        "Failed to register on the master server",
+        "Upnp failed, will not attempt to register",
+        "Failed to renew UnPn Port mapping",
+        "has been blacklisted from the public server list",
+        "Failed request to master server url",
+        "Failed retrieving master server list"
+      ],
+      "title": "The public server list couldn't be reached",
+      "explain": "Players can still join by the server's address. To be on the list a server's port has to be reachable from outside."
+    },
+    {
+      "id": "settings-unread",
+      "level": "warning",
+      "match": "Couldn't load client settings, probably problems with parsing json",
+      "title": "Your game's settings file couldn't be read, and the game uses its defaults",
+      "explain": "Everything you had set (graphics, keys, sound) is back to how the game comes.",
+      "advice": "Set things again in the game's settings; the game writes a new file.",
+      "side": "client"
+    },
+    {
+      "id": "key-taken",
+      "level": "info",
+      "match": "because it is aready in use by hotkey",
+      "title": "A macro's key is already used for something else",
+      "explain": "The macro has no key until you give it another one.",
+      "side": "client"
+    },
+    {
+      "id": "language-file",
+      "level": "info",
+      "match": [
+        "Failed to load language file:",
+        "Failed to find language folder:",
+        "not found. Will default to english",
+        "Language file includes an <a /> link missing href",
+        "Translation string format exception thrown for:"
+      ],
+      "title": "A text or a file of texts is written wrongly or missing",
+      "explain": "Texts of that mod show in English, as their raw name, or with their formatting visible. Nothing else is affected; the mod's author or its translator can fix it."
+    },
+    {
+      "id": "character-classes",
+      "level": "warning",
+      "match": [
+        "but character trait with code",
+        "but character class with code",
+        "Order of vanilla character traits has changed",
+        "Order of vanilla character classes has changed",
+        "Failed to find vanilla traits",
+        "Failed to find vanilla classes"
+      ],
+      "title": "Mods that add character classes or traits get in each other's way",
+      "explain": "Two mods add a class or trait under the same name, or a mod changes the game's own list the old way. Players may get the wrong class or lose a trait."
+    },
+    {
+      "id": "icon",
+      "level": "info",
+      "match": "specified in the ModInfo",
+      "title": "A mod's icon can't be found",
+      "explain": "The mod works; it only has no picture in the mod list."
     }
+  ],
+  "harmless": [
+    "serverconfig.json not found, creating new one",
+    "OpenAL Effects Extension not found",
+    "not found (or not used).",
+    "Likely unclean exit, which should not be a problem in most instance",
+    "The quest as to why Fulgen crashes here.",
+    "Cached session key is invalid, require login",
+    "(Not found?)",
+    "no longer denied",
+    "the privilege",
+    "fails to join (",
+    "can't join (invalid Playername",
+    "s ping timeout for",
+    "UDP: Server requested to fallback to use only TCP",
+    "Please be aware that as of"
+  ],
+  "harmlessFromMods": [
+    "No Mod Config specified. Falling back to default settings",
+    "We may cause a harmless landform error here",
+    "generating default one",
+    "creating default",
+    "Using default",
+    "skipped by prefix"
   ]
 }

@@ -79,11 +79,12 @@ Put `vintagedoctor.json` in your mod's `assets/<modid>/config/` folder:
 ```
 
 **knownProblems** teach the doctor a line of the game's log. When an error or warning containing `match` is in
-this session's log, the doctor shows your card instead of the raw line.
+this session's log, the doctor shows your card instead of the raw line. Since 1.11.0 it also explains an ordinary
+line (one your mod didn't write as an error or a warning) that the log deep scan picked up.
 
 | Key | |
 |---|---|
-| `match` | Text the log line must contain (case doesn't matter). With `"regex": true`, a regular expression. Required. |
+| `match` | Text the log line must contain (case doesn't matter). With `"regex": true`, a regular expression. Since 1.11.0 it may be a list of texts, `["first wording", "second wording"]`: a line with any of them is this problem, so one card covers a family of messages (not together with `regex`). Required. |
 | `title` | The card's line. Required. |
 | `id` | A name for it, unique in your file. |
 | `level` | `info`, `warning` (the default) or `problem`. `info` ones only show on the log's own page, not in the check-up. |
@@ -108,6 +109,22 @@ Add `"label"` for the button's words.
 **conflicts** say your mod doesn't get on with another. When both are loaded the doctor shows a card (at `level`)
 with your `why`. **recommends** shows on your mod's page when the other mod isn't installed. **configFiles** tells
 the doctor which files in `ModConfig` are yours, so a broken one is shown as yours.
+
+**harmless** (1.11.0) is for the **log deep scan**. The doctor goes through the ordinary lines of the log, the ones
+not marked as errors or warnings, and shows those that sound like trouble ("failed", "could not", "missing",
+"not found", "invalid", "skipped", "unknown"... the list is `LogDeepScan.Words`) under the mod that wrote them,
+because many mods report trouble that way. If your mod writes lines that sound like trouble and mean nothing, list
+a piece of each and they are left out:
+
+```json
+{
+  "harmless": [ "No MyMod config found, writing the default one", "skipped (already converted)" ]
+}
+```
+
+A line is your mod's when it starts with `[yourmodid]` (what `Mod.Logger` puts in front) or names one of your
+blocks or items. A line that says there was none of something ("0 errors", "failed to resolve 0 recipes", "without
+problems") isn't picked up in the first place. To explain a line rather than hide it, write a known problem for it.
 
 Server owners can add `knownProblems` of their own, in the same form, to `ModConfig/vintagedoctor.json`.
 
@@ -242,10 +259,11 @@ Don't list `vintagedoctor` under `dependencies` in your modinfo.json unless you 
 | `OpenPage(topic, argument, player)` | (API 2) Opens the doctor's window at a page. On the server it asks that player's game; false when their game doesn't have the doctor. |
 | `ClaimDimension(modId, dimension, what)` | (API 4, on the server) Says a dimension's number is your mod's, with a few words on what is kept there. See "A dimension of your own" below. |
 | `DimensionOwner(dimension)` | (API 4, on the server) The mod that has said a dimension is its own: `"game"` for 0, 1 and 2, null when nobody has. Ask before you pick a number. |
-| `DoctorVersion`, `ApiVersion` | `ApiVersion` is 4 since Vintage Doctor 1.10.0 (3 since 1.4.0, 2 since 1.2.0, 1 before). It only goes up when something is added; nothing is removed. |
+| `DoctorVersion`, `ApiVersion` | `ApiVersion` is 5 since Vintage Doctor 1.11.0 (4 since 1.10.0, 3 since 1.4.0, 2 since 1.2.0, 1 before). It only goes up when something is added; nothing is removed. |
 
-Everything marked "API 2" needs Vintage Doctor 1.2.0, "API 3" needs 1.4.0 and "API 4" needs 1.10.0. If your mod should
-also work with an older doctor, check `ApiVersion >= 2` (or `>= 3`, `>= 4`) and keep the code that uses those members
+Everything marked "API 2" needs Vintage Doctor 1.2.0, "API 3" needs 1.4.0, "API 4" needs 1.10.0 and "API 5" needs 1.11.0
+(`KnownProblem.AlsoMatch`: more texts for one known problem). If your mod should
+also work with an older doctor, check `ApiVersion >= 2` (or `>= 3`, `>= 4`, `>= 5`) and keep the code that uses those members
 in a class of its own, as the example mod does (`WithDoctor2`, `WithDoctor3`).
 
 ### A dimension of your own

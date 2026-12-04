@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.11.0
+
+- **Log deep scan.** The doctor looked at the lines of the log that the game marks as errors and warnings. Many mods say that something went wrong in an ordinary line instead ("could not read the config, using the defaults"), and so does the game now and then. The deep scan goes through the ordinary lines too, with two lists: the words that make a line sound like trouble, and the lines that mean nothing however they sound (what every healthy game writes, and anything that only says there was none: "0 errors", "failed to resolve 0 recipes"). What is left is shown under the mod that wrote it, on the check-up, on the mod's own page and on a page of its own (`/doctor deepscan`, or "Log deep scan" among the check-up's questions).
+- **Many more of the game's messages explained.** Every error and warning the game itself can write (about 670 wordings in 1.22.7) was gone through, and the doctor now explains over 80 kinds of them in plain words, up from 13: models, pictures and sounds a mod names that aren't there; a stereo sound used where the game needs mono; shaders that don't work; block, item and creature files with mistakes; creatures missing part of their behaviour; things deleted because their mod is gone; damaged land and saves; saving that is too slow; a mod's code failing while it reacts to something; your game and the server not having the same mods; and more.
+- **Each of those texts is checked against the game's own files** at every build, so a new game version that words a message differently is noticed instead of silently no longer explained.
+- **The game's lines about world generation are no longer listed twice.** They were on their cards under "Making new land" and again among the errors no mod could be named for.
+- For mod authors: a known problem's `match` can be a list of texts, so one explanation covers a family of messages (API 5: `KnownProblem.AlsoMatch`), a known problem also explains an ordinary line the deep scan found, and `"harmless"` in your `vintagedoctor.json` lists lines of yours that sound like trouble and mean nothing.
+
 ## 1.10.1
 
 - **Delete crash reports.** The latest crash's card (on the check-up and on the crash reports' page) has a button that deletes the crash reports of that side: the file `client-crash.log` on your computer, or `server-crash.log` on the server. The game never empties that file itself, so old crashes stayed on the page for good. It is the one thing the doctor deletes rather than moves aside; the game makes the file again if it crashes.

@@ -123,6 +123,13 @@ namespace VintageDoctor
         /// longer be found"): the file as the game names it, whether it was items, and the names.
         /// </summary>
         public readonly List<(string file, bool items, string affected)> SchematicLosses = new List<(string, bool, string)>();
+        /// <summary>
+        /// Ordinary lines (not marked as errors or warnings) that sound like trouble, the same line counted once: what
+        /// the log deep scan shows (<see cref="LogDeepScan"/>). Lines that mean nothing are taken out afterwards.
+        /// </summary>
+        public readonly List<QuietLine> Quiet = new List<QuietLine>();
+        /// <summary>How many ordinary lines the session has.</summary>
+        public int OrdinaryLines;
 
         public IEnumerable<LogIssue> For(string modId) => Issues.Where(i => string.Equals(i.Mod, modId, StringComparison.OrdinalIgnoreCase));
 
@@ -271,6 +278,7 @@ namespace VintageDoctor
             if (from < 0) from = 0;
 
             var entries = new List<Entry>();
+            var quiet = new Dictionary<string, QuietLine>(StringComparer.Ordinal);
             Entry cur = null;
             bool startup = true;
             for (int i = from; i < lines.Count; i++)
@@ -288,6 +296,8 @@ namespace VintageDoctor
                 if (cur.Level == "Notification" || cur.Level == "Event")
                 {
                     Header(cur.Text, ref startup);
+                    OrdinaryLines++;
+                    Overhear(cur, quiet, mods);
                     cur = null; // nothing hangs off these
                     continue;
                 }
@@ -295,6 +305,30 @@ namespace VintageDoctor
                 entries.Add(cur);
             }
             Understand(entries, mods);
+        }
+
+        /// <summary>An ordinary line: kept when it sounds like trouble (the log deep scan), the same line once with a count.</summary>
+        void Overhear(Entry e, Dictionary<string, QuietLine> seen, ModSnapshot mods)
+        {
+            if (!LogDeepScan.SoundsLikeTrouble(e.Text, out string word)) return;
+            string text = e.Text, tag = null;
+            Match p = Prefix.Match(text);
+            if (p.Success) { tag = p.Groups[1].Value; text = p.Groups[2].Value; }
+            // The doctor's own lines repeat what others said.
+            if (string.Equals(tag, API.DoctorApi.ModId, StringComparison.OrdinalIgnoreCase)) return;
+            string signature = (tag ?? "") + "|" + Normalise(text);
+            if (!seen.TryGetValue(signature, out QuietLine q))
+            {
+                if (Quiet.Count >= 600) return;
+                q = new QuietLine { Level = e.Level, Text = e.Text, Word = word, FirstTime = e.Time, Startup = e.Startup };
+                var asIssue = new LogIssue { Level = e.Level, Message = e.Text };
+                try { Attribute(asIssue, tag, text, mods); } catch { }
+                q.Mod = asIssue.Mod;
+                seen[signature] = q;
+                Quiet.Add(q);
+            }
+            q.Count++;
+            q.LastTime = e.Time;
         }
 
         /// <summary>The facts the game writes at the top of a log and as it starts.</summary>

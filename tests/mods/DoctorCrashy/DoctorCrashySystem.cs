@@ -13,6 +13,9 @@ namespace DoctorCrashy
         public override void StartServerSide(ICoreServerAPI api)
         {
             for (int i = 0; i < 3; i++) api.Logger.Error("[doctorcrashy] a made-up error from the broken test mod");
+            // Trouble said in an ordinary line, the way many mods do, and an ordinary line that only sounds like it: for the log deep scan.
+            api.Logger.Notification("[doctorcrashy] Could not read its settings, carrying on with what it had");
+            api.Logger.Notification("[doctorcrashy] Looked through 12 gadgets, 0 errors");
             // A step in making new land that takes far too long, for the doctor's measured run to find whose it is.
             api.Event.ChunkColumnGeneration(SlowLand, EnumWorldGenPass.Vegetation, "standard");
             // Two texts of the doctorsick mod with formatting tags out of place, read by the game's own parser the

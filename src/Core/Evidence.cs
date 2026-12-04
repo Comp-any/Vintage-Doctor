@@ -250,7 +250,14 @@ namespace VintageDoctor
             if (Log == null) return;
             if (config?.IgnoreLogMessages != null && config.IgnoreLogMessages.Count > 0)
                 Log.Issues.RemoveAll(i => config.IgnoreLogMessages.Any(s => !string.IsNullOrWhiteSpace(s) && i.Message.IndexOf(s, StringComparison.OrdinalIgnoreCase) >= 0));
+            if (config?.IgnoreLogMessages != null && config.IgnoreLogMessages.Count > 0)
+                Log.Quiet.RemoveAll(q => config.IgnoreLogMessages.Any(s => !string.IsNullOrWhiteSpace(s) && q.Text.IndexOf(s, StringComparison.OrdinalIgnoreCase) >= 0));
+            // The log deep scan: ordinary lines that sound like trouble, without those on the list of lines that mean nothing.
+            List<string> harmless;
+            lock (known?.HarmlessGate ?? new object()) harmless = known?.Harmless.ToList();
+            Log.Quiet.RemoveAll(q => LogDeepScan.Harmless(q.Text, harmless));
             if (known == null) return;
+            foreach (QuietLine q in Log.Quiet) q.Known = known.Match(new LogIssue { Level = q.Level, Message = q.Text, Count = q.Count, Mod = q.Mod }, Side);
             foreach (LogIssue issue in Log.Issues)
             {
                 KnownProblem k = known.Match(issue, Side);
@@ -275,7 +282,14 @@ namespace VintageDoctor
         /// <summary>Files that could not be read, for the doctor's own page.</summary>
         public readonly List<string> LoadErrors = new List<string>();
         public readonly List<string> Sources = new List<string>();
+        /// <summary>
+        /// Lines of the log that mean nothing, for the log deep scan ("harmless" in a vintagedoctor.json): an ordinary
+        /// line that contains one of these isn't shown however much it sounds like trouble.
+        /// </summary>
+        public readonly List<string> Harmless = new List<string>();
         readonly object gate = new object();
+        /// <summary>Held while <see cref="Harmless"/> is read or added to.</summary>
+        public object HarmlessGate => gate;
 
         public int Count { get { lock (gate) return list.Count; } }
         public List<KnownProblem> All { get { lock (gate) return list.ToList(); } }
@@ -315,7 +329,8 @@ namespace VintageDoctor
                         if (!regexes.TryGetValue(p.Id ?? p.Match, out Regex rx)) continue;
                         try { hit = rx.IsMatch(issue.Message); } catch { hit = false; }
                     }
-                    else hit = issue.Message.IndexOf(p.Match, StringComparison.OrdinalIgnoreCase) >= 0;
+                    else hit = issue.Message.IndexOf(p.Match, StringComparison.OrdinalIgnoreCase) >= 0
+                        || (p.AlsoMatch != null && p.AlsoMatch.Any(m => !string.IsNullOrEmpty(m) && issue.Message.IndexOf(m, StringComparison.OrdinalIgnoreCase) >= 0));
                     if (!hit) continue;
                     if (!string.IsNullOrEmpty(p.MatchStack) && !issue.Stack.Any(s => s.IndexOf(p.MatchStack, StringComparison.OrdinalIgnoreCase) >= 0)) continue;
                     return p;
@@ -354,6 +369,12 @@ namespace VintageDoctor
                     KnownProblem p = FromJson(domain, jp, n++, fixes, source);
                     if (p != null) Add(p);
                 }
+                // Lines that mean nothing, for the log deep scan (the doctor's own file keeps the game's and other mods' apart; both count).
+                foreach (string listName in new[] { "harmless", "harmlessFromMods" })
+                    foreach (JToken t in o.GetValue(listName, StringComparison.OrdinalIgnoreCase) as JArray ?? new JArray())
+                    {
+                        if (t.Type == JTokenType.String && !string.IsNullOrWhiteSpace((string)t)) lock (gate) { if (!Harmless.Contains((string)t)) Harmless.Add((string)t); }
+                    }
                 foreach (JToken t in o.GetValue("conflicts", StringComparison.OrdinalIgnoreCase) as JArray ?? new JArray())
                 {
                     if (!(t is JObject jc)) continue;
@@ -396,6 +417,14 @@ namespace VintageDoctor
                 Explain = Str(o, "explain"),
                 Advice = Str(o, "advice")
             };
+            // "match" may be a list: a line with any of the texts is this problem.
+            if (o.GetValue("match", StringComparison.OrdinalIgnoreCase) is JArray texts)
+            {
+                var all = texts.Where(t => t.Type == JTokenType.String && !string.IsNullOrWhiteSpace((string)t)).Select(t => (string)t).ToList();
+                p.Match = all.FirstOrDefault();
+                p.AlsoMatch = all.Skip(1).ToList();
+                if (p.IsRegex && all.Count > 1) { LoadErrors.Add(source + ": " + p.Id + ": a list of texts can't be a regular expression"); return null; }
+            }
             if (string.IsNullOrWhiteSpace(p.Match) || string.IsNullOrWhiteSpace(p.Title)) { LoadErrors.Add(source + ": a known problem needs \"match\" and \"title\""); return null; }
             if (o.GetValue("fix", StringComparison.OrdinalIgnoreCase) is JObject jf)
             {

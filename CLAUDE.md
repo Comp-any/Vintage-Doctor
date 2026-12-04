@@ -67,6 +67,16 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   game names the failing class from the step's own target). The test land is made with `PeekChunkColumn` (not saved, not sent).
 - **Dimensions**: mods say theirs with `int[] DimensionsInUse` on a ModSystem or `IDoctorApi.ClaimDimension` (API 4); what is loaded
   per dimension comes from `AllLoadedChunks` (a chunk's number divided down to its y, then by 1024), remembered for 20 s.
+- **Log deep scan** (1.11.0, `src/Core/LogDeepScan.cs`, `Checks.DeepScan`): `LogScan` keeps the ordinary lines (Notification, Event) that
+  sound like trouble (`LogDeepScan.Words`, minus "0 errors"-like lines), `Evidence.Apply` takes out those on the harmless lists
+  (`"harmless"` and `"harmlessFromMods"` in any vintagedoctor.json) and matches the rest against the known problems. The user calls
+  the two lists the white and the black list. Real modded server logs to tune them with: Vintage-E's result branches
+  (`ci-analysis-top50-*`, file `server-main-full.log`; public repo, clone a branch).
+- **Known problems** (`assets/vintagedoctor/config/vintagedoctor.json`): `match` may be a list. **Every text must be one the game can
+  write**: `tools/check_known.py <game folder>` looks each up in the game's DLLs (string literals are stored whole as UTF-16) and CI
+  fails otherwise. So: no `{0}`/`{name}` places inside a text (a log line never reads like that), and no text that spans a place the
+  game fills in. The catalogue of every message the game writes comes from `decompile.yml` with its `lines` input (all assemblies,
+  one file each on the results branch); it was last gone through for 1.22.7.
 - **Fixes move, they don't delete**, with one exception the user asked for (1.10.1): `doctor:delete-crashes` deletes this side's
   crash log (`client-crash.log` / `server-crash.log`). After it `CrashReportsDeleted` resets the remembered size, so the next crash
   counts as new.
