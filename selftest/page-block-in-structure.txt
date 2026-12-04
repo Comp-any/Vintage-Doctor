@@ -1,0 +1,7 @@
+== The block you're looking at ==
+• Muddy gravel (game:muddygravel) comes from the game itself
+  A block with the code game:muddygravel; class Block; run by Vintagestory.API.Common.Block
+  Behaviours: BlockBehaviorUnstableFalling, BlockBehaviorReinforcable
+✓ The log has no error or warning that mentions it.
+• It is part of a structure the game placed: doctorexample:testhut.json, of the group 'doctor-test-group', from Doctor Example
+  Doctor Example's page (/doctor mod doctorexample)
