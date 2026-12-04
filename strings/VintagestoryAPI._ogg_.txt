@@ -1,0 +1,221 @@
+Vintagestory.API.Client/SurfaceMusicTrack.cs-197-	/// <param name="capi">The Core Client API</param>
+Vintagestory.API.Client/SurfaceMusicTrack.cs-198-	/// <param name="musicEngine"></param>
+Vintagestory.API.Client/SurfaceMusicTrack.cs-199-	public virtual void Initialize(IAssetManager assetManager, ICoreClientAPI capi, IMusicEngine musicEngine)
+Vintagestory.API.Client/SurfaceMusicTrack.cs-200-	{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-201-		this.capi = capi;
+Vintagestory.API.Client/SurfaceMusicTrack.cs-202-		this.musicEngine = musicEngine;
+Vintagestory.API.Client/SurfaceMusicTrack.cs-203-		OnPlayLists = OnPlayList.Split('|');
+Vintagestory.API.Client/SurfaceMusicTrack.cs-204-		for (int i = 0; i < OnPlayLists.Length; i++)
+Vintagestory.API.Client/SurfaceMusicTrack.cs-205-		{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-206-			OnPlayLists[i] = OnPlayLists[i].ToLowerInvariant();
+Vintagestory.API.Client/SurfaceMusicTrack.cs-207-		}
+Vintagestory.API.Client/SurfaceMusicTrack.cs-208-		selectMinMaxHour();
+Vintagestory.API.Client/SurfaceMusicTrack.cs:209:		Location.Path = "music/" + Location.Path.ToLowerInvariant() + ".ogg";
+Vintagestory.API.Client/SurfaceMusicTrack.cs-210-		if (!initialized)
+Vintagestory.API.Client/SurfaceMusicTrack.cs-211-		{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-212-			globalCooldownUntilMs = (long)(1000.0 * ((double)(AnySongCoolDowns[MusicFrequency][0] / 4f) + rand.NextDouble() * (double)AnySongCoolDowns[MusicFrequency][1] / 2.0));
+Vintagestory.API.Client/SurfaceMusicTrack.cs-213-			capi.Settings.Int.AddWatcher("musicFrequency", (int newval) =>
+Vintagestory.API.Client/SurfaceMusicTrack.cs-214-			{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-215-				FrequencyChanged(newval, capi);
+Vintagestory.API.Client/SurfaceMusicTrack.cs-216-			});
+Vintagestory.API.Client/SurfaceMusicTrack.cs-217-			initialized = true;
+Vintagestory.API.Client/SurfaceMusicTrack.cs-218-			prevFrequency = MusicFrequency;
+Vintagestory.API.Client/SurfaceMusicTrack.cs-219-		}
+Vintagestory.API.Client/SurfaceMusicTrack.cs-220-	}
+Vintagestory.API.Client/SurfaceMusicTrack.cs-221-
+Vintagestory.API.Client/SurfaceMusicTrack.cs-222-	public virtual void BeginSort()
+Vintagestory.API.Client/SurfaceMusicTrack.cs-223-	{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-224-		StartPriority = Math.Max(1f, StartPriorityRnd.nextFloat(1f, rand));
+Vintagestory.API.Client/SurfaceMusicTrack.cs-225-	}
+Vintagestory.API.Client/SurfaceMusicTrack.cs-226-
+Vintagestory.API.Client/SurfaceMusicTrack.cs-227-	protected virtual void selectMinMaxHour()
+Vintagestory.API.Client/SurfaceMusicTrack.cs-228-	{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-229-		Random random = capi.World.Rand;
+Vintagestory.API.Client/SurfaceMusicTrack.cs-230-		float num = Math.Min(2 + Math.Max(0, prevFrequency), MaxHour - MinHour);
+Vintagestory.API.Client/SurfaceMusicTrack.cs-231-		nowMinHour = Math.Max(MinHour, Math.Min(MaxHour - 1f, MinHour - 1f + (float)(random.NextDouble() * (double)(num + 1f))));
+Vintagestory.API.Client/SurfaceMusicTrack.cs-232-		nowMaxHour = Math.Min(MaxHour, nowMinHour + num);
+Vintagestory.API.Client/SurfaceMusicTrack.cs-233-	}
+Vintagestory.API.Client/SurfaceMusicTrack.cs-234-
+--
+Vintagestory.API.Client/MusicTrack.cs-99-	/// </summary>
+Vintagestory.API.Client/MusicTrack.cs-100-	/// <param name="assetManager">the global Asset Manager</param>
+Vintagestory.API.Client/MusicTrack.cs-101-	/// <param name="capi">The Core Client API</param>
+Vintagestory.API.Client/MusicTrack.cs-102-	/// <param name="musicEngine"></param>
+Vintagestory.API.Client/MusicTrack.cs-103-	public virtual void Initialize(IAssetManager assetManager, ICoreClientAPI capi, IMusicEngine musicEngine)
+Vintagestory.API.Client/MusicTrack.cs-104-	{
+Vintagestory.API.Client/MusicTrack.cs-105-		this.musicEngine = musicEngine;
+Vintagestory.API.Client/MusicTrack.cs-106-		Location.Path = Location.Path.ToLowerInvariant();
+Vintagestory.API.Client/MusicTrack.cs-107-		if (!Location.PathStartsWith("sounds"))
+Vintagestory.API.Client/MusicTrack.cs-108-		{
+Vintagestory.API.Client/MusicTrack.cs-109-			Location.WithPathPrefixOnce("music/");
+Vintagestory.API.Client/MusicTrack.cs-110-		}
+Vintagestory.API.Client/MusicTrack.cs:111:		Location.WithPathAppendixOnce(".ogg");
+Vintagestory.API.Client/MusicTrack.cs-112-	}
+Vintagestory.API.Client/MusicTrack.cs-113-
+Vintagestory.API.Client/MusicTrack.cs-114-	/// <summary>
+Vintagestory.API.Client/MusicTrack.cs-115-	/// Should this current track play?
+Vintagestory.API.Client/MusicTrack.cs-116-	/// </summary>
+Vintagestory.API.Client/MusicTrack.cs-117-	/// <param name="props">Player Properties</param>
+Vintagestory.API.Client/MusicTrack.cs-118-	/// <param name="conds"></param>
+Vintagestory.API.Client/MusicTrack.cs-119-	/// <param name="pos"></param>
+Vintagestory.API.Client/MusicTrack.cs-120-	/// <returns>Should we play the current track?</returns>
+Vintagestory.API.Client/MusicTrack.cs-121-	public virtual bool ShouldPlay(TrackedPlayerProperties props, ClimateCondition conds, BlockPos pos)
+Vintagestory.API.Client/MusicTrack.cs-122-	{
+Vintagestory.API.Client/MusicTrack.cs-123-		if (IsActive)
+Vintagestory.API.Client/MusicTrack.cs-124-		{
+Vintagestory.API.Client/MusicTrack.cs-125-			return false;
+Vintagestory.API.Client/MusicTrack.cs-126-		}
+Vintagestory.API.Client/MusicTrack.cs-127-		return true;
+Vintagestory.API.Client/MusicTrack.cs-128-	}
+Vintagestory.API.Client/MusicTrack.cs-129-
+Vintagestory.API.Client/MusicTrack.cs-130-	/// <summary>
+Vintagestory.API.Client/MusicTrack.cs-131-	/// Begins playing the Music track.
+Vintagestory.API.Client/MusicTrack.cs-132-	/// </summary>
+Vintagestory.API.Client/MusicTrack.cs-133-	/// <param name="props">Player Properties</param>
+Vintagestory.API.Client/MusicTrack.cs-134-	public virtual void BeginPlay(TrackedPlayerProperties props)
+Vintagestory.API.Client/MusicTrack.cs-135-	{
+Vintagestory.API.Client/MusicTrack.cs-136-		loading = true;
+--
+Vintagestory.API.Common/IWorldAccessor.cs-378-	/// <param name="x"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-379-	/// <param name="y"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-380-	/// <param name="z"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-381-	/// <param name="dimension"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-382-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-383-	/// <param name="volumeMultiplier"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-384-	/// <returns>On client, duration of the playing sound in milliseconds, or 0 if it could not be played. On server, 0.</returns>
+Vintagestory.API.Common/IWorldAccessor.cs-385-	int PlaySoundAt(SoundAttributes sound, double x, double y, double z, int dimension, IPlayer? dualCallByPlayer = null, float volumeMultiplier = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-386-
+Vintagestory.API.Common/IWorldAccessor.cs-387-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-388-	/// Plays given sound at given position.
+Vintagestory.API.Common/IWorldAccessor.cs-389-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs:390:	/// <param name="location">The sound path, with sounds/ prefix and without the .ogg ending</param>
+Vintagestory.API.Common/IWorldAccessor.cs-391-	/// <param name="posx"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-392-	/// <param name="posy"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-393-	/// <param name="posz"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-394-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-395-	/// <param name="randomizePitch"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-396-	/// <param name="range">The range at which the gain will be attenuated to 1% of the supplied volume</param>
+Vintagestory.API.Common/IWorldAccessor.cs-397-	/// <param name="volume"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-398-	void PlaySoundAt(AssetLocation? location, double posx, double posy, double posz, IPlayer? dualCallByPlayer = null, bool randomizePitch = true, float range = 32f, float volume = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-399-
+Vintagestory.API.Common/IWorldAccessor.cs-400-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-401-	/// Plays given sound at given position - dimension aware. Plays at the center of the BlockPos
+Vintagestory.API.Common/IWorldAccessor.cs-402-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-403-	/// <param name="sound">The sound information, including file location, type, and how to choose volume and pitch</param>
+Vintagestory.API.Common/IWorldAccessor.cs-404-	/// <param name="pos"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-405-	/// <param name="yOffsetFromCenter">How much above or below the central Y position of the block to play</param>
+Vintagestory.API.Common/IWorldAccessor.cs-406-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-407-	/// <param name="volumeMultiplier"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-408-	/// <returns>On client, duration of the playing sound in milliseconds, or 0 if it could not be played. On server, 0.</returns>
+Vintagestory.API.Common/IWorldAccessor.cs-409-	int PlaySoundAt(SoundAttributes sound, BlockPos pos, double yOffsetFromCenter, IPlayer? dualCallByPlayer = null, float volumeMultiplier = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-410-
+Vintagestory.API.Common/IWorldAccessor.cs-411-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-412-	/// Plays given sound at given position - dimension aware. Plays at the center of the BlockPos
+Vintagestory.API.Common/IWorldAccessor.cs-413-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs:414:	/// <param name="location">The sound path, with sounds/ prefix and without the .ogg ending</param>
+Vintagestory.API.Common/IWorldAccessor.cs-415-	/// <param name="pos"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-416-	/// <param name="yOffsetFromCenter">How much above or below the central Y position of the block to play</param>
+Vintagestory.API.Common/IWorldAccessor.cs-417-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-418-	/// <param name="randomizePitch"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-419-	/// <param name="range">The range at which the gain will be attenuated to 1% of the supplied volume</param>
+Vintagestory.API.Common/IWorldAccessor.cs-420-	/// <param name="volume"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-421-	void PlaySoundAt(AssetLocation? location, BlockPos pos, double yOffsetFromCenter, IPlayer? dualCallByPlayer = null, bool randomizePitch = true, float range = 32f, float volume = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-422-
+Vintagestory.API.Common/IWorldAccessor.cs-423-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-424-	/// Plays given sound at given position.
+Vintagestory.API.Common/IWorldAccessor.cs-425-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-426-	/// <param name="sound">The sound information, including file location, type, and how to choose volume and pitch</param>
+Vintagestory.API.Common/IWorldAccessor.cs-427-	/// <param name="atEntity"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-428-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-429-	/// <param name="volumeMultiplier"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-430-	/// <returns>On client, duration of the playing sound in milliseconds, or 0 if it could not be played. On server, 0.</returns>
+Vintagestory.API.Common/IWorldAccessor.cs-431-	int PlaySoundAt(SoundAttributes sound, Entity atEntity, IPlayer? dualCallByPlayer = null, float volumeMultiplier = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-432-
+Vintagestory.API.Common/IWorldAccessor.cs-433-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-434-	/// Plays given sound at given position.
+Vintagestory.API.Common/IWorldAccessor.cs-435-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs:436:	/// <param name="location">The sound path, with sounds/ prefix and without the .ogg ending</param>
+Vintagestory.API.Common/IWorldAccessor.cs-437-	/// <param name="atEntity"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-438-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-439-	/// <param name="randomizePitch"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-440-	/// <param name="range">The range at which the gain will be attenuated to 1% of the supplied volume</param>
+Vintagestory.API.Common/IWorldAccessor.cs-441-	/// <param name="volume"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-442-	void PlaySoundAt(AssetLocation? location, Entity atEntity, IPlayer? dualCallByPlayer = null, bool randomizePitch = true, float range = 32f, float volume = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-443-
+Vintagestory.API.Common/IWorldAccessor.cs-444-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-445-	/// Plays given sound at given position.
+Vintagestory.API.Common/IWorldAccessor.cs-446-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-447-	/// <param name="location"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-448-	/// <param name="atEntity"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-449-	/// <param name="dualCallByPlayer"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-450-	/// <param name="pitch"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-451-	/// <param name="range"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-452-	/// <param name="volume"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-453-	void PlaySoundAt(AssetLocation? location, Entity atEntity, IPlayer? dualCallByPlayer, float pitch, float range = 32f, float volume = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-454-
+Vintagestory.API.Common/IWorldAccessor.cs-455-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-456-	/// Plays given sound at given position.
+Vintagestory.API.Common/IWorldAccessor.cs-457-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-458-	/// <param name="location"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-459-	/// <param name="posx"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-460-	/// <param name="posy"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-461-	/// <param name="posz"></param>
+--
+Vintagestory.API.Common/IWorldAccessor.cs-471-	/// Plays given sound at given player position.
+Vintagestory.API.Common/IWorldAccessor.cs-472-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-473-	/// <param name="sound">The sound information, including file location, type, and how to choose volume and pitch</param>
+Vintagestory.API.Common/IWorldAccessor.cs-474-	/// <param name="atPlayer"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-475-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-476-	/// <param name="volumeMultiplier"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-477-	/// <returns>On client, duration of the playing sound in milliseconds, or 0 if it could not be played. On server, 0.</returns>
+Vintagestory.API.Common/IWorldAccessor.cs-478-	int PlaySoundAt(SoundAttributes sound, IPlayer atPlayer, IPlayer? dualCallByPlayer = null, float volumeMultiplier = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-479-
+Vintagestory.API.Common/IWorldAccessor.cs-480-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-481-	/// Plays given sound at given player position.
+Vintagestory.API.Common/IWorldAccessor.cs-482-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs:483:	/// <param name="location">The sound path, with sounds/ prefix and without the .ogg ending</param>
+Vintagestory.API.Common/IWorldAccessor.cs-484-	/// <param name="atPlayer"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-485-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-486-	/// <param name="randomizePitch"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-487-	/// <param name="range">The range at which the gain will be attenuated to 1% of the supplied volume</param>
+Vintagestory.API.Common/IWorldAccessor.cs-488-	/// <param name="volume"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-489-	void PlaySoundAt(AssetLocation? location, IPlayer atPlayer, IPlayer? dualCallByPlayer = null, bool randomizePitch = true, float range = 32f, float volume = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-490-
+Vintagestory.API.Common/IWorldAccessor.cs-491-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-492-	/// Plays given sound only for given player. Useful when called server side, for the client side there is no difference over using PlaySoundAt or PlaySoundFor
+Vintagestory.API.Common/IWorldAccessor.cs-493-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-494-	/// <param name="sound">The sound information, including file location, type, and how to choose volume and pitch</param>
+Vintagestory.API.Common/IWorldAccessor.cs-495-	/// <param name="forPlayer"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-496-	/// <param name="volumeMultiplier"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-497-	/// <returns>On client, duration of the playing sound in milliseconds, or 0 if it could not be played. On server, 0.</returns>
+Vintagestory.API.Common/IWorldAccessor.cs-498-	int PlaySoundFor(SoundAttributes sound, IPlayer? forPlayer, float volumeMultiplier = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-499-
+Vintagestory.API.Common/IWorldAccessor.cs-500-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-501-	/// Plays given sound only for given player. Useful when called server side, for the client side there is no difference over using PlaySoundAt or PlaySoundFor
+Vintagestory.API.Common/IWorldAccessor.cs-502-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs:503:	/// <param name="location">The sound path, with sounds/ prefix and without the .ogg ending</param>
+Vintagestory.API.Common/IWorldAccessor.cs-504-	/// <param name="forPlayer"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-505-	/// <param name="randomizePitch"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-506-	/// <param name="range">The range at which the gain will be attenuated to 1% of the supplied volume</param>
+Vintagestory.API.Common/IWorldAccessor.cs-507-	/// <param name="volume"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-508-	void PlaySoundFor(AssetLocation? location, IPlayer? forPlayer, bool randomizePitch = true, float range = 32f, float volume = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-509-
+Vintagestory.API.Common/IWorldAccessor.cs-510-	void PlaySoundFor(AssetLocation? location, IPlayer? forPlayer, float pitch, float range = 32f, float volume = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-511-
+Vintagestory.API.Common/IWorldAccessor.cs-512-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-513-	/// Spawn a bunch of particles
+Vintagestory.API.Common/IWorldAccessor.cs-514-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-515-	/// <param name="quantity"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-516-	/// <param name="color"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-517-	/// <param name="minPos"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-518-	/// <param name="maxPos"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-519-	/// <param name="minVelocity"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-520-	/// <param name="maxVelocity"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-521-	/// <param name="lifeLength"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-522-	/// <param name="gravityEffect"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-523-	/// <param name="scale"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-524-	/// <param name="model"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-525-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double spawning. Essentially dualCall will spawn the particles on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-526-	void SpawnParticles(float quantity, int color, Vec3d minPos, Vec3d maxPos, Vec3f minVelocity, Vec3f maxVelocity, float lifeLength, float gravityEffect, float scale = 1f, EnumParticleModel model = EnumParticleModel.Quad, IPlayer? dualCallByPlayer = null);
+Vintagestory.API.Common/IWorldAccessor.cs-527-
+Vintagestory.API.Common/IWorldAccessor.cs-528-	/// <summary>

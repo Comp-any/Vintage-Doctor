@@ -1,0 +1,392 @@
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-513-			{
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-514-				game.Logger.Debug("{0}: {1} kB", item.Key, num7);
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-515-			}
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-516-		}
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-517-		string text = $"{num} of {blockModelDatas.Length} meshes loaded, using {num6} kB";
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-518-		game.Logger.Debug("   " + text);
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-519-		return TextCommandResult.Success(text);
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-520-	}
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-521-
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-522-	private TextCommandResult OnCmdSoundsummary(TextCommandCallingArgs args)
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-523-	{
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-524-		int num = 0;
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs:525:		int count = ScreenManager.soundAudioData.Count;
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-526-		int num2 = 0;
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-527-		game.Logger.Debug("==== Sound summary ====");
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs:528:		foreach (KeyValuePair<AssetLocation, AudioData> soundAudioDatum in ScreenManager.soundAudioData)
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-529-		{
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-530-			if (soundAudioDatum.Value.Loaded > 1)
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-531-			{
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-532-				num++;
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-533-				int num3 = (soundAudioDatum.Value as AudioMetaData).Pcm.Length / 1024;
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-534-				num2 += num3;
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-535-				if (num3 > 99)
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-536-				{
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-537-					game.Logger.Debug("{0}: {1} kB", soundAudioDatum.Key, num3);
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-538-				}
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-539-			}
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-540-		}
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-541-		string text = $"{num} of {count} sounds loaded, using {num2} kB";
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-542-		game.Logger.Debug("   " + text);
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-543-		return TextCommandResult.Success(text);
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-544-	}
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-545-
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-546-	private TextCommandResult OnCmdDiscovery(TextCommandCallingArgs args)
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-547-	{
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-548-		string text = args[0] as string;
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-549-		game.eventManager?.TriggerIngameDiscovery(this, "no", text);
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-550-		return TextCommandResult.Success();
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-551-	}
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-552-
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-553-	private TextCommandResult OnCmdUiclick(TextCommandCallingArgs args)
+--
+Vintagestory.Client.NoObf/ClientMain.cs-3387-			{
+Vintagestory.Client.NoObf/ClientMain.cs-3388-				return 0;
+Vintagestory.Client.NoObf/ClientMain.cs-3389-			}
+Vintagestory.Client.NoObf/ClientMain.cs-3390-			sparams = new SoundParams(location)
+Vintagestory.Client.NoObf/ClientMain.cs-3391-			{
+Vintagestory.Client.NoObf/ClientMain.cs-3392-				Position = new Vec3f((float)x, (float)y, (float)z),
+Vintagestory.Client.NoObf/ClientMain.cs-3393-				Range = range,
+Vintagestory.Client.NoObf/ClientMain.cs-3394-				SoundType = soundType
+Vintagestory.Client.NoObf/ClientMain.cs-3395-			};
+Vintagestory.Client.NoObf/ClientMain.cs-3396-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3397-		sparams.Pitch = pitch;
+Vintagestory.Client.NoObf/ClientMain.cs-3398-		sparams.Volume *= volume;
+Vintagestory.Client.NoObf/ClientMain.cs:3399:		ScreenManager.soundAudioData.TryGetValue(location, out var audiodata);
+Vintagestory.Client.NoObf/ClientMain.cs-3400-		if (audiodata != null)
+Vintagestory.Client.NoObf/ClientMain.cs-3401-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3402-			int num = audiodata.Load_Async(new MainThreadAction(this, () => StartPlaying(audiodata, sparams, location), "playSound"));
+Vintagestory.Client.NoObf/ClientMain.cs-3403-			if (num >= 0)
+Vintagestory.Client.NoObf/ClientMain.cs-3404-			{
+Vintagestory.Client.NoObf/ClientMain.cs-3405-				return num;
+Vintagestory.Client.NoObf/ClientMain.cs-3406-			}
+Vintagestory.Client.NoObf/ClientMain.cs-3407-			return 500;
+Vintagestory.Client.NoObf/ClientMain.cs-3408-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3409-		Platform.Logger.Warning("Audio File not found: {0}", location);
+Vintagestory.Client.NoObf/ClientMain.cs-3410-		return 0;
+Vintagestory.Client.NoObf/ClientMain.cs-3411-	}
+Vintagestory.Client.NoObf/ClientMain.cs-3412-
+Vintagestory.Client.NoObf/ClientMain.cs-3413-	private int StartPlaying(AudioData audiodata, SoundParams sparams, AssetLocation location)
+Vintagestory.Client.NoObf/ClientMain.cs-3414-	{
+Vintagestory.Client.NoObf/ClientMain.cs-3415-		if (EyesInWaterDepth() > 0f)
+Vintagestory.Client.NoObf/ClientMain.cs-3416-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3417-			sparams.LowPassFilter = 0.06f;
+Vintagestory.Client.NoObf/ClientMain.cs-3418-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3419-		ILoadedSound loadedSound = Platform.CreateAudio(sparams, audiodata, this);
+Vintagestory.Client.NoObf/ClientMain.cs-3420-		if (audiodata.Loaded == 3)
+Vintagestory.Client.NoObf/ClientMain.cs-3421-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3422-			return StartPlaying(loadedSound, location);
+Vintagestory.Client.NoObf/ClientMain.cs-3423-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3424-		((AudioMetaData)audiodata).AddOnLoaded(new MainThreadAction(this, () => StartPlaying(loadedSound, location), "soundplaying"));
+--
+Vintagestory.Client.NoObf/ClientMain.cs-3444-		return (int)(loadedSound.SoundLengthSeconds * 1000f);
+Vintagestory.Client.NoObf/ClientMain.cs-3445-	}
+Vintagestory.Client.NoObf/ClientMain.cs-3446-
+Vintagestory.Client.NoObf/ClientMain.cs-3447-	public ILoadedSound? LoadSound(SoundParams sound)
+Vintagestory.Client.NoObf/ClientMain.cs-3448-	{
+Vintagestory.Client.NoObf/ClientMain.cs-3449-		if (Environment.CurrentManagedThreadId != RuntimeEnv.MainThreadId)
+Vintagestory.Client.NoObf/ClientMain.cs-3450-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3451-			throw new InvalidOperationException("Cannot call LoadSound outside the main thread, it is not thread safe");
+Vintagestory.Client.NoObf/ClientMain.cs-3452-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3453-		ArgumentNullException.ThrowIfNull(sound.Location, "sound.Location");
+Vintagestory.Client.NoObf/ClientMain.cs-3454-		sound.Location = ResolveSoundPath(sound.Location.Clone());
+Vintagestory.Client.NoObf/ClientMain.cs-3455-		sound.Location.WithPathAppendixOnce(".ogg");
+Vintagestory.Client.NoObf/ClientMain.cs:3456:		ScreenManager.soundAudioData.TryGetValue(sound.Location, out var value);
+Vintagestory.Client.NoObf/ClientMain.cs-3457-		if (value == null)
+Vintagestory.Client.NoObf/ClientMain.cs-3458-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3459-			Platform.Logger.Warning("Audio File not found: {0}", sound.Location);
+Vintagestory.Client.NoObf/ClientMain.cs-3460-			return null;
+Vintagestory.Client.NoObf/ClientMain.cs-3461-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3462-		ILoadedSound loadedSound = Platform.CreateAudio(sound, value, this);
+Vintagestory.Client.NoObf/ClientMain.cs-3463-		if (EyesInWaterDepth() > 0f)
+Vintagestory.Client.NoObf/ClientMain.cs-3464-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3465-			loadedSound.SetPitchOffset(-0.2f);
+Vintagestory.Client.NoObf/ClientMain.cs-3466-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3467-		if (EyesInWaterDepth() == 0f && SystemSoundEngine.NowReverbness >= 0.25f && (loadedSound.Params.Position == null || loadedSound.Params.Position == SystemSoundEngine.Zero || SystemSoundEngine.RoomLocation.ContainsOrTouches(loadedSound.Params.Position)))
+Vintagestory.Client.NoObf/ClientMain.cs-3468-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3469-			loadedSound.SetReverb(SystemSoundEngine.NowReverbness);
+Vintagestory.Client.NoObf/ClientMain.cs-3470-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3471-		ActiveSounds.Enqueue(loadedSound);
+Vintagestory.Client.NoObf/ClientMain.cs-3472-		return loadedSound;
+Vintagestory.Client.NoObf/ClientMain.cs-3473-	}
+Vintagestory.Client.NoObf/ClientMain.cs-3474-
+Vintagestory.Client.NoObf/ClientMain.cs-3475-	public void UpdateEntityChunk(Entity entity, long newChunkIndex3d)
+Vintagestory.Client.NoObf/ClientMain.cs-3476-	{
+Vintagestory.Client.NoObf/ClientMain.cs-3477-		IWorldChunk chunk = worldmap.GetChunk(newChunkIndex3d);
+Vintagestory.Client.NoObf/ClientMain.cs-3478-		if (chunk != null)
+Vintagestory.Client.NoObf/ClientMain.cs-3479-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3480-			worldmap.GetChunk(entity.InChunkIndex3d)?.RemoveEntity(entity.EntityId);
+Vintagestory.Client.NoObf/ClientMain.cs-3481-			chunk.AddEntity(entity);
+--
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-438-			collectionThreadEntityAtlas.Start();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-439-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-440-	}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-441-
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-442-	public void StartSlowLoadingSoundsWhenReady()
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-443-	{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-444-		if (Interlocked.Increment(ref loadSoundsSlowPrerequisites) != 2)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-445-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-446-			return;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-447-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-448-		loadSoundsSlowPrerequisites = 0;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-449-		logger.VerboseDebug("Starting to load sounds fully");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs:450:		ScreenManager.soundAudioDataAsyncLoadTemp.Clear();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs:451:		foreach (KeyValuePair<AssetLocation, AudioData> soundAudioDatum in ScreenManager.soundAudioData)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-452-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs:453:			ScreenManager.soundAudioDataAsyncLoadTemp[soundAudioDatum.Key] = soundAudioDatum.Value;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-454-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-455-		ScreenManager.LoadSoundsSlow_Async(game);
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-456-	}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-457-
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-458-	private void loadBlockAtlasManagerAsync(IList<Block> blocks)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-459-	{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-460-		try
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-461-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-462-			ResolveBlockItemStacks();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-463-			Vintagestory.API.Datastructures.OrderedDictionary<AssetLocation, UnloadableShape> shapes = game.TesselatorManager.LoadBlockShapes(blocks);
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-464-			game.Logger.VerboseDebug("BlockTextureAtlas start collecting textures (already holds " + (game.BlockAtlasManager.Count - 1) + " colormap textures)");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-465-			game.BlockAtlasManager.CollectTextures(blocks, shapes);
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-466-			if (game.disposed)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-467-			{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-468-				return;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-469-			}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-470-			WaitFor(ref game.DoneColorMaps, 2000, "colormaps", "loading all the colormaps from file: config / colormaps.json");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-471-			if (game.disposed)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-472-			{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-473-				return;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-474-			}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-475-			game.BlockAtlasManager.PopulateTextureAtlassesFromTextures();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-476-			if (!game.disposed)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-477-			{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-478-				StartSlowLoadingMusicAndSounds();
+--
+Vintagestory.Client/ScreenManager.cs-30-	public static ClientPlatformAbstract Platform;
+Vintagestory.Client/ScreenManager.cs-31-
+Vintagestory.Client/ScreenManager.cs-32-	public static FrameProfilerUtil FrameProfiler;
+Vintagestory.Client/ScreenManager.cs-33-
+Vintagestory.Client/ScreenManager.cs-34-	public static KeyModifiers KeyboardModifiers = new KeyModifiers();
+Vintagestory.Client/ScreenManager.cs-35-
+Vintagestory.Client/ScreenManager.cs-36-	private static int keysMax = 512;
+Vintagestory.Client/ScreenManager.cs-37-
+Vintagestory.Client/ScreenManager.cs-38-	public static bool[] KeyboardKeyState = new bool[keysMax];
+Vintagestory.Client/ScreenManager.cs-39-
+Vintagestory.Client/ScreenManager.cs-40-	public static bool[] MouseButtonState = new bool[(int)Enum.GetValues(typeof(EnumMouseButton)).Cast<EnumMouseButton>().Max()];
+Vintagestory.Client/ScreenManager.cs-41-
+Vintagestory.Client/ScreenManager.cs:42:	public static Dictionary<AssetLocation, AudioData> soundAudioData = new Dictionary<AssetLocation, AudioData>();
+Vintagestory.Client/ScreenManager.cs-43-
+Vintagestory.Client/ScreenManager.cs:44:	public static Dictionary<AssetLocation, AudioData> soundAudioDataAsyncLoadTemp = new Dictionary<AssetLocation, AudioData>();
+Vintagestory.Client/ScreenManager.cs-45-
+Vintagestory.Client/ScreenManager.cs-46-	public static Queue<Action> MainThreadTasks = new Queue<Action>();
+Vintagestory.Client/ScreenManager.cs-47-
+Vintagestory.Client/ScreenManager.cs-48-	public static bool debugDrawCallNextFrame = false;
+Vintagestory.Client/ScreenManager.cs-49-
+Vintagestory.Client/ScreenManager.cs-50-	public SessionManager sessionManager;
+Vintagestory.Client/ScreenManager.cs-51-
+Vintagestory.Client/ScreenManager.cs-52-	public static HotkeyManager hotkeyManager;
+Vintagestory.Client/ScreenManager.cs-53-
+Vintagestory.Client/ScreenManager.cs-54-	private Dictionary<GuiScreen, Type> CachedScreens = new Dictionary<GuiScreen, Type>();
+Vintagestory.Client/ScreenManager.cs-55-
+Vintagestory.Client/ScreenManager.cs-56-	internal GuiScreen CurrentScreen;
+Vintagestory.Client/ScreenManager.cs-57-
+Vintagestory.Client/ScreenManager.cs-58-	internal GuiScreenMainRight mainScreen;
+Vintagestory.Client/ScreenManager.cs-59-
+Vintagestory.Client/ScreenManager.cs-60-	private long lastSaveCheck;
+Vintagestory.Client/ScreenManager.cs-61-
+Vintagestory.Client/ScreenManager.cs-62-	public string loadingText;
+Vintagestory.Client/ScreenManager.cs-63-
+Vintagestory.Client/ScreenManager.cs-64-	public bool ClientIsOffline = true;
+Vintagestory.Client/ScreenManager.cs-65-
+Vintagestory.Client/ScreenManager.cs-66-	private bool cursorsLoaded;
+Vintagestory.Client/ScreenManager.cs-67-
+Vintagestory.Client/ScreenManager.cs-68-	protected EnumAuthServerResponse? validationResponse;
+Vintagestory.Client/ScreenManager.cs-69-
+--
+Vintagestory.Client/ScreenManager.cs-389-		}, "DoGameInitStage4.loadMods");
+Vintagestory.Client/ScreenManager.cs-390-	}
+Vintagestory.Client/ScreenManager.cs-391-
+Vintagestory.Client/ScreenManager.cs-392-	private void DoGameInitStage5()
+Vintagestory.Client/ScreenManager.cs-393-	{
+Vintagestory.Client/ScreenManager.cs-394-		StartMainMenu();
+Vintagestory.Client/ScreenManager.cs-395-		HandleArgs();
+Vintagestory.Client/ScreenManager.cs-396-	}
+Vintagestory.Client/ScreenManager.cs-397-
+Vintagestory.Client/ScreenManager.cs-398-	public static void CatalogSounds(Action onCompleted)
+Vintagestory.Client/ScreenManager.cs-399-	{
+Vintagestory.Client/ScreenManager.cs-400-		AsyncSoundLoadComplete = false;
+Vintagestory.Client/ScreenManager.cs:401:		soundAudioData.Clear();
+Vintagestory.Client/ScreenManager.cs-402-		new LoadSoundsThread(Platform.Logger, null, onCompleted).Process();
+Vintagestory.Client/ScreenManager.cs-403-	}
+Vintagestory.Client/ScreenManager.cs-404-
+Vintagestory.Client/ScreenManager.cs-405-	public static void LoadSoundsSlow_Async(ClientMain game)
+Vintagestory.Client/ScreenManager.cs-406-	{
+Vintagestory.Client/ScreenManager.cs-407-		Thread thread = new Thread(new LoadSoundsThread(Platform.Logger, game, null).ProcessSlow);
+Vintagestory.Client/ScreenManager.cs-408-		thread.IsBackground = true;
+Vintagestory.Client/ScreenManager.cs-409-		thread.Priority = ThreadPriority.BelowNormal;
+Vintagestory.Client/ScreenManager.cs-410-		thread.Name = "LoadSounds async";
+Vintagestory.Client/ScreenManager.cs-411-		thread.Start();
+Vintagestory.Client/ScreenManager.cs-412-	}
+Vintagestory.Client/ScreenManager.cs-413-
+Vintagestory.Client/ScreenManager.cs-414-	public static void LoadSoundsInitial()
+Vintagestory.Client/ScreenManager.cs-415-	{
+Vintagestory.Client/ScreenManager.cs-416-		List<IAsset> many = Platform.AssetManager.GetMany(AssetCategory.sounds, loadAsset: false);
+Vintagestory.Client/ScreenManager.cs-417-		Platform.Logger.VerboseDebug("Loadsounds, found " + many.Count + " sounds");
+Vintagestory.Client/ScreenManager.cs-418-		List<AudioData> list = new List<AudioData>();
+Vintagestory.Client/ScreenManager.cs-419-		foreach (IAsset item in many)
+Vintagestory.Client/ScreenManager.cs-420-		{
+Vintagestory.Client/ScreenManager.cs-421-			LoadSound(item);
+Vintagestory.Client/ScreenManager.cs-422-			if (item.Location.PathStartsWith("sounds/menubutton"))
+Vintagestory.Client/ScreenManager.cs-423-			{
+Vintagestory.Client/ScreenManager.cs-424-				list.Add(new AudioMetaData(item)
+Vintagestory.Client/ScreenManager.cs-425-				{
+Vintagestory.Client/ScreenManager.cs-426-					Loaded = 0
+--
+Vintagestory.Client/ScreenManager.cs-428-			}
+Vintagestory.Client/ScreenManager.cs-429-		}
+Vintagestory.Client/ScreenManager.cs-430-		foreach (AudioData item2 in list)
+Vintagestory.Client/ScreenManager.cs-431-		{
+Vintagestory.Client/ScreenManager.cs-432-			item2.Load();
+Vintagestory.Client/ScreenManager.cs-433-			Thread.Sleep(1);
+Vintagestory.Client/ScreenManager.cs-434-		}
+Vintagestory.Client/ScreenManager.cs-435-	}
+Vintagestory.Client/ScreenManager.cs-436-
+Vintagestory.Client/ScreenManager.cs-437-	public static void LoadSoundsSlow(ClientMain game)
+Vintagestory.Client/ScreenManager.cs-438-	{
+Vintagestory.Client/ScreenManager.cs-439-		bool extendedDebugInfo = ClientSettings.ExtendedDebugInfo;
+Vintagestory.Client/ScreenManager.cs:440:		foreach (KeyValuePair<AssetLocation, AudioData> item in soundAudioDataAsyncLoadTemp)
+Vintagestory.Client/ScreenManager.cs-441-		{
+Vintagestory.Client/ScreenManager.cs-442-			if (game.disposed)
+Vintagestory.Client/ScreenManager.cs-443-			{
+Vintagestory.Client/ScreenManager.cs-444-				return;
+Vintagestory.Client/ScreenManager.cs-445-			}
+Vintagestory.Client/ScreenManager.cs-446-			if (item.Key.BeginsWith("game", "sounds/weather/") || item.Key.BeginsWith("game", "sounds/environment") || item.Key.BeginsWith("game", "sounds/effect/tempstab") || item.Key.BeginsWith("game", "sounds/effect/rift"))
+Vintagestory.Client/ScreenManager.cs-447-			{
+Vintagestory.Client/ScreenManager.cs-448-				if (extendedDebugInfo)
+Vintagestory.Client/ScreenManager.cs-449-				{
+Vintagestory.Client/ScreenManager.cs-450-					Platform.Logger.VerboseDebug("Load sound asset " + item.Key.ToShortString());
+Vintagestory.Client/ScreenManager.cs-451-				}
+Vintagestory.Client/ScreenManager.cs-452-				item.Value.Load();
+Vintagestory.Client/ScreenManager.cs-453-				Thread.Sleep(15);
+Vintagestory.Client/ScreenManager.cs-454-				if (game.disposed)
+Vintagestory.Client/ScreenManager.cs-455-				{
+Vintagestory.Client/ScreenManager.cs-456-					return;
+Vintagestory.Client/ScreenManager.cs-457-				}
+Vintagestory.Client/ScreenManager.cs-458-			}
+Vintagestory.Client/ScreenManager.cs-459-		}
+Vintagestory.Client/ScreenManager.cs-460-		AsyncSoundLoadComplete = true;
+Vintagestory.Client/ScreenManager.cs-461-		Platform.Logger.VerboseDebug("Loaded highest priority sound assets");
+Vintagestory.Client/ScreenManager.cs-462-		if (ClientSettings.OptimizeRamMode < 2)
+Vintagestory.Client/ScreenManager.cs-463-		{
+Vintagestory.Client/ScreenManager.cs-464-			if (game.disposed)
+Vintagestory.Client/ScreenManager.cs-465-			{
+Vintagestory.Client/ScreenManager.cs-466-				return;
+Vintagestory.Client/ScreenManager.cs-467-			}
+Vintagestory.Client/ScreenManager.cs:468:			foreach (KeyValuePair<AssetLocation, AudioData> item2 in soundAudioDataAsyncLoadTemp)
+Vintagestory.Client/ScreenManager.cs-469-			{
+Vintagestory.Client/ScreenManager.cs-470-				if (extendedDebugInfo && item2.Value.Loaded == 0)
+Vintagestory.Client/ScreenManager.cs-471-				{
+Vintagestory.Client/ScreenManager.cs-472-					Platform.Logger.VerboseDebug("Load sound asset " + item2.Key);
+Vintagestory.Client/ScreenManager.cs-473-				}
+Vintagestory.Client/ScreenManager.cs-474-				item2.Value.Load();
+Vintagestory.Client/ScreenManager.cs-475-				Thread.Sleep(20);
+Vintagestory.Client/ScreenManager.cs-476-				if (game.disposed)
+Vintagestory.Client/ScreenManager.cs-477-				{
+Vintagestory.Client/ScreenManager.cs-478-					return;
+Vintagestory.Client/ScreenManager.cs-479-				}
+Vintagestory.Client/ScreenManager.cs-480-			}
+Vintagestory.Client/ScreenManager.cs-481-		}
+Vintagestory.Client/ScreenManager.cs:482:		soundAudioDataAsyncLoadTemp.Clear();
+Vintagestory.Client/ScreenManager.cs-483-	}
+Vintagestory.Client/ScreenManager.cs-484-
+Vintagestory.Client/ScreenManager.cs-485-	public static AudioData LoadMusicTrack(IAsset asset)
+Vintagestory.Client/ScreenManager.cs-486-	{
+Vintagestory.Client/ScreenManager.cs-487-		if (asset != null && !asset.IsLoaded())
+Vintagestory.Client/ScreenManager.cs-488-		{
+Vintagestory.Client/ScreenManager.cs-489-			asset.Origin.LoadAsset(asset);
+Vintagestory.Client/ScreenManager.cs-490-		}
+Vintagestory.Client/ScreenManager.cs-491-		if (asset == null || asset.Data == null)
+Vintagestory.Client/ScreenManager.cs-492-		{
+Vintagestory.Client/ScreenManager.cs-493-			return null;
+Vintagestory.Client/ScreenManager.cs-494-		}
+Vintagestory.Client/ScreenManager.cs:495:		if (!soundAudioData.TryGetValue(asset.Location, out var value))
+Vintagestory.Client/ScreenManager.cs-496-		{
+Vintagestory.Client/ScreenManager.cs:497:			soundAudioData[asset.Location] = Platform.CreateAudioData(asset);
+Vintagestory.Client/ScreenManager.cs-498-			asset.Data = null;
+Vintagestory.Client/ScreenManager.cs-499-		}
+Vintagestory.Client/ScreenManager.cs-500-		else
+Vintagestory.Client/ScreenManager.cs-501-		{
+Vintagestory.Client/ScreenManager.cs-502-			value.Load();
+Vintagestory.Client/ScreenManager.cs-503-		}
+Vintagestory.Client/ScreenManager.cs:504:		return soundAudioData[asset.Location];
+Vintagestory.Client/ScreenManager.cs-505-	}
+Vintagestory.Client/ScreenManager.cs-506-
+Vintagestory.Client/ScreenManager.cs-507-	public static AudioData LoadSound(IAsset asset)
+Vintagestory.Client/ScreenManager.cs-508-	{
+Vintagestory.Client/ScreenManager.cs-509-		if (asset == null)
+Vintagestory.Client/ScreenManager.cs-510-		{
+Vintagestory.Client/ScreenManager.cs-511-			return null;
+Vintagestory.Client/ScreenManager.cs-512-		}
+Vintagestory.Client/ScreenManager.cs:513:		return soundAudioData[asset.Location] = new AudioMetaData(asset)
+Vintagestory.Client/ScreenManager.cs-514-		{
+Vintagestory.Client/ScreenManager.cs-515-			Loaded = 0
+Vintagestory.Client/ScreenManager.cs-516-		};
+Vintagestory.Client/ScreenManager.cs-517-	}
+Vintagestory.Client/ScreenManager.cs-518-
+Vintagestory.Client/ScreenManager.cs-519-	public void loadMods()
+Vintagestory.Client/ScreenManager.cs-520-	{
+Vintagestory.Client/ScreenManager.cs-521-		List<string> list = new List<string>(ClientSettings.ModPaths);
+Vintagestory.Client/ScreenManager.cs-522-		if (ParsedArgs.AddModPath != null)
+Vintagestory.Client/ScreenManager.cs-523-		{
+Vintagestory.Client/ScreenManager.cs-524-			list.AddRange(ParsedArgs.AddModPath);
+Vintagestory.Client/ScreenManager.cs-525-		}
+Vintagestory.Client/ScreenManager.cs-526-		modloader = new ModLoader(GamePlatform.Logger, EnumAppSide.Client, list, ParsedArgs.TraceLog);
+Vintagestory.Client/ScreenManager.cs-527-		allMods.Clear();
+Vintagestory.Client/ScreenManager.cs-528-		allMods.AddRange(modloader.LoadModInfos());
+Vintagestory.Client/ScreenManager.cs-529-		verifiedMods = modloader.DisableAndVerify(new List<ModContainer>(allMods), ClientSettings.DisabledMods);
+Vintagestory.Client/ScreenManager.cs-530-		CrashReporter.LoadedMods = verifiedMods.Where((ModContainer mod) => mod.Enabled).ToList();
+Vintagestory.Client/ScreenManager.cs-531-		if (verifiedMods.FirstOrDefault((ModContainer mc) => mc.Info.ModID == "glintmod") != null)
+Vintagestory.Client/ScreenManager.cs-532-		{
+Vintagestory.Client/ScreenManager.cs-533-			GuiStyle.DialogLightBgColor = ColorUtil.Hex2Doubles("#1a3640", 0.75);
+Vintagestory.Client/ScreenManager.cs-534-			GuiStyle.DialogDefaultBgColor = ColorUtil.Hex2Doubles("#1a3640", 0.8);
+Vintagestory.Client/ScreenManager.cs-535-			GuiStyle.DialogStrongBgColor = ColorUtil.Hex2Doubles("#1a3640", 1.0);
+Vintagestory.Client/ScreenManager.cs-536-			GuiStyle.DialogBorderColor = new double[4] { 0.0, 0.0, 0.0, 0.3 };
+Vintagestory.Client/ScreenManager.cs-537-			GuiStyle.DialogHighlightColor = ColorUtil.Hex2Doubles("#6c98a8", 0.9);
+Vintagestory.Client/ScreenManager.cs-538-			GuiStyle.DialogAlternateBgColor = ColorUtil.Hex2Doubles("#a7b1b5", 0.93);
+--
+Vintagestory.Client/ScreenManager.cs-1046-	{
+Vintagestory.Client/ScreenManager.cs-1047-		return mouseY;
+Vintagestory.Client/ScreenManager.cs-1048-	}
+Vintagestory.Client/ScreenManager.cs-1049-
+Vintagestory.Client/ScreenManager.cs-1050-	public static void PlaySound(string name)
+Vintagestory.Client/ScreenManager.cs-1051-	{
+Vintagestory.Client/ScreenManager.cs-1052-		PlaySound(new AssetLocation("sounds/" + name).WithPathAppendixOnce(".ogg"));
+Vintagestory.Client/ScreenManager.cs-1053-	}
+Vintagestory.Client/ScreenManager.cs-1054-
+Vintagestory.Client/ScreenManager.cs-1055-	public static void PlaySound(AssetLocation location)
+Vintagestory.Client/ScreenManager.cs-1056-	{
+Vintagestory.Client/ScreenManager.cs-1057-		location = location.Clone().WithPathAppendixOnce(".ogg");
+Vintagestory.Client/ScreenManager.cs:1058:		soundAudioData.TryGetValue(location, out var value);
+Vintagestory.Client/ScreenManager.cs-1059-		if (value != null)
+Vintagestory.Client/ScreenManager.cs-1060-		{
+Vintagestory.Client/ScreenManager.cs-1061-			if (!value.Load())
+Vintagestory.Client/ScreenManager.cs-1062-			{
+Vintagestory.Client/ScreenManager.cs-1063-				return;
+Vintagestory.Client/ScreenManager.cs-1064-			}
+Vintagestory.Client/ScreenManager.cs-1065-			ILoadedSound sound = Platform.CreateAudio(new SoundParams(location), value);
+Vintagestory.Client/ScreenManager.cs-1066-			sound.Start();
+Vintagestory.Client/ScreenManager.cs-1067-			TyronThreadPool.QueueTask(async () =>
+Vintagestory.Client/ScreenManager.cs-1068-			{
+Vintagestory.Client/ScreenManager.cs-1069-				while (!sound.HasStopped)
+Vintagestory.Client/ScreenManager.cs-1070-				{
+Vintagestory.Client/ScreenManager.cs-1071-					await Task.Delay(100);
+Vintagestory.Client/ScreenManager.cs-1072-				}
+Vintagestory.Client/ScreenManager.cs-1073-				sound.Dispose();
+Vintagestory.Client/ScreenManager.cs-1074-			}, $"SoundWaitStop_{sound.Params.Location}");
+Vintagestory.Client/ScreenManager.cs-1075-		}
+Vintagestory.Client/ScreenManager.cs-1076-		else
+Vintagestory.Client/ScreenManager.cs-1077-		{
+Vintagestory.Client/ScreenManager.cs-1078-			Platform.Logger.Error("Could not play {0}, sound file not found", location);
+Vintagestory.Client/ScreenManager.cs-1079-		}
+Vintagestory.Client/ScreenManager.cs-1080-	}
+Vintagestory.Client/ScreenManager.cs-1081-
+Vintagestory.Client/ScreenManager.cs-1082-	public ClientPlatformAbstract getGamePlatform()
+Vintagestory.Client/ScreenManager.cs-1083-	{

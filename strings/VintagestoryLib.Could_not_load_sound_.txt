@@ -1,0 +1,38 @@
+Vintagestory.Client/LoadedSoundNative.cs-293-			case ALSourceState.Playing:
+Vintagestory.Client/LoadedSoundNative.cs-294-				AL.SourcePlay(sourceId);
+Vintagestory.Client/LoadedSoundNative.cs-295-				break;
+Vintagestory.Client/LoadedSoundNative.cs-296-			case ALSourceState.Paused:
+Vintagestory.Client/LoadedSoundNative.cs-297-				AL.SourcePause(sourceId);
+Vintagestory.Client/LoadedSoundNative.cs-298-				break;
+Vintagestory.Client/LoadedSoundNative.cs-299-			}
+Vintagestory.Client/LoadedSoundNative.cs-300-			sample.Loaded = 3;
+Vintagestory.Client/LoadedSoundNative.cs-301-			disposed = false;
+Vintagestory.Client/LoadedSoundNative.cs-302-		}
+Vintagestory.Client/LoadedSoundNative.cs-303-		catch (Exception e)
+Vintagestory.Client/LoadedSoundNative.cs-304-		{
+Vintagestory.Client/LoadedSoundNative.cs:305:			ScreenManager.Platform.Logger.Error("Could not load sound " + soundParams?.Location);
+Vintagestory.Client/LoadedSoundNative.cs-306-			ScreenManager.Platform.Logger.Error(e);
+Vintagestory.Client/LoadedSoundNative.cs-307-			disposed = true;
+Vintagestory.Client/LoadedSoundNative.cs-308-		}
+Vintagestory.Client/LoadedSoundNative.cs-309-		testError("construction");
+Vintagestory.Client/LoadedSoundNative.cs-310-		return 0;
+Vintagestory.Client/LoadedSoundNative.cs-311-	}
+Vintagestory.Client/LoadedSoundNative.cs-312-
+Vintagestory.Client/LoadedSoundNative.cs-313-	public void SetReverb(float reverbDecayTime)
+Vintagestory.Client/LoadedSoundNative.cs-314-	{
+Vintagestory.Client/LoadedSoundNative.cs-315-		Params.ReverbDecayTime = reverbDecayTime;
+Vintagestory.Client/LoadedSoundNative.cs-316-		if (AudioOpenAl.HasEffectsExtension)
+Vintagestory.Client/LoadedSoundNative.cs-317-		{
+Vintagestory.Client/LoadedSoundNative.cs-318-			if (Params.ReverbDecayTime > 0f)
+Vintagestory.Client/LoadedSoundNative.cs-319-			{
+Vintagestory.Client/LoadedSoundNative.cs-320-				ReverbEffect orCreateReverbEffect = AudioOpenAl.GetOrCreateReverbEffect(reverbDecayTime);
+Vintagestory.Client/LoadedSoundNative.cs-321-				AL.Source(sourceId, (ALSource3i)131078, orCreateReverbEffect.ReverbEffectSlot, 0, 0);
+Vintagestory.Client/LoadedSoundNative.cs-322-			}
+Vintagestory.Client/LoadedSoundNative.cs-323-			else
+Vintagestory.Client/LoadedSoundNative.cs-324-			{
+Vintagestory.Client/LoadedSoundNative.cs-325-				AL.Source(sourceId, (ALSource3i)131078, 0, 0, 0);
+Vintagestory.Client/LoadedSoundNative.cs-326-			}
+Vintagestory.Client/LoadedSoundNative.cs-327-			testError("SetReverb");
+Vintagestory.Client/LoadedSoundNative.cs-328-		}
+Vintagestory.Client/LoadedSoundNative.cs-329-	}
+Vintagestory.Client/LoadedSoundNative.cs-330-

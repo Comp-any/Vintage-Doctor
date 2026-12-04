@@ -1,0 +1,77 @@
+Vintagestory.Client.NoObf/ClientMain.cs-3397-		sparams.Pitch = pitch;
+Vintagestory.Client.NoObf/ClientMain.cs-3398-		sparams.Volume *= volume;
+Vintagestory.Client.NoObf/ClientMain.cs-3399-		ScreenManager.soundAudioData.TryGetValue(location, out var audiodata);
+Vintagestory.Client.NoObf/ClientMain.cs-3400-		if (audiodata != null)
+Vintagestory.Client.NoObf/ClientMain.cs-3401-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3402-			int num = audiodata.Load_Async(new MainThreadAction(this, () => StartPlaying(audiodata, sparams, location), "playSound"));
+Vintagestory.Client.NoObf/ClientMain.cs-3403-			if (num >= 0)
+Vintagestory.Client.NoObf/ClientMain.cs-3404-			{
+Vintagestory.Client.NoObf/ClientMain.cs-3405-				return num;
+Vintagestory.Client.NoObf/ClientMain.cs-3406-			}
+Vintagestory.Client.NoObf/ClientMain.cs-3407-			return 500;
+Vintagestory.Client.NoObf/ClientMain.cs-3408-		}
+Vintagestory.Client.NoObf/ClientMain.cs:3409:		Platform.Logger.Warning("Audio File not found: {0}", location);
+Vintagestory.Client.NoObf/ClientMain.cs-3410-		return 0;
+Vintagestory.Client.NoObf/ClientMain.cs-3411-	}
+Vintagestory.Client.NoObf/ClientMain.cs-3412-
+Vintagestory.Client.NoObf/ClientMain.cs-3413-	private int StartPlaying(AudioData audiodata, SoundParams sparams, AssetLocation location)
+Vintagestory.Client.NoObf/ClientMain.cs-3414-	{
+Vintagestory.Client.NoObf/ClientMain.cs-3415-		if (EyesInWaterDepth() > 0f)
+Vintagestory.Client.NoObf/ClientMain.cs-3416-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3417-			sparams.LowPassFilter = 0.06f;
+Vintagestory.Client.NoObf/ClientMain.cs-3418-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3419-		ILoadedSound loadedSound = Platform.CreateAudio(sparams, audiodata, this);
+Vintagestory.Client.NoObf/ClientMain.cs-3420-		if (audiodata.Loaded == 3)
+Vintagestory.Client.NoObf/ClientMain.cs-3421-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3422-			return StartPlaying(loadedSound, location);
+Vintagestory.Client.NoObf/ClientMain.cs-3423-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3424-		((AudioMetaData)audiodata).AddOnLoaded(new MainThreadAction(this, () => StartPlaying(loadedSound, location), "soundplaying"));
+Vintagestory.Client.NoObf/ClientMain.cs-3425-		return 100;
+Vintagestory.Client.NoObf/ClientMain.cs-3426-	}
+Vintagestory.Client.NoObf/ClientMain.cs-3427-
+Vintagestory.Client.NoObf/ClientMain.cs-3428-	public int StartPlaying(ILoadedSound loadedSound, AssetLocation location)
+Vintagestory.Client.NoObf/ClientMain.cs-3429-	{
+Vintagestory.Client.NoObf/ClientMain.cs-3430-		loadedSound.Start();
+Vintagestory.Client.NoObf/ClientMain.cs-3431-		if (EyesInWaterDepth() > 0f && loadedSound.Params.SoundType != EnumSoundType.Music && loadedSound.Params.SoundType != EnumSoundType.MusicGlitchunaffected)
+Vintagestory.Client.NoObf/ClientMain.cs-3432-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3433-			loadedSound.SetPitchOffset(-0.15f);
+Vintagestory.Client.NoObf/ClientMain.cs-3434-		}
+--
+Vintagestory.Client.NoObf/ClientMain.cs-3447-	public ILoadedSound? LoadSound(SoundParams sound)
+Vintagestory.Client.NoObf/ClientMain.cs-3448-	{
+Vintagestory.Client.NoObf/ClientMain.cs-3449-		if (Environment.CurrentManagedThreadId != RuntimeEnv.MainThreadId)
+Vintagestory.Client.NoObf/ClientMain.cs-3450-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3451-			throw new InvalidOperationException("Cannot call LoadSound outside the main thread, it is not thread safe");
+Vintagestory.Client.NoObf/ClientMain.cs-3452-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3453-		ArgumentNullException.ThrowIfNull(sound.Location, "sound.Location");
+Vintagestory.Client.NoObf/ClientMain.cs-3454-		sound.Location = ResolveSoundPath(sound.Location.Clone());
+Vintagestory.Client.NoObf/ClientMain.cs-3455-		sound.Location.WithPathAppendixOnce(".ogg");
+Vintagestory.Client.NoObf/ClientMain.cs-3456-		ScreenManager.soundAudioData.TryGetValue(sound.Location, out var value);
+Vintagestory.Client.NoObf/ClientMain.cs-3457-		if (value == null)
+Vintagestory.Client.NoObf/ClientMain.cs-3458-		{
+Vintagestory.Client.NoObf/ClientMain.cs:3459:			Platform.Logger.Warning("Audio File not found: {0}", sound.Location);
+Vintagestory.Client.NoObf/ClientMain.cs-3460-			return null;
+Vintagestory.Client.NoObf/ClientMain.cs-3461-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3462-		ILoadedSound loadedSound = Platform.CreateAudio(sound, value, this);
+Vintagestory.Client.NoObf/ClientMain.cs-3463-		if (EyesInWaterDepth() > 0f)
+Vintagestory.Client.NoObf/ClientMain.cs-3464-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3465-			loadedSound.SetPitchOffset(-0.2f);
+Vintagestory.Client.NoObf/ClientMain.cs-3466-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3467-		if (EyesInWaterDepth() == 0f && SystemSoundEngine.NowReverbness >= 0.25f && (loadedSound.Params.Position == null || loadedSound.Params.Position == SystemSoundEngine.Zero || SystemSoundEngine.RoomLocation.ContainsOrTouches(loadedSound.Params.Position)))
+Vintagestory.Client.NoObf/ClientMain.cs-3468-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3469-			loadedSound.SetReverb(SystemSoundEngine.NowReverbness);
+Vintagestory.Client.NoObf/ClientMain.cs-3470-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3471-		ActiveSounds.Enqueue(loadedSound);
+Vintagestory.Client.NoObf/ClientMain.cs-3472-		return loadedSound;
+Vintagestory.Client.NoObf/ClientMain.cs-3473-	}
+Vintagestory.Client.NoObf/ClientMain.cs-3474-
+Vintagestory.Client.NoObf/ClientMain.cs-3475-	public void UpdateEntityChunk(Entity entity, long newChunkIndex3d)
+Vintagestory.Client.NoObf/ClientMain.cs-3476-	{
+Vintagestory.Client.NoObf/ClientMain.cs-3477-		IWorldChunk chunk = worldmap.GetChunk(newChunkIndex3d);
+Vintagestory.Client.NoObf/ClientMain.cs-3478-		if (chunk != null)
+Vintagestory.Client.NoObf/ClientMain.cs-3479-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3480-			worldmap.GetChunk(entity.InChunkIndex3d)?.RemoveEntity(entity.EntityId);
+Vintagestory.Client.NoObf/ClientMain.cs-3481-			chunk.AddEntity(entity);
+Vintagestory.Client.NoObf/ClientMain.cs-3482-			entity.InChunkIndex3d = newChunkIndex3d;
+Vintagestory.Client.NoObf/ClientMain.cs-3483-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3484-	}

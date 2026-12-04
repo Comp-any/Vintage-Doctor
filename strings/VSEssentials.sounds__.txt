@@ -1,0 +1,1066 @@
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-16-		{
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-17-			int color = blockRaw.GetColor(capi, new BlockPos((int)x, (int)y, (int)z));
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-18-			ColorRed = (byte)((color >> 16) & 0xFF);
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-19-			ColorGreen = (byte)((color >> 8) & 0xFF);
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-20-			ColorBlue = (byte)(color & 0xFF);
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-21-		}
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-22-		else
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-23-		{
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-24-			ColorRed = 31;
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-25-			ColorGreen = 178;
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-26-			ColorBlue = 144;
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-27-		}
+Vintagestory.GameContent/EntityParticleGrasshopper.cs:28:		sound = new AssetLocation("sounds/creature/grasshopper");
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-29-	}
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-30-
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-31-	protected override bool shouldPlaySound()
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-32-	{
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-33-		if (EntityParticleInsect.rand.NextDouble() < 0.01 && capi.World.BlockAccessor.GetLightLevel(Position.AsBlockPos, EnumLightLevelType.TimeOfDaySunLight) > 7)
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-34-		{
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-35-			if (capi.World.Calendar.GetSeason(Position.AsBlockPos) != EnumSeason.Summer)
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-36-			{
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-37-				return EntityParticleInsect.rand.NextDouble() < 0.33;
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-38-			}
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-39-			return true;
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-40-		}
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-41-		return false;
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-42-	}
+Vintagestory.GameContent/EntityParticleGrasshopper.cs-43-}
+--
+Vintagestory.GameContent/EntityBlockFalling.cs-139-			stackForParticleColor = drops[0];
+Vintagestory.GameContent/EntityBlockFalling.cs-140-		}
+Vintagestory.GameContent/EntityBlockFalling.cs-141-		else
+Vintagestory.GameContent/EntityBlockFalling.cs-142-		{
+Vintagestory.GameContent/EntityBlockFalling.cs-143-			stackForParticleColor = new ItemStack(Block);
+Vintagestory.GameContent/EntityBlockFalling.cs-144-		}
+Vintagestory.GameContent/EntityBlockFalling.cs-145-		if (api.Side == EnumAppSide.Client && fallSound != null && fallingNow.Count < 100)
+Vintagestory.GameContent/EntityBlockFalling.cs-146-		{
+Vintagestory.GameContent/EntityBlockFalling.cs-147-			fallingNow.Add(EntityId);
+Vintagestory.GameContent/EntityBlockFalling.cs-148-			ICoreClientAPI coreClientAPI = api as ICoreClientAPI;
+Vintagestory.GameContent/EntityBlockFalling.cs-149-			sound = coreClientAPI.World.LoadSound(new SoundParams
+Vintagestory.GameContent/EntityBlockFalling.cs-150-			{
+Vintagestory.GameContent/EntityBlockFalling.cs:151:				Location = fallSound.WithPathPrefixOnce("sounds/").WithPathAppendixOnce(".ogg"),
+Vintagestory.GameContent/EntityBlockFalling.cs-152-				Position = new Vec3f((float)Pos.X, (float)Pos.Y, (float)Pos.Z),
+Vintagestory.GameContent/EntityBlockFalling.cs-153-				Range = 32f,
+Vintagestory.GameContent/EntityBlockFalling.cs-154-				Pitch = 0.8f + (float)coreClientAPI.World.Rand.NextDouble() * 0.3f,
+Vintagestory.GameContent/EntityBlockFalling.cs-155-				Volume = 1f,
+Vintagestory.GameContent/EntityBlockFalling.cs-156-				SoundType = EnumSoundType.Ambient
+Vintagestory.GameContent/EntityBlockFalling.cs-157-			});
+Vintagestory.GameContent/EntityBlockFalling.cs-158-			sound.Start();
+Vintagestory.GameContent/EntityBlockFalling.cs-159-			soundStartDelay = 0.05f + (float)coreClientAPI.World.Rand.NextDouble() / 3f;
+Vintagestory.GameContent/EntityBlockFalling.cs-160-		}
+Vintagestory.GameContent/EntityBlockFalling.cs-161-		canFallSideways = WatchedAttributes.GetBool("canFallSideways");
+Vintagestory.GameContent/EntityBlockFalling.cs-162-		dustIntensity = WatchedAttributes.GetFloat("dustIntensity");
+Vintagestory.GameContent/EntityBlockFalling.cs-163-		if (WatchedAttributes.HasAttribute("fallSound"))
+Vintagestory.GameContent/EntityBlockFalling.cs-164-		{
+Vintagestory.GameContent/EntityBlockFalling.cs-165-			fallSound = new AssetLocation(WatchedAttributes.GetString("fallSound"));
+Vintagestory.GameContent/EntityBlockFalling.cs-166-		}
+Vintagestory.GameContent/EntityBlockFalling.cs-167-		if (api.World.Side == EnumAppSide.Client)
+Vintagestory.GameContent/EntityBlockFalling.cs-168-		{
+Vintagestory.GameContent/EntityBlockFalling.cs-169-			particleSys = api.ModLoader.GetModSystem<FallingBlockParticlesModSystem>();
+Vintagestory.GameContent/EntityBlockFalling.cs-170-			particleSys.Register(this);
+Vintagestory.GameContent/EntityBlockFalling.cs-171-			api.ModLoader.GetModSystem<ModSystemRenderFallingBlocksFast>().fallingBlocks[EntityId] = this;
+Vintagestory.GameContent/EntityBlockFalling.cs-172-		}
+Vintagestory.GameContent/EntityBlockFalling.cs-173-		RandomizeFallingDirectionsOrder();
+Vintagestory.GameContent/EntityBlockFalling.cs-174-		if (DoRemoveBlock)
+Vintagestory.GameContent/EntityBlockFalling.cs-175-		{
+Vintagestory.GameContent/EntityBlockFalling.cs-176-			World.BlockAccessor.SetBlock(0, initialPos);
+--
+Vintagestory.GameContent/ClothManager.cs-234-				ClothSystem value = clothSystem3.Value;
+Vintagestory.GameContent/ClothManager.cs-235-				value.CollectDirtyPoints(list2);
+Vintagestory.GameContent/ClothManager.cs-236-				if (value.MaxExtension > (double)value.StretchRip)
+Vintagestory.GameContent/ClothManager.cs-237-				{
+Vintagestory.GameContent/ClothManager.cs-238-					value.secondsOverStretched += 0.1f;
+Vintagestory.GameContent/ClothManager.cs-239-					if ((double)value.secondsOverStretched > 4.0 - value.MaxExtension * 2.0)
+Vintagestory.GameContent/ClothManager.cs-240-					{
+Vintagestory.GameContent/ClothManager.cs-241-						Vec3d vec3d = value.CenterPosition;
+Vintagestory.GameContent/ClothManager.cs-242-						if (value.FirstPoint.PinnedToEntity != null)
+Vintagestory.GameContent/ClothManager.cs-243-						{
+Vintagestory.GameContent/ClothManager.cs-244-							vec3d = value.FirstPoint.PinnedToEntity.Pos.XYZ;
+Vintagestory.GameContent/ClothManager.cs-245-						}
+Vintagestory.GameContent/ClothManager.cs:246:						sapi.World.PlaySoundAt(new AssetLocation("sounds/effect/roperip"), vec3d.X, vec3d.Y, vec3d.Z);
+Vintagestory.GameContent/ClothManager.cs-247-						ClothPoint firstPoint = value.FirstPoint;
+Vintagestory.GameContent/ClothManager.cs-248-						Vec3d vec3d2 = value.LastPoint.Pos - firstPoint.Pos;
+Vintagestory.GameContent/ClothManager.cs-249-						double num = vec3d2.Length();
+Vintagestory.GameContent/ClothManager.cs-250-						for (float num2 = 0f; (double)num2 < num; num2 += 0.15f)
+Vintagestory.GameContent/ClothManager.cs-251-						{
+Vintagestory.GameContent/ClothManager.cs-252-							Vec3d vec3d3 = new Vec3d(firstPoint.Pos.X + vec3d2.X * (double)num2 / num, firstPoint.Pos.Y + vec3d2.Y * (double)num2 / num, firstPoint.Pos.Z + vec3d2.Z * (double)num2 / num);
+Vintagestory.GameContent/ClothManager.cs-253-							sapi.World.SpawnParticles(2f, ColorUtil.ColorFromRgba(60, 97, 115, 255), vec3d3, vec3d3, new Vec3f(-4f, -1f, -4f), new Vec3f(4f, 2f, 4f), 2f, 1f, 0.5f, EnumParticleModel.Cube);
+Vintagestory.GameContent/ClothManager.cs-254-						}
+Vintagestory.GameContent/ClothManager.cs-255-						if (value.FirstPoint.PinnedToEntity is IRopeRippedListener ropeRippedListener)
+Vintagestory.GameContent/ClothManager.cs-256-						{
+Vintagestory.GameContent/ClothManager.cs-257-							ropeRippedListener.OnRopeRipped(value);
+Vintagestory.GameContent/ClothManager.cs-258-						}
+Vintagestory.GameContent/ClothManager.cs-259-						if (value.LastPoint.PinnedToEntity is IRopeRippedListener ropeRippedListener2)
+Vintagestory.GameContent/ClothManager.cs-260-						{
+Vintagestory.GameContent/ClothManager.cs-261-							ropeRippedListener2.OnRopeRipped(value);
+Vintagestory.GameContent/ClothManager.cs-262-						}
+Vintagestory.GameContent/ClothManager.cs-263-						list.Add(clothSystem3.Key);
+Vintagestory.GameContent/ClothManager.cs-264-					}
+Vintagestory.GameContent/ClothManager.cs-265-				}
+Vintagestory.GameContent/ClothManager.cs-266-				else
+Vintagestory.GameContent/ClothManager.cs-267-				{
+Vintagestory.GameContent/ClothManager.cs-268-					value.secondsOverStretched = 0f;
+Vintagestory.GameContent/ClothManager.cs-269-				}
+Vintagestory.GameContent/ClothManager.cs-270-			}
+Vintagestory.GameContent/ClothManager.cs-271-			foreach (ClothPointPacket item in list2)
+--
+Vintagestory.GameContent/ClothManager.cs-385-		foreach (int clothId in clothIds)
+Vintagestory.GameContent/ClothManager.cs-386-		{
+Vintagestory.GameContent/ClothManager.cs-387-			UnregisterCloth(clothId);
+Vintagestory.GameContent/ClothManager.cs-388-		}
+Vintagestory.GameContent/ClothManager.cs-389-	}
+Vintagestory.GameContent/ClothManager.cs-390-
+Vintagestory.GameContent/ClothManager.cs-391-	private void Event_BlockTexturesLoaded()
+Vintagestory.GameContent/ClothManager.cs-392-	{
+Vintagestory.GameContent/ClothManager.cs-393-		if (stretchSound == null)
+Vintagestory.GameContent/ClothManager.cs-394-		{
+Vintagestory.GameContent/ClothManager.cs-395-			stretchSound = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/ClothManager.cs-396-			{
+Vintagestory.GameContent/ClothManager.cs:397:				Location = new AssetLocation("sounds/effect/ropestretch"),
+Vintagestory.GameContent/ClothManager.cs-398-				DisposeOnFinish = false,
+Vintagestory.GameContent/ClothManager.cs-399-				ShouldLoop = true,
+Vintagestory.GameContent/ClothManager.cs-400-				SoundType = EnumSoundType.Sound,
+Vintagestory.GameContent/ClothManager.cs-401-				Volume = 0.5f,
+Vintagestory.GameContent/ClothManager.cs-402-				ReferenceDistance = 5f
+Vintagestory.GameContent/ClothManager.cs-403-			});
+Vintagestory.GameContent/ClothManager.cs-404-		}
+Vintagestory.GameContent/ClothManager.cs-405-		prog = capi.Shader.GetProgramByName("instanced");
+Vintagestory.GameContent/ClothManager.cs-406-		Item item = capi.World.GetItem(new AssetLocation("rope"));
+Vintagestory.GameContent/ClothManager.cs-407-		Shape shape = Shape.TryGet(capi, "shapes/item/ropesection.json");
+Vintagestory.GameContent/ClothManager.cs-408-		if (item != null && shape != null)
+Vintagestory.GameContent/ClothManager.cs-409-		{
+Vintagestory.GameContent/ClothManager.cs-410-			capi.Tesselator.TesselateShape(item, shape, out var modeldata);
+Vintagestory.GameContent/ClothManager.cs-411-			updateMesh = new MeshData(initialiseArrays: false);
+Vintagestory.GameContent/ClothManager.cs-412-			updateMesh.CustomFloats = new CustomMeshDataPartFloat(202000)
+Vintagestory.GameContent/ClothManager.cs-413-			{
+Vintagestory.GameContent/ClothManager.cs-414-				Instanced = true,
+Vintagestory.GameContent/ClothManager.cs-415-				InterleaveOffsets = new int[5] { 0, 16, 32, 48, 64 },
+Vintagestory.GameContent/ClothManager.cs-416-				InterleaveSizes = new int[5] { 4, 4, 4, 4, 4 },
+Vintagestory.GameContent/ClothManager.cs-417-				InterleaveStride = 80,
+Vintagestory.GameContent/ClothManager.cs-418-				StaticDraw = false
+Vintagestory.GameContent/ClothManager.cs-419-			};
+Vintagestory.GameContent/ClothManager.cs-420-			updateMesh.CustomFloats.SetAllocationSize(202000);
+Vintagestory.GameContent/ClothManager.cs-421-			modeldata.CustomFloats = updateMesh.CustomFloats;
+Vintagestory.GameContent/ClothManager.cs-422-			ropeMeshRef = capi.Render.UploadMesh(modeldata);
+--
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-7-using Vintagestory.API.Config;
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-8-using Vintagestory.API.Datastructures;
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-9-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-10-namespace Vintagestory.GameContent;
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-11-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-12-public class CollectibleBehaviorThrowable(CollectibleObject collObj) : CollectibleBehavior(collObj)
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-13-{
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-14-	[JsonIgnore]
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-15-	protected ProjectileJsonConfig config = new ProjectileJsonConfig();
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-16-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-17-	public string ThrownProjectileCode = "";
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-18-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs:19:	public AssetLocation ThrownSound = "game:sounds/player/throw";
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-20-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-21-	public string AimAnimation = "aim";
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-22-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-23-	public string ThrowAnimation = "throw";
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-24-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-25-	public float WindupTimeSec = 0.35f;
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-26-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-27-	public float ProjectileSpeed = 0.5f;
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-28-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-29-	public float Accuracy = 0.75f;
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-30-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-31-	public bool RandomThrowYaw;
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-32-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-33-	public float HorizontalOffset = 0.4f;
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-34-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-35-	public float VerticalOffset = 0.1f;
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-36-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-37-	public float ForwardOffset = -0.21f;
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-38-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-39-	public float ParallaxDistance = 20f;
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-40-
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-41-	public override void Initialize(JsonObject properties)
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-42-	{
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-43-		base.Initialize(properties);
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-44-		if (properties.Exists)
+--
+Vintagestory.GameContent/EntityBehaviorGait.cs-161-		{
+Vintagestory.GameContent/EntityBehaviorGait.cs-162-			return;
+Vintagestory.GameContent/EntityBehaviorGait.cs-163-		}
+Vintagestory.GameContent/EntityBehaviorGait.cs-164-		if (entity.Api is ICoreClientAPI coreClientAPI && CurrentGait.Sound != prevGait?.Sound)
+Vintagestory.GameContent/EntityBehaviorGait.cs-165-		{
+Vintagestory.GameContent/EntityBehaviorGait.cs-166-			gaitSound?.Stop();
+Vintagestory.GameContent/EntityBehaviorGait.cs-167-			gaitSound?.Dispose();
+Vintagestory.GameContent/EntityBehaviorGait.cs-168-			gaitSound = null;
+Vintagestory.GameContent/EntityBehaviorGait.cs-169-			if (CurrentGait.Sound != null)
+Vintagestory.GameContent/EntityBehaviorGait.cs-170-			{
+Vintagestory.GameContent/EntityBehaviorGait.cs-171-				gaitSound = coreClientAPI.World.LoadSound(new SoundParams
+Vintagestory.GameContent/EntityBehaviorGait.cs-172-				{
+Vintagestory.GameContent/EntityBehaviorGait.cs:173:					Location = CurrentGait.Sound.Clone().WithPathPrefix("sounds/"),
+Vintagestory.GameContent/EntityBehaviorGait.cs-174-					DisposeOnFinish = false,
+Vintagestory.GameContent/EntityBehaviorGait.cs-175-					Position = entity.Pos.XYZ.ToVec3f(),
+Vintagestory.GameContent/EntityBehaviorGait.cs-176-					ShouldLoop = true
+Vintagestory.GameContent/EntityBehaviorGait.cs-177-				});
+Vintagestory.GameContent/EntityBehaviorGait.cs-178-			}
+Vintagestory.GameContent/EntityBehaviorGait.cs-179-			gaitSound?.Start();
+Vintagestory.GameContent/EntityBehaviorGait.cs-180-		}
+Vintagestory.GameContent/EntityBehaviorGait.cs-181-		if (CurrentGait.Animation != prevGait?.Animation)
+Vintagestory.GameContent/EntityBehaviorGait.cs-182-		{
+Vintagestory.GameContent/EntityBehaviorGait.cs-183-			if (prevGait != null && prevGait.Animation != null && prevGait.Animation != "jump")
+Vintagestory.GameContent/EntityBehaviorGait.cs-184-			{
+Vintagestory.GameContent/EntityBehaviorGait.cs-185-				eagent.AnimManager.StopAnimation(prevGait.Animation);
+Vintagestory.GameContent/EntityBehaviorGait.cs-186-			}
+Vintagestory.GameContent/EntityBehaviorGait.cs-187-			if (CurrentGait.Animation != null)
+Vintagestory.GameContent/EntityBehaviorGait.cs-188-			{
+Vintagestory.GameContent/EntityBehaviorGait.cs-189-				eagent.AnimManager.StartAnimation(CurrentGait);
+Vintagestory.GameContent/EntityBehaviorGait.cs-190-				eagent.AnimManager.AnimationsDirty = true;
+Vintagestory.GameContent/EntityBehaviorGait.cs-191-			}
+Vintagestory.GameContent/EntityBehaviorGait.cs-192-		}
+Vintagestory.GameContent/EntityBehaviorGait.cs-193-		if (CurrentGait.MoveSpeed == 0f)
+Vintagestory.GameContent/EntityBehaviorGait.cs-194-		{
+Vintagestory.GameContent/EntityBehaviorGait.cs-195-			eagent.Controls.StopAllMovement();
+Vintagestory.GameContent/EntityBehaviorGait.cs-196-			if (currentTurnAnimation != null)
+Vintagestory.GameContent/EntityBehaviorGait.cs-197-			{
+Vintagestory.GameContent/EntityBehaviorGait.cs-198-				eagent.StopAnimation(currentTurnAnimation);
+--
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-11-
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-12-	protected AssetLocation strikeSound;
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-13-
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-14-	public EnumHandInteract strikeSoundHandInteract = EnumHandInteract.HeldItemAttack;
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-15-
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-16-	private bool onlyOnEntity;
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-17-
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-18-	public event OnBeginHitEntityDelegate OnBeginHitEntity;
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-19-
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-20-	public override void Initialize(JsonObject properties)
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-21-	{
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-22-		base.Initialize(properties);
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs:23:		strikeSound = AssetLocation.Create(properties["strikeSound"].AsString("sounds/player/strike"), collObj.Code.Domain);
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-24-		onlyOnEntity = properties["onlyOnEntity"].AsBool();
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-25-	}
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-26-
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-27-	public static float getHitDamageAtFrame(EntityAgent byEntity, string animCode)
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-28-	{
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-29-		if (byEntity.Properties.Client.AnimationsByMetaCode.TryGetValue(animCode, out var value))
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-30-		{
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-31-			JsonObject attributes = value.Attributes;
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-32-			if (attributes != null && attributes["damageAtFrame"].Exists)
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-33-			{
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-34-				return value.Attributes["damageAtFrame"].AsFloat(-1f) / value.AnimationSpeed;
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-35-			}
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-36-		}
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-37-		return -1f;
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-38-	}
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-39-
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-40-	public static float getSoundAtFrame(EntityAgent byEntity, string animCode)
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-41-	{
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-42-		if (byEntity.Properties.Client.AnimationsByMetaCode.TryGetValue(animCode, out var value))
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-43-		{
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-44-			JsonObject attributes = value.Attributes;
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-45-			if (attributes != null && attributes["soundAtFrame"].Exists)
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-46-			{
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-47-				return value.Attributes["soundAtFrame"].AsFloat(-1f) / value.AnimationSpeed;
+Vintagestory.GameContent/CollectibleBehaviorAnimationAuthoritative.cs-48-			}
+--
+Vintagestory.GameContent/LightningFlash.cs-58-		genPoints(weatherSys);
+Vintagestory.GameContent/LightningFlash.cs-59-		genMesh(points);
+Vintagestory.GameContent/LightningFlash.cs-60-		float num = 50f;
+Vintagestory.GameContent/LightningFlash.cs-61-		pointLights[0] = new LightiningPointLight(new Vec3f(num, num, num), points[0].AddCopy(origin));
+Vintagestory.GameContent/LightningFlash.cs-62-		pointLights[1] = new LightiningPointLight(new Vec3f(num, num, num), points[points.Count - 1].AddCopy(origin));
+Vintagestory.GameContent/LightningFlash.cs-63-		capi.Render.AddPointLight(pointLights[0]);
+Vintagestory.GameContent/LightningFlash.cs-64-		capi.Render.AddPointLight(pointLights[1]);
+Vintagestory.GameContent/LightningFlash.cs-65-		Vec3d vec3d = points[points.Count - 1];
+Vintagestory.GameContent/LightningFlash.cs-66-		Vec3d pos = origin + vec3d;
+Vintagestory.GameContent/LightningFlash.cs-67-		float num2 = (float)capi.World.Player.Entity.Pos.DistanceTo(pos);
+Vintagestory.GameContent/LightningFlash.cs-68-		if (num2 < 150f)
+Vintagestory.GameContent/LightningFlash.cs-69-		{
+Vintagestory.GameContent/LightningFlash.cs:70:			AssetLocation location = new AssetLocation("sounds/weather/lightning-verynear.ogg");
+Vintagestory.GameContent/LightningFlash.cs-71-			capi.World.PlaySoundAt(location, 0.0, 0.0, 0.0, null, EnumSoundType.Weather, 1f, 32f, 1f - num2 / 180f);
+Vintagestory.GameContent/LightningFlash.cs-72-		}
+Vintagestory.GameContent/LightningFlash.cs-73-		else if (num2 < 200f)
+Vintagestory.GameContent/LightningFlash.cs-74-		{
+Vintagestory.GameContent/LightningFlash.cs:75:			AssetLocation location2 = new AssetLocation("sounds/weather/lightning-near.ogg");
+Vintagestory.GameContent/LightningFlash.cs-76-			capi.World.PlaySoundAt(location2, 0.0, 0.0, 0.0, null, EnumSoundType.Weather, 1f, 32f, 1f - num2 / 250f);
+Vintagestory.GameContent/LightningFlash.cs-77-		}
+Vintagestory.GameContent/LightningFlash.cs-78-		else if (num2 < 320f)
+Vintagestory.GameContent/LightningFlash.cs-79-		{
+Vintagestory.GameContent/LightningFlash.cs:80:			AssetLocation location3 = new AssetLocation("sounds/weather/lightning-distant.ogg");
+Vintagestory.GameContent/LightningFlash.cs-81-			capi.World.PlaySoundAt(location3, 0.0, 0.0, 0.0, null, EnumSoundType.Weather, 1f, 32f, 1f - num2 / 500f);
+Vintagestory.GameContent/LightningFlash.cs-82-		}
+Vintagestory.GameContent/LightningFlash.cs-83-	}
+Vintagestory.GameContent/LightningFlash.cs-84-
+Vintagestory.GameContent/LightningFlash.cs-85-	protected void genPoints(WeatherSystemBase weatherSys)
+Vintagestory.GameContent/LightningFlash.cs-86-	{
+Vintagestory.GameContent/LightningFlash.cs-87-		Vec3d vec3d = new Vec3d();
+Vintagestory.GameContent/LightningFlash.cs-88-		points = new List<Vec3d>();
+Vintagestory.GameContent/LightningFlash.cs-89-		vec3d.Y = 0.0;
+Vintagestory.GameContent/LightningFlash.cs-90-		float num = (float)((double)(weatherSys.CloudLevelRel * (float)capi.World.BlockAccessor.MapSizeY + 2f) - origin.Y);
+Vintagestory.GameContent/LightningFlash.cs-91-		while (vec3d.Y < (double)num)
+Vintagestory.GameContent/LightningFlash.cs-92-		{
+Vintagestory.GameContent/LightningFlash.cs-93-			points.Add(vec3d.Clone());
+Vintagestory.GameContent/LightningFlash.cs-94-			vec3d.Y += rand.NextDouble();
+Vintagestory.GameContent/LightningFlash.cs-95-			vec3d.X += rand.NextDouble() * 2.0 - 1.0;
+Vintagestory.GameContent/LightningFlash.cs-96-			vec3d.Z += rand.NextDouble() * 2.0 - 1.0;
+Vintagestory.GameContent/LightningFlash.cs-97-		}
+Vintagestory.GameContent/LightningFlash.cs-98-		if (points.Count == 0)
+Vintagestory.GameContent/LightningFlash.cs-99-		{
+Vintagestory.GameContent/LightningFlash.cs-100-			points.Add(vec3d.Clone());
+Vintagestory.GameContent/LightningFlash.cs-101-		}
+Vintagestory.GameContent/LightningFlash.cs-102-		points.Reverse();
+Vintagestory.GameContent/LightningFlash.cs-103-	}
+Vintagestory.GameContent/LightningFlash.cs-104-
+Vintagestory.GameContent/LightningFlash.cs-105-	protected void genMesh(List<Vec3d> points)
+--
+Vintagestory.GameContent/LightningFlash.cs-187-		if (num2 > 0)
+Vintagestory.GameContent/LightningFlash.cs-188-		{
+Vintagestory.GameContent/LightningFlash.cs-189-			capi.Render.RenderMeshInstanced(quadRef, num2);
+Vintagestory.GameContent/LightningFlash.cs-190-		}
+Vintagestory.GameContent/LightningFlash.cs-191-		if (num >= 0.9 && !soundPlayed)
+Vintagestory.GameContent/LightningFlash.cs-192-		{
+Vintagestory.GameContent/LightningFlash.cs-193-			soundPlayed = true;
+Vintagestory.GameContent/LightningFlash.cs-194-			Vec3d vec3d = points[points.Count - 1];
+Vintagestory.GameContent/LightningFlash.cs-195-			Vec3d vec3d2 = origin + vec3d;
+Vintagestory.GameContent/LightningFlash.cs-196-			float num3 = (float)player.Entity.Pos.DistanceTo(vec3d2);
+Vintagestory.GameContent/LightningFlash.cs-197-			if (num3 < 150f)
+Vintagestory.GameContent/LightningFlash.cs-198-			{
+Vintagestory.GameContent/LightningFlash.cs:199:				AssetLocation location = new AssetLocation("sounds/weather/lightning-nodistance.ogg");
+Vintagestory.GameContent/LightningFlash.cs-200-				capi.World.PlaySoundAt(location, 0.0, 0.0, 0.0, null, EnumSoundType.Weather, 1f, 32f, Math.Max(0.1f, 1f - num3 / 70f));
+Vintagestory.GameContent/LightningFlash.cs-201-			}
+Vintagestory.GameContent/LightningFlash.cs-202-			if (num3 < 500f)
+Vintagestory.GameContent/LightningFlash.cs-203-			{
+Vintagestory.GameContent/LightningFlash.cs-204-				WeatherSimulationLightning simLightning = (weatherSys as WeatherSystemClient).simLightning;
+Vintagestory.GameContent/LightningFlash.cs-205-				float num4 = GameMath.Clamp(1.02f - num3 / 1000f, 0f, 1f);
+Vintagestory.GameContent/LightningFlash.cs-206-				simLightning.CreateSceneFlash(0.3f + (float)rand.NextDouble() * 0.17f, (1.5f + (float)rand.NextDouble() * 0.4f) * num4);
+Vintagestory.GameContent/LightningFlash.cs-207-				int num5 = Math.Max(0, (int)num3 - 5) * 3;
+Vintagestory.GameContent/LightningFlash.cs-208-				int num6 = ColorUtil.ToRgba(255, 255, 255, 255);
+Vintagestory.GameContent/LightningFlash.cs-209-				SimpleParticleProperties simpleParticleProperties = new SimpleParticleProperties(250 - num5, 300 - num5, num6, vec3d2.AddCopy(-0.5f, 0f, -0.5f), vec3d2.AddCopy(0.5f, 1f, 0.5f), new Vec3f(-5f, 0f, -5f), new Vec3f(5f, 10f, 5f), 3f, 0.3f, 0.4f, 2f);
+Vintagestory.GameContent/LightningFlash.cs-210-				simpleParticleProperties.VertexFlags = 255;
+Vintagestory.GameContent/LightningFlash.cs-211-				simpleParticleProperties.LightEmission = int.MaxValue;
+Vintagestory.GameContent/LightningFlash.cs-212-				simpleParticleProperties.ShouldDieInLiquid = true;
+Vintagestory.GameContent/LightningFlash.cs-213-				simpleParticleProperties.SizeEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEARREDUCE, 1f);
+Vintagestory.GameContent/LightningFlash.cs-214-				capi.World.SpawnParticles(simpleParticleProperties);
+Vintagestory.GameContent/LightningFlash.cs-215-				simpleParticleProperties.ParticleModel = EnumParticleModel.Quad;
+Vintagestory.GameContent/LightningFlash.cs-216-				simpleParticleProperties.MinSize /= 2f;
+Vintagestory.GameContent/LightningFlash.cs-217-				simpleParticleProperties.MaxSize /= 2f;
+Vintagestory.GameContent/LightningFlash.cs-218-				capi.World.SpawnParticles(simpleParticleProperties);
+Vintagestory.GameContent/LightningFlash.cs-219-			}
+Vintagestory.GameContent/LightningFlash.cs-220-		}
+Vintagestory.GameContent/LightningFlash.cs-221-		flashAccum += dt;
+Vintagestory.GameContent/LightningFlash.cs-222-		if (flashAccum > rndVal)
+Vintagestory.GameContent/LightningFlash.cs-223-		{
+Vintagestory.GameContent/LightningFlash.cs-224-			rndVal = (float)rand.NextDouble() / 10f;
+--
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-63-		float num = temperature - targetTemperature;
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-64-		if (num > 90f)
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-65-		{
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-66-			double num2 = 0.0;
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-67-			Entity.SplashParticleProps.BasePos.Set(pos.X - num2 / 2.0, pos.Y - 0.75, pos.Z - num2 / 2.0);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-68-			Entity.SplashParticleProps.AddVelocity.Set(0f, 0f, 0f);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-69-			Entity.SplashParticleProps.QuantityMul = 0.1f;
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-70-			world.SpawnParticles(Entity.SplashParticleProps);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-71-		}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-72-		long num3 = slot.Itemstack.TempAttributes.GetLong("lastPlayedSizzlesTotalMs", -99999L);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-73-		if (playSizzle && num > 200f && world.Side == EnumAppSide.Client && world.ElapsedMilliseconds - num3 > 10000)
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-74-		{
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs:75:			world.PlaySoundAt(new AssetLocation("sounds/sizzle"), pos.X, pos.Y, pos.Z);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-76-			slot.Itemstack.TempAttributes.SetLong("lastPlayedSizzlesTotalMs", world.ElapsedMilliseconds);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-77-		}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-78-		return true;
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-79-	}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-80-
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-81-	public CollectibleBehaviorQuenchable(CollectibleObject collObj)
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-82-		: base(collObj)
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-83-	{
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-84-	}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-85-
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-86-	public override void OnLoaded(ICoreAPI api)
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-87-	{
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-88-		MetalWorldProperties metalWorldProperties = api.Assets.Get("worldproperties/block/metal.json").ToObject<MetalWorldProperties>();
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-89-		string metalCode = collObj.Variant[metalGroupCode];
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-90-		if (metalCode == null)
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-91-		{
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-92-			api.Logger.Warning("Collectible {0} has quenchable property, but cannot get metal code from metal group code \"{1}\"", collObj.Code, metalGroupCode);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-93-			return;
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-94-		}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-95-		metalProps = metalWorldProperties.Variants.FirstOrDefault((MetalPropertyVariant p) => p.Code.ToShortString().Equals(metalCode));
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-96-		if (metalProps == null)
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-97-		{
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-98-			api.Logger.Warning("Collectible {0} has quenchable property, but cannot find metal {1} in metal.json world properties file.", collObj.Code, metalCode);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-99-		}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-100-	}
+--
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-218-			return;
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-219-		}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-220-		string state = GetState(slot.Itemstack);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-221-		if ((state == "quench" || state == "overheat") && temperature < collObj.GetTemperature(world, slot.Itemstack) - 2f)
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-222-		{
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-223-			float shatterChance = GetShatterChance(world, slot.Itemstack);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-224-			if (!slot.Itemstack.TempAttributes.HasAttribute("willbreak"))
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-225-			{
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-226-				slot.Itemstack.TempAttributes.SetBool("willbreak", world.Rand.NextDouble() < (double)shatterChance);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-227-			}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-228-			if (slot.Itemstack.TempAttributes.GetBool("willbreak") && (temperature <= (float)metalProps.settledTemperature || world.Rand.NextDouble() < 0.05))
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-229-			{
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs:230:				world.PlaySoundAt(new AssetLocation("sounds/effect/toolbreak"), pos.X, pos.Y, pos.Z, null, randomizePitch: false, 16f);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-231-				world.SpawnCubeParticles(pos, slot.Itemstack, 0.25f, 30);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-232-				slot.Itemstack = null;
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-233-				slot.MarkDirty();
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-234-			}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-235-		}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-236-	}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-237-
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-238-	private void trySettleWorkItem(IWorldAccessor world, ItemStack itemstack, float temperature, string currentState)
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-239-	{
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-240-		if (!(currentState == "settled") && temperature <= (float)metalProps.settledTemperature)
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-241-		{
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-242-			if (currentState == "quench" && world.Calendar.ElapsedHours - itemstack.Attributes.GetDouble("lastinquenchrangetotalhours", -999.0) < 0.25)
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-243-			{
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-244-				applyQuenchedStats(world, itemstack);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-245-			}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-246-			if (currentState == "temper" && world.Calendar.ElapsedHours - itemstack.Attributes.GetDouble("lastintemperrangetotalhours", -999.0) > 1.0)
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-247-			{
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-248-				applyTemperedStats(world, itemstack);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-249-			}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-250-			SetState(world, itemstack, "settled");
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-251-			itemstack.TempAttributes.RemoveAttribute("willbreak");
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-252-		}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-253-	}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-254-
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-255-	private void applyTemperedStats(IWorldAccessor world, ItemStack itemstack)
+--
+Vintagestory.GameContent/EntityParticleCicada.cs-11-
+Vintagestory.GameContent/EntityParticleCicada.cs-12-	protected override float soundRange => 24f;
+Vintagestory.GameContent/EntityParticleCicada.cs-13-
+Vintagestory.GameContent/EntityParticleCicada.cs-14-	protected override float despawnDistanceSq => 576f;
+Vintagestory.GameContent/EntityParticleCicada.cs-15-
+Vintagestory.GameContent/EntityParticleCicada.cs-16-	public EntityParticleCicada(ICoreClientAPI capi, double x, double y, double z)
+Vintagestory.GameContent/EntityParticleCicada.cs-17-		: base(capi, x, y, z)
+Vintagestory.GameContent/EntityParticleCicada.cs-18-	{
+Vintagestory.GameContent/EntityParticleCicada.cs-19-		ColorRed = 42;
+Vintagestory.GameContent/EntityParticleCicada.cs-20-		ColorGreen = 72;
+Vintagestory.GameContent/EntityParticleCicada.cs-21-		ColorBlue = 96;
+Vintagestory.GameContent/EntityParticleCicada.cs-22-		jumpHeight = 0f;
+Vintagestory.GameContent/EntityParticleCicada.cs:23:		sound = new AssetLocation("sounds/creature/cicada");
+Vintagestory.GameContent/EntityParticleCicada.cs-24-		doubleJump = false;
+Vintagestory.GameContent/EntityParticleCicada.cs-25-		soundCoolDown = 12f + (float)EntityParticleInsect.rand.NextDouble() * 3f;
+Vintagestory.GameContent/EntityParticleCicada.cs-26-		pitch = (float)capi.World.Rand.NextDouble() * 0.2f + 0.85f;
+Vintagestory.GameContent/EntityParticleCicada.cs-27-		Size = 1f;
+Vintagestory.GameContent/EntityParticleCicada.cs-28-		GravityStrength = 0f;
+Vintagestory.GameContent/EntityParticleCicada.cs-29-	}
+Vintagestory.GameContent/EntityParticleCicada.cs-30-
+Vintagestory.GameContent/EntityParticleCicada.cs-31-	protected override float RandomPitch()
+Vintagestory.GameContent/EntityParticleCicada.cs-32-	{
+Vintagestory.GameContent/EntityParticleCicada.cs-33-		return pitch;
+Vintagestory.GameContent/EntityParticleCicada.cs-34-	}
+Vintagestory.GameContent/EntityParticleCicada.cs-35-}
+--
+Vintagestory.GameContent/AiTaskUseInventory.cs-23-
+Vintagestory.GameContent/AiTaskUseInventory.cs-24-	protected bool isEdible;
+Vintagestory.GameContent/AiTaskUseInventory.cs-25-
+Vintagestory.GameContent/AiTaskUseInventory.cs-26-	public AiTaskUseInventory(EntityAgent entity, JsonObject taskConfig, JsonObject aiConfig)
+Vintagestory.GameContent/AiTaskUseInventory.cs-27-		: base(entity, taskConfig, aiConfig)
+Vintagestory.GameContent/AiTaskUseInventory.cs-28-	{
+Vintagestory.GameContent/AiTaskUseInventory.cs-29-		JsonObject jsonObject = taskConfig["useSound"];
+Vintagestory.GameContent/AiTaskUseInventory.cs-30-		if (jsonObject.Exists)
+Vintagestory.GameContent/AiTaskUseInventory.cs-31-		{
+Vintagestory.GameContent/AiTaskUseInventory.cs-32-			string text = jsonObject.AsString();
+Vintagestory.GameContent/AiTaskUseInventory.cs-33-			if (text != null)
+Vintagestory.GameContent/AiTaskUseInventory.cs-34-			{
+Vintagestory.GameContent/AiTaskUseInventory.cs:35:				useSound = new AssetLocation(text).WithPathPrefix("sounds/");
+Vintagestory.GameContent/AiTaskUseInventory.cs-36-			}
+Vintagestory.GameContent/AiTaskUseInventory.cs-37-		}
+Vintagestory.GameContent/AiTaskUseInventory.cs-38-		useTime = taskConfig["useTime"].AsFloat(1.5f);
+Vintagestory.GameContent/AiTaskUseInventory.cs-39-		EnumFoodCategory[] array = taskConfig["eatItemCategories"].AsArray(Array.Empty<EnumFoodCategory>());
+Vintagestory.GameContent/AiTaskUseInventory.cs-40-		foreach (EnumFoodCategory item in array)
+Vintagestory.GameContent/AiTaskUseInventory.cs-41-		{
+Vintagestory.GameContent/AiTaskUseInventory.cs-42-			eatItemCategories.Add(item);
+Vintagestory.GameContent/AiTaskUseInventory.cs-43-		}
+Vintagestory.GameContent/AiTaskUseInventory.cs-44-		AssetLocation[] array2 = taskConfig["eatItemCodes"].AsArray(Array.Empty<AssetLocation>());
+Vintagestory.GameContent/AiTaskUseInventory.cs-45-		foreach (AssetLocation item2 in array2)
+Vintagestory.GameContent/AiTaskUseInventory.cs-46-		{
+Vintagestory.GameContent/AiTaskUseInventory.cs-47-			eatItemCodes.Add(item2);
+Vintagestory.GameContent/AiTaskUseInventory.cs-48-		}
+Vintagestory.GameContent/AiTaskUseInventory.cs-49-	}
+Vintagestory.GameContent/AiTaskUseInventory.cs-50-
+Vintagestory.GameContent/AiTaskUseInventory.cs-51-	protected override void SetDefaultValues()
+Vintagestory.GameContent/AiTaskUseInventory.cs-52-	{
+Vintagestory.GameContent/AiTaskUseInventory.cs-53-		base.SetDefaultValues();
+Vintagestory.GameContent/AiTaskUseInventory.cs-54-		ExecutionChance = 0.995;
+Vintagestory.GameContent/AiTaskUseInventory.cs-55-	}
+Vintagestory.GameContent/AiTaskUseInventory.cs-56-
+Vintagestory.GameContent/AiTaskUseInventory.cs-57-	public override bool ShouldExecute()
+Vintagestory.GameContent/AiTaskUseInventory.cs-58-	{
+Vintagestory.GameContent/AiTaskUseInventory.cs-59-		if (entity.World.Rand.NextDouble() > ExecutionChance)
+Vintagestory.GameContent/AiTaskUseInventory.cs-60-		{
+--
+Vintagestory.GameContent/EntityThrownItem.cs-100-					SourceEntity = this,
+Vintagestory.GameContent/EntityThrownItem.cs-101-					CauseEntity = FiredBy,
+Vintagestory.GameContent/EntityThrownItem.cs-102-					Type = DamageType,
+Vintagestory.GameContent/EntityThrownItem.cs-103-					DamageTier = DamageTier,
+Vintagestory.GameContent/EntityThrownItem.cs-104-					IgnoreInvFrames = IgnoreInvFrames,
+Vintagestory.GameContent/EntityThrownItem.cs-105-					YDirKnockbackDiv = 3f
+Vintagestory.GameContent/EntityThrownItem.cs-106-				};
+Vintagestory.GameContent/EntityThrownItem.cs-107-				bool flag = false;
+Vintagestory.GameContent/EntityThrownItem.cs-108-				if (nearestEntity.ShouldReceiveDamage(damageSource, Damage))
+Vintagestory.GameContent/EntityThrownItem.cs-109-				{
+Vintagestory.GameContent/EntityThrownItem.cs-110-					flag = nearestEntity.ReceiveDamage(damageSource, Damage);
+Vintagestory.GameContent/EntityThrownItem.cs-111-				}
+Vintagestory.GameContent/EntityThrownItem.cs:112:				World.PlaySoundAt(new AssetLocation("sounds/thud"), this, null, randomizePitch: false);
+Vintagestory.GameContent/EntityThrownItem.cs-113-				World.SpawnCubeParticles(nearestEntity.Pos.XYZ.OffsetCopy(0.0, 0.2, 0.0), ProjectileStack, 0.2f, ImpactParticleCount, ImpactParticleSize);
+Vintagestory.GameContent/EntityThrownItem.cs-114-				if ((FiredBy is EntityPlayer) & flag)
+Vintagestory.GameContent/EntityThrownItem.cs-115-				{
+Vintagestory.GameContent/EntityThrownItem.cs:116:					World.PlaySoundFor(new AssetLocation("sounds/player/projectilehit"), (FiredBy as EntityPlayer).Player, randomizePitch: false, 24f);
+Vintagestory.GameContent/EntityThrownItem.cs-117-				}
+Vintagestory.GameContent/EntityThrownItem.cs-118-				if (World.Rand.NextDouble() > (double)DropOnImpactChance)
+Vintagestory.GameContent/EntityThrownItem.cs-119-				{
+Vintagestory.GameContent/EntityThrownItem.cs-120-					Die();
+Vintagestory.GameContent/EntityThrownItem.cs-121-				}
+Vintagestory.GameContent/EntityThrownItem.cs-122-				return;
+Vintagestory.GameContent/EntityThrownItem.cs-123-			}
+Vintagestory.GameContent/EntityThrownItem.cs-124-		}
+Vintagestory.GameContent/EntityThrownItem.cs-125-		beforeCollided = false;
+Vintagestory.GameContent/EntityThrownItem.cs-126-		motionBeforeCollide.Set(pos.Motion.X, pos.Motion.Y, pos.Motion.Z);
+Vintagestory.GameContent/EntityThrownItem.cs-127-	}
+Vintagestory.GameContent/EntityThrownItem.cs-128-
+Vintagestory.GameContent/EntityThrownItem.cs-129-	public override void OnCollided()
+Vintagestory.GameContent/EntityThrownItem.cs-130-	{
+Vintagestory.GameContent/EntityThrownItem.cs-131-		EntityPos pos = Pos;
+Vintagestory.GameContent/EntityThrownItem.cs-132-		double num = pos.Motion.Length();
+Vintagestory.GameContent/EntityThrownItem.cs-133-		if (num == 0.0)
+Vintagestory.GameContent/EntityThrownItem.cs-134-		{
+Vintagestory.GameContent/EntityThrownItem.cs-135-			return;
+Vintagestory.GameContent/EntityThrownItem.cs-136-		}
+Vintagestory.GameContent/EntityThrownItem.cs-137-		if (!beforeCollided && World is IServerWorldAccessor)
+Vintagestory.GameContent/EntityThrownItem.cs-138-		{
+Vintagestory.GameContent/EntityThrownItem.cs-139-			double num2 = motionBeforeCollide.Length();
+Vintagestory.GameContent/EntityThrownItem.cs-140-			if (num2 == 0.0)
+Vintagestory.GameContent/EntityThrownItem.cs-141-			{
+--
+Vintagestory.GameContent/EntityThrownItem.cs-167-				{
+Vintagestory.GameContent/EntityThrownItem.cs-168-					pos.Motion.X = 0.0;
+Vintagestory.GameContent/EntityThrownItem.cs-169-					pos.Motion.Z = 0.0;
+Vintagestory.GameContent/EntityThrownItem.cs-170-					flag = true;
+Vintagestory.GameContent/EntityThrownItem.cs-171-				}
+Vintagestory.GameContent/EntityThrownItem.cs-172-				if (flag && num3 > 0.1f && World.Rand.NextDouble() > (double)(1f - VerticalImpactBreakChance))
+Vintagestory.GameContent/EntityThrownItem.cs-173-				{
+Vintagestory.GameContent/EntityThrownItem.cs-174-					Die();
+Vintagestory.GameContent/EntityThrownItem.cs-175-				}
+Vintagestory.GameContent/EntityThrownItem.cs-176-			}
+Vintagestory.GameContent/EntityThrownItem.cs-177-			if (num3 > 0f)
+Vintagestory.GameContent/EntityThrownItem.cs-178-			{
+Vintagestory.GameContent/EntityThrownItem.cs:179:				World.PlaySoundAt(new AssetLocation("sounds/thud"), this, null, randomizePitch: false, 32f, num3);
+Vintagestory.GameContent/EntityThrownItem.cs-180-			}
+Vintagestory.GameContent/EntityThrownItem.cs-181-			WatchedAttributes.MarkAllDirty();
+Vintagestory.GameContent/EntityThrownItem.cs-182-		}
+Vintagestory.GameContent/EntityThrownItem.cs-183-		beforeCollided = true;
+Vintagestory.GameContent/EntityThrownItem.cs-184-	}
+Vintagestory.GameContent/EntityThrownItem.cs-185-
+Vintagestory.GameContent/EntityThrownItem.cs-186-	public override void Die(EnumDespawnReason reason = EnumDespawnReason.Death, DamageSource damageSourceForDeath = null)
+Vintagestory.GameContent/EntityThrownItem.cs-187-	{
+Vintagestory.GameContent/EntityThrownItem.cs-188-		if (reason == EnumDespawnReason.Death && World.Side == EnumAppSide.Server)
+Vintagestory.GameContent/EntityThrownItem.cs-189-		{
+Vintagestory.GameContent/EntityThrownItem.cs-190-			ProjectileStack.ResolveBlockOrItem(World);
+Vintagestory.GameContent/EntityThrownItem.cs-191-			World.SpawnCubeParticles(Pos.XYZ.OffsetCopy(0.0, 0.2, 0.0), ProjectileStack, 0.5f, ImpactParticleCount, ImpactParticleSize, null, new Vec3f(xdir * (float)motionBeforeCollide.X * 8f, 0f, zdir * (float)motionBeforeCollide.Z * 8f));
+Vintagestory.GameContent/EntityThrownItem.cs-192-		}
+Vintagestory.GameContent/EntityThrownItem.cs-193-		base.Die(reason, damageSourceForDeath);
+Vintagestory.GameContent/EntityThrownItem.cs-194-	}
+Vintagestory.GameContent/EntityThrownItem.cs-195-
+Vintagestory.GameContent/EntityThrownItem.cs-196-	public override void OnCollideWithLiquid()
+Vintagestory.GameContent/EntityThrownItem.cs-197-	{
+Vintagestory.GameContent/EntityThrownItem.cs-198-		if (motionBeforeCollide.Y < 0.0 && motionBeforeCollide.Y > -0.30000001192092896)
+Vintagestory.GameContent/EntityThrownItem.cs-199-		{
+Vintagestory.GameContent/EntityThrownItem.cs-200-			Pos.Motion.Y = GameMath.Clamp(motionBeforeCollide.Y * -0.5, -0.10000000149011612, 0.10000000149011612);
+Vintagestory.GameContent/EntityThrownItem.cs-201-			PositionBeforeFalling.Y = Pos.Y + 1.0;
+Vintagestory.GameContent/EntityThrownItem.cs-202-			doSplashEffects(0.5, 3.0);
+Vintagestory.GameContent/EntityThrownItem.cs-203-		}
+Vintagestory.GameContent/EntityThrownItem.cs-204-		else
+--
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-41-
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-42-	[JsonProperty]
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-43-	public AssetLocation? DrawSound;
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-44-
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-45-	[JsonProperty]
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-46-	public AssetLocation? ReloadSound;
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-47-
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-48-	public override void Init(EntityAgent entity)
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-49-	{
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-50-		base.Init(entity);
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-51-		if (DrawSound != null)
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-52-		{
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs:53:			DrawSound = DrawSound.WithPathPrefixOnce("sounds/");
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-54-		}
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-55-		if (ReloadSound != null)
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-56-		{
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs:57:			ReloadSound = ReloadSound.WithPathPrefixOnce("sounds/");
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-58-		}
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-59-	}
+Vintagestory.GameContent/AiTaskTurretModeConfig.cs-60-}
+--
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-101-		}
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-102-		if (itemStack != null && itemStack.StackSize <= 0)
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-103-		{
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-104-			foundEntity.Die(EnumDespawnReason.PickedUp);
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-105-		}
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-106-		if (flag)
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-107-		{
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-108-			itemStack.Collectible.OnCollected(itemStack, entity);
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-109-			TreeAttribute treeAttribute = new TreeAttribute();
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-110-			treeAttribute["itemstack"] = new ItemstackAttribute(itemStack2.Clone());
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-111-			treeAttribute["byentityid"] = new LongAttribute(entity.EntityId);
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-112-			entity.World.Api.Event.PushEvent("onitemcollected", treeAttribute);
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs:113:			entity.World.PlaySoundAt(new AssetLocation("sounds/player/collect"), entity);
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-114-			return true;
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-115-		}
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-116-		return false;
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-117-	}
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-118-
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-119-	private bool entityMatcher(Entity foundEntity)
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-120-	{
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-121-		return foundEntity.CanCollect(entity);
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-122-	}
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-123-
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-124-	public override string PropertyName()
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-125-	{
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-126-		return "collectitems";
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-127-	}
+Vintagestory.GameContent/EntityBehaviorCollectEntities.cs-128-}
+--
+Vintagestory.GameContent/EntityParticleCoqui.cs-11-
+Vintagestory.GameContent/EntityParticleCoqui.cs-12-	private float pitch;
+Vintagestory.GameContent/EntityParticleCoqui.cs-13-
+Vintagestory.GameContent/EntityParticleCoqui.cs-14-	public override string Type => "coqui";
+Vintagestory.GameContent/EntityParticleCoqui.cs-15-
+Vintagestory.GameContent/EntityParticleCoqui.cs-16-	public EntityParticleCoqui(ICoreClientAPI capi, double x, double y, double z)
+Vintagestory.GameContent/EntityParticleCoqui.cs-17-		: base(capi, x, y, z)
+Vintagestory.GameContent/EntityParticleCoqui.cs-18-	{
+Vintagestory.GameContent/EntityParticleCoqui.cs-19-		ColorRed = 86;
+Vintagestory.GameContent/EntityParticleCoqui.cs-20-		ColorGreen = 144;
+Vintagestory.GameContent/EntityParticleCoqui.cs-21-		ColorBlue = 193;
+Vintagestory.GameContent/EntityParticleCoqui.cs-22-		jumpHeight = 0.8f;
+Vintagestory.GameContent/EntityParticleCoqui.cs:23:		sound = new AssetLocation("sounds/creature/coqui");
+Vintagestory.GameContent/EntityParticleCoqui.cs-24-		doubleJump = false;
+Vintagestory.GameContent/EntityParticleCoqui.cs-25-		soundCoolDown = 4f + (float)EntityParticleInsect.rand.NextDouble() * 3f;
+Vintagestory.GameContent/EntityParticleCoqui.cs-26-		soundWaitMs = 250 + EntityParticleInsect.rand.Next(250);
+Vintagestory.GameContent/EntityParticleCoqui.cs-27-		pitch = (float)capi.World.Rand.NextDouble() * 0.2f + 0.89f;
+Vintagestory.GameContent/EntityParticleCoqui.cs-28-	}
+Vintagestory.GameContent/EntityParticleCoqui.cs-29-
+Vintagestory.GameContent/EntityParticleCoqui.cs-30-	protected override float RandomPitch()
+Vintagestory.GameContent/EntityParticleCoqui.cs-31-	{
+Vintagestory.GameContent/EntityParticleCoqui.cs-32-		return pitch;
+Vintagestory.GameContent/EntityParticleCoqui.cs-33-	}
+Vintagestory.GameContent/EntityParticleCoqui.cs-34-
+Vintagestory.GameContent/EntityParticleCoqui.cs-35-	protected override bool shouldPlaySound()
+Vintagestory.GameContent/EntityParticleCoqui.cs-36-	{
+Vintagestory.GameContent/EntityParticleCoqui.cs-37-		int num;
+Vintagestory.GameContent/EntityParticleCoqui.cs-38-		if (EntityParticleInsect.rand.NextDouble() < 0.015 && capi.World.ElapsedMilliseconds - lastCoquiSound > soundWaitMs)
+Vintagestory.GameContent/EntityParticleCoqui.cs-39-		{
+Vintagestory.GameContent/EntityParticleCoqui.cs-40-			num = ((capi.World.BlockAccessor.GetLightLevel(Position.AsBlockPos, EnumLightLevelType.TimeOfDaySunLight) < 14) ? 1 : 0);
+Vintagestory.GameContent/EntityParticleCoqui.cs-41-			if (num != 0)
+Vintagestory.GameContent/EntityParticleCoqui.cs-42-			{
+Vintagestory.GameContent/EntityParticleCoqui.cs-43-				lastCoquiSound = capi.World.ElapsedMilliseconds;
+Vintagestory.GameContent/EntityParticleCoqui.cs-44-			}
+Vintagestory.GameContent/EntityParticleCoqui.cs-45-		}
+Vintagestory.GameContent/EntityParticleCoqui.cs-46-		else
+Vintagestory.GameContent/EntityParticleCoqui.cs-47-		{
+Vintagestory.GameContent/EntityParticleCoqui.cs-48-			num = 0;
+--
+Vintagestory.GameContent/WeatherSimulationLightning.cs-96-			return;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-97-		}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-98-		float num = GameMath.Clamp(1f - (float)Math.Pow(capi.World.Player.Entity.Pos.Y / (double)capi.World.SeaLevel * 1.5 - 0.5, 1.5) - WeatherSimulationSound.roomVolumePitchLoss * 0.5f, 0f, 1f);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-99-		Random rand = capi.World.Rand;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-100-		double num2 = rand.NextDouble();
+Vintagestory.GameContent/WeatherSimulationLightning.cs-101-		num2 -= (double)(blendedWeatherData.distantLightningRate * weatherSysc.clientClimateCond.RainCloudOverlay);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-102-		if (num2 <= 0.0)
+Vintagestory.GameContent/WeatherSimulationLightning.cs-103-		{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-104-			lightningTime = 0.07f + (float)rand.NextDouble() * 0.17f;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-105-			lightningIntensity = 0.25f + (float)rand.NextDouble();
+Vintagestory.GameContent/WeatherSimulationLightning.cs-106-			float pitch = GameMath.Clamp((float)rand.NextDouble() * 0.3f + lightningTime / 2f + lightningIntensity / 2f - num / 2f, 0.6f, 1.15f);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-107-			float volume = GameMath.Clamp(Math.Min(1f, 0.25f + lightningTime + lightningIntensity / 2f) - 2f * num, 0f, 1f);
+Vintagestory.GameContent/WeatherSimulationLightning.cs:108:			capi.World.PlaySoundAt(new AssetLocation("sounds/weather/lightning-distant.ogg"), 0.0, 0.0, 0.0, null, EnumSoundType.Weather, pitch, 32f, volume);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-109-		}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-110-		else
+Vintagestory.GameContent/WeatherSimulationLightning.cs-111-		{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-112-			if (!(nearLightningCoolDown <= 0f))
+Vintagestory.GameContent/WeatherSimulationLightning.cs-113-			{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-114-				return;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-115-			}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-116-			num2 -= (double)(blendedWeatherData.nearLightningRate * weatherSysc.clientClimateCond.RainCloudOverlay);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-117-			if (num2 <= 0.0)
+Vintagestory.GameContent/WeatherSimulationLightning.cs-118-			{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-119-				lightningTime = 0.07f + (float)rand.NextDouble() * 0.17f;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-120-				lightningIntensity = 1f + (float)rand.NextDouble() * 0.9f;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-121-				float pitch2 = GameMath.Clamp(0.75f + (float)rand.NextDouble() * 0.3f - num / 2f, 0.5f, 1.2f);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-122-				float volume2 = GameMath.Clamp(0.5f + (float)rand.NextDouble() * 0.5f - 2f * num, 0f, 1f);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-123-				AssetLocation location;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-124-				if (rand.NextDouble() > 0.25)
+Vintagestory.GameContent/WeatherSimulationLightning.cs-125-				{
+Vintagestory.GameContent/WeatherSimulationLightning.cs:126:					location = new AssetLocation("sounds/weather/lightning-near.ogg");
+Vintagestory.GameContent/WeatherSimulationLightning.cs-127-					nearLightningCoolDown = 5f;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-128-				}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-129-				else
+Vintagestory.GameContent/WeatherSimulationLightning.cs-130-				{
+Vintagestory.GameContent/WeatherSimulationLightning.cs:131:					location = new AssetLocation("sounds/weather/lightning-verynear.ogg");
+Vintagestory.GameContent/WeatherSimulationLightning.cs-132-					nearLightningCoolDown = 10f;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-133-				}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-134-				capi.World.PlaySoundAt(location, 0.0, 0.0, 0.0, null, EnumSoundType.Weather, pitch2, 32f, volume2);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-135-			}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-136-		}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-137-	}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-138-
+Vintagestory.GameContent/WeatherSimulationLightning.cs-139-	public void CreateSceneFlash(float time, float intens)
+Vintagestory.GameContent/WeatherSimulationLightning.cs-140-	{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-141-		lightningTime = time;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-142-		lightningIntensity = intens;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-143-		AmbientModifier ambientModifier = capi.Ambient.CurrentModifiers["sunglow"];
+Vintagestory.GameContent/WeatherSimulationLightning.cs-144-		prevFogWeight = ambientModifier.FogColor.Weight;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-145-		prevAmbWeight = ambientModifier.AmbientColor.Weight;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-146-	}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-147-
+Vintagestory.GameContent/WeatherSimulationLightning.cs-148-	public void OnRenderFrame(float dt, EnumRenderStage stage)
+Vintagestory.GameContent/WeatherSimulationLightning.cs-149-	{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-150-		if (prog.LoadError)
+Vintagestory.GameContent/WeatherSimulationLightning.cs-151-		{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-152-			return;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-153-		}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-154-		switch (stage)
+Vintagestory.GameContent/WeatherSimulationLightning.cs-155-		{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-156-		case EnumRenderStage.Opaque:
+--
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-94-				AnimationSpeed = eatAnimationSpeed
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-95-			}.Init();
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-96-		}
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-97-		if (eatAnimationLooseItems != null)
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-98-		{
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-99-			EatAnimationMetaLooseItems = new AnimationMetaData
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-100-			{
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-101-				Code = eatAnimationLooseItems.ToLowerInvariant(),
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-102-				Animation = eatAnimationLooseItems.ToLowerInvariant(),
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-103-				AnimationSpeed = eatAnimationSpeedLooseItems
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-104-			}.Init();
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-105-		}
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs:106:		Sound = Sound?.WithPathPrefix("sounds/");
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-107-		if (Diet == null)
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-108-		{
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-109-			Diet = entity.Properties.Attributes["creatureDiet"].AsObject<CreatureDiet>();
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-110-		}
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-111-		if (Diet == null)
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-112-		{
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-113-			entity.Api.Logger.Warning("Creature '" + entity.Code.ToShortString() + "' has SeekFoodAndEat task but no Diet specified.");
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-114-		}
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-115-		if (EatSound != null)
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-116-		{
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs:117:			EatSound = EatSound.WithPathPrefixOnce("sounds/");
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-118-		}
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-119-	}
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-120-}
+--
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-68-					entity.World.Logger.Warning($"AiTaskBellAlarm specified '{assetLocation}' in 'EntitiesToSpawn', but no such entity type found, will ignore.");
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-69-				}
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-70-				else
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-71-				{
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-72-					list.Add(entityType);
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-73-				}
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-74-			}
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-75-			EntitiesToSpawn = list.ToArray();
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-76-			entitiesToSpawn = null;
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-77-		}
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-78-		if (RepeatSound != null)
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-79-		{
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs:80:			RepeatSound = RepeatSound.WithPathPrefixOnce("sounds/");
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-81-		}
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-82-	}
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-83-}
+--
+Vintagestory.GameContent/WeatherSimulationSound.cs-60-	private BlockPos plrPos = new BlockPos(0);
+Vintagestory.GameContent/WeatherSimulationSound.cs-61-
+Vintagestory.GameContent/WeatherSimulationSound.cs-62-	public WeatherSimulationSound(ICoreClientAPI capi, WeatherSystemClient weatherSys)
+Vintagestory.GameContent/WeatherSimulationSound.cs-63-	{
+Vintagestory.GameContent/WeatherSimulationSound.cs-64-		this.weatherSys = weatherSys;
+Vintagestory.GameContent/WeatherSimulationSound.cs-65-		this.capi = capi;
+Vintagestory.GameContent/WeatherSimulationSound.cs-66-	}
+Vintagestory.GameContent/WeatherSimulationSound.cs-67-
+Vintagestory.GameContent/WeatherSimulationSound.cs-68-	internal void Initialize()
+Vintagestory.GameContent/WeatherSimulationSound.cs-69-	{
+Vintagestory.GameContent/WeatherSimulationSound.cs-70-		lowTrembleSound = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/WeatherSimulationSound.cs-71-		{
+Vintagestory.GameContent/WeatherSimulationSound.cs:72:			Location = new AssetLocation("sounds/weather/tracks/verylowtremble.ogg"),
+Vintagestory.GameContent/WeatherSimulationSound.cs-73-			ShouldLoop = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-74-			DisposeOnFinish = false,
+Vintagestory.GameContent/WeatherSimulationSound.cs-75-			Position = new Vec3f(0f, 0f, 0f),
+Vintagestory.GameContent/WeatherSimulationSound.cs-76-			RelativePosition = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-77-			Range = 16f,
+Vintagestory.GameContent/WeatherSimulationSound.cs-78-			SoundType = EnumSoundType.Weather,
+Vintagestory.GameContent/WeatherSimulationSound.cs-79-			Volume = 1f
+Vintagestory.GameContent/WeatherSimulationSound.cs-80-		});
+Vintagestory.GameContent/WeatherSimulationSound.cs-81-		hailSound = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/WeatherSimulationSound.cs-82-		{
+Vintagestory.GameContent/WeatherSimulationSound.cs:83:			Location = new AssetLocation("sounds/weather/tracks/hail.ogg"),
+Vintagestory.GameContent/WeatherSimulationSound.cs-84-			ShouldLoop = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-85-			DisposeOnFinish = false,
+Vintagestory.GameContent/WeatherSimulationSound.cs-86-			Position = new Vec3f(0f, 0f, 0f),
+Vintagestory.GameContent/WeatherSimulationSound.cs-87-			RelativePosition = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-88-			Range = 16f,
+Vintagestory.GameContent/WeatherSimulationSound.cs-89-			SoundType = EnumSoundType.Weather,
+Vintagestory.GameContent/WeatherSimulationSound.cs-90-			Volume = 1f
+Vintagestory.GameContent/WeatherSimulationSound.cs-91-		});
+Vintagestory.GameContent/WeatherSimulationSound.cs-92-		rainSoundsLeafless = new ILoadedSound[1];
+Vintagestory.GameContent/WeatherSimulationSound.cs-93-		rainSoundsLeafless[0] = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/WeatherSimulationSound.cs-94-		{
+Vintagestory.GameContent/WeatherSimulationSound.cs:95:			Location = new AssetLocation("sounds/weather/tracks/rain-leafless.ogg"),
+Vintagestory.GameContent/WeatherSimulationSound.cs-96-			ShouldLoop = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-97-			DisposeOnFinish = false,
+Vintagestory.GameContent/WeatherSimulationSound.cs-98-			Position = new Vec3f(0f, 0f, 0f),
+Vintagestory.GameContent/WeatherSimulationSound.cs-99-			RelativePosition = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-100-			Range = 16f,
+Vintagestory.GameContent/WeatherSimulationSound.cs-101-			SoundType = EnumSoundType.Weather,
+Vintagestory.GameContent/WeatherSimulationSound.cs-102-			Volume = 1f
+Vintagestory.GameContent/WeatherSimulationSound.cs-103-		});
+Vintagestory.GameContent/WeatherSimulationSound.cs-104-		rainSoundsLeafy = new ILoadedSound[1];
+Vintagestory.GameContent/WeatherSimulationSound.cs-105-		rainSoundsLeafy[0] = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/WeatherSimulationSound.cs-106-		{
+Vintagestory.GameContent/WeatherSimulationSound.cs:107:			Location = new AssetLocation("sounds/weather/tracks/rain-leafy.ogg"),
+Vintagestory.GameContent/WeatherSimulationSound.cs-108-			ShouldLoop = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-109-			DisposeOnFinish = false,
+Vintagestory.GameContent/WeatherSimulationSound.cs-110-			Position = new Vec3f(0f, 0f, 0f),
+Vintagestory.GameContent/WeatherSimulationSound.cs-111-			RelativePosition = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-112-			Range = 16f,
+Vintagestory.GameContent/WeatherSimulationSound.cs-113-			SoundType = EnumSoundType.Weather,
+Vintagestory.GameContent/WeatherSimulationSound.cs-114-			Volume = 1f
+Vintagestory.GameContent/WeatherSimulationSound.cs-115-		});
+Vintagestory.GameContent/WeatherSimulationSound.cs-116-		windSoundLeafy = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/WeatherSimulationSound.cs-117-		{
+Vintagestory.GameContent/WeatherSimulationSound.cs:118:			Location = new AssetLocation("sounds/weather/wind-leafy.ogg"),
+Vintagestory.GameContent/WeatherSimulationSound.cs-119-			ShouldLoop = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-120-			DisposeOnFinish = false,
+Vintagestory.GameContent/WeatherSimulationSound.cs-121-			Position = new Vec3f(0f, 0f, 0f),
+Vintagestory.GameContent/WeatherSimulationSound.cs-122-			RelativePosition = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-123-			Range = 16f,
+Vintagestory.GameContent/WeatherSimulationSound.cs-124-			SoundType = EnumSoundType.Weather,
+Vintagestory.GameContent/WeatherSimulationSound.cs-125-			Volume = 1f
+Vintagestory.GameContent/WeatherSimulationSound.cs-126-		});
+Vintagestory.GameContent/WeatherSimulationSound.cs-127-		windSoundLeafless = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/WeatherSimulationSound.cs-128-		{
+Vintagestory.GameContent/WeatherSimulationSound.cs:129:			Location = new AssetLocation("sounds/weather/wind-leafless.ogg"),
+Vintagestory.GameContent/WeatherSimulationSound.cs-130-			ShouldLoop = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-131-			DisposeOnFinish = false,
+Vintagestory.GameContent/WeatherSimulationSound.cs-132-			Position = new Vec3f(0f, 0f, 0f),
+Vintagestory.GameContent/WeatherSimulationSound.cs-133-			RelativePosition = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-134-			Range = 16f,
+Vintagestory.GameContent/WeatherSimulationSound.cs-135-			SoundType = EnumSoundType.Weather,
+Vintagestory.GameContent/WeatherSimulationSound.cs-136-			Volume = 1f
+Vintagestory.GameContent/WeatherSimulationSound.cs-137-		});
+Vintagestory.GameContent/WeatherSimulationSound.cs-138-	}
+Vintagestory.GameContent/WeatherSimulationSound.cs-139-
+Vintagestory.GameContent/WeatherSimulationSound.cs-140-	public void Update(float dt)
+Vintagestory.GameContent/WeatherSimulationSound.cs-141-	{
+Vintagestory.GameContent/WeatherSimulationSound.cs-142-		if (lowTrembleSound != null)
+Vintagestory.GameContent/WeatherSimulationSound.cs-143-		{
+Vintagestory.GameContent/WeatherSimulationSound.cs-144-			dt = Math.Min(0.5f, dt);
+Vintagestory.GameContent/WeatherSimulationSound.cs-145-			quarterSecAccum += dt;
+Vintagestory.GameContent/WeatherSimulationSound.cs-146-			if (quarterSecAccum > 0.25f)
+Vintagestory.GameContent/WeatherSimulationSound.cs-147-			{
+Vintagestory.GameContent/WeatherSimulationSound.cs-148-				updateSounds(dt);
+Vintagestory.GameContent/WeatherSimulationSound.cs-149-			}
+Vintagestory.GameContent/WeatherSimulationSound.cs-150-		}
+Vintagestory.GameContent/WeatherSimulationSound.cs-151-	}
+Vintagestory.GameContent/WeatherSimulationSound.cs-152-
+Vintagestory.GameContent/WeatherSimulationSound.cs-153-	private void updateSounds(float dt)
+Vintagestory.GameContent/WeatherSimulationSound.cs-154-	{
+--
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-51-
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-52-	private ICoreAPI api;
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-53-
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-54-	public AiTaskSeekFoodAndEat(EntityAgent entity, JsonObject taskConfig, JsonObject aiConfig)
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-55-		: base(entity, taskConfig, aiConfig)
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-56-	{
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-57-		api = entity.Api;
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-58-		porregistry = api.ModLoader.GetModSystem<POIRegistry>();
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-59-		entity.WatchedAttributes.SetBool("doesEat", value: true);
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-60-		string text = taskConfig["eatSound"].AsString();
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-61-		if (text != null)
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-62-		{
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs:63:			eatSound = new AssetLocation(text).WithPathPrefix("sounds/");
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-64-		}
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-65-		moveSpeed = taskConfig["movespeed"].AsFloat(0.02f);
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-66-		eatTime = taskConfig["eatTime"].AsFloat(1.5f);
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-67-		doConsumePortion = taskConfig["doConsumePortion"].AsBool(defaultValue: true);
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-68-		eatLooseItems = taskConfig["eatLooseItems"].AsBool(defaultValue: true);
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-69-		Diet = entity.Properties.Attributes["creatureDiet"].AsObject<CreatureDiet>();
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-70-		if (Diet == null)
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-71-		{
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-72-			api.Logger.Warning("Creature " + entity.Code.ToShortString() + " has SeekFoodAndEat task but no Diet specified");
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-73-		}
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-74-		if (taskConfig["eatAnimation"].Exists)
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-75-		{
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-76-			eatAnimMeta = new AnimationMetaData
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-77-			{
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-78-				Code = taskConfig["eatAnimation"].AsString()?.ToLowerInvariant(),
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-79-				Animation = taskConfig["eatAnimation"].AsString()?.ToLowerInvariant(),
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-80-				AnimationSpeed = taskConfig["eatAnimationSpeed"].AsFloat(1f)
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-81-			}.Init();
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-82-		}
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-83-		if (taskConfig["eatAnimationLooseItems"].Exists)
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-84-		{
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-85-			eatAnimMetaLooseItems = new AnimationMetaData
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-86-			{
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-87-				Code = taskConfig["eatAnimationLooseItems"].AsString()?.ToLowerInvariant(),
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-88-				Animation = taskConfig["eatAnimationLooseItems"].AsString()?.ToLowerInvariant(),
+--
+Vintagestory.GameContent/EntityProjectileBase.cs-21-	protected Vec3d motionBeforeCollide = new Vec3d();
+Vintagestory.GameContent/EntityProjectileBase.cs-22-
+Vintagestory.GameContent/EntityProjectileBase.cs-23-	protected CollisionTester collTester = new CollisionTester();
+Vintagestory.GameContent/EntityProjectileBase.cs-24-
+Vintagestory.GameContent/EntityProjectileBase.cs-25-	protected Cuboidf? collisionTestBox;
+Vintagestory.GameContent/EntityProjectileBase.cs-26-
+Vintagestory.GameContent/EntityProjectileBase.cs-27-	protected EntityPartitioning? entityPartitioning;
+Vintagestory.GameContent/EntityProjectileBase.cs-28-
+Vintagestory.GameContent/EntityProjectileBase.cs-29-	protected List<long> entitiesHit = new List<long>();
+Vintagestory.GameContent/EntityProjectileBase.cs-30-
+Vintagestory.GameContent/EntityProjectileBase.cs-31-	protected long firedByMountEntityId;
+Vintagestory.GameContent/EntityProjectileBase.cs-32-
+Vintagestory.GameContent/EntityProjectileBase.cs:33:	protected AssetLocation impactSound = new AssetLocation("sounds/arrow-impact");
+Vintagestory.GameContent/EntityProjectileBase.cs-34-
+Vintagestory.GameContent/EntityProjectileBase.cs:35:	protected AssetLocation hitNotifySound = new AssetLocation("sounds/player/projectilehit");
+Vintagestory.GameContent/EntityProjectileBase.cs-36-
+Vintagestory.GameContent/EntityProjectileBase.cs-37-	protected long collectDelayMs = 1000L;
+Vintagestory.GameContent/EntityProjectileBase.cs-38-
+Vintagestory.GameContent/EntityProjectileBase.cs-39-	protected double maxStuckSpeed = 0.2;
+Vintagestory.GameContent/EntityProjectileBase.cs-40-
+Vintagestory.GameContent/EntityProjectileBase.cs-41-	protected double minAttackSpeed = 0.01;
+Vintagestory.GameContent/EntityProjectileBase.cs-42-
+Vintagestory.GameContent/EntityProjectileBase.cs-43-	protected long selfHitDelay = 500L;
+Vintagestory.GameContent/EntityProjectileBase.cs-44-
+Vintagestory.GameContent/EntityProjectileBase.cs-45-	protected float collisionCheckRadius = 5f;
+Vintagestory.GameContent/EntityProjectileBase.cs-46-
+Vintagestory.GameContent/EntityProjectileBase.cs-47-	protected float knockbackFactor = 10f;
+Vintagestory.GameContent/EntityProjectileBase.cs-48-
+Vintagestory.GameContent/EntityProjectileBase.cs-49-	public Entity? FiredBy { get; set; }
+Vintagestory.GameContent/EntityProjectileBase.cs-50-
+Vintagestory.GameContent/EntityProjectileBase.cs-51-	public float Damage { get; set; }
+Vintagestory.GameContent/EntityProjectileBase.cs-52-
+Vintagestory.GameContent/EntityProjectileBase.cs-53-	public int DamageTier { get; set; }
+Vintagestory.GameContent/EntityProjectileBase.cs-54-
+Vintagestory.GameContent/EntityProjectileBase.cs-55-	public EnumDamageType DamageType { get; set; } = EnumDamageType.PiercingAttack;
+Vintagestory.GameContent/EntityProjectileBase.cs-56-
+Vintagestory.GameContent/EntityProjectileBase.cs-57-	public bool IgnoreInvFrames { get; set; }
+Vintagestory.GameContent/EntityProjectileBase.cs-58-
+Vintagestory.GameContent/EntityProjectileBase.cs-59-	public ItemStack? ProjectileStack { get; set; }
+Vintagestory.GameContent/EntityProjectileBase.cs-60-
+--
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-94-
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-95-	public float MaxTurnAngleRad => MaxTurnAngleDeg * ((float)Math.PI / 180f);
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-96-
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-97-	public float SpawnAngleRad => SpawnAngleDeg * ((float)Math.PI / 180f);
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-98-
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-99-	public float MaxThrowingAngleRad => MaxThrowingAngleDeg * ((float)Math.PI / 180f);
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-100-
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-101-	public override void Init(EntityAgent entity)
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-102-	{
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-103-		base.Init(entity);
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-104-		if (ShootSound != null)
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-105-		{
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs:106:			ShootSound = ShootSound.WithPathPrefixOnce("sounds/");
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-107-		}
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-108-	}
+Vintagestory.GameContent/AiTaskShootAtEntityConfig.cs-109-}
+--
+Vintagestory.API.Common/AiTaskBase.cs-262-				{
+Vintagestory.API.Common/AiTaskBase.cs-263-					Code = code,
+Vintagestory.API.Common/AiTaskBase.cs-264-					Animation = code,
+Vintagestory.API.Common/AiTaskBase.cs-265-					AnimationSpeed = animationSpeed
+Vintagestory.API.Common/AiTaskBase.cs-266-				}.Init();
+Vintagestory.API.Common/AiTaskBase.cs-267-				animMeta.EaseInSpeed = 1f;
+Vintagestory.API.Common/AiTaskBase.cs-268-				animMeta.EaseOutSpeed = 1f;
+Vintagestory.API.Common/AiTaskBase.cs-269-			}
+Vintagestory.API.Common/AiTaskBase.cs-270-		}
+Vintagestory.API.Common/AiTaskBase.cs-271-		JsonObject jsonObject3 = taskConfig["sound"];
+Vintagestory.API.Common/AiTaskBase.cs-272-		if (jsonObject3.Exists)
+Vintagestory.API.Common/AiTaskBase.cs-273-		{
+Vintagestory.API.Common/AiTaskBase.cs:274:			sound = AssetLocation.Create(jsonObject3.AsString(), entity.Code.Domain).WithPathPrefixOnce("sounds/");
+Vintagestory.API.Common/AiTaskBase.cs-275-		}
+Vintagestory.API.Common/AiTaskBase.cs-276-		JsonObject jsonObject4 = taskConfig["finishSound"];
+Vintagestory.API.Common/AiTaskBase.cs-277-		if (jsonObject4.Exists)
+Vintagestory.API.Common/AiTaskBase.cs-278-		{
+Vintagestory.API.Common/AiTaskBase.cs:279:			finishSound = AssetLocation.Create(jsonObject4.AsString(), entity.Code.Domain).WithPathPrefixOnce("sounds/");
+Vintagestory.API.Common/AiTaskBase.cs-280-		}
+Vintagestory.API.Common/AiTaskBase.cs-281-		string value = taskConfig["code"].AsString();
+Vintagestory.API.Common/AiTaskBase.cs-282-		if (TemperatureRange != null && TemperatureRange.Length != 2)
+Vintagestory.API.Common/AiTaskBase.cs-283-		{
+Vintagestory.API.Common/AiTaskBase.cs-284-			throw new ArgumentException($"Invalid 'temperatureRange' value in AI task '{value}' for entity '{entity.Code}'");
+Vintagestory.API.Common/AiTaskBase.cs-285-		}
+Vintagestory.API.Common/AiTaskBase.cs-286-		if (EntityLightLevels.Length != 2)
+Vintagestory.API.Common/AiTaskBase.cs-287-		{
+Vintagestory.API.Common/AiTaskBase.cs-288-			throw new ArgumentException($"Invalid 'entityLightLevels' value in AI task '{value}' for entity '{entity.Code}'");
+Vintagestory.API.Common/AiTaskBase.cs-289-		}
+Vintagestory.API.Common/AiTaskBase.cs-290-	}
+Vintagestory.API.Common/AiTaskBase.cs-291-
+Vintagestory.API.Common/AiTaskBase.cs-292-	protected virtual void SetDefaultValues()
+Vintagestory.API.Common/AiTaskBase.cs-293-	{
+Vintagestory.API.Common/AiTaskBase.cs-294-	}
+Vintagestory.API.Common/AiTaskBase.cs-295-
+Vintagestory.API.Common/AiTaskBase.cs-296-	protected virtual bool IsOnCooldown()
+Vintagestory.API.Common/AiTaskBase.cs-297-	{
+Vintagestory.API.Common/AiTaskBase.cs-298-		if (cooldownUntilMs <= entity.World.ElapsedMilliseconds)
+Vintagestory.API.Common/AiTaskBase.cs-299-		{
+Vintagestory.API.Common/AiTaskBase.cs-300-			return cooldownUntilTotalHours > entity.World.Calendar.TotalHours;
+Vintagestory.API.Common/AiTaskBase.cs-301-		}
+Vintagestory.API.Common/AiTaskBase.cs-302-		return true;
+Vintagestory.API.Common/AiTaskBase.cs-303-	}
+Vintagestory.API.Common/AiTaskBase.cs-304-
+--
+Vintagestory.API.Common/AiTaskBaseConfig.cs-171-				AnimationMeta = new AnimationMetaData
+Vintagestory.API.Common/AiTaskBaseConfig.cs-172-				{
+Vintagestory.API.Common/AiTaskBaseConfig.cs-173-					Code = animationCode,
+Vintagestory.API.Common/AiTaskBaseConfig.cs-174-					Animation = animationCode,
+Vintagestory.API.Common/AiTaskBaseConfig.cs-175-					AnimationSpeed = (animationSpeed ?? 1f)
+Vintagestory.API.Common/AiTaskBaseConfig.cs-176-				}.Init();
+Vintagestory.API.Common/AiTaskBaseConfig.cs-177-				AnimationMeta.EaseInSpeed = 1f;
+Vintagestory.API.Common/AiTaskBaseConfig.cs-178-				AnimationMeta.EaseOutSpeed = 1f;
+Vintagestory.API.Common/AiTaskBaseConfig.cs-179-			}
+Vintagestory.API.Common/AiTaskBaseConfig.cs-180-		}
+Vintagestory.API.Common/AiTaskBaseConfig.cs-181-		if (Sound != null)
+Vintagestory.API.Common/AiTaskBaseConfig.cs-182-		{
+Vintagestory.API.Common/AiTaskBaseConfig.cs:183:			Sound = Sound.WithPathPrefixOnce("sounds/");
+Vintagestory.API.Common/AiTaskBaseConfig.cs-184-		}
+Vintagestory.API.Common/AiTaskBaseConfig.cs-185-		if (FinishSound != null)
+Vintagestory.API.Common/AiTaskBaseConfig.cs-186-		{
+Vintagestory.API.Common/AiTaskBaseConfig.cs:187:			FinishSound = FinishSound.WithPathPrefixOnce("sounds/");
+Vintagestory.API.Common/AiTaskBaseConfig.cs-188-		}
+Vintagestory.API.Common/AiTaskBaseConfig.cs-189-		initialized = true;
+Vintagestory.API.Common/AiTaskBaseConfig.cs-190-	}
+Vintagestory.API.Common/AiTaskBaseConfig.cs-191-
+Vintagestory.API.Common/AiTaskBaseConfig.cs-192-	public virtual void Init(EntityAgent entity, JsonObject taskConfig, JsonObject aiConfig)
+Vintagestory.API.Common/AiTaskBaseConfig.cs-193-	{
+Vintagestory.API.Common/AiTaskBaseConfig.cs-194-		Init(entity);
+Vintagestory.API.Common/AiTaskBaseConfig.cs-195-		initialized = true;
+Vintagestory.API.Common/AiTaskBaseConfig.cs-196-	}
+Vintagestory.API.Common/AiTaskBaseConfig.cs-197-}
+--
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-27-			api = coreServerAPI;
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-28-			Block block = new Block();
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-29-			block.Code = new AssetLocation("mantle");
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-30-			block.Textures = new FastSmallDictionary<string, CompositeTexture>("all", new CompositeTexture(new AssetLocation("block/mantle")));
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-31-			block.DrawType = EnumDrawType.Cube;
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-32-			block.MatterState = EnumMatterState.Solid;
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-33-			block.BlockMaterial = EnumBlockMaterial.Mantle;
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-34-			block.Replaceable = 0;
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-35-			block.Resistance = 31337f;
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-36-			block.RequiredMiningTier = 196;
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-37-			block.Sounds = new BlockSounds
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-38-			{
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs:39:				Walk = new SoundAttributes(new AssetLocation("sounds/walk/stone"), withRandomPitch: true),
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-40-				ByTool = new Dictionary<EnumTool, BlockSounds> { 
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-41-				{
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-42-					EnumTool.Pickaxe,
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-43-					new BlockSounds
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-44-					{
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs:45:						Hit = new SoundAttributes(new AssetLocation("sounds/block/rock-hit-pickaxe"), withRandomPitch: true),
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs:46:						Break = new SoundAttributes(new AssetLocation("sounds/block/rock-hit-pickaxe"), withRandomPitch: true)
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-47-					}
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-48-				} }
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-49-			};
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-50-			block.CreativeInventoryTabs = new string[1] { "general" };
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-51-			Block block2 = block;
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-52-			api.RegisterBlock(block2);
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-53-		}
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-54-	}
+Vintagestory.ServerMods/ModBasicBlocksLoader.cs-55-}

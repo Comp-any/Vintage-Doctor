@@ -1,0 +1,489 @@
+Vintagestory.GameContent/IHarvestable.cs-1-using Vintagestory.API.Common;
+Vintagestory.GameContent/IHarvestable.cs-2-using Vintagestory.API.Common.Entities;
+Vintagestory.GameContent/IHarvestable.cs-3-
+Vintagestory.GameContent/IHarvestable.cs-4-namespace Vintagestory.GameContent;
+Vintagestory.GameContent/IHarvestable.cs-5-
+Vintagestory.GameContent/IHarvestable.cs-6-/// <summary>
+Vintagestory.GameContent/IHarvestable.cs-7-/// Currently only the knife looks for this interface
+Vintagestory.GameContent/IHarvestable.cs-8-/// </summary>
+Vintagestory.GameContent/IHarvestable.cs-9-public interface IHarvestable
+Vintagestory.GameContent/IHarvestable.cs-10-{
+Vintagestory.GameContent/IHarvestable.cs-11-	string HarvestAnimation => "knifecut";
+Vintagestory.GameContent/IHarvestable.cs-12-
+Vintagestory.GameContent/IHarvestable.cs:13:	AssetLocation HarvestableSound => new AssetLocation("sounds/player/scrape");
+Vintagestory.GameContent/IHarvestable.cs-14-
+Vintagestory.GameContent/IHarvestable.cs-15-	bool IsHarvestable(ItemSlot slot, Entity forEntity);
+Vintagestory.GameContent/IHarvestable.cs-16-
+Vintagestory.GameContent/IHarvestable.cs-17-	float GetHarvestDuration(ItemSlot slot, Entity forEntity);
+Vintagestory.GameContent/IHarvestable.cs-18-
+Vintagestory.GameContent/IHarvestable.cs-19-	void SetHarvested(IPlayer byPlayer, float dropQuantityMultiplier = 1f);
+Vintagestory.GameContent/IHarvestable.cs-20-}
+--
+Vintagestory.API.Common.Entities/Entity.cs-1400-			double num3 = SelectionBox.YSize;
+Vintagestory.API.Common.Entities/Entity.cs-1401-			double num4 = (double)(2f * GameMath.Sqrt(num2 * num3)) + Pos.Motion.Length() * 10.0;
+Vintagestory.API.Common.Entities/Entity.cs-1402-			if (!(num4 < 0.4000000059604645) && !(num < 0.25f))
+Vintagestory.API.Common.Entities/Entity.cs-1403-			{
+Vintagestory.API.Common.Entities/Entity.cs-1404-				doSplashEffects(num4, num4);
+Vintagestory.API.Common.Entities/Entity.cs-1405-			}
+Vintagestory.API.Common.Entities/Entity.cs-1406-		}
+Vintagestory.API.Common.Entities/Entity.cs-1407-	}
+Vintagestory.API.Common.Entities/Entity.cs-1408-
+Vintagestory.API.Common.Entities/Entity.cs-1409-	protected void doSplashEffects(double splashStrength, double particleStrength)
+Vintagestory.API.Common.Entities/Entity.cs-1410-	{
+Vintagestory.API.Common.Entities/Entity.cs-1411-		EntityPos pos = Pos;
+Vintagestory.API.Common.Entities/Entity.cs:1412:		string domainAndPath = (new string[3] { "sounds/environment/smallsplash", "sounds/environment/mediumsplash", "sounds/environment/largesplash" })[(int)GameMath.Clamp(splashStrength / 1.6, 0.0, 2.0)];
+Vintagestory.API.Common.Entities/Entity.cs-1413-		splashStrength = Math.Min(10.0, splashStrength);
+Vintagestory.API.Common.Entities/Entity.cs-1414-		double num = SelectionBox.XSize;
+Vintagestory.API.Common.Entities/Entity.cs-1415-		double num2 = SelectionBox.YSize;
+Vintagestory.API.Common.Entities/Entity.cs-1416-		float num3 = GameMath.Sqrt(num * num2);
+Vintagestory.API.Common.Entities/Entity.cs-1417-		World.PlaySoundAt(new AssetLocation(domainAndPath), (float)pos.X, (float)pos.InternalY, (float)pos.Z);
+Vintagestory.API.Common.Entities/Entity.cs-1418-		BlockPos asBlockPos = pos.AsBlockPos;
+Vintagestory.API.Common.Entities/Entity.cs-1419-		Vec3d pos2 = new Vec3d(Pos.X, (double)asBlockPos.InternalY + 1.02, Pos.Z);
+Vintagestory.API.Common.Entities/Entity.cs-1420-		World.SpawnCubeParticles(asBlockPos, pos2, SelectionBox.XSize, (int)((double)(num3 * 8f) * splashStrength), 0.75f);
+Vintagestory.API.Common.Entities/Entity.cs-1421-		World.SpawnCubeParticles(asBlockPos, pos2, SelectionBox.XSize, (int)((double)(num3 * 8f) * splashStrength), 0.25f);
+Vintagestory.API.Common.Entities/Entity.cs-1422-		if (particleStrength >= 2.0)
+Vintagestory.API.Common.Entities/Entity.cs-1423-		{
+Vintagestory.API.Common.Entities/Entity.cs-1424-			SplashParticleProps.BasePos.Set(pos.X - num / 2.0, pos.Y - 0.75, pos.Z - num / 2.0);
+Vintagestory.API.Common.Entities/Entity.cs-1425-			SplashParticleProps.AddPos.Set(num, 0.75, num);
+Vintagestory.API.Common.Entities/Entity.cs-1426-			SplashParticleProps.AddVelocity.Set((float)GameMath.Clamp(pos.Motion.X * 30.0, -2.0, 2.0), 1f, (float)GameMath.Clamp(pos.Motion.Z * 30.0, -2.0, 2.0));
+Vintagestory.API.Common.Entities/Entity.cs-1427-			SplashParticleProps.QuantityMul = (float)(particleStrength - 1.0) * num3;
+Vintagestory.API.Common.Entities/Entity.cs-1428-			World.SpawnParticles(SplashParticleProps);
+Vintagestory.API.Common.Entities/Entity.cs-1429-		}
+Vintagestory.API.Common.Entities/Entity.cs-1430-		SpawnWaterMovementParticles((float)Math.Min(0.25, splashStrength / 10.0), 0.0, -0.5);
+Vintagestory.API.Common.Entities/Entity.cs-1431-	}
+Vintagestory.API.Common.Entities/Entity.cs-1432-
+Vintagestory.API.Common.Entities/Entity.cs-1433-	protected virtual void SpawnWaterMovementParticles(float quantityMul, double offx = 0.0, double offy = 0.0, double offz = 0.0)
+Vintagestory.API.Common.Entities/Entity.cs-1434-	{
+Vintagestory.API.Common.Entities/Entity.cs-1435-		if (World.Side == EnumAppSide.Server)
+Vintagestory.API.Common.Entities/Entity.cs-1436-		{
+Vintagestory.API.Common.Entities/Entity.cs-1437-			return;
+--
+Vintagestory.API.Config/GlobalConstants.cs-437-	public static float HungerSpeedModifier = 1f;
+Vintagestory.API.Config/GlobalConstants.cs-438-
+Vintagestory.API.Config/GlobalConstants.cs-439-	/// <summary>
+Vintagestory.API.Config/GlobalConstants.cs-440-	/// Global modifier to change the damage melee attacks from creatures inflict. Can be changed during run-time. The value is multiplied to the normal damage value (default: 1)
+Vintagestory.API.Config/GlobalConstants.cs-441-	/// </summary>
+Vintagestory.API.Config/GlobalConstants.cs-442-	public static float CreatureDamageModifier = 1f;
+Vintagestory.API.Config/GlobalConstants.cs-443-
+Vintagestory.API.Config/GlobalConstants.cs-444-	/// <summary>
+Vintagestory.API.Config/GlobalConstants.cs-445-	/// Global modifier to change the block breaking speed of all tools. Can be changed during run-time. The value is multiplied to the breaking speed (default: 1)
+Vintagestory.API.Config/GlobalConstants.cs-446-	/// </summary>
+Vintagestory.API.Config/GlobalConstants.cs-447-	public static float ToolMiningSpeedModifier = 1f;
+Vintagestory.API.Config/GlobalConstants.cs-448-
+Vintagestory.API.Config/GlobalConstants.cs:449:	public static SoundAttributes DefaultBuildSound = new SoundAttributes(new AssetLocation("sounds/player/build"), withRandomPitch: true)
+Vintagestory.API.Config/GlobalConstants.cs-450-	{
+Vintagestory.API.Config/GlobalConstants.cs-451-		Range = 16f
+Vintagestory.API.Config/GlobalConstants.cs-452-	};
+Vintagestory.API.Config/GlobalConstants.cs-453-
+Vintagestory.API.Config/GlobalConstants.cs-454-	public static FoodSpoilageCalcDelegate FoodSpoilHealthLossMulHandler => (float spoilState, ItemStack stack, EntityAgent byEntity) => Math.Max(0f, 1f - spoilState);
+Vintagestory.API.Config/GlobalConstants.cs-455-
+Vintagestory.API.Config/GlobalConstants.cs-456-	public static FoodSpoilageCalcDelegate FoodSpoilSatLossMulHandler => (float spoilState, ItemStack stack, EntityAgent byEntity) => Math.Max(0f, 1f - spoilState);
+Vintagestory.API.Config/GlobalConstants.cs-457-
+Vintagestory.API.Config/GlobalConstants.cs-458-	/// <summary>
+Vintagestory.API.Config/GlobalConstants.cs-459-	/// Returns true if the player fell out of the world (which is map boundaries + 30 blocks in every direction)
+Vintagestory.API.Config/GlobalConstants.cs-460-	/// </summary>
+Vintagestory.API.Config/GlobalConstants.cs-461-	/// <param name="x"></param>
+Vintagestory.API.Config/GlobalConstants.cs-462-	/// <param name="y"></param>
+Vintagestory.API.Config/GlobalConstants.cs-463-	/// <param name="z"></param>
+Vintagestory.API.Config/GlobalConstants.cs-464-	/// <param name="blockAccessor"></param>
+Vintagestory.API.Config/GlobalConstants.cs-465-	/// <returns></returns>
+Vintagestory.API.Config/GlobalConstants.cs-466-	public static bool OutsideWorld(int x, int y, int z, IBlockAccessor blockAccessor)
+Vintagestory.API.Config/GlobalConstants.cs-467-	{
+Vintagestory.API.Config/GlobalConstants.cs-468-		if (x >= -30 && z >= -30 && y >= -30 && x <= blockAccessor.MapSizeX + 30)
+Vintagestory.API.Config/GlobalConstants.cs-469-		{
+Vintagestory.API.Config/GlobalConstants.cs-470-			return z > blockAccessor.MapSizeZ + 30;
+Vintagestory.API.Config/GlobalConstants.cs-471-		}
+Vintagestory.API.Config/GlobalConstants.cs-472-		return true;
+Vintagestory.API.Config/GlobalConstants.cs-473-	}
+Vintagestory.API.Config/GlobalConstants.cs-474-
+--
+Vintagestory.API.Common/AnimationSound.cs-163-			{
+Vintagestory.API.Common/AnimationSound.cs-164-				Location = AssetLocation.Create(reader.ReadString()),
+Vintagestory.API.Common/AnimationSound.cs-165-				Range = reader.ReadSingle()
+Vintagestory.API.Common/AnimationSound.cs-166-			},
+Vintagestory.API.Common/AnimationSound.cs-167-			Frame = reader.ReadInt32(),
+Vintagestory.API.Common/AnimationSound.cs-168-			Pitch = (reader.ReadBoolean() ? SoundAttributes.RandomPitch : SoundAttributes.NatFloatOne)
+Vintagestory.API.Common/AnimationSound.cs-169-		};
+Vintagestory.API.Common/AnimationSound.cs-170-	}
+Vintagestory.API.Common/AnimationSound.cs-171-
+Vintagestory.API.Common/AnimationSound.cs-172-	[OnDeserialized]
+Vintagestory.API.Common/AnimationSound.cs-173-	protected void OnDeserialized(StreamingContext context)
+Vintagestory.API.Common/AnimationSound.cs-174-	{
+Vintagestory.API.Common/AnimationSound.cs:175:		Attributes.Location?.WithPathPrefixOnce("sounds/");
+Vintagestory.API.Common/AnimationSound.cs-176-	}
+Vintagestory.API.Common/AnimationSound.cs-177-}
+--
+Vintagestory.API.Common/EntityAgent.cs-412-		num *= num2;
+Vintagestory.API.Common/EntityAgent.cs-413-		bool isCriticalHit = false;
+Vintagestory.API.Common/EntityAgent.cs-414-		num = slot.Itemstack?.Collectible.GetDamageToEntity(num, this, slot.Itemstack, ref isCriticalHit) ?? num;
+Vintagestory.API.Common/EntityAgent.cs-415-		if (isCriticalHit)
+Vintagestory.API.Common/EntityAgent.cs-416-		{
+Vintagestory.API.Common/EntityAgent.cs-417-			Vec2f selectionBoxSize = Properties.SelectionBoxSize;
+Vintagestory.API.Common/EntityAgent.cs-418-			World.SpawnParticles(30f, -1, Pos.XYZ.AddCopy((0f - selectionBoxSize.X) * 0.9f, 0f, (0f - selectionBoxSize.X) * 0.9f), Pos.XYZ.AddCopy(selectionBoxSize.X * 0.9f, selectionBoxSize.Y, selectionBoxSize.X * 0.9f), new Vec3f(-0.5f, -0.5f, -0.5f), new Vec3f(0.5f, 0.5f, 0.5f), 0.15f, 0f, 0.2f);
+Vintagestory.API.Common/EntityAgent.cs-419-		}
+Vintagestory.API.Common/EntityAgent.cs-420-		IPlayer dualCallByPlayer = null;
+Vintagestory.API.Common/EntityAgent.cs-421-		if (byEntity is EntityPlayer && !IsActivityRunning("invulnerable"))
+Vintagestory.API.Common/EntityAgent.cs-422-		{
+Vintagestory.API.Common/EntityAgent.cs-423-			dualCallByPlayer = (byEntity as EntityPlayer).Player;
+Vintagestory.API.Common/EntityAgent.cs:424:			World.PlaySoundAt(new AssetLocation("sounds/player/slap"), Pos.X, Pos.InternalY, Pos.Z, dualCallByPlayer);
+Vintagestory.API.Common/EntityAgent.cs-425-			slot?.Itemstack?.Collectible.OnAttackingWith(byEntity.World, byEntity, this, slot);
+Vintagestory.API.Common/EntityAgent.cs-426-		}
+Vintagestory.API.Common/EntityAgent.cs-427-		if (Api.Side == EnumAppSide.Client && num > 1f && !IsActivityRunning("invulnerable"))
+Vintagestory.API.Common/EntityAgent.cs-428-		{
+Vintagestory.API.Common/EntityAgent.cs-429-			JsonObject attributes2 = Properties.Attributes;
+Vintagestory.API.Common/EntityAgent.cs-430-			if (attributes2 != null && attributes2["spawnDamageParticles"].AsBool())
+Vintagestory.API.Common/EntityAgent.cs-431-			{
+Vintagestory.API.Common/EntityAgent.cs-432-				Vec3d vec3d = Pos.XYZ + hitPosition;
+Vintagestory.API.Common/EntityAgent.cs-433-				Vec3d minPos = vec3d.AddCopy(-0.15, -0.15, -0.15);
+Vintagestory.API.Common/EntityAgent.cs-434-				Vec3d maxPos = vec3d.AddCopy(0.15, 0.15, 0.15);
+Vintagestory.API.Common/EntityAgent.cs-435-				int textureSubId = Properties.Client.FirstTexture.Baked.TextureSubId;
+Vintagestory.API.Common/EntityAgent.cs-436-				Vec3f vec3f = new Vec3f();
+Vintagestory.API.Common/EntityAgent.cs-437-				for (int i = 0; i < 10; i++)
+Vintagestory.API.Common/EntityAgent.cs-438-				{
+Vintagestory.API.Common/EntityAgent.cs-439-					int randomColor = (Api as ICoreClientAPI).EntityTextureAtlas.GetRandomColor(textureSubId);
+Vintagestory.API.Common/EntityAgent.cs-440-					vec3f.Set(1f - 2f * (float)World.Rand.NextDouble(), 2f * (float)World.Rand.NextDouble(), 1f - 2f * (float)World.Rand.NextDouble());
+Vintagestory.API.Common/EntityAgent.cs-441-					World.SpawnParticles(1f, randomColor, minPos, maxPos, vec3f, vec3f, 1.5f, 1f, 0.25f + (float)World.Rand.NextDouble() * 0.25f, EnumParticleModel.Cube, dualCallByPlayer);
+Vintagestory.API.Common/EntityAgent.cs-442-				}
+Vintagestory.API.Common/EntityAgent.cs-443-			}
+Vintagestory.API.Common/EntityAgent.cs-444-		}
+Vintagestory.API.Common/EntityAgent.cs-445-		DamageSource damageSource = new DamageSource
+Vintagestory.API.Common/EntityAgent.cs-446-		{
+Vintagestory.API.Common/EntityAgent.cs-447-			Source = (((byEntity as EntityPlayer).Player != null) ? EnumDamageSource.Player : EnumDamageSource.Entity),
+Vintagestory.API.Common/EntityAgent.cs-448-			SourceEntity = byEntity,
+Vintagestory.API.Common/EntityAgent.cs-449-			Type = EnumDamageType.BluntAttack,
+--
+Vintagestory.API.Common/HeldSounds.cs-54-	/// </summary>
+Vintagestory.API.Common/HeldSounds.cs-55-	[DocumentAsJson("Optional", "player/clayformhi", false)]
+Vintagestory.API.Common/HeldSounds.cs-56-	[JsonConverter(typeof(SoundAttributeConverter), new object[] { false })]
+Vintagestory.API.Common/HeldSounds.cs-57-	public SoundAttributes InvPickup = new SoundAttributes();
+Vintagestory.API.Common/HeldSounds.cs-58-
+Vintagestory.API.Common/HeldSounds.cs-59-	/// <summary>
+Vintagestory.API.Common/HeldSounds.cs-60-	/// The path to a sound played when this item is placed in the inventory using the mouse.
+Vintagestory.API.Common/HeldSounds.cs-61-	/// </summary>
+Vintagestory.API.Common/HeldSounds.cs-62-	[DocumentAsJson("Optional", "player/clayform", false)]
+Vintagestory.API.Common/HeldSounds.cs-63-	[JsonConverter(typeof(SoundAttributeConverter), new object[] { false })]
+Vintagestory.API.Common/HeldSounds.cs-64-	public SoundAttributes InvPlace = new SoundAttributes();
+Vintagestory.API.Common/HeldSounds.cs-65-
+Vintagestory.API.Common/HeldSounds.cs:66:	public static SoundAttributes InvPickUpDefault = new SoundAttributes(new AssetLocation("sounds/player/clayformhi"), withRandomPitch: false);
+Vintagestory.API.Common/HeldSounds.cs-67-
+Vintagestory.API.Common/HeldSounds.cs:68:	public static SoundAttributes InvPlaceDefault = new SoundAttributes(new AssetLocation("sounds/player/clayform"), withRandomPitch: false);
+Vintagestory.API.Common/HeldSounds.cs-69-
+Vintagestory.API.Common/HeldSounds.cs:70:	public static AssetLocation ToolBreak = new AssetLocation("sounds/effect/toolbreak");
+Vintagestory.API.Common/HeldSounds.cs-71-
+Vintagestory.API.Common/HeldSounds.cs-72-	public static NatFloat SemirandomPitchDefault = new NatFloat(1f, 0.1f, EnumDistribution.UNIFORM);
+Vintagestory.API.Common/HeldSounds.cs-73-
+Vintagestory.API.Common/HeldSounds.cs-74-	public HeldSounds()
+Vintagestory.API.Common/HeldSounds.cs-75-	{
+Vintagestory.API.Common/HeldSounds.cs-76-		InvPickup = InvPickUpDefault;
+Vintagestory.API.Common/HeldSounds.cs-77-		InvPlace = InvPlaceDefault;
+Vintagestory.API.Common/HeldSounds.cs-78-		Attack.Pitch = SemirandomPitchDefault;
+Vintagestory.API.Common/HeldSounds.cs-79-		Equip.Pitch = SemirandomPitchDefault;
+Vintagestory.API.Common/HeldSounds.cs-80-		Unequip.Pitch = SemirandomPitchDefault;
+Vintagestory.API.Common/HeldSounds.cs-81-		Idle.Pitch = SemirandomPitchDefault;
+Vintagestory.API.Common/HeldSounds.cs-82-	}
+Vintagestory.API.Common/HeldSounds.cs-83-
+Vintagestory.API.Common/HeldSounds.cs-84-	/// <summary>
+Vintagestory.API.Common/HeldSounds.cs-85-	/// Clones the held sounds.
+Vintagestory.API.Common/HeldSounds.cs-86-	/// </summary>
+Vintagestory.API.Common/HeldSounds.cs-87-	/// <returns></returns>
+Vintagestory.API.Common/HeldSounds.cs-88-	public HeldSounds Clone()
+Vintagestory.API.Common/HeldSounds.cs-89-	{
+Vintagestory.API.Common/HeldSounds.cs-90-		return new HeldSounds
+Vintagestory.API.Common/HeldSounds.cs-91-		{
+Vintagestory.API.Common/HeldSounds.cs-92-			Idle = Idle.Clone(),
+Vintagestory.API.Common/HeldSounds.cs-93-			Equip = Equip.Clone(),
+Vintagestory.API.Common/HeldSounds.cs-94-			Unequip = Unequip.Clone(),
+Vintagestory.API.Common/HeldSounds.cs-95-			Attack = Attack.Clone(),
+--
+Vintagestory.API.Common/SoundAttributeConverter.cs-33-
+Vintagestory.API.Common/SoundAttributeConverter.cs-34-	public override SoundAttributes? ReadJson(JsonReader reader, Type objectType, SoundAttributes? existingValue, bool hasExistingValue, JsonSerializer serializer)
+Vintagestory.API.Common/SoundAttributeConverter.cs-35-	{
+Vintagestory.API.Common/SoundAttributeConverter.cs-36-		if (reader.ValueType == typeof(string))
+Vintagestory.API.Common/SoundAttributeConverter.cs-37-		{
+Vintagestory.API.Common/SoundAttributeConverter.cs-38-			AssetLocation assetLocation = ((from x in serializer.Converters
+Vintagestory.API.Common/SoundAttributeConverter.cs-39-				select x as AssetLocationJsonParser into x
+Vintagestory.API.Common/SoundAttributeConverter.cs-40-				where x != null
+Vintagestory.API.Common/SoundAttributeConverter.cs-41-				select x).FirstOrDefault() ?? new AssetLocationJsonParser("game")).ReadJson(reader, typeof(AssetLocation), null, hasExistingValue: false, serializer);
+Vintagestory.API.Common/SoundAttributeConverter.cs-42-			ArgumentNullException.ThrowIfNull(assetLocation, "location");
+Vintagestory.API.Common/SoundAttributeConverter.cs-43-			if (AddSoundsPrefix)
+Vintagestory.API.Common/SoundAttributeConverter.cs-44-			{
+Vintagestory.API.Common/SoundAttributeConverter.cs:45:				assetLocation.WithPathPrefixOnce("sounds/");
+Vintagestory.API.Common/SoundAttributeConverter.cs-46-			}
+Vintagestory.API.Common/SoundAttributeConverter.cs-47-			SoundAttributes value = new SoundAttributes(assetLocation, RandomPitch);
+Vintagestory.API.Common/SoundAttributeConverter.cs-48-			value.Range = DefaultRange;
+Vintagestory.API.Common/SoundAttributeConverter.cs-49-			return value;
+Vintagestory.API.Common/SoundAttributeConverter.cs-50-		}
+Vintagestory.API.Common/SoundAttributeConverter.cs-51-		SoundAttributes soundAttributes = new SoundAttributes();
+Vintagestory.API.Common/SoundAttributeConverter.cs-52-		soundAttributes.Range = DefaultRange;
+Vintagestory.API.Common/SoundAttributeConverter.cs-53-		soundAttributes.Pitch = null;
+Vintagestory.API.Common/SoundAttributeConverter.cs-54-		soundAttributes.Volume = null;
+Vintagestory.API.Common/SoundAttributeConverter.cs-55-		try
+Vintagestory.API.Common/SoundAttributeConverter.cs-56-		{
+Vintagestory.API.Common/SoundAttributeConverter.cs-57-			object obj = soundAttributes;
+Vintagestory.API.Common/SoundAttributeConverter.cs-58-			serializer.Populate(reader, obj);
+Vintagestory.API.Common/SoundAttributeConverter.cs-59-			soundAttributes = (SoundAttributes)obj;
+Vintagestory.API.Common/SoundAttributeConverter.cs-60-			if (AddSoundsPrefix)
+Vintagestory.API.Common/SoundAttributeConverter.cs-61-			{
+Vintagestory.API.Common/SoundAttributeConverter.cs:62:				soundAttributes.Location?.WithPathPrefixOnce("sounds/");
+Vintagestory.API.Common/SoundAttributeConverter.cs-63-			}
+Vintagestory.API.Common/SoundAttributeConverter.cs-64-		}
+Vintagestory.API.Common/SoundAttributeConverter.cs-65-		catch (Exception innerException)
+Vintagestory.API.Common/SoundAttributeConverter.cs-66-		{
+Vintagestory.API.Common/SoundAttributeConverter.cs-67-			SoundAttributes value = soundAttributes;
+Vintagestory.API.Common/SoundAttributeConverter.cs-68-			throw new Exception("Error while parsing " + value.ToString(), innerException);
+Vintagestory.API.Common/SoundAttributeConverter.cs-69-		}
+Vintagestory.API.Common/SoundAttributeConverter.cs-70-		ref NatFloat pitch = ref soundAttributes.Pitch;
+Vintagestory.API.Common/SoundAttributeConverter.cs-71-		if ((object)pitch == null)
+Vintagestory.API.Common/SoundAttributeConverter.cs-72-		{
+Vintagestory.API.Common/SoundAttributeConverter.cs-73-			pitch = (RandomPitch ? SoundAttributes.RandomPitch : SoundAttributes.NatFloatOne);
+Vintagestory.API.Common/SoundAttributeConverter.cs-74-		}
+Vintagestory.API.Common/SoundAttributeConverter.cs-75-		pitch = ref soundAttributes.Volume;
+Vintagestory.API.Common/SoundAttributeConverter.cs-76-		if ((object)pitch == null)
+Vintagestory.API.Common/SoundAttributeConverter.cs-77-		{
+Vintagestory.API.Common/SoundAttributeConverter.cs-78-			pitch = SoundAttributes.NatFloatOne;
+Vintagestory.API.Common/SoundAttributeConverter.cs-79-		}
+Vintagestory.API.Common/SoundAttributeConverter.cs-80-		if (!(soundAttributes.Location == null))
+Vintagestory.API.Common/SoundAttributeConverter.cs-81-		{
+Vintagestory.API.Common/SoundAttributeConverter.cs-82-			return soundAttributes;
+Vintagestory.API.Common/SoundAttributeConverter.cs-83-		}
+Vintagestory.API.Common/SoundAttributeConverter.cs-84-		return null;
+Vintagestory.API.Common/SoundAttributeConverter.cs-85-	}
+Vintagestory.API.Common/SoundAttributeConverter.cs-86-}
+--
+Vintagestory.API.Common/IWorldAccessor.cs-378-	/// <param name="x"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-379-	/// <param name="y"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-380-	/// <param name="z"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-381-	/// <param name="dimension"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-382-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-383-	/// <param name="volumeMultiplier"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-384-	/// <returns>On client, duration of the playing sound in milliseconds, or 0 if it could not be played. On server, 0.</returns>
+Vintagestory.API.Common/IWorldAccessor.cs-385-	int PlaySoundAt(SoundAttributes sound, double x, double y, double z, int dimension, IPlayer? dualCallByPlayer = null, float volumeMultiplier = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-386-
+Vintagestory.API.Common/IWorldAccessor.cs-387-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-388-	/// Plays given sound at given position.
+Vintagestory.API.Common/IWorldAccessor.cs-389-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs:390:	/// <param name="location">The sound path, with sounds/ prefix and without the .ogg ending</param>
+Vintagestory.API.Common/IWorldAccessor.cs-391-	/// <param name="posx"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-392-	/// <param name="posy"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-393-	/// <param name="posz"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-394-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-395-	/// <param name="randomizePitch"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-396-	/// <param name="range">The range at which the gain will be attenuated to 1% of the supplied volume</param>
+Vintagestory.API.Common/IWorldAccessor.cs-397-	/// <param name="volume"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-398-	void PlaySoundAt(AssetLocation? location, double posx, double posy, double posz, IPlayer? dualCallByPlayer = null, bool randomizePitch = true, float range = 32f, float volume = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-399-
+Vintagestory.API.Common/IWorldAccessor.cs-400-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-401-	/// Plays given sound at given position - dimension aware. Plays at the center of the BlockPos
+Vintagestory.API.Common/IWorldAccessor.cs-402-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-403-	/// <param name="sound">The sound information, including file location, type, and how to choose volume and pitch</param>
+Vintagestory.API.Common/IWorldAccessor.cs-404-	/// <param name="pos"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-405-	/// <param name="yOffsetFromCenter">How much above or below the central Y position of the block to play</param>
+Vintagestory.API.Common/IWorldAccessor.cs-406-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-407-	/// <param name="volumeMultiplier"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-408-	/// <returns>On client, duration of the playing sound in milliseconds, or 0 if it could not be played. On server, 0.</returns>
+Vintagestory.API.Common/IWorldAccessor.cs-409-	int PlaySoundAt(SoundAttributes sound, BlockPos pos, double yOffsetFromCenter, IPlayer? dualCallByPlayer = null, float volumeMultiplier = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-410-
+Vintagestory.API.Common/IWorldAccessor.cs-411-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-412-	/// Plays given sound at given position - dimension aware. Plays at the center of the BlockPos
+Vintagestory.API.Common/IWorldAccessor.cs-413-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs:414:	/// <param name="location">The sound path, with sounds/ prefix and without the .ogg ending</param>
+Vintagestory.API.Common/IWorldAccessor.cs-415-	/// <param name="pos"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-416-	/// <param name="yOffsetFromCenter">How much above or below the central Y position of the block to play</param>
+Vintagestory.API.Common/IWorldAccessor.cs-417-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-418-	/// <param name="randomizePitch"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-419-	/// <param name="range">The range at which the gain will be attenuated to 1% of the supplied volume</param>
+Vintagestory.API.Common/IWorldAccessor.cs-420-	/// <param name="volume"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-421-	void PlaySoundAt(AssetLocation? location, BlockPos pos, double yOffsetFromCenter, IPlayer? dualCallByPlayer = null, bool randomizePitch = true, float range = 32f, float volume = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-422-
+Vintagestory.API.Common/IWorldAccessor.cs-423-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-424-	/// Plays given sound at given position.
+Vintagestory.API.Common/IWorldAccessor.cs-425-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-426-	/// <param name="sound">The sound information, including file location, type, and how to choose volume and pitch</param>
+Vintagestory.API.Common/IWorldAccessor.cs-427-	/// <param name="atEntity"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-428-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-429-	/// <param name="volumeMultiplier"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-430-	/// <returns>On client, duration of the playing sound in milliseconds, or 0 if it could not be played. On server, 0.</returns>
+Vintagestory.API.Common/IWorldAccessor.cs-431-	int PlaySoundAt(SoundAttributes sound, Entity atEntity, IPlayer? dualCallByPlayer = null, float volumeMultiplier = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-432-
+Vintagestory.API.Common/IWorldAccessor.cs-433-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-434-	/// Plays given sound at given position.
+Vintagestory.API.Common/IWorldAccessor.cs-435-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs:436:	/// <param name="location">The sound path, with sounds/ prefix and without the .ogg ending</param>
+Vintagestory.API.Common/IWorldAccessor.cs-437-	/// <param name="atEntity"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-438-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-439-	/// <param name="randomizePitch"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-440-	/// <param name="range">The range at which the gain will be attenuated to 1% of the supplied volume</param>
+Vintagestory.API.Common/IWorldAccessor.cs-441-	/// <param name="volume"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-442-	void PlaySoundAt(AssetLocation? location, Entity atEntity, IPlayer? dualCallByPlayer = null, bool randomizePitch = true, float range = 32f, float volume = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-443-
+Vintagestory.API.Common/IWorldAccessor.cs-444-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-445-	/// Plays given sound at given position.
+Vintagestory.API.Common/IWorldAccessor.cs-446-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-447-	/// <param name="location"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-448-	/// <param name="atEntity"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-449-	/// <param name="dualCallByPlayer"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-450-	/// <param name="pitch"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-451-	/// <param name="range"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-452-	/// <param name="volume"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-453-	void PlaySoundAt(AssetLocation? location, Entity atEntity, IPlayer? dualCallByPlayer, float pitch, float range = 32f, float volume = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-454-
+Vintagestory.API.Common/IWorldAccessor.cs-455-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-456-	/// Plays given sound at given position.
+Vintagestory.API.Common/IWorldAccessor.cs-457-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-458-	/// <param name="location"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-459-	/// <param name="posx"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-460-	/// <param name="posy"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-461-	/// <param name="posz"></param>
+--
+Vintagestory.API.Common/IWorldAccessor.cs-471-	/// Plays given sound at given player position.
+Vintagestory.API.Common/IWorldAccessor.cs-472-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-473-	/// <param name="sound">The sound information, including file location, type, and how to choose volume and pitch</param>
+Vintagestory.API.Common/IWorldAccessor.cs-474-	/// <param name="atPlayer"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-475-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-476-	/// <param name="volumeMultiplier"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-477-	/// <returns>On client, duration of the playing sound in milliseconds, or 0 if it could not be played. On server, 0.</returns>
+Vintagestory.API.Common/IWorldAccessor.cs-478-	int PlaySoundAt(SoundAttributes sound, IPlayer atPlayer, IPlayer? dualCallByPlayer = null, float volumeMultiplier = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-479-
+Vintagestory.API.Common/IWorldAccessor.cs-480-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-481-	/// Plays given sound at given player position.
+Vintagestory.API.Common/IWorldAccessor.cs-482-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs:483:	/// <param name="location">The sound path, with sounds/ prefix and without the .ogg ending</param>
+Vintagestory.API.Common/IWorldAccessor.cs-484-	/// <param name="atPlayer"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-485-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double playing. Essentially dualCall will play the sound on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-486-	/// <param name="randomizePitch"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-487-	/// <param name="range">The range at which the gain will be attenuated to 1% of the supplied volume</param>
+Vintagestory.API.Common/IWorldAccessor.cs-488-	/// <param name="volume"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-489-	void PlaySoundAt(AssetLocation? location, IPlayer atPlayer, IPlayer? dualCallByPlayer = null, bool randomizePitch = true, float range = 32f, float volume = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-490-
+Vintagestory.API.Common/IWorldAccessor.cs-491-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-492-	/// Plays given sound only for given player. Useful when called server side, for the client side there is no difference over using PlaySoundAt or PlaySoundFor
+Vintagestory.API.Common/IWorldAccessor.cs-493-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-494-	/// <param name="sound">The sound information, including file location, type, and how to choose volume and pitch</param>
+Vintagestory.API.Common/IWorldAccessor.cs-495-	/// <param name="forPlayer"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-496-	/// <param name="volumeMultiplier"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-497-	/// <returns>On client, duration of the playing sound in milliseconds, or 0 if it could not be played. On server, 0.</returns>
+Vintagestory.API.Common/IWorldAccessor.cs-498-	int PlaySoundFor(SoundAttributes sound, IPlayer? forPlayer, float volumeMultiplier = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-499-
+Vintagestory.API.Common/IWorldAccessor.cs-500-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-501-	/// Plays given sound only for given player. Useful when called server side, for the client side there is no difference over using PlaySoundAt or PlaySoundFor
+Vintagestory.API.Common/IWorldAccessor.cs-502-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs:503:	/// <param name="location">The sound path, with sounds/ prefix and without the .ogg ending</param>
+Vintagestory.API.Common/IWorldAccessor.cs-504-	/// <param name="forPlayer"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-505-	/// <param name="randomizePitch"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-506-	/// <param name="range">The range at which the gain will be attenuated to 1% of the supplied volume</param>
+Vintagestory.API.Common/IWorldAccessor.cs-507-	/// <param name="volume"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-508-	void PlaySoundFor(AssetLocation? location, IPlayer? forPlayer, bool randomizePitch = true, float range = 32f, float volume = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-509-
+Vintagestory.API.Common/IWorldAccessor.cs-510-	void PlaySoundFor(AssetLocation? location, IPlayer? forPlayer, float pitch, float range = 32f, float volume = 1f);
+Vintagestory.API.Common/IWorldAccessor.cs-511-
+Vintagestory.API.Common/IWorldAccessor.cs-512-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-513-	/// Spawn a bunch of particles
+Vintagestory.API.Common/IWorldAccessor.cs-514-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-515-	/// <param name="quantity"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-516-	/// <param name="color"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-517-	/// <param name="minPos"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-518-	/// <param name="maxPos"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-519-	/// <param name="minVelocity"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-520-	/// <param name="maxVelocity"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-521-	/// <param name="lifeLength"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-522-	/// <param name="gravityEffect"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-523-	/// <param name="scale"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-524-	/// <param name="model"></param>
+Vintagestory.API.Common/IWorldAccessor.cs-525-	/// <param name="dualCallByPlayer">If this call is made on client and on server, set this to the causing playerUID to prevent double spawning. Essentially dualCall will spawn the particles on the client, and send it to all other players except source client</param>
+Vintagestory.API.Common/IWorldAccessor.cs-526-	void SpawnParticles(float quantity, int color, Vec3d minPos, Vec3d maxPos, Vec3f minVelocity, Vec3f maxVelocity, float lifeLength, float gravityEffect, float scale = 1f, EnumParticleModel model = EnumParticleModel.Quad, IPlayer? dualCallByPlayer = null);
+Vintagestory.API.Common/IWorldAccessor.cs-527-
+Vintagestory.API.Common/IWorldAccessor.cs-528-	/// <summary>
+--
+Vintagestory.API.Common/BlockSounds.cs-174-			ByTool.TryGetValue(tool, out BlockSounds value);
+Vintagestory.API.Common/BlockSounds.cs-175-			if (value?.Hit != null)
+Vintagestory.API.Common/BlockSounds.cs-176-			{
+Vintagestory.API.Common/BlockSounds.cs-177-				return value.Hit;
+Vintagestory.API.Common/BlockSounds.cs-178-			}
+Vintagestory.API.Common/BlockSounds.cs-179-		}
+Vintagestory.API.Common/BlockSounds.cs-180-		return Hit;
+Vintagestory.API.Common/BlockSounds.cs-181-	}
+Vintagestory.API.Common/BlockSounds.cs-182-
+Vintagestory.API.Common/BlockSounds.cs-183-	[OnDeserialized]
+Vintagestory.API.Common/BlockSounds.cs-184-	public void OnDeserializedMethod(StreamingContext context)
+Vintagestory.API.Common/BlockSounds.cs-185-	{
+Vintagestory.API.Common/BlockSounds.cs:186:		Ambient?.WithPathPrefixOnce("sounds/");
+Vintagestory.API.Common/BlockSounds.cs-187-	}
+Vintagestory.API.Common/BlockSounds.cs-188-}
+--
+Vintagestory.API.Common/EntityPlayer.cs-388-			.Register("animalHarvestingTime")
+Vintagestory.API.Common/EntityPlayer.cs-389-			.Register("gliderLiftMax")
+Vintagestory.API.Common/EntityPlayer.cs-390-			.Register("gliderSpeedMax")
+Vintagestory.API.Common/EntityPlayer.cs-391-			.Register("jumpHeightMul");
+Vintagestory.API.Common/EntityPlayer.cs-392-	}
+Vintagestory.API.Common/EntityPlayer.cs-393-
+Vintagestory.API.Common/EntityPlayer.cs-394-	public override void Initialize(EntityProperties properties, ICoreAPI api, long chunkindex3d)
+Vintagestory.API.Common/EntityPlayer.cs-395-	{
+Vintagestory.API.Common/EntityPlayer.cs-396-		controls.StopAllMovement();
+Vintagestory.API.Common/EntityPlayer.cs-397-		talkUtil = new EntityTalkUtil(api, this, isMultiSoundVoice: false);
+Vintagestory.API.Common/EntityPlayer.cs-398-		if (api.Side == EnumAppSide.Client)
+Vintagestory.API.Common/EntityPlayer.cs-399-		{
+Vintagestory.API.Common/EntityPlayer.cs:400:			talkUtil.soundName = new AssetLocation("sounds/voice/altoflute");
+Vintagestory.API.Common/EntityPlayer.cs-401-			talkUtil.idleTalkChance = 0f;
+Vintagestory.API.Common/EntityPlayer.cs-402-			talkUtil.AddSoundLengthChordDelay = true;
+Vintagestory.API.Common/EntityPlayer.cs-403-			talkUtil.volumneModifier = 0.8f;
+Vintagestory.API.Common/EntityPlayer.cs-404-		}
+Vintagestory.API.Common/EntityPlayer.cs-405-		base.Initialize(properties, api, chunkindex3d);
+Vintagestory.API.Common/EntityPlayer.cs-406-		if (api.Side == EnumAppSide.Server && !WatchedAttributes.attributes.ContainsKey("lastReviveTotalHours"))
+Vintagestory.API.Common/EntityPlayer.cs-407-		{
+Vintagestory.API.Common/EntityPlayer.cs-408-			double value = (((double)Api.World.Calendar.GetDayLightStrength(Pos.X, Pos.Z) < 0.5) ? Api.World.Calendar.TotalHours : (-9999.0));
+Vintagestory.API.Common/EntityPlayer.cs-409-			WatchedAttributes.SetDouble("lastReviveTotalHours", value);
+Vintagestory.API.Common/EntityPlayer.cs-410-		}
+Vintagestory.API.Common/EntityPlayer.cs-411-		if (IsSelf)
+Vintagestory.API.Common/EntityPlayer.cs-412-		{
+Vintagestory.API.Common/EntityPlayer.cs-413-			OtherAnimManager.Init(api, this);
+Vintagestory.API.Common/EntityPlayer.cs-414-		}
+Vintagestory.API.Common/EntityPlayer.cs-415-	}
+Vintagestory.API.Common/EntityPlayer.cs-416-
+Vintagestory.API.Common/EntityPlayer.cs-417-	public override double GetWalkSpeedMultiplier(double groundDragFactor = 0.3)
+Vintagestory.API.Common/EntityPlayer.cs-418-	{
+Vintagestory.API.Common/EntityPlayer.cs-419-		double num = base.GetWalkSpeedMultiplier(groundDragFactor);
+Vintagestory.API.Common/EntityPlayer.cs-420-		IPlayer player = Player;
+Vintagestory.API.Common/EntityPlayer.cs-421-		if (player != null && player.WorldData.CurrentGameMode == EnumGameMode.Creative)
+Vintagestory.API.Common/EntityPlayer.cs-422-		{
+Vintagestory.API.Common/EntityPlayer.cs-423-			int num2 = (int)(Pos.InternalY - 0.05000000074505806);
+Vintagestory.API.Common/EntityPlayer.cs-424-			int num3 = (int)(Pos.InternalY + 0.009999999776482582);
+Vintagestory.API.Common/EntityPlayer.cs-425-			Block blockRaw = World.BlockAccessor.GetBlockRaw((int)Pos.X, num2, (int)Pos.Z);
+--
+Vintagestory.API.Util/EntityTalkUtil.cs-26-	protected bool LongNote;
+Vintagestory.API.Util/EntityTalkUtil.cs-27-
+Vintagestory.API.Util/EntityTalkUtil.cs-28-	protected Dictionary<EnumTalkType, float> TalkSpeed;
+Vintagestory.API.Util/EntityTalkUtil.cs-29-
+Vintagestory.API.Util/EntityTalkUtil.cs-30-	protected EnumTalkType talkType;
+Vintagestory.API.Util/EntityTalkUtil.cs-31-
+Vintagestory.API.Util/EntityTalkUtil.cs-32-	protected ICoreServerAPI sapi;
+Vintagestory.API.Util/EntityTalkUtil.cs-33-
+Vintagestory.API.Util/EntityTalkUtil.cs-34-	protected ICoreClientAPI capi;
+Vintagestory.API.Util/EntityTalkUtil.cs-35-
+Vintagestory.API.Util/EntityTalkUtil.cs-36-	protected Entity entity;
+Vintagestory.API.Util/EntityTalkUtil.cs-37-
+Vintagestory.API.Util/EntityTalkUtil.cs:38:	public AssetLocation soundName = new AssetLocation("sounds/voice/saxophone");
+Vintagestory.API.Util/EntityTalkUtil.cs-39-
+Vintagestory.API.Util/EntityTalkUtil.cs-40-	public float soundLength = -1f;
+Vintagestory.API.Util/EntityTalkUtil.cs-41-
+Vintagestory.API.Util/EntityTalkUtil.cs-42-	protected List<SlidingPitchSound> slidingPitchSounds = new List<SlidingPitchSound>();
+Vintagestory.API.Util/EntityTalkUtil.cs-43-
+Vintagestory.API.Util/EntityTalkUtil.cs-44-	protected List<SlidingPitchSound> stoppedSlidingSounds = new List<SlidingPitchSound>();
+Vintagestory.API.Util/EntityTalkUtil.cs-45-
+Vintagestory.API.Util/EntityTalkUtil.cs-46-	public float chordDelayMul = 1f;
+Vintagestory.API.Util/EntityTalkUtil.cs-47-
+Vintagestory.API.Util/EntityTalkUtil.cs-48-	public float pitchModifier = 1f;
+Vintagestory.API.Util/EntityTalkUtil.cs-49-
+Vintagestory.API.Util/EntityTalkUtil.cs-50-	public float volumneModifier = 1f;
+Vintagestory.API.Util/EntityTalkUtil.cs-51-
+Vintagestory.API.Util/EntityTalkUtil.cs-52-	public float idleTalkChance = 0.0005f;
+Vintagestory.API.Util/EntityTalkUtil.cs-53-
+Vintagestory.API.Util/EntityTalkUtil.cs-54-	public bool AddSoundLengthChordDelay;
+Vintagestory.API.Util/EntityTalkUtil.cs-55-
+Vintagestory.API.Util/EntityTalkUtil.cs-56-	public bool IsMultiSoundVoice;
+Vintagestory.API.Util/EntityTalkUtil.cs-57-
+Vintagestory.API.Util/EntityTalkUtil.cs-58-	public bool ShouldDoIdleTalk = true;
+Vintagestory.API.Util/EntityTalkUtil.cs-59-
+Vintagestory.API.Util/EntityTalkUtil.cs-60-	private List<IAsset> sounds;
+Vintagestory.API.Util/EntityTalkUtil.cs-61-
+Vintagestory.API.Util/EntityTalkUtil.cs-62-	protected virtual Random Rand => capi.World.Rand;
+Vintagestory.API.Util/EntityTalkUtil.cs-63-

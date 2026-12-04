@@ -1,0 +1,284 @@
+Vintagestory.GameContent/EntityBlockFalling.cs-139-			stackForParticleColor = drops[0];
+Vintagestory.GameContent/EntityBlockFalling.cs-140-		}
+Vintagestory.GameContent/EntityBlockFalling.cs-141-		else
+Vintagestory.GameContent/EntityBlockFalling.cs-142-		{
+Vintagestory.GameContent/EntityBlockFalling.cs-143-			stackForParticleColor = new ItemStack(Block);
+Vintagestory.GameContent/EntityBlockFalling.cs-144-		}
+Vintagestory.GameContent/EntityBlockFalling.cs-145-		if (api.Side == EnumAppSide.Client && fallSound != null && fallingNow.Count < 100)
+Vintagestory.GameContent/EntityBlockFalling.cs-146-		{
+Vintagestory.GameContent/EntityBlockFalling.cs-147-			fallingNow.Add(EntityId);
+Vintagestory.GameContent/EntityBlockFalling.cs-148-			ICoreClientAPI coreClientAPI = api as ICoreClientAPI;
+Vintagestory.GameContent/EntityBlockFalling.cs-149-			sound = coreClientAPI.World.LoadSound(new SoundParams
+Vintagestory.GameContent/EntityBlockFalling.cs-150-			{
+Vintagestory.GameContent/EntityBlockFalling.cs:151:				Location = fallSound.WithPathPrefixOnce("sounds/").WithPathAppendixOnce(".ogg"),
+Vintagestory.GameContent/EntityBlockFalling.cs-152-				Position = new Vec3f((float)Pos.X, (float)Pos.Y, (float)Pos.Z),
+Vintagestory.GameContent/EntityBlockFalling.cs-153-				Range = 32f,
+Vintagestory.GameContent/EntityBlockFalling.cs-154-				Pitch = 0.8f + (float)coreClientAPI.World.Rand.NextDouble() * 0.3f,
+Vintagestory.GameContent/EntityBlockFalling.cs-155-				Volume = 1f,
+Vintagestory.GameContent/EntityBlockFalling.cs-156-				SoundType = EnumSoundType.Ambient
+Vintagestory.GameContent/EntityBlockFalling.cs-157-			});
+Vintagestory.GameContent/EntityBlockFalling.cs-158-			sound.Start();
+Vintagestory.GameContent/EntityBlockFalling.cs-159-			soundStartDelay = 0.05f + (float)coreClientAPI.World.Rand.NextDouble() / 3f;
+Vintagestory.GameContent/EntityBlockFalling.cs-160-		}
+Vintagestory.GameContent/EntityBlockFalling.cs-161-		canFallSideways = WatchedAttributes.GetBool("canFallSideways");
+Vintagestory.GameContent/EntityBlockFalling.cs-162-		dustIntensity = WatchedAttributes.GetFloat("dustIntensity");
+Vintagestory.GameContent/EntityBlockFalling.cs-163-		if (WatchedAttributes.HasAttribute("fallSound"))
+Vintagestory.GameContent/EntityBlockFalling.cs-164-		{
+Vintagestory.GameContent/EntityBlockFalling.cs-165-			fallSound = new AssetLocation(WatchedAttributes.GetString("fallSound"));
+Vintagestory.GameContent/EntityBlockFalling.cs-166-		}
+Vintagestory.GameContent/EntityBlockFalling.cs-167-		if (api.World.Side == EnumAppSide.Client)
+Vintagestory.GameContent/EntityBlockFalling.cs-168-		{
+Vintagestory.GameContent/EntityBlockFalling.cs-169-			particleSys = api.ModLoader.GetModSystem<FallingBlockParticlesModSystem>();
+Vintagestory.GameContent/EntityBlockFalling.cs-170-			particleSys.Register(this);
+Vintagestory.GameContent/EntityBlockFalling.cs-171-			api.ModLoader.GetModSystem<ModSystemRenderFallingBlocksFast>().fallingBlocks[EntityId] = this;
+Vintagestory.GameContent/EntityBlockFalling.cs-172-		}
+Vintagestory.GameContent/EntityBlockFalling.cs-173-		RandomizeFallingDirectionsOrder();
+Vintagestory.GameContent/EntityBlockFalling.cs-174-		if (DoRemoveBlock)
+Vintagestory.GameContent/EntityBlockFalling.cs-175-		{
+Vintagestory.GameContent/EntityBlockFalling.cs-176-			World.BlockAccessor.SetBlock(0, initialPos);
+--
+Vintagestory.GameContent/LightningFlash.cs-58-		genPoints(weatherSys);
+Vintagestory.GameContent/LightningFlash.cs-59-		genMesh(points);
+Vintagestory.GameContent/LightningFlash.cs-60-		float num = 50f;
+Vintagestory.GameContent/LightningFlash.cs-61-		pointLights[0] = new LightiningPointLight(new Vec3f(num, num, num), points[0].AddCopy(origin));
+Vintagestory.GameContent/LightningFlash.cs-62-		pointLights[1] = new LightiningPointLight(new Vec3f(num, num, num), points[points.Count - 1].AddCopy(origin));
+Vintagestory.GameContent/LightningFlash.cs-63-		capi.Render.AddPointLight(pointLights[0]);
+Vintagestory.GameContent/LightningFlash.cs-64-		capi.Render.AddPointLight(pointLights[1]);
+Vintagestory.GameContent/LightningFlash.cs-65-		Vec3d vec3d = points[points.Count - 1];
+Vintagestory.GameContent/LightningFlash.cs-66-		Vec3d pos = origin + vec3d;
+Vintagestory.GameContent/LightningFlash.cs-67-		float num2 = (float)capi.World.Player.Entity.Pos.DistanceTo(pos);
+Vintagestory.GameContent/LightningFlash.cs-68-		if (num2 < 150f)
+Vintagestory.GameContent/LightningFlash.cs-69-		{
+Vintagestory.GameContent/LightningFlash.cs:70:			AssetLocation location = new AssetLocation("sounds/weather/lightning-verynear.ogg");
+Vintagestory.GameContent/LightningFlash.cs-71-			capi.World.PlaySoundAt(location, 0.0, 0.0, 0.0, null, EnumSoundType.Weather, 1f, 32f, 1f - num2 / 180f);
+Vintagestory.GameContent/LightningFlash.cs-72-		}
+Vintagestory.GameContent/LightningFlash.cs-73-		else if (num2 < 200f)
+Vintagestory.GameContent/LightningFlash.cs-74-		{
+Vintagestory.GameContent/LightningFlash.cs:75:			AssetLocation location2 = new AssetLocation("sounds/weather/lightning-near.ogg");
+Vintagestory.GameContent/LightningFlash.cs-76-			capi.World.PlaySoundAt(location2, 0.0, 0.0, 0.0, null, EnumSoundType.Weather, 1f, 32f, 1f - num2 / 250f);
+Vintagestory.GameContent/LightningFlash.cs-77-		}
+Vintagestory.GameContent/LightningFlash.cs-78-		else if (num2 < 320f)
+Vintagestory.GameContent/LightningFlash.cs-79-		{
+Vintagestory.GameContent/LightningFlash.cs:80:			AssetLocation location3 = new AssetLocation("sounds/weather/lightning-distant.ogg");
+Vintagestory.GameContent/LightningFlash.cs-81-			capi.World.PlaySoundAt(location3, 0.0, 0.0, 0.0, null, EnumSoundType.Weather, 1f, 32f, 1f - num2 / 500f);
+Vintagestory.GameContent/LightningFlash.cs-82-		}
+Vintagestory.GameContent/LightningFlash.cs-83-	}
+Vintagestory.GameContent/LightningFlash.cs-84-
+Vintagestory.GameContent/LightningFlash.cs-85-	protected void genPoints(WeatherSystemBase weatherSys)
+Vintagestory.GameContent/LightningFlash.cs-86-	{
+Vintagestory.GameContent/LightningFlash.cs-87-		Vec3d vec3d = new Vec3d();
+Vintagestory.GameContent/LightningFlash.cs-88-		points = new List<Vec3d>();
+Vintagestory.GameContent/LightningFlash.cs-89-		vec3d.Y = 0.0;
+Vintagestory.GameContent/LightningFlash.cs-90-		float num = (float)((double)(weatherSys.CloudLevelRel * (float)capi.World.BlockAccessor.MapSizeY + 2f) - origin.Y);
+Vintagestory.GameContent/LightningFlash.cs-91-		while (vec3d.Y < (double)num)
+Vintagestory.GameContent/LightningFlash.cs-92-		{
+Vintagestory.GameContent/LightningFlash.cs-93-			points.Add(vec3d.Clone());
+Vintagestory.GameContent/LightningFlash.cs-94-			vec3d.Y += rand.NextDouble();
+Vintagestory.GameContent/LightningFlash.cs-95-			vec3d.X += rand.NextDouble() * 2.0 - 1.0;
+Vintagestory.GameContent/LightningFlash.cs-96-			vec3d.Z += rand.NextDouble() * 2.0 - 1.0;
+Vintagestory.GameContent/LightningFlash.cs-97-		}
+Vintagestory.GameContent/LightningFlash.cs-98-		if (points.Count == 0)
+Vintagestory.GameContent/LightningFlash.cs-99-		{
+Vintagestory.GameContent/LightningFlash.cs-100-			points.Add(vec3d.Clone());
+Vintagestory.GameContent/LightningFlash.cs-101-		}
+Vintagestory.GameContent/LightningFlash.cs-102-		points.Reverse();
+Vintagestory.GameContent/LightningFlash.cs-103-	}
+Vintagestory.GameContent/LightningFlash.cs-104-
+Vintagestory.GameContent/LightningFlash.cs-105-	protected void genMesh(List<Vec3d> points)
+--
+Vintagestory.GameContent/LightningFlash.cs-187-		if (num2 > 0)
+Vintagestory.GameContent/LightningFlash.cs-188-		{
+Vintagestory.GameContent/LightningFlash.cs-189-			capi.Render.RenderMeshInstanced(quadRef, num2);
+Vintagestory.GameContent/LightningFlash.cs-190-		}
+Vintagestory.GameContent/LightningFlash.cs-191-		if (num >= 0.9 && !soundPlayed)
+Vintagestory.GameContent/LightningFlash.cs-192-		{
+Vintagestory.GameContent/LightningFlash.cs-193-			soundPlayed = true;
+Vintagestory.GameContent/LightningFlash.cs-194-			Vec3d vec3d = points[points.Count - 1];
+Vintagestory.GameContent/LightningFlash.cs-195-			Vec3d vec3d2 = origin + vec3d;
+Vintagestory.GameContent/LightningFlash.cs-196-			float num3 = (float)player.Entity.Pos.DistanceTo(vec3d2);
+Vintagestory.GameContent/LightningFlash.cs-197-			if (num3 < 150f)
+Vintagestory.GameContent/LightningFlash.cs-198-			{
+Vintagestory.GameContent/LightningFlash.cs:199:				AssetLocation location = new AssetLocation("sounds/weather/lightning-nodistance.ogg");
+Vintagestory.GameContent/LightningFlash.cs-200-				capi.World.PlaySoundAt(location, 0.0, 0.0, 0.0, null, EnumSoundType.Weather, 1f, 32f, Math.Max(0.1f, 1f - num3 / 70f));
+Vintagestory.GameContent/LightningFlash.cs-201-			}
+Vintagestory.GameContent/LightningFlash.cs-202-			if (num3 < 500f)
+Vintagestory.GameContent/LightningFlash.cs-203-			{
+Vintagestory.GameContent/LightningFlash.cs-204-				WeatherSimulationLightning simLightning = (weatherSys as WeatherSystemClient).simLightning;
+Vintagestory.GameContent/LightningFlash.cs-205-				float num4 = GameMath.Clamp(1.02f - num3 / 1000f, 0f, 1f);
+Vintagestory.GameContent/LightningFlash.cs-206-				simLightning.CreateSceneFlash(0.3f + (float)rand.NextDouble() * 0.17f, (1.5f + (float)rand.NextDouble() * 0.4f) * num4);
+Vintagestory.GameContent/LightningFlash.cs-207-				int num5 = Math.Max(0, (int)num3 - 5) * 3;
+Vintagestory.GameContent/LightningFlash.cs-208-				int num6 = ColorUtil.ToRgba(255, 255, 255, 255);
+Vintagestory.GameContent/LightningFlash.cs-209-				SimpleParticleProperties simpleParticleProperties = new SimpleParticleProperties(250 - num5, 300 - num5, num6, vec3d2.AddCopy(-0.5f, 0f, -0.5f), vec3d2.AddCopy(0.5f, 1f, 0.5f), new Vec3f(-5f, 0f, -5f), new Vec3f(5f, 10f, 5f), 3f, 0.3f, 0.4f, 2f);
+Vintagestory.GameContent/LightningFlash.cs-210-				simpleParticleProperties.VertexFlags = 255;
+Vintagestory.GameContent/LightningFlash.cs-211-				simpleParticleProperties.LightEmission = int.MaxValue;
+Vintagestory.GameContent/LightningFlash.cs-212-				simpleParticleProperties.ShouldDieInLiquid = true;
+Vintagestory.GameContent/LightningFlash.cs-213-				simpleParticleProperties.SizeEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEARREDUCE, 1f);
+Vintagestory.GameContent/LightningFlash.cs-214-				capi.World.SpawnParticles(simpleParticleProperties);
+Vintagestory.GameContent/LightningFlash.cs-215-				simpleParticleProperties.ParticleModel = EnumParticleModel.Quad;
+Vintagestory.GameContent/LightningFlash.cs-216-				simpleParticleProperties.MinSize /= 2f;
+Vintagestory.GameContent/LightningFlash.cs-217-				simpleParticleProperties.MaxSize /= 2f;
+Vintagestory.GameContent/LightningFlash.cs-218-				capi.World.SpawnParticles(simpleParticleProperties);
+Vintagestory.GameContent/LightningFlash.cs-219-			}
+Vintagestory.GameContent/LightningFlash.cs-220-		}
+Vintagestory.GameContent/LightningFlash.cs-221-		flashAccum += dt;
+Vintagestory.GameContent/LightningFlash.cs-222-		if (flashAccum > rndVal)
+Vintagestory.GameContent/LightningFlash.cs-223-		{
+Vintagestory.GameContent/LightningFlash.cs-224-			rndVal = (float)rand.NextDouble() / 10f;
+--
+Vintagestory.GameContent/WeatherSimulationLightning.cs-96-			return;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-97-		}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-98-		float num = GameMath.Clamp(1f - (float)Math.Pow(capi.World.Player.Entity.Pos.Y / (double)capi.World.SeaLevel * 1.5 - 0.5, 1.5) - WeatherSimulationSound.roomVolumePitchLoss * 0.5f, 0f, 1f);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-99-		Random rand = capi.World.Rand;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-100-		double num2 = rand.NextDouble();
+Vintagestory.GameContent/WeatherSimulationLightning.cs-101-		num2 -= (double)(blendedWeatherData.distantLightningRate * weatherSysc.clientClimateCond.RainCloudOverlay);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-102-		if (num2 <= 0.0)
+Vintagestory.GameContent/WeatherSimulationLightning.cs-103-		{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-104-			lightningTime = 0.07f + (float)rand.NextDouble() * 0.17f;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-105-			lightningIntensity = 0.25f + (float)rand.NextDouble();
+Vintagestory.GameContent/WeatherSimulationLightning.cs-106-			float pitch = GameMath.Clamp((float)rand.NextDouble() * 0.3f + lightningTime / 2f + lightningIntensity / 2f - num / 2f, 0.6f, 1.15f);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-107-			float volume = GameMath.Clamp(Math.Min(1f, 0.25f + lightningTime + lightningIntensity / 2f) - 2f * num, 0f, 1f);
+Vintagestory.GameContent/WeatherSimulationLightning.cs:108:			capi.World.PlaySoundAt(new AssetLocation("sounds/weather/lightning-distant.ogg"), 0.0, 0.0, 0.0, null, EnumSoundType.Weather, pitch, 32f, volume);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-109-		}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-110-		else
+Vintagestory.GameContent/WeatherSimulationLightning.cs-111-		{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-112-			if (!(nearLightningCoolDown <= 0f))
+Vintagestory.GameContent/WeatherSimulationLightning.cs-113-			{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-114-				return;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-115-			}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-116-			num2 -= (double)(blendedWeatherData.nearLightningRate * weatherSysc.clientClimateCond.RainCloudOverlay);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-117-			if (num2 <= 0.0)
+Vintagestory.GameContent/WeatherSimulationLightning.cs-118-			{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-119-				lightningTime = 0.07f + (float)rand.NextDouble() * 0.17f;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-120-				lightningIntensity = 1f + (float)rand.NextDouble() * 0.9f;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-121-				float pitch2 = GameMath.Clamp(0.75f + (float)rand.NextDouble() * 0.3f - num / 2f, 0.5f, 1.2f);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-122-				float volume2 = GameMath.Clamp(0.5f + (float)rand.NextDouble() * 0.5f - 2f * num, 0f, 1f);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-123-				AssetLocation location;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-124-				if (rand.NextDouble() > 0.25)
+Vintagestory.GameContent/WeatherSimulationLightning.cs-125-				{
+Vintagestory.GameContent/WeatherSimulationLightning.cs:126:					location = new AssetLocation("sounds/weather/lightning-near.ogg");
+Vintagestory.GameContent/WeatherSimulationLightning.cs-127-					nearLightningCoolDown = 5f;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-128-				}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-129-				else
+Vintagestory.GameContent/WeatherSimulationLightning.cs-130-				{
+Vintagestory.GameContent/WeatherSimulationLightning.cs:131:					location = new AssetLocation("sounds/weather/lightning-verynear.ogg");
+Vintagestory.GameContent/WeatherSimulationLightning.cs-132-					nearLightningCoolDown = 10f;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-133-				}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-134-				capi.World.PlaySoundAt(location, 0.0, 0.0, 0.0, null, EnumSoundType.Weather, pitch2, 32f, volume2);
+Vintagestory.GameContent/WeatherSimulationLightning.cs-135-			}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-136-		}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-137-	}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-138-
+Vintagestory.GameContent/WeatherSimulationLightning.cs-139-	public void CreateSceneFlash(float time, float intens)
+Vintagestory.GameContent/WeatherSimulationLightning.cs-140-	{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-141-		lightningTime = time;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-142-		lightningIntensity = intens;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-143-		AmbientModifier ambientModifier = capi.Ambient.CurrentModifiers["sunglow"];
+Vintagestory.GameContent/WeatherSimulationLightning.cs-144-		prevFogWeight = ambientModifier.FogColor.Weight;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-145-		prevAmbWeight = ambientModifier.AmbientColor.Weight;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-146-	}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-147-
+Vintagestory.GameContent/WeatherSimulationLightning.cs-148-	public void OnRenderFrame(float dt, EnumRenderStage stage)
+Vintagestory.GameContent/WeatherSimulationLightning.cs-149-	{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-150-		if (prog.LoadError)
+Vintagestory.GameContent/WeatherSimulationLightning.cs-151-		{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-152-			return;
+Vintagestory.GameContent/WeatherSimulationLightning.cs-153-		}
+Vintagestory.GameContent/WeatherSimulationLightning.cs-154-		switch (stage)
+Vintagestory.GameContent/WeatherSimulationLightning.cs-155-		{
+Vintagestory.GameContent/WeatherSimulationLightning.cs-156-		case EnumRenderStage.Opaque:
+--
+Vintagestory.GameContent/WeatherSimulationSound.cs-60-	private BlockPos plrPos = new BlockPos(0);
+Vintagestory.GameContent/WeatherSimulationSound.cs-61-
+Vintagestory.GameContent/WeatherSimulationSound.cs-62-	public WeatherSimulationSound(ICoreClientAPI capi, WeatherSystemClient weatherSys)
+Vintagestory.GameContent/WeatherSimulationSound.cs-63-	{
+Vintagestory.GameContent/WeatherSimulationSound.cs-64-		this.weatherSys = weatherSys;
+Vintagestory.GameContent/WeatherSimulationSound.cs-65-		this.capi = capi;
+Vintagestory.GameContent/WeatherSimulationSound.cs-66-	}
+Vintagestory.GameContent/WeatherSimulationSound.cs-67-
+Vintagestory.GameContent/WeatherSimulationSound.cs-68-	internal void Initialize()
+Vintagestory.GameContent/WeatherSimulationSound.cs-69-	{
+Vintagestory.GameContent/WeatherSimulationSound.cs-70-		lowTrembleSound = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/WeatherSimulationSound.cs-71-		{
+Vintagestory.GameContent/WeatherSimulationSound.cs:72:			Location = new AssetLocation("sounds/weather/tracks/verylowtremble.ogg"),
+Vintagestory.GameContent/WeatherSimulationSound.cs-73-			ShouldLoop = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-74-			DisposeOnFinish = false,
+Vintagestory.GameContent/WeatherSimulationSound.cs-75-			Position = new Vec3f(0f, 0f, 0f),
+Vintagestory.GameContent/WeatherSimulationSound.cs-76-			RelativePosition = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-77-			Range = 16f,
+Vintagestory.GameContent/WeatherSimulationSound.cs-78-			SoundType = EnumSoundType.Weather,
+Vintagestory.GameContent/WeatherSimulationSound.cs-79-			Volume = 1f
+Vintagestory.GameContent/WeatherSimulationSound.cs-80-		});
+Vintagestory.GameContent/WeatherSimulationSound.cs-81-		hailSound = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/WeatherSimulationSound.cs-82-		{
+Vintagestory.GameContent/WeatherSimulationSound.cs:83:			Location = new AssetLocation("sounds/weather/tracks/hail.ogg"),
+Vintagestory.GameContent/WeatherSimulationSound.cs-84-			ShouldLoop = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-85-			DisposeOnFinish = false,
+Vintagestory.GameContent/WeatherSimulationSound.cs-86-			Position = new Vec3f(0f, 0f, 0f),
+Vintagestory.GameContent/WeatherSimulationSound.cs-87-			RelativePosition = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-88-			Range = 16f,
+Vintagestory.GameContent/WeatherSimulationSound.cs-89-			SoundType = EnumSoundType.Weather,
+Vintagestory.GameContent/WeatherSimulationSound.cs-90-			Volume = 1f
+Vintagestory.GameContent/WeatherSimulationSound.cs-91-		});
+Vintagestory.GameContent/WeatherSimulationSound.cs-92-		rainSoundsLeafless = new ILoadedSound[1];
+Vintagestory.GameContent/WeatherSimulationSound.cs-93-		rainSoundsLeafless[0] = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/WeatherSimulationSound.cs-94-		{
+Vintagestory.GameContent/WeatherSimulationSound.cs:95:			Location = new AssetLocation("sounds/weather/tracks/rain-leafless.ogg"),
+Vintagestory.GameContent/WeatherSimulationSound.cs-96-			ShouldLoop = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-97-			DisposeOnFinish = false,
+Vintagestory.GameContent/WeatherSimulationSound.cs-98-			Position = new Vec3f(0f, 0f, 0f),
+Vintagestory.GameContent/WeatherSimulationSound.cs-99-			RelativePosition = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-100-			Range = 16f,
+Vintagestory.GameContent/WeatherSimulationSound.cs-101-			SoundType = EnumSoundType.Weather,
+Vintagestory.GameContent/WeatherSimulationSound.cs-102-			Volume = 1f
+Vintagestory.GameContent/WeatherSimulationSound.cs-103-		});
+Vintagestory.GameContent/WeatherSimulationSound.cs-104-		rainSoundsLeafy = new ILoadedSound[1];
+Vintagestory.GameContent/WeatherSimulationSound.cs-105-		rainSoundsLeafy[0] = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/WeatherSimulationSound.cs-106-		{
+Vintagestory.GameContent/WeatherSimulationSound.cs:107:			Location = new AssetLocation("sounds/weather/tracks/rain-leafy.ogg"),
+Vintagestory.GameContent/WeatherSimulationSound.cs-108-			ShouldLoop = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-109-			DisposeOnFinish = false,
+Vintagestory.GameContent/WeatherSimulationSound.cs-110-			Position = new Vec3f(0f, 0f, 0f),
+Vintagestory.GameContent/WeatherSimulationSound.cs-111-			RelativePosition = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-112-			Range = 16f,
+Vintagestory.GameContent/WeatherSimulationSound.cs-113-			SoundType = EnumSoundType.Weather,
+Vintagestory.GameContent/WeatherSimulationSound.cs-114-			Volume = 1f
+Vintagestory.GameContent/WeatherSimulationSound.cs-115-		});
+Vintagestory.GameContent/WeatherSimulationSound.cs-116-		windSoundLeafy = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/WeatherSimulationSound.cs-117-		{
+Vintagestory.GameContent/WeatherSimulationSound.cs:118:			Location = new AssetLocation("sounds/weather/wind-leafy.ogg"),
+Vintagestory.GameContent/WeatherSimulationSound.cs-119-			ShouldLoop = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-120-			DisposeOnFinish = false,
+Vintagestory.GameContent/WeatherSimulationSound.cs-121-			Position = new Vec3f(0f, 0f, 0f),
+Vintagestory.GameContent/WeatherSimulationSound.cs-122-			RelativePosition = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-123-			Range = 16f,
+Vintagestory.GameContent/WeatherSimulationSound.cs-124-			SoundType = EnumSoundType.Weather,
+Vintagestory.GameContent/WeatherSimulationSound.cs-125-			Volume = 1f
+Vintagestory.GameContent/WeatherSimulationSound.cs-126-		});
+Vintagestory.GameContent/WeatherSimulationSound.cs-127-		windSoundLeafless = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/WeatherSimulationSound.cs-128-		{
+Vintagestory.GameContent/WeatherSimulationSound.cs:129:			Location = new AssetLocation("sounds/weather/wind-leafless.ogg"),
+Vintagestory.GameContent/WeatherSimulationSound.cs-130-			ShouldLoop = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-131-			DisposeOnFinish = false,
+Vintagestory.GameContent/WeatherSimulationSound.cs-132-			Position = new Vec3f(0f, 0f, 0f),
+Vintagestory.GameContent/WeatherSimulationSound.cs-133-			RelativePosition = true,
+Vintagestory.GameContent/WeatherSimulationSound.cs-134-			Range = 16f,
+Vintagestory.GameContent/WeatherSimulationSound.cs-135-			SoundType = EnumSoundType.Weather,
+Vintagestory.GameContent/WeatherSimulationSound.cs-136-			Volume = 1f
+Vintagestory.GameContent/WeatherSimulationSound.cs-137-		});
+Vintagestory.GameContent/WeatherSimulationSound.cs-138-	}
+Vintagestory.GameContent/WeatherSimulationSound.cs-139-
+Vintagestory.GameContent/WeatherSimulationSound.cs-140-	public void Update(float dt)
+Vintagestory.GameContent/WeatherSimulationSound.cs-141-	{
+Vintagestory.GameContent/WeatherSimulationSound.cs-142-		if (lowTrembleSound != null)
+Vintagestory.GameContent/WeatherSimulationSound.cs-143-		{
+Vintagestory.GameContent/WeatherSimulationSound.cs-144-			dt = Math.Min(0.5f, dt);
+Vintagestory.GameContent/WeatherSimulationSound.cs-145-			quarterSecAccum += dt;
+Vintagestory.GameContent/WeatherSimulationSound.cs-146-			if (quarterSecAccum > 0.25f)
+Vintagestory.GameContent/WeatherSimulationSound.cs-147-			{
+Vintagestory.GameContent/WeatherSimulationSound.cs-148-				updateSounds(dt);
+Vintagestory.GameContent/WeatherSimulationSound.cs-149-			}
+Vintagestory.GameContent/WeatherSimulationSound.cs-150-		}
+Vintagestory.GameContent/WeatherSimulationSound.cs-151-	}
+Vintagestory.GameContent/WeatherSimulationSound.cs-152-
+Vintagestory.GameContent/WeatherSimulationSound.cs-153-	private void updateSounds(float dt)
+Vintagestory.GameContent/WeatherSimulationSound.cs-154-	{

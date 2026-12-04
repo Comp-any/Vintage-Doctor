@@ -1,0 +1,1500 @@
+Vintagestory.GameContent/BlockEntityTeleporter.cs-33-	{
+Vintagestory.GameContent/BlockEntityTeleporter.cs-34-		base.Initialize(api);
+Vintagestory.GameContent/BlockEntityTeleporter.cs-35-		if (api.Side == EnumAppSide.Server)
+Vintagestory.GameContent/BlockEntityTeleporter.cs-36-		{
+Vintagestory.GameContent/BlockEntityTeleporter.cs-37-			tpLocation = manager.GetOrCreateLocation(Pos);
+Vintagestory.GameContent/BlockEntityTeleporter.cs-38-			RegisterGameTickListener(OnServerGameTick, 50);
+Vintagestory.GameContent/BlockEntityTeleporter.cs-39-		}
+Vintagestory.GameContent/BlockEntityTeleporter.cs-40-		else
+Vintagestory.GameContent/BlockEntityTeleporter.cs-41-		{
+Vintagestory.GameContent/BlockEntityTeleporter.cs-42-			RegisterGameTickListener(OnClientGameTick, 50);
+Vintagestory.GameContent/BlockEntityTeleporter.cs-43-			teleportingSound = (api as ICoreClientAPI).World.LoadSound(new SoundParams
+Vintagestory.GameContent/BlockEntityTeleporter.cs-44-			{
+Vintagestory.GameContent/BlockEntityTeleporter.cs:45:				Location = new AssetLocation("sounds/block/teleporter.ogg"),
+Vintagestory.GameContent/BlockEntityTeleporter.cs-46-				ShouldLoop = true,
+Vintagestory.GameContent/BlockEntityTeleporter.cs-47-				Position = Pos.ToVec3f(),
+Vintagestory.GameContent/BlockEntityTeleporter.cs-48-				RelativePosition = false,
+Vintagestory.GameContent/BlockEntityTeleporter.cs-49-				DisposeOnFinish = false,
+Vintagestory.GameContent/BlockEntityTeleporter.cs-50-				Volume = 0.5f
+Vintagestory.GameContent/BlockEntityTeleporter.cs-51-			});
+Vintagestory.GameContent/BlockEntityTeleporter.cs-52-		}
+Vintagestory.GameContent/BlockEntityTeleporter.cs-53-		ownBlock = Block as BlockTeleporter;
+Vintagestory.GameContent/BlockEntityTeleporter.cs-54-		posvec = new Vec3d(Pos.X, Pos.Y + 1, Pos.Z);
+Vintagestory.GameContent/BlockEntityTeleporter.cs-55-	}
+Vintagestory.GameContent/BlockEntityTeleporter.cs-56-
+Vintagestory.GameContent/BlockEntityTeleporter.cs-57-	private void OnClientGameTick(float dt)
+Vintagestory.GameContent/BlockEntityTeleporter.cs-58-	{
+Vintagestory.GameContent/BlockEntityTeleporter.cs-59-		if (ownBlock != null && Api?.World != null)
+Vintagestory.GameContent/BlockEntityTeleporter.cs-60-		{
+Vintagestory.GameContent/BlockEntityTeleporter.cs-61-			HandleSoundClient(dt);
+Vintagestory.GameContent/BlockEntityTeleporter.cs-62-			SimpleParticleProperties simpleParticleProperties = ((Api.World.ElapsedMilliseconds > 100 && Api.World.ElapsedMilliseconds - lastOwnPlayerCollideMs < 100) ? ownBlock.insideParticles : ownBlock.idleParticles);
+Vintagestory.GameContent/BlockEntityTeleporter.cs-63-			simpleParticleProperties.MinPos = posvec;
+Vintagestory.GameContent/BlockEntityTeleporter.cs-64-			Api.World.SpawnParticles(simpleParticleProperties);
+Vintagestory.GameContent/BlockEntityTeleporter.cs-65-		}
+Vintagestory.GameContent/BlockEntityTeleporter.cs-66-	}
+Vintagestory.GameContent/BlockEntityTeleporter.cs-67-
+Vintagestory.GameContent/BlockEntityTeleporter.cs-68-	protected virtual void HandleSoundClient(float dt)
+Vintagestory.GameContent/BlockEntityTeleporter.cs-69-	{
+Vintagestory.GameContent/BlockEntityTeleporter.cs-70-		if ((Api as ICoreClientAPI).World.ElapsedMilliseconds - lastEntityCollideMs > 100)
+--
+Vintagestory.GameContent/BlockEntityCoalPile.cs-124-	private void updateBurningState()
+Vintagestory.GameContent/BlockEntityCoalPile.cs-125-	{
+Vintagestory.GameContent/BlockEntityCoalPile.cs-126-		if (!burning)
+Vintagestory.GameContent/BlockEntityCoalPile.cs-127-		{
+Vintagestory.GameContent/BlockEntityCoalPile.cs-128-			return;
+Vintagestory.GameContent/BlockEntityCoalPile.cs-129-		}
+Vintagestory.GameContent/BlockEntityCoalPile.cs-130-		if (Api.World.Side == EnumAppSide.Client)
+Vintagestory.GameContent/BlockEntityCoalPile.cs-131-		{
+Vintagestory.GameContent/BlockEntityCoalPile.cs-132-			if (ambientSound == null || !ambientSound.IsPlaying)
+Vintagestory.GameContent/BlockEntityCoalPile.cs-133-			{
+Vintagestory.GameContent/BlockEntityCoalPile.cs-134-				ambientSound = ((IClientWorldAccessor)Api.World).LoadSound(new SoundParams
+Vintagestory.GameContent/BlockEntityCoalPile.cs-135-				{
+Vintagestory.GameContent/BlockEntityCoalPile.cs:136:					Location = new AssetLocation("sounds/effect/embers.ogg"),
+Vintagestory.GameContent/BlockEntityCoalPile.cs-137-					ShouldLoop = true,
+Vintagestory.GameContent/BlockEntityCoalPile.cs-138-					Position = Pos.ToVec3f().Add(0.5f, 0.25f, 0.5f),
+Vintagestory.GameContent/BlockEntityCoalPile.cs-139-					DisposeOnFinish = false,
+Vintagestory.GameContent/BlockEntityCoalPile.cs-140-					Volume = 1f
+Vintagestory.GameContent/BlockEntityCoalPile.cs-141-				});
+Vintagestory.GameContent/BlockEntityCoalPile.cs-142-				if (ambientSound != null)
+Vintagestory.GameContent/BlockEntityCoalPile.cs-143-				{
+Vintagestory.GameContent/BlockEntityCoalPile.cs-144-					ambientSound.PlaybackPosition = ambientSound.SoundLengthSeconds * (float)Api.World.Rand.NextDouble();
+Vintagestory.GameContent/BlockEntityCoalPile.cs-145-					ambientSound.Start();
+Vintagestory.GameContent/BlockEntityCoalPile.cs-146-				}
+Vintagestory.GameContent/BlockEntityCoalPile.cs-147-			}
+Vintagestory.GameContent/BlockEntityCoalPile.cs-148-			listenerId = RegisterGameTickListener(onBurningTickClient, 100);
+Vintagestory.GameContent/BlockEntityCoalPile.cs-149-		}
+Vintagestory.GameContent/BlockEntityCoalPile.cs-150-		else if (!IsExternallyTicked)
+Vintagestory.GameContent/BlockEntityCoalPile.cs-151-		{
+Vintagestory.GameContent/BlockEntityCoalPile.cs-152-			RegisterServerTickListener();
+Vintagestory.GameContent/BlockEntityCoalPile.cs-153-		}
+Vintagestory.GameContent/BlockEntityCoalPile.cs-154-	}
+Vintagestory.GameContent/BlockEntityCoalPile.cs-155-
+Vintagestory.GameContent/BlockEntityCoalPile.cs-156-	public static void SpawnBurningCoalParticles(ICoreAPI api, Vec3d pos, float addX = 1f, float addZ = 1f)
+Vintagestory.GameContent/BlockEntityCoalPile.cs-157-	{
+Vintagestory.GameContent/BlockEntityCoalPile.cs-158-		smokeParticles.MinQuantity = 0.25f;
+Vintagestory.GameContent/BlockEntityCoalPile.cs-159-		smokeParticles.OpacityEvolve = EvolvingNatFloat.create(EnumTransformFunction.QUADRATIC, -15f);
+Vintagestory.GameContent/BlockEntityCoalPile.cs-160-		smokeParticles.AddQuantity = 0f;
+Vintagestory.GameContent/BlockEntityCoalPile.cs-161-		smokeParticles.MinPos.Set(pos.X, pos.Y - 0.10000000149011612, pos.Z);
+--
+Vintagestory.GameContent/BlockEntityRiftWard.cs-48-	{
+Vintagestory.GameContent/BlockEntityRiftWard.cs-49-		ICoreAPI api = Api;
+Vintagestory.GameContent/BlockEntityRiftWard.cs-50-		if (api == null || api.Side != EnumAppSide.Client)
+Vintagestory.GameContent/BlockEntityRiftWard.cs-51-		{
+Vintagestory.GameContent/BlockEntityRiftWard.cs-52-			return;
+Vintagestory.GameContent/BlockEntityRiftWard.cs-53-		}
+Vintagestory.GameContent/BlockEntityRiftWard.cs-54-		if (on)
+Vintagestory.GameContent/BlockEntityRiftWard.cs-55-		{
+Vintagestory.GameContent/BlockEntityRiftWard.cs-56-			if (ambientSound == null || !ambientSound.IsPlaying)
+Vintagestory.GameContent/BlockEntityRiftWard.cs-57-			{
+Vintagestory.GameContent/BlockEntityRiftWard.cs-58-				ambientSound = ((IClientWorldAccessor)Api.World).LoadSound(new SoundParams
+Vintagestory.GameContent/BlockEntityRiftWard.cs-59-				{
+Vintagestory.GameContent/BlockEntityRiftWard.cs:60:					Location = new AssetLocation("sounds/block/riftward.ogg"),
+Vintagestory.GameContent/BlockEntityRiftWard.cs-61-					ShouldLoop = true,
+Vintagestory.GameContent/BlockEntityRiftWard.cs-62-					Position = Pos.ToVec3f().Add(0.5f, 0.5f, 0.5f),
+Vintagestory.GameContent/BlockEntityRiftWard.cs-63-					DisposeOnFinish = false,
+Vintagestory.GameContent/BlockEntityRiftWard.cs-64-					Volume = 0f,
+Vintagestory.GameContent/BlockEntityRiftWard.cs-65-					Range = 6f,
+Vintagestory.GameContent/BlockEntityRiftWard.cs-66-					SoundType = EnumSoundType.Ambient
+Vintagestory.GameContent/BlockEntityRiftWard.cs-67-				});
+Vintagestory.GameContent/BlockEntityRiftWard.cs-68-				if (ambientSound != null)
+Vintagestory.GameContent/BlockEntityRiftWard.cs-69-				{
+Vintagestory.GameContent/BlockEntityRiftWard.cs-70-					ambientSound.Start();
+Vintagestory.GameContent/BlockEntityRiftWard.cs-71-					ambientSound.FadeTo(0.5, 1f, (ILoadedSound s) =>
+Vintagestory.GameContent/BlockEntityRiftWard.cs-72-					{
+Vintagestory.GameContent/BlockEntityRiftWard.cs-73-					});
+Vintagestory.GameContent/BlockEntityRiftWard.cs-74-					ambientSound.PlaybackPosition = ambientSound.SoundLengthSeconds * (float)Api.World.Rand.NextDouble();
+Vintagestory.GameContent/BlockEntityRiftWard.cs-75-				}
+Vintagestory.GameContent/BlockEntityRiftWard.cs-76-			}
+Vintagestory.GameContent/BlockEntityRiftWard.cs-77-			else if (ambientSound.IsPlaying)
+Vintagestory.GameContent/BlockEntityRiftWard.cs-78-			{
+Vintagestory.GameContent/BlockEntityRiftWard.cs-79-				ambientSound.FadeTo(0.5, 1f, (ILoadedSound s) =>
+Vintagestory.GameContent/BlockEntityRiftWard.cs-80-				{
+Vintagestory.GameContent/BlockEntityRiftWard.cs-81-				});
+Vintagestory.GameContent/BlockEntityRiftWard.cs-82-			}
+Vintagestory.GameContent/BlockEntityRiftWard.cs-83-		}
+Vintagestory.GameContent/BlockEntityRiftWard.cs-84-		else
+Vintagestory.GameContent/BlockEntityRiftWard.cs-85-		{
+--
+Vintagestory.GameContent/BlockEntityClayForm.cs-160-			else
+Vintagestory.GameContent/BlockEntityClayForm.cs-161-			{
+Vintagestory.GameContent/BlockEntityClayForm.cs-162-				num = 1;
+Vintagestory.GameContent/BlockEntityClayForm.cs-163-			}
+Vintagestory.GameContent/BlockEntityClayForm.cs-164-		}
+Vintagestory.GameContent/BlockEntityClayForm.cs-165-		if (num != 3)
+Vintagestory.GameContent/BlockEntityClayForm.cs-166-		{
+Vintagestory.GameContent/BlockEntityClayForm.cs-167-			flag = (mouseBreakMode ? OnRemove(num2, voxelPos, facing, num) : OnAdd(num2, voxelPos, facing, num));
+Vintagestory.GameContent/BlockEntityClayForm.cs-168-		}
+Vintagestory.GameContent/BlockEntityClayForm.cs-169-		Api.World.FrameProfiler.Mark("clayform-modified3");
+Vintagestory.GameContent/BlockEntityClayForm.cs-170-		if (flag)
+Vintagestory.GameContent/BlockEntityClayForm.cs-171-		{
+Vintagestory.GameContent/BlockEntityClayForm.cs:172:			Api.World.PlaySoundAt(new AssetLocation("sounds/player/clayform.ogg"), byPlayer, byPlayer, randomizePitch: true, 8f);
+Vintagestory.GameContent/BlockEntityClayForm.cs-173-			Api.World.FrameProfiler.Mark("clayform-playsound");
+Vintagestory.GameContent/BlockEntityClayForm.cs-174-		}
+Vintagestory.GameContent/BlockEntityClayForm.cs-175-		num2 = NextNotMatchingRecipeLayer(num2);
+Vintagestory.GameContent/BlockEntityClayForm.cs-176-		RegenMeshAndSelectionBoxes(num2);
+Vintagestory.GameContent/BlockEntityClayForm.cs-177-		Api.World.FrameProfiler.Mark("clayform-regenmesh");
+Vintagestory.GameContent/BlockEntityClayForm.cs-178-		Api.World.BlockAccessor.MarkBlockDirty(Pos);
+Vintagestory.GameContent/BlockEntityClayForm.cs-179-		Api.World.BlockAccessor.MarkBlockEntityDirty(Pos);
+Vintagestory.GameContent/BlockEntityClayForm.cs-180-		if (!HasAnyVoxel())
+Vintagestory.GameContent/BlockEntityClayForm.cs-181-		{
+Vintagestory.GameContent/BlockEntityClayForm.cs-182-			AvailableVoxels = 0;
+Vintagestory.GameContent/BlockEntityClayForm.cs-183-			workItemStack = null;
+Vintagestory.GameContent/BlockEntityClayForm.cs-184-			Api.World.BlockAccessor.SetBlock(0, Pos);
+Vintagestory.GameContent/BlockEntityClayForm.cs-185-		}
+Vintagestory.GameContent/BlockEntityClayForm.cs-186-		else
+Vintagestory.GameContent/BlockEntityClayForm.cs-187-		{
+Vintagestory.GameContent/BlockEntityClayForm.cs-188-			CheckIfFinished(byPlayer, num2);
+Vintagestory.GameContent/BlockEntityClayForm.cs-189-			Api.World.FrameProfiler.Mark("clayform-checkfinished");
+Vintagestory.GameContent/BlockEntityClayForm.cs-190-			MarkDirty();
+Vintagestory.GameContent/BlockEntityClayForm.cs-191-		}
+Vintagestory.GameContent/BlockEntityClayForm.cs-192-	}
+Vintagestory.GameContent/BlockEntityClayForm.cs-193-
+Vintagestory.GameContent/BlockEntityClayForm.cs-194-	public void CheckIfFinished(IPlayer byPlayer, int layer)
+Vintagestory.GameContent/BlockEntityClayForm.cs-195-	{
+Vintagestory.GameContent/BlockEntityClayForm.cs-196-		if (!MatchesRecipe(layer) || !(Api.World is IServerWorldAccessor))
+Vintagestory.GameContent/BlockEntityClayForm.cs-197-		{
+--
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-112-			AiTaskManager taskManager = entity.GetBehavior<EntityBehaviorTaskAI>().TaskManager;
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-113-			taskManager.StopTask<AiTaskWander>();
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-114-			taskManager.StopTask<AiTaskSeekEntity>();
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-115-			taskManager.StopTask<AiTaskSeekFoodAndEat>();
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-116-			taskManager.StopTask<AiTaskStayCloseToEntity>();
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-117-		}
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-118-		else if (entity.World is IClientWorldAccessor clientWorldAccessor)
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-119-		{
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-120-			milkSound?.Dispose();
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-121-			milkSound = clientWorldAccessor.LoadSound(new SoundParams
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-122-			{
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-123-				DisposeOnFinish = true,
+Vintagestory.GameContent/EntityBehaviorMilkable.cs:124:				Location = new AssetLocation("sounds/creature/sheep/milking.ogg"),
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-125-				Position = entity.Pos.XYZFloat,
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-126-				SoundType = EnumSoundType.Sound
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-127-			});
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-128-			milkSound.Start();
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-129-		}
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-130-		return true;
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-131-	}
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-132-
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-133-	protected bool CanMilk()
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-134-	{
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-135-		if (bhmul == null)
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-136-		{
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-137-			return false;
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-138-		}
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-139-		if ((double)entity.WatchedAttributes.GetFloat("stressLevel") > 0.1)
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-140-		{
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-141-			(entity.Api as ICoreClientAPI)?.TriggerIngameError(this, "notready", Lang.Get("Currently too stressed to be milkable"));
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-142-			return false;
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-143-		}
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-144-		IGameCalendar calendar = entity.World.Calendar;
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-145-		if (Math.Max(0.0, calendar.TotalDays - bhmul.TotalDaysLastBirth) >= (double)lactatingDaysAfterBirth)
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-146-		{
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-147-			return false;
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-148-		}
+Vintagestory.GameContent/EntityBehaviorMilkable.cs-149-		return !(calendar.TotalHours - lastMilkedTotalHours < (double)calendar.HoursPerDay);
+--
+Vintagestory.GameContent/BlockPan.cs-244-		{
+Vintagestory.GameContent/BlockPan.cs-245-			ModelTransform modelTransform = new ModelTransform();
+Vintagestory.GameContent/BlockPan.cs-246-			modelTransform.EnsureDefaultValues();
+Vintagestory.GameContent/BlockPan.cs-247-			modelTransform.Origin.Set(0f, 0f, 0f);
+Vintagestory.GameContent/BlockPan.cs-248-			if (secondsUsed > 0.5f)
+Vintagestory.GameContent/BlockPan.cs-249-			{
+Vintagestory.GameContent/BlockPan.cs-250-				modelTransform.Translation.X = Math.Min(0.25f, GameMath.Cos(10f * secondsUsed) / 4f);
+Vintagestory.GameContent/BlockPan.cs-251-				modelTransform.Translation.Y = Math.Min(0.15f, GameMath.Sin(10f * secondsUsed) / 6.666f);
+Vintagestory.GameContent/BlockPan.cs-252-				if (sound == null)
+Vintagestory.GameContent/BlockPan.cs-253-				{
+Vintagestory.GameContent/BlockPan.cs-254-					sound = (api as ICoreClientAPI).World.LoadSound(new SoundParams
+Vintagestory.GameContent/BlockPan.cs-255-					{
+Vintagestory.GameContent/BlockPan.cs:256:						Location = new AssetLocation("sounds/player/panning.ogg"),
+Vintagestory.GameContent/BlockPan.cs-257-						ShouldLoop = false,
+Vintagestory.GameContent/BlockPan.cs-258-						RelativePosition = true,
+Vintagestory.GameContent/BlockPan.cs-259-						Position = new Vec3f(),
+Vintagestory.GameContent/BlockPan.cs-260-						DisposeOnFinish = true,
+Vintagestory.GameContent/BlockPan.cs-261-						Volume = 0.5f,
+Vintagestory.GameContent/BlockPan.cs-262-						Range = 8f
+Vintagestory.GameContent/BlockPan.cs-263-					});
+Vintagestory.GameContent/BlockPan.cs-264-					sound.Start();
+Vintagestory.GameContent/BlockPan.cs-265-				}
+Vintagestory.GameContent/BlockPan.cs-266-			}
+Vintagestory.GameContent/BlockPan.cs-267-			modelTransform.Translation.X -= Math.Min(1.6f, secondsUsed * 4f * 1.57f);
+Vintagestory.GameContent/BlockPan.cs-268-			modelTransform.Translation.Y -= Math.Min(0.1f, secondsUsed * 2f);
+Vintagestory.GameContent/BlockPan.cs-269-			modelTransform.Translation.Z -= Math.Min(1f, secondsUsed * 180f);
+Vintagestory.GameContent/BlockPan.cs-270-			modelTransform.Scale = 1f + Math.Min(0.6f, 2f * secondsUsed);
+Vintagestory.GameContent/BlockPan.cs-271-			return secondsUsed <= 4f;
+Vintagestory.GameContent/BlockPan.cs-272-		}
+Vintagestory.GameContent/BlockPan.cs-273-		return true;
+Vintagestory.GameContent/BlockPan.cs-274-	}
+Vintagestory.GameContent/BlockPan.cs-275-
+Vintagestory.GameContent/BlockPan.cs-276-	public override bool OnHeldInteractCancel(float secondsUsed, ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel, EnumItemUseCancelReason cancelReason)
+Vintagestory.GameContent/BlockPan.cs-277-	{
+Vintagestory.GameContent/BlockPan.cs-278-		if (cancelReason == EnumItemUseCancelReason.ReleasedMouse)
+Vintagestory.GameContent/BlockPan.cs-279-		{
+Vintagestory.GameContent/BlockPan.cs-280-			return false;
+Vintagestory.GameContent/BlockPan.cs-281-		}
+--
+Vintagestory.GameContent/TutorialBase.cs-78-				if (flag3)
+Vintagestory.GameContent/TutorialBase.cs-79-				{
+Vintagestory.GameContent/TutorialBase.cs-80-					step.ToJson(StepDataForSaving);
+Vintagestory.GameContent/TutorialBase.cs-81-				}
+Vintagestory.GameContent/TutorialBase.cs-82-				if (step.Complete)
+Vintagestory.GameContent/TutorialBase.cs-83-				{
+Vintagestory.GameContent/TutorialBase.cs-84-					flag2 = true;
+Vintagestory.GameContent/TutorialBase.cs-85-				}
+Vintagestory.GameContent/TutorialBase.cs-86-			}
+Vintagestory.GameContent/TutorialBase.cs-87-		}
+Vintagestory.GameContent/TutorialBase.cs-88-		if (flag2)
+Vintagestory.GameContent/TutorialBase.cs-89-		{
+Vintagestory.GameContent/TutorialBase.cs:90:			capi.Gui.PlaySound(new AssetLocation("sounds/tutorialstepsuccess.ogg"));
+Vintagestory.GameContent/TutorialBase.cs-91-			Save();
+Vintagestory.GameContent/TutorialBase.cs-92-		}
+Vintagestory.GameContent/TutorialBase.cs-93-		return flag;
+Vintagestory.GameContent/TutorialBase.cs-94-	}
+Vintagestory.GameContent/TutorialBase.cs-95-
+Vintagestory.GameContent/TutorialBase.cs-96-	public void addSteps(params TutorialStepBase[] steps)
+Vintagestory.GameContent/TutorialBase.cs-97-	{
+Vintagestory.GameContent/TutorialBase.cs-98-		for (int i = 0; i < steps.Length; i++)
+Vintagestory.GameContent/TutorialBase.cs-99-		{
+Vintagestory.GameContent/TutorialBase.cs-100-			steps[i].index = i;
+Vintagestory.GameContent/TutorialBase.cs-101-		}
+Vintagestory.GameContent/TutorialBase.cs-102-		this.steps.AddRange(steps);
+Vintagestory.GameContent/TutorialBase.cs-103-	}
+Vintagestory.GameContent/TutorialBase.cs-104-
+Vintagestory.GameContent/TutorialBase.cs-105-	public List<TutorialStepBase> GetTutorialSteps(bool skipOld)
+Vintagestory.GameContent/TutorialBase.cs-106-	{
+Vintagestory.GameContent/TutorialBase.cs-107-		if (steps.Count == 0)
+Vintagestory.GameContent/TutorialBase.cs-108-		{
+Vintagestory.GameContent/TutorialBase.cs-109-			initTutorialSteps();
+Vintagestory.GameContent/TutorialBase.cs-110-		}
+Vintagestory.GameContent/TutorialBase.cs-111-		List<TutorialStepBase> list = new List<TutorialStepBase>();
+Vintagestory.GameContent/TutorialBase.cs-112-		int num = 1;
+Vintagestory.GameContent/TutorialBase.cs-113-		foreach (TutorialStepBase step in steps)
+Vintagestory.GameContent/TutorialBase.cs-114-		{
+Vintagestory.GameContent/TutorialBase.cs-115-			if (num <= 0)
+--
+Vintagestory.GameContent/TutorialBase.cs-140-
+Vintagestory.GameContent/TutorialBase.cs-141-	public void Skip(int cnt)
+Vintagestory.GameContent/TutorialBase.cs-142-	{
+Vintagestory.GameContent/TutorialBase.cs-143-		while (cnt-- > 0)
+Vintagestory.GameContent/TutorialBase.cs-144-		{
+Vintagestory.GameContent/TutorialBase.cs-145-			TutorialStepBase tutorialStepBase = steps.FirstOrDefault((TutorialStepBase s) => !s.Complete);
+Vintagestory.GameContent/TutorialBase.cs-146-			if (tutorialStepBase != null)
+Vintagestory.GameContent/TutorialBase.cs-147-			{
+Vintagestory.GameContent/TutorialBase.cs-148-				tutorialStepBase.Skip();
+Vintagestory.GameContent/TutorialBase.cs-149-				tutorialStepBase.ToJson(StepDataForSaving);
+Vintagestory.GameContent/TutorialBase.cs-150-			}
+Vintagestory.GameContent/TutorialBase.cs-151-		}
+Vintagestory.GameContent/TutorialBase.cs:152:		capi.Gui.PlaySound(new AssetLocation("sounds/tutorialstepsuccess.ogg"));
+Vintagestory.GameContent/TutorialBase.cs-153-	}
+Vintagestory.GameContent/TutorialBase.cs-154-
+Vintagestory.GameContent/TutorialBase.cs-155-	public void Save()
+Vintagestory.GameContent/TutorialBase.cs-156-	{
+Vintagestory.GameContent/TutorialBase.cs-157-		JsonObject jsonObject = new JsonObject(new JObject());
+Vintagestory.GameContent/TutorialBase.cs-158-		foreach (TutorialStepBase step in steps)
+Vintagestory.GameContent/TutorialBase.cs-159-		{
+Vintagestory.GameContent/TutorialBase.cs-160-			step.ToJson(jsonObject);
+Vintagestory.GameContent/TutorialBase.cs-161-		}
+Vintagestory.GameContent/TutorialBase.cs-162-		capi.StoreModConfig(jsonObject, "tutorial-" + PageCode + ".json");
+Vintagestory.GameContent/TutorialBase.cs-163-	}
+Vintagestory.GameContent/TutorialBase.cs-164-
+Vintagestory.GameContent/TutorialBase.cs-165-	public void Load()
+Vintagestory.GameContent/TutorialBase.cs-166-	{
+Vintagestory.GameContent/TutorialBase.cs-167-		try
+Vintagestory.GameContent/TutorialBase.cs-168-		{
+Vintagestory.GameContent/TutorialBase.cs-169-			stepData = capi.LoadModConfig("tutorial-" + PageCode + ".json");
+Vintagestory.GameContent/TutorialBase.cs-170-		}
+Vintagestory.GameContent/TutorialBase.cs-171-		catch (Exception e)
+Vintagestory.GameContent/TutorialBase.cs-172-		{
+Vintagestory.GameContent/TutorialBase.cs-173-			capi.Logger.Error("Failed to load tutorial-" + PageCode + ".json, the tutorial will be reset.");
+Vintagestory.GameContent/TutorialBase.cs-174-			capi.Logger.Error(e);
+Vintagestory.GameContent/TutorialBase.cs-175-		}
+Vintagestory.GameContent/TutorialBase.cs-176-		if (stepData == null)
+Vintagestory.GameContent/TutorialBase.cs-177-		{
+--
+Vintagestory.GameContent/EntityBeeMob.cs-11-
+Vintagestory.GameContent/EntityBeeMob.cs-12-	private Vec3f soundpos;
+Vintagestory.GameContent/EntityBeeMob.cs-13-
+Vintagestory.GameContent/EntityBeeMob.cs-14-	public override bool IsInteractable => false;
+Vintagestory.GameContent/EntityBeeMob.cs-15-
+Vintagestory.GameContent/EntityBeeMob.cs-16-	public override void Initialize(EntityProperties properties, ICoreAPI api, long InChunkIndex3d)
+Vintagestory.GameContent/EntityBeeMob.cs-17-	{
+Vintagestory.GameContent/EntityBeeMob.cs-18-		base.Initialize(properties, api, InChunkIndex3d);
+Vintagestory.GameContent/EntityBeeMob.cs-19-		if (buzzSound == null && World.Side == EnumAppSide.Client)
+Vintagestory.GameContent/EntityBeeMob.cs-20-		{
+Vintagestory.GameContent/EntityBeeMob.cs-21-			buzzSound = ((IClientWorldAccessor)World).LoadSound(new SoundParams
+Vintagestory.GameContent/EntityBeeMob.cs-22-			{
+Vintagestory.GameContent/EntityBeeMob.cs:23:				Location = new AssetLocation("sounds/creature/beemob.ogg"),
+Vintagestory.GameContent/EntityBeeMob.cs-24-				ShouldLoop = true,
+Vintagestory.GameContent/EntityBeeMob.cs-25-				Position = (soundpos = Pos.XYZ.ToVec3f().Add(0.5f, 0.25f, 0.5f)),
+Vintagestory.GameContent/EntityBeeMob.cs-26-				DisposeOnFinish = false,
+Vintagestory.GameContent/EntityBeeMob.cs-27-				SoundType = EnumSoundType.Entity,
+Vintagestory.GameContent/EntityBeeMob.cs-28-				Volume = 0.25f
+Vintagestory.GameContent/EntityBeeMob.cs-29-			});
+Vintagestory.GameContent/EntityBeeMob.cs-30-			buzzSound.Start();
+Vintagestory.GameContent/EntityBeeMob.cs-31-		}
+Vintagestory.GameContent/EntityBeeMob.cs-32-		AnimManager.StartAnimation("enraged");
+Vintagestory.GameContent/EntityBeeMob.cs-33-	}
+Vintagestory.GameContent/EntityBeeMob.cs-34-
+Vintagestory.GameContent/EntityBeeMob.cs-35-	public override void OnGameTick(float dt)
+Vintagestory.GameContent/EntityBeeMob.cs-36-	{
+Vintagestory.GameContent/EntityBeeMob.cs-37-		if (soundpos != null)
+Vintagestory.GameContent/EntityBeeMob.cs-38-		{
+Vintagestory.GameContent/EntityBeeMob.cs-39-			soundpos.X = (float)Pos.X;
+Vintagestory.GameContent/EntityBeeMob.cs-40-			soundpos.Y = (float)Pos.Y;
+Vintagestory.GameContent/EntityBeeMob.cs-41-			soundpos.Z = (float)Pos.Z;
+Vintagestory.GameContent/EntityBeeMob.cs-42-			buzzSound.SetPosition(soundpos);
+Vintagestory.GameContent/EntityBeeMob.cs-43-		}
+Vintagestory.GameContent/EntityBeeMob.cs-44-		base.OnGameTick(dt);
+Vintagestory.GameContent/EntityBeeMob.cs-45-	}
+Vintagestory.GameContent/EntityBeeMob.cs-46-
+Vintagestory.GameContent/EntityBeeMob.cs-47-	public override void OnEntityDespawn(EntityDespawnData despawn)
+Vintagestory.GameContent/EntityBeeMob.cs-48-	{
+--
+Vintagestory.GameContent/BlockEntityBloomery.cs-132-		}
+Vintagestory.GameContent/BlockEntityBloomery.cs-133-	}
+Vintagestory.GameContent/BlockEntityBloomery.cs-134-
+Vintagestory.GameContent/BlockEntityBloomery.cs-135-	public void startSound()
+Vintagestory.GameContent/BlockEntityBloomery.cs-136-	{
+Vintagestory.GameContent/BlockEntityBloomery.cs-137-		if (ambientSound == null)
+Vintagestory.GameContent/BlockEntityBloomery.cs-138-		{
+Vintagestory.GameContent/BlockEntityBloomery.cs-139-			ICoreAPI api = Api;
+Vintagestory.GameContent/BlockEntityBloomery.cs-140-			if (api != null && api.Side == EnumAppSide.Client)
+Vintagestory.GameContent/BlockEntityBloomery.cs-141-			{
+Vintagestory.GameContent/BlockEntityBloomery.cs-142-				ambientSound = (Api as ICoreClientAPI).World.LoadSound(new SoundParams
+Vintagestory.GameContent/BlockEntityBloomery.cs-143-				{
+Vintagestory.GameContent/BlockEntityBloomery.cs:144:					Location = new AssetLocation("sounds/environment/fire.ogg"),
+Vintagestory.GameContent/BlockEntityBloomery.cs-145-					ShouldLoop = true,
+Vintagestory.GameContent/BlockEntityBloomery.cs-146-					Position = Pos.ToVec3f().Add(0.5f, 0.25f, 0.5f),
+Vintagestory.GameContent/BlockEntityBloomery.cs-147-					DisposeOnFinish = false,
+Vintagestory.GameContent/BlockEntityBloomery.cs-148-					Volume = 0.3f,
+Vintagestory.GameContent/BlockEntityBloomery.cs-149-					Range = 8f
+Vintagestory.GameContent/BlockEntityBloomery.cs-150-				});
+Vintagestory.GameContent/BlockEntityBloomery.cs-151-				ambientSound.Start();
+Vintagestory.GameContent/BlockEntityBloomery.cs-152-			}
+Vintagestory.GameContent/BlockEntityBloomery.cs-153-		}
+Vintagestory.GameContent/BlockEntityBloomery.cs-154-	}
+Vintagestory.GameContent/BlockEntityBloomery.cs-155-
+Vintagestory.GameContent/BlockEntityBloomery.cs-156-	public void stopSound()
+Vintagestory.GameContent/BlockEntityBloomery.cs-157-	{
+Vintagestory.GameContent/BlockEntityBloomery.cs-158-		if (ambientSound != null)
+Vintagestory.GameContent/BlockEntityBloomery.cs-159-		{
+Vintagestory.GameContent/BlockEntityBloomery.cs-160-			ambientSound.Stop();
+Vintagestory.GameContent/BlockEntityBloomery.cs-161-			ambientSound.Dispose();
+Vintagestory.GameContent/BlockEntityBloomery.cs-162-			ambientSound = null;
+Vintagestory.GameContent/BlockEntityBloomery.cs-163-		}
+Vintagestory.GameContent/BlockEntityBloomery.cs-164-	}
+Vintagestory.GameContent/BlockEntityBloomery.cs-165-
+Vintagestory.GameContent/BlockEntityBloomery.cs-166-	private void OnGameTick(float dt)
+Vintagestory.GameContent/BlockEntityBloomery.cs-167-	{
+Vintagestory.GameContent/BlockEntityBloomery.cs-168-		if (Api.Side == EnumAppSide.Client)
+Vintagestory.GameContent/BlockEntityBloomery.cs-169-		{
+--
+Vintagestory.GameContent/BlockWateringCan.cs-89-			coreClientAPI.World.PlaySoundAt(new AssetLocation("sounds/effect/watering"), entity, player);
+Vintagestory.GameContent/BlockWateringCan.cs-90-		}
+Vintagestory.GameContent/BlockWateringCan.cs-91-		if (entity.Controls.HandUse == EnumHandInteract.HeldItemInteract)
+Vintagestory.GameContent/BlockWateringCan.cs-92-		{
+Vintagestory.GameContent/BlockWateringCan.cs-93-			if (pouringLoop != null)
+Vintagestory.GameContent/BlockWateringCan.cs-94-			{
+Vintagestory.GameContent/BlockWateringCan.cs-95-				pouringLoop.FadeIn(0.3f, null);
+Vintagestory.GameContent/BlockWateringCan.cs-96-				return;
+Vintagestory.GameContent/BlockWateringCan.cs-97-			}
+Vintagestory.GameContent/BlockWateringCan.cs-98-			pouringLoop = coreClientAPI.World.LoadSound(new SoundParams
+Vintagestory.GameContent/BlockWateringCan.cs-99-			{
+Vintagestory.GameContent/BlockWateringCan.cs-100-				DisposeOnFinish = false,
+Vintagestory.GameContent/BlockWateringCan.cs:101:				Location = new AssetLocation("sounds/effect/watering-loop.ogg"),
+Vintagestory.GameContent/BlockWateringCan.cs-102-				Position = new Vec3f(),
+Vintagestory.GameContent/BlockWateringCan.cs-103-				RelativePosition = true,
+Vintagestory.GameContent/BlockWateringCan.cs-104-				ShouldLoop = true,
+Vintagestory.GameContent/BlockWateringCan.cs-105-				Range = 16f,
+Vintagestory.GameContent/BlockWateringCan.cs-106-				Volume = 0.2f,
+Vintagestory.GameContent/BlockWateringCan.cs-107-				Pitch = 0.5f
+Vintagestory.GameContent/BlockWateringCan.cs-108-			});
+Vintagestory.GameContent/BlockWateringCan.cs-109-			pouringLoop.Start();
+Vintagestory.GameContent/BlockWateringCan.cs-110-			pouringLoop.FadeIn(0.15f, null);
+Vintagestory.GameContent/BlockWateringCan.cs-111-		}
+Vintagestory.GameContent/BlockWateringCan.cs-112-	}
+Vintagestory.GameContent/BlockWateringCan.cs-113-
+Vintagestory.GameContent/BlockWateringCan.cs-114-	public override void OnGroundIdle(EntityItem entityItem)
+Vintagestory.GameContent/BlockWateringCan.cs-115-	{
+Vintagestory.GameContent/BlockWateringCan.cs-116-		base.OnGroundIdle(entityItem);
+Vintagestory.GameContent/BlockWateringCan.cs-117-		if (entityItem.FeetInLiquid)
+Vintagestory.GameContent/BlockWateringCan.cs-118-		{
+Vintagestory.GameContent/BlockWateringCan.cs-119-			SetRemainingWateringSeconds(entityItem.Itemstack, CapacitySeconds);
+Vintagestory.GameContent/BlockWateringCan.cs-120-		}
+Vintagestory.GameContent/BlockWateringCan.cs-121-	}
+Vintagestory.GameContent/BlockWateringCan.cs-122-
+Vintagestory.GameContent/BlockWateringCan.cs-123-	public override BlockDropItemStack[] GetDropsForHandbook(ItemStack handbookStack, IPlayer forPlayer)
+Vintagestory.GameContent/BlockWateringCan.cs-124-	{
+Vintagestory.GameContent/BlockWateringCan.cs-125-		return GetHandbookDropsFromBreakDrops(handbookStack, forPlayer);
+Vintagestory.GameContent/BlockWateringCan.cs-126-	}
+--
+Vintagestory.GameContent/PotInFirepitRenderer.cs-109-	{
+Vintagestory.GameContent/PotInFirepitRenderer.cs-110-		isInOutputSlot = true;
+Vintagestory.GameContent/PotInFirepitRenderer.cs-111-	}
+Vintagestory.GameContent/PotInFirepitRenderer.cs-112-
+Vintagestory.GameContent/PotInFirepitRenderer.cs-113-	public void SetCookingSoundVolume(float volume)
+Vintagestory.GameContent/PotInFirepitRenderer.cs-114-	{
+Vintagestory.GameContent/PotInFirepitRenderer.cs-115-		if (volume > 0f)
+Vintagestory.GameContent/PotInFirepitRenderer.cs-116-		{
+Vintagestory.GameContent/PotInFirepitRenderer.cs-117-			if (cookingSound == null)
+Vintagestory.GameContent/PotInFirepitRenderer.cs-118-			{
+Vintagestory.GameContent/PotInFirepitRenderer.cs-119-				cookingSound = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/PotInFirepitRenderer.cs-120-				{
+Vintagestory.GameContent/PotInFirepitRenderer.cs:121:					Location = new AssetLocation("sounds/effect/cooking.ogg"),
+Vintagestory.GameContent/PotInFirepitRenderer.cs-122-					ShouldLoop = true,
+Vintagestory.GameContent/PotInFirepitRenderer.cs-123-					Position = pos.ToVec3f().Add(0.5f, 0.25f, 0.5f),
+Vintagestory.GameContent/PotInFirepitRenderer.cs-124-					DisposeOnFinish = false,
+Vintagestory.GameContent/PotInFirepitRenderer.cs-125-					Range = 10f,
+Vintagestory.GameContent/PotInFirepitRenderer.cs-126-					ReferenceDistance = 3f,
+Vintagestory.GameContent/PotInFirepitRenderer.cs-127-					Volume = volume
+Vintagestory.GameContent/PotInFirepitRenderer.cs-128-				});
+Vintagestory.GameContent/PotInFirepitRenderer.cs-129-				cookingSound.Start();
+Vintagestory.GameContent/PotInFirepitRenderer.cs-130-			}
+Vintagestory.GameContent/PotInFirepitRenderer.cs-131-			else
+Vintagestory.GameContent/PotInFirepitRenderer.cs-132-			{
+Vintagestory.GameContent/PotInFirepitRenderer.cs-133-				cookingSound.SetVolume(volume);
+Vintagestory.GameContent/PotInFirepitRenderer.cs-134-			}
+Vintagestory.GameContent/PotInFirepitRenderer.cs-135-		}
+Vintagestory.GameContent/PotInFirepitRenderer.cs-136-		else if (cookingSound != null)
+Vintagestory.GameContent/PotInFirepitRenderer.cs-137-		{
+Vintagestory.GameContent/PotInFirepitRenderer.cs-138-			cookingSound.Stop();
+Vintagestory.GameContent/PotInFirepitRenderer.cs-139-			cookingSound.Dispose();
+Vintagestory.GameContent/PotInFirepitRenderer.cs-140-			cookingSound = null;
+Vintagestory.GameContent/PotInFirepitRenderer.cs-141-		}
+Vintagestory.GameContent/PotInFirepitRenderer.cs-142-	}
+Vintagestory.GameContent/PotInFirepitRenderer.cs-143-}
+--
+Vintagestory.GameContent/ItemHackingSpear.cs-67-		}
+Vintagestory.GameContent/ItemHackingSpear.cs-68-		else
+Vintagestory.GameContent/ItemHackingSpear.cs-69-		{
+Vintagestory.GameContent/ItemHackingSpear.cs-70-			if (entitySelection == null)
+Vintagestory.GameContent/ItemHackingSpear.cs-71-			{
+Vintagestory.GameContent/ItemHackingSpear.cs-72-				return;
+Vintagestory.GameContent/ItemHackingSpear.cs-73-			}
+Vintagestory.GameContent/ItemHackingSpear.cs-74-			JsonObject attributes = entitySelection.Entity.Properties.Attributes;
+Vintagestory.GameContent/ItemHackingSpear.cs-75-			bool num = attributes != null && attributes["hackedEntity"].Exists && api.ModLoader.GetModSystem<CharacterSystem>().HasTrait((byEntity as EntityPlayer).Player, "technical");
+Vintagestory.GameContent/ItemHackingSpear.cs-76-			ICoreServerAPI coreServerAPI = api as ICoreServerAPI;
+Vintagestory.GameContent/ItemHackingSpear.cs-77-			if (num)
+Vintagestory.GameContent/ItemHackingSpear.cs-78-			{
+Vintagestory.GameContent/ItemHackingSpear.cs:79:				coreServerAPI.World.PlaySoundAt(new AssetLocation("sounds/player/hackingspearhit.ogg"), entitySelection.Entity);
+Vintagestory.GameContent/ItemHackingSpear.cs-80-				if (api.World.Rand.NextDouble() < 0.15)
+Vintagestory.GameContent/ItemHackingSpear.cs-81-				{
+Vintagestory.GameContent/ItemHackingSpear.cs-82-					SpawnEntityInPlaceOf(entitySelection.Entity, entitySelection.Entity.Properties.Attributes["hackedEntity"].AsString(), byEntity);
+Vintagestory.GameContent/ItemHackingSpear.cs-83-					coreServerAPI.World.DespawnEntity(entitySelection.Entity, new EntityDespawnData
+Vintagestory.GameContent/ItemHackingSpear.cs-84-					{
+Vintagestory.GameContent/ItemHackingSpear.cs-85-						Reason = EnumDespawnReason.Removed
+Vintagestory.GameContent/ItemHackingSpear.cs-86-					});
+Vintagestory.GameContent/ItemHackingSpear.cs-87-				}
+Vintagestory.GameContent/ItemHackingSpear.cs-88-			}
+Vintagestory.GameContent/ItemHackingSpear.cs-89-		}
+Vintagestory.GameContent/ItemHackingSpear.cs-90-	}
+Vintagestory.GameContent/ItemHackingSpear.cs-91-
+Vintagestory.GameContent/ItemHackingSpear.cs-92-	private void callLocust(EntityAgent byEntity)
+Vintagestory.GameContent/ItemHackingSpear.cs-93-	{
+Vintagestory.GameContent/ItemHackingSpear.cs-94-		if (api.Side == EnumAppSide.Client)
+Vintagestory.GameContent/ItemHackingSpear.cs-95-		{
+Vintagestory.GameContent/ItemHackingSpear.cs-96-			return;
+Vintagestory.GameContent/ItemHackingSpear.cs-97-		}
+Vintagestory.GameContent/ItemHackingSpear.cs-98-		string uid = (byEntity as EntityPlayer).PlayerUID;
+Vintagestory.GameContent/ItemHackingSpear.cs-99-		Entity nearestEntity = api.ModLoader.GetModSystem<EntityPartitioning>().GetNearestEntity(byEntity.Pos.XYZ, 1000.0, (Entity e) => e.Alive && e.Properties.Variant.TryGetValue("state", out var value) && value == "hacked" && e.WatchedAttributes.GetString("guardedPlayerUid") == uid, EnumEntitySearchType.Creatures);
+Vintagestory.GameContent/ItemHackingSpear.cs-100-		if (nearestEntity != null)
+Vintagestory.GameContent/ItemHackingSpear.cs-101-		{
+Vintagestory.GameContent/ItemHackingSpear.cs-102-			AiTaskManager taskManager = nearestEntity.GetBehavior<EntityBehaviorTaskAI>().TaskManager;
+Vintagestory.GameContent/ItemHackingSpear.cs-103-			AiTaskComeToOwner aiTaskComeToOwner = taskManager.AllTasks.FirstOrDefault((IAiTask t) => t is AiTaskComeToOwner) as AiTaskComeToOwner;
+Vintagestory.GameContent/ItemHackingSpear.cs-104-			if (!(nearestEntity.Pos.DistanceTo(byEntity.Pos) > (double)aiTaskComeToOwner.TeleportMaxRange))
+--
+Vintagestory.GameContent/BlockEntityForge.cs-119-	public void ToggleAmbientSounds(bool on)
+Vintagestory.GameContent/BlockEntityForge.cs-120-	{
+Vintagestory.GameContent/BlockEntityForge.cs-121-		if (Api.Side != EnumAppSide.Client)
+Vintagestory.GameContent/BlockEntityForge.cs-122-		{
+Vintagestory.GameContent/BlockEntityForge.cs-123-			return;
+Vintagestory.GameContent/BlockEntityForge.cs-124-		}
+Vintagestory.GameContent/BlockEntityForge.cs-125-		if (on)
+Vintagestory.GameContent/BlockEntityForge.cs-126-		{
+Vintagestory.GameContent/BlockEntityForge.cs-127-			if (ambientSound == null || !ambientSound.IsPlaying)
+Vintagestory.GameContent/BlockEntityForge.cs-128-			{
+Vintagestory.GameContent/BlockEntityForge.cs-129-				ambientSound = ((IClientWorldAccessor)Api.World).LoadSound(new SoundParams
+Vintagestory.GameContent/BlockEntityForge.cs-130-				{
+Vintagestory.GameContent/BlockEntityForge.cs:131:					Location = new AssetLocation("sounds/effect/embers.ogg"),
+Vintagestory.GameContent/BlockEntityForge.cs-132-					ShouldLoop = true,
+Vintagestory.GameContent/BlockEntityForge.cs-133-					Position = Pos.ToVec3f().Add(0.5f, 0.25f, 0.5f),
+Vintagestory.GameContent/BlockEntityForge.cs-134-					DisposeOnFinish = false,
+Vintagestory.GameContent/BlockEntityForge.cs-135-					Volume = 1f
+Vintagestory.GameContent/BlockEntityForge.cs-136-				});
+Vintagestory.GameContent/BlockEntityForge.cs-137-				ambientSound.Start();
+Vintagestory.GameContent/BlockEntityForge.cs-138-			}
+Vintagestory.GameContent/BlockEntityForge.cs-139-		}
+Vintagestory.GameContent/BlockEntityForge.cs-140-		else
+Vintagestory.GameContent/BlockEntityForge.cs-141-		{
+Vintagestory.GameContent/BlockEntityForge.cs-142-			ambientSound.Stop();
+Vintagestory.GameContent/BlockEntityForge.cs-143-			ambientSound.Dispose();
+Vintagestory.GameContent/BlockEntityForge.cs-144-			ambientSound = null;
+Vintagestory.GameContent/BlockEntityForge.cs-145-		}
+Vintagestory.GameContent/BlockEntityForge.cs-146-	}
+Vintagestory.GameContent/BlockEntityForge.cs-147-
+Vintagestory.GameContent/BlockEntityForge.cs-148-	public void BlowAirInto(IWorldAccessor world, BlockPos pos, float amount, BlockFacing direction)
+Vintagestory.GameContent/BlockEntityForge.cs-149-	{
+Vintagestory.GameContent/BlockEntityForge.cs-150-		BlowAirInto(amount, direction);
+Vintagestory.GameContent/BlockEntityForge.cs-151-	}
+Vintagestory.GameContent/BlockEntityForge.cs-152-
+Vintagestory.GameContent/BlockEntityForge.cs-153-	public void BlowAirInto(float amount, BlockFacing direction)
+Vintagestory.GameContent/BlockEntityForge.cs-154-	{
+Vintagestory.GameContent/BlockEntityForge.cs-155-		if (burning)
+Vintagestory.GameContent/BlockEntityForge.cs-156-		{
+--
+Vintagestory.GameContent/ItemTemporalGear.cs-58-		else
+Vintagestory.GameContent/ItemTemporalGear.cs-59-		{
+Vintagestory.GameContent/ItemTemporalGear.cs-60-			if (blockSel == null || api.World.BlockAccessor.GetBlock(blockSel.Position) is BlockStaticTranslocator)
+Vintagestory.GameContent/ItemTemporalGear.cs-61-			{
+Vintagestory.GameContent/ItemTemporalGear.cs-62-				return;
+Vintagestory.GameContent/ItemTemporalGear.cs-63-			}
+Vintagestory.GameContent/ItemTemporalGear.cs-64-			if (byEntity.World is IClientWorldAccessor)
+Vintagestory.GameContent/ItemTemporalGear.cs-65-			{
+Vintagestory.GameContent/ItemTemporalGear.cs-66-				IClientWorldAccessor clientWorldAccessor = byEntity.World as IClientWorldAccessor;
+Vintagestory.GameContent/ItemTemporalGear.cs-67-				ILoadedSound sound;
+Vintagestory.GameContent/ItemTemporalGear.cs-68-				byEntity.World.Api.ObjectCache["temporalGearSound"] = (sound = clientWorldAccessor.LoadSound(new SoundParams
+Vintagestory.GameContent/ItemTemporalGear.cs-69-				{
+Vintagestory.GameContent/ItemTemporalGear.cs:70:					Location = new AssetLocation("sounds/effect/gears.ogg"),
+Vintagestory.GameContent/ItemTemporalGear.cs-71-					ShouldLoop = true,
+Vintagestory.GameContent/ItemTemporalGear.cs-72-					Position = blockSel.Position.ToVec3f().Add(0.5f, 0.25f, 0.5f),
+Vintagestory.GameContent/ItemTemporalGear.cs-73-					DisposeOnFinish = false,
+Vintagestory.GameContent/ItemTemporalGear.cs-74-					Volume = 1f,
+Vintagestory.GameContent/ItemTemporalGear.cs-75-					Pitch = 0.7f
+Vintagestory.GameContent/ItemTemporalGear.cs-76-				}));
+Vintagestory.GameContent/ItemTemporalGear.cs-77-				sound?.Start();
+Vintagestory.GameContent/ItemTemporalGear.cs-78-				byEntity.World.RegisterCallback((float dt) =>
+Vintagestory.GameContent/ItemTemporalGear.cs-79-				{
+Vintagestory.GameContent/ItemTemporalGear.cs-80-					if (byEntity.Controls.HandUse == EnumHandInteract.None)
+Vintagestory.GameContent/ItemTemporalGear.cs-81-					{
+Vintagestory.GameContent/ItemTemporalGear.cs-82-						sound?.Stop();
+Vintagestory.GameContent/ItemTemporalGear.cs-83-						sound?.Dispose();
+Vintagestory.GameContent/ItemTemporalGear.cs-84-					}
+Vintagestory.GameContent/ItemTemporalGear.cs-85-				}, 3600);
+Vintagestory.GameContent/ItemTemporalGear.cs-86-				byEntity.World.RegisterCallback((float dt) =>
+Vintagestory.GameContent/ItemTemporalGear.cs-87-				{
+Vintagestory.GameContent/ItemTemporalGear.cs-88-					if (byEntity.Controls.HandUse == EnumHandInteract.None)
+Vintagestory.GameContent/ItemTemporalGear.cs-89-					{
+Vintagestory.GameContent/ItemTemporalGear.cs-90-						sound?.Stop();
+Vintagestory.GameContent/ItemTemporalGear.cs-91-						sound?.Dispose();
+Vintagestory.GameContent/ItemTemporalGear.cs-92-					}
+Vintagestory.GameContent/ItemTemporalGear.cs-93-				}, 20);
+Vintagestory.GameContent/ItemTemporalGear.cs-94-			}
+Vintagestory.GameContent/ItemTemporalGear.cs-95-			handHandling = EnumHandHandling.PreventDefault;
+--
+Vintagestory.GameContent/ItemTemporalGear.cs-120-		if (byEntity.World.Side == EnumAppSide.Client)
+Vintagestory.GameContent/ItemTemporalGear.cs-121-		{
+Vintagestory.GameContent/ItemTemporalGear.cs-122-			ILoadedSound? loadedSound = ObjectCacheUtil.TryGet<ILoadedSound>(api, "temporalGearSound");
+Vintagestory.GameContent/ItemTemporalGear.cs-123-			loadedSound?.Stop();
+Vintagestory.GameContent/ItemTemporalGear.cs-124-			loadedSound?.Dispose();
+Vintagestory.GameContent/ItemTemporalGear.cs-125-		}
+Vintagestory.GameContent/ItemTemporalGear.cs-126-		if (blockSel != null && !((double)secondsUsed < 3.45))
+Vintagestory.GameContent/ItemTemporalGear.cs-127-		{
+Vintagestory.GameContent/ItemTemporalGear.cs-128-			slot.TakeOut(1);
+Vintagestory.GameContent/ItemTemporalGear.cs-129-			slot.MarkDirty();
+Vintagestory.GameContent/ItemTemporalGear.cs-130-			if (byEntity.World.Side == EnumAppSide.Client)
+Vintagestory.GameContent/ItemTemporalGear.cs-131-			{
+Vintagestory.GameContent/ItemTemporalGear.cs:132:				byEntity.World.PlaySoundAt(new AssetLocation("sounds/effect/portal.ogg"), byEntity, null, randomizePitch: false);
+Vintagestory.GameContent/ItemTemporalGear.cs-133-				particlesHeld.MinSize = 0.25f;
+Vintagestory.GameContent/ItemTemporalGear.cs-134-				particlesHeld.MaxSize = 0.5f;
+Vintagestory.GameContent/ItemTemporalGear.cs-135-				particlesHeld.MinQuantity = 300f;
+Vintagestory.GameContent/ItemTemporalGear.cs-136-				Vec3d pos = blockSel.Position.ToVec3d().Add(blockSel.HitPosition);
+Vintagestory.GameContent/ItemTemporalGear.cs-137-				SpawnParticles(byEntity.World, pos, final: true);
+Vintagestory.GameContent/ItemTemporalGear.cs-138-			}
+Vintagestory.GameContent/ItemTemporalGear.cs-139-			if (byEntity.World.Side == EnumAppSide.Server && byEntity is EntityPlayer entityPlayer && entityPlayer.World.PlayerByUid(entityPlayer.PlayerUID) is IServerPlayer serverPlayer)
+Vintagestory.GameContent/ItemTemporalGear.cs-140-			{
+Vintagestory.GameContent/ItemTemporalGear.cs-141-				int asInt = api.World.Config.GetAsInt("temporalGearRespawnUses", -1);
+Vintagestory.GameContent/ItemTemporalGear.cs-142-				serverPlayer.SetSpawnPosition(new PlayerSpawnPos
+Vintagestory.GameContent/ItemTemporalGear.cs-143-				{
+Vintagestory.GameContent/ItemTemporalGear.cs-144-					x = entityPlayer.Pos.XYZInt.X,
+Vintagestory.GameContent/ItemTemporalGear.cs-145-					y = entityPlayer.Pos.XYZInt.Y,
+Vintagestory.GameContent/ItemTemporalGear.cs-146-					z = entityPlayer.Pos.XYZInt.Z,
+Vintagestory.GameContent/ItemTemporalGear.cs-147-					yaw = entityPlayer.Pos.Yaw,
+Vintagestory.GameContent/ItemTemporalGear.cs-148-					pitch = entityPlayer.Pos.Pitch,
+Vintagestory.GameContent/ItemTemporalGear.cs-149-					RemainingUses = asInt
+Vintagestory.GameContent/ItemTemporalGear.cs-150-				});
+Vintagestory.GameContent/ItemTemporalGear.cs-151-			}
+Vintagestory.GameContent/ItemTemporalGear.cs-152-		}
+Vintagestory.GameContent/ItemTemporalGear.cs-153-	}
+Vintagestory.GameContent/ItemTemporalGear.cs-154-
+Vintagestory.GameContent/ItemTemporalGear.cs-155-	public override bool OnHeldInteractCancel(float secondsUsed, ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel, EnumItemUseCancelReason cancelReason)
+Vintagestory.GameContent/ItemTemporalGear.cs-156-	{
+Vintagestory.GameContent/ItemTemporalGear.cs-157-		if (byEntity.World.Side == EnumAppSide.Client)
+--
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-99-	internal void StartSqueeze(IPlayer byPlayer)
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-100-	{
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-101-		if (state == EnumCurdsBundleState.BundledStick && listenerId == 0L)
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-102-		{
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-103-			if (Api.Side == EnumAppSide.Client)
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-104-			{
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-105-				startSqueezeAnim();
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-106-			}
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-107-			else
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-108-			{
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-109-				(Api as ICoreServerAPI).Network.BroadcastBlockEntityPacket(Pos, 1010);
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-110-			}
+Vintagestory.GameContent/BECheeseCurdsBundle.cs:111:			Api.World.PlaySoundAt(new AssetLocation("sounds/player/wetclothsqueeze.ogg"), (double)Pos.X + 0.5, (double)Pos.InternalY + 0.5, (double)Pos.Z + 0.5, byPlayer, randomizePitch: false);
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-112-			listenerId = Api.World.RegisterGameTickListener(onSqueezing, 20);
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-113-			secondsPassed = 0f;
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-114-		}
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-115-	}
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-116-
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-117-	private void startSqueezeAnim()
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-118-	{
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-119-		animUtil.StartAnimation(new AnimationMetaData
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-120-		{
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-121-			Animation = "twist",
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-122-			Code = "twist",
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-123-			AnimationSpeed = 0.25f,
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-124-			EaseOutSpeed = 3f,
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-125-			EaseInSpeed = 3f
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-126-		});
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-127-	}
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-128-
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-129-	public override void OnReceivedServerPacket(int packetid, byte[] data)
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-130-	{
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-131-		if (packetid == 1010)
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-132-		{
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-133-			startSqueezeAnim();
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-134-		}
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-135-		base.OnReceivedServerPacket(packetid, data);
+Vintagestory.GameContent/BECheeseCurdsBundle.cs-136-	}
+--
+Vintagestory.GameContent/BlockEntityFruitPress.cs-263-			return;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-264-		}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-265-		JuiceableProperties juiceableProps = getJuiceableProps(mashStack);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-266-		double totalHours = Api.World.Calendar.TotalHours;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-267-		double num = mashStack.Attributes.GetDouble("squeezeRel", 1.0);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-268-		double num2 = 0.0;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-269-		if (Api.Side == EnumAppSide.Server && CompressAnimActive && num < 1.0 && pressSqueezeRel <= num && juiceableLitresLeft > 0.0)
+Vintagestory.GameContent/BlockEntityFruitPress.cs-270-		{
+Vintagestory.GameContent/BlockEntityFruitPress.cs-271-			squeezedLitresLeft = Math.Max(Math.Max(0.0, squeezedLitresLeft), juiceableLitresLeft - (juiceableLitresLeft + juiceableLitresTransfered) * screwPercent);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-272-			num2 = Math.Min(squeezedLitresLeft, Math.Round((totalHours - lastLiquidTransferTotalHours) * (CompressAnimActive ? GameMath.Clamp(squeezedLitresLeft * (1.0 - num) * 500.0, 25.0, 100.0) : 5.0), 2));
+Vintagestory.GameContent/BlockEntityFruitPress.cs-273-			if (!squeezeSoundPlayed)
+Vintagestory.GameContent/BlockEntityFruitPress.cs-274-			{
+Vintagestory.GameContent/BlockEntityFruitPress.cs:275:				Api.World.PlaySoundAt(new AssetLocation("sounds/player/wetclothsqueeze.ogg"), Pos, 0.0, null, randomizePitch: false);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-276-				squeezeSoundPlayed = true;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-277-			}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-278-		}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-279-		BlockLiquidContainerBase blockLiquidContainerBase = BucketSlot?.Itemstack?.Collectible as BlockLiquidContainerBase;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-280-		if (Api.Side == EnumAppSide.Server && juiceableProps != null && squeezedLitresLeft > 0.0)
+Vintagestory.GameContent/BlockEntityFruitPress.cs-281-		{
+Vintagestory.GameContent/BlockEntityFruitPress.cs-282-			ItemStack resolvedItemstack = juiceableProps.LiquidStack.ResolvedItemstack;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-283-			resolvedItemstack.StackSize = 999999;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-284-			float num3;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-285-			if (blockLiquidContainerBase != null && !blockLiquidContainerBase.IsFull(BucketSlot.Itemstack))
+Vintagestory.GameContent/BlockEntityFruitPress.cs-286-			{
+Vintagestory.GameContent/BlockEntityFruitPress.cs-287-				float currentLitres = blockLiquidContainerBase.GetCurrentLitres(BucketSlot.Itemstack);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-288-				if (num2 > 0.0)
+Vintagestory.GameContent/BlockEntityFruitPress.cs-289-				{
+Vintagestory.GameContent/BlockEntityFruitPress.cs-290-					blockLiquidContainerBase.TryPutLiquid(BucketSlot.Itemstack, resolvedItemstack, (float)num2);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-291-				}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-292-				num3 = blockLiquidContainerBase.GetCurrentLitres(BucketSlot.Itemstack) - currentLitres;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-293-			}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-294-			else
+Vintagestory.GameContent/BlockEntityFruitPress.cs-295-			{
+Vintagestory.GameContent/BlockEntityFruitPress.cs-296-				num3 = (float)num2;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-297-			}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-298-			juiceableLitresLeft -= num3;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-299-			squeezedLitresLeft -= ((pressSqueezeRel <= num) ? num3 : (num3 * 100f));
+Vintagestory.GameContent/BlockEntityFruitPress.cs-300-			juiceableLitresTransfered += num3;
+--
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-91-		}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-92-	}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-93-
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-94-	public void startSound()
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-95-	{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-96-		if (translocatingSound == null)
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-97-		{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-98-			ICoreAPI api = Api;
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-99-			if (api != null && api.Side == EnumAppSide.Client)
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-100-			{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-101-				translocatingSound = (Api as ICoreClientAPI).World.LoadSound(new SoundParams
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-102-				{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs:103:					Location = new AssetLocation("sounds/effect/translocate-active.ogg"),
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-104-					ShouldLoop = true,
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-105-					Position = Pos.ToVec3f(),
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-106-					RelativePosition = false,
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-107-					DisposeOnFinish = false,
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-108-					Volume = 0.5f
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-109-				});
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-110-				translocatingSound.Start();
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-111-			}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-112-		}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-113-	}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-114-
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-115-	public void stopSound()
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-116-	{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-117-		if (translocatingSound != null)
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-118-		{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-119-			translocatingSound.Stop();
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-120-			translocatingSound.Dispose();
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-121-			translocatingSound = null;
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-122-		}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-123-	}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-124-
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-125-	public void DoActivate()
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-126-	{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-127-		activated = true;
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-128-		canTeleport = true;
+--
+Vintagestory.GameContent/ItemPadlock.cs-48-			IPlayer player = (byEntity as EntityPlayer).Player;
+Vintagestory.GameContent/ItemPadlock.cs-49-			if (!modSystem.IsReinforced(blockSel.Position))
+Vintagestory.GameContent/ItemPadlock.cs-50-			{
+Vintagestory.GameContent/ItemPadlock.cs-51-				(byEntity.World.Api as ICoreClientAPI)?.TriggerIngameError(this, "cannotlock", Lang.Get("ingameerror-cannotlock-notreinforced"));
+Vintagestory.GameContent/ItemPadlock.cs-52-				return;
+Vintagestory.GameContent/ItemPadlock.cs-53-			}
+Vintagestory.GameContent/ItemPadlock.cs-54-			if (!modSystem.TryLock(blockSel.Position, player, Code.ToString()))
+Vintagestory.GameContent/ItemPadlock.cs-55-			{
+Vintagestory.GameContent/ItemPadlock.cs-56-				(byEntity.World.Api as ICoreClientAPI)?.TriggerIngameError(this, "cannotlock", Lang.Get("ingameerror-cannotlock"));
+Vintagestory.GameContent/ItemPadlock.cs-57-			}
+Vintagestory.GameContent/ItemPadlock.cs-58-			else
+Vintagestory.GameContent/ItemPadlock.cs-59-			{
+Vintagestory.GameContent/ItemPadlock.cs:60:				api.World.PlaySoundAt(new AssetLocation("sounds/tool/padlock.ogg"), player, player, randomizePitch: false, 12f);
+Vintagestory.GameContent/ItemPadlock.cs-61-				slot.TakeOut(1);
+Vintagestory.GameContent/ItemPadlock.cs-62-				slot.MarkDirty();
+Vintagestory.GameContent/ItemPadlock.cs-63-			}
+Vintagestory.GameContent/ItemPadlock.cs-64-			handling = EnumHandHandling.PreventDefault;
+Vintagestory.GameContent/ItemPadlock.cs-65-		}
+Vintagestory.GameContent/ItemPadlock.cs-66-		else
+Vintagestory.GameContent/ItemPadlock.cs-67-		{
+Vintagestory.GameContent/ItemPadlock.cs-68-			base.OnHeldInteractStart(slot, byEntity, blockSel, entitySel, firstEvent, ref handling);
+Vintagestory.GameContent/ItemPadlock.cs-69-		}
+Vintagestory.GameContent/ItemPadlock.cs-70-	}
+Vintagestory.GameContent/ItemPadlock.cs-71-
+Vintagestory.GameContent/ItemPadlock.cs-72-	public override WorldInteraction[] GetHeldInteractionHelp(ItemSlot inSlot)
+Vintagestory.GameContent/ItemPadlock.cs-73-	{
+Vintagestory.GameContent/ItemPadlock.cs-74-		return interactions.Append(base.GetHeldInteractionHelp(inSlot));
+Vintagestory.GameContent/ItemPadlock.cs-75-	}
+Vintagestory.GameContent/ItemPadlock.cs-76-}
+--
+Vintagestory.GameContent/BlockEntityQuern.cs-210-		}
+Vintagestory.GameContent/BlockEntityQuern.cs-211-	}
+Vintagestory.GameContent/BlockEntityQuern.cs-212-
+Vintagestory.GameContent/BlockEntityQuern.cs-213-	public void startSound()
+Vintagestory.GameContent/BlockEntityQuern.cs-214-	{
+Vintagestory.GameContent/BlockEntityQuern.cs-215-		if (ambientSound == null)
+Vintagestory.GameContent/BlockEntityQuern.cs-216-		{
+Vintagestory.GameContent/BlockEntityQuern.cs-217-			ICoreAPI api = Api;
+Vintagestory.GameContent/BlockEntityQuern.cs-218-			if (api != null && api.Side == EnumAppSide.Client)
+Vintagestory.GameContent/BlockEntityQuern.cs-219-			{
+Vintagestory.GameContent/BlockEntityQuern.cs-220-				ambientSound = (Api as ICoreClientAPI).World.LoadSound(new SoundParams
+Vintagestory.GameContent/BlockEntityQuern.cs-221-				{
+Vintagestory.GameContent/BlockEntityQuern.cs:222:					Location = new AssetLocation("sounds/block/quern.ogg"),
+Vintagestory.GameContent/BlockEntityQuern.cs-223-					ShouldLoop = true,
+Vintagestory.GameContent/BlockEntityQuern.cs-224-					Position = Pos.ToVec3f().Add(0.5f, 0.25f, 0.5f),
+Vintagestory.GameContent/BlockEntityQuern.cs-225-					DisposeOnFinish = false,
+Vintagestory.GameContent/BlockEntityQuern.cs-226-					Volume = 0.75f
+Vintagestory.GameContent/BlockEntityQuern.cs-227-				});
+Vintagestory.GameContent/BlockEntityQuern.cs-228-				ambientSound.Start();
+Vintagestory.GameContent/BlockEntityQuern.cs-229-			}
+Vintagestory.GameContent/BlockEntityQuern.cs-230-		}
+Vintagestory.GameContent/BlockEntityQuern.cs-231-	}
+Vintagestory.GameContent/BlockEntityQuern.cs-232-
+Vintagestory.GameContent/BlockEntityQuern.cs-233-	public void stopSound()
+Vintagestory.GameContent/BlockEntityQuern.cs-234-	{
+Vintagestory.GameContent/BlockEntityQuern.cs-235-		if (ambientSound != null)
+Vintagestory.GameContent/BlockEntityQuern.cs-236-		{
+Vintagestory.GameContent/BlockEntityQuern.cs-237-			ambientSound.Stop();
+Vintagestory.GameContent/BlockEntityQuern.cs-238-			ambientSound.Dispose();
+Vintagestory.GameContent/BlockEntityQuern.cs-239-			ambientSound = null;
+Vintagestory.GameContent/BlockEntityQuern.cs-240-		}
+Vintagestory.GameContent/BlockEntityQuern.cs-241-	}
+Vintagestory.GameContent/BlockEntityQuern.cs-242-
+Vintagestory.GameContent/BlockEntityQuern.cs-243-	public override void CreateBehaviors(Block block, IWorldAccessor worldForResolve)
+Vintagestory.GameContent/BlockEntityQuern.cs-244-	{
+Vintagestory.GameContent/BlockEntityQuern.cs-245-		base.CreateBehaviors(block, worldForResolve);
+Vintagestory.GameContent/BlockEntityQuern.cs-246-		mpc = GetBehavior<BEBehaviorMPConsumer>();
+Vintagestory.GameContent/BlockEntityQuern.cs-247-		if (mpc == null)
+--
+Vintagestory.GameContent/ModSystemWearableStats.cs-294-			}
+Vintagestory.GameContent/ModSystemWearableStats.cs-295-			if ((!flag) ? ((double)Math.Abs(GameMath.AngleRadDistance((float)num5, (float)attackYaw)) < num) : (Math.Abs(GameMath.AngleRadDistance((float)num6, (float)attackPitch)) < (float)Math.PI / 6f))
+Vintagestory.GameContent/ModSystemWearableStats.cs-296-			{
+Vintagestory.GameContent/ModSystemWearableStats.cs-297-				float num7 = 0f;
+Vintagestory.GameContent/ModSystemWearableStats.cs-298-				double num8 = api.World.Rand.NextDouble();
+Vintagestory.GameContent/ModSystemWearableStats.cs-299-				if (num8 < (double)num4)
+Vintagestory.GameContent/ModSystemWearableStats.cs-300-				{
+Vintagestory.GameContent/ModSystemWearableStats.cs-301-					num7 += num3;
+Vintagestory.GameContent/ModSystemWearableStats.cs-302-				}
+Vintagestory.GameContent/ModSystemWearableStats.cs-303-				(player as IServerPlayer)?.SendMessage(GlobalConstants.DamageLogChatGroup, Lang.Get("absorbed-damageamount-of-total-damageamount-blocked-by-shield-in-mode", Math.Min(num7, damage), damage, text), EnumChatType.Notification);
+Vintagestory.GameContent/ModSystemWearableStats.cs-304-				damage = Math.Max(0f, damage - num7);
+Vintagestory.GameContent/ModSystemWearableStats.cs-305-				string key = "blockSound" + ((num2 > 6f) ? "Heavy" : "Light");
+Vintagestory.GameContent/ModSystemWearableStats.cs:306:				AssetLocation location = AssetLocation.Create(itemSlot.Itemstack.ItemAttributes["shield"][key].AsString("held/shieldblock-wood-light"), itemSlot.Itemstack.Collectible.Code.Domain).WithPathPrefixOnce("sounds/").WithPathAppendixOnce(".ogg");
+Vintagestory.GameContent/ModSystemWearableStats.cs-307-				api.World.PlaySoundAt(location, player);
+Vintagestory.GameContent/ModSystemWearableStats.cs-308-				if (num8 < (double)num4)
+Vintagestory.GameContent/ModSystemWearableStats.cs-309-				{
+Vintagestory.GameContent/ModSystemWearableStats.cs-310-					(api as ICoreServerAPI).Network.BroadcastEntityPacket(player.Entity.EntityId, 200, SerializerUtil.Serialize("shieldBlock" + ((i == 0) ? "L" : "R")));
+Vintagestory.GameContent/ModSystemWearableStats.cs-311-				}
+Vintagestory.GameContent/ModSystemWearableStats.cs-312-				if (api.Side == EnumAppSide.Server)
+Vintagestory.GameContent/ModSystemWearableStats.cs-313-				{
+Vintagestory.GameContent/ModSystemWearableStats.cs-314-					itemSlot.Itemstack.Collectible.DamageItem(api.World, dmgSource.SourceEntity, itemSlot);
+Vintagestory.GameContent/ModSystemWearableStats.cs-315-					itemSlot.MarkDirty();
+Vintagestory.GameContent/ModSystemWearableStats.cs-316-				}
+Vintagestory.GameContent/ModSystemWearableStats.cs-317-			}
+Vintagestory.GameContent/ModSystemWearableStats.cs-318-		}
+Vintagestory.GameContent/ModSystemWearableStats.cs-319-		return damage;
+Vintagestory.GameContent/ModSystemWearableStats.cs-320-	}
+Vintagestory.GameContent/ModSystemWearableStats.cs-321-
+Vintagestory.GameContent/ModSystemWearableStats.cs-322-	private void updateWearableStats(IInventory inv, IServerPlayer player)
+Vintagestory.GameContent/ModSystemWearableStats.cs-323-	{
+Vintagestory.GameContent/ModSystemWearableStats.cs-324-		StatModifiers statModifiers = new StatModifiers();
+Vintagestory.GameContent/ModSystemWearableStats.cs-325-		float blended = player.Entity.Stats.GetBlended("armorWalkSpeedAffectedness");
+Vintagestory.GameContent/ModSystemWearableStats.cs-326-		foreach (ItemSlot item in inv)
+Vintagestory.GameContent/ModSystemWearableStats.cs-327-		{
+Vintagestory.GameContent/ModSystemWearableStats.cs-328-			if (item.Empty)
+Vintagestory.GameContent/ModSystemWearableStats.cs-329-			{
+Vintagestory.GameContent/ModSystemWearableStats.cs-330-				continue;
+Vintagestory.GameContent/ModSystemWearableStats.cs-331-			}
+--
+Vintagestory.GameContent/EntityElevator.cs-85-	}
+Vintagestory.GameContent/EntityElevator.cs-86-
+Vintagestory.GameContent/EntityElevator.cs-87-	public override void Initialize(EntityProperties properties, ICoreAPI api, long InChunkIndex3d)
+Vintagestory.GameContent/EntityElevator.cs-88-	{
+Vintagestory.GameContent/EntityElevator.cs-89-		swimmingOffsetY = properties.Attributes["swimmingOffsetY"].AsDouble();
+Vintagestory.GameContent/EntityElevator.cs-90-		MountAnimations = properties.Attributes?["mountAnimations"].AsObject<Dictionary<string, string>>() ?? new Dictionary<string, string>();
+Vintagestory.GameContent/EntityElevator.cs-91-		base.Initialize(properties, api, InChunkIndex3d);
+Vintagestory.GameContent/EntityElevator.cs-92-		if (api is ICoreClientAPI coreClientAPI)
+Vintagestory.GameContent/EntityElevator.cs-93-		{
+Vintagestory.GameContent/EntityElevator.cs-94-			capi = coreClientAPI;
+Vintagestory.GameContent/EntityElevator.cs-95-			travelSound = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/EntityElevator.cs-96-			{
+Vintagestory.GameContent/EntityElevator.cs:97:				Location = new AssetLocation("sounds/effect/gearbox_turn.ogg"),
+Vintagestory.GameContent/EntityElevator.cs-98-				ShouldLoop = true,
+Vintagestory.GameContent/EntityElevator.cs-99-				RelativePosition = false,
+Vintagestory.GameContent/EntityElevator.cs-100-				DisposeOnFinish = false,
+Vintagestory.GameContent/EntityElevator.cs-101-				Volume = 0.15f
+Vintagestory.GameContent/EntityElevator.cs-102-			});
+Vintagestory.GameContent/EntityElevator.cs-103-			latchSound = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/EntityElevator.cs-104-			{
+Vintagestory.GameContent/EntityElevator.cs:105:				Location = new AssetLocation("sounds/effect/latch.ogg"),
+Vintagestory.GameContent/EntityElevator.cs-106-				ShouldLoop = false,
+Vintagestory.GameContent/EntityElevator.cs-107-				RelativePosition = false,
+Vintagestory.GameContent/EntityElevator.cs-108-				DisposeOnFinish = false
+Vintagestory.GameContent/EntityElevator.cs-109-			});
+Vintagestory.GameContent/EntityElevator.cs-110-		}
+Vintagestory.GameContent/EntityElevator.cs-111-		if (!(api is ICoreServerAPI coreServerAPI))
+Vintagestory.GameContent/EntityElevator.cs-112-		{
+Vintagestory.GameContent/EntityElevator.cs-113-			return;
+Vintagestory.GameContent/EntityElevator.cs-114-		}
+Vintagestory.GameContent/EntityElevator.cs-115-		sapi = coreServerAPI;
+Vintagestory.GameContent/EntityElevator.cs-116-		ModsystemElevator modSystem = sapi.ModLoader.GetModSystem<ModsystemElevator>();
+Vintagestory.GameContent/EntityElevator.cs-117-		if (NetworkCode != null)
+Vintagestory.GameContent/EntityElevator.cs-118-		{
+Vintagestory.GameContent/EntityElevator.cs-119-			ElevatorSys = modSystem.RegisterElevator(NetworkCode, this);
+Vintagestory.GameContent/EntityElevator.cs-120-			if (Attributes.GetBool("isActivated") && !Attributes.HasAttribute("maxHeight"))
+Vintagestory.GameContent/EntityElevator.cs-121-			{
+Vintagestory.GameContent/EntityElevator.cs-122-				ElevatorSystem? elevatorSys = ElevatorSys;
+Vintagestory.GameContent/EntityElevator.cs-123-				if (elevatorSys != null && elevatorSys.ControlPositions.Count > 0)
+Vintagestory.GameContent/EntityElevator.cs-124-				{
+Vintagestory.GameContent/EntityElevator.cs-125-					Attributes.SetInt("maxHeight", ElevatorSys.ControlPositions.Last());
+Vintagestory.GameContent/EntityElevator.cs-126-				}
+Vintagestory.GameContent/EntityElevator.cs-127-			}
+Vintagestory.GameContent/EntityElevator.cs-128-		}
+Vintagestory.GameContent/EntityElevator.cs-129-		colliderBlockId = sapi.World.BlockAccessor.GetBlock("meta-collider").Id;
+Vintagestory.GameContent/EntityElevator.cs-130-		currentHeight = (int)Pos.Y;
+--
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-49-		return null;
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-50-	}
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-51-
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-52-	public override void Initialize(ICoreAPI api)
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-53-	{
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-54-		base.Initialize(api);
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-55-		setupGameTickers();
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-56-		ownBlock = Block as BlockCorpseReturnTeleporter;
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-57-		if (api.World.Side == EnumAppSide.Client)
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-58-		{
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-59-			translocatingSound = (api as ICoreClientAPI).World.LoadSound(new SoundParams
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-60-			{
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs:61:				Location = new AssetLocation("sounds/effect/translocate-active.ogg"),
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-62-				ShouldLoop = true,
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-63-				Position = Pos.ToVec3f(),
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-64-				RelativePosition = false,
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-65-				DisposeOnFinish = false,
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-66-				Volume = 0.5f
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-67-			});
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-68-		}
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-69-	}
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-70-
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-71-	public void setupGameTickers()
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-72-	{
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-73-		if (Api.Side == EnumAppSide.Server)
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-74-		{
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-75-			RegisterGameTickListener(OnServerGameTick, 250);
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-76-		}
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-77-		else
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-78-		{
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-79-			RegisterGameTickListener(OnClientGameTick, 50);
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-80-		}
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-81-	}
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-82-
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-83-	private void OnServerGameTick(float dt)
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-84-	{
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-85-		if (canTeleport)
+Vintagestory.GameContent/BlockEntityCorpseReturnTeleporter.cs-86-		{
+--
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-24-	public void OnInteract(BlockPos position, bool resetToHere = false)
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-25-	{
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-26-		if (NetworkCode != null)
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-27-		{
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-28-			if (resetToHere)
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-29-			{
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-30-				elevatorModSystem.GetElevator(NetworkCode)?.Entity?.Attributes.SetInt("maxHeight", position.Y + Offset);
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-31-			}
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-32-			else
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-33-			{
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-34-				elevatorModSystem.CallElevator(NetworkCode, position, Offset);
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-35-			}
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs:36:			Api.World.PlaySoundAt("sounds/effect/latch.ogg", Pos, 0.0);
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-37-		}
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-38-	}
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-39-
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-40-	public override void Initialize(ICoreAPI api, JsonObject properties)
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-41-	{
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-42-		base.Initialize(api, properties);
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-43-		if (api.Side == EnumAppSide.Server)
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-44-		{
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-45-			elevatorModSystem = Api.ModLoader.GetModSystem<ModsystemElevator>();
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-46-			if (!string.IsNullOrEmpty(NetworkCode))
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-47-			{
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-48-				elevatorModSystem.RegisterControl(NetworkCode, Pos, Offset);
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-49-			}
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-50-		}
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-51-	}
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-52-
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-53-	public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor worldAccessForResolve)
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-54-	{
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-55-		base.FromTreeAttributes(tree, worldAccessForResolve);
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-56-		NetworkCode = tree.GetString("networkCode");
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-57-		Offset = tree.GetInt("offset", -1);
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-58-	}
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-59-
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-60-	public override void ToTreeAttributes(ITreeAttribute tree)
+Vintagestory.GameContent/BEBehaviorElevatorControl.cs-61-	{
+--
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-146-							Multiplier = 1.01f,
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-147-							StatCode = "critchance"
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-148-						}, EnumBuffAddType.AddOnDuplicate);
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-149-					}
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-150-				}
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-151-				return;
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-152-			}
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-153-		}
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-154-		if (turnSound == null && (double)turnSpeed > 0.05)
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-155-		{
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-156-			turnSound = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-157-			{
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs:158:				Location = new AssetLocation("sounds/block/grindingwheel.ogg"),
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-159-				ShouldLoop = true,
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-160-				DisposeOnFinish = false,
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-161-				Position = Pos.ToVec3f(),
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-162-				RelativePosition = false,
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-163-				Range = 16f,
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-164-				SoundType = EnumSoundType.Sound,
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-165-				Volume = 1f
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-166-			});
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-167-			turnSound.Start();
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-168-		}
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-169-		if ((double)Math.Abs(turnSpeed) > 0.05)
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-170-		{
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-171-			if (!turnSound.IsPlaying)
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-172-			{
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-173-				turnSound.Start();
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-174-			}
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-175-			turnSound.SetPitch(Math.Abs(turnSpeed));
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-176-		}
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-177-		else if (turnSound != null && turnSound.IsPlaying)
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-178-		{
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-179-			turnSound.Stop();
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-180-		}
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-181-		if (grindSound == null)
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-182-		{
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-183-			return;
+--
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-327-	{
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-328-		base.OnBlockRemoved();
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-329-		grindSound?.Dispose();
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-330-		turnSound?.Dispose();
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-331-	}
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-332-
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-333-	private void loadGrindSound()
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-334-	{
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-335-		if (capi != null)
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-336-		{
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-337-			grindSound = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-338-			{
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs:339:				Location = new AssetLocation("sounds/effect/metalgrinding.ogg"),
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-340-				ShouldLoop = true,
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-341-				DisposeOnFinish = false,
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-342-				Position = Pos.ToVec3f(),
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-343-				RelativePosition = false,
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-344-				Range = 16f,
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-345-				SoundType = EnumSoundType.Sound,
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-346-				Volume = 1f
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-347-			});
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-348-		}
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-349-	}
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-350-
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-351-	public void OnInteractStop(float secondsUsed, IPlayer byPlayer, BlockSelection blockSel)
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-352-	{
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-353-		PlayersGrinding.Remove(byPlayer.PlayerUID);
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-354-	}
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-355-
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-356-	public override void GetBlockInfo(IPlayer forPlayer, StringBuilder dsc)
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-357-	{
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-358-		if (turnSpeed > 0f && (double)turnSpeed < 0.1)
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-359-		{
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-360-			dsc.AppendLine(Lang.Get("Turns too slowly to grind"));
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-361-		}
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-362-		base.GetBlockInfo(forPlayer, dsc);
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-363-	}
+Vintagestory.GameContent/BlockEntityGrindingWheel.cs-364-}
+--
+Vintagestory.GameContent/ModSystemRifts.cs-476-		{
+Vintagestory.GameContent/ModSystemRifts.cs-477-			riftSounds[i]?.Stop();
+Vintagestory.GameContent/ModSystemRifts.cs-478-			riftSounds[i]?.Dispose();
+Vintagestory.GameContent/ModSystemRifts.cs-479-		}
+Vintagestory.GameContent/ModSystemRifts.cs-480-	}
+Vintagestory.GameContent/ModSystemRifts.cs-481-
+Vintagestory.GameContent/ModSystemRifts.cs-482-	private void LoadSounds()
+Vintagestory.GameContent/ModSystemRifts.cs-483-	{
+Vintagestory.GameContent/ModSystemRifts.cs-484-		for (int i = 0; i < 4; i++)
+Vintagestory.GameContent/ModSystemRifts.cs-485-		{
+Vintagestory.GameContent/ModSystemRifts.cs-486-			riftSounds[i] = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/ModSystemRifts.cs-487-			{
+Vintagestory.GameContent/ModSystemRifts.cs:488:				Location = new AssetLocation("sounds/effect/rift.ogg"),
+Vintagestory.GameContent/ModSystemRifts.cs-489-				ShouldLoop = true,
+Vintagestory.GameContent/ModSystemRifts.cs-490-				Position = null,
+Vintagestory.GameContent/ModSystemRifts.cs-491-				DisposeOnFinish = false,
+Vintagestory.GameContent/ModSystemRifts.cs-492-				Volume = 1f,
+Vintagestory.GameContent/ModSystemRifts.cs-493-				Range = 24f,
+Vintagestory.GameContent/ModSystemRifts.cs-494-				SoundType = EnumSoundType.AmbientGlitchunaffected
+Vintagestory.GameContent/ModSystemRifts.cs-495-			});
+Vintagestory.GameContent/ModSystemRifts.cs-496-		}
+Vintagestory.GameContent/ModSystemRifts.cs-497-	}
+Vintagestory.GameContent/ModSystemRifts.cs-498-
+Vintagestory.GameContent/ModSystemRifts.cs-499-	private void setupCommands()
+Vintagestory.GameContent/ModSystemRifts.cs-500-	{
+Vintagestory.GameContent/ModSystemRifts.cs-501-		sapi.ChatCommands.GetOrCreate("debug").BeginSub("rift").WithDesc("Rift debug commands")
+Vintagestory.GameContent/ModSystemRifts.cs-502-			.WithAdditionalInformation("With no sub-command, simply counts the number of loaded rifts")
+Vintagestory.GameContent/ModSystemRifts.cs-503-			.HandleWith((TextCommandCallingArgs args) => TextCommandResult.Success(riftsById.Count + " rifts loaded"))
+Vintagestory.GameContent/ModSystemRifts.cs-504-			.BeginSub("clear")
+Vintagestory.GameContent/ModSystemRifts.cs-505-			.WithDesc("Immediately remove all loaded rifts")
+Vintagestory.GameContent/ModSystemRifts.cs-506-			.HandleWith((TextCommandCallingArgs args) =>
+Vintagestory.GameContent/ModSystemRifts.cs-507-			{
+Vintagestory.GameContent/ModSystemRifts.cs-508-				riftsById.Clear();
+Vintagestory.GameContent/ModSystemRifts.cs-509-				serverRifts = new List<Rift>();
+Vintagestory.GameContent/ModSystemRifts.cs-510-				BroadCastRifts();
+Vintagestory.GameContent/ModSystemRifts.cs-511-				return TextCommandResult.Success("Rifts cleared");
+Vintagestory.GameContent/ModSystemRifts.cs-512-			})
+Vintagestory.GameContent/ModSystemRifts.cs-513-			.EndSub()
+--
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-191-				}, 0f),
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-192-				FogColor = new WeightedFloatArray(new float[4]
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-193-				{
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-194-					num * 132f / 255f,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-195-					num * 115f / 255f,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-196-					num * 112f / 255f,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-197-					1f
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-198-				}, 0f),
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-199-				FogDensity = new WeightedFloat(0.05f, 0f)
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-200-			}.EnsurePopulated());
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-201-			tempStabSoundDrain = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-202-			{
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs:203:				Location = new AssetLocation("sounds/effect/tempstab-drain.ogg"),
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-204-				ShouldLoop = true,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-205-				RelativePosition = true,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-206-				DisposeOnFinish = false,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-207-				SoundType = EnumSoundType.SoundGlitchunaffected,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-208-				Volume = 0f
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-209-			});
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-210-			tempStabSoundLow = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-211-			{
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs:212:				Location = new AssetLocation("sounds/effect/tempstab-low.ogg"),
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-213-				ShouldLoop = true,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-214-				RelativePosition = true,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-215-				DisposeOnFinish = false,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-216-				SoundType = EnumSoundType.SoundGlitchunaffected,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-217-				Volume = 0f
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-218-			});
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-219-			tempStabSoundVeryLow = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-220-			{
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs:221:				Location = new AssetLocation("sounds/effect/tempstab-verylow.ogg"),
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-222-				ShouldLoop = true,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-223-				RelativePosition = true,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-224-				DisposeOnFinish = false,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-225-				SoundType = EnumSoundType.SoundGlitchunaffected,
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-226-				Volume = 0f
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-227-			});
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-228-		}
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-229-	}
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-230-
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-231-	private bool asyncParticleSpawn(float dt, IAsyncParticleManager manager)
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-232-	{
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-233-		if (isSelf && (fogEffectStrength > 0.05 || glitchEffectStrength > 0.05))
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-234-		{
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-235-			tmpPos.SetDimension(entity.Pos.Dimension);
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-236-			tmpPos.Set((int)entity.Pos.X, (int)entity.Pos.Y, (int)entity.Pos.Z);
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-237-			float num = (float)capi.World.BlockAccessor.GetLightLevel(tmpPos, EnumLightLevelType.OnlySunLight) / 22f;
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-238-			float num2 = Math.Min(1f, (float)glitchEffectStrength);
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-239-			double num3 = fogEffectStrength * Math.Abs(fogNoise.Noise(0.0, (float)capi.InWorldEllapsedMilliseconds / 1000f)) / 60.0;
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-240-			rainfogAmbient.FogDensity.Value = 0.05f + (float)num3;
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-241-			rainfogAmbient.AmbientColor.Weight = num2;
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-242-			rainfogAmbient.FogColor.Weight = num2;
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-243-			rainfogAmbient.FogDensity.Weight = (float)Math.Pow(num2, 2.0);
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-244-			rainfogAmbient.FogColor.Value[0] = num * 116f / 255f;
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-245-			rainfogAmbient.FogColor.Value[1] = num * 77f / 255f;
+Vintagestory.GameContent/EntityBehaviorTemporalStabilityAffected.cs-246-			rainfogAmbient.FogColor.Value[2] = num * 49f / 255f;
+--
+Vintagestory.GameContent/ModSystemGliding.cs-73-			player.Entity.Attributes.SetFloat("glidingAccum", num2);
+Vintagestory.GameContent/ModSystemGliding.cs-74-		}
+Vintagestory.GameContent/ModSystemGliding.cs-75-	}
+Vintagestory.GameContent/ModSystemGliding.cs-76-
+Vintagestory.GameContent/ModSystemGliding.cs-77-	public void ToggleglideSounds(bool on)
+Vintagestory.GameContent/ModSystemGliding.cs-78-	{
+Vintagestory.GameContent/ModSystemGliding.cs-79-		if (on)
+Vintagestory.GameContent/ModSystemGliding.cs-80-		{
+Vintagestory.GameContent/ModSystemGliding.cs-81-			if (glideSound == null || !glideSound.IsPlaying)
+Vintagestory.GameContent/ModSystemGliding.cs-82-			{
+Vintagestory.GameContent/ModSystemGliding.cs-83-				glideSound = capi.World.LoadSound(new SoundParams
+Vintagestory.GameContent/ModSystemGliding.cs-84-				{
+Vintagestory.GameContent/ModSystemGliding.cs:85:					Location = new AssetLocation("sounds/effect/gliding.ogg"),
+Vintagestory.GameContent/ModSystemGliding.cs-86-					ShouldLoop = true,
+Vintagestory.GameContent/ModSystemGliding.cs-87-					Position = null,
+Vintagestory.GameContent/ModSystemGliding.cs-88-					RelativePosition = true,
+Vintagestory.GameContent/ModSystemGliding.cs-89-					DisposeOnFinish = false,
+Vintagestory.GameContent/ModSystemGliding.cs-90-					Volume = 0f
+Vintagestory.GameContent/ModSystemGliding.cs-91-				});
+Vintagestory.GameContent/ModSystemGliding.cs-92-				if (glideSound != null)
+Vintagestory.GameContent/ModSystemGliding.cs-93-				{
+Vintagestory.GameContent/ModSystemGliding.cs-94-					glideSound.Start();
+Vintagestory.GameContent/ModSystemGliding.cs-95-					glideSound.PlaybackPosition = glideSound.SoundLengthSeconds * (float)capi.World.Rand.NextDouble();
+Vintagestory.GameContent/ModSystemGliding.cs-96-					glideSound.FadeIn(1f, (ILoadedSound s) =>
+Vintagestory.GameContent/ModSystemGliding.cs-97-					{
+Vintagestory.GameContent/ModSystemGliding.cs-98-					});
+Vintagestory.GameContent/ModSystemGliding.cs-99-				}
+Vintagestory.GameContent/ModSystemGliding.cs-100-			}
+Vintagestory.GameContent/ModSystemGliding.cs-101-		}
+Vintagestory.GameContent/ModSystemGliding.cs-102-		else
+Vintagestory.GameContent/ModSystemGliding.cs-103-		{
+Vintagestory.GameContent/ModSystemGliding.cs-104-			glideSound?.Stop();
+Vintagestory.GameContent/ModSystemGliding.cs-105-			glideSound?.Dispose();
+Vintagestory.GameContent/ModSystemGliding.cs-106-			glideSound = null;
+Vintagestory.GameContent/ModSystemGliding.cs-107-		}
+Vintagestory.GameContent/ModSystemGliding.cs-108-	}
+Vintagestory.GameContent/ModSystemGliding.cs-109-
+Vintagestory.GameContent/ModSystemGliding.cs-110-	private void Input_InWorldAction(EnumEntityAction action, bool on, ref EnumHandling handled)
+--
+Vintagestory.GameContent/WaterTightContainableProps.cs-23-
+Vintagestory.GameContent/WaterTightContainableProps.cs-24-		public EnumSpilledAction Action;
+Vintagestory.GameContent/WaterTightContainableProps.cs-25-
+Vintagestory.GameContent/WaterTightContainableProps.cs-26-		public JsonItemStack Stack;
+Vintagestory.GameContent/WaterTightContainableProps.cs-27-	}
+Vintagestory.GameContent/WaterTightContainableProps.cs-28-
+Vintagestory.GameContent/WaterTightContainableProps.cs-29-	public bool Containable;
+Vintagestory.GameContent/WaterTightContainableProps.cs-30-
+Vintagestory.GameContent/WaterTightContainableProps.cs-31-	public float ItemsPerLitre = 1f;
+Vintagestory.GameContent/WaterTightContainableProps.cs-32-
+Vintagestory.GameContent/WaterTightContainableProps.cs-33-	public AssetLocation FillSpillSound = new AssetLocation("sounds/block/water");
+Vintagestory.GameContent/WaterTightContainableProps.cs-34-
+Vintagestory.GameContent/WaterTightContainableProps.cs:35:	public AssetLocation PourSound = new AssetLocation("sounds/effect/water-pour.ogg");
+Vintagestory.GameContent/WaterTightContainableProps.cs-36-
+Vintagestory.GameContent/WaterTightContainableProps.cs:37:	public AssetLocation FillSound = new AssetLocation("sounds/effect/water-fill.ogg");
+Vintagestory.GameContent/WaterTightContainableProps.cs-38-
+Vintagestory.GameContent/WaterTightContainableProps.cs-39-	public CompositeTexture Texture;
+Vintagestory.GameContent/WaterTightContainableProps.cs-40-
+Vintagestory.GameContent/WaterTightContainableProps.cs-41-	public string ClimateColorMap;
+Vintagestory.GameContent/WaterTightContainableProps.cs-42-
+Vintagestory.GameContent/WaterTightContainableProps.cs-43-	public bool AllowSpill = true;
+Vintagestory.GameContent/WaterTightContainableProps.cs-44-
+Vintagestory.GameContent/WaterTightContainableProps.cs-45-	public bool IsOpaque;
+Vintagestory.GameContent/WaterTightContainableProps.cs-46-
+Vintagestory.GameContent/WaterTightContainableProps.cs-47-	public WhenSpilledProps WhenSpilled;
+Vintagestory.GameContent/WaterTightContainableProps.cs-48-
+Vintagestory.GameContent/WaterTightContainableProps.cs-49-	public WhenFilledProps WhenFilled;
+Vintagestory.GameContent/WaterTightContainableProps.cs-50-
+Vintagestory.GameContent/WaterTightContainableProps.cs-51-	public int MaxStackSize;
+Vintagestory.GameContent/WaterTightContainableProps.cs-52-
+Vintagestory.GameContent/WaterTightContainableProps.cs-53-	public int GlowLevel;
+Vintagestory.GameContent/WaterTightContainableProps.cs-54-
+Vintagestory.GameContent/WaterTightContainableProps.cs-55-	public FoodNutritionProperties NutritionPropsPerLitre;
+Vintagestory.GameContent/WaterTightContainableProps.cs-56-
+Vintagestory.GameContent/WaterTightContainableProps.cs-57-	public FoodNutritionProperties NutritionPropsPerLitreWhenInMeal;
+Vintagestory.GameContent/WaterTightContainableProps.cs-58-}
+--
+Vintagestory.GameContent/BlockEntityOven.cs-683-	public virtual void ToggleAmbientSounds(bool on)
+Vintagestory.GameContent/BlockEntityOven.cs-684-	{
+Vintagestory.GameContent/BlockEntityOven.cs-685-		if (Api.Side != EnumAppSide.Client)
+Vintagestory.GameContent/BlockEntityOven.cs-686-		{
+Vintagestory.GameContent/BlockEntityOven.cs-687-			return;
+Vintagestory.GameContent/BlockEntityOven.cs-688-		}
+Vintagestory.GameContent/BlockEntityOven.cs-689-		if (on)
+Vintagestory.GameContent/BlockEntityOven.cs-690-		{
+Vintagestory.GameContent/BlockEntityOven.cs-691-			if (ambientSound == null || !ambientSound.IsPlaying)
+Vintagestory.GameContent/BlockEntityOven.cs-692-			{
+Vintagestory.GameContent/BlockEntityOven.cs-693-				ambientSound = ((IClientWorldAccessor)Api.World).LoadSound(new SoundParams
+Vintagestory.GameContent/BlockEntityOven.cs-694-				{
+Vintagestory.GameContent/BlockEntityOven.cs:695:					Location = new AssetLocation("sounds/environment/fireplace.ogg"),
+Vintagestory.GameContent/BlockEntityOven.cs-696-					ShouldLoop = true,
+Vintagestory.GameContent/BlockEntityOven.cs-697-					Position = Pos.ToVec3f().Add(0.5f, 0.1f, 0.5f),
+Vintagestory.GameContent/BlockEntityOven.cs-698-					DisposeOnFinish = false,
+Vintagestory.GameContent/BlockEntityOven.cs-699-					Volume = 0.66f
+Vintagestory.GameContent/BlockEntityOven.cs-700-				});
+Vintagestory.GameContent/BlockEntityOven.cs-701-				ambientSound.Start();
+Vintagestory.GameContent/BlockEntityOven.cs-702-			}
+Vintagestory.GameContent/BlockEntityOven.cs-703-		}
+Vintagestory.GameContent/BlockEntityOven.cs-704-		else
+Vintagestory.GameContent/BlockEntityOven.cs-705-		{
+Vintagestory.GameContent/BlockEntityOven.cs-706-			ambientSound.Stop();
+Vintagestory.GameContent/BlockEntityOven.cs-707-			ambientSound.Dispose();
+Vintagestory.GameContent/BlockEntityOven.cs-708-			ambientSound = null;
+Vintagestory.GameContent/BlockEntityOven.cs-709-		}
+Vintagestory.GameContent/BlockEntityOven.cs-710-	}
+Vintagestory.GameContent/BlockEntityOven.cs-711-
+Vintagestory.GameContent/BlockEntityOven.cs-712-	public override void OnBlockRemoved()
+Vintagestory.GameContent/BlockEntityOven.cs-713-	{
+Vintagestory.GameContent/BlockEntityOven.cs-714-		base.OnBlockRemoved();
+Vintagestory.GameContent/BlockEntityOven.cs-715-		if (ambientSound != null)
+Vintagestory.GameContent/BlockEntityOven.cs-716-		{
+Vintagestory.GameContent/BlockEntityOven.cs-717-			ambientSound.Stop();
+Vintagestory.GameContent/BlockEntityOven.cs-718-			ambientSound.Dispose();
+Vintagestory.GameContent/BlockEntityOven.cs-719-		}
+Vintagestory.GameContent/BlockEntityOven.cs-720-	}
+--
+Vintagestory.GameContent/EntityEchoChamber.cs-17-
+Vintagestory.GameContent/EntityEchoChamber.cs-18-	private double accum;
+Vintagestory.GameContent/EntityEchoChamber.cs-19-
+Vintagestory.GameContent/EntityEchoChamber.cs-20-	public override void Initialize(EntityProperties properties, ICoreAPI api, long InChunkIndex3d)
+Vintagestory.GameContent/EntityEchoChamber.cs-21-	{
+Vintagestory.GameContent/EntityEchoChamber.cs-22-		base.Initialize(properties, api, InChunkIndex3d);
+Vintagestory.GameContent/EntityEchoChamber.cs-23-		if (api is ICoreClientAPI coreClientAPI)
+Vintagestory.GameContent/EntityEchoChamber.cs-24-		{
+Vintagestory.GameContent/EntityEchoChamber.cs-25-			capi = coreClientAPI;
+Vintagestory.GameContent/EntityEchoChamber.cs-26-			echoChamberSound1 = coreClientAPI.World.LoadSound(new SoundParams
+Vintagestory.GameContent/EntityEchoChamber.cs-27-			{
+Vintagestory.GameContent/EntityEchoChamber.cs-28-				DisposeOnFinish = false,
+Vintagestory.GameContent/EntityEchoChamber.cs:29:				Location = new AssetLocation("sounds/effect/echochamber.ogg"),
+Vintagestory.GameContent/EntityEchoChamber.cs-30-				Position = Pos.XYZ.ToVec3f().Add(0f, 0f, 0f),
+Vintagestory.GameContent/EntityEchoChamber.cs-31-				RelativePosition = false,
+Vintagestory.GameContent/EntityEchoChamber.cs-32-				ShouldLoop = true,
+Vintagestory.GameContent/EntityEchoChamber.cs-33-				SoundType = EnumSoundType.Ambient,
+Vintagestory.GameContent/EntityEchoChamber.cs-34-				Volume = 1f,
+Vintagestory.GameContent/EntityEchoChamber.cs-35-				Range = 60f
+Vintagestory.GameContent/EntityEchoChamber.cs-36-			});
+Vintagestory.GameContent/EntityEchoChamber.cs-37-			echoChamberSound1.Start();
+Vintagestory.GameContent/EntityEchoChamber.cs-38-			echoChamberSound2 = coreClientAPI.World.LoadSound(new SoundParams
+Vintagestory.GameContent/EntityEchoChamber.cs-39-			{
+Vintagestory.GameContent/EntityEchoChamber.cs-40-				DisposeOnFinish = false,
+Vintagestory.GameContent/EntityEchoChamber.cs:41:				Location = new AssetLocation("sounds/effect/echochamber.ogg"),
+Vintagestory.GameContent/EntityEchoChamber.cs-42-				Position = Pos.XYZ.ToVec3f().Add(0f, 30f, 0f),
+Vintagestory.GameContent/EntityEchoChamber.cs-43-				RelativePosition = false,
+Vintagestory.GameContent/EntityEchoChamber.cs-44-				ShouldLoop = true,
+Vintagestory.GameContent/EntityEchoChamber.cs-45-				SoundType = EnumSoundType.Ambient,
+Vintagestory.GameContent/EntityEchoChamber.cs-46-				Volume = 0f,
+Vintagestory.GameContent/EntityEchoChamber.cs-47-				ReferenceDistance = 28f,
+Vintagestory.GameContent/EntityEchoChamber.cs-48-				Range = 200f
+Vintagestory.GameContent/EntityEchoChamber.cs-49-			});
+Vintagestory.GameContent/EntityEchoChamber.cs-50-			echoChamberSound2.Start();
+Vintagestory.GameContent/EntityEchoChamber.cs-51-			echoChamberSound3 = coreClientAPI.World.LoadSound(new SoundParams
+Vintagestory.GameContent/EntityEchoChamber.cs-52-			{
+Vintagestory.GameContent/EntityEchoChamber.cs-53-				DisposeOnFinish = false,
+Vintagestory.GameContent/EntityEchoChamber.cs:54:				Location = new AssetLocation("sounds/effect/echochamber2.ogg"),
+Vintagestory.GameContent/EntityEchoChamber.cs-55-				Position = Pos.XYZ.ToVec3f().Add(0f, 60f, 0f),
+Vintagestory.GameContent/EntityEchoChamber.cs-56-				RelativePosition = false,
+Vintagestory.GameContent/EntityEchoChamber.cs-57-				ShouldLoop = true,
+Vintagestory.GameContent/EntityEchoChamber.cs-58-				SoundType = EnumSoundType.Ambient,
+Vintagestory.GameContent/EntityEchoChamber.cs-59-				Volume = 0f,
+Vintagestory.GameContent/EntityEchoChamber.cs-60-				ReferenceDistance = 28f,
+Vintagestory.GameContent/EntityEchoChamber.cs-61-				Range = 200f
+Vintagestory.GameContent/EntityEchoChamber.cs-62-			});
+Vintagestory.GameContent/EntityEchoChamber.cs-63-			echoChamberSound3.Start();
+Vintagestory.GameContent/EntityEchoChamber.cs-64-		}
+Vintagestory.GameContent/EntityEchoChamber.cs-65-	}
+Vintagestory.GameContent/EntityEchoChamber.cs-66-
+Vintagestory.GameContent/EntityEchoChamber.cs-67-	public override void OnGameTick(float dt)
+Vintagestory.GameContent/EntityEchoChamber.cs-68-	{
+Vintagestory.GameContent/EntityEchoChamber.cs-69-		accum += dt;
+Vintagestory.GameContent/EntityEchoChamber.cs-70-		if (capi != null && accum > 2.0)
+Vintagestory.GameContent/EntityEchoChamber.cs-71-		{
+Vintagestory.GameContent/EntityEchoChamber.cs-72-			accum = 0.0;
+Vintagestory.GameContent/EntityEchoChamber.cs-73-			double num = capi.World.Player.Entity.Pos.HorDistanceTo(Pos) - 35.0;
+Vintagestory.GameContent/EntityEchoChamber.cs-74-			double newVolume = GameMath.Clamp((20.0 - num) / 20.0, 0.0, 1.0);
+Vintagestory.GameContent/EntityEchoChamber.cs-75-			echoChamberSound2.FadeTo(newVolume, 2f, null);
+Vintagestory.GameContent/EntityEchoChamber.cs-76-			echoChamberSound3.FadeTo(newVolume, 2f, null);
+Vintagestory.GameContent/EntityEchoChamber.cs-77-		}
+Vintagestory.GameContent/EntityEchoChamber.cs-78-		base.OnGameTick(dt);
+Vintagestory.GameContent/EntityEchoChamber.cs-79-	}
+--
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-23-	public bool Activated => activated;
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-24-
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-25-	private BlockEntityAnimationUtil animUtil => GetBehavior<BEBehaviorAnimatable>().animUtil;
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-26-
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-27-	public override void Initialize(ICoreAPI api)
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-28-	{
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-29-		base.Initialize(api);
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-30-		setupGameTickers();
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-31-		if (api.World.Side == EnumAppSide.Client)
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-32-		{
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-33-			translocatingSound = (api as ICoreClientAPI).World.LoadSound(new SoundParams
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-34-			{
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs:35:				Location = new AssetLocation("sounds/effect/translocate-active.ogg"),
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-36-				ShouldLoop = true,
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-37-				Position = Pos.ToVec3f(),
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-38-				RelativePosition = false,
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-39-				DisposeOnFinish = false,
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-40-				Volume = 0.5f
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-41-			});
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-42-		}
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-43-	}
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-44-
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-45-	public void setupGameTickers()
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-46-	{
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-47-		if (Api.Side == EnumAppSide.Server)
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-48-		{
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-49-			RegisterGameTickListener(OnServerGameTick, 250);
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-50-		}
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-51-		else
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-52-		{
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-53-			RegisterGameTickListener(OnClientGameTick, 50);
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-54-		}
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-55-	}
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-56-
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-57-	private void OnServerGameTick(float dt)
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-58-	{
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-59-		if (!activated)
+Vintagestory.GameContent/BlockEntityBaseReturnTeleporter.cs-60-		{
+--
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1350-	private void UpdateBurningState()
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1351-	{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1352-		if (!burning)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1353-		{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1354-			return;
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1355-		}
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1356-		if (Api.World.Side == EnumAppSide.Client)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1357-		{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1358-			if (ambientSound == null || !ambientSound.IsPlaying)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1359-			{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1360-				ambientSound = ((IClientWorldAccessor)Api.World).LoadSound(new SoundParams
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1361-				{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs:1362:					Location = new AssetLocation("sounds/held/torch-idle.ogg"),
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1363-					ShouldLoop = true,
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1364-					Position = Pos.ToVec3f().Add(0.5f, 0.25f, 0.5f),
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1365-					DisposeOnFinish = false,
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1366-					Volume = 1f
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1367-				});
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1368-				if (ambientSound != null)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1369-				{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1370-					ambientSound.PlaybackPosition = ambientSound.SoundLengthSeconds * (float)Api.World.Rand.NextDouble();
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1371-					ambientSound.Start();
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1372-				}
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1373-			}
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1374-			listenerId = RegisterGameTickListener(OnBurningTickClient, 100);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1375-		}
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1376-		else if (!IsExternallyTicked)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1377-		{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1378-			RegisterServerTickListener();
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1379-		}
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1380-	}
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1381-
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1382-	public void UnregisterTickListener()
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1383-	{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1384-		if (listenerId != 0L)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1385-		{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1386-			UnregisterGameTickListener(listenerId);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1387-			listenerId = 0L;
+--
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-58-	private MusicTrack layer2Track;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-59-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-60-	private MusicTrack bossFightTrack;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-61-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-62-	private bool wasStopped = true;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-63-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-64-	private bool wasStarted;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-65-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-66-	private float priority = 4.5f;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-67-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-68-	private float fadeInDuration = 2f;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-69-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs:70:	private AssetLocation baseLayerMloc = new AssetLocation("music/devastation-baselayer.ogg");
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-71-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs:72:	private AssetLocation rustlayerMloc = new AssetLocation("music/devastation-bellsandrust.ogg");
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-73-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs:74:	private AssetLocation layer2Mloc = new AssetLocation("music/devastation-erelharrass.ogg");
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-75-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs:76:	private AssetLocation erelFightMloc = new AssetLocation("music/devastation-erelfight.ogg");
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-77-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-78-	private bool baseLayerLoaded;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-79-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-80-	private bool rustLayerLoaded;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-81-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-82-	private bool kayer2Loaded;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-83-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-84-	private bool erelFightLoaded;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-85-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-86-	private HashSet<AssetLocation> allowedInDevaAreaCodes = new HashSet<AssetLocation>();
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-87-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-88-	public double RenderOrder => 1.0;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-89-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-90-	public int RenderRange => 1000;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-91-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-92-	public override double ExecuteOrder()
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-93-	{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-94-		return 2.0;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-95-	}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-96-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-97-	public override void Start(ICoreAPI api)
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-98-	{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-99-		if (api.World.Config.GetAsString("loreContent", "true").ToBool(defaultValue: true))
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-100-		{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-101-			api.Event.OnGetWindSpeed += Event_OnGetWindSpeed;
+--
+Vintagestory.GameContent/PlaySoundAction.cs-43-		if (delaySeconds > 0f)
+Vintagestory.GameContent/PlaySoundAction.cs-44-		{
+Vintagestory.GameContent/PlaySoundAction.cs-45-			vas.Entity.Api.Event.RegisterCallback(playsound, (int)(delaySeconds * 1000f));
+Vintagestory.GameContent/PlaySoundAction.cs-46-		}
+Vintagestory.GameContent/PlaySoundAction.cs-47-		else
+Vintagestory.GameContent/PlaySoundAction.cs-48-		{
+Vintagestory.GameContent/PlaySoundAction.cs-49-			playsound(0f);
+Vintagestory.GameContent/PlaySoundAction.cs-50-		}
+Vintagestory.GameContent/PlaySoundAction.cs-51-	}
+Vintagestory.GameContent/PlaySoundAction.cs-52-
+Vintagestory.GameContent/PlaySoundAction.cs-53-	private void playsound(float dt)
+Vintagestory.GameContent/PlaySoundAction.cs-54-	{
+Vintagestory.GameContent/PlaySoundAction.cs:55:		AssetLocation location = new AssetLocation(soundLocation).WithPathPrefixOnce("sounds/").WithPathAppendixOnce(".ogg");
+Vintagestory.GameContent/PlaySoundAction.cs-56-		vas.Entity.World.PlaySoundAt(location, vas.Entity, null, randomizePitch, range, volume);
+Vintagestory.GameContent/PlaySoundAction.cs-57-	}
+Vintagestory.GameContent/PlaySoundAction.cs-58-
+Vintagestory.GameContent/PlaySoundAction.cs-59-	public override void AddGuiEditFields(ICoreClientAPI capi, GuiComposer singleComposer)
+Vintagestory.GameContent/PlaySoundAction.cs-60-	{
+Vintagestory.GameContent/PlaySoundAction.cs-61-		ElementBounds elementBounds = ElementBounds.Fixed(0.0, 0.0, 200.0, 25.0);
+Vintagestory.GameContent/PlaySoundAction.cs-62-		singleComposer.AddStaticText("Sound Location", CairoFont.WhiteDetailText(), elementBounds).AddTextInput(elementBounds = elementBounds.BelowCopy(0.0, -5.0), null, CairoFont.WhiteDetailText(), "soundlocation").AddStaticText("Delay in Seconds", CairoFont.WhiteDetailText(), elementBounds = elementBounds.BelowCopy(0.0, 10.0))
+Vintagestory.GameContent/PlaySoundAction.cs-63-			.AddNumberInput(elementBounds = elementBounds.BelowCopy(0.0, -5.0), null, CairoFont.WhiteDetailText(), "delay")
+Vintagestory.GameContent/PlaySoundAction.cs-64-			.AddStaticText("Range", CairoFont.WhiteDetailText(), elementBounds = elementBounds.BelowCopy(0.0, 10.0))
+Vintagestory.GameContent/PlaySoundAction.cs-65-			.AddNumberInput(elementBounds = elementBounds.BelowCopy(0.0, -5.0), null, CairoFont.WhiteDetailText(), "range")
+Vintagestory.GameContent/PlaySoundAction.cs-66-			.AddStaticText("Volume", CairoFont.WhiteDetailText(), elementBounds = elementBounds.BelowCopy(0.0, 10.0))
+Vintagestory.GameContent/PlaySoundAction.cs-67-			.AddNumberInput(elementBounds = elementBounds.BelowCopy(0.0, -5.0), null, CairoFont.WhiteDetailText(), "volume")
+Vintagestory.GameContent/PlaySoundAction.cs-68-			.AddSwitch(null, elementBounds.BelowCopy(0.0, 10.0), "randomizepitch", 20.0, 2.0)
+Vintagestory.GameContent/PlaySoundAction.cs-69-			.AddStaticText("Randomize pitch", CairoFont.WhiteDetailText(), elementBounds = elementBounds.BelowCopy(25.0, 12.0));
+Vintagestory.GameContent/PlaySoundAction.cs-70-		singleComposer.GetTextInput("soundlocation").SetValue(soundLocation);
+Vintagestory.GameContent/PlaySoundAction.cs-71-		singleComposer.GetNumberInput("delay").SetValue(delaySeconds);
+Vintagestory.GameContent/PlaySoundAction.cs-72-		singleComposer.GetNumberInput("range").SetValue(range);
+Vintagestory.GameContent/PlaySoundAction.cs-73-		singleComposer.GetNumberInput("volume").SetValue(volume);
+Vintagestory.GameContent/PlaySoundAction.cs-74-		singleComposer.GetSwitch("randomizepitch").On = randomizePitch;
+Vintagestory.GameContent/PlaySoundAction.cs-75-	}
+Vintagestory.GameContent/PlaySoundAction.cs-76-
+Vintagestory.GameContent/PlaySoundAction.cs-77-	public override bool StoreGuiEditFields(ICoreClientAPI capi, GuiComposer singleComposer)
+Vintagestory.GameContent/PlaySoundAction.cs-78-	{
+Vintagestory.GameContent/PlaySoundAction.cs-79-		soundLocation = singleComposer.GetTextInput("soundlocation").GetText();
+Vintagestory.GameContent/PlaySoundAction.cs-80-		delaySeconds = singleComposer.GetNumberInput("delay").GetValue();
+--
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-117-			capi.TriggerIngameError(this, "lessthan10000gears", Lang.Get("Cannot sell for more than 10000 gears"));
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-118-			return true;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-119-		}
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-120-		if (playerAssets < auctionSys.GetDepositCost(auctionSlotInv[0]) * num / auctionSys.DurationWeeksMul)
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-121-		{
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-122-			capi.TriggerIngameError(this, "notenoughgears", Lang.Get("Not enough gears to pay the deposit"));
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-123-			return true;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-124-		}
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-125-		auctionSys.PlaceAuctionClient(owningEntity, num2, num);
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-126-		OnCreateAuctionClose();
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-127-		lastPrice = num2;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-128-		auctionSlotInv[0].Itemstack = null;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs:129:		capi.Gui.PlaySound(new AssetLocation("effect/receptionbell.ogg"));
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-130-		return true;

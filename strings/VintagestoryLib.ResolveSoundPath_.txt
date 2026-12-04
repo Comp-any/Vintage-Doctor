@@ -1,0 +1,116 @@
+Vintagestory.Client.NoObf/ClientMain.cs-3159-	}
+Vintagestory.Client.NoObf/ClientMain.cs-3160-
+Vintagestory.Client.NoObf/ClientMain.cs-3161-	public ColorMapData GetColorMapData(Block block, int posX, int posY, int posZ)
+Vintagestory.Client.NoObf/ClientMain.cs-3162-	{
+Vintagestory.Client.NoObf/ClientMain.cs-3163-		return WorldMap.getColorMapData(block, posX, posY, posZ);
+Vintagestory.Client.NoObf/ClientMain.cs-3164-	}
+Vintagestory.Client.NoObf/ClientMain.cs-3165-
+Vintagestory.Client.NoObf/ClientMain.cs-3166-	public bool LoadEntity(Entity entity, long fromChunkIndex3d)
+Vintagestory.Client.NoObf/ClientMain.cs-3167-	{
+Vintagestory.Client.NoObf/ClientMain.cs-3168-		throw new InvalidOperationException("Cannot use LoadEntity on the Client side");
+Vintagestory.Client.NoObf/ClientMain.cs-3169-	}
+Vintagestory.Client.NoObf/ClientMain.cs-3170-
+Vintagestory.Client.NoObf/ClientMain.cs:3171:	public AssetLocation ResolveSoundPath(AssetLocation location)
+Vintagestory.Client.NoObf/ClientMain.cs-3172-	{
+Vintagestory.Client.NoObf/ClientMain.cs-3173-		if (SoundConfig == null)
+Vintagestory.Client.NoObf/ClientMain.cs-3174-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3175-			throw new Exception("soundconfig.json not loaded. Is it missing or are you trying to load sounds before the client has received the level finalize event? Trying to play: " + location);
+Vintagestory.Client.NoObf/ClientMain.cs-3176-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3177-		SoundConfig.Soundsets.TryGetValue(location, out var value);
+Vintagestory.Client.NoObf/ClientMain.cs-3178-		if (value != null && value.Length != 0)
+Vintagestory.Client.NoObf/ClientMain.cs-3179-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3180-			if (!SoundIteration.TryGetValue(location, out var value2) || Rand.NextDouble() < 0.35)
+Vintagestory.Client.NoObf/ClientMain.cs-3181-			{
+Vintagestory.Client.NoObf/ClientMain.cs-3182-				value2 = Rand.Next(value.Length);
+Vintagestory.Client.NoObf/ClientMain.cs-3183-				SoundIteration[location] = value2;
+Vintagestory.Client.NoObf/ClientMain.cs-3184-			}
+Vintagestory.Client.NoObf/ClientMain.cs-3185-			SoundIteration[location] = (SoundIteration[location] + 1) % value.Length;
+Vintagestory.Client.NoObf/ClientMain.cs-3186-			return value[value2];
+Vintagestory.Client.NoObf/ClientMain.cs-3187-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3188-		if (location.EndsWithWildCard)
+Vintagestory.Client.NoObf/ClientMain.cs-3189-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3190-			AssetCategory category = location.Category;
+Vintagestory.Client.NoObf/ClientMain.cs-3191-			if (category == null)
+Vintagestory.Client.NoObf/ClientMain.cs-3192-			{
+Vintagestory.Client.NoObf/ClientMain.cs-3193-				throw new ArgumentNullException(string.Concat(location, " is missing an asset category - probably it should have 'sounds/' at the front"));
+Vintagestory.Client.NoObf/ClientMain.cs-3194-			}
+Vintagestory.Client.NoObf/ClientMain.cs-3195-			int num = category.Code.Length + 1;
+Vintagestory.Client.NoObf/ClientMain.cs-3196-			string pathBegins = location.Path.Substring(num, location.Path.Length - num - 1);
+--
+Vintagestory.Client.NoObf/ClientMain.cs-3357-			}
+Vintagestory.Client.NoObf/ClientMain.cs-3358-			cntSkip++;
+Vintagestory.Client.NoObf/ClientMain.cs-3359-			return 0;
+Vintagestory.Client.NoObf/ClientMain.cs-3360-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3361-		if (location == null)
+Vintagestory.Client.NoObf/ClientMain.cs-3362-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3363-			return 0;
+Vintagestory.Client.NoObf/ClientMain.cs-3364-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3365-		if (ClientSettings.SoundLevel == 0)
+Vintagestory.Client.NoObf/ClientMain.cs-3366-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3367-			return 0;
+Vintagestory.Client.NoObf/ClientMain.cs-3368-		}
+Vintagestory.Client.NoObf/ClientMain.cs:3369:		location = ResolveSoundPath(location).Clone().WithPathAppendixOnce(".ogg");
+Vintagestory.Client.NoObf/ClientMain.cs-3370-		if (location == null)
+Vintagestory.Client.NoObf/ClientMain.cs-3371-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3372-			return 0;
+Vintagestory.Client.NoObf/ClientMain.cs-3373-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3374-		SoundParams sparams;
+Vintagestory.Client.NoObf/ClientMain.cs-3375-		if (x == 0.0 && y == 0.0 && z == 0.0)
+Vintagestory.Client.NoObf/ClientMain.cs-3376-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3377-			sparams = new SoundParams(location)
+Vintagestory.Client.NoObf/ClientMain.cs-3378-			{
+Vintagestory.Client.NoObf/ClientMain.cs-3379-				RelativePosition = true,
+Vintagestory.Client.NoObf/ClientMain.cs-3380-				Range = range,
+Vintagestory.Client.NoObf/ClientMain.cs-3381-				SoundType = soundType
+Vintagestory.Client.NoObf/ClientMain.cs-3382-			};
+Vintagestory.Client.NoObf/ClientMain.cs-3383-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3384-		else
+Vintagestory.Client.NoObf/ClientMain.cs-3385-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3386-			if (player.Entity.Pos.SquareDistanceTo(x, y, z) > range * range)
+Vintagestory.Client.NoObf/ClientMain.cs-3387-			{
+Vintagestory.Client.NoObf/ClientMain.cs-3388-				return 0;
+Vintagestory.Client.NoObf/ClientMain.cs-3389-			}
+Vintagestory.Client.NoObf/ClientMain.cs-3390-			sparams = new SoundParams(location)
+Vintagestory.Client.NoObf/ClientMain.cs-3391-			{
+Vintagestory.Client.NoObf/ClientMain.cs-3392-				Position = new Vec3f((float)x, (float)y, (float)z),
+Vintagestory.Client.NoObf/ClientMain.cs-3393-				Range = range,
+Vintagestory.Client.NoObf/ClientMain.cs-3394-				SoundType = soundType
+--
+Vintagestory.Client.NoObf/ClientMain.cs-3442-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3443-		ActiveSounds.Enqueue(loadedSound);
+Vintagestory.Client.NoObf/ClientMain.cs-3444-		return (int)(loadedSound.SoundLengthSeconds * 1000f);
+Vintagestory.Client.NoObf/ClientMain.cs-3445-	}
+Vintagestory.Client.NoObf/ClientMain.cs-3446-
+Vintagestory.Client.NoObf/ClientMain.cs-3447-	public ILoadedSound? LoadSound(SoundParams sound)
+Vintagestory.Client.NoObf/ClientMain.cs-3448-	{
+Vintagestory.Client.NoObf/ClientMain.cs-3449-		if (Environment.CurrentManagedThreadId != RuntimeEnv.MainThreadId)
+Vintagestory.Client.NoObf/ClientMain.cs-3450-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3451-			throw new InvalidOperationException("Cannot call LoadSound outside the main thread, it is not thread safe");
+Vintagestory.Client.NoObf/ClientMain.cs-3452-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3453-		ArgumentNullException.ThrowIfNull(sound.Location, "sound.Location");
+Vintagestory.Client.NoObf/ClientMain.cs:3454:		sound.Location = ResolveSoundPath(sound.Location.Clone());
+Vintagestory.Client.NoObf/ClientMain.cs-3455-		sound.Location.WithPathAppendixOnce(".ogg");
+Vintagestory.Client.NoObf/ClientMain.cs-3456-		ScreenManager.soundAudioData.TryGetValue(sound.Location, out var value);
+Vintagestory.Client.NoObf/ClientMain.cs-3457-		if (value == null)
+Vintagestory.Client.NoObf/ClientMain.cs-3458-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3459-			Platform.Logger.Warning("Audio File not found: {0}", sound.Location);
+Vintagestory.Client.NoObf/ClientMain.cs-3460-			return null;
+Vintagestory.Client.NoObf/ClientMain.cs-3461-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3462-		ILoadedSound loadedSound = Platform.CreateAudio(sound, value, this);
+Vintagestory.Client.NoObf/ClientMain.cs-3463-		if (EyesInWaterDepth() > 0f)
+Vintagestory.Client.NoObf/ClientMain.cs-3464-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3465-			loadedSound.SetPitchOffset(-0.2f);
+Vintagestory.Client.NoObf/ClientMain.cs-3466-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3467-		if (EyesInWaterDepth() == 0f && SystemSoundEngine.NowReverbness >= 0.25f && (loadedSound.Params.Position == null || loadedSound.Params.Position == SystemSoundEngine.Zero || SystemSoundEngine.RoomLocation.ContainsOrTouches(loadedSound.Params.Position)))
+Vintagestory.Client.NoObf/ClientMain.cs-3468-		{
+Vintagestory.Client.NoObf/ClientMain.cs-3469-			loadedSound.SetReverb(SystemSoundEngine.NowReverbness);
+Vintagestory.Client.NoObf/ClientMain.cs-3470-		}
+Vintagestory.Client.NoObf/ClientMain.cs-3471-		ActiveSounds.Enqueue(loadedSound);
+Vintagestory.Client.NoObf/ClientMain.cs-3472-		return loadedSound;
+Vintagestory.Client.NoObf/ClientMain.cs-3473-	}
+Vintagestory.Client.NoObf/ClientMain.cs-3474-
+Vintagestory.Client.NoObf/ClientMain.cs-3475-	public void UpdateEntityChunk(Entity entity, long newChunkIndex3d)
+Vintagestory.Client.NoObf/ClientMain.cs-3476-	{
+Vintagestory.Client.NoObf/ClientMain.cs-3477-		IWorldChunk chunk = worldmap.GetChunk(newChunkIndex3d);
+Vintagestory.Client.NoObf/ClientMain.cs-3478-		if (chunk != null)
+Vintagestory.Client.NoObf/ClientMain.cs-3479-		{
