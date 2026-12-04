@@ -45,6 +45,29 @@ write_zip("doctor-sick-straydll.zip", [("modinfo.json", info("doctorsickstray"))
 write_zip("doctor-sick-bundled.zip", [("modinfo.json", info("doctorsickbundled")), ("0Harmony.dll", "not really code"), ("SickShared.dll", "not really code")])
 write_zip("doctor-sick-shared.zip", [("modinfo.json", info("doctorsickshared")), ("SickShared.dll", "not really code")])
 
+# Sounds that go wrong (the doctor's sound check): a block and an item that name sounds that aren't there (one is the
+# game's own, written without "game:"; one is there as a .wav; one ends in * and nothing begins so), and sound files the
+# game can't play (a .wav, Opus in an Ogg file, an MP3 under the name .ogg), and a stereo file used by the block. The
+# files are only their first bytes: a server never plays them, and the doctor only reads how they begin.
+def ogg_page(packet):
+    return b"OggS" + bytes([0, 2]) + bytes(8) + (1).to_bytes(4, "little") + bytes(8) + bytes([1, len(packet)]) + packet
+def vorbis(channels, rate=44100):
+    return ogg_page(b"\x01vorbis" + bytes(4) + bytes([channels]) + rate.to_bytes(4, "little") + bytes(12) + bytes([0xB8, 1]))
+opus = ogg_page(b"OpusHead" + bytes([1, 2, 0, 0]) + (48000).to_bytes(4, "little") + bytes(3))
+wav = b"RIFF" + (36).to_bytes(4, "little") + b"WAVEfmt " + bytes(24)
+mp3 = b"ID3" + bytes([3, 0, 0, 0, 0, 0, 10]) + bytes(10) + bytes([0xFF, 0xFB, 0x90, 0])
+drum = {"code": "drum", "sounds": {"place": "block/planks", "break": "drum/nosuchhit", "hit": "drum/thump", "walk": "drum/roll*", "inside": "drum/wide", "ambient": "drum/hum"}}
+stick = {"code": "drumstick", "heldSounds": {"attack": "drum/nosuchswing"}}
+write_zip("doctor-sick-sounds.zip", [("modinfo.json", info("doctorsicksound")),
+    ("assets/doctorsicksound/blocktypes/drum.json", json.dumps(drum)), ("assets/doctorsicksound/itemtypes/drumstick.json", json.dumps(stick)),
+    ("assets/doctorsicksound/lang/en.json", json.dumps({"block-drum": "Sick drum", "item-drumstick": "Sick drumstick"})),
+    ("assets/doctorsicksound/sounds/drum/thump.wav", wav), ("assets/doctorsicksound/sounds/drum/wide.ogg", vorbis(2)),
+    ("assets/doctorsicksound/sounds/drum/hum.ogg", opus), ("assets/doctorsicksound/sounds/drum/song.ogg", mp3),
+    ("assets/doctorsicksound/sounds/drum/fine.ogg", vorbis(1))])
+if game:
+    oggs = glob.glob(os.path.join(game, "assets", "*", "sounds", "**", "*.ogg"), recursive=True)
+    print("the game's own sound files in this package: %d" % len(oggs))
+
 # Two mods that replace the same file of the game's, one of them made for an older game. The file is a real one of the
 # game's, copied as it is, so nothing in the game changes.
 override = None

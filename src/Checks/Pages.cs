@@ -25,7 +25,7 @@ namespace VintageDoctor
         public static readonly string[] Topics =
         {
             Overview, Checks.TopicCrash, Checks.TopicStartup, Checks.TopicLog, Checks.TopicMods, Checks.TopicMod, Checks.TopicPerf, Checks.TopicFiles,
-            Checks.TopicPatches, Checks.TopicClashes, Checks.TopicChanges, Checks.TopicWorld, Checks.TopicItem, Checks.TopicBlock, Checks.TopicCraft, Checks.TopicHotkeys, Checks.TopicNetwork, Checks.TopicDeepScan, BugReportTopic, Api
+            Checks.TopicPatches, Checks.TopicClashes, Checks.TopicChanges, Checks.TopicWorld, Checks.TopicItem, Checks.TopicBlock, Checks.TopicCraft, Checks.TopicHotkeys, Checks.TopicNetwork, Checks.TopicDeepScan, Checks.TopicSounds, BugReportTopic, Api
         };
 
         public static string Canonical(string topic)
@@ -48,6 +48,7 @@ namespace VintageDoctor
                 case "recipe": case "crafting": return Checks.TopicCraft;
                 case "keys": case "hotkey": return Checks.TopicHotkeys;
                 case "net": case "bandwidth": case "traffic": case "ping": case "connection": return Checks.TopicNetwork;
+                case "sound": case "audio": case "music": return Checks.TopicSounds;
                 case "report": case "bug": return BugReportTopic;
                 default: return topic;
             }
@@ -104,6 +105,10 @@ namespace VintageDoctor
                     if (x.Ev.Log?.TagErrors.Count > 0) Checks.Guarded(x, "tags", () => Checks.TextTagsCheck(x, true, arg.Length > 0 && arg != "all" ? arg : null));
                     break;
                 case Checks.TopicDeepScan: Checks.Guarded(x, "log deep scan", () => Checks.DeepScan(x, true, arg.Length > 0 && arg != "all" ? arg : null)); break;
+                case Checks.TopicSounds:
+                    // The sounds are files both sides have: one side looks, the server when it has the doctor.
+                    if (server || !x.Doctor.ServerAnswers) Checks.Guarded(x, "sounds", () => Checks.Sounds(x, true, arg.Length > 0 && arg != "all" ? arg : null));
+                    break;
                 case Checks.TopicMods: Checks.Guarded(x, "mods", () => Checks.ModsPage(x)); break;
                 case Checks.TopicMod:
                     if (arg.Length == 0) Checks.Guarded(x, "mods", () => Checks.ModsPage(x));
@@ -346,6 +351,7 @@ namespace VintageDoctor
             Checks.Guarded(x, "conflicts", () => Checks.Conflicts(x));
             Checks.Guarded(x, "jsonpatches", () => Checks.JsonPatchOverlaps(x));
             Checks.Guarded(x, "names", () => Checks.MissingNames(x));
+            Checks.Guarded(x, "sounds", () => Checks.Sounds(x, false));
             Checks.Guarded(x, "tags", () => Checks.TextTagsCheck(x, false));
             if (!x.SameProcess)
             {
@@ -375,6 +381,7 @@ namespace VintageDoctor
             {
                 Checks.Guarded(x, "conflicts", () => Checks.Conflicts(x));
                 Checks.Guarded(x, "names", () => Checks.MissingNames(x));
+                Checks.Guarded(x, "sounds", () => Checks.Sounds(x, false));
             }
             Checks.Guarded(x, "tags", () => Checks.TextTagsCheck(x, false));
             Checks.Guarded(x, "patches", () => Checks.CodePatches(x, false));
@@ -707,6 +714,7 @@ namespace VintageDoctor
             Line(DoctorReport.Open(Checks.TopicStartup, "", x.T("q-startup")));
             Line(DoctorReport.Open(Checks.TopicLog, "", x.T("q-log")));
             Line(DoctorReport.Open(Checks.TopicDeepScan, "", x.T("q-deepscan")));
+            Line(DoctorReport.Open(Checks.TopicSounds, "", x.T("q-sounds")));
             Line(DoctorReport.Open(Checks.TopicFiles, "", x.T("q-files")));
             Line(DoctorReport.Open(Checks.TopicClashes, "", x.T("q-clashes")));
             Line(DoctorReport.Open(Checks.TopicPatches, "", x.T("q-patches")));

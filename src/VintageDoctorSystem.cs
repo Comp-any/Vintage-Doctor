@@ -538,6 +538,7 @@ namespace VintageDoctor
             try { Net?.Stop(); } catch { }
             try { Land?.Stop(); } catch { }
             if (api?.Side == EnumAppSide.Server) Checks.ForgetWorld();
+            Checks.ForgetSounds();
             EndSession();
             lock (live) live.Remove(this);
             base.Dispose();

@@ -152,6 +152,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("the example mods", () => Examples(t, doctor, sapi, folder));
             t.Guard("new land and dimensions", () => WorldGenAndDimensions(t, doctor, sapi, folder));
             t.Guard("the log deep scan", () => DeepScanTests(t, doctor, sapi, folder));
+            t.Guard("sounds", () => SoundTests(t, doctor, sapi, folder));
             if (ci) t.Guard("fixes on the real server", () => RealFixes(t, doctor, sapi));
             else t.Skip("fixes on the real server", "only with SelfTestOnStart");
 
@@ -1150,6 +1151,29 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                     First(deep, "The game left some recipes out") + " / " + First(deep, "failed to resolve"));
             }
 
+            // ---- sounds (1.12.0): a mod whose block and item name sounds that aren't there, and that brings files the game can't play
+            {
+                string sounds = SickPage(doctor, sapi, ev, folder, Checks.TopicSounds, "", "sick-sounds");
+                string drumMod = SickPage(doctor, sapi, ev, folder, Checks.TopicMod, "doctorsicksound", "sick-mod-doctorsicksound");
+                string drum = Under(checkup, "doctorsicksound");
+                const string d = "doctorsicksound";
+                t.Check("sick sounds: a block's sounds that lead to no file are told to its mod, each with what is the matter", sounds.Contains(d + " names ") && sounds.Contains(d + ":sounds/drum/nosuchhit: named by block " + d + ":drum (break)")
+                    && sounds.Contains(d + ":sounds/drum/thump: named by block " + d + ":drum (hit)") && sounds.Contains("There is a file of that name ending in .wav.") && sounds.Contains(d + ":sounds/drum/roll*: named by block " + d + ":drum (walk)")
+                    && sounds.Contains("No sound file begins with that.") && sounds.Contains(d + ":sounds/block/planks: named by block " + d + ":drum (place)"),
+                    First(sounds, " names ") + " / " + First(sounds, "nosuchhit") + " / " + First(sounds, "drum/thump:") + " / " + First(sounds, "roll*") + " / " + First(sounds, "block/planks"));
+                t.Check("sick sounds: an item's sound too", sounds.Contains(d + ":sounds/drum/nosuchswing: named by item " + d + ":drumstick (attack)"), First(sounds, "nosuchswing"));
+                bool gameHere = !sounds.Contains("aren't on this server");
+                t.Check("sick sounds: where the game's own sounds are here, a name the game has is said to need game: in front", !gameHere || sounds.Contains("it has to be written game:block/planks"),
+                    (gameHere ? "the game's sounds are on this server" : "the game's sounds aren't on this server") + " / " + First(sounds, "has to be written"));
+                t.Check("sick sounds: files the game can't play: a .wav, Opus in an Ogg file, an MP3 under the name .ogg", sounds.Contains(d + " has 3 sound file(s) the game can't play")
+                    && sounds.Contains(d + ":sounds/drum/thump.wav: the game only looks for sound files ending in .ogg") && sounds.Contains(d + ":sounds/drum/hum.ogg: Opus sound in an Ogg file")
+                    && sounds.Contains(d + ":sounds/drum/song.ogg: MP3 sound under a name ending in .ogg") && !sounds.Contains("fine.ogg"), First(sounds, "can't play") + " / " + First(sounds, "hum.ogg") + " / " + First(sounds, "song.ogg"));
+                t.Check("sick sounds: a stereo file a block uses", sounds.Contains(d + " uses 1 stereo sound(s) for things that have a place in the world") && sounds.Contains(d + ":sounds/drum/wide.ogg: named by block " + d + ":drum (inside)"),
+                    First(sounds, "stereo") + " / " + First(sounds, "wide.ogg"));
+                t.Check("sick sounds: the check-up has them under the mod's heading, and the mod's own page too", drum.Contains(" sound(s) that aren't there") && drum.Contains("sound file(s) the game can't play") && drum.Contains("/doctor sounds " + d)
+                    && drumMod.Contains("It names ") && drumMod.Contains("It has 3 sound file(s) the game can't play"), First(drum, "aren't there") + " / " + First(drum, "/doctor sounds") + " / " + First(drumMod, "It names"));
+            }
+
             var counted = new DoctorReport();
             foreach (string line in overview.Split('\n')) if (line.StartsWith(DoctorReport.ProblemMark) || line.StartsWith(DoctorReport.WarnMark)) counted.Add(line, DoctorLineStyle.Check);
             t.Check("sick: the check-up counts the problems", counted.Problems >= 6 && counted.Warnings >= 5, counted.Problems + " problems, " + counted.Warnings + " warnings");
@@ -1865,6 +1889,190 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
         }
 
         /// <summary>The first line of a page that has a word in it, for a failed check's detail.</summary>
+        // ---- sounds (1.12.0)
+
+        static byte[] OggPage(byte[] packet)
+        {
+            var b = new List<byte> { (byte)'O', (byte)'g', (byte)'g', (byte)'S', 0, 2 };
+            b.AddRange(new byte[8]); b.AddRange(new byte[] { 1, 0, 0, 0 }); b.AddRange(new byte[8]);
+            b.Add(1); b.Add((byte)packet.Length); b.AddRange(packet);
+            return b.ToArray();
+        }
+
+        static byte[] VorbisFile(int channels, int rate = 44100)
+        {
+            var p = new List<byte> { 1 };
+            p.AddRange(Encoding.ASCII.GetBytes("vorbis")); p.AddRange(new byte[4]); p.Add((byte)channels); p.AddRange(BitConverter.GetBytes(rate)); p.AddRange(new byte[12]); p.Add(0xB8); p.Add(1);
+            return OggPage(p.ToArray());
+        }
+
+        static byte[] OpusFile()
+        {
+            var p = new List<byte>(Encoding.ASCII.GetBytes("OpusHead"));
+            p.AddRange(new byte[] { 1, 2, 0, 0, 0x80, 0xBB, 0, 0, 0, 0, 0 });
+            return OggPage(p.ToArray());
+        }
+
+        static byte[] WavFile() => Encoding.ASCII.GetBytes("RIFF").Concat(BitConverter.GetBytes(36)).Concat(Encoding.ASCII.GetBytes("WAVEfmt ")).Concat(new byte[24]).ToArray();
+        static byte[] Mp3File() => new byte[] { (byte)'I', (byte)'D', (byte)'3', 3, 0, 0, 0, 0, 0, 10 }.Concat(new byte[10]).Concat(new byte[] { 0xFF, 0xFB, 0x90, 0 }).ToArray();
+
+        /// <summary>
+        /// Sounds: what a file is from its first bytes, which of a mod's files are sounds, names that lead to no file
+        /// (and what was probably meant), files the game can't play, stereo files used in the world; then this server's own.
+        /// </summary>
+        static void SoundTests(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi, string folder)
+        {
+            string Kind(byte[] b, out int ch, out int rate) => SoundHeader.Read(b, Math.Min(b.Length, SoundHeader.Needed), out ch, out rate);
+            string mono = Kind(VorbisFile(1), out int c1, out int r1), wide = Kind(VorbisFile(2, 48000), out int c2, out int r2);
+            var kinds = new (byte[] bytes, string kind)[]
+            {
+                (OpusFile(), SoundHeader.Opus), (OggPage(new byte[] { 0x7F, (byte)'F', (byte)'L', (byte)'A', (byte)'C', 1, 0 }), SoundHeader.Flac), (OggPage(Encoding.ASCII.GetBytes("Speex   1.2")), SoundHeader.Speex),
+                (OggPage(Encoding.ASCII.GetBytes("fishead")), SoundHeader.OtherOgg), (WavFile(), SoundHeader.Wav), (Mp3File(), SoundHeader.Mp3), (new byte[] { 0xFF, 0xFB, 0x90, 0 }, SoundHeader.Mp3),
+                (Encoding.ASCII.GetBytes("fLaC and more"), SoundHeader.Flac), (Encoding.ASCII.GetBytes("just some text, not a sound"), SoundHeader.Unknown), (new byte[0], SoundHeader.Empty), (Encoding.ASCII.GetBytes("OggS"), SoundHeader.OtherOgg),
+            };
+            var wrongKinds = kinds.Where(k => Kind(k.bytes, out _, out _) != k.kind).Select(k => k.kind + " read as " + Kind(k.bytes, out _, out _)).ToList();
+            t.Check("sounds: what a sound file is, told from its first bytes (Vorbis with its channels and rate; Opus, FLAC, WAV, MP3; no sound at all)",
+                mono == SoundHeader.Vorbis && c1 == 1 && r1 == 44100 && wide == SoundHeader.Vorbis && c2 == 2 && r2 == 48000 && wrongKinds.Count == 0, mono + " " + c1 + " " + r1 + ", " + wide + " " + c2 + " " + r2 + "; wrong: " + string.Join(" | ", wrongKinds));
+
+            var paths = new (string name, string expect)[]
+            {
+                ("assets/mymod/sounds/a/B.OGG", "mymod|sounds/a/b.ogg|False"), ("assets/MyMod/music/track.ogg", "mymod|music/track.ogg|True"), ("assets/mymod/sounds/a/hit.wav", "mymod|sounds/a/hit.wav|False"),
+                ("assets/mymod/sounds/soundconfig.json", "-"), ("assets/mymod/textures/x.png", "-"), ("assets/mymod/sounds/", "-"), ("modinfo.json", "-"), ("assets/mymod/shapes/sounds/x.ogg", "-"),
+            };
+            string Sorted(string name) => SoundFiles.IsSound(name, out string d, out string p, out bool m) ? d + "|" + p + "|" + m : "-";
+            var wrongPaths = paths.Where(p => Sorted(p.name) != p.expect).Select(p => p.name + " -> " + Sorted(p.name)).ToList();
+            t.Check("sounds: which of a mod's files are its sounds and its music", wrongPaths.Count == 0, string.Join(" | ", wrongPaths));
+
+            // ---- a zip's and a folder's sound files
+            string temp = Path.Combine(Path.GetTempPath(), "doctor-sound-test-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                Directory.CreateDirectory(temp);
+                void Zip(string name, string prefix, string modid)
+                {
+                    using ZipArchive zip = ZipFile.Open(Path.Combine(temp, name), ZipArchiveMode.Create);
+                    void Put(string entry, byte[] bytes) { using Stream s = zip.CreateEntry(prefix + entry).Open(); s.Write(bytes, 0, bytes.Length); }
+                    Put("modinfo.json", Encoding.UTF8.GetBytes("{ \"type\": \"content\", \"modid\": \"" + modid + "\", \"name\": \"" + modid + "\", \"version\": \"1.0.0\" }"));
+                    Put("assets/" + modid + "/sounds/a/ok.ogg", VorbisFile(1));
+                    Put("assets/" + modid + "/sounds/a/wide.ogg", VorbisFile(2));
+                    Put("assets/" + modid + "/sounds/a/hum.ogg", OpusFile());
+                    Put("assets/" + modid + "/sounds/a/thump.wav", WavFile());
+                    Put("assets/" + modid + "/sounds/readme.txt", Encoding.ASCII.GetBytes("not a sound"));
+                    Put("assets/" + modid + "/music/track.ogg", VorbisFile(2));
+                    Put("assets/game/sounds/block/new.ogg", VorbisFile(1));
+                }
+                Zip("zipmod.zip", "", "zipmod");
+                Zip("nestedmod.zip", "Outer-main/", "nestedmod");
+                string dir = Path.Combine(temp, "foldmod");
+                Directory.CreateDirectory(Path.Combine(dir, "assets", "foldmod", "sounds", "deep"));
+                File.WriteAllText(Path.Combine(dir, "modinfo.json"), "{ \"type\": \"content\", \"modid\": \"foldmod\", \"name\": \"foldmod\", \"version\": \"1.0.0\" }");
+                File.WriteAllBytes(Path.Combine(dir, "assets", "foldmod", "sounds", "deep", "Song.ogg"), Mp3File());
+                File.WriteAllBytes(Path.Combine(dir, "assets", "foldmod", "sounds", "ok.ogg"), VorbisFile(1));
+
+                ModFile zf = FolderScan.Look(Path.Combine(temp, "zipmod.zip")), nf = FolderScan.Look(Path.Combine(temp, "nestedmod.zip")), ff = FolderScan.Look(dir);
+                List<SoundFile> zs = SoundFiles.Of(zf), ns = SoundFiles.Of(nf), fs = SoundFiles.Of(ff);
+                string Told(List<SoundFile> list) => string.Join(", ", list.OrderBy(s => s.Key, StringComparer.Ordinal).Select(s => s.Key + "=" + s.Kind + "/" + s.Channels + (s.Music ? "/music" : "")));
+                SoundFile Get(List<SoundFile> list, string key) => list.FirstOrDefault(s => s.Key == key) ?? new SoundFile { Domain = "", Path = "" };
+                t.Check("sounds: a zip's sound and music files are found, each with what it is", zs.Count == 6 && Get(zs, "zipmod:sounds/a/ok.ogg").Kind == SoundHeader.Vorbis && Get(zs, "zipmod:sounds/a/ok.ogg").Channels == 1
+                    && Get(zs, "zipmod:sounds/a/wide.ogg").Channels == 2 && Get(zs, "zipmod:sounds/a/hum.ogg").Kind == SoundHeader.Opus && Get(zs, "zipmod:sounds/a/thump.wav").Kind == SoundHeader.Wav
+                    && Get(zs, "zipmod:sounds/a/thump.wav").Extension == ".wav" && Get(zs, "zipmod:music/track.ogg").Music && Get(zs, "game:sounds/block/new.ogg").Kind == SoundHeader.Vorbis && zs.All(s => s.Bytes > 0), Told(zs));
+                t.Check("sounds: also in a zip with the mod one folder down, and in a mod kept as a folder", ns.Count == 6 && Get(ns, "nestedmod:sounds/a/hum.ogg").Kind == SoundHeader.Opus
+                    && fs.Count == 2 && Get(fs, "foldmod:sounds/deep/song.ogg").Kind == SoundHeader.Mp3 && Get(fs, "foldmod:sounds/ok.ogg").Kind == SoundHeader.Vorbis, nf?.NestedFolder + ": " + Told(ns) + " / folder: " + Told(fs));
+            }
+            finally { try { Directory.Delete(temp, true); } catch { } }
+
+            // ---- names and files, with the game's own sounds here (a player's game) and without (a server that has none)
+            SoundSource Source(bool gameHere)
+            {
+                var s = new SoundSource { IsMod = d => d == "mymod" };
+                foreach (string f in new[] { "mymod:sounds/a/ok.ogg", "mymod:sounds/a/wide.ogg", "mymod:sounds/a/hum.ogg", "mymod:sounds/roll1.ogg", "mymod:sounds/roll2.ogg", "mymod:sounds/walk/metal1.ogg", "mymod:sounds/walk/metal2.ogg" }) s.Files.Add(f);
+                if (gameHere)
+                {
+                    foreach (string f in new[] { "game:sounds/block/planks.ogg", "game:sounds/walk/grass1.ogg", "game:sounds/walk/grass2.ogg" }) s.Files.Add(f);
+                    s.Config = "{ // the game's sets\n soundsets: { \"walk/grass\": [\"walk/grass1\", \"walk/grass2\"], \"mymod:walk/metal\": [\"mymod:walk/metal1\", \"mymod:walk/metal2\"], \"walk/broken\": [\"walk/grass1\", \"walk/gone\"] } }";
+                }
+                void U(string kind, string domain, string sound, int count, params string[] things) => s.Uses.Add(new SoundUse { Kind = kind, ThingDomain = domain, Sound = sound, Count = count, Things = things.ToList() });
+                U("block", "mymod", "mymod:sounds/block/planks", 7, "mymod:crate (place)", "mymod:crate-oak (place)", "mymod:crate-pine (place)", "mymod:crate-fir (place)");
+                U("block", "mymod", "mymod:sounds/a/nosuch", 1, "mymod:crate (break)");
+                U("block", "mymod", "mymod:sounds/a/thump", 1, "mymod:crate (hit)");
+                U("block", "mymod", "mymod:sounds/zzz*", 1, "mymod:crate (walk)");
+                U("block", "mymod", "mymod:sounds/roll*", 1, "mymod:crate (inside)");
+                U("creature", "mymod", "othermod:sounds/creature/howl", 1, "mymod:dog (hurt)");
+                U("item", "mymod", "game:sounds/walk/grass", 1, "mymod:stick (attack)");
+                U("item", "mymod", "game:sounds/walk/broken", 1, "mymod:stick (equip)");
+                U("block", "mymod", "mymod:sounds/walk/metal", 1, "mymod:floor (walk)");
+                U("block", "mymod", "mymod:sounds/a/wide", 2, "mymod:crate (ambient)", "mymod:bell (hit)");
+                U("block", "mymod", "mymod:sounds/a/ok", 1, "mymod:crate (hit, axe)");
+                U("block", "mymod", "mymod:sounds/a/hum", 1, "mymod:lamp (ambient)");
+                U("block", "game", "game:sounds/block/nosuchgame", 3, "game:planks (place)");
+                U("block", "game", "mymod:sounds/a/gone", 1, "game:planks (hit)");
+                U("block", "mymod", "mymod:textures/oops", 1, "mymod:odd (hit)");
+                SoundFile F(string path, string kind, int channels = 1, long bytes = 20000) => new SoundFile { Domain = "mymod", Path = path, Kind = kind, Channels = channels, Bytes = bytes, Music = path.StartsWith("music/") };
+                s.ModFiles.Add(("mymod", new List<SoundFile>
+                {
+                    F("sounds/a/ok.ogg", SoundHeader.Vorbis), F("sounds/a/wide.ogg", SoundHeader.Vorbis, 2), F("sounds/a/thump.wav", SoundHeader.Wav), F("sounds/a/hum.ogg", SoundHeader.Opus), F("sounds/a/song.ogg", SoundHeader.Mp3),
+                    F("sounds/a/big.ogg", SoundHeader.Vorbis, 1, 3 * 1024 * 1024), F("music/track.ogg", SoundHeader.Opus, 2, 5 * 1024 * 1024), F("sounds/roll1.ogg", SoundHeader.Vorbis), F("sounds/a/notlooked.ogg", null),
+                }));
+                return s;
+            }
+            SoundScan scan = SoundScan.Read(Source(true)), bare = SoundScan.Read(Source(false));
+            string Gone(SoundScan s) => string.Join(" | ", s.Missings.Select(m => m.Mod + " " + m.Sound + " " + m.Why + (m.HintKind != null ? "/" + m.HintKind : "") + (m.Hint != null ? "=" + m.Hint : "") + " x" + m.Uses));
+            SoundScan.Missing Lost(SoundScan s, string sound) => s.Missings.FirstOrDefault(m => m.Sound == sound) ?? new SoundScan.Missing();
+            t.Check("sounds: names that lead to no file, each told to the mod whose thing names it; a set of sounds and a name ending in * count as found when a file is there",
+                scan.Named == 15 && scan.Judged == 13 && scan.GameSoundsHere && scan.ConfigRead && scan.Sets == 3 && scan.Missings.Count == 7 && scan.Missings.All(m => m.Mod == "mymod")
+                && Lost(scan, "mymod:sounds/a/nosuch").Why == "nofile" && Lost(scan, "mymod:sounds/a/nosuch").HintKind == null && Lost(scan, "mymod:sounds/a/gone").Why == "nofile" && Lost(scan, "mymod:sounds/zzz*").Why == "nobegin"
+                && !scan.Missings.Any(m => m.Sound.Contains("roll") || m.Sound.Contains("metal") || m.Sound.EndsWith("walk/grass") || m.Sound.Contains("nosuchgame") || m.Sound.Contains("oops")), scan.Named + " names, " + scan.Judged + " judged: " + Gone(scan));
+            t.Check("sounds: what was probably meant is said: the file is there with another ending, the game has the sound under its own name, the sound is of a mod that isn't installed, a set has a file missing",
+                Lost(scan, "mymod:sounds/a/thump").HintKind == "kind" && Lost(scan, "mymod:sounds/a/thump").Hint == ".wav" && Lost(scan, "mymod:sounds/block/planks").HintKind == "game" && Lost(scan, "mymod:sounds/block/planks").Hint == "game:block/planks"
+                && Lost(scan, "mymod:sounds/block/planks").Uses == 7 && Lost(scan, "othermod:sounds/creature/howl").HintKind == "nomod" && Lost(scan, "othermod:sounds/creature/howl").Kind == "creature"
+                && Lost(scan, "game:sounds/walk/broken").Why == "set" && Lost(scan, "game:sounds/walk/broken").Hint == "game:sounds/walk/gone", Gone(scan));
+            t.Check("sounds: files the game can't play (another ending, Opus or an MP3 under the name .ogg), a stereo file used in the world, and a long one",
+                scan.Unplayables.Count == 4 && scan.Unplayables.Any(u => u.Path == "sounds/a/thump.wav" && u.Kind == "wav" && !u.NamedOgg) && scan.Unplayables.Any(u => u.Path == "sounds/a/hum.ogg" && u.Kind == SoundHeader.Opus && u.NamedOgg)
+                && scan.Unplayables.Any(u => u.Path == "sounds/a/song.ogg" && u.Kind == SoundHeader.Mp3) && scan.Unplayables.Any(u => u.Path == "music/track.ogg" && u.Music) && scan.Stereos.Count == 1 && scan.Stereos[0].Path == "sounds/a/wide.ogg"
+                && scan.Stereos[0].Uses == 2 && scan.Longs.Count == 1 && scan.Longs[0].Path == "sounds/a/big.ogg" && scan.Looked == 8 && !scan.Clean,
+                string.Join(", ", scan.Unplayables.Select(u => u.Path + "=" + u.Kind)) + " / stereo: " + string.Join(", ", scan.Stereos.Select(s => s.Path + " x" + s.Uses)) + " / long: " + string.Join(", ", scan.Longs.Select(l => l.Path)));
+            t.Check("sounds: on a side without the game's own sounds, names of the game's sounds are left alone and a mod's numbered files are taken for a set", !bare.GameSoundsHere && !bare.ConfigRead && bare.Missings.Count == 6
+                && !bare.Missings.Any(m => m.Sound.StartsWith("game:") || m.Sound.Contains("metal")) && Lost(bare, "mymod:sounds/block/planks").Why == "nofile" && Lost(bare, "mymod:sounds/block/planks").HintKind == null, Gone(bare));
+
+            string Page(bool full, string onlyMod, SoundScan s)
+            {
+                var x = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Topic = Checks.TopicSounds, Ev = doctor.EvidenceNow(false), ListAll = true };
+                Checks.SoundCards(x, full, onlyMod, s);
+                return x.R.PlainText(sapi.World);
+            }
+            string page = Page(true, null, scan), up = Page(false, null, scan), own = Page(false, "mymod", scan), others = Page(false, "nosuchmod", scan), server = Page(true, null, bare);
+            File.WriteAllText(Path.Combine(folder, "sound-cards.txt"), page + "\n\n---- on the check-up\n" + up + "\n\n---- on the mod's own page\n" + own + "\n\n---- a server without the game's sounds\n" + server);
+            t.Check("sounds page: the names that lead nowhere under the mod, with what names each and what was probably meant", page.Contains("== Sounds ==") && page.Contains("15 sound name(s) in use and 8 sound file(s)")
+                && page.Contains(DoctorReport.WarnMark + " mymod names 7 sound(s) that aren't there") && page.Contains("mymod:sounds/block/planks: named by block mymod:crate (place), mymod:crate-oak (place), mymod:crate-pine (place), mymod:crate-fir (place) and 3 more")
+                && page.Contains("The game has a sound of that name. In a mod's own files it has to be written game:block/planks.") && page.Contains("There is a file of that name ending in .wav. The game only looks for .ogg.")
+                && page.Contains("othermod:sounds/creature/howl: named by creature mymod:dog (hurt)") && page.Contains("It would be a sound of othermod, which isn't installed.") && page.Contains("No sound file begins with that.")
+                && page.Contains("game:sounds/walk/broken: named by item mymod:stick (equip)") && page.Contains("It is a set of sounds, and game:sounds/walk/gone of the set isn't there."),
+                First(page, "names 7") + " / " + First(page, "block/planks:") + " / " + First(page, "howl"));
+            t.Check("sounds page: the files the game can't play, the stereo ones and the long ones", page.Contains(DoctorReport.WarnMark + " mymod has 4 sound file(s) the game can't play")
+                && page.Contains("mymod:sounds/a/thump.wav: the game only looks for sound files ending in .ogg") && page.Contains("mymod:sounds/a/hum.ogg: Opus sound in an Ogg file") && page.Contains("mymod:sounds/a/song.ogg: MP3 sound under a name ending in .ogg")
+                && page.Contains(DoctorReport.InfoMark + " mymod uses 1 stereo sound(s) for things that have a place in the world") && page.Contains("mymod:sounds/a/wide.ogg: named by block mymod:crate (ambient), mymod:bell (hit)")
+                && page.Contains(DoctorReport.InfoMark + " mymod has 1 long sound(s), 3 MB together") && !page.Contains("aren't on this server"), First(page, "can't play") + " / " + First(page, "song.ogg") + " / " + First(page, "stereo") + " / " + First(page, "long sound"));
+            t.Check("sounds: the check-up has the cards short, with a button to the mod's sounds, and leaves the long sounds out", up.Contains("mymod names 7 sound(s) that aren't there") && up.Contains("... and 4 more")
+                && up.Contains("mymod's sounds (/doctor sounds mymod)") && up.Contains("can't play") && up.Contains("stereo") && !up.Contains("long sound") && !up.Contains("== Sounds"), First(up, "names 7") + " / " + First(up, "/doctor sounds") + " / " + First(up, "more"));
+            t.Check("sounds: a mod's own page has its sounds, another mod's nothing", own.Contains(DoctorReport.WarnMark + " It names 7 sound(s) that aren't there") && own.Contains("It has 4 sound file(s) the game can't play")
+                && own.Contains("It uses 1 stereo sound(s)") && own.Contains("It has 1 long sound(s), 3 MB together") && others.Trim().Length == 0, own.Replace("\n", " / ").Substring(0, Math.Min(300, own.Length)));
+            t.Check("sounds: a server without the game's sounds says that it left those names alone", server.Contains("aren't on this server") && server.Contains("mymod names 6 sound(s)"), First(server, "this server") + " / " + First(server, "names "));
+            var fine = new SoundScan { Judged = 12, Looked = 30, GameSoundsHere = true };
+            t.Check("sounds: with nothing wrong it says so", Page(true, null, fine).Contains(DoctorReport.OkMark + " Sounds: the 12 sound name(s)") && Page(false, null, fine).Contains("all lead to a file") && Page(false, "mymod", fine).Trim().Length == 0
+                && Page(true, "mymod", fine).Contains("mymod's sounds are all there"), First(Page(true, null, fine), "Sounds:"));
+
+            // ---- this server's own blocks, items, creatures and mods
+            Evidence real = doctor.EvidenceNow(true);
+            var rx = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Topic = Checks.TopicSounds, Ev = real, ListAll = true };
+            SoundScan now = Checks.SoundsNow(rx);
+            string realPage = doctor.BuildPage(real, null, "en", Checks.TopicSounds, "").PlainText(sapi.World);
+            string summary = now == null ? "no scan" : now.Named + " names in use, " + now.Judged + " judged; the game's sound files here: " + now.GameFiles + ", mods': " + now.ModFilesHere + "; mods' files looked into: " + now.Looked
+                + "; sets: " + now.Sets + " (soundconfig.json read: " + now.ConfigRead + "); missing: " + (now.Missings.Count == 0 ? "none" : Gone(now)) + "; can't be played: " + now.Unplayables.Count + "; stereo: " + now.Stereos.Count + "; long: " + now.Longs.Count;
+            File.WriteAllText(Path.Combine(folder, "page-sounds.txt"), realPage + "\n\n" + summary + "\n");
+            t.Check("sounds real: this server's blocks, items and creatures are gone through for the sounds they name", now != null && now.Named > 50 && realPage.Contains("== Sounds") && !realPage.Contains("stopped with an error"), summary);
+            t.Check("sounds real: the check-up's questions lead to the page", doctor.CheckUp(doctor.BuildPage(real, null, "en", Pages.Overview, ""), real, null, "en").PlainText(sapi.World).Contains("/doctor sounds"));
+        }
+
         static string First(string text, string word)
         {
             foreach (string line in text.Split('\n')) if (line.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0) return LogScan.Shorten(line.Trim(), 260);

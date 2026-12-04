@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.12.0
+
+- **Sounds are checked** (`/doctor sounds`, and under each mod on the check-up and on its own page). The game says little about sounds: a name that leads to no file is only noticed at the moment the sound should play, and a sound file it can't read is passed over without a word. The doctor now goes through every sound the mods' blocks, items and creatures name, and every sound file the mods bring:
+  - **Names that lead to no file**, told to the mod whose block, item or creature names it, with what was probably meant: the file is there as a .wav; the game has a sound of that name and the mod left out `game:`; it is a sound of a mod that isn't installed; nothing begins with a name ending in `*`; a set of sounds has a file missing.
+  - **Files the game can't play.** The game plays Ogg Vorbis only. Opus and FLAC also come in files ending in .ogg, and so does a renamed MP3: the doctor reads how each file begins and says what it really is. Files with another ending (.wav, .mp3) are listed too.
+  - **Stereo sounds used for things with a place in the world**: they don't get quieter with distance.
+  - **Long sounds** (2 MB and more), on the sounds page and the mod's own page: the game unpacks a sound whole and keeps it.
+- A server that hasn't the game's own sound files leaves names of the game's sounds alone and says so.
+
 ## 1.11.0
 
 - **Log deep scan.** The doctor looked at the lines of the log that the game marks as errors and warnings. Many mods say that something went wrong in an ordinary line instead ("could not read the config, using the defaults"), and so does the game now and then. The deep scan goes through the ordinary lines too, with two lists: the words that make a line sound like trouble, and the lines that mean nothing however they sound (what every healthy game writes, and anything that only says there was none: "0 errors", "failed to resolve 0 recipes"). What is left is shown under the mod that wrote it, on the check-up, on the mod's own page and on a page of its own (`/doctor deepscan`, or "Log deep scan" among the check-up's questions).
