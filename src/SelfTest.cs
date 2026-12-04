@@ -1092,7 +1092,8 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                 t.Check("sick land: the errors the game writes for every piece of land it makes are read from server-worldgen.log", made != null && made.Found && made.Total > 0
                     && made.Kinds.Any(k => k.Pass == "TerrainFeatures" && k.Stack.Any(s => s.Contains("GenStructures."))), made == null ? "not read" : !made.Found ? "no such file" : made.Total + " error(s), " + made.Kinds.Count + " kind(s): "
                     + string.Join(" | ", made.Kinds.Take(3).Select(k => k.Pass + " x" + k.Count + " at " + k.Column + ": " + k.Error + " @ " + string.Join(" < ", k.Stack.Take(2)))));
-                t.Check("sick land: and said as land being made wrong, following from the part that failed to start", newLand.Contains(DoctorReport.ProblemMark + " Making new land goes wrong: ") && newLand.Contains("in the step TerrainFeatures")
+                t.Check("sick land: and said as land being made wrong, following from the part that failed to start", newLand.Contains(DoctorReport.ProblemMark + " Making new land goes wrong: " + made?.Total + " error(s) in the step structures and caves (TerrainFeatures)")
+                    && newLand.Split('\n').Count(l => l.Contains("Making new land goes wrong")) == 1
                     && newLand.Contains("This follows from the part of world generation that failed to start.") && newLand.Contains("The game writes these to server-worldgen.log."),
                     First(newLand, "goes wrong") + " / " + First(newLand, "follows from") + " / " + First(newLand, "server-worldgen.log"));
                 t.Check("sick land: structures that name blocks and items that don't exist, one of them shipped under the game's name, and the mod that isn't installed", newLand.Contains(DoctorReport.WarnMark
@@ -1106,9 +1107,11 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                     && newLand.Contains("surface/standalone/monument-s1: the mod says 4, but the structure isn't its own and the game itself said -2 first"), First(newLand, "someone else chose") + " / " + First(newLand, "witch-hut1") + " / " + First(newLand, "monument-s1"));
                 t.Check("sick land: a map that leads nowhere", newLand.Contains("can never find anything: it looks for structures called 'doctorsick-nowhere', which nothing makes") && newLand.Contains("doctorsick:sickmap")
                     && newLand.Split('\n').Count(l => l.Contains("can never find anything")) == 1, First(newLand, "can never find"));
-                t.Check("sick land: a story location that can never be placed, from the file and from what the game itself says of this world", newLand.Contains(DoctorReport.WarnMark + " Doctor Sick: 1 story location(s) of its own can never be placed")
-                    && newLand.Contains("doctorsick-lost: it is to be placed near the story location 'doctorsick-nowhere', which doesn't exist")
-                    && newLand.Split('\n').Any(l => l.Contains("story location(s) could not be placed in this world") && l.Contains("doctorsick-lost")), First(newLand, "can never be placed") + " / " + First(newLand, "could not be placed"));
+                Checks.WorldGenState gameSays = Checks.WorldGenState.Of(sapi);
+                t.Check("sick land: a story location that can never be placed is found in the file, the game itself says it couldn't place it, and the page says it once", newLand.Contains(DoctorReport.WarnMark
+                    + " Doctor Sick: 1 story location(s) of its own can never be placed") && newLand.Contains("doctorsick-lost: it is to be placed near the story location 'doctorsick-nowhere', which doesn't exist")
+                    && gameSays.StoryAsked && gameSays.MissingStory.Contains("doctorsick-lost") && !newLand.Contains("could not be placed in this world"),
+                    First(newLand, "can never be placed") + " / the game: " + string.Join(",", gameSays.MissingStory) + " / " + First(newLand, "could not be placed"));
                 t.Check("sick land: for the mod's author: structures built with another mod's things, a 'how often' the game ignores, a group's name the game uses too", newLand.Contains(DoctorReport.InfoMark
                     + " Doctor Sick's structures are built with blocks or items from doctordup, which it doesn't list as needed") && newLand.Contains("('chanceMultiplier' 1 in worldgen/structures.json), which the game doesn't use: it takes its own, 0.46")
                     && newLand.Contains("1 name(s) of groups of structures are used by more than one mod") && newLand.Contains("raresurfaceruins: the game itself, Doctor Sick"),
@@ -1201,6 +1204,13 @@ Exception System.NullReferenceException: Object reference not set to an instance
 Exception System.NullReferenceException: Object reference not set to an instance of an object.
    at Vintagestory.ServerMods.GenStructures.TryGenVillages(IMapRegion region, Int32 chunkX, Int32 chunkZ, Boolean postPass, ITreeAttribute chunkGenParams) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 453
    at Vintagestory.ServerMods.GenStructures.OnChunkColumnGen(IChunkColumnGenerateRequest request) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 290
+
+
+21.11.2026 10:00:06 [Worldgen] An error was thrown in pass TerrainFeatures when generating chunk column X=15999,Z=15999 in world 'test' with seed 12345
+Exception System.NullReferenceException: Object reference not set to an instance of an object.
+   at Vintagestory.ServerMods.GenStructures.OnChunkColumnGenPostPass(IChunkColumnGenerateRequest request) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 260
+   at VintageDoctor.LandWatch.Timed.RunColumn(IChunkColumnGenerateRequest request)
+   at Vintagestory.Server.ServerSystemSupplyChunks.runGenerators(ChunkColumnLoadRequest chunkRequest, Int32 forPass) in VintagestoryLib\Server\Systems\World\LoadThread\SupplyChunks.cs:line 1964
 
 
 21.11.2026 10:00:07 [Worldgen] An error was thrown in pass Vegetation when generating chunk column X=16001,Z=15990 in world 'test' with seed 12345
@@ -1412,7 +1422,10 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
                 string.Join(" | ", log.SchematicLosses.Select(l => l.file + (l.items ? " items " : " blocks ") + l.affected)));
             WorldGenErrors land = WorldGenErrors.FromText(WorldGenFixtureLandLog, doctor.Snapshot());
             WorldGenErrors.Kind structures = land.Kinds.FirstOrDefault(k => k.Pass == "TerrainFeatures"), plants = land.Kinds.FirstOrDefault(k => k.Pass == "Vegetation");
-            t.Check("worldgen log: land made with errors: the same error is one kind with a count, its step, where it first happened and whose code it was", land.Total == 3 && land.Kinds.Count == 2
+            WorldGenErrors.Kind timed = land.Kinds.FirstOrDefault(k => k.Stack.Any(s => s.Contains("OnChunkColumnGenPostPass")));
+            t.Check("worldgen log: an error thrown while the doctor timed the steps isn't the doctor's: its timer is left out of the trace", timed != null && timed.Mod == null && timed.Stack.Count == 2
+                && !timed.Stack.Any(s => s.Contains("LandWatch")), timed == null ? "not found" : "[" + timed.Mod + "] " + string.Join(" < ", timed.Stack));
+            t.Check("worldgen log: land made with errors: the same error is one kind with a count, its step, where it first happened and whose code it was", land.Total == 4 && land.Kinds.Count == 3
                 && structures != null && structures.Count == 2 && structures.Column == "15998, 15998" && structures.Error == "System.NullReferenceException: Object reference not set to an instance of an object."
                 && structures.Stack.Count == 2 && structures.Mod == null && plants != null && plants.Count == 1 && plants.Mod == DoctorApi.ModId && plants.Error.StartsWith("System.IndexOutOfRangeException: Index was outside"),
                 land.Total + " errors, " + land.Kinds.Count + " kinds: " + string.Join(" | ", land.Kinds.Select(k => k.Pass + " x" + k.Count + " at " + k.Column + " [" + k.Mod + "] " + k.Error + " (" + k.Stack.Count + " frames)")));
@@ -1459,9 +1472,10 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
                     && storyPage.Contains("delta's story location deltabroken: its structure file delta:dgone isn't there") && !storyPage.Contains("will stop the game setting up every story location")
                     && !storyPage.Contains("will stop the game reading story locations") && storyPage.Contains("Story locations aren't placed"), First(storyPage, "failed to start") + " / " + First(storyPage, "story location deltabroken"));
             }
-            t.Check("worldgen cards: land made with errors, by step, with what follows from the failed part and whose code the other is", page.Contains(DoctorReport.ProblemMark + " Making new land goes wrong: 2 error(s) in the step TerrainFeatures")
-                && page.Contains("This follows from the part of world generation that failed to start.") && page.Contains("First at chunk column 15998, 15998. The game writes these to server-worldgen.log.")
-                && page.Contains("Making new land goes wrong: 1 error(s) in the step Vegetation") && page.Contains("The error comes from Vintage Doctor's code."), First(page, "goes wrong") + " / " + First(page, "follows") + " / " + First(page, "comes from"));
+            t.Check("worldgen cards: land made with errors: what follows from the failed part is one card however many places trip over it, and a mod's own error another", page.Contains(DoctorReport.ProblemMark + " Making new land goes wrong: 3 error(s) in the step structures and caves (TerrainFeatures)")
+                && page.Split('\n').Count(l => l.Contains("Making new land goes wrong")) == 2 && page.Split('\n').Count(l => l.Contains("This follows from the part of world generation that failed to start.")) == 1
+                && page.Contains("First at chunk column 15998, 15998. The game writes these to server-worldgen.log.")
+                && page.Contains("Making new land goes wrong: 1 error(s) in the step plants and creatures (Vegetation)") && page.Contains("The error comes from Vintage Doctor's code."), First(page, "goes wrong") + " / " + First(page, "follows") + " / " + First(page, "comes from"));
             t.Check("worldgen cards: a mod's groups the game can't set up, each in plain words, with the slip of a missing 'game:' pointed out", page.Contains(DoctorReport.WarnMark + " beta: 6 group(s) of structures can't be set up")
                 && page.Contains("beta-nofile: its structure file beta:missing isn't there") && page.Contains("beta-nomatch: no structure file matches beta:nothing/*") && page.Contains("beta-none: it names no structure files")
                 && page.Contains("beta-nolayer: the ground block beta:soil-low-normal it should blend into doesn't exist") && page.Contains("The game has a block called soil-low-normal: 'game:soil-low-normal' would find it.")

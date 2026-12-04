@@ -317,6 +317,7 @@ namespace VintageDoctor
             // A story location that can't be set up stops all of them: the game doesn't carry on past it.
             var storyFatal = scan.GroupFaults.Where(f => f.Story && !f.NeverPlaced).ToList();
             bool storyExplained = false;
+            var failedBy = new List<string>();   // the mods a part's failure was told to: what follows from it is theirs too
             foreach (WorldGenFailure f in failures)
             {
                 string sys = f.ShortSystem;
@@ -326,6 +327,7 @@ namespace VintageDoctor
                 try { owner = mods?.ModOfType(f.System); } catch { }
                 if (owner != null && ModSnapshot.IsGameMod(owner)) owner = null;
                 var about = because.Select(b => b.Domain).Concat(locations.Select(l => l.Domain)).Concat(owner != null ? new[] { owner } : new string[0]).Distinct().ToList();
+                foreach (string id in about) if (!failedBy.Contains(id)) failedBy.Add(id);
                 if (onlyMod != null && !about.Any(Wanted)) continue;
                 found++;
                 x.Problem(x.T("wg-failed", SystemName(x, sys)));
@@ -403,16 +405,31 @@ namespace VintageDoctor
             // ---- land being made with errors (server-worldgen.log)
             if (landLog != null && landLog.Kinds.Count > 0)
             {
-                foreach (WorldGenErrors.Kind k in landLog.Kinds.OrderByDescending(k => k.Count).Take(full ? 8 : 2))
+                // What follows from a part that failed to start is one thing, however many places in the game's code trip over it.
+                bool Follows(WorldGenErrors.Kind k) => k.Mod == null && failures.Any(f => k.Stack.Any(s => s.Contains(f.ShortSystem + ".")));
+                foreach (var g in landLog.Kinds.Where(Follows).GroupBy(k => k.Pass))
+                {
+                    if (onlyMod != null && !failedBy.Any(Wanted)) continue;
+                    found++;
+                    WorldGenErrors.Kind most = g.OrderByDescending(k => k.Count).First();
+                    x.Problem(x.T("wg-chunk-errors", g.Sum(k => k.Count), PassWords(x, g.Key)));
+                    x.About(failedBy.Count > 0 ? failedBy.ToArray() : new[] { DoctorReport.GameSection });
+                    if (!string.IsNullOrEmpty(most.Error)) x.Detail(LogScan.Shorten(most.Error, 300));
+                    foreach (string frame in most.Stack.Take(full ? 4 : 2)) x.Detail(LogScan.Shorten(Anonymise.Line(frame), 220), 2);
+                    x.Detail(x.T("wg-chunk-errors-follow"));
+                    x.Detail(x.T("wg-chunk-errors-where", g.First().Column));
+                    if (landLog.Truncated) x.Detail(x.T("wg-chunk-errors-more"));
+                    x.Explain(x.T("wg-chunk-errors-why"));
+                }
+                foreach (WorldGenErrors.Kind k in landLog.Kinds.Where(k => !Follows(k)).OrderByDescending(k => k.Count).Take(full ? 8 : 2))
                 {
                     if (onlyMod != null && !Wanted(k.Mod)) continue;
                     found++;
-                    x.Problem(x.T("wg-chunk-errors", k.Count, k.Pass));
+                    x.Problem(x.T("wg-chunk-errors", k.Count, PassWords(x, k.Pass)));
                     x.About(k.Mod ?? DoctorReport.GameSection);
                     if (!string.IsNullOrEmpty(k.Error)) x.Detail(LogScan.Shorten(k.Error, 300));
                     foreach (string frame in k.Stack.Take(full ? 5 : 2)) x.Detail(LogScan.Shorten(Anonymise.Line(frame), 220), 2);
                     if (k.Mod != null) x.Detail(x.T("wg-chunk-errors-mod", x.ModName(k.Mod)));
-                    else if (failures.Any(f => k.Stack.Any(s => s.Contains(f.ShortSystem + ".")))) x.Detail(x.T("wg-chunk-errors-follow"));
                     x.Detail(x.T("wg-chunk-errors-where", k.Column));
                     if (landLog.Truncated) x.Detail(x.T("wg-chunk-errors-more"));
                     x.Explain(x.T("wg-chunk-errors-why"));
@@ -541,8 +558,9 @@ namespace VintageDoctor
                 {
                     if (!Wanted(c.Domain)) continue;
                     string own = c.Own.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
-                    x.Info(c.Games.HasValue ? x.T("wg-chance", x.ModName(c.Domain), own, c.Path, c.Games.Value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture))
-                        : x.T("wg-chance-unknown", x.ModName(c.Domain), own, c.Path));
+                    string what = c.Path.EndsWith("villages.json", StringComparison.Ordinal) ? x.T("wg-chance-villages") : x.T("wg-chance-structures");
+                    x.Info(c.Games.HasValue ? x.T("wg-chance", x.ModName(c.Domain), own, c.Path, c.Games.Value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture), what)
+                        : x.T("wg-chance-unknown", x.ModName(c.Domain), own, c.Path, what));
                     x.About(c.Domain);
                     x.Explain(x.T("wg-chance-why"));
                 }
@@ -565,10 +583,13 @@ namespace VintageDoctor
             if (onlyMod != null) return;
 
             // ---- story locations that found no room
-            if (state != null && state.MissingStory.Count > 0)
+            // (Not those a card above has already said can never be placed, with why.)
+            var saidAbove = new HashSet<string>(scan.GroupFaults.Where(f => f.Story).Select(f => f.Code), StringComparer.Ordinal);
+            var noRoom = state?.MissingStory.Where(code => !saidAbove.Contains(code)).ToList() ?? new List<string>();
+            if (noRoom.Count > 0)
             {
                 found++;
-                x.Warn(x.T("wg-story-missing", state.MissingStory.Count, string.Join(", ", state.MissingStory)));
+                x.Warn(x.T("wg-story-missing", noRoom.Count, string.Join(", ", noRoom)));
                 x.About(DoctorReport.GameSection);
                 x.Explain(x.T("wg-story-missing-why"));
                 x.Advice(x.T("wg-story-missing-advice"));
@@ -619,19 +640,32 @@ namespace VintageDoctor
             LandCards(x, full, onlyMod, land.Last, land.Running, land.Error);
         }
 
-        static string PassName(DoctorContext x, LandWatch.Step s)
+        /// <summary>One of the game's passes in making land, in plain words; null for a name the doctor doesn't know.</summary>
+        static string PassPlain(DoctorContext x, string pass)
         {
-            if (s.Kind == "mapchunk") return x.T("land-pass-map");
-            if (s.Kind == "region") return x.T("land-pass-region");
-            switch (s.Pass)
+            switch (pass)
             {
                 case "Terrain": return x.T("land-pass-terrain");
                 case "TerrainFeatures": return x.T("land-pass-features");
                 case "Vegetation": return x.T("land-pass-plants");
                 case "NeighbourSunLightFlood": return x.T("land-pass-light");
                 case "PreDone": return x.T("land-pass-last");
-                default: return s.Pass ?? "?";
+                default: return null;
             }
+        }
+
+        /// <summary>The same with the game's own name after it, as the game's errors have it: "structures and caves (TerrainFeatures)".</summary>
+        static string PassWords(DoctorContext x, string pass)
+        {
+            string plain = PassPlain(x, pass);
+            return plain == null ? pass ?? "?" : plain + " (" + pass + ")";
+        }
+
+        static string PassName(DoctorContext x, LandWatch.Step s)
+        {
+            if (s.Kind == "mapchunk") return x.T("land-pass-map");
+            if (s.Kind == "region") return x.T("land-pass-region");
+            return PassPlain(x, s.Pass) ?? s.Pass ?? "?";
         }
 
         static string StepLine(DoctorContext x, LandWatch.Step s, bool withMod)

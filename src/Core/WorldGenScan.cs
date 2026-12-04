@@ -515,6 +515,7 @@ namespace VintageDoctor
         static readonly Regex Dated = new Regex(@"^\d{1,2}\.\d{1,2}\.\d{4} \d{2}:\d{2}:\d{2}", RegexOptions.Compiled);
         static readonly Regex Entry = new Regex(@"^\d{1,2}\.\d{1,2}\.\d{4} \d{2}:\d{2}:\d{2}\s*(\[[^\]]*\]\s*)*", RegexOptions.Compiled);
         const long Tail = 3 * 1024 * 1024;
+        const string TimerFrame = "VintageDoctor.LandWatch.";
 
         /// <summary>Reads the file's end. Never throws.</summary>
         public static WorldGenErrors Read(string file, ModSnapshot mods)
@@ -569,7 +570,11 @@ namespace VintageDoctor
                     }
                     l = l.Trim();
                     if (l.Length == 0) continue;
-                    if (l.StartsWith("at ", StringComparison.Ordinal)) { if (stack.Count < 14) stack.Add(l); }
+                    if (l.StartsWith("at ", StringComparison.Ordinal))
+                    {
+                        // During a measured run the doctor's timer stands between the game and each step: it isn't whose error it is.
+                        if (stack.Count < 14 && l.IndexOf(TimerFrame, StringComparison.Ordinal) < 0) stack.Add(l);
+                    }
                     else if (error.Length == 0) error = l.StartsWith("Exception: ", StringComparison.Ordinal) ? l.Substring(11) : l.StartsWith("Exception ", StringComparison.Ordinal) ? l.Substring(10) : l;
                 }
                 i = j - 1;
