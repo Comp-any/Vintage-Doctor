@@ -145,6 +145,15 @@ namespace VintageDoctor
         static readonly Regex FoundMods = new Regex(@"^Found (\d+) mods \((\d+) disabled\)", RegexOptions.Compiled);
         static readonly Regex SchematicLoss = new Regex(@"^Block schematic file (.+?) uses (blocks|items) that could no longer be found\..*\(affected: (.*)\)\s*$", RegexOptions.Compiled);
         const string WorldGenFailed = "Error during Init worldgen for ", StructureFailed = "The following exception occurred while initialising structure for worldgen: ";
+        const string StoryNotPlaced = "Could not find dependent structure ", StoryNotPlacedAdvice = "You will need to add them manually by running /wgen story setpos";
+        static readonly Regex StoryLost = new Regex(@"^Could not find dependent structure (.*?) to generate structure: (.+?)\. Make sure", RegexOptions.Compiled);
+        /// <summary>
+        /// Story locations the game couldn't place because the one they are to be near has no place ("Could not find
+        /// dependent structure X to generate structure: Y"): the location, and the one it is to be near.
+        /// </summary>
+        public readonly List<(string code, string near)> StoryUnplaced = new List<(string, string)>();
+        /// <summary>How many lines about world generation were set aside for the cards about making new land.</summary>
+        public int WorldGenLinesSetAside;
         static readonly Regex AssetPath = new Regex(@"\b([a-z0-9_-]+):(?:blocktypes|itemtypes|entities|recipes|patches|shapes|textures|worldgen|config|lang|sounds|dialog|music|shaders|worldproperties)/", RegexOptions.Compiled);
         static readonly Regex Code = new Regex(@"\b([a-z][a-z0-9_-]{1,40}):[a-z0-9][a-z0-9_/.*-]*", RegexOptions.Compiled);
         static readonly Regex NamePrefix = new Regex(@"^([A-Za-z][A-Za-z0-9 _'.-]{2,40}?)\s*:\s", RegexOptions.Compiled);
@@ -332,33 +341,50 @@ namespace VintageDoctor
                 if (e.Level == "Warning") WarningLines++; else ErrorLines++;
 
                 // ---- world generation: the game names what failed on one line and writes the exception on the next
+                // (These lines are set aside, like the ones about formatting tags: the cards about making new land say
+                // what they mean and whose file did it, so they aren't listed again as errors nobody could be named for.)
                 if (failedSystem != null || failedGroup >= 0)
                 {
-                    if (tag == null && text.StartsWith("Exception: ", StringComparison.Ordinal))
+                    bool its = tag == null && text.StartsWith("Exception: ", StringComparison.Ordinal);
+                    if (its)
                     {
                         string error = FirstLine(text.Substring(11));
                         if (failedSystem != null) { failedSystem.Error = error; AddStack(failedSystem.Stack, text, e.More); }
                         else StructureFailures[failedGroup] = (StructureFailures[failedGroup].code, error);
+                        WorldGenLinesSetAside++;
                     }
                     failedSystem = null;
                     failedGroup = -1;
+                    if (its) continue;
                 }
                 if (tag == null && text.StartsWith(WorldGenFailed, StringComparison.Ordinal))
                 {
                     failedSystem = new WorldGenFailure { System = text.Substring(WorldGenFailed.Length).Trim(), Time = e.Time };
                     WorldGenFailures.Add(failedSystem);
+                    WorldGenLinesSetAside++;
+                    continue;
                 }
-                else if (tag == null && text.StartsWith(StructureFailed, StringComparison.Ordinal))
+                if (tag == null && text.StartsWith(StructureFailed, StringComparison.Ordinal))
                 {
                     StructureFailures.Add((text.Substring(StructureFailed.Length).Trim(), null));
                     failedGroup = StructureFailures.Count - 1;
+                    WorldGenLinesSetAside++;
+                    continue;
                 }
-                else if (tag == null && text.StartsWith("Block schematic file ", StringComparison.Ordinal))
+                // A story location the game couldn't place for want of the one it is to be near, and the advice it writes after.
+                if (tag == null && (text.StartsWith(StoryNotPlaced, StringComparison.Ordinal) || text.StartsWith(StoryNotPlacedAdvice, StringComparison.Ordinal)))
                 {
+                    Match lost = StoryLost.Match(text);
+                    if (lost.Success) StoryUnplaced.Add((lost.Groups[2].Value, lost.Groups[1].Value));
+                    WorldGenLinesSetAside++;
+                    continue;
+                }
+                if (tag == null && text.StartsWith("Block schematic file ", StringComparison.Ordinal))
+                {
+                    // (Not set aside: it is a warning the doctor explains where it stands, and the card only counts the files.)
                     Match loss = SchematicLoss.Match(text);
                     if (loss.Success && SchematicLosses.Count < 500) SchematicLosses.Add((loss.Groups[1].Value, loss.Groups[2].Value == "items", loss.Groups[3].Value));
                 }
-                // (No "continue" for these: they are errors in the log like any other, and counted there too.)
 
                 // ---- what the game says while it loads mods
                 if (blockedList)

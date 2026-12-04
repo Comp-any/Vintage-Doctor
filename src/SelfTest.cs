@@ -1120,6 +1120,9 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                 t.Check("sick land: on the check-up these are under the mod's own heading, and its own page has them", sickLand.Contains("A part of world generation failed to start") && sickLand.Contains("group(s) of structures can't be set up")
                     && sickLand.Contains("can never find anything") && !sickLand.Contains("chanceMultiplier") && sickMod.Contains("group(s) of structures can't be set up") && sickMod.Contains("A part of world generation failed to start")
                     && sickMod.Contains("chanceMultiplier") && sickMod.Contains("story location(s) of its own can never be placed"), First(sickLand, "failed to start") + " / " + First(sickMod, "can't be set up"));
+                t.Check("sick land: the game's lines about all this aren't listed again as errors no mod could be named for", sickLog.WorldGenLinesSetAside >= 10 && !log.Contains("Init worldgen")
+                    && !log.Contains("initialising structure") && !log.Contains("dependent structure") && sickLog.StoryUnplaced.Any(s => s.code == "doctorsick-lost" && s.near == "doctorsick-nowhere"),
+                    sickLog.WorldGenLinesSetAside + " set aside / " + First(log, "worldgen") + " / " + First(log, "dependent structure"));
                 t.Check("sick land: no mod keeps a dimension here, and the page says so", Under(world, "Dimensions that mods keep").Contains("No mod keeps a dimension of its own."), Under(world, "Dimensions that mods keep").Replace("\n", " / "));
                 // Read on the player's own computer, the card about land made wrong opens the file it names.
                 var sp = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Topic = Checks.TopicWorld, Argument = "", Ev = ev, SameProcess = true };
@@ -1189,6 +1192,8 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
 21.11.2026 10:00:04 [Warning] Block schematic file omega:rooms/hall.json uses items that could no longer be found. These will turn into unknown items! (affected: omega:key)
 21.11.2026 10:00:04 [Warning] Block patch Nr. 12: Unable to resolve block with code gone:flower-poppy. Will ignore.
 21.11.2026 10:00:04 [Warning] Deposit gone:worldgen/deposits/tin.json: No block with code/wildcard 'gone:ore-tin-*' was found (unresolved code: gone:ore-tin-*)
+21.11.2026 10:00:04 [Error] Could not find dependent structure nowhere to generate structure: deltalost. Make sure that the dependent structure is before this one in the list.
+21.11.2026 10:00:04 [Error] You will need to add them manually by running /wgen story setpos nowhere and /wgen story setpos deltalost at two different locations about at least 1000 blocks apart.
 21.11.2026 10:00:05 [Notification] Starting world generators...
 ";
 
@@ -1420,6 +1425,11 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             t.Check("worldgen log: structures the game found blocks or items missing in", log.SchematicLosses.Count == 2 && log.SchematicLosses[0].file == "beta:worldgen/schematics/bhut.json" && !log.SchematicLosses[0].items
                 && log.SchematicLosses[0].affected == "beta:ghostwall,gone:lamp" && log.SchematicLosses[1].items && log.SchematicLosses[1].affected == "omega:key",
                 string.Join(" | ", log.SchematicLosses.Select(l => l.file + (l.items ? " items " : " blocks ") + l.affected)));
+            t.Check("worldgen log: those lines are set aside for the cards about new land, and what the game leaves out of it stays among the warnings", log.WorldGenLinesSetAside == 10
+                && log.StoryUnplaced.Count == 1 && log.StoryUnplaced[0].code == "deltalost" && log.StoryUnplaced[0].near == "nowhere"
+                && !log.Issues.Any(i => i.Message.Contains("Init worldgen") || i.Message.Contains("initialising structure") || i.Message.StartsWith("Exception: ") || i.Message.Contains("dependent structure") || i.Message.Contains("/wgen story"))
+                && log.Issues.Count(i => i.Message.StartsWith("Block patch Nr.") || i.Message.StartsWith("Deposit ") || i.Message.StartsWith("Block schematic file ")) == 4,
+                log.WorldGenLinesSetAside + " set aside; left: " + string.Join(" | ", log.Issues.Select(i => LogScan.Shorten(i.Message, 60))));
             WorldGenErrors land = WorldGenErrors.FromText(WorldGenFixtureLandLog, doctor.Snapshot());
             WorldGenErrors.Kind structures = land.Kinds.FirstOrDefault(k => k.Pass == "TerrainFeatures"), plants = land.Kinds.FirstOrDefault(k => k.Pass == "Vegetation");
             WorldGenErrors.Kind timed = land.Kinds.FirstOrDefault(k => k.Stack.Any(s => s.Contains("OnChunkColumnGenPostPass")));
