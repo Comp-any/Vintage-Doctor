@@ -478,10 +478,14 @@ namespace VintageDoctor
         {
             if (methods.Count == 0) { x.Ok(x.T("patches-none")); return; }
             var owners = methods.SelectMany(m => m.Owners).GroupBy(o => o).OrderByDescending(g => g.Count()).ToList();
+            // On the check-up the card with every mod in it is the game's: each mod has its own in its section.
+            bool checkup = !full && x.ListAll;
             x.Info(x.T("patches-title", owners.Count, methods.Count));
+            if (checkup) x.About(DoctorReport.GameSection);
             x.Detail(string.Join(", ", owners.Take(full ? 60 : 8).Select(g => x.ModName(g.Key) + " (" + g.Count() + ")")) + (owners.Count > (full ? 60 : 8) ? ", ..." : ""));
             x.Explain(x.T("patches-why"));
             if (!full) x.LinkButton(TopicPatches, "", x.T("btn-patches"));
+            if (checkup) PatchesByMod(x, methods);
 
             var shared = methods.Where(m => m.Owners.Count >= 2).ToList();
             if (shared.Count == 0) { if (Listed(x, full)) x.Ok(x.T("patches-shared-none")); return; }
@@ -505,6 +509,33 @@ namespace VintageDoctor
             {
                 x.Info(x.T("patches-shared-more", groups.Count - most));
                 if (!full) x.LinkButton(TopicPatches, "", x.T("btn-patches"));
+            }
+        }
+
+        /// <summary>
+        /// On the check-up, in each mod's own section: what that mod changes in the game's code and nothing of what
+        /// the others do there, only how many of them change the same places. (Its words name no other mod, or the
+        /// card would be filed under those too.)
+        /// </summary>
+        static void PatchesByMod(DoctorContext x, List<PatchedMethod> methods)
+        {
+            const int places = 6;
+            foreach (var g in methods.SelectMany(pm => pm.Owners.Select(o => (owner: o, method: pm))).GroupBy(p => p.owner).OrderByDescending(g => g.Count()).ThenBy(g => g.Key, StringComparer.Ordinal))
+            {
+                ModEntry mod = x.Ev?.Mods?.Get(g.Key);
+                if (mod == null) continue;   // a patch nobody can be named for is only in the game's card
+                var shared = g.Select(p => p.method).Where(pm => pm.Owners.Count >= 2).OrderByDescending(pm => pm.Owners.Count).ThenBy(pm => pm.Name, StringComparer.Ordinal).ToList();
+                var alone = g.Select(p => p.method).Where(pm => pm.Owners.Count < 2).OrderBy(pm => pm.Name, StringComparer.Ordinal).ToList();
+                int mine = shared.Count + alone.Count, others = shared.SelectMany(pm => pm.Owners).Where(o => o != g.Key).Distinct(StringComparer.Ordinal).Count();
+                x.Info(shared.Count == 0 ? x.T("patches-mod", x.ModName(mod.Id), mine) : x.T("patches-mod-shared", x.ModName(mod.Id), mine, others, shared.Count));
+                x.About(mod.Id);
+                foreach (PatchedMethod pm in shared.Concat(alone).Take(places))
+                {
+                    string how = HowWords(x, pm, g.Key);
+                    x.Detail(pm.Name + (how.Length > 0 ? ": " + how : "") + (pm.Owners.Count >= 2 ? "; " + x.T("patches-mod-also", pm.Owners.Count - 1) : ""));
+                }
+                if (mine > places) x.Detail(x.T("more-lines", mine - places));
+                x.Explain(x.T("patches-why"));
             }
         }
 

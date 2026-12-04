@@ -47,7 +47,9 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   ('m' this side's log, 'c' its crash reports, 'f' the folder, '-' nothing); `tools/check_lang.py` fails on a text
   that says "log" or "crash report" and isn't in it. Don't add the button by hand in a check; add the text to the table.
 - **Code patches** (`Checks.CodePatches`): one card per set of mods that patch the same method, the methods under it
-  with what each mod does there. The example mod patches `SelfTest.SharedPlace` so the test run has a real shared place.
+  with what each mod does there. On the check-up (1.12.3) the card that counts every mod is tagged as the game's, and
+  each mod's section gets `PatchesByMod`: that mod's places only, and of the others a number, never a name (a name in
+  a card's words files the card under that mod too). The example mod patches `SelfTest.SharedPlace` so the test run has a real shared place.
 - **Formatting tags** (1.5.0, `src/Core/TextTags.cs`, `Checks.TextTagsCheck`): `TextTags.Errors` mirrors the game's
   `VtmlParser.Tokenize` and gives its error messages word for word, so an error in the log is matched to the lang
   entry that makes exactly it. The log reader sets those errors aside (`LogScan.TagErrors`). The sick server has the

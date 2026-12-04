@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.3
+
+- **Code patches on the check-up, by mod.** The card "N mods change the game's code in M places" listed every mod and was repeated in each of their sections. It is in the game's section now, and each mod's own section has a card about that mod alone: how many places it changes, what it does at each, and how many other mods change the same places. Which mods those are, and what they do there, is still on the mod's own page and on the page about all code patches.
+
 ## 1.12.2
 
 - **A "Buttons" chip at the top of the window.** Next to the chips that hide the passed checks, the warnings, the problems and the info, it hides every button on the page: the lists of pages, the buttons under a card, a mod's own. What is left is only what was found. Click it again and they are back.

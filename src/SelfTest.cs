@@ -2483,6 +2483,36 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
                 && page.Contains("Thing.Done: alpha (runs after it), beta (steps in when it ends or fails), gamma (runs after it)"), First(page, "Thing.Done"));
             t.Check("patches: two mods rewriting the same piece of code is a warning, the rest is to know", x.R.Lines.Any(l => l.Text.StartsWith(DoctorReport.WarnMark, StringComparison.Ordinal) && l.Text.Contains("alpha and beta"))
                 && x.R.Lines.Any(l => l.Text.StartsWith(DoctorReport.InfoMark, StringComparison.Ordinal) && l.Text.Contains("alpha, beta and gamma")) && x.R.Warnings == 1);
+            t.Check("patches: the page about all of them has no card for one mod alone", !page.Contains(" changes the game's code in "), First(page, "changes the game's code"));
+            // On the check-up each mod's section has what that mod does, and of the others only how many (1.12.3).
+            string me = DoctorApi.ModId;
+            var own = new Checks.PatchedMethod { Name = "Doctor.Alone" };
+            own.Add(me, 'b');
+            var both = new Checks.PatchedMethod { Name = "Shared.Place" };
+            both.Add(me, 'a'); both.Add("beta", 'r');
+            var trio = new Checks.PatchedMethod { Name = "Shared.Other" };
+            trio.Add(me, 'b'); trio.Add("beta", 'a'); trio.Add("gamma", 'a');
+            DoctorContext up = New();
+            up.ListAll = true;
+            Checks.CodePatches(up, false, new List<Checks.PatchedMethod> { own, both, trio, alone });
+            string upText = up.R.PlainText(sapi.World), myName = up.ModName(me);
+            int at = up.R.Lines.FindIndex(l => l.Text.Contains(myName + " changes the game's code in"));
+            var card = new List<DoctorLine>();
+            for (int i = at; at >= 0 && i < up.R.Lines.Count && (i == at || up.R.Lines[i].Indent > 0 || up.R.Lines[i].Style == DoctorLineStyle.Note); i++) card.Add(up.R.Lines[i]);
+            string cardText = string.Join(" / ", card.Select(l => l.Text));
+            DoctorLine everyone = up.R.Lines.FirstOrDefault(l => l.Text.Contains("mod(s) change the game's code in"));
+            t.Check("patches on the check-up: the card with every mod in it is the game's", everyone != null && everyone.About == DoctorReport.GameSection && upText.Contains("3 mod(s) change the game's code in 4 place(s)"),
+                everyone == null ? "no such card" : "about '" + everyone.About + "': " + everyone.Text);
+            t.Check("patches on the check-up: a mod's own card says what that mod changes, and how many other mods change the same places", at >= 0 && card[0].About == me
+                && card[0].Text.Contains(myName + " changes the game's code in 3 place(s); 2 other mod(s) change 2 of the same place(s)")
+                && cardText.Contains("Shared.Other: runs before it; 2 other mod(s) change it too") && cardText.Contains("Shared.Place: runs after it; 1 other mod(s) change it too") && cardText.Contains("Doctor.Alone: runs before it")
+                && !cardText.Contains("Doctor.Alone: runs before it;"), cardText);
+            t.Check("patches on the check-up: that card names no other mod, and a patch nobody can be named for gets no card", at >= 0 && !cardText.Contains("beta") && !cardText.Contains("gamma")
+                && !upText.Contains("beta changes the game's code") && !upText.Contains("gamma changes the game's code"), cardText);
+            DoctorContext lone = New();
+            lone.ListAll = true;
+            Checks.CodePatches(lone, false, new List<Checks.PatchedMethod> { own });
+            t.Check("patches on the check-up: a mod that is alone at its places says so", lone.R.PlainText(sapi.World).Contains(myName + " changes the game's code in 1 place(s), none of them changed by another mod"), First(lone.R.PlainText(sapi.World), "changes the game's code"));
             DoctorContext none = New();
             none.ListAll = true;
             Checks.CodePatches(none, false, new List<Checks.PatchedMethod> { alone });
@@ -2501,6 +2531,9 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             t.Check("example: on the check-up the mod has a section of its own: its cards without its name in front, the buttons for its two pages, and one for everything about it",
                 own.Split('\n').Any(l => l.Length > 2 && l.Substring(2).StartsWith("3 example pumps are jammed", StringComparison.Ordinal)) && own.Contains("(/doctor example-tanks)") && own.Contains("(/doctor example-pipes)")
                 && own.Contains("Everything about Doctor Example (/doctor mod doctorexample)") && !Under(byMod, "The game (").Contains("example-tanks"), First(own, "pumps") + " / " + First(own, "example-tanks"));
+            t.Check("example: on the check-up the mod's section says what the mod itself changes in the game's code, and the card with every mod in it is the game's",
+                own.Contains("Doctor Example changes the game's code in ") && !own.Contains("mod(s) change the game's code") && Under(byMod, "The game (").Contains("mod(s) change the game's code in"),
+                First(own, "the game's code") + " / " + First(Under(byMod, "The game ("), "mod(s) change"));
             t.Check("example: a mod's check, registered without the doctor being a requirement", overview.Contains("3 example pumps are jammed") && overview.Contains("/doctor fix doctorexample:unjam all"));
             t.Check("example: the check can read the log through the doctor", overview.Contains("message(s) from this mod in the log"));
             t.Check("example: a finding over the event bus, and an incident", overview.Contains("2 example tanks are half empty") && overview.Contains("The example mod started"));
