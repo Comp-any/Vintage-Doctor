@@ -12,6 +12,9 @@ on:
       strings:
         description: Text to look for, separated by ;; (the lines around each match are copied)
         default: "Critical error occurred;;Could not resolve some dependencies;;disabledMods;;DisabledMods;;fixmapping;;Graphics Card;;Server overloaded;;An exception was thrown;;crash.log;;-crash;;viewDistance;;Missing modinfo;;modinfo.json"
+      lines:
+        description: Regex; every matching line of the decompiled code is listed, one file per assembly, with no lines around it (for a list of every message the game can write)
+        default: ""
       gameVersion:
         description: Game version
         default: "1.22.7"
@@ -30,6 +33,7 @@ jobs:
       VS_VERSION: ${{ inputs.gameVersion || '1.22.7' }}
       TYPES: ${{ inputs.types }}
       STRINGS: ${{ inputs.strings }}
+      LINES: ${{ inputs.lines }}
       RESULTS_BRANCH: ${{ inputs.resultsBranch || format('ci-decompile-{0}', github.run_number) }}
     steps:
       - uses: actions/checkout@v4
@@ -75,6 +79,10 @@ jobs:
               grep -rnF -B12 -A25 --include=*.cs -- "$needle" proj | sed "s|^proj/||" | cut -c1-400 | head -1500 >> "out/strings/$dll.$safe.txt"
               [ -s "out/strings/$dll.$safe.txt" ] || rm -f "out/strings/$dll.$safe.txt"
             done
+            if [ -n "$LINES" ]; then
+              mkdir -p out/lines
+              grep -rnE --include=*.cs -A2 -- "$LINES" proj | sed "s|^proj/||" | cut -c1-600 | head -60000 > "out/lines/$dll.txt"
+            fi
             tail -3 "ilspy-$dll.log"
           done
           ls -la out out/strings | head -120
