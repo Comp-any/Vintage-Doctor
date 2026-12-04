@@ -1,0 +1,1314 @@
+Vintagestory.GameContent/EntityBoat.cs:453:			Api.World.Logger.Audit("{0} Picked up 1x{1} at {2}.", byEntity.GetName(), itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/EntityBoat.cs-454-			Die();
+Vintagestory.GameContent/EntityBoat.cs-455-			return true;
+--
+Vintagestory.GameContent/BlockEntityCondenser.cs:95:				Api.World.Logger.Audit("{0} Took 1x{1} from Condenser at {2}.", byPlayer.PlayerName, inventory[1].Itemstack?.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityCondenser.cs-96-				inventory[1].Itemstack = null;
+Vintagestory.GameContent/BlockEntityCondenser.cs-97-				MarkDirty(redrawOnClient: true);
+--
+Vintagestory.GameContent/BlockMeteorite.cs:190:			api.Logger.Error(e);
+Vintagestory.GameContent/BlockMeteorite.cs-191-		}
+Vintagestory.GameContent/BlockMeteorite.cs-192-	}
+--
+Vintagestory.GameContent/BlockShapeFromAttributes.cs:152:				api.Logger.Error("Block {0}: Could not find {1}, type {2} shape '{3}'.", Code, ClassType, allType.Code, allType.ShapePath);
+Vintagestory.GameContent/BlockShapeFromAttributes.cs-153-				continue;
+Vintagestory.GameContent/BlockShapeFromAttributes.cs-154-			}
+--
+Vintagestory.GameContent/BlockShapeFromAttributes.cs:503:				api.Logger.Warning("No texture previously loaded for clutter block " + cprops.Code);
+Vintagestory.GameContent/BlockShapeFromAttributes.cs-504-				cprops.TexPos = (texPositionSource as ShapeTextureSource)?.firstTexPos;
+Vintagestory.GameContent/BlockShapeFromAttributes.cs-505-				cprops.TexPos.RndColors = new int[30];
+--
+Vintagestory.GameContent/BlockEntityTeleporter.cs:115:			Api.Logger.Warning("Exception when ticking Teleporter at {0}", Pos);
+Vintagestory.GameContent/BlockEntityTeleporter.cs:116:			Api.Logger.Error(e);
+Vintagestory.GameContent/BlockEntityTeleporter.cs-117-		}
+Vintagestory.GameContent/BlockEntityTeleporter.cs-118-	}
+--
+Vintagestory.GameContent/EntityTradingHumanoid.cs:71:				api.World.Logger.Error("Failed deserializing TradeProperties for trader {0}, exception logged to verbose debug", properties.Code);
+Vintagestory.GameContent/EntityTradingHumanoid.cs:72:				api.World.Logger.Error(e);
+Vintagestory.GameContent/EntityTradingHumanoid.cs-73-				api.World.Logger.VerboseDebug("Failed deserializing TradeProperties:");
+Vintagestory.GameContent/EntityTradingHumanoid.cs-74-				api.World.Logger.VerboseDebug("=================");
+--
+Vintagestory.GameContent/EntityTradingHumanoid.cs:89:			api.World.Logger.Error("Failed initializing trader inventory. Will recreate. Exception logged to verbose debug");
+Vintagestory.GameContent/EntityTradingHumanoid.cs:90:			api.World.Logger.Error(e2);
+Vintagestory.GameContent/EntityTradingHumanoid.cs-91-			api.World.Logger.VerboseDebug("Failed initializing trader inventory. Will recreate.");
+Vintagestory.GameContent/EntityTradingHumanoid.cs-92-			WatchedAttributes.RemoveAttribute("traderInventory");
+--
+Vintagestory.GameContent/SystemTemporalStability.cs:219:					api.World.Logger.Notification("Failed loading temporal storm data, will initialize new data set");
+Vintagestory.GameContent/SystemTemporalStability.cs-220-					data = new TemporalStormRunTimeData();
+Vintagestory.GameContent/SystemTemporalStability.cs-221-					flag = true;
+--
+Vintagestory.GameContent/SystemTemporalStability.cs:642:			sapi.Logger.Warning("config/mobextraspawns.json file missing. Temporal stability system will be disabled.");
+Vintagestory.GameContent/SystemTemporalStability.cs-643-			stormsEnabled = false;
+Vintagestory.GameContent/SystemTemporalStability.cs-644-			temporalStabilityEnabled = false;
+--
+Vintagestory.GameContent/CollectibleBehaviorArtPigment.cs:71:					api.Logger.Warning("ArtPigment behavior for collectible {0}, paintable on material {1} is not a valid block material, will default to stone", collObj.Code, onmaterialsStrTmp[i]);
+Vintagestory.GameContent/CollectibleBehaviorArtPigment.cs-72-					paintableOnBlockMaterials[i] = EnumBlockMaterial.Stone;
+Vintagestory.GameContent/CollectibleBehaviorArtPigment.cs-73-				}
+--
+Vintagestory.GameContent/CollectibleBehaviorArtPigment.cs:93:					api.Logger.Warning("ArtPigment behavior for collectible {0}, decor {1}, no such block using this wildcard found", collObj.Code, assetLocation);
+Vintagestory.GameContent/CollectibleBehaviorArtPigment.cs-94-				}
+Vintagestory.GameContent/CollectibleBehaviorArtPigment.cs-95-			}
+--
+Vintagestory.GameContent/CollectibleBehaviorArtPigment.cs:101:					api.Logger.Warning("ArtPigment behavior for collectible {0}, decor {1} is not a loaded block", collObj.Code, assetLocation);
+Vintagestory.GameContent/CollectibleBehaviorArtPigment.cs-102-				}
+Vintagestory.GameContent/CollectibleBehaviorArtPigment.cs-103-				else
+--
+Vintagestory.GameContent/BlockPitkiln.cs:65:				api.World.Logger.Error("Pit kiln model configs: Build stage array, build mat array or composite shape is null. Will ignore this config.");
+Vintagestory.GameContent/BlockPitkiln.cs-66-				continue;
+Vintagestory.GameContent/BlockPitkiln.cs-67-			}
+--
+Vintagestory.GameContent/BlockPitkiln.cs:70:				api.World.Logger.Error("Pit kiln model configs: Build stage array and build mat array not the same length, please fix. Will ignore this config.");
+Vintagestory.GameContent/BlockPitkiln.cs-71-				continue;
+Vintagestory.GameContent/BlockPitkiln.cs-72-			}
+--
+Vintagestory.GameContent/BlockPitkiln.cs:77:				api.World.Logger.Error("Pit kiln model configs: Shape file {0} not found. Will ignore this config.", item2.Value.Shape.Base);
+Vintagestory.GameContent/BlockPitkiln.cs-78-				continue;
+Vintagestory.GameContent/BlockPitkiln.cs-79-			}
+--
+Vintagestory.GameContent/BlockPitkiln.cs:87:					api.World.Logger.Error("Pit kiln model configs: No such mat code " + buildMatCodes[num3] + ". Please fix. Will ignore all configs.");
+Vintagestory.GameContent/BlockPitkiln.cs-88-					return;
+Vintagestory.GameContent/BlockPitkiln.cs-89-				}
+--
+Vintagestory.GameContent/CollectibleBehaviorWearableAttachment.cs:85:			capi.World.Logger.Warning("Item {0} defined texture {1}, not no such texture found.", collObj.Code, texturePath);
+Vintagestory.GameContent/CollectibleBehaviorWearableAttachment.cs-86-			return (IBitmap)null;
+Vintagestory.GameContent/CollectibleBehaviorWearableAttachment.cs-87-		}, 0.1f);
+--
+Vintagestory.GameContent/CollectibleBehaviorWearableAttachment.cs:207:				capi.World.Logger.Warning("Wearable shape {0} {1} does not define a shape through either the shape property or the attachShape Attribute. Item will be invisible.", itemstack.Class, itemstack.Collectible.Code);
+Vintagestory.GameContent/CollectibleBehaviorWearableAttachment.cs-208-				return null;
+Vintagestory.GameContent/CollectibleBehaviorWearableAttachment.cs-209-			}
+--
+Vintagestory.GameContent/CollectibleBehaviorWearableAttachment.cs:214:				capi.World.Logger.Warning("Wearable shape {0} defined in {1} {2} not found or errored, was supposed to be at {3}. Item will be invisible.", compositeShape.Base, itemstack.Class, itemstack.Collectible.Code, assetLocation2);
+Vintagestory.GameContent/CollectibleBehaviorWearableAttachment.cs-215-				return null;
+Vintagestory.GameContent/CollectibleBehaviorWearableAttachment.cs-216-			}
+--
+Vintagestory.GameContent/CollectibleBehaviorWearableAttachment.cs:228:						capi.World.Logger.Warning("Wearable shape {0} overlay {4} defined in {1} {2} not found or errored, was supposed to be at {3}. Item will be invisible.", compositeShape.Base, itemstack.Class, itemstack.Collectible.Code, assetLocation2, compositeShape2.Base);
+Vintagestory.GameContent/CollectibleBehaviorWearableAttachment.cs-229-					}
+Vintagestory.GameContent/CollectibleBehaviorWearableAttachment.cs-230-					else
+--
+Vintagestory.GameContent/BlockEntityToolrack.cs:170:			Api.World.Logger.Audit("{0} Put 1x{1} into Tool rack at {2}.", player.PlayerName, assetLocation, Pos);
+Vintagestory.GameContent/BlockEntityToolrack.cs-171-			didInteract(player);
+Vintagestory.GameContent/BlockEntityToolrack.cs-172-			return true;
+--
+Vintagestory.GameContent/BlockEntityToolrack.cs:187:		Api.World.Logger.Audit("{0} Took 1x{1} from Tool rack at {2}.", player.PlayerName, assetLocation, Pos);
+Vintagestory.GameContent/BlockEntityToolrack.cs-188-		didInteract(player);
+Vintagestory.GameContent/BlockEntityToolrack.cs-189-		return true;
+--
+Vintagestory.GameContent/CharacterSystem.cs:136:					api.World.Logger.Warning(string.Concat(new string[5]
+Vintagestory.GameContent/CharacterSystem.cs-137-					{
+Vintagestory.GameContent/CharacterSystem.cs-138-						"Unable to resolve character class gear ",
+--
+Vintagestory.GameContent/CharacterSystem.cs:174:					api.World.Logger.Warning($"Trying to add character trait from domain '{assetLocation2.Domain}', but character trait with code '{trait.Code}' already exists. Will add it anyway, but it can cause undefined behavior.");
+Vintagestory.GameContent/CharacterSystem.cs-175-				}
+Vintagestory.GameContent/CharacterSystem.cs-176-				traits.Add(trait);
+--
+Vintagestory.GameContent/CharacterSystem.cs:189:					api.World.Logger.Warning($"Trying to add character trait from domain '{assetLocation2.Domain}', but character trait with code '{trait2.Code}' already exists. Will add it anyway, but it can cause undefined behavior.");
+Vintagestory.GameContent/CharacterSystem.cs-190-				}
+Vintagestory.GameContent/CharacterSystem.cs-191-				if (assetLocation2.Domain == "game")
+--
+Vintagestory.GameContent/CharacterSystem.cs:198:							api.World.Logger.Warning("Instead of json patching in new traits into vanilla asset, add 'traits.json' into 'config' folder in your mod domain with new traits.");
+Vintagestory.GameContent/CharacterSystem.cs-199-						}
+Vintagestory.GameContent/CharacterSystem.cs-200-					}
+--
+Vintagestory.GameContent/CharacterSystem.cs:203:						api.World.Logger.Warning("Order of vanilla character traits has changed. Dont remove vanilla character traits or add new traits between or before vanilla traits. That will cause incompatibility with other mods that change traits, that can result in crashes.");
+Vintagestory.GameContent/CharacterSystem.cs-204-					}
+Vintagestory.GameContent/CharacterSystem.cs-205-				}
+--
+Vintagestory.GameContent/CharacterSystem.cs:213:			api.World.Logger.Warning("Failed to find vanilla traits: " + hashSet2.Aggregate((string a, string b) => a + ", " + b) + ", dont remove vanilla traits, it will cause incompatibility with other mods that change traits or classes, that can result in crashes.");
+Vintagestory.GameContent/CharacterSystem.cs-214-		}
+Vintagestory.GameContent/CharacterSystem.cs:215:		api.World.Logger.Event($"{num} traits loaded from {many.Count} files");
+Vintagestory.GameContent/CharacterSystem.cs-216-	}
+Vintagestory.GameContent/CharacterSystem.cs-217-
+--
+Vintagestory.GameContent/CharacterSystem.cs:242:					api.World.Logger.Warning($"Trying to add character class from domain '{assetLocation2.Domain}', but character class with code '{characterClass.Code}' already exists. Will add it anyway, but it can cause undefined behavior.");
+Vintagestory.GameContent/CharacterSystem.cs-243-				}
+Vintagestory.GameContent/CharacterSystem.cs-244-				characterClasses.Add(characterClass);
+--
+Vintagestory.GameContent/CharacterSystem.cs:261:					api.World.Logger.Warning($"Trying to add character class from domain '{assetLocation2.Domain}', but character class with code '{characterClass2.Code}' already exists. Will add it anyway, but it can cause undefined behavior.");
+Vintagestory.GameContent/CharacterSystem.cs-262-				}
+Vintagestory.GameContent/CharacterSystem.cs-263-				if (assetLocation2.Domain == "game")
+--
+Vintagestory.GameContent/CharacterSystem.cs:270:							api.World.Logger.Warning("Instead of json patching in new classes into vanilla asset, add 'characterclasses.json' into 'config' folder in your mod domain with new classes.");
+Vintagestory.GameContent/CharacterSystem.cs-271-						}
+Vintagestory.GameContent/CharacterSystem.cs-272-					}
+--
+Vintagestory.GameContent/CharacterSystem.cs:275:						api.World.Logger.Warning("Order of vanilla character classes has changed. Dont remove vanilla character classes (set 'enabled' attribute to 'false' instead) or add new classes between or before vanilla classes. That will cause incompatibility with other mods that change classes, that can result in crashes.");
+Vintagestory.GameContent/CharacterSystem.cs-276-					}
+Vintagestory.GameContent/CharacterSystem.cs-277-				}
+--
+Vintagestory.GameContent/CharacterSystem.cs:285:			api.World.Logger.Warning("Failed to find vanilla classes: " + hashSet2.Aggregate((string a, string b) => a + ", " + b) + ", dont remove vanilla classes (set 'enabled' attribute to 'false' instead), it will cause incompatibility with other mods that change classes, that can result in crashes.");
+Vintagestory.GameContent/CharacterSystem.cs-286-		}
+Vintagestory.GameContent/CharacterSystem.cs:287:		api.World.Logger.Event($"{num} classes loaded from {many.Count} files");
+Vintagestory.GameContent/CharacterSystem.cs-288-	}
+Vintagestory.GameContent/CharacterSystem.cs-289-
+--
+Vintagestory.GameContent/CharacterSystem.cs:315:						api.World.Logger.Warning(string.Concat(new string[5]
+Vintagestory.GameContent/CharacterSystem.cs-316-						{
+Vintagestory.GameContent/CharacterSystem.cs-317-							"Unable to resolve character class gear ",
+--
+Vintagestory.GameContent/ModSystemAuction.cs:521:			sapi.World.Logger.Audit("{0} {1} {2}x{3} from {4} Auction at {5} Id: {6}.", fromPlayer.PlayerName, text, stackSize, itemStack.Collectible.Code, enumAuctionState, fromPlayer.Entity.Pos.AsBlockPos, pkt.AuctionId);
+Vintagestory.GameContent/ModSystemAuction.cs-522-			goto IL_0364;
+Vintagestory.GameContent/ModSystemAuction.cs-523-		}
+--
+Vintagestory.GameContent/ModSystemAuction.cs:594:		sapi.Logger.Audit($"{text} placed an auction of {quantity}x{slot.Itemstack.Collectible.Code} for {price} RG, deposit {depositCost} RG lasting {durationHours}h Id: {num}");
+Vintagestory.GameContent/ModSystemAuction.cs-595-		InventoryTrader.DeductFromEntity(sapi, sellerEntity, depositCost);
+Vintagestory.GameContent/ModSystemAuction.cs-596-		(auctioneerEntity as EntityTradingHumanoid).Inventory?.GiveToTrader(depositCost);
+--
+Vintagestory.GameContent/ModSystemAuction.cs:647:			sapi.Logger.Audit($"{text} bought an auction of {value.ItemStack.StackSize}x{value.ItemStack.Collectible.Code} for {num2} RG from {value.SellerName} Id: {value.AuctionId}");
+Vintagestory.GameContent/ModSystemAuction.cs-648-			InventoryTrader.DeductFromEntity(sapi, buyerEntity, num2);
+Vintagestory.GameContent/ModSystemAuction.cs-649-			(auctioneerEntity as EntityTradingHumanoid).Inventory?.GiveToTrader((int)((float)value.Price * SalesCutRate + (float)num));
+--
+Vintagestory.GameContent/ModSystemAuction.cs:687:				sapi.Logger.Notification("Auction was bought by {0}, but is in state {1}? O.o Setting it to sold state.");
+Vintagestory.GameContent/ModSystemAuction.cs-688-				value.State = EnumAuctionState.Sold;
+Vintagestory.GameContent/ModSystemAuction.cs-689-				value.RetrievableTotalHours = sapi.World.Calendar.TotalHours + 6.0;
+--
+Vintagestory.GameContent/DlgTalkComponent.cs:121:			api.Logger.Warning($"Got invalid answer index: {id} for {controller.NPCEntity.Code}");
+Vintagestory.GameContent/DlgTalkComponent.cs-122-			return;
+Vintagestory.GameContent/DlgTalkComponent.cs-123-		}
+--
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs:163:			api.World.Logger.Audit("{0} Took 1x{1} at {2}.", byPlayer.PlayerName, itemStack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-164-			return true;
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-165-		}
+--
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs:183:			api.World.Logger.Audit("{0} Took 1x{1} at {2}.", byPlayer.PlayerName, itemStack2.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-184-			api.World.BlockAccessor.SetBlock(api.World.GetBlock(new AssetLocation("linen-normal-down")).Id, blockSel.Position);
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-185-			return true;
+--
+Vintagestory.GameContent/EntityArmorStand.cs:90:				byEntity.World.Logger.Audit("{0} Picked up 1x{1} at {2}.", byEntity.GetName(), itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/EntityArmorStand.cs-91-				Die();
+Vintagestory.GameContent/EntityArmorStand.cs-92-				return;
+--
+Vintagestory.GameContent/ModSystemBlockReinforcement.cs:367:				api.World.Logger.Notification("Unable to load player->group privileges for the block reinforcement system. Exception thrown when trying to deserialize it. Will be discarded.");
+Vintagestory.GameContent/ModSystemBlockReinforcement.cs-368-			}
+Vintagestory.GameContent/ModSystemBlockReinforcement.cs-369-		}
+--
+Vintagestory.GameContent/ModSystemBlockReinforcement.cs:379:				api.World.Logger.Notification("Unable to load group->player privileges for the block reinforcement system. Exception thrown when trying to deserialize it. Will be discarded.");
+Vintagestory.GameContent/ModSystemBlockReinforcement.cs-380-			}
+Vintagestory.GameContent/ModSystemBlockReinforcement.cs-381-		}
+--
+Vintagestory.GameContent/ModSystemBlockReinforcement.cs:680:					api.World.Logger.Warning("Failed reading block reinforcments at block position, maybe old format. Will attempt to convert.");
+Vintagestory.GameContent/ModSystemBlockReinforcement.cs-681-					Dictionary<int, BlockReinforcementOld> dictionary = SerializerUtil.Deserialize<Dictionary<int, BlockReinforcementOld>>(moddata);
+Vintagestory.GameContent/ModSystemBlockReinforcement.cs-682-					Dictionary<int, BlockReinforcement> dictionary2 = new Dictionary<int, BlockReinforcement>();
+--
+Vintagestory.GameContent/ModSystemBlockReinforcement.cs:688:					api.World.Logger.Warning("Ok, converted");
+Vintagestory.GameContent/ModSystemBlockReinforcement.cs-689-				}
+Vintagestory.GameContent/ModSystemBlockReinforcement.cs-690-				catch (Exception ex2)
+--
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs:77:					world.Logger.Audit("{0} Took {1}x{2} from Ground at {3}.", byPlayer.PlayerName, itemStack2.StackSize, itemStack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-78-					TreeAttribute treeAttribute = new TreeAttribute();
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-79-					treeAttribute["itemstack"] = new ItemstackAttribute(itemStack2.Clone());
+--
+Vintagestory.GameContent/ItemCleaver.cs:17:			api.World.Logger.Warning("Cleaver {0} uses ItemCleaver class, but lacks required AnimationAuthoritative behavior. I'll take the freedom to add this behavior, but please fix json item type.", Code);
+Vintagestory.GameContent/ItemCleaver.cs-18-			bhaa = new CollectibleBehaviorAnimationAuthoritative(this);
+Vintagestory.GameContent/ItemCleaver.cs-19-			bhaa.OnLoaded(api);
+--
+Vintagestory.GameContent/BlockEntityBeehive.cs:307:			Api.World.Logger.Warning("BEBeehive.TryPopSkep() - block with code {0} does not exist?", assetLocation.ToShortString());
+Vintagestory.GameContent/BlockEntityBeehive.cs-308-			return;
+Vintagestory.GameContent/BlockEntityBeehive.cs-309-		}
+--
+Vintagestory.GameContent/BlockEntityClayForm.cs:283:			Api.World.Logger.Error("Tried to drop finished clay forming item but failed after 500 times?! Gave up doing so. Out stack was " + itemStack);
+Vintagestory.GameContent/BlockEntityClayForm.cs-284-		}
+Vintagestory.GameContent/BlockEntityClayForm.cs-285-		Api.World.BlockAccessor.SetBlock(0, Pos);
+--
+Vintagestory.GameContent/BlockEntityClayForm.cs:561:				Api.World.Logger.Notification("Clay form base mat is null! Clay form @ {0}/{1}/{2} corrupt. Will reset to blue clay", Pos.X, Pos.Y, Pos.Z);
+Vintagestory.GameContent/BlockEntityClayForm.cs-562-				item = Api.World.GetItem(new AssetLocation("clay-blue"));
+Vintagestory.GameContent/BlockEntityClayForm.cs-563-			}
+--
+Vintagestory.GameContent/BlockEntityClayForm.cs:689:				Api.World.Logger.Error("Client tried to selected clayforming recipe with id {0}, but no such recipe exists!");
+Vintagestory.GameContent/BlockEntityClayForm.cs-690-				selectedRecipe = null;
+Vintagestory.GameContent/BlockEntityClayForm.cs-691-				selectedRecipeId = -1;
+--
+Vintagestory.GameContent/BlockPan.cs:138:				api.World.Logger.Error("Failed resolving panning block drop with code {0}. Will skip.", code);
+Vintagestory.GameContent/BlockPan.cs-139-				return null;
+Vintagestory.GameContent/BlockPan.cs-140-			}
+--
+Vintagestory.GameContent/BlockPan.cs:146:			api.World.Logger.Error("Failed resolving panning item drop with code {0}. Will skip.", code);
+Vintagestory.GameContent/BlockPan.cs-147-			return null;
+Vintagestory.GameContent/BlockPan.cs-148-		}
+--
+Vintagestory.GameContent/BlockPan.cs:401:				api.Logger.Warning("Missing \"pannedBlock\" attribute for pannable block " + block.Code.ToShortString());
+Vintagestory.GameContent/BlockPan.cs-402-			}
+Vintagestory.GameContent/BlockPan.cs-403-		}
+--
+Vintagestory.GameContent/EntityBehaviorSeatable.cs:84:				Api.Logger.Warning("Entity {0}, Seat #{1}, id {2} was loaded but not registered, will remove.", entity.Code, i, mountableSeat.SeatId);
+Vintagestory.GameContent/EntityBehaviorSeatable.cs-85-				i--;
+Vintagestory.GameContent/EntityBehaviorSeatable.cs-86-			}
+--
+Vintagestory.GameContent/EntityBehaviorSeatable.cs:145:					Api.World.Logger.Audit("{0} mounts/embarks a {1} at {2}.", byEntity?.GetName(), entity.Code.ToShortString(), entity.Pos.AsBlockPos);
+Vintagestory.GameContent/EntityBehaviorSeatable.cs-146-				}
+Vintagestory.GameContent/EntityBehaviorSeatable.cs-147-				return;
+--
+Vintagestory.GameContent/EntityBehaviorSeatable.cs:189:					Api.World.Logger.Audit("{0} mounts/embarks a {1} at {2}.", byEntity?.GetName(), entity.Code.ToShortString(), entity.Pos.AsBlockPos);
+Vintagestory.GameContent/EntityBehaviorSeatable.cs-190-				}
+Vintagestory.GameContent/EntityBehaviorSeatable.cs-191-				return;
+--
+Vintagestory.GameContent/EntityBehaviorSeatable.cs:201:					Api.World.Logger.Audit("{0} mounts/embarks a {1} at {2}.", byEntity?.GetName(), entity.Code.ToShortString(), entity.Pos.AsBlockPos);
+Vintagestory.GameContent/EntityBehaviorSeatable.cs-202-				}
+Vintagestory.GameContent/EntityBehaviorSeatable.cs-203-				break;
+--
+Vintagestory.GameContent/ItemBoat.cs:31:			byEntity.World.Logger.Error("ItemRowboat: No such entity - {0}", code);
+Vintagestory.GameContent/ItemBoat.cs-32-			if (api.World.Side == EnumAppSide.Client)
+Vintagestory.GameContent/ItemBoat.cs-33-			{
+--
+Vintagestory.GameContent/TutorialBase.cs:173:			capi.Logger.Error("Failed to load tutorial-" + PageCode + ".json, the tutorial will be reset.");
+Vintagestory.GameContent/TutorialBase.cs:174:			capi.Logger.Error(e);
+Vintagestory.GameContent/TutorialBase.cs-175-		}
+Vintagestory.GameContent/TutorialBase.cs-176-		if (stepData == null)
+--
+Vintagestory.GameContent/EntityActivitySystem.cs:231:			Entity.World.Logger.Error(string.Concat("Unable to load activity file ", activityCollectionPath, " not such file found"));
+Vintagestory.GameContent/EntityActivitySystem.cs-232-			return false;
+Vintagestory.GameContent/EntityActivitySystem.cs-233-		}
+--
+Vintagestory.GameContent/GearRenderer.cs:47:			capi.Logger.Warning("shapes/block/machine/machinegear2.json file missing. GearRenderer will be disabled.");
+Vintagestory.GameContent/GearRenderer.cs-48-			return;
+Vintagestory.GameContent/GearRenderer.cs-49-		}
+--
+Vintagestory.GameContent/EntityBehaviorAntlerGrowth.cs:84:					entity.Api.Logger.Warning("Missing antler item of code " + assetLocation.ToShortString() + " for creature " + entity.Code.ToShortString());
+Vintagestory.GameContent/EntityBehaviorAntlerGrowth.cs-85-				}
+Vintagestory.GameContent/EntityBehaviorAntlerGrowth.cs-86-			}
+--
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs:99:			api.World.Logger.Warning("Unable to resolve harvested block code '{0}' for block {1}. Will ignore.", harvestedBlockCode, block.Code);
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-100-		}
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-101-	}
+--
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs:181:				world.Logger.Audit("{0} Took {1}x{2} from {3} at {4}.", byPlayer.PlayerName, stackSize, nextItemStack.Collectible.Code, block.Code, blockSel.Position);
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-182-				TreeAttribute data = new TreeAttribute
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-183-				{
+--
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs:89:			api.Logger.Warning($"{collObj.Code} has no processedStacks or remainingItem specified for GroundStoredProcessable behavior");
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-90-		}
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-91-		BlockDropItemStack[]? processedStacks = ProcessedStacks;
+--
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs:208:					be.Api.World.Logger.Audit("{0} Took {1}x{2} from {3} at {4}.", byPlayer.PlayerName, stackSize2, nextItemStack.Collectible.Code, collObj.Code, blockSel.Position);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-209-					TreeAttribute data = new TreeAttribute
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-210-					{
+--
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs:238:				be.Api.World.Logger.Audit("{0} Took {1}x{2} from {3} at {4}.", byPlayer.PlayerName, stackSize, itemStack.Collectible.Code, collObj.Code, blockSel.Position);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-239-				TreeAttribute treeAttribute = new TreeAttribute();
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-240-				treeAttribute["itemstack"] = new ItemstackAttribute(itemStack2.Clone());
+--
+Vintagestory.GameContent/BlockEntityCommands.cs:72:					Api.Logger.Notification("{0}: {1}", command, result.StatusMessage);
+Vintagestory.GameContent/BlockEntityCommands.cs-73-				}
+Vintagestory.GameContent/BlockEntityCommands.cs-74-			});
+--
+Vintagestory.GameContent/BlockEntityResonator.cs:79:			Api.World.Logger.Audit("{0} Took 1x{1} from Resonator at {2}.", byPlayer.PlayerName, itemstack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityResonator.cs-80-			StopMusic();
+Vintagestory.GameContent/BlockEntityResonator.cs-81-			IsPlaying = false;
+--
+Vintagestory.GameContent/BlockEntityResonator.cs:90:				Api.World.Logger.Audit("{0} Put 1x{1} into Resonator at {2}.", byPlayer.PlayerName, inventory[0].Itemstack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityResonator.cs-91-				activeHotbarSlot.MarkDirty();
+Vintagestory.GameContent/BlockEntityResonator.cs-92-				StartMusic();
+--
+Vintagestory.GameContent/BlockEntityResonator.cs:159:					Api.World.Logger.Notification("Resonator track is diposed? o.O");
+Vintagestory.GameContent/BlockEntityResonator.cs-160-				}
+Vintagestory.GameContent/BlockEntityResonator.cs-161-				if (!wasStopped)
+--
+Vintagestory.GameContent/BlockEntityDisplayCase.cs:48:				Api.World.Logger.Audit("{0} Put 1x{1} into DisplayCase slotid {2} at {3}.", byPlayer.PlayerName, inventory[selectionBoxIndex].Itemstack?.Collectible.Code, selectionBoxIndex, Pos);
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-49-				return true;
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-50-			}
+--
+Vintagestory.GameContent/BlockEntityDisplayCase.cs:105:				Api.World.Logger.Audit("{0} Took 1x{1} from DisplayCase slotid {2} at {3}.", byPlayer.PlayerName, itemStack.Collectible.Code, num, Pos);
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-106-			}
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-107-			if (itemStack.StackSize > 0)
+--
+Vintagestory.GameContent/BlockEntityPie.cs:178:						Api.World.Logger.Audit("{0} Took 1x{1} slice from Pie at {2}.", byPlayer.PlayerName, itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityPie.cs-179-					}
+Vintagestory.GameContent/BlockEntityPie.cs-180-				}
+--
+Vintagestory.GameContent/BlockEntityPie.cs:225:			Api.World.Logger.Audit("{0} Took 1x{1} at {2}.", byPlayer.PlayerName, inv[0].Itemstack?.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityPie.cs-226-			inv[0].Itemstack = null;
+Vintagestory.GameContent/BlockEntityPie.cs-227-		}
+--
+Vintagestory.GameContent/RandomStack.cs:31:				world.Logger.Error("Cannot resolve stack randomizer block with code {0}, wrong code?", Code);
+Vintagestory.GameContent/RandomStack.cs-32-				return;
+Vintagestory.GameContent/RandomStack.cs-33-			}
+--
+Vintagestory.GameContent/RandomStack.cs:44:			world.Logger.Error("Cannot resolve stack randomizer item with code {0}, wrong code?", Code);
+Vintagestory.GameContent/RandomStack.cs-45-			return;
+Vintagestory.GameContent/RandomStack.cs-46-		}
+--
+Vintagestory.GameContent/BELantern.cs:140:				Api.World.Logger.Audit("{0} Replaced glass {1} with {2} for Lantern at {3}.", byPlayer.PlayerName, itemStack.Collectible.Code, collectible.Code, Pos);
+Vintagestory.GameContent/BELantern.cs-141-			}
+Vintagestory.GameContent/BELantern.cs-142-			glass = collectible.Variant["color"];
+--
+Vintagestory.GameContent/ItemHackingSpear.cs:136:			byEntity.World.Logger.Error("ItemCreature: No such entity - {0}", assetLocation);
+Vintagestory.GameContent/ItemHackingSpear.cs-137-			if (api.World.Side == EnumAppSide.Client)
+Vintagestory.GameContent/ItemHackingSpear.cs-138-			{
+--
+Vintagestory.GameContent/BlockLinen.cs:46:					api.World.Logger.Audit("{0} Took 1x{1} from Barrel at {2}.", byEntity.GetName(), itemStack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockLinen.cs-47-				}
+Vintagestory.GameContent/BlockLinen.cs-48-				handHandling = EnumHandHandling.PreventDefault;
+--
+Vintagestory.GameContent/BlockEntityTeleporterBase.cs:164:					Api.World.Logger.Audit("Teleporting player {0} from {1} to {2}", entityPlayer.GetBehavior<EntityBehaviorNameTag>().DisplayName, entity.Pos.AsBlockPos, target);
+Vintagestory.GameContent/BlockEntityTeleporterBase.cs-165-				}
+Vintagestory.GameContent/BlockEntityTeleporterBase.cs-166-				else
+--
+Vintagestory.GameContent/BlockEntityTeleporterBase.cs:168:					Api.World.Logger.Audit("Teleporting entity {0} from {1} to {2}", entity.Code, entity.Pos.AsBlockPos, target);
+Vintagestory.GameContent/BlockEntityTeleporterBase.cs-169-				}
+Vintagestory.GameContent/BlockEntityTeleporterBase.cs-170-				didTeleport(entity);
+--
+Vintagestory.GameContent/BlockEntitySpawner.cs:350:				Api.Logger.Audit($"{fromPlayer.PlayerName} not in creative mode tried to set spawner data at {Pos}");
+Vintagestory.GameContent/BlockEntitySpawner.cs-351-			}
+Vintagestory.GameContent/BlockEntitySpawner.cs-352-			else
+--
+Vintagestory.GameContent/BlockEntityForge.cs:275:			Api.World.Logger.Audit("{0} Took 1x{1} from Forge at {2}.", byPlayer.PlayerName, itemStack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityForge.cs-276-			renderer?.SetContents(WorkItemStack, FuelLevel, burning, regen: true, extraOxygenRateRender);
+Vintagestory.GameContent/BlockEntityForge.cs-277-			MarkDirty();
+--
+Vintagestory.GameContent/BlockEntityForge.cs:314:			Api.World.Logger.Audit("{0} Put 1x{1} into Forge at {2}.", byPlayer.PlayerName, WorkItemStack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityForge.cs-315-			renderer?.SetContents(WorkItemStack, FuelLevel, burning, regen: true, extraOxygenRateRender);
+Vintagestory.GameContent/BlockEntityForge.cs-316-			MarkDirty();
+--
+Vintagestory.GameContent/BlockEntityForge.cs:328:			Api.World.Logger.Audit("{0} Put 1x{1} into Forge at {2}.", byPlayer.PlayerName, WorkItemStack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityForge.cs-329-			renderer?.SetContents(WorkItemStack, FuelLevel, burning, regen: true, extraOxygenRateRender);
+Vintagestory.GameContent/BlockEntityForge.cs-330-			Api.World.PlaySoundAt(new AssetLocation("sounds/block/ingot"), Pos, 0.4375, byPlayer);
+--
+Vintagestory.GameContent/Timeswitch.cs:187:			sapi.World.Logger.Error("Failed loading timeswitchPos. Maybe not yet worldgenned, or else use /timeswitch setpos to set it manually.");
+Vintagestory.GameContent/Timeswitch.cs:188:			sapi.World.Logger.Error(e);
+Vintagestory.GameContent/Timeswitch.cs-189-		}
+Vintagestory.GameContent/Timeswitch.cs-190-	}
+--
+Vintagestory.GameContent/Timeswitch.cs:601:			sapi.World.Logger.Warning("Could not load timeswitching schematic {0}", schematicName);
+Vintagestory.GameContent/Timeswitch.cs-602-			return null;
+Vintagestory.GameContent/Timeswitch.cs-603-		}
+--
+Vintagestory.GameContent/BlockLiquidContainerTopOpened.cs:96:				capi.World.Logger.Error("Empty shape {0} not found. Liquid container {1} will be invisible.", emptyShapeLoc, Code);
+Vintagestory.GameContent/BlockLiquidContainerTopOpened.cs-97-				return new MeshData();
+Vintagestory.GameContent/BlockLiquidContainerTopOpened.cs-98-			}
+--
+Vintagestory.GameContent/BlockLiquidContainerTopOpened.cs:107:				capi.World.Logger.Error("Contents ('{0}') has no liquid properties, contents of liquid container {1} will be invisible.", contentStack.GetName(), Code);
+Vintagestory.GameContent/BlockLiquidContainerTopOpened.cs-108-				return meshData;
+Vintagestory.GameContent/BlockLiquidContainerTopOpened.cs-109-			}
+--
+Vintagestory.GameContent/BlockLiquidContainerTopOpened.cs:127:				capi.World.Logger.Error("Content shape {0} not found. Contents of liquid container {1} will be invisible.", assetLocation, Code);
+Vintagestory.GameContent/BlockLiquidContainerTopOpened.cs-128-				return meshData;
+Vintagestory.GameContent/BlockLiquidContainerTopOpened.cs-129-			}
+--
+Vintagestory.GameContent/EntityBehaviorConversable.cs:123:			entity.Api.World.Logger.Audit("{0} Got from {1} {2}x{3} at {4}.", (triggeringEntity is EntityPlayer entityPlayer) ? entityPlayer.Player.PlayerName : entity.GetName(), entity.GetName(), stackSize, resolvedItemstack.Collectible.Code, entity.Pos.AsBlockPos);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-124-		}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-125-		if (value == "spawnentity" && entity.World.Side == EnumAppSide.Server)
+--
+Vintagestory.GameContent/EntityBehaviorConversable.cs:153:				entity.Api.World.Logger.Audit("{0} Gave to {1} {2}x{3} at {4}.", (triggeringEntity is EntityPlayer entityPlayer2) ? entityPlayer2.Player.PlayerName : entity.GetName(), entity.GetName(), jsonItemStack2.Quantity, jsonItemStack2.Code, entity.Pos.AsBlockPos);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-154-			}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-155-		}
+--
+Vintagestory.GameContent/EntityBehaviorConversable.cs:220:						world.Logger.Warning("Conversable trigger: Unable to reveal name, invalid selector - " + text);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-221-					}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-222-				}
+--
+Vintagestory.GameContent/EntityBehaviorConversable.cs:242:			entity.World.Logger.Warning("Dialogue system, unable to spawn {0}, no such entity exists", entityCode);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-243-			return;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-244-		}
+--
+Vintagestory.GameContent/EntityBehaviorConversable.cs:263:			entity.World.Logger.Audit($"Spawned {entityCode} at {vec3d} ({range}/{cfg.MinDistance}) by {entity.Code} for {forplayer.PlayerName}");
+Vintagestory.GameContent/EntityBehaviorConversable.cs-264-			if (cfg.GiveStacks == null)
+Vintagestory.GameContent/EntityBehaviorConversable.cs-265-			{
+--
+Vintagestory.GameContent/EntityBehaviorConversable.cs:282:			entity.World.Logger.Audit($"Failed to spawn {entityCode} at {pos.X}, {pos.Y}, {pos.Z} ({range}/{cfg.MinDistance}) by {entity.Code} for {forplayer.PlayerName}");
+Vintagestory.GameContent/EntityBehaviorConversable.cs-283-		}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-284-	}
+--
+Vintagestory.GameContent/EntityBehaviorConversable.cs:350:			world.Logger.Error(string.Concat("entity behavior conversable for entity ", entity.Code, ", dialogue path not set. Won't load dialogue."));
+Vintagestory.GameContent/EntityBehaviorConversable.cs-351-		}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-352-	}
+--
+Vintagestory.GameContent/EntityBehaviorConversable.cs:403:			world.Logger.Error(string.Concat(new string[5] { "Entitybehavior conversable for entity ", entity.Code, ", dialogue asset ", loc, " not found. Won't load dialogue." }));
+Vintagestory.GameContent/EntityBehaviorConversable.cs-404-			return null;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-405-		}
+--
+Vintagestory.GameContent/EntityBehaviorConversable.cs:414:			world.Logger.Error("Entitybehavior conversable for entity {0}, dialogue asset is invalid:", entity.Code);
+Vintagestory.GameContent/EntityBehaviorConversable.cs:415:			world.Logger.Error(e);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-416-			return null;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-417-		}
+--
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs:81:			Api.Logger.Warning(string.Concat("Block code ", Block.Code, " attribute giveItem has GiveItemPerPlayer behavior but no giveItem defined"));
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-82-		}
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-83-		else if (jsonItemStack.Resolve(Api.World, string.Concat("Block code ", Block.Code, " attribute giveItem"), printWarningOnError: true))
+--
+Vintagestory.GameContent/BlockEntityHenBox.cs:174:			api.Logger.Warning(string.Concat(new string[7]
+Vintagestory.GameContent/BlockEntityHenBox.cs-175-			{
+Vintagestory.GameContent/BlockEntityHenBox.cs-176-				"Nest ",
+--
+Vintagestory.GameContent/BlockEntityHenBox.cs:330:						Api.Logger.Audit(string.Concat(new string[7]
+Vintagestory.GameContent/BlockEntityHenBox.cs-331-						{
+Vintagestory.GameContent/BlockEntityHenBox.cs-332-							byPlayer.PlayerName,
+--
+Vintagestory.GameContent/BlockEntityHenBox.cs:366:				world.Api.Logger.Audit(string.Concat(new string[9]
+Vintagestory.GameContent/BlockEntityHenBox.cs-367-				{
+Vintagestory.GameContent/BlockEntityHenBox.cs-368-					byPlayer.PlayerName,
+--
+Vintagestory.GameContent/BlockEntityHenBox.cs:384:					world.Api.Logger.Audit(string.Concat(new string[9]
+Vintagestory.GameContent/BlockEntityHenBox.cs-385-					{
+Vintagestory.GameContent/BlockEntityHenBox.cs-386-						byPlayer.PlayerName,
+--
+Vintagestory.GameContent/BlockEntityHenBox.cs:465:			capi.Logger.Warning(string.Concat("No display transforms found for ", Block.Code, ", placed items may be invisible or in the wrong location."));
+Vintagestory.GameContent/BlockEntityHenBox.cs-466-			array = new ModelTransform[DisplayedItems];
+Vintagestory.GameContent/BlockEntityHenBox.cs-467-			for (int i = 0; i < array.Length; i++)
+--
+Vintagestory.GameContent/BlockEntityHenBox.cs:474:			capi.Logger.Warning(string.Concat(new string[6]
+Vintagestory.GameContent/BlockEntityHenBox.cs-475-			{
+Vintagestory.GameContent/BlockEntityHenBox.cs-476-				"Display transforms for ",
+--
+Vintagestory.GameContent/BlockEntityBookshelf.cs:130:				Api.World.Logger.Audit("{0} Put 1x{1} into Bookshelf slotid {2} at {3}.", byPlayer.PlayerName, inv[num].Itemstack.Collectible.Code, num, Pos);
+Vintagestory.GameContent/BlockEntityBookshelf.cs-131-				return true;
+Vintagestory.GameContent/BlockEntityBookshelf.cs-132-			}
+--
+Vintagestory.GameContent/BlockEntityBookshelf.cs:176:			Api.World.Logger.Audit("{0} Took 1x{1} from Bookshelf slotid {2} at {3}.", byPlayer.PlayerName, itemStack.Collectible.Code, num, Pos);
+Vintagestory.GameContent/BlockEntityBookshelf.cs-177-			if (itemStack.StackSize > 0)
+Vintagestory.GameContent/BlockEntityBookshelf.cs-178-			{
+--
+Vintagestory.GameContent/BlockEntityFruitPress.cs:449:				Api.World.Logger.Audit("{0} Put {1}x{2} into Fruitpress at {3}.", byPlayer.PlayerName, num4, code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-450-				mashStack.Attributes.SetDouble("juiceableLitresLeft", juiceableLitresLeft += num);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-451-				mashStack.Attributes.SetDouble("juiceableLitresTransfered", juiceableLitresTransfered += num2);
+--
+Vintagestory.GameContent/BlockEntityFruitPress.cs:470:		Api.World.Logger.Audit("{0} Took 1x{1} from Fruitpress at {2}.", byPlayer.PlayerName, mashStack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-471-		MashSlot.Itemstack = null;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-472-		renderer?.reloadMeshes(null, mustReload: true);
+--
+Vintagestory.GameContent/BlockEntityFruitPress.cs:490:			Api.World.Logger.Audit("{0} Took 1x{1} from Fruitpress at {2}.", byPlayer.PlayerName, BucketSlot.Itemstack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-491-			if (BucketSlot.Itemstack.Block != null)
+Vintagestory.GameContent/BlockEntityFruitPress.cs-492-			{
+--
+Vintagestory.GameContent/BlockEntityFruitPress.cs:501:			Api.World.Logger.Audit("{0} Put 1x{1} into Fruitpress at {2}.", byPlayer.PlayerName, BucketSlot.Itemstack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-502-			activeHotbarSlot.MarkDirty();
+Vintagestory.GameContent/BlockEntityFruitPress.cs-503-			MarkDirty(redrawOnClient: true);
+--
+Vintagestory.GameContent/BlockEntityPlantContainer.cs:214:				Api.World.Logger.Error("Plant container, asset {0} not found,", compositeShape?.Base.WithPathPrefixOnce("shapes/").WithPathAppendixOnce(".json"));
+Vintagestory.GameContent/BlockEntityPlantContainer.cs-215-				return value;
+Vintagestory.GameContent/BlockEntityPlantContainer.cs-216-			}
+--
+Vintagestory.GameContent/BlockEntityPlantContainer.cs:293:				Api.Logger.Error(string.Concat(ex.Message, " (when tesselating ", compositeShape.Base.WithPathPrefixOnce("shapes/"), ")"));
+Vintagestory.GameContent/BlockEntityPlantContainer.cs:294:				Api.Logger.Error(ex);
+Vintagestory.GameContent/BlockEntityPlantContainer.cs-295-				return null;
+Vintagestory.GameContent/BlockEntityPlantContainer.cs-296-			}
+--
+Vintagestory.GameContent/BlockEntityPlantContainer.cs:302:			Api.World.Logger.Error("Plant container, content asset {0} not found,", compositeShape.Base.WithPathPrefixOnce("shapes/").WithPathAppendixOnce(".json"));
+Vintagestory.GameContent/BlockEntityPlantContainer.cs-303-		}
+Vintagestory.GameContent/BlockEntityPlantContainer.cs-304-		return value[num];
+--
+Vintagestory.GameContent/BlockEntityPlantContainer.cs:314:				Api.Logger.Warning("Failed to generate plant container mesh at " + Pos?.ToString() + ". Check \"filledShape\" attribute for block: " + Block.Code.ToShortString());
+Vintagestory.GameContent/BlockEntityPlantContainer.cs-315-				return false;
+Vintagestory.GameContent/BlockEntityPlantContainer.cs-316-			}
+--
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs:336:				Api.Logger.Warning("Exception when ticking Static Translocator at {0}", Pos);
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs:337:				Api.Logger.Error(e);
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-338-			}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-339-		}
+--
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs:403:			Api.World.Logger.Warning("Translocator: Regen chunk but broken translocator is gone. Structure generation perhaps seed not consistent? May also just be pre-v1.10 chunk, so probably nothing to worry about. Searching again...");
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-404-			findNextChunk = true;
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-405-		}
+--
+Vintagestory.GameContent/TapestryTextureSource.cs:53:					capi.World.Logger.Warning("Tapestry/Wallcarving type '{0}' defined texture '{1}', but no such texture found.", type, texturePath);
+Vintagestory.GameContent/TapestryTextureSource.cs-54-					return (IBitmap)null;
+Vintagestory.GameContent/TapestryTextureSource.cs-55-				}
+--
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs:127:			capi.World.Logger.Warning(string.Concat("For render in fruit tree block ", Block.Code, ", defined texture {1}, no such texture found."), texturePath);
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-128-			return capi.BlockTextureAtlas.UnknownTexturePosition;
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-129-		}
+--
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs:266:			Api.World.Logger.Error("Coding error. Fruit tree without fruit tree type @" + Pos);
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-267-			return false;
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-268-		}
+--
+Vintagestory.GameContent/BlockEntityContainer.cs:79:				Api.Logger.Audit(stringBuilder.ToString());
+Vintagestory.GameContent/BlockEntityContainer.cs-80-			}
+Vintagestory.GameContent/BlockEntityContainer.cs-81-			Inventory.DropAll(Pos.ToVec3d().Add(0.5, 0.5, 0.5));
+--
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs:102:			api.World.Logger.Warning("Unable to resolve liquid item code '{0}' for item {1}. Will ignore.", liquidItemCode, collObj.Code);
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-103-		}
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-104-		ICoreClientAPI capi = api as ICoreClientAPI;
+--
+Vintagestory.GameContent/BEBehaviorDisplay.cs:211:			Api.World.Logger.Audit("{0} Took 1x{1} from Shelf at {2}.", byPlayer.PlayerName, itemStack?.Collectible.Code, Pos);
+Vintagestory.GameContent/BEBehaviorDisplay.cs-212-			(Api as ICoreClientAPI)?.World.Player.TriggerFpAnimation(EnumHandInteract.HeldItemInteract);
+Vintagestory.GameContent/BEBehaviorDisplay.cs-213-			MarkMeshesDirty(Api.World);
+--
+Vintagestory.GameContent/BEBehaviorDisplay.cs:300:		Api.World.Logger.Audit("{0} Put 1x{1} into Shelf at {2}, slot {3}.", byPlayer.PlayerName, inventory[collidingSlotId].Itemstack?.Collectible.Code, Pos, collidingSlotId);
+Vintagestory.GameContent/BEBehaviorDisplay.cs-301-		return true;
+Vintagestory.GameContent/BEBehaviorDisplay.cs-302-	}
+--
+Vintagestory.GameContent/BEBehaviorDisplay.cs:343:			Api.World.Logger.Audit("{0} Put 1x{1} into Shelf at {2}, slot {3}.", byPlayer.PlayerName, itemSlot.Itemstack?.Collectible.Code, Pos, targetSlotId);
+Vintagestory.GameContent/BEBehaviorDisplay.cs-344-			return true;
+Vintagestory.GameContent/BEBehaviorDisplay.cs-345-		}
+--
+Vintagestory.GameContent/BEBehaviorDisplay.cs:666:			capi.World.Logger.Warning(string.Concat("For render in block ", Block.Code, ", item {0} defined texture {1}, no such texture found."), nowTesselatingObj.Code, texturePath);
+Vintagestory.GameContent/BEBehaviorDisplay.cs-667-			return capi.BlockTextureAtlas.UnknownTexturePosition;
+Vintagestory.GameContent/BEBehaviorDisplay.cs-668-		}
+--
+Vintagestory.GameContent/BEBehaviorBurning.cs:131:					Api.Logger.Audit($"{player.PlayerName} started a fire that spread to {firePos}");
+Vintagestory.GameContent/BEBehaviorBurning.cs-132-				}
+Vintagestory.GameContent/BEBehaviorBurning.cs-133-				else
+--
+Vintagestory.GameContent/BEBehaviorBurning.cs:135:					Api.Logger.Audit($"{player.PlayerName} started a fire at {firePos}");
+Vintagestory.GameContent/BEBehaviorBurning.cs-136-				}
+Vintagestory.GameContent/BEBehaviorBurning.cs-137-			}
+--
+Vintagestory.GameContent/BEBehaviorMannequin.cs:58:			Api.Logger.Warning(string.Concat("Mannequin block ", Block.Code, " has no allowed dress types."));
+Vintagestory.GameContent/BEBehaviorMannequin.cs-59-			allowedDresstypes = Array.Empty<string>();
+Vintagestory.GameContent/BEBehaviorMannequin.cs-60-		}
+--
+Vintagestory.GameContent/BEBehaviorMannequin.cs:94:			capi.World.Logger.Warning(string.Concat(new string[5] { "Mannequin block ", Block.Code, " dressable shape ", assetLocation, " not found." }));
+Vintagestory.GameContent/BEBehaviorMannequin.cs-95-			return;
+Vintagestory.GameContent/BEBehaviorMannequin.cs-96-		}
+--
+Vintagestory.GameContent/CollectibleBehaviorHandbookTextAndExtraInfo.cs:3041:			Api.World.Logger.Error("Failed getting molded stacks from tool mold of block {0}, probably unable to parse drop or drops attribute", mold.Block.Code);
+Vintagestory.GameContent/CollectibleBehaviorHandbookTextAndExtraInfo.cs-3042-			throw;
+Vintagestory.GameContent/CollectibleBehaviorHandbookTextAndExtraInfo.cs-3043-		}
+--
+Vintagestory.GameContent/BlockEntityMoldRack.cs:77:				Api.World.Logger.Audit("{0} Put 1x{1} into Rack at {2}.", byPlayer.PlayerName, assetLocation, Pos);
+Vintagestory.GameContent/BlockEntityMoldRack.cs-78-				return true;
+Vintagestory.GameContent/BlockEntityMoldRack.cs-79-			}
+--
+Vintagestory.GameContent/BlockEntityMoldRack.cs:116:			Api.World.Logger.Audit("{0} Took 1x{1} from Rack at {2}.", byPlayer.PlayerName, itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityMoldRack.cs-117-			MarkDirty();
+Vintagestory.GameContent/BlockEntityMoldRack.cs-118-			return true;
+--
+Vintagestory.GameContent/ItemSpear.cs:18:			api.World.Logger.Warning("Spear {0} uses ItemSpear class, but lacks required AnimationAuthoritative behavior. Taking the freedom to add this behavior, but please fix json item type.", Code);
+Vintagestory.GameContent/ItemSpear.cs-19-			collectibleBehavior = new CollectibleBehaviorAnimationAuthoritative(this);
+Vintagestory.GameContent/ItemSpear.cs-20-			collectibleBehavior.OnLoaded(api);
+--
+Vintagestory.GameContent/VariablesModSystem.cs:169:			playerEntity.Api.Logger.Warning("Variable system has not received initial state from server, may produce wrong dialogue for state-dependent cases eg. Treasure Hunter trader.");
+Vintagestory.GameContent/VariablesModSystem.cs-170-			VarData = new VariableData();
+Vintagestory.GameContent/VariablesModSystem.cs-171-		}
+--
+Vintagestory.GameContent/MealMeshCache.cs:76:				capi.World.Logger.Warning("Missing texture path for pie mesh texture code {0}, seems like a missing texture definition or invalid pie block.", textureCode);
+Vintagestory.GameContent/MealMeshCache.cs-77-				return capi.BlockTextureAtlas.UnknownTexturePosition;
+Vintagestory.GameContent/MealMeshCache.cs-78-			}
+--
+Vintagestory.GameContent/MealMeshCache.cs:90:					capi.World.Logger.Warning("Pie mesh texture {1} not found.", nowTesselatingBlock?.Code, assetLocation);
+Vintagestory.GameContent/MealMeshCache.cs-91-					texPos = capi.BlockTextureAtlas.UnknownTexturePosition;
+Vintagestory.GameContent/MealMeshCache.cs-92-				}
+--
+Vintagestory.GameContent/MealMeshCache.cs:309:			capi.Logger.Error("Unable to create meal texture source for recipe: " + forRecipe?.Code + " for: " + mealtextureSourceBlock?.Code.ToShortString());
+Vintagestory.GameContent/MealMeshCache.cs-310-			throw;
+Vintagestory.GameContent/MealMeshCache.cs-311-		}
+--
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs:480:				Api.World.Logger.Error("Client tried to selected knapping recipe with id {0}, but no such recipe exists!");
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-481-				return;
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-482-			}
+--
+Vintagestory.GameContent/EchoChamberRenderer.cs:122:			capi.World.Logger.Fatal("Failed tesselating entity {0} with id {1}. Entity will probably be invisible!.", entity.Code, entity.EntityId);
+Vintagestory.GameContent/EchoChamberRenderer.cs:123:			capi.World.Logger.Fatal(e);
+Vintagestory.GameContent/EchoChamberRenderer.cs-124-			return null;
+Vintagestory.GameContent/EchoChamberRenderer.cs-125-		}
+--
+Vintagestory.GameContent/BlockEntityIngotMold.cs:514:				Api.World.Logger.Audit("{0} Took 1x{1} from Ingot mold at {2}.", byPlayer.PlayerName, selectedStateAwareContents.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityIngotMold.cs-515-				SelectedContents = null;
+Vintagestory.GameContent/BlockEntityIngotMold.cs-516-				SelectedFillLevel = 0;
+--
+Vintagestory.GameContent/BlockEntityIngotMold.cs:573:			Api.World.Logger.Audit("{0} Took 1x{1} from Ingot mold at {2}.", byPlayer.PlayerName, itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityIngotMold.cs-574-			if (QuantityMolds <= 0)
+Vintagestory.GameContent/BlockEntityIngotMold.cs-575-			{
+--
+Vintagestory.GameContent/BlockCheese.cs:74:				world.Logger.Audit("{0} Took 1x{1} from Cheese at {2}.", byPlayer.PlayerName, itemStack2.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockCheese.cs-75-			}
+Vintagestory.GameContent/BlockCheese.cs-76-			return true;
+--
+Vintagestory.GameContent/BlockCheese.cs:85:			world.Logger.Audit("{0} Took 1x{1} from Cheese at {2}.", byPlayer.PlayerName, itemstack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockCheese.cs-86-		}
+Vintagestory.GameContent/BlockCheese.cs-87-		world.BlockAccessor.SetBlock(0, blockSel.Position);
+--
+Vintagestory.GameContent/RecipeRegistrySystem.cs:72:		coreServerAPI.World.Logger.Event("{0} cooking recipes loaded", many.Count);
+Vintagestory.GameContent/RecipeRegistrySystem.cs-73-		coreServerAPI.World.Logger.StoryEvent(Lang.Get("Taste and smell..."));
+Vintagestory.GameContent/RecipeRegistrySystem.cs-74-	}
+--
+Vintagestory.GameContent/RecipeRegistrySystem.cs:144:			api.Logger.Warning("Smithing recipe with output {0} has no code. For 1.23 all smithing recipes need to have a unique, unchanging code", recipe.Output.Code);
+Vintagestory.GameContent/RecipeRegistrySystem.cs-145-		}
+Vintagestory.GameContent/RecipeRegistrySystem.cs-146-		else if (SmithingRecipes.FirstOrDefault((SmithingRecipe r) => r.Code == recipe.Code) != null)
+--
+Vintagestory.GameContent/RecipeRegistrySystem.cs:148:			api.Logger.Warning("Smithing recipe with output {0} has a code that is already used by another recipe. For 1.23 all smithing recipes need to have a unique, unchanging code", recipe.Output.Code);
+Vintagestory.GameContent/RecipeRegistrySystem.cs-149-		}
+Vintagestory.GameContent/RecipeRegistrySystem.cs-150-		SmithingRecipes.Add(recipe);
+--
+Vintagestory.GameContent/BlockEntityItemPile.cs:155:			Api.World.Logger.Audit("{0} Put {1}x{2} into {3} at {4}.", player.PlayerName, num, activeHotbarSlot.Itemstack.Collectible.Code, Block.Code, Pos);
+Vintagestory.GameContent/BlockEntityItemPile.cs-156-			if (player.WorldData.CurrentGameMode != EnumGameMode.Creative)
+Vintagestory.GameContent/BlockEntityItemPile.cs-157-			{
+--
+Vintagestory.GameContent/BlockEntityItemPile.cs:185:			Api.World.Logger.Audit("{0} Took {1}x{2} from {3} at {4}.", player.PlayerName, num, itemStack.Collectible.Code, Block.Code, Pos);
+Vintagestory.GameContent/BlockEntityItemPile.cs-186-		}
+Vintagestory.GameContent/BlockEntityItemPile.cs-187-		if (OwnStackSize == 0)
+--
+Vintagestory.GameContent/EntityBehaviorRideable.cs:161:			entity.Api.Logger.Warning(string.Concat("Outdated json format for rideableGaitOrder on entity ", entity.Code, ", should list gaits by environment (e.g. Land, Sea) explicitly"));
+Vintagestory.GameContent/EntityBehaviorRideable.cs-162-		}
+Vintagestory.GameContent/EntityBehaviorRideable.cs-163-		foreach (ControlMeta value in Controls.Values)
+--
+Vintagestory.GameContent/EntityBehaviorRideable.cs:215:					entity.Api.Logger.Warning($"Unable to find definition of gait {text} from entity {entity.Code}");
+Vintagestory.GameContent/EntityBehaviorRideable.cs-216-					continue;
+Vintagestory.GameContent/EntityBehaviorRideable.cs-217-				}
+--
+Vintagestory.GameContent/EntityBehaviorRideable.cs:220:					entity.Api.Logger.Warning($"Wrong environment list for gait {text} from entity {entity.Code}: entered as part of {gaitOrderCode.Key} but gait has environment {gaitMeta.Environment}");
+Vintagestory.GameContent/EntityBehaviorRideable.cs-221-				}
+Vintagestory.GameContent/EntityBehaviorRideable.cs-222-				list.Add(gaitMeta);
+--
+Vintagestory.GameContent/BlockEntityFruitTreeBranch.cs:192:			Api.Logger.Error(new Exception("Fruit tree branch would endlessly loop here"));
+Vintagestory.GameContent/BlockEntityFruitTreeBranch.cs-193-			return;
+Vintagestory.GameContent/BlockEntityFruitTreeBranch.cs-194-		}
+--
+Vintagestory.GameContent/BlockEntityFruitTreeBranch.cs:262:				Api?.World.Logger.Warning("BEFruitTreeBranch:updatedProperties() Block {0} or its collision box is null? Block might have incorrect hitboxes now.", Block?.Code);
+Vintagestory.GameContent/BlockEntityFruitTreeBranch.cs-263-			}
+Vintagestory.GameContent/BlockEntityFruitTreeBranch.cs-264-			else
+--
+Vintagestory.GameContent/InventoryTrader.cs:294:		Api.Logger.Audit($"{buyingPlayer.PlayerName} {value}{value3}{value2} at trader {traderEntity.Pos.AsBlockPos} and {value4} RG");
+Vintagestory.GameContent/InventoryTrader.cs-295-		return EnumTransactionResult.Success;
+Vintagestory.GameContent/InventoryTrader.cs-296-	}
+--
+Vintagestory.GameContent/TradeHandbookInfo.cs:50:					capi.World.Logger.Error("Failed deserializing tradeProps attribute for entitiy {0}, exception logged to verbose debug", entityType.Code);
+Vintagestory.GameContent/TradeHandbookInfo.cs:51:					capi.World.Logger.Error(e);
+Vintagestory.GameContent/TradeHandbookInfo.cs-52-					capi.World.Logger.VerboseDebug("Failed deserializing TradeProperties:");
+Vintagestory.GameContent/TradeHandbookInfo.cs-53-					capi.World.Logger.VerboseDebug("=================");
+--
+Vintagestory.GameContent/EntityBehaviorHideWaterSurface.cs:71:			capi.World.Logger.Fatal("Failed tesselating entity {0} with id {1}. Entity will probably be invisible!.", entity.Code, entity.EntityId);
+Vintagestory.GameContent/EntityBehaviorHideWaterSurface.cs:72:			capi.World.Logger.Fatal(e);
+Vintagestory.GameContent/EntityBehaviorHideWaterSurface.cs-73-		}
+Vintagestory.GameContent/EntityBehaviorHideWaterSurface.cs-74-	}
+--
+Vintagestory.GameContent/ItemWearable.cs:44:		api.World.Logger.Warning("'ItemWearable' class is obsolete. Please, replace it with 'Wearable' behavior for {0} instead", Code);
+Vintagestory.GameContent/ItemWearable.cs-45-		Enum.TryParse<EnumCharacterDressType>(Attributes["clothescategory"].AsString(), ignoreCase: true, out var result);
+Vintagestory.GameContent/ItemWearable.cs-46-		DressType = result;
+--
+Vintagestory.GameContent/ItemWearable.cs:74:				api.World.Logger.Error("Failed loading statModifiers for item/block {0}. Will ignore.", Code);
+Vintagestory.GameContent/ItemWearable.cs:75:				api.World.Logger.Error(e);
+Vintagestory.GameContent/ItemWearable.cs-76-				StatModifers = null;
+Vintagestory.GameContent/ItemWearable.cs-77-			}
+--
+Vintagestory.GameContent/ItemWearable.cs:89:				api.World.Logger.Error("Failed loading defaultProtLoss for item/block {0}. Will ignore.", Code);
+Vintagestory.GameContent/ItemWearable.cs:90:				api.World.Logger.Error(e2);
+Vintagestory.GameContent/ItemWearable.cs-91-			}
+Vintagestory.GameContent/ItemWearable.cs-92-		}
+--
+Vintagestory.GameContent/ItemWearable.cs:102:				api.World.Logger.Error("Failed loading protectionModifiers for item/block {0}. Will ignore.", Code);
+Vintagestory.GameContent/ItemWearable.cs:103:				api.World.Logger.Error(e3);
+Vintagestory.GameContent/ItemWearable.cs-104-				ProtectionModifiers = null;
+Vintagestory.GameContent/ItemWearable.cs-105-			}
+--
+Vintagestory.GameContent/BlockSmoothTextureTransition.cs:117:				api.Logger.Warning("Smooth texture transition shape for block {0}: Shape {1} not found. Block will be invisible.", Code.Path, item.Value.Base);
+Vintagestory.GameContent/BlockSmoothTextureTransition.cs-118-			}
+Vintagestory.GameContent/BlockSmoothTextureTransition.cs-119-			else
+--
+Vintagestory.GameContent/BarrelRecipe.cs:154:			world.Logger.Error($"Cannot resolve barrel recipe '{Name}', either Ingredients or Output are not specified");
+Vintagestory.GameContent/BarrelRecipe.cs-155-			return false;
+Vintagestory.GameContent/BarrelRecipe.cs-156-		}
+--
+Vintagestory.GameContent/ProPickWorkSpace.cs:521:							api.World.Logger.Warning("Deposit " + depositVariant.Code + " has no handbook page code. Links created by the prospecting pick will not work without it.");
+Vintagestory.GameContent/ProPickWorkSpace.cs-522-						}
+Vintagestory.GameContent/ProPickWorkSpace.cs-523-					}
+--
+Vintagestory.GameContent/ProPickWorkSpace.cs:532:								api.World.Logger.Warning("Child Deposit " + depositVariant2.Code + " of deposit " + depositVariant.Code + " has no handbook page code. Links created by the prospecting pick will not work without it.");
+Vintagestory.GameContent/ProPickWorkSpace.cs-533-							}
+Vintagestory.GameContent/ProPickWorkSpace.cs-534-							pageCodes[depositVariant2.Code] = depositVariant2.HandbookPageCode;
+--
+Vintagestory.GameContent/BlockEntityCookedContainer.cs:200:			Api.World.Logger.Audit("{0} Took 1x{1} Meal from {2} at {3}.", player.PlayerName, itemStack.Collectible.Code, Block.Code, Pos);
+Vintagestory.GameContent/BlockEntityCookedContainer.cs-201-			slot.MarkDirty();
+Vintagestory.GameContent/BlockEntityCookedContainer.cs-202-		}
+--
+Vintagestory.GameContent/BlockEntityShelf.cs:284:					Api.World.Logger.Audit("{0} Put 1x{1} into Shelf at {2}.", byPlayer.PlayerName, inv[i].Itemstack?.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityShelf.cs-285-					return true;
+Vintagestory.GameContent/BlockEntityShelf.cs-286-				}
+--
+Vintagestory.GameContent/BlockEntityShelf.cs:356:				Api.World.Logger.Audit("{0} Took 1x{1} from Shelf at {2}.", byPlayer.PlayerName, itemStack?.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityShelf.cs-357-				(Api as ICoreClientAPI)?.World.Player.TriggerFpAnimation(EnumHandInteract.HeldItemInteract);
+Vintagestory.GameContent/BlockEntityShelf.cs-358-				MarkDirty();
+--
+Vintagestory.GameContent/BlockChute.cs:105:			world.Logger.Audit("{0} placed a chute at {1}", byPlayer.PlayerName, blockSel.Position);
+Vintagestory.GameContent/BlockChute.cs-106-			return true;
+Vintagestory.GameContent/BlockChute.cs-107-		}
+--
+Vintagestory.GameContent/BlockChute.cs:115:			world.Logger.Audit("{0} placed a chute at {1}", byPlayer.PlayerName, blockSel.Position);
+Vintagestory.GameContent/BlockChute.cs-116-			return true;
+Vintagestory.GameContent/BlockChute.cs-117-		}
+--
+Vintagestory.GameContent/BarrelOutputStack.cs:63:				world.Logger.Warning($"({sourceForErrorLogging}) Barrel recipe output {Code} does not define a litres attribute but a stacksize, will assume stacksize=litres for backwards compatibility.");
+Vintagestory.GameContent/BarrelOutputStack.cs-64-				Litres = Quantity;
+Vintagestory.GameContent/BarrelOutputStack.cs-65-			}
+--
+Vintagestory.GameContent/BlockEntityAnimalTrap.cs:158:				Api.World.Logger.Audit("{0} Took 1x{1} at {2}.", player.PlayerName, itemStack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityAnimalTrap.cs-159-			}
+Vintagestory.GameContent/BlockEntityAnimalTrap.cs-160-		}
+--
+Vintagestory.GameContent/BlockEntityAnimalTrap.cs:168:			Api.World.Logger.Audit("{0} Took 1x{1} with {2} at {3}.", player.PlayerName, inv[0].Itemstack.Collectible.Code, inv[0].Itemstack.Attributes.GetString("creaturecode"), blockSel.Position);
+Vintagestory.GameContent/BlockEntityAnimalTrap.cs-169-		}
+Vintagestory.GameContent/BlockEntityAnimalTrap.cs-170-		return true;
+--
+Vintagestory.GameContent/BlockGenericTypedContainer.cs:246:			capi.Logger.Warning("Container block {0}, type: {1}: Shape file {2} not found!", Code, type, shapename);
+Vintagestory.GameContent/BlockGenericTypedContainer.cs-247-			return new MeshData();
+Vintagestory.GameContent/BlockGenericTypedContainer.cs-248-		}
+--
+Vintagestory.GameContent/BlockGenericTypedContainer.cs:359:			api.World.Logger.Warning("BlockGenericTypedContainer.GetDropsForHandbook(): type not set for block " + handbookStack.Collectible?.Code);
+Vintagestory.GameContent/BlockGenericTypedContainer.cs-360-			return Array.Empty<BlockDropItemStack>();
+Vintagestory.GameContent/BlockGenericTypedContainer.cs-361-		}
+--
+Vintagestory.GameContent/BlockEntityOven.cs:205:					Api.World.Logger.Audit("{0} Put 1x{1} into Clay oven at {2}.", byPlayer.PlayerName, assetLocation, Pos);
+Vintagestory.GameContent/BlockEntityOven.cs-206-					return true;
+Vintagestory.GameContent/BlockEntityOven.cs-207-				}
+--
+Vintagestory.GameContent/BlockEntityOven.cs:325:				Api.World.Logger.Audit("{0} Took 1x{1} from Clay oven at {2}.", byPlayer.PlayerName, itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityOven.cs-326-				bakingData[num].CurHeightMul = 1f;
+Vintagestory.GameContent/BlockEntityOven.cs-327-				updateMesh(num);
+--
+Vintagestory.GameContent/BlockEntityOven.cs:782:				capi.Logger.Error(string.Concat("Stacking model shape for collectible ", itemstack.Collectible.Code, " not found. Block will be invisible!"));
+Vintagestory.GameContent/BlockEntityOven.cs-783-				return null;
+Vintagestory.GameContent/BlockEntityOven.cs-784-			}
+--
+Vintagestory.GameContent/BlockLantern.cs:437:				be.Api.World.Logger.Audit("{0} Replaced glass {1} with {2} for Lantern in Ground Storage at {3}.", byPlayer.PlayerName, itemStack.Collectible.Code, collectible.Code, be.Pos);
+Vintagestory.GameContent/BlockLantern.cs-438-			}
+Vintagestory.GameContent/BlockLantern.cs-439-			slot.Itemstack.Attributes.SetString("glass", collectible.Variant["color"]);
+--
+Vintagestory.GameContent/EntityBehaviorBodyTemperature.cs:201:					api.Logger.Warning("Exception thrown while calculating near heat source strength for {0} at {1}:", entity.GetName(), entity.Pos?.XYZ);
+Vintagestory.GameContent/EntityBehaviorBodyTemperature.cs:202:					api.Logger.Error(e);
+Vintagestory.GameContent/EntityBehaviorBodyTemperature.cs-203-					return;
+Vintagestory.GameContent/EntityBehaviorBodyTemperature.cs-204-				}
+--
+Vintagestory.GameContent/BlockEntityCrate.cs:271:				Api.Logger.Audit(string.Concat("{0} Took {1}x{2} from ", Block?.Code, " at {3}."), byPlayer.PlayerName, num6, itemStack?.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityCrate.cs-272-				itemSlot.MarkDirty();
+Vintagestory.GameContent/BlockEntityCrate.cs-273-				MarkDirty();
+--
+Vintagestory.GameContent/BlockEntityCrate.cs:292:					Api.World.Logger.Audit("{0} Put {1}x{2} into Crate at {3}.", byPlayer.PlayerName, num7, inventory[0].Itemstack?.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityCrate.cs-293-				}
+Vintagestory.GameContent/BlockEntityCrate.cs-294-			}
+--
+Vintagestory.GameContent/BlockEntityCrate.cs:308:						Api.World.Logger.Audit("{0} Put {1}x{2} into Crate at {3}.", byPlayer.PlayerName, num7, bestSuitedSlot.slot.Itemstack?.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityCrate.cs-309-						if (!ctrlKey)
+Vintagestory.GameContent/BlockEntityCrate.cs-310-						{
+--
+Vintagestory.GameContent/LootItem.cs:79:				world.Logger.Warning("BlockLootVessel: Failed resolving block code {0}", assetLocation);
+Vintagestory.GameContent/LootItem.cs-80-			}
+Vintagestory.GameContent/LootItem.cs-81-		}
+--
+Vintagestory.GameContent/LootItem.cs:91:				world.Logger.Warning("BlockLootVessel: Failed resolving item code {0}", assetLocation);
+Vintagestory.GameContent/LootItem.cs-92-			}
+Vintagestory.GameContent/LootItem.cs-93-		}
+--
+Vintagestory.GameContent/BlockEntityDisplay.cs:75:			capi.World.Logger.Warning(string.Concat("For render in block ", Block.Code, ", item {0} defined texture {1}, no such texture found."), nowTesselatingObj.Code, texturePath);
+Vintagestory.GameContent/BlockEntityDisplay.cs-76-			return capi.BlockTextureAtlas.UnknownTexturePosition;
+Vintagestory.GameContent/BlockEntityDisplay.cs-77-		}
+--
+Vintagestory.GameContent/BlockEntityTicker.cs:54:				Api.Logger.Warning("Exception thrown when trying to interact with block {0}:", blockOnSide.Code.ToShortString());
+Vintagestory.GameContent/BlockEntityTicker.cs:55:				Api.Logger.Warning(e);
+Vintagestory.GameContent/BlockEntityTicker.cs-56-			}
+Vintagestory.GameContent/BlockEntityTicker.cs-57-		}
+--
+Vintagestory.GameContent/BlockEntityAntlerMount.cs:71:				Api.World.Logger.Audit("{0} Put 1x{1} on to AntlerMount at {2}.", byPlayer.PlayerName, assetLocation, blockSel.Position);
+Vintagestory.GameContent/BlockEntityAntlerMount.cs-72-				return true;
+Vintagestory.GameContent/BlockEntityAntlerMount.cs-73-			}
+--
+Vintagestory.GameContent/BlockEntityAntlerMount.cs:105:			Api.World.Logger.Audit("{0} Took 1x{1} from AntlerMount at {2}.", byPlayer.PlayerName, itemStack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityAntlerMount.cs-106-			MarkDirty();
+Vintagestory.GameContent/BlockEntityAntlerMount.cs-107-			return true;
+--
+Vintagestory.GameContent/ItemShieldFromAttributes.cs:65:			api.Logger.Warning(GetHeldItemName(itemstack) + " (" + Code.ToShortString() + "-" + string.Join("-", from code in variantGroups.Keys
+Vintagestory.GameContent/ItemShieldFromAttributes.cs-66-				select itemstack.Attributes.GetString(code) into code
+Vintagestory.GameContent/ItemShieldFromAttributes.cs-67-				where code != null
+--
+Vintagestory.GameContent/EntityDressedHumanoid.cs:196:			Api.World.Logger.Warning("Compositshape {0} (code: {2}) defined but not found or errored, was supposed to be at {1}. Part will be invisible.", cshape.Base, shapePath, prefixcode);
+Vintagestory.GameContent/EntityDressedHumanoid.cs-197-			return;
+Vintagestory.GameContent/EntityDressedHumanoid.cs-198-		}
+--
+Vintagestory.GameContent/BlockEntityAnvil.cs:249:			Api.World.Logger.Audit("{0} Put 1x{1} on to Anvil at {2}.", byPlayer?.PlayerName, itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityAnvil.cs-250-			if (Api.Side == EnumAppSide.Server)
+Vintagestory.GameContent/BlockEntityAnvil.cs-251-			{
+--
+Vintagestory.GameContent/BlockEntityAnvil.cs:508:			Api.World.Logger.Audit("{0} Took 1x{1} from Anvil at {2}.", byPlayer?.PlayerName, itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityAnvil.cs-509-			RegenMeshAndSelectionBoxes();
+Vintagestory.GameContent/BlockEntityAnvil.cs-510-			MarkDirty();
+--
+Vintagestory.GameContent/BlockEntityAnvil.cs:544:		Api.World.Logger.Audit("{0} Took 1x{1} from Anvil at {2}.", byPlayer?.PlayerName, itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityAnvil.cs-545-		clearWorkSpace();
+Vintagestory.GameContent/BlockEntityAnvil.cs-546-	}
+--
+Vintagestory.GameContent/BlockEntityAnvil.cs:945:				Api.World.Logger.Error("Client tried to selected smithing recipe with id {0}, but no such recipe exists!");
+Vintagestory.GameContent/BlockEntityAnvil.cs-946-				ditchWorkItemStack(player);
+Vintagestory.GameContent/BlockEntityAnvil.cs-947-				return;
+--
+Vintagestory.GameContent/BlockEntityAnvil.cs:952:				Api.World.Logger.Error("Client tried to selected smithing recipe with id {0}, but it is not a valid one for the given work item stack!", smithingRecipe.RecipeId);
+Vintagestory.GameContent/BlockEntityAnvil.cs-953-				ditchWorkItemStack(player);
+Vintagestory.GameContent/BlockEntityAnvil.cs-954-				return;
+--
+Vintagestory.GameContent/BEBehaviorFruitingBush.cs:474:				world.Logger.Audit("{0} Took {1}x{2} from {3} at {4}.", byPlayer.PlayerName, stackSize, nextItemStack.Collectible.Code, Block.Code, blockSel.Position);
+Vintagestory.GameContent/BEBehaviorFruitingBush.cs-475-				TreeAttribute data = new TreeAttribute
+Vintagestory.GameContent/BEBehaviorFruitingBush.cs-476-				{
+--
+Vintagestory.GameContent/BEBehaviorFruitingBush.cs:551:				Api.World.Logger.Audit("{0} Took {1}x{2} from {3} at {4}.", entity.GetName(), stackSize, nextItemStack.Collectible.Code, Block.Code, Pos);
+Vintagestory.GameContent/BEBehaviorFruitingBush.cs-552-			}
+Vintagestory.GameContent/BEBehaviorFruitingBush.cs-553-		});
+--
+Vintagestory.GameContent/ModSystemResoArchiveCommands.cs:167:				sapi.Logger.Notification(string.Join(", ", foundtypes));
+Vintagestory.GameContent/ModSystemResoArchiveCommands.cs-168-				return TextCommandResult.Success(Lang.GetL(args.LanguageCode, "{0} chiseled blocks match your search. Names: {1}", foundtotal, string.Join(", ", foundtypes)));
+Vintagestory.GameContent/ModSystemResoArchiveCommands.cs-169-			}
+Vintagestory.GameContent/ModSystemResoArchiveCommands.cs:170:			sapi.Logger.Notification(string.Join(", ", foundtypes));
+Vintagestory.GameContent/ModSystemResoArchiveCommands.cs-171-			return TextCommandResult.Success(Lang.GetL(args.LanguageCode, "{0} chiseled blocks match your search. Names logged to server-main.log.", foundtotal));
+Vintagestory.GameContent/ModSystemResoArchiveCommands.cs-172-		}
+--
+Vintagestory.GameContent/ModSystemSupportBeamPlacer.cs:64:				capi.Logger.Audit("An invalid support beam placement packet was sent from player {0}", fromPlayer.PlayerName);
+Vintagestory.GameContent/ModSystemSupportBeamPlacer.cs-65-			}
+Vintagestory.GameContent/ModSystemSupportBeamPlacer.cs-66-			else
+--
+Vintagestory.GameContent/BlockEntityGroundStorage.cs:829:			Api.World.Logger.Audit("{0} Put {1}x{2} into new Ground storage at {3}.", player.PlayerName, TransferQuantity, itemSlot.Itemstack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-830-			Api.World.BlockAccessor.TriggerNeighbourBlockUpdate(Pos);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-831-			regenCollisionSelectionBox();
+--
+Vintagestory.GameContent/BlockEntityGroundStorage.cs:853:			Api.World.Logger.Audit("{0} Put {1}x{2} into Ground storage at {3}.", player.PlayerName, num, itemSlot.Itemstack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-854-			Api.World.BlockAccessor.TriggerNeighbourBlockUpdate(Pos);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-855-			regenCollisionSelectionBox();
+--
+Vintagestory.GameContent/BlockEntityGroundStorage.cs:888:			Api.World.Logger.Audit("{0} Took {1}x{2} from Ground storage at {3}.", player.PlayerName, num, itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-889-			LightUpdate(itemStack);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-890-		}
+--
+Vintagestory.GameContent/BlockEntityGroundStorage.cs:942:						Api.World.Logger.Audit("{0} Put 1x{1} into Ground storage at {2}.", player.PlayerName, ourSlot.Itemstack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-943-						LightUpdate(itemStack);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-944-					}
+--
+Vintagestory.GameContent/BlockEntityGroundStorage.cs:949:					Api.World.Logger.Audit("{0} Put 1x{1} into Ground storage at {2}.", player.PlayerName, ourSlot.Itemstack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-950-					LightUpdate(ourSlot.Itemstack);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-951-				}
+--
+Vintagestory.GameContent/BlockEntityGroundStorage.cs:961:				Api.World.Logger.Audit("{0} Took 1x{1} from Ground storage at {2}.", player.PlayerName, ourSlot.Itemstack?.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-962-				ourSlot.Itemstack = null;
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-963-				ourSlot.MarkDirty();
+--
+Vintagestory.GameContent/BlockEntityGroundStorage.cs:1276:					capi.Logger.Error(string.Concat("Stacking model shape for collectible ", itemstack.Collectible.Code, " not found. Block will be invisible!"));
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1277-					return null;
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-1278-				}
+--
+Vintagestory.GameContent/BEBehaviorClutterBookshelfWithLore.cs:51:		Api.World.Logger.Audit("{0} Took 1x{1} from {2} at {3}.", byPlayer.PlayerName, itemStack.Collectible.Code, Block.Code, Pos);
+Vintagestory.GameContent/BEBehaviorClutterBookshelfWithLore.cs-52-		LoreCode = null;
+Vintagestory.GameContent/BEBehaviorClutterBookshelfWithLore.cs-53-		Blockentity.MarkDirty(redrawOnClient: true);
+--
+Vintagestory.GameContent/BlockEntityToolMold.cs:247:				Api.World.Logger.Audit("{0} Took 1x{1} from Tool mold at {2}.", byPlayer.PlayerName, itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityToolMold.cs-248-				Api.World.BlockAccessor.SetBlock(0, Pos);
+Vintagestory.GameContent/BlockEntityToolMold.cs-249-				if (Block.Sounds?.Place != null)
+--
+Vintagestory.GameContent/BlockEntityToolMold.cs:291:						Api.World.Logger.Audit("{0} Took {1}x{2} from Tool mold at {3}.", byPlayer.PlayerName, stackSize, itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityToolMold.cs-292-					}
+Vintagestory.GameContent/BlockEntityToolMold.cs-293-					MetalContent = null;
+--
+Vintagestory.GameContent/BlockEntityToolMold.cs:484:			Api.World.Logger.Error("Failed getting molded stacks from tool mold of block {0}, probably unable to parse drop or drops attribute", Block.Code);
+Vintagestory.GameContent/BlockEntityToolMold.cs-485-			throw;
+Vintagestory.GameContent/BlockEntityToolMold.cs-486-		}
+--
+Vintagestory.GameContent/ItemCreatureInventory.cs:148:			byEntity.World.Logger.Error("ItemCreature: No such entity - {0}", assetLocation);
+Vintagestory.GameContent/ItemCreatureInventory.cs-149-			if (api.World.Side == EnumAppSide.Client)
+Vintagestory.GameContent/ItemCreatureInventory.cs-150-			{
+--
+Vintagestory.GameContent/ModSystemDevastationEffects.cs:484:			sapi.Logger.Warning("config/mobextraspawns.json missing. Devastation area spawns will not work.");
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-485-			return;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-486-		}
+--
+Vintagestory.GameContent/ModSystemDevastationEffects.cs:573:			sapi.Logger.Error("Error thrown trying to serialize erel entity with code {0}, will not save, sorry!", entityErel?.Code);
+Vintagestory.GameContent/ModSystemDevastationEffects.cs:574:			sapi.Logger.Error(e);
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-575-		}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-576-	}
+--
+Vintagestory.GameContent/ModSystemDevastationEffects.cs:598:				sapi.Logger.Error("Failed loading erel entity (type " + text + "). Will create new one. Exception logged to verbose debug.");
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-599-				sapi.Logger.VerboseDebug("Failed loading erel entity. Will create new one. Exception: {0}", LoggerBase.CleanStackTrace(ex.ToString()));
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-600-			}
+--
+Vintagestory.GameContent/BarrelRecipeIngredient.cs:93:				world.Logger.Warning($"({sourceForErrorLogging}) Barrel recipe ingredient '{Code}' does not define a litres attribute but a quantity, will assume quantity=litres for backwards compatibility.");
+Vintagestory.GameContent/BarrelRecipeIngredient.cs-94-				Litres = Quantity;
+Vintagestory.GameContent/BarrelRecipeIngredient.cs-95-				ConsumeLitres = ConsumeQuantity;
+--
+Vintagestory.GameContent/AiTaskBellAlarm.cs:61:				sapi.World.Logger.Warning("AiTaskBellAlarm defined spawnmob {0}, but no such entity type found, will ignore.", assetLocation);
+Vintagestory.GameContent/AiTaskBellAlarm.cs-62-			}
+Vintagestory.GameContent/AiTaskBellAlarm.cs-63-			else
+--
+Vintagestory.GameContent/TeleporterManager.cs:113:			sapi.World.Logger.Audit("Player {0} tried to set teleporter parameters for {1} ({2}) while not being in creative mode!", fromPlayer, networkMessage.SourcePos, networkMessage.SourceName);
+Vintagestory.GameContent/TeleporterManager.cs-114-			return;
+Vintagestory.GameContent/TeleporterManager.cs-115-		}
+--
+Vintagestory.GameContent/TeleporterManager.cs:143:			sapi.World.Logger.Error("Failed loading tp locations:");
+Vintagestory.GameContent/TeleporterManager.cs:144:			sapi.World.Logger.Error(e);
+Vintagestory.GameContent/TeleporterManager.cs-145-		}
+Vintagestory.GameContent/TeleporterManager.cs-146-	}
+--
+Vintagestory.GameContent/ModJournal.cs:123:				sapi.World.Logger.Notification("Upgraded journalItemsByPlayerUid from v1.13 format to v1.14 format");
+Vintagestory.GameContent/ModJournal.cs-124-			}
+Vintagestory.GameContent/ModJournal.cs-125-			else if (data != null)
+--
+Vintagestory.GameContent/ModJournal.cs:132:			sapi.World.Logger.Error("Failed loading journalItemsByPlayerUid. Resetting.");
+Vintagestory.GameContent/ModJournal.cs:133:			sapi.World.Logger.Error(e);
+Vintagestory.GameContent/ModJournal.cs-134-		}
+Vintagestory.GameContent/ModJournal.cs-135-		if (journalsByPlayerUid == null)
+--
+Vintagestory.GameContent/ModJournal.cs:149:			sapi.World.Logger.Error("Failed loading loreDiscoveryiesByPlayerUid. Resetting. Exception: {0}", ex);
+Vintagestory.GameContent/ModJournal.cs-150-		}
+Vintagestory.GameContent/ModJournal.cs-151-		if (loreDiscoveryiesByPlayerUid == null)
+--
+Vintagestory.GameContent/BlockHenbox.cs:17:			api.Logger.Warning(string.Concat("BlockHenbox ", Code, " nestType attribute not set, defaulting to \"ground\""));
+Vintagestory.GameContent/BlockHenbox.cs-18-		}
+Vintagestory.GameContent/BlockHenbox.cs-19-		if (NestType == null)
+--
+Vintagestory.GameContent/BlockEntityMicroBlock.cs:1004:						worldAccessor.Logger.Warning("Cannot load chiseled block id mapping for rotation @ {1}, block id {0} not found block registry. Will not display correctly.", value, Pos);
+Vintagestory.GameContent/BlockEntityMicroBlock.cs-1005-					}
+Vintagestory.GameContent/BlockEntityMicroBlock.cs-1006-				}
+--
+Vintagestory.GameContent/BlockEntityMicroBlock.cs:1012:						worldAccessor.Logger.Warning("Cannot load chiseled block id mapping for rotation @ {1}, block code {0} not found block registry. Will not display correctly.", num, Pos);
+Vintagestory.GameContent/BlockEntityMicroBlock.cs-1013-					}
+Vintagestory.GameContent/BlockEntityMicroBlock.cs-1014-				}
+--
+Vintagestory.GameContent/BlockEntityMicroBlock.cs:1586:					worldForNewMappings.Logger.Warning("Cannot load chiseled block id mapping @ {1}, block code {0} not found block registry. Will not display correctly.", value, Pos);
+Vintagestory.GameContent/BlockEntityMicroBlock.cs-1587-				}
+Vintagestory.GameContent/BlockEntityMicroBlock.cs-1588-				else
+--
+Vintagestory.GameContent/BlockEntityMicroBlock.cs:1595:				worldForNewMappings.Logger.Warning("Cannot load chiseled block id mapping @ {1}, block id {0} not found block registry. Will not display correctly.", BlockIds[i], Pos);
+Vintagestory.GameContent/BlockEntityMicroBlock.cs-1596-			}
+Vintagestory.GameContent/BlockEntityMicroBlock.cs-1597-		}
+--
+Vintagestory.GameContent/BlockEntityMicroBlock.cs:1609:					worldForNewMappings.Logger.Warning("Cannot load chiseled decor block id mapping @ {1}, block code {0} not found block registry. Will not display correctly.", value2, Pos);
+Vintagestory.GameContent/BlockEntityMicroBlock.cs-1610-				}
+Vintagestory.GameContent/BlockEntityMicroBlock.cs-1611-				else
+--
+Vintagestory.GameContent/BlockEntityMicroBlock.cs:1618:				worldForNewMappings.Logger.Warning("Cannot load chiseled decor block id mapping @ {1}, block id {0} not found block registry. Will not display correctly.", DecorIds[j], Pos);
+Vintagestory.GameContent/BlockEntityMicroBlock.cs-1619-			}
+Vintagestory.GameContent/BlockEntityMicroBlock.cs-1620-		}
+--
+Vintagestory.GameContent/CollectibleBehaviorWearable.cs:70:				api.World.Logger.Error("Failed loading statModifiers for item/block {0}. Will ignore.", collObj.Code);
+Vintagestory.GameContent/CollectibleBehaviorWearable.cs:71:				api.World.Logger.Error(e);
+Vintagestory.GameContent/CollectibleBehaviorWearable.cs-72-				StatModifers = null;
+Vintagestory.GameContent/CollectibleBehaviorWearable.cs-73-			}
+--
+Vintagestory.GameContent/CollectibleBehaviorWearable.cs:85:				api.World.Logger.Error("Failed loading defaultProtLoss for item/block {0}. Will ignore.", collObj.Code);
+Vintagestory.GameContent/CollectibleBehaviorWearable.cs:86:				api.World.Logger.Error(e2);
+Vintagestory.GameContent/CollectibleBehaviorWearable.cs-87-			}
+Vintagestory.GameContent/CollectibleBehaviorWearable.cs-88-		}
+--
+Vintagestory.GameContent/CollectibleBehaviorWearable.cs:98:				api.World.Logger.Error("Failed loading protectionModifiers for item/block {0}. Will ignore.", collObj.Code);
+Vintagestory.GameContent/CollectibleBehaviorWearable.cs:99:				api.World.Logger.Error(e3);
+Vintagestory.GameContent/CollectibleBehaviorWearable.cs-100-				ProtectionModifiers = null;
+Vintagestory.GameContent/CollectibleBehaviorWearable.cs-101-			}
+--
+Vintagestory.GameContent/BlockLiquidContainerBase.cs:151:			api.Logger.Warning($"Drink portion size {drinkPortionSizeFromAttributes} is greater than capacity {capacityLitresFromAttributes} for {Code}, setting drink portion size to capacity.");
+Vintagestory.GameContent/BlockLiquidContainerBase.cs-152-			drinkPortionSizeFromAttributes = capacityLitresFromAttributes;
+Vintagestory.GameContent/BlockLiquidContainerBase.cs-153-		}
+--
+Vintagestory.GameContent/FruitTreeRootBH.cs:73:				Api.Logger.Error("Missing fruitTreeProperties for dynamic tree of type '" + bebr.TreeType + "', will use default values.");
+Vintagestory.GameContent/FruitTreeRootBH.cs-74-				value = new FruitTreeTypeProperties();
+Vintagestory.GameContent/FruitTreeRootBH.cs-75-			}
+--
+Vintagestory.GameContent/BlockEntityScrollRack.cs:148:				Api.World.Logger.Audit("{0} Put 1x{1} into Scroll rack at {2}.", byPlayer.PlayerName, assetLocation, Pos);
+Vintagestory.GameContent/BlockEntityScrollRack.cs-149-				return true;
+Vintagestory.GameContent/BlockEntityScrollRack.cs-150-			}
+--
+Vintagestory.GameContent/BlockEntityScrollRack.cs:196:			Api.World.Logger.Audit("{0} Took 1x{1} from Scroll rack at {2}.", byPlayer.PlayerName, itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityScrollRack.cs-197-			MarkDirty();
+Vintagestory.GameContent/BlockEntityScrollRack.cs-198-			return true;
+--
+Vintagestory.GameContent/BlockBarrel.cs:229:				api.Logger.Warning($"Barrel block '{Code}': Content shape {shapefilepath} not found. Will try to default to another one.");
+Vintagestory.GameContent/BlockBarrel.cs-230-				return null;
+Vintagestory.GameContent/BlockBarrel.cs-231-			}
+--
+Vintagestory.GameContent/HumanoidOutfits.cs:44:					api.World.Logger.Error(string.Concat("Typo in ", assetLocation, " Shape reference {0} defined for slot {1}, but not in list of shapes. Will remove."), array[j], humanoidWearableProperties.BySlot[i].Code);
+Vintagestory.GameContent/HumanoidOutfits.cs-45-					array = array.Remove(array[j]);
+Vintagestory.GameContent/HumanoidOutfits.cs-46-					j--;
+--
+Vintagestory.GameContent/HumanoidOutfits.cs:121:				api.Logger.Warning("Outfit code {1} for config file {0} cannot be resolved into a variant - wrong code or missing entry?", configFilename, outfit[i]);
+Vintagestory.GameContent/HumanoidOutfits.cs-122-			}
+Vintagestory.GameContent/HumanoidOutfits.cs-123-		}
+--
+Vintagestory.GameContent/ModSystemRiftWeather.cs:68:			api.Logger.Warning("config/riftweather.json file missing. Riftweather will be disabled.");
+Vintagestory.GameContent/ModSystemRiftWeather.cs-69-			Enabled = false;
+Vintagestory.GameContent/ModSystemRiftWeather.cs-70-			return;
+--
+Vintagestory.GameContent/EntityStrawDummy.cs:24:			byEntity.World.Logger.Audit("{0} Took 1x{1} at {2}.", byEntity.GetName(), itemStack.Collectible.Code, Pos.AsBlockPos);
+Vintagestory.GameContent/EntityStrawDummy.cs-25-			Die();
+Vintagestory.GameContent/EntityStrawDummy.cs-26-		}
+--
+Vintagestory.GameContent/ItemStackRandomizer.cs:68:			worldForResolve.Logger.Warning("ItemStackRandomizer 'Stacks' was null! Won't resolve into something.");
+Vintagestory.GameContent/ItemStackRandomizer.cs-69-			return;
+Vintagestory.GameContent/ItemStackRandomizer.cs-70-		}
+--
+Vintagestory.GameContent/BlockEntityTobiasTeleporter.cs:147:			Api.Logger.Warning("Exception when ticking Tobias Teleporter at {0}", Pos);
+Vintagestory.GameContent/BlockEntityTobiasTeleporter.cs:148:			Api.Logger.Error(e);
+Vintagestory.GameContent/BlockEntityTobiasTeleporter.cs-149-		}
+Vintagestory.GameContent/BlockEntityTobiasTeleporter.cs-150-	}
+--
+Vintagestory.GameContent/BEBehaviorSupportBeam.cs:176:					worldForNewMappings.Logger.Warning("Cannot load support beam block id mapping @ {1}, block code {0} not found block registry. Will not display correctly.", value, Blockentity.Pos);
+Vintagestory.GameContent/BEBehaviorSupportBeam.cs-177-				}
+Vintagestory.GameContent/BEBehaviorSupportBeam.cs-178-				else
+--
+Vintagestory.GameContent/BEBehaviorSupportBeam.cs:186:				worldForNewMappings.Logger.Warning("Cannot load support beam block id mapping @ {1}, block id {0} not found block registry. Will not display correctly.", Beams[i].BlockId, Blockentity.Pos);
+Vintagestory.GameContent/BEBehaviorSupportBeam.cs-187-			}
+Vintagestory.GameContent/BEBehaviorSupportBeam.cs-188-		}
+--
+Vintagestory.GameContent/ForgeContentsRenderer.cs:81:			capi.Logger.Warning("Block {0} does not have coalshapeloc set? Forge contents will be invisible.", block.Code);
+Vintagestory.GameContent/ForgeContentsRenderer.cs-82-			return;
+Vintagestory.GameContent/ForgeContentsRenderer.cs-83-		}
+--
+Vintagestory.GameContent/ForgeContentsRenderer.cs:88:			capi.Logger.Warning("Forge contents coal shape {0} not found", assetLocation);
+Vintagestory.GameContent/ForgeContentsRenderer.cs-89-			return;
+Vintagestory.GameContent/ForgeContentsRenderer.cs-90-		}
+--
+Vintagestory.GameContent/BEBehaviorDoorBarLock.cs:62:			Api.Logger.Notification("open");
+Vintagestory.GameContent/BEBehaviorDoorBarLock.cs-63-			behavior.animUtil.StopAnimation("lock");
+Vintagestory.GameContent/BEBehaviorDoorBarLock.cs-64-			IsLocked = false;
+--
+Vintagestory.GameContent/ItemJournalEntry.cs:34:			byEntity.World.Logger.Error("Failed adding journal entry.");
+Vintagestory.GameContent/ItemJournalEntry.cs:35:			byEntity.World.Logger.Error(e);
+Vintagestory.GameContent/ItemJournalEntry.cs-36-		}
+Vintagestory.GameContent/ItemJournalEntry.cs-37-	}
+--
+Vintagestory.GameContent/BlockEntityMycelium.cs:45:			api.Logger.Error("Invalid mycelium mushroom type '{0}' at {1}. Will delete block entity.", mushroomBlockCode, Pos);
+Vintagestory.GameContent/BlockEntityMycelium.cs-46-			Api.Event.EnqueueMainThreadTask(() =>
+Vintagestory.GameContent/BlockEntityMycelium.cs-47-			{
+--
+Vintagestory.GameContent/CollectibleBehaviorBoatableCrate.cs:72:			Api.World.Logger.Audit("{0} Took {1}x{2} from Boat crate at {3}.", player.PlayerName, num, itemStack.Collectible.Code, xYZ);
+Vintagestory.GameContent/CollectibleBehaviorBoatableCrate.cs-73-			orCreateContainerWorkspace.BagInventory.SaveSlotIntoBag((ItemSlotBagContent)firstNonEmptySlot);
+Vintagestory.GameContent/CollectibleBehaviorBoatableCrate.cs-74-		}
+--
+Vintagestory.GameContent/CollectibleBehaviorBoatableCrate.cs:85:				Api.World.Logger.Audit("{0} Put {1}x{2} into Boat crate at {3}.", player.PlayerName, num2, orCreateContainerWorkspace.WrapperInv[0].Itemstack.Collectible.Code, xYZ);
+Vintagestory.GameContent/CollectibleBehaviorBoatableCrate.cs-86-			}
+Vintagestory.GameContent/CollectibleBehaviorBoatableCrate.cs-87-			orCreateContainerWorkspace.BagInventory.SaveSlotIntoBag((ItemSlotBagContent)orCreateContainerWorkspace.WrapperInv[0]);
+--
+Vintagestory.GameContent/CollectibleBehaviorBoatableCrate.cs:103:					Api.World.Logger.Audit("{0} Put {1}x{2} into Boat crate at {3}.", player.PlayerName, num2, bestSuitedSlot.slot.Itemstack.Collectible.Code, xYZ);
+Vintagestory.GameContent/CollectibleBehaviorBoatableCrate.cs-104-					if (!ctrlKey)
+Vintagestory.GameContent/CollectibleBehaviorBoatableCrate.cs-105-					{
+--
+Vintagestory.GameContent/EntityBehaviorAttachable.cs:253:				Api.World.Logger.Audit("{0} removed from a {1} at {2}, slot {4}: {3}", byEntity?.GetName(), entity.Code.ToShortString(), entity.Pos.AsBlockPos, itemSlot.Itemstack?.ToString(), slotIndexFromSelectionBoxIndex);
+Vintagestory.GameContent/EntityBehaviorAttachable.cs-254-			}
+Vintagestory.GameContent/EntityBehaviorAttachable.cs-255-			itemSlot.Itemstack = null;
+--
+Vintagestory.GameContent/EntityBehaviorAttachable.cs:346:				Api.World.Logger.Audit(message);
+Vintagestory.GameContent/EntityBehaviorAttachable.cs-347-				attachedListener?.OnAttached(itemSlot, slotIndexFromSelectionBoxIndex, entity, byEntity);
+Vintagestory.GameContent/EntityBehaviorAttachable.cs-348-				storeInv();
+--
+Vintagestory.GameContent/BlockEntityGuiConfigurableCommands.cs:40:				Api.Logger.Warning("Exception thrown when trying to call commands on init with block:");
+Vintagestory.GameContent/BlockEntityGuiConfigurableCommands.cs:41:				Api.Logger.Warning(e);
+Vintagestory.GameContent/BlockEntityGuiConfigurableCommands.cs-42-			}
+Vintagestory.GameContent/BlockEntityGuiConfigurableCommands.cs-43-		}, 2000);
+--
+Vintagestory.GameContent/ItemCreature.cs:47:			capi.Logger.Error("Entity {0} defines a shape {1}, but no such file found. Will use default shape.", Code, cshape.Base);
+Vintagestory.GameContent/ItemCreature.cs-48-			return capi.TesselatorManager.GetDefaultItemMeshRef(this);
+Vintagestory.GameContent/ItemCreature.cs-49-		}
+--
+Vintagestory.GameContent/ItemCreature.cs:55:				capi.Logger.Error("Entity {0} defines a shape overlay {1}, but no such file found. Will ignore.", Code, compositeShape.Base);
+Vintagestory.GameContent/ItemCreature.cs-56-				continue;
+Vintagestory.GameContent/ItemCreature.cs-57-			}
+--
+Vintagestory.GameContent/ItemCreature.cs:130:			byEntity.World.Logger.Error("ItemCreature: No such entity - {0}", assetLocation);
+Vintagestory.GameContent/ItemCreature.cs-131-			if (api.World.Side == EnumAppSide.Client)
+Vintagestory.GameContent/ItemCreature.cs-132-			{
+--
+Vintagestory.GameContent/SurvivalCoreSystem.cs:232:			api.World.Logger.Error("Failed loading survivalconfig.json. Will initialize new one");
+Vintagestory.GameContent/SurvivalCoreSystem.cs:233:			api.World.Logger.Error(e);
+Vintagestory.GameContent/SurvivalCoreSystem.cs-234-			config = new SurvivalConfig();
+Vintagestory.GameContent/SurvivalCoreSystem.cs-235-		}
+--
+Vintagestory.GameContent/GenStoryStructures.cs:352:			api.Logger.Error("Could not find dependent structure " + storyStructure.DependsOnStructure + " to generate structure: " + storyStructure.Code + ". Make sure that the dependent structure is before this one in the list.");
+Vintagestory.GameContent/GenStoryStructures.cs:353:			api.Logger.Error($"You will need to add them manually by running /wgen story setpos {storyStructure.DependsOnStructure} and /wgen story setpos {storyStructure.Code} at two different locations about at least 1000 blocks apart.");
+Vintagestory.GameContent/GenStoryStructures.cs-354-			return;
+Vintagestory.GameContent/GenStoryStructures.cs-355-		}
+--
+Vintagestory.GameContent/GenStoryStructures.cs:410:							api.Logger.Error($"Map chunk in area of story location {storyStructure.Code} contains player edits, can not automatically add it your world. You can add it manually running /wgen story setpos {storyStructure.Code} at a location that seems suitable for you.");
+Vintagestory.GameContent/GenStoryStructures.cs-411-							return;
+Vintagestory.GameContent/GenStoryStructures.cs-412-						}
+--
+Vintagestory.GameContent/GenStoryStructures.cs:459:				api.Logger.Warning("Could not find config for story structure: " + code + ". Terrain will not be generated as it should at " + code);
+Vintagestory.GameContent/GenStoryStructures.cs-460-				continue;
+Vintagestory.GameContent/GenStoryStructures.cs-461-			}
+--
+Vintagestory.GameContent/GenStoryStructures.cs:633:						api.Logger.Warning("Could not find rock block code for " + storyStructureLocation2.Code);
+Vintagestory.GameContent/GenStoryStructures.cs-634-					}
+Vintagestory.GameContent/GenStoryStructures.cs-635-				}
+--
+Vintagestory.GameContent/GenStoryStructures.cs:741:			api.Logger.Error("Worldgen hook event failed: " + ((mapChunk == null) ? "bad coordinates" : string.Concat(assetLocation, "* not found")));
+Vintagestory.GameContent/GenStoryStructures.cs-742-			return;
+Vintagestory.GameContent/GenStoryStructures.cs-743-		}
+--
+Vintagestory.GameContent/GenStoryStructures.cs:818:					api.Logger.Notification("Worldgen hook event elements: path not found: " + pathAndOffset.path);
+Vintagestory.GameContent/GenStoryStructures.cs-819-					continue;
+Vintagestory.GameContent/GenStoryStructures.cs-820-				}
+--
+Vintagestory.GameContent/GenStoryStructures.cs:960:			api.Logger.Notification("Worldgen hook event incomplete: no end structure for " + text);
+Vintagestory.GameContent/GenStoryStructures.cs-961-			return;
+Vintagestory.GameContent/GenStoryStructures.cs-962-		}
+--
+Vintagestory.GameContent/GenStoryStructures.cs:966:			api.Logger.Notification("Worldgen hook event incomplete: " + value.path + " not found");
+Vintagestory.GameContent/GenStoryStructures.cs-967-			return;
+Vintagestory.GameContent/GenStoryStructures.cs-968-		}
+--
+Vintagestory.GameContent/GenStoryStructures.cs:978:					api.Logger.Error($"Hook structure with code {assetLocation} has replace block layer {hookGeneratedStructure.ReplaceWithBlocklayers[num28]} defined, but no such block found!");
+Vintagestory.GameContent/GenStoryStructures.cs-979-					return;
+Vintagestory.GameContent/GenStoryStructures.cs-980-				}
+--
+Vintagestory.GameContent/EntityBehaviorExtraSkinnable.cs:280:					entity.Api.Logger.Error("Skinpart '{0}' (targeting texture code '{1}') failed. The main entity shape file '{2}' is missing a required texture dimension definition. Please add '\"{1}\": [width, height]' to the 'textureSizes' section inside that file. Replace 'width' and 'height' with the actual dimensions of your texture.", value.Code, text, shapePathForLogging);
+Vintagestory.GameContent/EntityBehaviorExtraSkinnable.cs-281-				}
+Vintagestory.GameContent/EntityBehaviorExtraSkinnable.cs-282-			}
+--
+Vintagestory.GameContent/EntityBehaviorExtraSkinnable.cs:439:			api.World.Logger.Warning("Entity skin shape {0} defined in entity config {1} not found or errored, was supposed to be at {2}. Skin part will be invisible.", assetLocation, entity.Properties.Code, assetLocation);
+Vintagestory.GameContent/EntityBehaviorExtraSkinnable.cs-440-			return null;
+Vintagestory.GameContent/EntityBehaviorExtraSkinnable.cs-441-		}
+--
+Vintagestory.GameContent/EntityBehaviorExtraSkinnable.cs:472:						api.Logger.Warning("Could not find texture '{0}' for skin part '{1}'.", assetLocation2, part.PartCode);
+Vintagestory.GameContent/EntityBehaviorExtraSkinnable.cs-473-					}
+Vintagestory.GameContent/EntityBehaviorExtraSkinnable.cs-474-				}
+--
+Vintagestory.GameContent/EntityBehaviorExtraSkinnable.cs:491:				coreClientAPI.Logger.Warning("Skin part shape {0} defined texture {1}, no such texture found.", shapePathForLogging, location);
+Vintagestory.GameContent/EntityBehaviorExtraSkinnable.cs-492-			}
+Vintagestory.GameContent/EntityBehaviorExtraSkinnable.cs-493-			compositeTexture3.Baked.TextureSubId = textureSubId;
+--
+Vintagestory.GameContent/BEBehaviorFirepitAmbient.cs:159:					Api.World.Logger.Notification("firepit track is diposed? o.O");
+Vintagestory.GameContent/BEBehaviorFirepitAmbient.cs-160-				}
+Vintagestory.GameContent/BEBehaviorFirepitAmbient.cs-161-				if (!wasStopped)
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPAngledGears.cs:491:				Api.Logger.Notification("AG was placed fail connect 2nd: " + connectedOnFacing?.ToString() + " at " + Position);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPAngledGears.cs-492-			}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPAngledGears.cs-493-		}
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPAngledGears.cs:496:			Api.Logger.Notification("AG was placed fail connect 2nd: " + connectedOnFacing?.ToString() + " at " + Position);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPAngledGears.cs-497-		}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPAngledGears.cs-498-	}
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs:175:				Api.Logger.Notification("Was placed fail connect 2nd: " + connectedOnFacing?.ToString() + " at " + Position);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-176-			}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-177-		}
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs:180:			Api.Logger.Notification("Was placed connected 1st: " + connectedOnFacing?.ToString() + " at " + Position);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-181-		}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-182-	}
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs:201:			Api.Logger.Notification("tryConnect at " + Position?.ToString() + " towards " + toFacing?.ToString() + " " + blockPos);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-202-		}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-203-		if (mechanicalPowerBlock == null || !mechanicalPowerBlock.HasMechPowerConnectorAt(Api.World, blockPos, toFacing.Opposite, Block as BlockMPBase))
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs:221:					Api.Logger.Notification("== spreading path " + (mechPowerExits[i].invert ? "-" : "") + mechPowerExits[i].OutFacing?.ToString() + "  " + mechPowerExits[i].gearingRatio);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-222-				}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-223-				BlockPos exitPos = Position.AddCopy(mechPowerExits[i].OutFacing);
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs:268:			Api.Logger.Notification("Leaving network " + NetworkId + " at " + Position);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-269-		}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-270-		network?.Leave(this);
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs:399:			Api.Logger.Notification("setting dir " + propagationDir?.ToString() + " " + Position);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-400-		}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-401-	}
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs:434:					Api.Logger.Notification("===setting inturn at " + Position?.ToString() + " " + powerOutFacing);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-435-				}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-436-				SetPropagationDirection(new MechPowerPath(powerOutFacing, 1f));
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs:485:			api.Logger.Notification("Spread to " + Position?.ToString() + " with direction " + exitTurnDir.OutFacing?.ToString() + (exitTurnDir.invert ? "-" : "") + " Network:" + network.networkId);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-486-		}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-487-		SetPropagationDirection(exitTurnDir);
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs:496:				api.Logger.Notification("-- spreading path " + (mechPowerExits[i].invert ? "-" : "") + mechPowerExits[i].OutFacing?.ToString() + "  " + mechPowerExits[i].gearingRatio);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-497-			}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-498-			BlockPos exitPos = Position.AddCopy(mechPowerExits[i].OutFacing);
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs:514:			api.Logger.Notification("attempting spread to " + exitPos?.ToString() + ((bEBehaviorMPBase == null) ? " -" : ""));
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-515-		}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-516-		if (bEBehaviorMPBase == null && api.World.BlockAccessor.GetChunkAtBlockPos(exitPos) == null)
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs:535:			api.Logger.Notification("no connector at " + exitPos?.ToString() + " " + propagatePath.OutFacing.Opposite);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-536-		}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-537-		return true;
+--
+Vintagestory.GameContent.Mechanics/BlockMPMultiblockGear.cs:41:			world.Logger.Notification("no gear acceptor");
+Vintagestory.GameContent.Mechanics/BlockMPMultiblockGear.cs-42-		}
+Vintagestory.GameContent.Mechanics/BlockMPMultiblockGear.cs-43-		obj?.AddGear(pos);
+--
+Vintagestory.GameContent.Mechanics/BlockMPMultiblockGear.cs:68:			world.Logger.Notification("no LG found at " + blockPos?.ToString() + " from " + pos);
+Vintagestory.GameContent.Mechanics/BlockMPMultiblockGear.cs-69-		}
+Vintagestory.GameContent.Mechanics/BlockMPMultiblockGear.cs-70-	}
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPAxle.cs:192:			world.Logger.Error("Exception thrown in RequiresStand, will log exception but silently ignore it: at " + pos);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPAxle.cs:193:			world.Logger.Error(e);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPAxle.cs-194-			return false;
+Vintagestory.GameContent.Mechanics/BEBehaviorMPAxle.cs-195-		}
+--
+Vintagestory.ServerMods/TiledDungeonConfig.cs:36:				api.Logger.Error("Dungeon code at index: " + i + " is not specified. Will skip initialization");
+Vintagestory.ServerMods/TiledDungeonConfig.cs-37-				continue;
+Vintagestory.ServerMods/TiledDungeonConfig.cs-38-			}
+--
+Vintagestory.ServerMods/DungeonGenerator.cs:43:			logger.Notification($"Dungeon with {list2.Count} schematics generated");
+Vintagestory.ServerMods/DungeonGenerator.cs-44-			if (DebugLogging && dungeonGenWorkspace.OpenSet.Count > 0)
+Vintagestory.ServerMods/DungeonGenerator.cs-45-			{
+--
+Vintagestory.ServerMods/DungeonGenerator.cs:154:					logger.Warning($"Dungeon at {fastVec3i} would reach out of bounds with tile {dungeonTile.Code} and schematic {blockSchematicPartial.FromFile}");
+Vintagestory.ServerMods/DungeonGenerator.cs-155-				}
+Vintagestory.ServerMods/DungeonGenerator.cs-156-				else if (!CheckIfNewPathsAreBlocked(dungeonTile, dgd, blockSchematicPartial, openSide, fastVec3i))
+--
+Vintagestory.ServerMods/DungeonGenerator.cs:202:					logger.Notification("Failed to place tile {0} at {1} because it would block potential connector {2} at {3} with other Dungeon tiles", tilefordebug.Code, startPos, con.ToString(), newpos);
+Vintagestory.ServerMods/DungeonGenerator.cs-203-				}
+Vintagestory.ServerMods/DungeonGenerator.cs-204-				return true;
+--
+Vintagestory.ServerMods/DungeonGenerator.cs:210:					logger.Notification("Failed to place tile {0} at {1} because it would block potential connector {2} at {3} with ExistingStructures", tilefordebug.Code, startPos, con.ToString(), newpos);
+Vintagestory.ServerMods/DungeonGenerator.cs-211-				}
+Vintagestory.ServerMods/DungeonGenerator.cs-212-				return true;
+--
+Vintagestory.ServerMods/DungeonGenerator.cs:393:			logger.Warning("Child generator '{0}' has mintiles set to 0, will not generate anything", dungeonTile.TileGenerator.Code);
+Vintagestory.ServerMods/DungeonGenerator.cs-394-		}
+Vintagestory.ServerMods/DungeonGenerator.cs-395-		DungeonGenWorkspace dungeonGenWorkspace = dgd.SpawnChild(dungeonTile);
+--
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs:295:		sapi.Logger.Notification($"Dungeon seed is: {result} , pos: {asBlockPos}");
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs-296-		int regionSize = sapi.WorldManager.RegionSize;
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs-297-		LCGRandom lCGRandom = new LCGRandom(result);
+--
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs:304:		sapi.Logger.Notification($"Dungeon current seed: {lCGRandom.currentSeed}, map: {lCGRandom.mapGenSeed}");
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs-305-		return TextCommandResult.Success($"Unable to generate dungeon with mintiles={num}, maxtiles={num}, seed={result}");
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs-306-	}
+--
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs:315:			sapi.Logger.Notification(string.Join("\r\n", dungeonGen.debugLogs));
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs:316:			sapi.Logger.Notification("The tiles contain the following names:");
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs-317-			foreach (DungeonTile tile in dungeon.Tiles)
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs-318-			{
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs:319:				sapi.Logger.Notification(tile.Code + ": " + string.Join(", ", tile.CachedNames));
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs-320-			}
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs-321-		}
+--
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs:347:					sapi.Logger.Warning("Failed to generate dungeon");
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs-348-					return false;
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs-349-				}
+--
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs:377:				sapi.Logger.Warning("Could not find dungeon tile: " + tilePlaceTask.TileCode + " | " + tilePlaceTask.FileName);
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs-378-			}
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs-379-		}
+--
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs:395:			sapi.Logger.Notification("Open set:\r\n" + string.Join("\r\n", dungeonPlaceTask.OpenSet.Select((ConnectorMetaData conn) => conn.Name + ":" + string.Join(",", conn.Targets))));
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs-396-		}
+Vintagestory.ServerMods/ModSystemTiledDungeons.cs-397-		return true;
+--
+Vintagestory.ServerMods/GenDungeons.cs:520:					sapi.Logger.Warning("Failed to find room: " + placeTask.FileName + ", maybe outdated? Will not generate");
+Vintagestory.ServerMods/GenDungeons.cs-521-					continue;
+Vintagestory.ServerMods/GenDungeons.cs-522-				}
+--
+Vintagestory.ServerMods/GenDungeons.cs:579:				sapi.Logger.Warning("Failed to find room: " + tilePlaceTask.FileName + ", maybe outdated? Will not generate");
+Vintagestory.ServerMods/GenDungeons.cs-580-				continue;
+Vintagestory.ServerMods/GenDungeons.cs-581-			}
+--
+Vintagestory.ServerMods/RecipeLoader.cs:68:		api.World.Logger.Event("{0} metal alloys loaded", many.Count);
+Vintagestory.ServerMods/RecipeLoader.cs-69-		api.World.Logger.StoryEvent(Lang.Get("Glimmers in the soil..."));
+Vintagestory.ServerMods/RecipeLoader.cs-70-	}
+--
+Vintagestory.ServerMods/RecipeLoader.cs:85:					api.Logger.Error($"Failed to parse {name} recipe: {assetLocation2}");
+Vintagestory.ServerMods/RecipeLoader.cs-86-				}
+Vintagestory.ServerMods/RecipeLoader.cs-87-				else
+--
+Vintagestory.ServerMods/RecipeLoader.cs:104:						api.Logger.Error($"Failed to parse {name} recipe: {assetLocation2}");
+Vintagestory.ServerMods/RecipeLoader.cs-105-					}
+Vintagestory.ServerMods/RecipeLoader.cs-106-					else
+--
+Vintagestory.ServerMods/RecipeLoader.cs:116:			api.Logger.Event($"{num} {name} recipes loaded from {many.Count} files, failed to resolve {failedResolveCount} recipes");
+Vintagestory.ServerMods/RecipeLoader.cs-117-		}
+Vintagestory.ServerMods/RecipeLoader.cs-118-		else
+--
+Vintagestory.ServerMods/RecipeLoader.cs:120:			api.Logger.Event($"{num} {name} recipes loaded from {many.Count} files");
+Vintagestory.ServerMods/RecipeLoader.cs-121-		}
+Vintagestory.ServerMods/RecipeLoader.cs-122-		RecipeBase.CollectiblePreSearchResultsCache.Clear();
+--
+Vintagestory.ServerMods/TiledDungeon.cs:133:					api.Logger.Error($"Dungeon {Code} has a end with duplicate tile code: {text}. Tile will be skipped.");
+Vintagestory.ServerMods/TiledDungeon.cs-134-				}
+Vintagestory.ServerMods/TiledDungeon.cs-135-			}
+--
+Vintagestory.ServerMods/TiledDungeon.cs:141:			api.Logger.Error("Dungeon " + Code + " has RequiredLandform with missing Code or Type.");
+Vintagestory.ServerMods/TiledDungeon.cs-142-		}
+Vintagestory.ServerMods/TiledDungeon.cs-143-		for (int num = 0; num < Tiles.Count; num++)
+--
+Vintagestory.ServerMods/TiledDungeon.cs:148:				api.Logger.Error($"Dungeon {Code} has a Tile at index: {num} without a code specified. Will skip initialization");
+Vintagestory.ServerMods/TiledDungeon.cs-149-				continue;
+Vintagestory.ServerMods/TiledDungeon.cs-150-			}
+--
+Vintagestory.ServerMods/TiledDungeon.cs:158:						api.Logger.Error($"Dungeon {Code} has a TileGenerator with duplicate tile code: {tile.Code}. Tile will be skipped.");
+Vintagestory.ServerMods/TiledDungeon.cs-159-					}
+Vintagestory.ServerMods/TiledDungeon.cs-160-				}
+--
+Vintagestory.ServerMods/TiledDungeon.cs:164:				api.Logger.Error($"Dungeon {Code} has a TileGenerator with duplicate tile code: {dungeonTile.Code}. Tile will be skipped.");
+Vintagestory.ServerMods/TiledDungeon.cs-165-			}
+Vintagestory.ServerMods/TiledDungeon.cs-166-			totalChance += dungeonTile.Chance;

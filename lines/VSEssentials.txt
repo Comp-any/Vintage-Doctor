@@ -1,0 +1,659 @@
+Vintagestory.GameContent/EntityBlockFalling.cs:134:			api.Logger.Warning("Falling block entity could not properly initialise its drops during chunk loading, as original block is no longer at " + initialPos);
+Vintagestory.GameContent/EntityBlockFalling.cs-135-		}
+Vintagestory.GameContent/EntityBlockFalling.cs-136-		lightHsv = Block.GetLightHsv(World.BlockAccessor, initialPos);
+--
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs:93:			sapi.Logger.Notification("Warning: region size was 0 for Snow Accum system");
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-94-			regionsize = 16;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-95-		}
+--
+Vintagestory.GameContent/AiTaskEatHeldItemConfig.cs:36:			entity.Api.Logger.Warning("Creature '" + entity.Code.ToShortString() + "' has AiTaskUseInventory task but no Diet specified.");
+Vintagestory.GameContent/AiTaskEatHeldItemConfig.cs-37-		}
+Vintagestory.GameContent/AiTaskEatHeldItemConfig.cs-38-	}
+--
+Vintagestory.GameContent/WeatherSystemServer.cs:116:		api.World.Logger.Notification("Reloaded {0} weather patterns, {1} wind patterns and {2} weather events", WeatherConfigs.Length, WindConfigs.Length, WeatherEventConfigs.Length);
+Vintagestory.GameContent/WeatherSystemServer.cs-117-		WeatherPatternAssets weatherPatternAssets = new WeatherPatternAssets
+Vintagestory.GameContent/WeatherSystemServer.cs-118-		{
+--
+Vintagestory.GameContent/LeafBlockDecay.cs:249:			sapi.World.Logger.Error("Failed loading LeafBlockDecay.{0}. Resetting. Exception:", name);
+Vintagestory.GameContent/LeafBlockDecay.cs:250:			sapi.World.Logger.Error(e);
+Vintagestory.GameContent/LeafBlockDecay.cs-251-		}
+Vintagestory.GameContent/LeafBlockDecay.cs-252-		return new HashSet<BlockPos>();
+--
+Vintagestory.GameContent/EntityBehaviorHealth.cs:566:			entity.Api.Logger.Audit($"{entityPlayer.Player.PlayerName} at {entity.Pos.AsBlockPos} got {damage}/{damageBeforeDelegatesApplied} damage {damageSource.Type.ToString().ToLowerInvariant()} {value} by {entityPlayer2.GetName()}");
+Vintagestory.GameContent/EntityBehaviorHealth.cs-567-		}
+Vintagestory.GameContent/EntityBehaviorHealth.cs-568-	}
+--
+Vintagestory.GameContent/AiTaskGotoEntityConversable.cs:32:		world.Logger.Error("This AI task 'AiTaskGotoEntityConversable' can only be created from code.");
+Vintagestory.GameContent/AiTaskGotoEntityConversable.cs-33-		throw new InvalidOperationException("This AI task can only be created from code.");
+Vintagestory.GameContent/AiTaskGotoEntityConversable.cs-34-	}
+--
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs:105:			byEntity.World.Logger.Warning("Thrown entity type code " + ThrownProjectileCode + " does not exist or does not implement IProjectile, will not spawn projectile");
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-106-			return;
+Vintagestory.GameContent/CollectibleBehaviorThrowable.cs-107-		}
+--
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs:49:			logger.Error($"The task ai currently only works on entities inheriting from EntityAgent. Will ignore loading tasks for entity {entity.Code}.");
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs-50-			return;
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs-51-		}
+--
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs:57:			logger.Warning($"Entity {entity.Code} Task AI, invalid aiCreatureType '{value}'. Will default to 'Default'.");
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs-58-		}
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs-59-		PathTraverser = new WaypointsTraverser(entityAgent, result);
+--
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs:76:				logger.Error($"Task does not have 'code' specified, for entity '{entity.Code}', will skip it.");
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs-77-				continue;
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs-78-			}
+--
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs:81:				logger.Error($"Task with code {text} for entity {entity.Code} does not exist, will skip it.");
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs-82-				continue;
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs-83-			}
+--
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs:91:				logger.Error($"Task with code '{text}' for entity '{entity.Code}': failed to instantiate task, possible error in task config json.");
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs-92-				throw;
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs-93-			}
+--
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs:99:			logger.Error($"Task with code {text} for entity {entity.Code}: failed to instantiate task.");
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs-100-		}
+Vintagestory.GameContent/EntityBehaviorTaskAI.cs-101-	}
+--
+Vintagestory.GameContent/BlockEntityTransient.cs:39:					Api.World.Logger.Warning("BETransient @{0} for Block {1}, but there is {2} at this position? Will delete BE", Pos, Block.Code.ToShortString(), block.Code.ToShortString());
+Vintagestory.GameContent/BlockEntityTransient.cs-40-					api.Event.EnqueueMainThreadTask(() =>
+Vintagestory.GameContent/BlockEntityTransient.cs-41-					{
+--
+Vintagestory.GameContent/BlockEntityTransient.cs:48:					Api.World.Logger.Warning("BETransient @{0} for Block {1}, but there is {2} at this position? Will delete BE and attempt to recreate it", Pos, Block.Code.ToShortString(), block.Code.ToShortString());
+Vintagestory.GameContent/BlockEntityTransient.cs-49-					api.Event.EnqueueMainThreadTask(() =>
+Vintagestory.GameContent/BlockEntityTransient.cs-50-					{
+--
+Vintagestory.GameContent/BlockEntityTransient.cs:93:			Api.World.Logger.Error("BETransient @{0}: cannot find block attributes for {1}. Will stop transient timer", Pos, Block.Code.ToShortString());
+Vintagestory.GameContent/BlockEntityTransient.cs-94-			UnregisterGameTickListener(listenerId);
+Vintagestory.GameContent/BlockEntityTransient.cs-95-			return;
+--
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs:92:			api.Logger.Warning("Collectible {0} has quenchable property, but cannot get metal code from metal group code \"{1}\"", collObj.Code, metalGroupCode);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-93-			return;
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-94-		}
+--
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs:98:			api.Logger.Warning("Collectible {0} has quenchable property, but cannot find metal {1} in metal.json world properties file.", collObj.Code, metalCode);
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-99-		}
+Vintagestory.GameContent/CollectibleBehaviorQuenchable.cs-100-	}
+--
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs:360:				capi.Logger.Error("Exception thrown trying to render player held item {0} on {1}", (!right) ? eagent.LeftHandItemSlot?.Itemstack : eagent.RightHandItemSlot?.Itemstack, eagent.GetName());
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-361-				throw;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-362-			}
+--
+Vintagestory.GameContent/ChunkMapLayer.cs:172:			api.World.Logger.Notification("Loading world map cache db...");
+Vintagestory.GameContent/ChunkMapLayer.cs-173-			mapdb = new MapDB(api.World.Logger);
+Vintagestory.GameContent/ChunkMapLayer.cs-174-			string errorMessage = null;
+--
+Vintagestory.GameContent/ChunkMapLayer.cs:226:				api.World.Logger.Notification("Huh. Found air block in rain map at chunk pos {0}/{1}. That seems invalid, will regenerate rain map", num5, num6);
+Vintagestory.GameContent/ChunkMapLayer.cs-227-				rebuildRainmap(num5, num6);
+Vintagestory.GameContent/ChunkMapLayer.cs-228-			}
+--
+Vintagestory.GameContent/ChunkMapLayer.cs:359:					api.Logger.Warning("Failed loading map db section {0}/{1}, a protobuf exception was thrown. Will ignore.", fastVec2i.X, fastVec2i.Y);
+Vintagestory.GameContent/ChunkMapLayer.cs-360-				}
+Vintagestory.GameContent/ChunkMapLayer.cs-361-				catch (OverflowException)
+--
+Vintagestory.GameContent/ChunkMapLayer.cs:363:					api.Logger.Warning("Failed loading map db section {0}/{1}, a overflow exception was thrown. Will ignore.", fastVec2i.X, fastVec2i.Y);
+Vintagestory.GameContent/ChunkMapLayer.cs-364-				}
+Vintagestory.GameContent/ChunkMapLayer.cs-365-				continue;
+--
+Vintagestory.GameContent/AiTaskMeleeAttackR.cs:31:			entity.Api.Logger.Error(message);
+Vintagestory.GameContent/AiTaskMeleeAttackR.cs-32-			throw new ArgumentException(message);
+Vintagestory.GameContent/AiTaskMeleeAttackR.cs-33-		}
+--
+Vintagestory.GameContent/ClothSystem.cs:536:			api.Logger.Error($"ClothSystem: {ClothId} got invalid Points2d update index for {msg.PointX}/{Points2d.Count}");
+Vintagestory.GameContent/ClothSystem.cs-537-		}
+Vintagestory.GameContent/ClothSystem.cs-538-		else if (msg.PointY >= Points2d[msg.PointX].Points.Count)
+--
+Vintagestory.GameContent/ClothSystem.cs:540:			api.Logger.Error($"ClothSystem: {ClothId} got invalid Points2d[{msg.PointX}] update index for {msg.PointY}/{Points2d[msg.PointX].Points.Count}");
+Vintagestory.GameContent/ClothSystem.cs-541-		}
+Vintagestory.GameContent/ClothSystem.cs-542-		else
+--
+Vintagestory.GameContent/AiTaskBaseTargetableConfig.cs:146:			entity.Api.Logger.Error($"Invalid 'targetLightLevels' value (array length: {TargetLightLevels.Length}, should be 4) in AI task '{Code}' for entity '{entity.Code}'");
+Vintagestory.GameContent/AiTaskBaseTargetableConfig.cs-147-			throw new ArgumentException($"Invalid 'targetLightLevels' value (array length: {TargetLightLevels.Length}, should be 4) in AI task '{Code}' for entity '{entity.Code}'");
+Vintagestory.GameContent/AiTaskBaseTargetableConfig.cs-148-		}
+--
+Vintagestory.GameContent/AiTaskBaseTargetableConfig.cs:151:			entity.Api.Logger.Error($"Invalid 'targetLightLevels' value: [{TargetLightLevels[0]},{TargetLightLevels[1]},{TargetLightLevels[2]},{TargetLightLevels[3]}], in AI task '{Code}' for entity '{entity.Code}'");
+Vintagestory.GameContent/AiTaskBaseTargetableConfig.cs-152-			throw new ArgumentException($"Invalid 'targetLightLevels' value: [{TargetLightLevels[0]},{TargetLightLevels[1]},{TargetLightLevels[2]},{TargetLightLevels[3]}], in AI task '{Code}' for entity '{entity.Code}'");
+Vintagestory.GameContent/AiTaskBaseTargetableConfig.cs-153-		}
+--
+Vintagestory.GameContent/EntityShapeRenderer.cs:293:					capi.World.Logger.Fatal("Failed tesselating entity {0} with id {1}. Entity will probably be invisible!.", entity.Code, entity.EntityId);
+Vintagestory.GameContent/EntityShapeRenderer.cs:294:					capi.World.Logger.Fatal(e);
+Vintagestory.GameContent/EntityShapeRenderer.cs-295-					return;
+Vintagestory.GameContent/EntityShapeRenderer.cs-296-				}
+--
+Vintagestory.GameContent/EntityBehaviorContainer.cs:235:				api.World.Logger.Warning("Entity attachable shape {0} defined in {1} {2} not found or errored, was supposed to be at {3}. Shape will be invisible.", compositeShape.Base, stack.Class, stack.Collectible.Code, assetLocation);
+Vintagestory.GameContent/EntityBehaviorContainer.cs-236-				return entityShape;
+Vintagestory.GameContent/EntityBehaviorContainer.cs-237-			}
+--
+Vintagestory.GameContent/EntityBehaviorContainer.cs:261:					api.World.Logger.Warning("Entity attachable shape {0} overlay {4} defined in {1} {2} not found or errored, was supposed to be at {3}. Shape will be invisible.", compositeShape.Base, stack.Class, stack.Collectible.Code, assetLocation, compositeShape2.Base);
+Vintagestory.GameContent/EntityBehaviorContainer.cs-262-					continue;
+Vintagestory.GameContent/EntityBehaviorContainer.cs-263-				}
+--
+Vintagestory.GameContent/GuiDialogAddWayPoint.cs:128:				logger.Error($"[GuiDialogAddWayPoint] Error while loading saved file names from file '{"waypoints-names.json"}':\n{value}");
+Vintagestory.GameContent/GuiDialogAddWayPoint.cs-129-			}
+Vintagestory.GameContent/GuiDialogAddWayPoint.cs-130-			if (dictionary == null)
+--
+Vintagestory.GameContent/GuiDialogAddWayPoint.cs:132:				logger.Error("[GuiDialogAddWayPoint] Error while loading saved file names from file 'waypoints-names.json'");
+Vintagestory.GameContent/GuiDialogAddWayPoint.cs-133-			}
+Vintagestory.GameContent/GuiDialogAddWayPoint.cs-134-			else
+--
+Vintagestory.GameContent/GuiDialogAddWayPoint.cs:146:			logger.Error("[GuiDialogAddWayPoint] Error while storing saved file names to file 'waypoints-names.json': ");
+Vintagestory.GameContent/GuiDialogAddWayPoint.cs-147-			return;
+Vintagestory.GameContent/GuiDialogAddWayPoint.cs-148-		}
+--
+Vintagestory.GameContent/GuiDialogAddWayPoint.cs:317:				capi.Logger.Error($"[GuiDialogAddWayPoint] Error while setting tooltip text for color picker: {value}");
+Vintagestory.GameContent/GuiDialogAddWayPoint.cs-318-			}
+Vintagestory.GameContent/GuiDialogAddWayPoint.cs-319-			if (guiElementColorListPicker != null)
+--
+Vintagestory.GameContent/AiTaskSeekBlockAndLayR.cs:192:				api.Logger.Warning(string.Concat("No egg type specified for entity ", entity.Code, ", falling back to ", text));
+Vintagestory.GameContent/AiTaskSeekBlockAndLayR.cs-193-			}
+Vintagestory.GameContent/AiTaskSeekBlockAndLayR.cs-194-			itemStack = new ItemStack(api.World.GetItem(text));
+--
+Vintagestory.GameContent/AiTaskSeekBlockAndLayR.cs:201:				api.Logger.Warning(string.Concat(new string[6]
+Vintagestory.GameContent/AiTaskSeekBlockAndLayR.cs-202-				{
+Vintagestory.GameContent/AiTaskSeekBlockAndLayR.cs-203-					"Failed to resolve egg ",
+--
+Vintagestory.GameContent/BlockBehaviorTransformBreak.cs:28:			api.Logger.Error("Block {0}, required property transformIntoBlock does not exist", block.Code);
+Vintagestory.GameContent/BlockBehaviorTransformBreak.cs-29-			return;
+Vintagestory.GameContent/BlockBehaviorTransformBreak.cs-30-		}
+--
+Vintagestory.GameContent/BlockBehaviorTransformBreak.cs:35:			api.Logger.Error("Block {0}, transformIntoBlock code '{1}' - no such block exists. Block will not transform upon breakage.", block.Code, assetLocation);
+Vintagestory.GameContent/BlockBehaviorTransformBreak.cs-36-		}
+Vintagestory.GameContent/BlockBehaviorTransformBreak.cs-37-		else
+--
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs:113:			entity.Api.Logger.Warning("Creature '" + entity.Code.ToShortString() + "' has SeekFoodAndEat task but no Diet specified.");
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-114-		}
+Vintagestory.GameContent/AiTaskSeekFoodAndEatConfig.cs-115-		if (EatSound != null)
+--
+Vintagestory.GameContent/WeatherSystemConfig.cs:28:				world.Logger.Error("config/weather.json: No such block found: '{0}', will ignore.", assetLocation);
+Vintagestory.GameContent/WeatherSystemConfig.cs-29-			}
+Vintagestory.GameContent/WeatherSystemConfig.cs-30-			else
+--
+Vintagestory.GameContent/EntityBehaviorGrow.cs:96:				base.entity.World.Logger.Error("Misconfigured entity. Entity with code '{0}' is configured (via Grow behavior) to grow into '{1}', but no such entity type was registered.", base.entity.Code, assetLocation);
+Vintagestory.GameContent/EntityBehaviorGrow.cs-97-				return;
+Vintagestory.GameContent/EntityBehaviorGrow.cs-98-			}
+--
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs:68:					entity.World.Logger.Warning($"AiTaskBellAlarm specified '{assetLocation}' in 'EntitiesToSpawn', but no such entity type found, will ignore.");
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-69-				}
+Vintagestory.GameContent/AiTaskBellAlarmConfig.cs-70-				else
+--
+Vintagestory.GameContent/EntityBehaviorSelectionBoxes.cs:66:			capi.World.Logger.Warning("EntityBehaviorSelectionBoxes, missing selectionBoxes property. Will ignore.");
+Vintagestory.GameContent/EntityBehaviorSelectionBoxes.cs-67-		}
+Vintagestory.GameContent/EntityBehaviorSelectionBoxes.cs-68-	}
+--
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs:72:			api.Logger.Warning("Creature " + entity.Code.ToShortString() + " has SeekFoodAndEat task but no Diet specified");
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-73-		}
+Vintagestory.GameContent/AiTaskSeekFoodAndEat.cs-74-		if (taskConfig["eatAnimation"].Exists)
+--
+Vintagestory.GameContent/AiTaskLookAtEntityConversable.cs:22:		world.Logger.Error("This AI task 'AiTaskLookAtEntityConversable' can only be created from code.");
+Vintagestory.GameContent/AiTaskLookAtEntityConversable.cs-23-		throw new InvalidOperationException("This AI task can only be created from code.");
+Vintagestory.GameContent/AiTaskLookAtEntityConversable.cs-24-	}
+--
+Vintagestory.GameContent/EntityBehaviorFloatUpWhenStuck.cs:58:				entity.World.Logger.Warning(string.Concat(new string[5]
+Vintagestory.GameContent/EntityBehaviorFloatUpWhenStuck.cs-59-				{
+Vintagestory.GameContent/EntityBehaviorFloatUpWhenStuck.cs-60-					"Entity ",
+--
+Vintagestory.GameContent/AiTaskSeekBlockAndLay.cs:191:				api.Logger.Warning(string.Concat("No egg type specified for entity ", entity.Code, ", falling back to ", text));
+Vintagestory.GameContent/AiTaskSeekBlockAndLay.cs-192-			}
+Vintagestory.GameContent/AiTaskSeekBlockAndLay.cs-193-			itemStack = new ItemStack(api.World.GetItem(text));
+--
+Vintagestory.GameContent/AiTaskSeekBlockAndLay.cs:200:				api.Logger.Warning(string.Concat(new string[6]
+Vintagestory.GameContent/AiTaskSeekBlockAndLay.cs-201-				{
+Vintagestory.GameContent/AiTaskSeekBlockAndLay.cs-202-					"Failed to resolve egg ",
+--
+Vintagestory.GameContent/WeatherSystemClient.cs:109:		capi.Logger.Notification("Initialised WeatherSystemClient. simLightning is " + ((simLightning == null) ? "null." : "loaded."));
+Vintagestory.GameContent/WeatherSystemClient.cs-110-	}
+Vintagestory.GameContent/WeatherSystemClient.cs-111-
+--
+Vintagestory.GameContent/WeatherSystemClient.cs:141:				api.Logger.Error("simLightning was null! Please report this as a bug");
+Vintagestory.GameContent/WeatherSystemClient.cs-142-			}
+Vintagestory.GameContent/WeatherSystemClient.cs:143:			api.Logger.Error(e);
+Vintagestory.GameContent/WeatherSystemClient.cs-144-		}
+Vintagestory.GameContent/WeatherSystemClient.cs-145-		if (stage != EnumRenderStage.Before)
+--
+Vintagestory.GameContent/WeatherSystemClient.cs:240:			api.Logger.Warning("weatherSim for region {0}/{1} is null. No idea what to do here", msg.RegionX, msg.RegionZ);
+Vintagestory.GameContent/WeatherSystemClient.cs-241-			return;
+Vintagestory.GameContent/WeatherSystemClient.cs-242-		}
+--
+Vintagestory.GameContent/AttachedContainerWorkspace.cs:88:			entity.World.Logger.Audit("{0} opened held bag inventory ({3}) on entity {1}/{2}", player?.PlayerName, entity.EntityId, entity.GetName(), wrapperInv.InventoryID);
+Vintagestory.GameContent/AttachedContainerWorkspace.cs-89-		}
+Vintagestory.GameContent/AttachedContainerWorkspace.cs-90-	}
+--
+Vintagestory.GameContent/AttachedContainerWorkspace.cs:103:			entity.World.Logger.Audit("{0} closed held bag inventory {3} on entity {1}/{2}", player?.PlayerName, entity.EntityId, entity.GetName(), wrapperInv.InventoryID);
+Vintagestory.GameContent/AttachedContainerWorkspace.cs-104-		}
+Vintagestory.GameContent/AttachedContainerWorkspace.cs-105-	}
+--
+Vintagestory.GameContent/AttachedContainerWorkspace.cs:175:				entity.World.Logger.Audit("{0} closed held bag inventory {3} on entity {1}/{2}", player?.PlayerName, entity.EntityId, entity.GetName(), wrapperInv.InventoryID);
+Vintagestory.GameContent/AttachedContainerWorkspace.cs-176-			}
+Vintagestory.GameContent/AttachedContainerWorkspace.cs-177-		}
+--
+Vintagestory.GameContent/BlockEntityAnimationUtil.cs:51:				api.World.Logger.Error("Shape for block {0} not found or errored, was supposed to be at {1}. Block animations not loaded!", be.Block.Code, assetLocation);
+Vintagestory.GameContent/BlockEntityAnimationUtil.cs-52-				resultingShape = shape;
+Vintagestory.GameContent/BlockEntityAnimationUtil.cs-53-				return new MeshData();
+--
+Vintagestory.GameContent/WaypointMapLayer.cs:483:				sapi.World.Logger.Notification("Successfully loaded " + Waypoints.Count + " waypoints");
+Vintagestory.GameContent/WaypointMapLayer.cs-484-			}
+Vintagestory.GameContent/WaypointMapLayer.cs-485-			else
+--
+Vintagestory.GameContent/WaypointMapLayer.cs:498:					sapi.World.Logger.Error("Waypoint with no information loaded, will remove");
+Vintagestory.GameContent/WaypointMapLayer.cs-499-					Waypoints.RemoveAt(i);
+Vintagestory.GameContent/WaypointMapLayer.cs-500-					i--;
+--
+Vintagestory.GameContent/WaypointMapLayer.cs:510:			sapi.World.Logger.Error("Failed deserializing player map markers. Won't load them, sorry! Exception thrown:");
+Vintagestory.GameContent/WaypointMapLayer.cs:511:			sapi.World.Logger.Error(e);
+Vintagestory.GameContent/WaypointMapLayer.cs-512-		}
+Vintagestory.GameContent/WaypointMapLayer.cs-513-		foreach (Waypoint waypoint2 in Waypoints)
+--
+Vintagestory.ServerMods.NoObf/EntityType.cs:235:			api.Server.Logger.Error("Exception thrown while trying to resolve entity type {0}, variant {1}. Will ignore most of the attributes. Exception thrown:", Code, fullcode);
+Vintagestory.ServerMods.NoObf/EntityType.cs:236:			api.Server.Logger.Error(e);
+Vintagestory.ServerMods.NoObf/EntityType.cs-237-		}
+Vintagestory.ServerMods.NoObf/EntityType.cs-238-		return entityType;
+--
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:79:					coreServerAPI.World.Logger.Error("Item type {0} could not be loaded. Will ignore. Exception thrown:", item.Key);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:80:					coreServerAPI.World.Logger.Error(e);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-81-				}
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-82-			}
+--
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:99:					coreServerAPI.World.Logger.Error("Entity type {0} could not be loaded. Will ignore. Exception thrown:", item2.Key);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:100:					coreServerAPI.World.Logger.Error(e2);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-101-				}
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-102-			}
+--
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:117:					coreServerAPI.World.Logger.Error("Block type {0} could not be loaded. Will ignore. Exception thrown:", item3.Key);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:118:					coreServerAPI.World.Logger.Error(e3);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-119-				}
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-120-			}
+--
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:163:				api.Server.LogError("Error in worldproperties {0}, code is null, so I won't load it", worldProperty.Key);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-164-				continue;
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-165-			}
+--
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:171:					api.Server.LogError("Error in worldproperties {0}, variant {1}, code is null, so I won't load it", worldProperty.Key, i);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-172-					worldPropertiesVariants[worldProperty.Value.Code] = worldPropertiesVariants[worldProperty.Value.Code].RemoveAt(i);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-173-				}
+--
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:209:					api.Server.Logger.Error("Failed registering item {0}:", item.Code);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:210:					api.Server.Logger.Error(e);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-211-				}
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-212-			}
+--
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:229:					api.Server.Logger.Error("Failed registering block {0}", block.Code);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:230:					api.Server.Logger.Error(e);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-231-				}
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-232-			}
+--
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:246:						api.Logger.Notification($"Unknown registry '{text2}' to register preloaded tags for (domain: '{assetLocation2.Domain}').");
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-247-						continue;
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-248-					}
+--
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:271:					api.Logger.Notification($"Preloaded {array2.Length} tags for registry '{text2}' from domain '{assetLocation2.Domain}'");
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-272-				}
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-273-			}
+--
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:369:				api.Server.Logger.Error("Exception thrown while trying to gather all variants of the block/item/entity type with code {0}. May lead to the whole type being ignored. Exception:", baseType.Code);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:370:				api.Server.Logger.Error(e);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-371-				return;
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-372-			}
+--
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:518:			api.Server.LogError("Error in itemtype {0}, a variantgroup using a state list must have a code. Ignoring.", filename);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-519-			return;
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-520-		}
+--
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:593:			api.Server.LogError("Error in item or block {0}, defined a variantgroup with loadFromPropertiesCombine (first element: {1}), but did not explicitly declare a code for this variant group, hence I do not know which code to use. Ignoring.", location, propList[0]);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-594-			return;
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-595-		}
+--
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs:601:				api.Server.LogError("Error in item or block {0}, worldproperty {1} does not exist (or is empty). Ignoring.", location, variantGroup.LoadFromProperties);
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-602-				break;
+Vintagestory.ServerMods.NoObf/ModRegistryObjectTypeLoader.cs-603-			}
+--
+Vintagestory.ServerMods.NoObf/BlockType.cs:279:			api.Server.Logger.Error("Block with code {0} has defined a block class {1}, no such class registered. Will ignore.", Code, Class);
+Vintagestory.ServerMods.NoObf/BlockType.cs-280-			block = new Block();
+Vintagestory.ServerMods.NoObf/BlockType.cs-281-		}
+--
+Vintagestory.ServerMods.NoObf/BlockType.cs:294:				api.Server.Logger.Error("Block with code {0} has defined a block entity class {1}, no such class registered. Will ignore.", Code, EntityClass);
+Vintagestory.ServerMods.NoObf/BlockType.cs-295-			}
+Vintagestory.ServerMods.NoObf/BlockType.cs-296-		}
+--
+Vintagestory.ServerMods.NoObf/BlockType.cs:541:					logger.Warning(Lang.Get("Block or Collectible behavior {0} for block {1} not found", collectibleBehaviorType.name, block.Code));
+Vintagestory.ServerMods.NoObf/BlockType.cs-542-					continue;
+Vintagestory.ServerMods.NoObf/BlockType.cs-543-				}
+--
+Vintagestory.ServerMods.NoObf/BlockType.cs:554:					logger.Error("Failed calling Initialize() on collectible or block behavior {0} for block {1}, using properties {2}. Will continue anyway. Exception", collectibleBehaviorType.name, block.Code, collectibleBehaviorType.properties.ToString());
+Vintagestory.ServerMods.NoObf/BlockType.cs:555:					logger.Error(e);
+Vintagestory.ServerMods.NoObf/BlockType.cs-556-				}
+Vintagestory.ServerMods.NoObf/BlockType.cs-557-				list2.Add(collectibleBehavior);
+--
+Vintagestory.ServerMods.NoObf/BlockType.cs:640:			logger.Error("Block {0} HeldRightReadyAnimation and HeldRightTpIdleAnimation is set to the same animation {1}. This invalid and breaks stuff. Will set HeldRightReadyAnimation to null", Code, HeldRightTpIdleAnimation);
+Vintagestory.ServerMods.NoObf/BlockType.cs-641-			HeldRightReadyAnimation = null;
+Vintagestory.ServerMods.NoObf/BlockType.cs-642-		}
+--
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs:74:			api.Server.LogWarning("Tree gen tree " + treeName + ": No block found with the blockcode " + logBlockCode);
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs-75-			num = 0;
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs-76-		}
+--
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs:83:				api.Server.LogWarning("Tree gen tree " + treeName + ": No block found with the blockcode " + otherLogBlockCode);
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs-84-				num2 = 0;
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs-85-			}
+--
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs:91:			api.Server.LogWarning("Tree gen tree " + treeName + ": No block found with the blockcode " + leavesBlockCode);
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs-92-			num3 = 0;
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs-93-		}
+--
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs:98:			api.Server.LogWarning("Tree gen tree " + treeName + ": No block found with the blockcode " + leavesBranchyBlockCode);
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs-99-			num4 = 0;
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs-100-		}
+--
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs:107:				api.Server.LogWarning("Tree gen tree " + treeName + ": No block found with the blockcode " + vinesBlockCode);
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs-108-			}
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs-109-			else
+--
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs:119:				api.Server.LogWarning("Tree gen tree " + treeName + ": No decor block found with the blockcode " + mossDecorCode);
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs-120-			}
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs-121-		}
+--
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs:127:				api.Server.LogWarning("Tree gen tree " + treeName + ": No block found with the blockcode " + vinesEndBlockCode);
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs-128-			}
+Vintagestory.ServerMods.NoObf/TreeGenBlocks.cs-129-			else
+--
+Vintagestory.ServerMods.NoObf/RegistryObjectType.cs:182:				api.Logger.Error(Lang.Get("File {0} wants to inherit from {1}, but this is not valid json. Exception: {2}.", parentFileNameForLogging, assetLocation, ex));
+Vintagestory.ServerMods.NoObf/RegistryObjectType.cs-183-				return;
+Vintagestory.ServerMods.NoObf/RegistryObjectType.cs-184-			}
+--
+Vintagestory.ServerMods.NoObf/RegistryObjectType.cs:186:		api.Logger.Error(Lang.Get("File {0} wants to inherit from {1}, but this file does not exist. Will ignore.", parentFileNameForLogging, assetLocation));
+Vintagestory.ServerMods.NoObf/RegistryObjectType.cs-187-	}
+Vintagestory.ServerMods.NoObf/RegistryObjectType.cs-188-
+--
+Vintagestory.ServerMods.NoObf/RegistryObjectType.cs:210:			api.Server.Logger.Error("Exception thrown while trying to resolve *byType properties of type {0}, variant {1}. Will ignore most of the attributes. Exception thrown:", Code, fullcode);
+Vintagestory.ServerMods.NoObf/RegistryObjectType.cs:211:			api.Server.Logger.Error(e);
+Vintagestory.ServerMods.NoObf/RegistryObjectType.cs-212-		}
+Vintagestory.ServerMods.NoObf/RegistryObjectType.cs-213-		try
+--
+Vintagestory.ServerMods.NoObf/RegistryObjectType.cs:219:			api.Server.Logger.Error("Exception thrown while trying to parse json data of the type with code {0}, variant {1}. Will ignore most of the attributes. Exception:", Code, fullcode);
+Vintagestory.ServerMods.NoObf/RegistryObjectType.cs:220:			api.Server.Logger.Error(e2);
+Vintagestory.ServerMods.NoObf/RegistryObjectType.cs-221-		}
+Vintagestory.ServerMods.NoObf/RegistryObjectType.cs-222-		val.Code = fullcode;
+--
+Vintagestory.ServerMods.NoObf/TreeGenConfig.cs:50:					logger.Warning(string.Concat(new string[5]
+Vintagestory.ServerMods.NoObf/TreeGenConfig.cs-51-					{
+Vintagestory.ServerMods.NoObf/TreeGenConfig.cs-52-						"Inheritance value out of bounds in trunk element ",
+--
+Vintagestory.ServerMods.NoObf/TreeGenConfig.cs:72:					logger.Warning(string.Concat(new string[5]
+Vintagestory.ServerMods.NoObf/TreeGenConfig.cs-73-					{
+Vintagestory.ServerMods.NoObf/TreeGenConfig.cs-74-						"Inheritance value out of bounds in branch element ",
+--
+Vintagestory.ServerMods.NoObf/BlockPatch.cs:160:				api.World.Logger.Warning("Block patch Nr. {0}: Unable to resolve block with code {1}. Will ignore.", i, assetLocation);
+Vintagestory.ServerMods.NoObf/BlockPatch.cs-161-			}
+Vintagestory.ServerMods.NoObf/BlockPatch.cs-162-			else
+--
+Vintagestory.ServerMods.NoObf/BlockPatch.cs:164:				api.World.Logger.Warning("Block patch Nr. {0}: Unable to resolve block with code {1}. Will ignore.", i, assetLocation);
+Vintagestory.ServerMods.NoObf/BlockPatch.cs-165-			}
+Vintagestory.ServerMods.NoObf/BlockPatch.cs-166-		}
+--
+Vintagestory.ServerMods.NoObf/TreeGenTree.cs:35:			api.Server.LogWarning("Tree gen tree: No block found with the blockcode " + logBlockCode);
+Vintagestory.ServerMods.NoObf/TreeGenTree.cs-36-			num = 0;
+Vintagestory.ServerMods.NoObf/TreeGenTree.cs-37-		}
+--
+Vintagestory.ServerMods.NoObf/TreeGenTree.cs:42:			api.Server.LogWarning("Tree gen tree: No block found with the blockcode " + leavesBlockCode);
+Vintagestory.ServerMods.NoObf/TreeGenTree.cs-43-			num2 = 0;
+Vintagestory.ServerMods.NoObf/TreeGenTree.cs-44-		}
+--
+Vintagestory.ServerMods.NoObf/TreeGenTree.cs:49:			api.Server.LogWarning("Tree gen tree: No block found with the blockcode " + leavesBranchyBlockCode);
+Vintagestory.ServerMods.NoObf/TreeGenTree.cs-50-			num3 = 0;
+Vintagestory.ServerMods.NoObf/TreeGenTree.cs-51-		}
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:70:				api.Logger.Error("Failed loading patches file {0}:", item5.Location);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:71:				api.Logger.Error(e);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-72-			}
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-73-			for (int num3 = 0; array != null && num3 < array.Length; num3++)
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:163:				api.World.Logger.Error("Failed to serialize JSON file {0}:", item6);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:164:				api.World.Logger.Error(e2);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-165-				errorCount++;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-166-			}
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:203:		api.Logger.Notification(stringBuilder.ToString());
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-204-		api.Logger.VerboseDebug("Patchloader finished");
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-205-	}
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:227:				api.World.Logger.Error("Patch {0} (target: {2}) in {1} failed probably because the syntax of the value is broken:", index, source, fileLoc);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:228:				api.World.Logger.Error(e);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-229-				return;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-230-			}
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:252:			api.World.Logger.Error("Patch {0} (target: {4}) in {1} failed because supplied path {2} is invalid: {3}", index, source, patch.Path, ex.Message, fileLoc);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-253-			errorCount++;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-254-		}
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:257:			api.World.Logger.Error("Patch {0} (target: {2}) in {1} failed:", index, source, fileLoc);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:258:			api.World.Logger.Error(e2);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-259-			errorCount++;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-260-		}
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:267:			api.World.Logger.Error("Patch {0} in {1}: File {2} not found. Wrong asset category", index, source, loc);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-268-			return;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-269-		}
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:277:			api.World.Logger.Error("Patch {0} in {1}: File {2} not found", index, source, loc);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-278-		}
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-279-	}
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:288:				api.World.Logger.Error("Patch {0} in {1} failed: Add operation requires Value", index, source);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-289-				errorCount++;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-290-				return null;
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:300:				api.World.Logger.Error("Patch {0} in {1} failed: AddEach operation requires Value", index, source);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-301-				errorCount++;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-302-				return null;
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:317:				api.World.Logger.Error("Patch {0} in {1} failed: Replace operation requires Value", index, source);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-318-				errorCount++;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-319-				return null;
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:341:				api.World.Logger.Error("Patch {0} in {1} failed: AddMerge operation requires Value", index, source);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-342-				errorCount++;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-343-				return null;
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:363:			api.World.Logger.Error("Patch {0} in {1} failed because it is missing the target file property", patchIndex, patchSourcefile);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-364-			return;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-365-		}
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:386:				api.World.Logger.Error("Patch {0} in {1}: File {2} not found. Wrong asset category", patchIndex, patchSourcefile, assetLocation);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-387-			}
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-388-			else
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:397:					api.World.Logger.Error("Patch {0} in {1}: File {2} not found", patchIndex, patchSourcefile, assetLocation);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-398-				}
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-399-			}
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:409:				api.World.Logger.Error("Patch {0} in {1} failed probably because it is an add operation and the value property is not set or misspelled", patchIndex, patchSourcefile);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-410-				errorCount++;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-411-				return;
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:422:				api.World.Logger.Error("Patch {0} in {1} failed probably because it is an add each operation and the value property is not set or misspelled", patchIndex, patchSourcefile);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-423-				errorCount++;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-424-				return;
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:441:				api.World.Logger.Error("Patch {0} in {1} failed probably because it is a replace operation and the value property is not set or misspelled", patchIndex, patchSourcefile);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-442-				errorCount++;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-443-				return;
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:481:			api.World.Logger.Error("Patch {0} (target: {2}) in {1} failed probably because the syntax of the value is broken:", patchIndex, patchSourcefile, assetLocation);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:482:			api.World.Logger.Error(e);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-483-			errorCount++;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-484-			return;
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:492:			api.World.Logger.Error("Patch {0} (target: {4}) in {1} failed because supplied path {2} is invalid: {3}", patchIndex, patchSourcefile, jsonPatch.Path, ex.Message, assetLocation);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-493-			errorCount++;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-494-			return;
+--
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:498:			api.World.Logger.Error("Patch {0} (target: {2}) in {1} failed, following Exception was thrown:", patchIndex, patchSourcefile, assetLocation);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs:499:			api.World.Logger.Error(e2);
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-500-			errorCount++;
+Vintagestory.ServerMods.NoObf/ModJsonPatchLoader.cs-501-			return;
+--
+Vintagestory.ServerMods.NoObf/ItemType.cs:63:					logger.Error("Failed calling Initialize() on collectible behavior {0} for item {1}, using properties {2}. Will continue anyway.", collectibleBehaviorType.name, item.Code, collectibleBehaviorType.properties.ToString());
+Vintagestory.ServerMods.NoObf/ItemType.cs:64:					logger.Error(e);
+Vintagestory.ServerMods.NoObf/ItemType.cs-65-				}
+Vintagestory.ServerMods.NoObf/ItemType.cs-66-				list.Add(collectibleBehavior);
+--
+Vintagestory.ServerMods.NoObf/ItemType.cs:70:				logger.Warning(Lang.Get("Collectible behavior {0} for item {1} not found", collectibleBehaviorType.name, item.Code));
+Vintagestory.ServerMods.NoObf/ItemType.cs-71-			}
+Vintagestory.ServerMods.NoObf/ItemType.cs-72-		}
+--
+Vintagestory.ServerMods.NoObf/ItemType.cs:81:			api.Server.Logger.Error("Item with code {0} has defined an item class {1}, but no such class registered. Will ignore.", Code, Class);
+Vintagestory.ServerMods.NoObf/ItemType.cs-82-			item = new Item();
+Vintagestory.ServerMods.NoObf/ItemType.cs-83-		}
+--
+Vintagestory.Essentials/AStar.cs:62:			api.Logger.Warning("AStar:FindPath() was called with a entity box larger than 100 ({0}). Algo not designed for such sizes, likely coding error. Will ignore.", entityCollBox);
+Vintagestory.Essentials/AStar.cs-63-			return null;
+Vintagestory.Essentials/AStar.cs-64-		}
+--
+Vintagestory.Essentials/PathfindingAsync.cs:92:				api.World.Logger.Error("Exception thrown during pathfinding. Will ignore. Exception: {0}", ex.ToString());
+Vintagestory.Essentials/PathfindingAsync.cs-93-			}
+Vintagestory.Essentials/PathfindingAsync.cs-94-			pathfinderTask.Finished = true;
+--
+Vintagestory.API.Common/AiTaskBaseR.cs:92:			entity.Api.Logger.Error($"Invalid 'temperatureRange' value in AI task '{Config.Code}' for entity '{entity.Code}'");
+Vintagestory.API.Common/AiTaskBaseR.cs-93-			throw new ArgumentException($"Invalid 'temperatureRange' value in AI task '{Config.Code}' for entity '{entity.Code}'");
+Vintagestory.API.Common/AiTaskBaseR.cs-94-		}
+--
+Vintagestory.API.Common/AiTaskBaseR.cs:251:				entity.Api.Logger.Error(text);
+Vintagestory.API.Common/AiTaskBaseR.cs-252-				throw new ArgumentNullException(text);
+Vintagestory.API.Common/AiTaskBaseR.cs-253-			}
+--
+Vintagestory.API.Common/AiTaskBaseR.cs:258:			entity.Api.Logger.Error($"Failed to parse task config '{value3} ({typeof(TConfig)})' for entity '{entity.Code}'. Exception:\n{value2}\n");
+Vintagestory.API.Common/AiTaskBaseR.cs-259-			throw;
+Vintagestory.API.Common/AiTaskBaseR.cs-260-		}
+--
+Vintagestory.API.Common/AiTaskBaseR.cs:268:			entity.Api.Logger.Error($"Failed initiate config for task '{value5} ({typeof(TConfig)})' for entity '{entity.Code}'. Exception:\n{value4}\n");
+Vintagestory.API.Common/AiTaskBaseR.cs-269-			throw;
+Vintagestory.API.Common/AiTaskBaseR.cs-270-		}
+--
+Vintagestory.API.Common/AiTaskBaseR.cs:274:			entity.Api.Logger.Error(message);
+Vintagestory.API.Common/AiTaskBaseR.cs-275-			throw new InvalidOperationException(message);
+Vintagestory.API.Common/AiTaskBaseR.cs-276-		}
+--
+Vintagestory.API.Common/RockStratum.cs:30:			worldForResolve.Logger.Warning("Rock stratum with block code {0} - no such block was loaded. Will generate air instead!", BlockCode);
+Vintagestory.API.Common/RockStratum.cs-31-		}
+Vintagestory.API.Common/RockStratum.cs-32-		else
+--
+Vintagestory.ServerMods/WgenTreeSupplier.cs:91:					api.World.Logger.Error("treengenproperties.json references tree generator {0}, but no such generator exists!", distance.Key.Generator);
+Vintagestory.ServerMods/WgenTreeSupplier.cs-92-					return null;
+Vintagestory.ServerMods/WgenTreeSupplier.cs-93-				}
+--
+Vintagestory.ServerMods/WorldGenStructureBase.cs:218:			api.World.Logger.Warning("Could not load schematic {0}", asset.Location);
+Vintagestory.ServerMods/WorldGenStructureBase.cs-219-			if (structureConfig != null)
+Vintagestory.ServerMods/WorldGenStructureBase.cs-220-			{
+--
+Vintagestory.ServerMods/WorldGenStructureBase.cs:476:					api.World.Logger.Warning("Could not load {0}: {1}", Schematics[i], text);
+Vintagestory.ServerMods/WorldGenStructureBase.cs-477-				}
+Vintagestory.ServerMods/WorldGenStructureBase.cs-478-				else
+--
+Vintagestory.ServerMods/WorldGenStructureBase.cs:519:			logger.Warning($"Unable to decode block entity data in schematic: {schematic.FromFile}");
+Vintagestory.ServerMods/WorldGenStructureBase.cs-520-		}
+Vintagestory.ServerMods/WorldGenStructureBase.cs-521-		return null;
+--
+Vintagestory.ServerMods/WorldGenStructuresConfig.cs:35:				api.Logger.Error("The following exception occurred while initialising structure for worldgen: " + Structures[i].Code);
+Vintagestory.ServerMods/WorldGenStructuresConfig.cs:36:				api.Logger.Error(e);
+Vintagestory.ServerMods/WorldGenStructuresConfig.cs-37-			}
+Vintagestory.ServerMods/WorldGenStructuresConfig.cs-38-		}
+--
+Vintagestory.ServerMods/WgenCommands.cs:414:						api.Logger.Notification("{0} uses map '{1}' for worldgen and runtime spawn", entityType.Code, text2);
+Vintagestory.ServerMods/WgenCommands.cs-415-					}
+Vintagestory.ServerMods/WgenCommands.cs-416-					else
+--
+Vintagestory.ServerMods/WgenCommands.cs:418:						api.Logger.Notification("{0} uses map '{1}' for worldgen, map '{2}' for runtime spawn", entityType.Code, text2, text3);
+Vintagestory.ServerMods/WgenCommands.cs-419-					}
+Vintagestory.ServerMods/WgenCommands.cs-420-				}
+--
+Vintagestory.ServerMods/WgenCommands.cs:1450:			api.Logger.Notification(message);
+Vintagestory.ServerMods/WgenCommands.cs-1451-		}
+Vintagestory.ServerMods/WgenCommands.cs-1452-		int num = api.WorldManager.MapSizeX / 32 / 2;
+--
+Vintagestory.ServerMods/WgenCommands.cs:1538:				api.Logger.Notification("Ok, added {0} columns, {1} left to add, waiting until these are done.", num, coords.Count - startIndex);
+Vintagestory.ServerMods/WgenCommands.cs-1539-			}
+Vintagestory.ServerMods/WgenCommands.cs-1540-			else
+--
+Vintagestory.ServerMods/WgenCommands.cs:1554:			api.Logger.Notification("Ok, {0} columns, generated!", coords.Count);
+Vintagestory.ServerMods/WgenCommands.cs-1555-		}
+Vintagestory.ServerMods/WgenCommands.cs-1556-		else
+--
+Vintagestory.ServerMods/WgenCommands.cs:1571:			api.Logger.Notification(message);
+Vintagestory.ServerMods/WgenCommands.cs-1572-		}
+Vintagestory.ServerMods/WgenCommands.cs-1573-		TextCommandResult result;
+--
+Vintagestory.ServerMods/WgenCommands.cs:1680:								api.Logger.Notification("Regen complete");
+Vintagestory.ServerMods/WgenCommands.cs-1681-							}
+Vintagestory.ServerMods/WgenCommands.cs-1682-							api.WorldManager.SendChunks = true;
+--
+Vintagestory.ServerMods/DepositVariant.cs:83:			api.World.Logger.Error("Error in deposit variant in file {0}: No generator defined! Must define a generator.", fromFile);
+Vintagestory.ServerMods/DepositVariant.cs-84-		}
+Vintagestory.ServerMods/DepositVariant.cs-85-		else
+--
+Vintagestory.ServerMods/DepositVariant.cs:90:				api.World.Logger.Error("Error in deposit variant in file {0}: No generator with code '{1}' found!", fromFile, Generator);
+Vintagestory.ServerMods/DepositVariant.cs-91-			}
+Vintagestory.ServerMods/DepositVariant.cs-92-		}
+--
+Vintagestory.ServerMods/DepositVariant.cs:95:			api.World.Logger.Error("Error in deposit variant in file {0}: Deposit has no code! Defaulting to 'unknown'", fromFile);
+Vintagestory.ServerMods/DepositVariant.cs-96-			Code = "unknown";
+Vintagestory.ServerMods/DepositVariant.cs-97-		}
+--
+Vintagestory.ServerMods/DepositBlock.cs:30:			api.World.Logger.Warning("Deposit {0}: No block with code/wildcard '{1}' was found (unresolved code: {2})", fileForLogging, assetLocation, Code);
+Vintagestory.ServerMods/DepositBlock.cs-31-		}
+Vintagestory.ServerMods/DepositBlock.cs-32-		if (AllowedVariants != null)
+--
+Vintagestory.ServerMods/DepositBlock.cs:44:				api.World.Logger.Warning("Deposit {0}: AllowedVariants for {1} does not match any block! Please fix", fileForLogging, assetLocation);
+Vintagestory.ServerMods/DepositBlock.cs-45-			}
+Vintagestory.ServerMods/DepositBlock.cs-46-			array = list.ToArray();
+--
+Vintagestory.ServerMods/DepositBlock.cs:65:				api.World.Logger.Warning("Deposit {0}: AllowedVariantsByInBlock for {1} does not match any block! Please fix", fileForLogging, assetLocation);
+Vintagestory.ServerMods/DepositBlock.cs-66-			}
+Vintagestory.ServerMods/DepositBlock.cs-67-			array = list2.ToArray();
+--
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs:26:			Api.World.Logger.Error("Deposit variant {0} in {1} does not have a YPosRel definition. Where shall I place the deposit?", variant.Code, variant.fromFile);
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-27-			YPosRel = NatFloat.Zero;
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-28-		}
+--
+Vintagestory.ServerMods/NoiseLandforms.cs:79:				api.Logger.Error($"Duplicated landform/mutation code detected in landforms.json: {landformVariant4.Code}. Killing the server/game now.");
+Vintagestory.ServerMods/NoiseLandforms.cs-80-				Environment.Exit(1);
+Vintagestory.ServerMods/NoiseLandforms.cs-81-			}
+--
+Vintagestory.ServerMods/DiscDepositGenerator.cs:101:			Api.Server.LogWarning("Deposit {0} has no radius property defined. Defaulting to uniform radius 10", variant.fromFile);
+Vintagestory.ServerMods/DiscDepositGenerator.cs-102-			Radius = NatFloat.createUniform(10f, 0f);
+Vintagestory.ServerMods/DiscDepositGenerator.cs-103-		}
+--
+Vintagestory.ServerMods/DiscDepositGenerator.cs:106:			Api.Server.LogWarning("Deposit {0} has CheckClimate=true and radius > 32 blocks - this is not supported, sorry. Defaulting to uniform radius 10", variant.fromFile);
+Vintagestory.ServerMods/DiscDepositGenerator.cs-107-			Radius = NatFloat.createUniform(10f, 0f);
+Vintagestory.ServerMods/DiscDepositGenerator.cs-108-		}
+--
+Vintagestory.ServerMods/DiscDepositGenerator.cs:114:				Api.Server.LogWarning("Deposit in file {0}, no such blocks found by code/wildcard '{1}'. Deposit will never spawn.", variant.fromFile, InBlock.Code);
+Vintagestory.ServerMods/DiscDepositGenerator.cs-115-			}
+Vintagestory.ServerMods/DiscDepositGenerator.cs-116-			Block[] array2 = array;
+--
+Vintagestory.ServerMods/DiscDepositGenerator.cs:174:			Api.Server.LogWarning("Deposit in file {0} has no inblock defined, it will never spawn.", variant.fromFile);
+Vintagestory.ServerMods/DiscDepositGenerator.cs-175-		}
+Vintagestory.ServerMods/DiscDepositGenerator.cs-176-		LCGRandom rnd = new LCGRandom(Api.World.Seed);
+--
+Vintagestory.ServerMods/AlluvialDepositGenerator.cs:43:			Api.Server.LogWarning("Alluvial Deposit {0} has no radius property defined. Defaulting to uniform radius 10", variant.fromFile);
+Vintagestory.ServerMods/AlluvialDepositGenerator.cs-44-			Radius = NatFloat.createUniform(10f, 0f);
+Vintagestory.ServerMods/AlluvialDepositGenerator.cs-45-		}
+--
+Vintagestory.ServerMods/AlluvialDepositGenerator.cs:48:			Api.Server.LogWarning("Alluvial Deposit {0} has CheckClimate=true and radius > 32 blocks - this is not supported, sorry. Defaulting to uniform radius 10", variant.fromFile);
+Vintagestory.ServerMods/AlluvialDepositGenerator.cs-49-			Radius = NatFloat.createUniform(10f, 0f);
+Vintagestory.ServerMods/AlluvialDepositGenerator.cs-50-		}
+--
+Vintagestory.ServerMods/ModCompatiblityUtil.cs:55:		api.World.Logger.Notification("Compatibility lib: {0} assets added, {1} assets replaced.", num, num2);
+Vintagestory.ServerMods/ModCompatiblityUtil.cs-56-	}
+Vintagestory.ServerMods/ModCompatiblityUtil.cs-57-}
+--
+Vintagestory.ServerMods/LoadColorMaps.cs:45:			api.World.Logger.Error("Failed loading config/colormap.json. Will skip");
+Vintagestory.ServerMods/LoadColorMaps.cs:46:			api.World.Logger.Error(e);
+Vintagestory.ServerMods/LoadColorMaps.cs-47-		}
+Vintagestory.ServerMods/LoadColorMaps.cs-48-	}
+--
+Vintagestory.ServerMods/BlockSchematicPartial.cs:145:					worldForResolve.Logger.Warning("Could not import block entity data for schematic at {0}. There is already {1}, expected {2}. Probably overlapping ruins.", blockPos, blockEntity.GetType(), block3.EntityClass);
+Vintagestory.ServerMods/BlockSchematicPartial.cs-146-					continue;
+Vintagestory.ServerMods/BlockSchematicPartial.cs-147-				}
+--
+Vintagestory.ServerMods/TreeGen.cs:65:			forestFloor.sapi.Logger.Warning("TreeGen.growBranch() aborted, too many branches!");
+Vintagestory.ServerMods/TreeGen.cs-66-			return;
+Vintagestory.ServerMods/TreeGen.cs-67-		}

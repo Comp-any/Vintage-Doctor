@@ -1,0 +1,441 @@
+Vintagestory.API.Common.Entities/EntitySidedProperties.cs:75:				world.Logger.Notification("Entity behavior {0} for entity {1} not found, will not load it.", text, properties.Code);
+Vintagestory.API.Common.Entities/EntitySidedProperties.cs-76-			}
+Vintagestory.API.Common.Entities/EntitySidedProperties.cs-77-		}
+--
+Vintagestory.API.Common.Entities/BaseSpawnConditions.cs:182:			server.Logger.Warning("Entity with code {0} has defined InsideBlockCodes for its spawn conditions, but none of these blocks exists, entity is unlikely to spawn.", entityName);
+Vintagestory.API.Common.Entities/BaseSpawnConditions.cs-183-		}
+Vintagestory.API.Common.Entities/BaseSpawnConditions.cs-184-		List<string> list = new List<string>();
+--
+Vintagestory.API.Common.Entities/Entity.cs:48:						entity.World.Logger.Audit("Player {0} sent a packet to {1} at {2} but is too far away. Rejected.", player.PlayerName, thingNameForLog, entity);
+Vintagestory.API.Common.Entities/Entity.cs-49-					}
+Vintagestory.API.Common.Entities/Entity.cs-50-				}
+--
+Vintagestory.API.Common.Entities/Entity.cs:64:					entity.World.Logger.Audit("Player {0} sent a packet to {1} at {2} but has no claim access. Rejected.", player.PlayerName, thingNameForLog, entity);
+Vintagestory.API.Common.Entities/Entity.cs-65-				}
+Vintagestory.API.Common.Entities/Entity.cs-66-				TestedFlags |= accessToCheck;
+--
+Vintagestory.API.Common.Entities/Entity.cs:1186:				world.Logger.Error("Error ticking animations for entity " + Code.ToShortString() + " at " + Pos.AsBlockPos);
+Vintagestory.API.Common.Entities/Entity.cs-1187-				throw;
+Vintagestory.API.Common.Entities/Entity.cs-1188-			}
+--
+Vintagestory.API.Common.Entities/Entity.cs:1279:			Api.Logger.Warning(new Exception("Cannot tesselate shape " + shapePathForLogging + " for entity " + Code.ToShortString() + ", may be invisible", innerException));
+Vintagestory.API.Common.Entities/Entity.cs-1280-		}
+Vintagestory.API.Common.Entities/Entity.cs-1281-	}
+--
+Vintagestory.API.Common.Entities/Entity.cs:1298:					Api.Logger.Error("Entity {0} defines a shape overlay {1}, but no such file found. Will ignore.", Code, compositeShape.Base);
+Vintagestory.API.Common.Entities/Entity.cs-1299-					continue;
+Vintagestory.API.Common.Entities/Entity.cs-1300-				}
+--
+Vintagestory.API.Common.Entities/Entity.cs:2074:			World.Logger.Error("Entity.ToBytes(): entityType.Code is null?! Entity will probably be incorrectly saved to disk");
+Vintagestory.API.Common.Entities/Entity.cs-2075-		}
+Vintagestory.API.Common.Entities/Entity.cs-2076-		writer.Write(Code?.ToShortString());
+--
+Vintagestory.API.Common.Entities/Entity.cs:2317:					worldForNewMappings.Logger.Error($"Error during TryEarlyLoadCollectibleMappings for {item.Behavior.GetType()} on {Code} at {Pos.AsBlockPos}");
+Vintagestory.API.Common.Entities/Entity.cs:2318:					worldForNewMappings.Logger.Error(e);
+Vintagestory.API.Common.Entities/Entity.cs-2319-				}
+Vintagestory.API.Common.Entities/Entity.cs-2320-			}
+--
+Vintagestory.API.Config/TranslationService.cs:88:				logger.Error("Failed to load language file: " + item.Name);
+Vintagestory.API.Config/TranslationService.cs:89:				logger.Error(e);
+Vintagestory.API.Config/TranslationService.cs-90-			}
+Vintagestory.API.Config/TranslationService.cs-91-		}
+--
+Vintagestory.API.Config/TranslationService.cs:122:				logger.Error("Failed to load language file: " + item.Name);
+Vintagestory.API.Config/TranslationService.cs:123:				logger.Error(e);
+Vintagestory.API.Config/TranslationService.cs-124-			}
+Vintagestory.API.Config/TranslationService.cs-125-		}
+--
+Vintagestory.API.Config/TranslationService.cs:174:						logger.Error("Failed to load language file: " + item.Name);
+Vintagestory.API.Config/TranslationService.cs:175:						logger.Error(e);
+Vintagestory.API.Config/TranslationService.cs-176-					}
+Vintagestory.API.Config/TranslationService.cs-177-				}
+--
+Vintagestory.API.Config/TranslationService.cs:181:				logger.Error("Failed to find language folder: " + directoryInfo.FullName);
+Vintagestory.API.Config/TranslationService.cs-182-			}
+Vintagestory.API.Config/TranslationService.cs-183-		});
+--
+Vintagestory.API.Config/TranslationService.cs:235:			logger.Error(e);
+Vintagestory.API.Config/TranslationService.cs-236-			result = value;
+Vintagestory.API.Config/TranslationService.cs-237-			if (logger != null)
+--
+Vintagestory.API.Config/TranslationService.cs:260:					logger.Warning(stringBuilder.ToString());
+Vintagestory.API.Config/TranslationService.cs-261-				}
+Vintagestory.API.Config/TranslationService.cs-262-				catch (Exception e2)
+--
+Vintagestory.API.Config/TranslationService.cs:264:					logger.Error("Exception thrown when trying to print exception message for an incorrect translation entry. Exception: ");
+Vintagestory.API.Config/TranslationService.cs:265:					logger.Error(e2);
+Vintagestory.API.Config/TranslationService.cs-266-				}
+Vintagestory.API.Config/TranslationService.cs-267-			}
+--
+Vintagestory.API.Config/Lang.cs:48:			logger.Error("Language '{0}' not found. Will default to english.", language);
+Vintagestory.API.Config/Lang.cs-49-			CurrentLocale = "en";
+Vintagestory.API.Config/Lang.cs-50-		}
+--
+Vintagestory.API.Config/Lang.cs:112:			logger.Error("Language '{0}' not found. Will default to english.", defaultLanguage);
+Vintagestory.API.Config/Lang.cs-113-			AvailableLanguages["en"].PreLoad(assetsPath);
+Vintagestory.API.Config/Lang.cs-114-			CurrentLocale = "en";
+--
+Vintagestory.API.Client/ShapeTextureSource.cs:38:						capi.Logger.Warning("Shape {0} has an element using texture code {1}, but no such texture exists", filenameForLogging, textureCode);
+Vintagestory.API.Client/ShapeTextureSource.cs-39-						missingTextures.Add(textureCode);
+Vintagestory.API.Client/ShapeTextureSource.cs-40-					}
+--
+Vintagestory.API.Client/MeshDataPoolMasterManager.cs:91:				capi.World.Logger.Error("Could not remove model data from the master pool. Something wonky is happening. Ignoring for now.");
+Vintagestory.API.Client/MeshDataPoolMasterManager.cs-92-			}
+Vintagestory.API.Client/MeshDataPoolMasterManager.cs-93-			else
+--
+Vintagestory.API.Client/ContainedTextureSource.cs:45:				capi.World.Logger.Error($"{sourceForErrorLogging}, require texture '{texturePath}' which exists, but unable to upload it or allocate space.");
+Vintagestory.API.Client/ContainedTextureSource.cs-46-				texPos = targetAtlas.UnknownTexturePosition;
+Vintagestory.API.Client/ContainedTextureSource.cs-47-			}
+--
+Vintagestory.API.Client/ContainedTextureSource.cs:51:			capi.World.Logger.Error($"{sourceForErrorLogging}, require texture '{texturePath}', but no such texture found.");
+Vintagestory.API.Client/ContainedTextureSource.cs-52-			texPos = targetAtlas.UnknownTexturePosition;
+Vintagestory.API.Client/ContainedTextureSource.cs-53-		}
+--
+Vintagestory.API.Client/CaveMusicTrack.cs:121:				capi.Logger.Warning("No files for cave music track part? Will not play anything (first file = {0}).", array[0]);
+Vintagestory.API.Client/CaveMusicTrack.cs-122-			}
+Vintagestory.API.Client/CaveMusicTrack.cs-123-			PartsShuffled[i] = Parts[i];
+--
+Vintagestory.API.Client/MeshDataPoolManager.cs:88:				capi.World.Logger.Warning("Chunk (or some other mesh source at origin: {0}) exceeds default geometric complexity maximum of {1} vertices and {2} indices. You must be loading some very complex objects (#v = {3}, #i = {4}). Adjusted Pool size accordingly.", modelOrigin, defaultVertexPoolSize, defaultIndexPoolSize, modeldata.VerticesCount, modeldata.IndicesCount);
+Vintagestory.API.Client/MeshDataPoolManager.cs-89-			}
+Vintagestory.API.Client/MeshDataPoolManager.cs-90-			MeshDataPool meshDataPool = MeshDataPool.AllocateNewPool(capi, num, indicesPoolSize, maxPartsPerPool, customFloats, customShorts, customBytes, customInts);
+--
+Vintagestory.API.Client/MeshDataPoolManager.cs:99:			capi.World.Logger.Fatal("Can't add modeldata (probably a tesselated chunk @{0}) to the model data pool list, blocks will likely be invisible. Potential reasons are the parts per pool were exceeded, or other code reasons, please report this. Default pool size is {1} vertices and {2} indices. Mesh size (#v = {3}, #i = {4}). Try increasing MaxVertexSize and MaxIndexSize.", modelOrigin, defaultVertexPoolSize, defaultIndexPoolSize, modeldata.VerticesCount, modeldata.IndicesCount);
+Vintagestory.API.Client/MeshDataPoolManager.cs-100-		}
+Vintagestory.API.Client/MeshDataPoolManager.cs-101-		return modelDataPoolLocation;
+--
+Vintagestory.API.Client/GuiComposer.cs:377:			Api.Logger.Error("Exception thrown when trying to calculate world bounds for gui composite " + DialogName + ":");
+Vintagestory.API.Client/GuiComposer.cs:378:			Api.Logger.Error(e);
+Vintagestory.API.Client/GuiComposer.cs-379-		}
+Vintagestory.API.Client/GuiComposer.cs-380-		bounds.IsDrawingSurface = true;
+--
+Vintagestory.API.Client/GuiComposer.cs:687:			Api.Logger.Notification("Window probably resized, recalculating dialog bounds and recomposing " + DialogName + "...");
+Vintagestory.API.Client/GuiComposer.cs-688-			bounds.MarkDirtyRecursive();
+Vintagestory.API.Client/GuiComposer.cs-689-			bounds.ParentBounds.CalcWorldBounds();
+--
+Vintagestory.API.Common/Block.cs:2324:					api.Logger.Error(e);
+Vintagestory.API.Common/Block.cs-2325-				}
+Vintagestory.API.Common/Block.cs-2326-			}
+--
+Vintagestory.API.Common/Block.cs:2507:				api.Logger.Warning("Block {0} defines a wildcard texture {1} (or one of its alternates), key {2}, but no matching texture found", Code, anyWildCardNoFiles, texture.Key);
+Vintagestory.API.Common/Block.cs-2508-			}
+Vintagestory.API.Common/Block.cs-2509-		}
+--
+Vintagestory.API.Common/Block.cs:2902:				logger.Error("The texture definition {0} for #{2} in block with code {1} is invalid. The base property is null. Will skip.", num, Code, texture.Key);
+Vintagestory.API.Common/Block.cs-2903-				if (list == null)
+Vintagestory.API.Common/Block.cs-2904-				{
+--
+Vintagestory.API.Common/CompositeShape.cs:298:				logger.Warning("Could not find any variants for wildcard shape {0}, will use standard cube shape.", shape.Base.Path);
+Vintagestory.API.Common/CompositeShape.cs-299-				return new CompositeShape[1]
+Vintagestory.API.Common/CompositeShape.cs-300-				{
+--
+Vintagestory.API.Common/CompositeShape.cs:307:			logger.Warning("Could not find any variants for wildcard shape {0}.", shape.Base.Path);
+Vintagestory.API.Common/CompositeShape.cs-308-			return Array.Empty<CompositeShape>();
+Vintagestory.API.Common/CompositeShape.cs-309-		}
+--
+Vintagestory.API.Common/VtmlParser.cs:57:					errorLogger.Error("Found closing tag char > but no tag was opened at " + i + ". Use &gt;/&lt; if you want to display them as plain characters. See debug log for full text.");
+Vintagestory.API.Common/VtmlParser.cs-58-					errorLogger.VerboseDebug(vtml);
+Vintagestory.API.Common/VtmlParser.cs-59-				}
+--
+Vintagestory.API.Common/VtmlParser.cs:67:							errorLogger.Error("Found closing tag <" + text2.Substring(1) + "> at position " + i + " but it was never opened. See debug log for full text.");
+Vintagestory.API.Common/VtmlParser.cs-68-						}
+Vintagestory.API.Common/VtmlParser.cs-69-						else
+--
+Vintagestory.API.Common/VtmlParser.cs:71:							errorLogger.Error("Found closing tag <" + text2.Substring(1) + "> at position " + i + " but <" + stack.Peek().Name + "> should be closed first. See debug log for full text.");
+Vintagestory.API.Common/VtmlParser.cs-72-						}
+Vintagestory.API.Common/VtmlParser.cs-73-						errorLogger.VerboseDebug(vtml);
+--
+Vintagestory.API.Common/CraftingRecipeIngredient.cs:265:			world.Logger.Warning("Failed resolving crafting recipe ingredient with unspecified code in " + sourceForErrorLogging);
+Vintagestory.API.Common/CraftingRecipeIngredient.cs-266-			return false;
+Vintagestory.API.Common/CraftingRecipeIngredient.cs-267-		}
+--
+Vintagestory.API.Common/CraftingRecipeIngredient.cs:274:				world.Logger.Warning($"Failed resolving crafting recipe ingredient with code {Code} in {sourceForErrorLogging}");
+Vintagestory.API.Common/CraftingRecipeIngredient.cs-275-				return false;
+Vintagestory.API.Common/CraftingRecipeIngredient.cs-276-			}
+--
+Vintagestory.API.Common/CraftingRecipeIngredient.cs:284:				world.Logger.Warning($"Failed resolving crafting recipe ingredient with code {Code} in {sourceForErrorLogging}");
+Vintagestory.API.Common/CraftingRecipeIngredient.cs-285-				return false;
+Vintagestory.API.Common/CraftingRecipeIngredient.cs-286-			}
+--
+Vintagestory.API.Common/EntityItem.cs:149:				Api.Logger.Error("Erroring EntityItem tick: please report this as a bug!");
+Vintagestory.API.Common/EntityItem.cs:150:				Api.Logger.Error(e);
+Vintagestory.API.Common/EntityItem.cs-151-			}
+Vintagestory.API.Common/EntityItem.cs-152-		}
+--
+Vintagestory.API.Common/InventoryBase.cs:436:			Api.World.Logger.Audit("{0} shift clicked slot {1} in {2}. Moved {3}x{4} to ({5})", op.ActingPlayer?.PlayerName, slotId, text2, op.MovedQuantity, text, stringBuilder.ToString());
+Vintagestory.API.Common/InventoryBase.cs-437-		}
+Vintagestory.API.Common/InventoryBase.cs-438-		else
+--
+Vintagestory.API.Common/InventoryBase.cs:827:			Api.World.Logger.Audit("{0} opened inventory {1}", player.PlayerName, InventoryID);
+Vintagestory.API.Common/InventoryBase.cs-828-		}
+Vintagestory.API.Common/InventoryBase.cs-829-		return result;
+--
+Vintagestory.API.Common/InventoryBase.cs:844:			Api.World.Logger.Audit("{0} closed inventory {1}", player.PlayerName, InventoryID);
+Vintagestory.API.Common/InventoryBase.cs-845-		}
+Vintagestory.API.Common/InventoryBase.cs-846-		return result;
+--
+Vintagestory.API.Common/SQLiteDBConnection.cs:78:				logger.Error(errorMessage = "Database is possibly corrupted.");
+Vintagestory.API.Common/SQLiteDBConnection.cs-79-			}
+Vintagestory.API.Common/SQLiteDBConnection.cs-80-		}
+--
+Vintagestory.API.Common/SQLiteDBConnection.cs:83:			logger.Error(errorMessage = "Failed opening savegame.");
+Vintagestory.API.Common/SQLiteDBConnection.cs:84:			logger.Error(e);
+Vintagestory.API.Common/SQLiteDBConnection.cs-85-			return false;
+Vintagestory.API.Common/SQLiteDBConnection.cs-86-		}
+--
+Vintagestory.API.Common/SQLiteDBConnection.cs:126:				logger.Notification($"Database: {sqliteConn.DataSource}. Running SQLite integrity check:");
+Vintagestory.API.Common/SQLiteDBConnection.cs-127-			}
+Vintagestory.API.Common/SQLiteDBConnection.cs-128-			while (sqliteDataReader.Read())
+--
+Vintagestory.API.Common/SQLiteDBConnection.cs:130:				logger.Notification("Integrity check " + sqliteDataReader[0].ToString());
+Vintagestory.API.Common/SQLiteDBConnection.cs-131-				if (sqliteDataReader[0].ToString() == "ok")
+Vintagestory.API.Common/SQLiteDBConnection.cs-132-				{
+--
+Vintagestory.API.Common/BlockPatchAttributes.cs:144:				sapi.World.Logger.Warning("Block patch Nr. {0}: Unable to resolve CoralBaseBlocks block with code {1}. Will ignore.", i, text);
+Vintagestory.API.Common/BlockPatchAttributes.cs-145-			}
+Vintagestory.API.Common/BlockPatchAttributes.cs-146-			CoralBaseBlock = list.ToArray();
+--
+Vintagestory.API.Common/BlockPatchAttributes.cs:160:				sapi.World.Logger.Warning("Block patch Nr. {0}: Unable to resolve CoralStructure block with code {1}. Will ignore.", i, text2);
+Vintagestory.API.Common/BlockPatchAttributes.cs-161-			}
+Vintagestory.API.Common/BlockPatchAttributes.cs-162-			CoralStructureBlock = list.ToArray();
+--
+Vintagestory.API.Common/BlockPatchAttributes.cs:195:					sapi.World.Logger.Warning("Block patch Nr. {0}: Unable to resolve CoralShelve block with code {1}. Will ignore.", i, text3);
+Vintagestory.API.Common/BlockPatchAttributes.cs-196-				}
+Vintagestory.API.Common/BlockPatchAttributes.cs-197-			}
+--
+Vintagestory.API.Common/BlockPatchAttributes.cs:211:				sapi.World.Logger.Warning("Block patch Nr. {0}: Unable to resolve Coral block with code {1}. Will ignore.", i, text4);
+Vintagestory.API.Common/BlockPatchAttributes.cs-212-			}
+Vintagestory.API.Common/BlockPatchAttributes.cs-213-			CoralBlock = list.ToArray();
+--
+Vintagestory.API.Common/BlockPatchAttributes.cs:226:				sapi.World.Logger.Warning("Block patch Nr. {0}: Unable to resolve CoralPlants block with code {1}. Will ignore.", i, text6);
+Vintagestory.API.Common/BlockPatchAttributes.cs-227-			}
+Vintagestory.API.Common/BlockPatchAttributes.cs-228-		}
+--
+Vintagestory.API.Common/BlockPatchAttributes.cs:240:				sapi.World.Logger.Warning("Block patch Nr. {0}: Unable to resolve CoralDecor block with code {1}. Will ignore.", i, text7);
+Vintagestory.API.Common/BlockPatchAttributes.cs-241-			}
+Vintagestory.API.Common/BlockPatchAttributes.cs-242-			CoralDecorBlock = list.ToArray();
+--
+Vintagestory.API.Common/BlockPatchAttributes.cs:258:			sapi.World.Logger.Warning("Block patch Nr. {0}: Unable to resolve StructureDecor block with code {1}. Will ignore.", i, text8);
+Vintagestory.API.Common/BlockPatchAttributes.cs-259-		}
+Vintagestory.API.Common/BlockPatchAttributes.cs-260-		StructureDecorBlock = list.ToArray();
+--
+Vintagestory.API.Common/Item.cs:180:				logger.Error("The texture definition {0} for #{2} in item with code {1} is invalid. The base property is null. Will skip.", num, Code, texture.Key);
+Vintagestory.API.Common/Item.cs-181-				if (list == null)
+Vintagestory.API.Common/Item.cs-182-				{
+--
+Vintagestory.API.Common/BlockEntity.cs:51:						world.Logger.Audit("Player {0} sent a packet to {1} at {2} but is too far away. Rejected.", player.PlayerName, thingNameForLog, blockPos);
+Vintagestory.API.Common/BlockEntity.cs-52-					}
+Vintagestory.API.Common/BlockEntity.cs-53-				}
+--
+Vintagestory.API.Common/BlockEntity.cs:67:					world.Logger.Audit("Player {0} sent a packet to {1} at {2} but has no claim access. Rejected.", player.PlayerName, thingNameForLog, blockPos);
+Vintagestory.API.Common/BlockEntity.cs-68-				}
+Vintagestory.API.Common/BlockEntity.cs-69-				TestedFlags |= accessToCheck;
+--
+Vintagestory.API.Common/BlockEntity.cs:159:				api.Logger.Error(e);
+Vintagestory.API.Common/BlockEntity.cs-160-			}
+Vintagestory.API.Common/BlockEntity.cs-161-			stackForWorldgen = null;
+--
+Vintagestory.API.Common/BlockEntity.cs:173:				worldForResolve.Logger.Warning(Lang.Get("Block entity behavior {0} for block {1} not found", blockEntityBehaviorType.Name, block.Code));
+Vintagestory.API.Common/BlockEntity.cs-174-				continue;
+Vintagestory.API.Common/BlockEntity.cs-175-			}
+--
+Vintagestory.API.Common/BlockEntity.cs:285:		Api.Logger.Error("At position " + Pos?.ToString() + " for block " + (Block?.Code.ToShortString() ?? "(missing)") + " a " + GetType().Name + " threw an error when ticked:");
+Vintagestory.API.Common/BlockEntity.cs:286:		Api.Logger.Error(e);
+Vintagestory.API.Common/BlockEntity.cs-287-	}
+Vintagestory.API.Common/BlockEntity.cs-288-
+--
+Vintagestory.API.Common/BlockEntity.cs:365:			Api.Logger.Error("At position " + Pos?.ToString() + " for block " + (Block?.Code.ToShortString() ?? "(missing)") + " a " + GetType().Name + " threw an error when unloaded");
+Vintagestory.API.Common/BlockEntity.cs-366-			throw;
+Vintagestory.API.Common/BlockEntity.cs-367-		}
+--
+Vintagestory.API.Common/BitmapExternal.cs:47:				logger.Error("Failed loading bitmap from png file {0}. Will default to an empty 1x1 bitmap.", loc);
+Vintagestory.API.Common/BitmapExternal.cs:48:				logger.Error(e);
+Vintagestory.API.Common/BitmapExternal.cs-49-			}
+Vintagestory.API.Common/BitmapExternal.cs-50-			else
+--
+Vintagestory.API.Common/BitmapExternal.cs:52:				logger.Error("Failed loading bitmap. Will default to an empty 1x1 bitmap.");
+Vintagestory.API.Common/BitmapExternal.cs:53:				logger.Error(e);
+Vintagestory.API.Common/BitmapExternal.cs-54-			}
+Vintagestory.API.Common/BitmapExternal.cs-55-			bmp = new SKBitmap(1, 1);
+--
+Vintagestory.API.Common/BitmapExternal.cs:103:			logger.Error("Failed loading bitmap from data. Will default to an empty 1x1 bitmap.");
+Vintagestory.API.Common/BitmapExternal.cs:104:			logger.Error(e);
+Vintagestory.API.Common/BitmapExternal.cs-105-			bmp = new SKBitmap(1, 1);
+Vintagestory.API.Common/BitmapExternal.cs-106-			bmp.SetPixel(0, 0, SKColors.Orange);
+--
+Vintagestory.API.Common/EntityAgent.cs:194:					Api.World.Logger.Audit("{0} loaded already mounted/seated on a {1} at {2}", GetName(), entity.Code.ToShortString(), entity.Pos.AsBlockPos);
+Vintagestory.API.Common/EntityAgent.cs-195-				}
+Vintagestory.API.Common/EntityAgent.cs-196-			}
+--
+Vintagestory.API.Common/EntityAgent.cs:354:				Api.World.Logger.Audit("{0} dismounts/disembarks from a {1} at {2}", GetName(), entity.Code.ToShortString(), entity.Pos.AsBlockPos);
+Vintagestory.API.Common/EntityAgent.cs-355-			}
+Vintagestory.API.Common/EntityAgent.cs-356-		}
+--
+Vintagestory.API.Common/EntityAgent.cs:367:				Api.Logger.Audit("Player {0} killed {1} at {2}", entityPlayer.GetName(), Code, Pos.AsBlockPos);
+Vintagestory.API.Common/EntityAgent.cs-368-			}
+Vintagestory.API.Common/EntityAgent.cs-369-		}
+--
+Vintagestory.API.Common/GridRecipe.cs:131:			world.Logger.Error($"Grid Recipe '{Name}' has no output specified.");
+Vintagestory.API.Common/GridRecipe.cs-132-			return false;
+Vintagestory.API.Common/GridRecipe.cs-133-		}
+--
+Vintagestory.API.Common/GridRecipe.cs:136:			world.Logger.Error($"Grid Recipe with output '{Output.Code}' has no ingredient pattern.");
+Vintagestory.API.Common/GridRecipe.cs-137-			return false;
+Vintagestory.API.Common/GridRecipe.cs-138-		}
+--
+Vintagestory.API.Common/GridRecipe.cs:141:			world.Logger.Error($"Grid Recipe with output '{Output.Code}' has no ingredients.");
+Vintagestory.API.Common/GridRecipe.cs-142-			return false;
+Vintagestory.API.Common/GridRecipe.cs-143-		}
+--
+Vintagestory.API.Common/GridRecipe.cs:149:			world.Logger.Error($"Grid Recipe with output '{Output.Code}' has and incorrect ingredient pattern length.");
+Vintagestory.API.Common/GridRecipe.cs-150-			return false;
+Vintagestory.API.Common/GridRecipe.cs-151-		}
+--
+Vintagestory.API.Common/GridRecipe.cs:161:					world.Logger.Error($"Grid Recipe with output '{Output.Code}' contains an ingredient pattern code '{text}' but supplies no ingredient for it.");
+Vintagestory.API.Common/GridRecipe.cs-162-					return false;
+Vintagestory.API.Common/GridRecipe.cs-163-				}
+--
+Vintagestory.API.Common/GridRecipe.cs:166:					world.Logger.Error($"Grid Recipe with output '{Output.Code}' contains an ingredient that cannot be resolved: {value}");
+Vintagestory.API.Common/GridRecipe.cs-167-					return false;
+Vintagestory.API.Common/GridRecipe.cs-168-				}
+--
+Vintagestory.API.Common/GridRecipe.cs:176:			world.Logger.Error($"Grid Recipe '{Name}': Output {Output.Code} cannot be resolved.");
+Vintagestory.API.Common/GridRecipe.cs-177-			return false;
+Vintagestory.API.Common/GridRecipe.cs-178-		}
+--
+Vintagestory.API.Common/ItemStack.cs:455:					worldForNewMapping.Logger.Warning("Cannot fix itemstack mapping, item code {0} not found item registry. Will delete stack.", value);
+Vintagestory.API.Common/ItemStack.cs-456-					return false;
+Vintagestory.API.Common/ItemStack.cs-457-				}
+--
+Vintagestory.API.Common/ItemStack.cs:467:				worldForNewMapping.Logger.Warning("Cannot fix itemstack mapping, block code {0} not found block registry. Will delete stack.", value);
+Vintagestory.API.Common/ItemStack.cs-468-				return false;
+Vintagestory.API.Common/ItemStack.cs-469-			}
+--
+Vintagestory.API.Common/ItemStack.cs:473:		worldForNewMapping.Logger.Warning("Cannot fix itemstack mapping, item/block id {0} not found in old mapping list. Will delete stack. ({1})", Id, Collectible);
+Vintagestory.API.Common/ItemStack.cs-474-		return false;
+Vintagestory.API.Common/ItemStack.cs-475-	}
+--
+Vintagestory.API.Common/BlockDropItemStack.cs:106:				resolver.Logger.Warning("Failed resolving a blocks block drop or smeltedstack with code {0} in {1}", Code, sourceForErrorLogging + assetLoc);
+Vintagestory.API.Common/BlockDropItemStack.cs-107-				return false;
+Vintagestory.API.Common/BlockDropItemStack.cs-108-			}
+--
+Vintagestory.API.Common/BlockDropItemStack.cs:116:				resolver.Logger.Warning("Failed resolving a blocks item drop or smeltedstack with code {0} in {1}", Code, sourceForErrorLogging + assetLoc);
+Vintagestory.API.Common/BlockDropItemStack.cs-117-				return false;
+Vintagestory.API.Common/BlockDropItemStack.cs-118-			}
+--
+Vintagestory.API.Common/LayeredVoxelRecipe.cs:172:			world.Logger.Error("{1} Recipe with output {0} has no ingredient pattern or missing ingredient/output. Ignoring recipe.", RecipeOutput, RecipeCategoryCode);
+Vintagestory.API.Common/LayeredVoxelRecipe.cs-173-			return false;
+Vintagestory.API.Common/LayeredVoxelRecipe.cs-174-		}
+--
+Vintagestory.API.Common/LayeredVoxelRecipe.cs:177:			world.Logger.Error("{2} Recipe with output {0}: Cannot resolve ingredient in {1}.", RecipeOutput, sourceForErrorLogging, RecipeCategoryCode);
+Vintagestory.API.Common/LayeredVoxelRecipe.cs-178-			return false;
+Vintagestory.API.Common/LayeredVoxelRecipe.cs-179-		}
+--
+Vintagestory.API.Common/ShapeElement.cs:256:						Logger?.Warning("Shape element in " + locationForLogging?.ToString() + ": Unknown facing '" + blockFacing.Code + "'. Ignoring face.");
+Vintagestory.API.Common/ShapeElement.cs-257-					}
+Vintagestory.API.Common/ShapeElement.cs-258-					else
+--
+Vintagestory.API.Common/VtmlUtil.cs:91:					capi.Logger.Warning("Language file includes an <a /> link missing href");
+Vintagestory.API.Common/VtmlUtil.cs-92-				}
+Vintagestory.API.Common/VtmlUtil.cs-93-				elems.Add(linkTextComponent);
+--
+Vintagestory.API.Common/AnimationMetaData.cs:228:				ShapeElement.Logger?.Warning("Animation with code '" + Code + "' has null sound at index " + num);
+Vintagestory.API.Common/AnimationMetaData.cs-229-			}
+Vintagestory.API.Common/AnimationMetaData.cs-230-			num++;
+--
+Vintagestory.API.Common/RecipeBase.cs:425:			world.Logger.Warning("Crafting recipe {0} {1} does not resolve to any collectible. Grid recipe {2} will never match.", ingredient.Type, ingredient.Code, Name);
+Vintagestory.API.Common/RecipeBase.cs-426-		}
+Vintagestory.API.Common/RecipeBase.cs-427-		HashSet<string> hashSet = new HashSet<string>();
+--
+Vintagestory.API.Common/CollectibleObject.cs:992:				byPlayer.Entity?.Api.Logger.Warning($"Collectible '{Code}' has 'noConsumeOnCrafting' set to true. This attribute is obsolete, use 'consume = false' in recipes instead.");
+Vintagestory.API.Common/CollectibleObject.cs-993-			}
+Vintagestory.API.Common/CollectibleObject.cs-994-			return;
+--
+Vintagestory.API.Common/Shape.cs:237:					logger.Warning("Step parented shape {0} requires step parent element with name {1}, but no such element was found in parent shape {2}. Will not be visible.", childLocationForLogging, shapeElement.StepParentName, parentLocationForLogging);
+Vintagestory.API.Common/Shape.cs-238-					continue;
+Vintagestory.API.Common/Shape.cs-239-				}
+--
+Vintagestory.API.Common/Shape.cs:258:				logger.Warning("Step parented shape {0} did not define a step parent element for parent shape {1}. Will not be visible.", childLocationForLogging, parentLocationForLogging);
+Vintagestory.API.Common/Shape.cs-259-			}
+Vintagestory.API.Common/Shape.cs-260-		}
+--
+Vintagestory.API.Common/Shape.cs:363:						errorLogger.Warning("Shape file {0}: Found duplicated attachment point code '{1}' (attached to element {2}), this will result in undefined behavior. Ensure a unique code for each AP.", shapeName, attachmentPoint.Code, shapeElement.Name);
+Vintagestory.API.Common/Shape.cs-364-					}
+Vintagestory.API.Common/Shape.cs-365-					else
+--
+Vintagestory.API.Common/Shape.cs:407:				errorLogger?.Warning("Shape {0}: Two or more animations use the same code '{1}'. This will lead to undefined behavior.", shapeName, animation.Code);
+Vintagestory.API.Common/Shape.cs-408-			}
+Vintagestory.API.Common/Shape.cs-409-			if (num2 == -1)
+--
+Vintagestory.API.Common/Shape.cs:417:					errorLogger?.Error("Shape {0} has mixed animation versions. This will cause incorrect animation blending.", shapeName);
+Vintagestory.API.Common/Shape.cs-418-				}
+Vintagestory.API.Common/Shape.cs-419-				flag = true;
+--
+Vintagestory.API.Common/Shape.cs:493:			api.World.Logger.Error("Exception thrown when trying to load shape file {0}", shapePath);
+Vintagestory.API.Common/Shape.cs:494:			api.World.Logger.Error(e);
+Vintagestory.API.Common/Shape.cs-495-			return null;
+Vintagestory.API.Common/Shape.cs-496-		}
+--
+Vintagestory.API.Common/Shape.cs:515:			api.World.Logger.Error("Exception thrown when trying to load shape file {0}\n{1}", shapePath, ex.Message);
+Vintagestory.API.Common/Shape.cs-516-			return null;
+Vintagestory.API.Common/Shape.cs-517-		}
+--
+Vintagestory.API.Common/Shape.cs:745:				errorLogger.Warning("Shape {0} has a key frame element for which the referencing shape element {1} cannot be found.", shapeName, element.Key);
+Vintagestory.API.Common/Shape.cs-746-				element.Value.ForElement = new ShapeElement();
+Vintagestory.API.Common/Shape.cs-747-			}
+--
+Vintagestory.API.Common/JsonItemStack.cs:123:					resolver.Logger.Warning("Failed resolving a blocks blockdrop or smeltedstack with code {0} in {1}", Code, sourceForErrorLogging + assetLoc);
+Vintagestory.API.Common/JsonItemStack.cs-124-				}
+Vintagestory.API.Common/JsonItemStack.cs-125-				return false;
+--
+Vintagestory.API.Common/JsonItemStack.cs:136:					resolver.Logger.Warning("Failed resolving a blocks itemdrop or smeltedstack with code {0} in {1}", Code, sourceForErrorLogging + assetLoc);
+Vintagestory.API.Common/JsonItemStack.cs-137-				}
+Vintagestory.API.Common/JsonItemStack.cs-138-				return false;
+--
+Vintagestory.API.Common/JsonItemStack.cs:158:					resolver.Logger.Warning("Failed resolving a blocks blockdrop or smeltedstack with code {0} in {1}", Code, sourceForErrorLogging);
+Vintagestory.API.Common/JsonItemStack.cs-159-				}
+Vintagestory.API.Common/JsonItemStack.cs-160-				return false;
+--
+Vintagestory.API.Common/JsonItemStack.cs:171:					resolver.Logger.Warning("Failed resolving a blocks itemdrop or smeltedstack with code {0} in {1}", Code, sourceForErrorLogging);
+Vintagestory.API.Common/JsonItemStack.cs-172-				}
+Vintagestory.API.Common/JsonItemStack.cs-173-				return false;
+--
+Vintagestory.API.Common/BlockSchematic.cs:260:			worldForResolve.Logger.Warning("Block schematic file {0} uses blocks that could no longer be found. These will turn into air blocks! (affected: {1})", fileNameForLogging, string.Join(",", hashSet));
+Vintagestory.API.Common/BlockSchematic.cs-261-		}
+Vintagestory.API.Common/BlockSchematic.cs-262-		HashSet<AssetLocation> hashSet2 = new HashSet<AssetLocation>();
+--
+Vintagestory.API.Common/BlockSchematic.cs:272:			worldForResolve.Logger.Warning("Block schematic file {0} uses items that could no longer be found. These will turn into unknown items! (affected: {1})", fileNameForLogging, string.Join(",", hashSet2));
+Vintagestory.API.Common/BlockSchematic.cs-273-		}
+Vintagestory.API.Common/BlockSchematic.cs-274-		UndergroundCheckPositions = list.ToArray();
+--
+Vintagestory.API.Common/BlockSchematic.cs:437:				world.Logger.Warning("Export format does not support areas larger than 1024 blocks in any direction. Will not pack.");
+Vintagestory.API.Common/BlockSchematic.cs-438-				PackedOffset = new FastVec3i(0, 0, 0);
+Vintagestory.API.Common/BlockSchematic.cs-439-				return false;
+--
+Vintagestory.API.Common/BlockSchematic.cs:781:					worldForResolve.Logger.Warning("Schematic rotate: Unable to rotate block {0} - its GetRotatedBlockCode() method call returns an invalid block code: {1}! Will use unrotated variant.", assetLocation, rotatedBlockCode);
+Vintagestory.API.Common/BlockSchematic.cs-782-				}
+Vintagestory.API.Common/BlockSchematic.cs-783-			}
+--
+Vintagestory.API.Common/BlockSchematic.cs:1019:					worldForCollectibleResolve.Logger.Warning("Could not import block entity data for schematic at {0}. There is already {1}, expected {2}. Probably overlapping ruins.", blockPos, blockEntity.GetType(), block2.EntityClass);
+Vintagestory.API.Common/BlockSchematic.cs-1020-					continue;
+Vintagestory.API.Common/BlockSchematic.cs-1021-				}
+--
+Vintagestory.API.Common/BlockSchematic.cs:1040:						worldForCollectibleResolve.Logger.Warning("Could not import block entity data for schematic at {0}. There is already {1}, expected {2}. Possibly overlapping ruins, or is this schematic from an old game version?", blockPos, blockEntity.Block, text);
+Vintagestory.API.Common/BlockSchematic.cs-1041-						continue;
+Vintagestory.API.Common/BlockSchematic.cs-1042-					}
+--
+Vintagestory.API.Common/BlockSchematic.cs:1106:					worldForCollectibleResolve.Logger.Error("Couldn't import entity {0} with id {1} and code {2} - it's Type is null! Maybe from an older game version or a missing mod.", entity.GetType(), entity.EntityId, entity.Code);
+Vintagestory.API.Common/BlockSchematic.cs-1107-				}
+Vintagestory.API.Common/BlockSchematic.cs-1108-			}
+--
+Vintagestory.API.Common/BlockSchematic.cs:1111:				worldForCollectibleResolve.Logger.Error("Couldn't import entity with classname {0} - Maybe from an older game version or a missing mod.", text2);
+Vintagestory.API.Common/BlockSchematic.cs-1112-			}
+Vintagestory.API.Common/BlockSchematic.cs-1113-		}
+--
+Vintagestory.API.Common/TyronThreadPool.cs:150:				Inst.Logger.Warning("QueueTask: " + caller + " threw an exception!");
+Vintagestory.API.Common/TyronThreadPool.cs:151:				Inst.Logger.Warning(e);
+Vintagestory.API.Common/TyronThreadPool.cs-152-			}
+Vintagestory.API.Common/TyronThreadPool.cs-153-			Inst.MarkEnded(key);
+--
+Vintagestory.API.Util/EntityTalkUtil.cs:110:				capi.Logger.Warning("EntityTalkUtil: No sounds found at {0}", soundName);
+Vintagestory.API.Util/EntityTalkUtil.cs-111-				pitchOffset = 0f;
+Vintagestory.API.Util/EntityTalkUtil.cs-112-				return null;
