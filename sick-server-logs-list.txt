@@ -1,0 +1,9 @@
+total 624
+drwxr-xr-x  2 runner runner   4096 Dec  4 15:24 .
+drwxr-xr-x 13 runner runner   4096 Dec  4 15:24 ..
+-rw-r--r--  1 runner runner      0 Dec  4 15:24 server-audit.log
+-rw-r--r--  1 runner runner      0 Dec  4 15:24 server-build.log
+-rw-r--r--  1 runner runner      0 Dec  4 15:24 server-chat.log
+-rw-r--r--  1 runner runner 213990 Dec  4 15:24 server-debug.log
+-rw-r--r--  1 runner runner  62464 Dec  4 15:24 server-main.log
+-rw-r--r--  1 runner runner 347147 Dec  4 15:24 server-worldgen.log

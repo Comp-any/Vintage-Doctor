@@ -1,0 +1,8 @@
+== Start-up ==
+• The game counted 5 mod(s) twice, because it reaches their folder under two names
+  One of the two is a link to the other, or both lead to the same place. The game doesn't notice: it finds every mod in that folder twice, says each is there more than once, and loads it once. Nothing is wrong with the mods, and each is counted once here.
+  The Mods folder and config files (/doctor files)
+⚠ 1 mod(s) are in the Mods folder more than once
+  linkpair: 'linkpair_1.0.0.zip', 'linkpair_1.0.0.zip', 'linkpair_1.1.0.zip', 'linkpair_1.1.0.zip', loaded: v1.1.0
+  The game loads only the newest copy. The spare copies are harmless but confusing, and a spare copy of a mod with code can stop it loading at all.
+  The Mods folder and config files (/doctor files)

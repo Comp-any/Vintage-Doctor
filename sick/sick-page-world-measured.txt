@@ -1,0 +1,98 @@
+== The world and its save ==
+✓ 89.8 GB free where the world is saved.
+  The save file is 4 KB.
+✓ Nothing in this world comes from a mod that isn't installed.
+✓ Time runs at the normal pace.
+
+== Dimensions that mods keep ==
+✓ No mod keeps a dimension of its own.
+
+== Making new land ==
+✖ A part of world generation failed to start: structures (ruins, villages, traders)
+  Vintagestory.ServerMods.GenStructures: Value cannot be null. (Parameter 'collection')
+  Doctor Sick's file worldgen/villages.json has no 'villageTypes'
+  The game reads this file from every mod and takes for granted that each one has these parts, even if empty. One file without them stops it reading all of them.
+  Land made from now on gets no ruins, villages, traders or other structures, and the game writes an error for every piece of it. Land that already exists isn't changed; land made now stays without them.
+  → Take Doctor Sick out until it is fixed, and tell its author what this page says.
+  Doctor Sick's page (/doctor mod doctorsick) Switch Doctor Sick off (/doctor fix doctor:disable-mod doctorsick)
+⚠ Doctor Sick: 1 story location(s) of its own can never be placed
+  doctorsick-lost: it is to be placed near the story location 'doctorsick-nowhere', which doesn't exist
+  The game places a story location at a distance from where players first arrive or from another story location that comes before it. Without that it gives up on it when the world is made, and the maps and quests that lead there lead nowhere.
+  Doctor Sick's page (/doctor mod doctorsick)
+✖ Making new land goes wrong: 338 error(s) in the step structures and caves (TerrainFeatures)
+  System.NullReferenceException: Object reference not set to an instance of an object.
+    at Vintagestory.ServerMods.GenStructures.TryGenVillages(IMapRegion region, Int32 chunkX, Int32 chunkZ, Boolean postPass, ITreeAttribute chunkGenParams) in C:\Users\<user>\Documents\game\VSEssentials\Systems\WorldGen\Sta…
+    at Vintagestory.ServerMods.GenStructures.OnChunkColumnGen(IChunkColumnGenerateRequest request) in C:\Users\<user>\Documents\game\VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 291
+    at Vintagestory.Server.ServerSystemSupplyChunks.runGenerators(ChunkColumnLoadRequest chunkRequest, Int32 forPass) in C:\Users\<user>\Documents\game\VintagestoryLib\Server\Systems\World\LoadThread\SupplyChunks.cs:line 19…
+  This follows from the part of world generation that failed to start.
+  First at chunk column 15998, 15998. The game writes these to server-worldgen.log.
+  Each time, a piece of land was left without what that step adds (structures, plants, light and so on). It stays that way: the game doesn't make the same land twice.
+✖ Making new land goes wrong: 49 error(s) in the step the ground (Terrain)
+  System.NullReferenceException: Object reference not set to an instance of an object.
+    at Vintagestory.ServerMods.GenStructures.OnChunkColumnGen(IChunkColumnGenerateRequest request) in C:\Users\<user>\Documents\game\VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 291
+    at Vintagestory.Server.ServerSystemSupplyChunks.runGenerators(ChunkColumnLoadRequest chunkRequest, Int32 forPass) in C:\Users\<user>\Documents\game\VintagestoryLib\Server\Systems\World\LoadThread\SupplyChunks.cs:line 19…
+  This follows from the part of world generation that failed to start.
+  First at chunk column 18497, 18497. The game writes these to server-worldgen.log.
+  Each time, a piece of land was left without what that step adds (structures, plants, light and so on). It stays that way: the game doesn't make the same land twice.
+⚠ Doctor Sick: 4 group(s) of structures can't be set up
+  doctorsick-nofile: its structure file doctorsick:sickmissing isn't there
+  doctorsick-nomatch: no structure file matches doctorsick:sicknothing/*
+  doctorsick-nolayer: the ground block doctorsick:soil-low-normal it should blend into doesn't exist
+    The game has a block called soil-low-normal: 'game:soil-low-normal' would find it.
+  doctorsick-noremap: the list of rock replacements 'sicknogroup' it names doesn't exist
+  The game gives up on a group it can't set up and writes an error as the world starts. Its structures are never placed, and when the group's turn comes while land is made, that can fail with an error too.
+  In a mod's file, a name without a mod in front of it means the mod's own block or file. The game's need 'game:' in front.
+  Doctor Sick's page (/doctor mod doctorsick)
+⚠ Doctor Sick: 2 structure(s) name 4 block(s) or item(s) that don't exist
+  doctorsick:ghostroof (in 1 structure(s))
+  doctorsick:ghostwall (in 1 structure(s))
+  doctorsick:lostcoin (in 1 structure(s))
+  sicknotinstalled:lamp (in 1 structure(s))
+  Some belong to mods that aren't installed: sicknotinstalled
+  1 of them it ships under another name than its own: game:worldgen/schematics/surface/sickgamehut.json
+  The game builds a structure without the blocks it can't find, which leaves holes, and puts unknown items where items are missing.
+  Doctor Sick's page (/doctor mod doctorsick)
+⚠ Doctor Sick: 1 structure(s) are placed at a height someone else chose
+  surface/standalone/witch-hut1: the mod says -3, but the game itself said -9 for a structure of the same name first
+  surface/standalone/monument-s1: the mod says 4, but the structure isn't its own and the game itself said -2 first
+  The game keeps a structure's height offset (how far it is sunk into the ground) by the name of its file alone, without the mod, and the first to give one wins; the game's own files come first. Structures with the same name in different mods share one offset.
+  → For the mod's author: give the structure file a name no other mod uses.
+• Doctor Sick's structures are built with blocks or items from doctordup, which it doesn't list as needed
+  doctordup: in 1 of its structure(s)
+  Without that mod those structures are built with holes. For the mod's author: list it as a dependency in modinfo.json.
+• Doctor Sick sets how often structures are placed ('chanceMultiplier' 1 in worldgen/structures.json), which the game doesn't use: it takes its own, 0.46
+  The game takes this number from its own file alone, whatever a mod's file says. For the mod's author: to make them more or less common, change each group's own chance.
+• Doctor Sick sets how often villages are placed ('chanceMultiplier' 1 in worldgen/villages.json), which the game doesn't use: it takes its own, 0.05
+  The game takes this number from its own file alone, whatever a mod's file says. For the mod's author: to make them more or less common, change each group's own chance.
+⚠ Map to nowhere (doctorsick:sickmap) can never find anything: it looks for structures called 'doctorsick-nowhere', which nothing makes
+  A locator map marks the nearest structure of the group, or the story location, that it names. No mod has either under that name, so the map always says there is no location.
+  Doctor Sick's page (/doctor mod doctorsick)
+• 1 name(s) of groups of structures are used by more than one mod
+  raresurfaceruins: the game itself, Doctor Sick
+  Locator maps and the game's commands find structures by their group's name, so they can't tell these apart.
+⚠ Doctor Crashy makes new land slow: its code takes 60 ms of the 93.9 ms a piece of land takes (64%)
+  60.01 ms  DoctorCrashySystem.SlowLand (plants and creatures)
+  New land is made on the server as players move into it. The longer a piece takes, the longer players wait at the edge of the land they have seen, and the further the server falls behind when several explore at once.
+  → If exploring feels slow, try without it. For the mod's author: the steps above are where the time goes.
+  Doctor Crashy's page (/doctor mod doctorcrashy)
+• Making a piece of new land takes 93.9 ms here: 33.9 ms in the game's own steps, 60 ms in mods'
+  By mod:
+    60.01 ms  64%  Doctor Crashy
+  The slowest steps:
+    60.01 ms  DoctorCrashySystem.SlowLand (plants and creatures)  Doctor Crashy
+    18.57 ms  GenTerra.OnChunkColumnGen (the ground)
+    5.11 ms  GenLightSurvival.OnChunkColumnGeneration (plants and creatures)
+    2.53 ms  GenDeposits.GenChunkColumn (structures and caves)
+    1.72 ms  GenRockStrataNew.GenChunkColumn (the ground)
+    1.61 ms  GenVegetationAndPatches.OnChunkColumnGen (plants and creatures)
+    1.33 ms  GenCaves.GenChunkColumn (the ground)
+    1.14 ms  GenLightSurvival.OnChunkColumnGenerationFlood (light)
+    0.78 ms  GenBlockLayers.OnChunkColumnGeneration (the ground)
+    0.68 ms  GenStructures.OnChunkColumnGen (structures and caves)  (49 error(s))
+    0.18 ms  GenCreatures.OnChunkColumnGen (finishing)
+    0.11 ms  GenCaves.OnMapChunkGen (the map)
+  A new region (16 by 16 pieces of land) takes another 54 ms, once.
+  49 time(s) a step threw an error while it was measured.
+  Measured at 15:24 on 1 piece(s) of test land and the land around them, in 3.8 s.
+  A measured run has the game make a few pieces of land far from anyone, times every step the game and the mods take in it, and throws the land away again: nothing is saved and nothing in the world changes. It takes a few seconds, during which new land for players has to wait.
+  Measure making land again (/doctor fix doctor:landmeasure)

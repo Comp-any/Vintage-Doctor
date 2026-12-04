@@ -1,0 +1,29 @@
+pieces 1/1, 2.0 s, a piece 34.25 ms, a region 46 ms, 0 errors
+GenDeposits.OnMapRegionGen region x1 32.11ms
+GenTerra.OnChunkColumnGen Terrain x81 12.35ms
+GenDungeons.onMapRegionGen region x1 6.61ms
+GenLightSurvival.OnChunkColumnGeneration Vegetation x25 5.57ms
+GenStructures.OnChunkColumnGen TerrainFeatures x49 3.37ms
+SelfTest.TestLandStep Vegetation x25 3.01ms [vintagedoctor]
+GenMaps.OnMapRegionGen region x1 2.86ms
+GenDeposits.GenChunkColumn TerrainFeatures x49 2.47ms
+GenRockStrataNew.OnMapRegionGen region x1 2.27ms
+GenStructures.OnChunkColumnGenPostPass TerrainFeatures x49 2.01ms
+GenVegetationAndPatches.OnMapRegionGen region x1 1.55ms
+GenCaves.GenChunkColumn Terrain x81 1.24ms
+GenVegetationAndPatches.OnChunkColumnGen Vegetation x25 1.10ms
+GenLightSurvival.OnChunkColumnGenerationFlood NeighbourSunLightFlood x9 1.09ms
+GenCreatures.OnMapRegionGen region x1 0.99ms
+GenBlockLayers.OnChunkColumnGeneration Terrain x81 0.81ms
+GenRockStrataNew.GenChunkColumn Terrain x81 0.53ms
+GenPonds.OnChunkColumnGen TerrainFeatures x49 0.25ms
+GenCreatures.OnChunkColumnGen PreDone x1 0.12ms
+GenTerraPostProcess.OnChunkColumnGen TerrainFeatures x49 0.11ms
+GenCaves.OnMapChunkGen mapchunk x81 0.11ms
+GenRivulets.OnChunkColumnGen Vegetation x25 0.09ms
+GenSnowLayer.OnChunkColumnGen NeighbourSunLightFlood x9 0.01ms
+TreeHollows.OnChunkColumnGeneration PreDone x1 0.01ms [primitivesurvival]
+GenHotSprings.GenChunkColumn TerrainFeatures x49 0.00ms
+GenDungeons.onChunkColumnGen TerrainFeatures x49 0.00ms
+GenStoryStructures.OnChunkColumnGen Vegetation x25 0.00ms
+GenDevastationLayer.OnChunkColumnGeneration Terrain x81 0.00ms
