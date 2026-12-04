@@ -1,0 +1,38 @@
+Vintagestory.API.Server/IServerEventAPI.cs-180-
+Vintagestory.API.Server/IServerEventAPI.cs-181-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-182-	/// Registers a method to be called every time the server receives the gait from a client-authoritative mount entity
+Vintagestory.API.Server/IServerEventAPI.cs-183-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-184-	event MountGaitReceivedDelegate MountGaitReceived;
+Vintagestory.API.Server/IServerEventAPI.cs-185-
+Vintagestory.API.Server/IServerEventAPI.cs-186-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-187-	/// Returns the list of currently registered map chunk generator handlers for given world type. Returns an array of handler lists. Each element in the array represents all the handlers for one worldgenpass (see EnumWorldGenPass)
+Vintagestory.API.Server/IServerEventAPI.cs-188-	/// When world type is null, all handlers are returned
+Vintagestory.API.Server/IServerEventAPI.cs-189-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-190-	/// <param name="worldType">"standard" for the vanilla world generator</param>
+Vintagestory.API.Server/IServerEventAPI.cs-191-	/// <returns></returns>
+Vintagestory.API.Server/IServerEventAPI.cs:192:	IWorldGenHandler GetRegisteredWorldGenHandlers(string worldType);
+Vintagestory.API.Server/IServerEventAPI.cs-193-
+Vintagestory.API.Server/IServerEventAPI.cs-194-	bool TriggerTrySpawnEntity(IBlockAccessor blockAccessor, ref EntityProperties properties, Vec3d position, long herdId);
+Vintagestory.API.Server/IServerEventAPI.cs-195-
+Vintagestory.API.Server/IServerEventAPI.cs-196-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-197-	/// If you require neighbour chunk data during world generation, you have to register to this event to receive access to the chunk generator thread. This method is only called once during server startup.
+Vintagestory.API.Server/IServerEventAPI.cs-198-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-199-	/// <param name="handler"></param>
+Vintagestory.API.Server/IServerEventAPI.cs-200-	void GetWorldgenBlockAccessor(WorldGenThreadDelegate handler);
+Vintagestory.API.Server/IServerEventAPI.cs-201-
+Vintagestory.API.Server/IServerEventAPI.cs-202-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-203-	/// Triggered before the first chunk, map chunk or map region is generated, given that the passed on world type has been selected. Called right after the save game has been loaded.
+Vintagestory.API.Server/IServerEventAPI.cs-204-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-205-	/// <param name="handler"></param>
+Vintagestory.API.Server/IServerEventAPI.cs-206-	/// <param name="forWorldType"></param>
+Vintagestory.API.Server/IServerEventAPI.cs-207-	void InitWorldGenerator(Action handler, string forWorldType);
+Vintagestory.API.Server/IServerEventAPI.cs-208-
+Vintagestory.API.Server/IServerEventAPI.cs-209-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-210-	/// Event that is triggered whenever a new column of chunks is being generated. It is always called before the ChunkGenerator event
+Vintagestory.API.Server/IServerEventAPI.cs-211-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-212-	/// <param name="handler"></param>
+Vintagestory.API.Server/IServerEventAPI.cs-213-	/// <param name="forWorldType">For which world types to use this generator</param>
+Vintagestory.API.Server/IServerEventAPI.cs-214-	void MapChunkGeneration(MapChunkGeneratorDelegate handler, string forWorldType);
+Vintagestory.API.Server/IServerEventAPI.cs-215-
+Vintagestory.API.Server/IServerEventAPI.cs-216-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-217-	/// Event that is triggered whenever a new 16x16 section of column of chunks is being generated. It is always called before the ChunkGenerator and before the MapChunkGeneration event

@@ -1,0 +1,19 @@
+Vintagestory.API.Server/IWorldGenHandler.cs-9-	/// List of registered map region generation handlers
+Vintagestory.API.Server/IWorldGenHandler.cs-10-	/// </summary>
+Vintagestory.API.Server/IWorldGenHandler.cs-11-	List<MapRegionGeneratorDelegate> OnMapRegionGen { get; }
+Vintagestory.API.Server/IWorldGenHandler.cs-12-
+Vintagestory.API.Server/IWorldGenHandler.cs-13-	/// <summary>
+Vintagestory.API.Server/IWorldGenHandler.cs-14-	/// List of registered map chunk generation handlers
+Vintagestory.API.Server/IWorldGenHandler.cs-15-	/// </summary>
+Vintagestory.API.Server/IWorldGenHandler.cs-16-	List<MapChunkGeneratorDelegate> OnMapChunkGen { get; }
+Vintagestory.API.Server/IWorldGenHandler.cs-17-
+Vintagestory.API.Server/IWorldGenHandler.cs-18-	/// <summary>
+Vintagestory.API.Server/IWorldGenHandler.cs-19-	/// List of registered map chunk generation handlers per pass (see EnumWorldGenPass)
+Vintagestory.API.Server/IWorldGenHandler.cs-20-	/// </summary>
+Vintagestory.API.Server/IWorldGenHandler.cs:21:	List<ChunkColumnGenerationDelegate>[] OnChunkColumnGen { get; }
+Vintagestory.API.Server/IWorldGenHandler.cs-22-
+Vintagestory.API.Server/IWorldGenHandler.cs-23-	/// <summary>
+Vintagestory.API.Server/IWorldGenHandler.cs-24-	/// Empties all three lists
+Vintagestory.API.Server/IWorldGenHandler.cs-25-	/// </summary>
+Vintagestory.API.Server/IWorldGenHandler.cs-26-	void WipeAllHandlers();
+Vintagestory.API.Server/IWorldGenHandler.cs-27-}

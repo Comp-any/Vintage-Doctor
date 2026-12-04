@@ -1,0 +1,122 @@
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1373-			}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1374-			chunkRequest.MapChunk.currentpass++;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1375-			chunkRequest.MapChunk.DirtyForSaving = true;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1376-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1377-		finally
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1378-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1379-			chunkRequest.generatingLock.ReleaseWriteLock();
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1380-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1381-	}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1382-
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1383-	private void runGenerators(ChunkColumnLoadRequest chunkRequest, int forPass)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1384-	{
+Vintagestory.Server/ServerSystemSupplyChunks.cs:1385:		List<ChunkColumnGenerationDelegate> list = worldgenHandler.OnChunkColumnGen[forPass];
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1386-		if (list == null)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1387-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1388-			return;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1389-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1390-		for (int i = 0; i < list.Count; i++)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1391-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1392-			try
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1393-			{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1394-				list[i](chunkRequest);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1395-			}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1396-			catch (Exception ex)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1397-			{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1398-				ServerMain.Logger.Worldgen("An error was thrown in pass {5} when generating chunk column X={0},Z={1} in world '{3}' with seed {4}\nException {2}\n\n", chunkRequest.chunkX, chunkRequest.chunkZ, ex, server.SaveGameData.WorldName, server.SaveGameData.Seed, chunkRequest.CurrentIncompletePass.ToString());
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1399-				if (chunkRequest.CurrentIncompletePass <= EnumWorldGenPass.Terrain)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1400-				{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1401-					break;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1402-				}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1403-			}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1404-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1405-	}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1406-
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1407-	private bool ensurePrettyNeighbourhood(ChunkColumnLoadRequest chunkRequest)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1408-	{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1409-		if (chunkRequest.CurrentIncompletePass <= EnumWorldGenPass.Terrain)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1410-		{
+--
+Vintagestory.Server/WorldGenHandler.cs-6-namespace Vintagestory.Server;
+Vintagestory.Server/WorldGenHandler.cs-7-
+Vintagestory.Server/WorldGenHandler.cs-8-public class WorldGenHandler : IWorldGenHandler
+Vintagestory.Server/WorldGenHandler.cs-9-{
+Vintagestory.Server/WorldGenHandler.cs-10-	public List<Action> OnInitWorldGen = new List<Action>();
+Vintagestory.Server/WorldGenHandler.cs-11-
+Vintagestory.Server/WorldGenHandler.cs-12-	public List<MapRegionGeneratorDelegate> OnMapRegionGen = new List<MapRegionGeneratorDelegate>();
+Vintagestory.Server/WorldGenHandler.cs-13-
+Vintagestory.Server/WorldGenHandler.cs-14-	public List<MapRegionGeneratorDelegate> OnMapRegionNeighborsLoaded = new List<MapRegionGeneratorDelegate>();
+Vintagestory.Server/WorldGenHandler.cs-15-
+Vintagestory.Server/WorldGenHandler.cs-16-	public List<MapChunkGeneratorDelegate> OnMapChunkGen = new List<MapChunkGeneratorDelegate>();
+Vintagestory.Server/WorldGenHandler.cs-17-
+Vintagestory.Server/WorldGenHandler.cs:18:	public List<ChunkColumnGenerationDelegate>[] OnChunkColumnGen = new List<ChunkColumnGenerationDelegate>[6];
+Vintagestory.Server/WorldGenHandler.cs-19-
+Vintagestory.Server/WorldGenHandler.cs-20-	public Dictionary<string, WorldGenHookDelegate> SpecialHooks = new Dictionary<string, WorldGenHookDelegate>();
+Vintagestory.Server/WorldGenHandler.cs-21-
+Vintagestory.Server/WorldGenHandler.cs-22-	List<MapRegionGeneratorDelegate> IWorldGenHandler.OnMapRegionGen => OnMapRegionGen;
+Vintagestory.Server/WorldGenHandler.cs-23-
+Vintagestory.Server/WorldGenHandler.cs-24-	List<MapChunkGeneratorDelegate> IWorldGenHandler.OnMapChunkGen => OnMapChunkGen;
+Vintagestory.Server/WorldGenHandler.cs-25-
+Vintagestory.Server/WorldGenHandler.cs:26:	List<ChunkColumnGenerationDelegate>[] IWorldGenHandler.OnChunkColumnGen => OnChunkColumnGen;
+Vintagestory.Server/WorldGenHandler.cs-27-
+Vintagestory.Server/WorldGenHandler.cs-28-	public WorldGenHandler()
+Vintagestory.Server/WorldGenHandler.cs-29-	{
+Vintagestory.Server/WorldGenHandler.cs:30:		OnChunkColumnGen[1] = new List<ChunkColumnGenerationDelegate>();
+Vintagestory.Server/WorldGenHandler.cs:31:		OnChunkColumnGen[2] = new List<ChunkColumnGenerationDelegate>();
+Vintagestory.Server/WorldGenHandler.cs:32:		OnChunkColumnGen[3] = new List<ChunkColumnGenerationDelegate>();
+Vintagestory.Server/WorldGenHandler.cs:33:		OnChunkColumnGen[4] = new List<ChunkColumnGenerationDelegate>();
+Vintagestory.Server/WorldGenHandler.cs:34:		OnChunkColumnGen[5] = new List<ChunkColumnGenerationDelegate>();
+Vintagestory.Server/WorldGenHandler.cs-35-	}
+Vintagestory.Server/WorldGenHandler.cs-36-
+Vintagestory.Server/WorldGenHandler.cs-37-	public void WipeAllHandlers()
+Vintagestory.Server/WorldGenHandler.cs-38-	{
+Vintagestory.Server/WorldGenHandler.cs-39-		OnMapRegionGen.Clear();
+Vintagestory.Server/WorldGenHandler.cs-40-		OnMapChunkGen.Clear();
+Vintagestory.Server/WorldGenHandler.cs:41:		for (int i = 0; i < OnChunkColumnGen.Length; i++)
+Vintagestory.Server/WorldGenHandler.cs-42-		{
+Vintagestory.Server/WorldGenHandler.cs:43:			if (OnChunkColumnGen[i] != null)
+Vintagestory.Server/WorldGenHandler.cs-44-			{
+Vintagestory.Server/WorldGenHandler.cs:45:				OnChunkColumnGen[i].Clear();
+Vintagestory.Server/WorldGenHandler.cs-46-			}
+Vintagestory.Server/WorldGenHandler.cs-47-		}
+Vintagestory.Server/WorldGenHandler.cs-48-	}
+Vintagestory.Server/WorldGenHandler.cs-49-}
+--
+Vintagestory.Server/ServerEventAPI.cs-625-	public void MapRegionNeighborsLoaded(MapRegionGeneratorDelegate handler, string worldType)
+Vintagestory.Server/ServerEventAPI.cs-626-	{
+Vintagestory.Server/ServerEventAPI.cs-627-		server.ModEventManager.GetOrCreateWorldGenHandler(worldType).OnMapRegionNeighborsLoaded.Add(handler);
+Vintagestory.Server/ServerEventAPI.cs-628-	}
+Vintagestory.Server/ServerEventAPI.cs-629-
+Vintagestory.Server/ServerEventAPI.cs-630-	public void MapChunkGeneration(MapChunkGeneratorDelegate handler, string worldType)
+Vintagestory.Server/ServerEventAPI.cs-631-	{
+Vintagestory.Server/ServerEventAPI.cs-632-		server.ModEventManager.GetOrCreateWorldGenHandler(worldType).OnMapChunkGen.Add(handler);
+Vintagestory.Server/ServerEventAPI.cs-633-	}
+Vintagestory.Server/ServerEventAPI.cs-634-
+Vintagestory.Server/ServerEventAPI.cs-635-	public void ChunkColumnGeneration(ChunkColumnGenerationDelegate handler, EnumWorldGenPass pass, string worldType)
+Vintagestory.Server/ServerEventAPI.cs-636-	{
+Vintagestory.Server/ServerEventAPI.cs:637:		server.ModEventManager.GetWorldGenHandler(worldType).OnChunkColumnGen[(int)pass].Add(handler);
+Vintagestory.Server/ServerEventAPI.cs-638-	}
+Vintagestory.Server/ServerEventAPI.cs-639-
+Vintagestory.Server/ServerEventAPI.cs-640-	public void PreventTerrainHeightSmoothing(PreventTerrainHeightSmoothingDelegate handler)
+Vintagestory.Server/ServerEventAPI.cs-641-	{
+Vintagestory.Server/ServerEventAPI.cs-642-		TerrainHeightSmoothingPrevention += handler;
+Vintagestory.Server/ServerEventAPI.cs-643-	}
+Vintagestory.Server/ServerEventAPI.cs-644-
+Vintagestory.Server/ServerEventAPI.cs-645-	public void IsTerrainHeightSmoothingPrevented(int chunkX, int chunkZ, BoolRef result)
+Vintagestory.Server/ServerEventAPI.cs-646-	{
+Vintagestory.Server/ServerEventAPI.cs-647-		Trigger(TerrainHeightSmoothingPrevention?.GetInvocationList(), "TerrainHeightSmoothingPrevention", (PreventTerrainHeightSmoothingDelegate dele) =>
+Vintagestory.Server/ServerEventAPI.cs-648-		{
+Vintagestory.Server/ServerEventAPI.cs-649-			dele?.Invoke(chunkX, chunkZ, result);
+Vintagestory.Server/ServerEventAPI.cs-650-		});
+Vintagestory.Server/ServerEventAPI.cs-651-	}
+Vintagestory.Server/ServerEventAPI.cs-652-
+Vintagestory.Server/ServerEventAPI.cs-653-	public void InitWorldGenerator(Action handler, string worldType)
+Vintagestory.Server/ServerEventAPI.cs-654-	{
+Vintagestory.Server/ServerEventAPI.cs-655-		server.ModEventManager.GetOrCreateWorldGenHandler(worldType).OnInitWorldGen.Add(handler);
+Vintagestory.Server/ServerEventAPI.cs-656-	}
+Vintagestory.Server/ServerEventAPI.cs-657-
+Vintagestory.Server/ServerEventAPI.cs-658-	public object TriggerInitWorldGen()
+Vintagestory.Server/ServerEventAPI.cs-659-	{
+Vintagestory.Server/ServerEventAPI.cs-660-		server.ModEventManager.WorldgenHandlers.TryGetValue(server.SaveGameData.WorldType, out var value);
+Vintagestory.Server/ServerEventAPI.cs-661-		if (value == null)
+Vintagestory.Server/ServerEventAPI.cs-662-		{

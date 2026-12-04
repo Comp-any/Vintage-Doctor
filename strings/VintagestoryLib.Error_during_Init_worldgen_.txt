@@ -1,0 +1,38 @@
+Vintagestory.Server/ServerEventAPI.cs-663-			server.api.Logger.Error("This save game requires world generator " + server.SaveGameData.WorldType + " but no such generator was found! No terrain will generate!");
+Vintagestory.Server/ServerEventAPI.cs-664-			value = new WorldGenHandler();
+Vintagestory.Server/ServerEventAPI.cs-665-		}
+Vintagestory.Server/ServerEventAPI.cs-666-		foreach (Action item in value.OnInitWorldGen)
+Vintagestory.Server/ServerEventAPI.cs-667-		{
+Vintagestory.Server/ServerEventAPI.cs-668-			try
+Vintagestory.Server/ServerEventAPI.cs-669-			{
+Vintagestory.Server/ServerEventAPI.cs-670-				server.api.Logger.VerboseDebug("Init worldgen for " + item.Target.GetType().Name);
+Vintagestory.Server/ServerEventAPI.cs-671-				item();
+Vintagestory.Server/ServerEventAPI.cs-672-			}
+Vintagestory.Server/ServerEventAPI.cs-673-			catch (Exception e)
+Vintagestory.Server/ServerEventAPI.cs-674-			{
+Vintagestory.Server/ServerEventAPI.cs:675:				server.api.Logger.Error("Error during Init worldgen for " + item.Target.GetType().FullName);
+Vintagestory.Server/ServerEventAPI.cs-676-				server.api.Logger.Error(e);
+Vintagestory.Server/ServerEventAPI.cs-677-			}
+Vintagestory.Server/ServerEventAPI.cs-678-		}
+Vintagestory.Server/ServerEventAPI.cs-679-		server.api.Logger.VerboseDebug("Done all worldgens");
+Vintagestory.Server/ServerEventAPI.cs-680-		return value;
+Vintagestory.Server/ServerEventAPI.cs-681-	}
+Vintagestory.Server/ServerEventAPI.cs-682-
+Vintagestory.Server/ServerEventAPI.cs-683-	public void WorldgenHook(WorldGenHookDelegate handler, string worldType, string hook)
+Vintagestory.Server/ServerEventAPI.cs-684-	{
+Vintagestory.Server/ServerEventAPI.cs-685-		server.ModEventManager.GetOrCreateWorldGenHandler(worldType).SpecialHooks[hook] = handler;
+Vintagestory.Server/ServerEventAPI.cs-686-	}
+Vintagestory.Server/ServerEventAPI.cs-687-
+Vintagestory.Server/ServerEventAPI.cs-688-	public void TriggerWorldgenHook(string hook, IBlockAccessor blockAccessor, BlockPos pos, string param)
+Vintagestory.Server/ServerEventAPI.cs-689-	{
+Vintagestory.Server/ServerEventAPI.cs-690-		server.ModEventManager.WorldgenHandlers.TryGetValue(server.SaveGameData.WorldType, out var value);
+Vintagestory.Server/ServerEventAPI.cs-691-		if (value == null)
+Vintagestory.Server/ServerEventAPI.cs-692-		{
+Vintagestory.Server/ServerEventAPI.cs-693-			return;
+Vintagestory.Server/ServerEventAPI.cs-694-		}
+Vintagestory.Server/ServerEventAPI.cs-695-		try
+Vintagestory.Server/ServerEventAPI.cs-696-		{
+Vintagestory.Server/ServerEventAPI.cs-697-			if (value.SpecialHooks.TryGetValue(hook, out var value2))
+Vintagestory.Server/ServerEventAPI.cs-698-			{
+Vintagestory.Server/ServerEventAPI.cs-699-				value2(blockAccessor, pos, param);
+Vintagestory.Server/ServerEventAPI.cs-700-			}

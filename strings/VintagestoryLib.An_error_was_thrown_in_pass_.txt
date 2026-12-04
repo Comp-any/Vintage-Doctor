@@ -1,0 +1,38 @@
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1386-		if (list == null)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1387-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1388-			return;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1389-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1390-		for (int i = 0; i < list.Count; i++)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1391-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1392-			try
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1393-			{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1394-				list[i](chunkRequest);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1395-			}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1396-			catch (Exception ex)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1397-			{
+Vintagestory.Server/ServerSystemSupplyChunks.cs:1398:				ServerMain.Logger.Worldgen("An error was thrown in pass {5} when generating chunk column X={0},Z={1} in world '{3}' with seed {4}\nException {2}\n\n", chunkRequest.chunkX, chunkRequest.chunkZ, ex, server.SaveGameData.WorldName, server.SaveGameData.Seed, chunkRequest.CurrentIncompletePass.ToString());
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1399-				if (chunkRequest.CurrentIncompletePass <= EnumWorldGenPass.Terrain)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1400-				{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1401-					break;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1402-				}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1403-			}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1404-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1405-	}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1406-
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1407-	private bool ensurePrettyNeighbourhood(ChunkColumnLoadRequest chunkRequest)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1408-	{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1409-		if (chunkRequest.CurrentIncompletePass <= EnumWorldGenPass.Terrain)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1410-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1411-			return true;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1412-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1413-		bool result = true;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1414-		int currentIncompletePass_AsInt = chunkRequest.CurrentIncompletePass_AsInt;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1415-		int num = Math.Max(chunkRequest.chunkX - 1, 0);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1416-		int num2 = Math.Min(chunkRequest.chunkX + 1, server.WorldMap.ChunkMapSizeX - 1);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1417-		int num3 = Math.Max(chunkRequest.chunkZ - 1, 0);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1418-		int num4 = Math.Min(chunkRequest.chunkZ + 1, server.WorldMap.ChunkMapSizeZ - 1);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1419-		if (!chunkRequest.prettified && !EnsureQueueSpace(chunkRequest))
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1420-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1421-			return false;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1422-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1423-		for (int i = num; i <= num2; i++)

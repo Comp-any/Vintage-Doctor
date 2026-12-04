@@ -1,0 +1,155 @@
+Vintagestory.GameContent/GenStoryStructures.cs-59-		this.api = api;
+Vintagestory.GameContent/GenStoryStructures.cs-60-		base.StartServerSide(api);
+Vintagestory.GameContent/GenStoryStructures.cs-61-		api.Event.SaveGameLoaded += Event_SaveGameLoaded;
+Vintagestory.GameContent/GenStoryStructures.cs-62-		api.Event.GameWorldSave += Event_GameWorldSave;
+Vintagestory.GameContent/GenStoryStructures.cs-63-		api.Event.PlayerJoin += OnPlayerJoined;
+Vintagestory.GameContent/GenStoryStructures.cs-64-		Structures = new StoryStructures();
+Vintagestory.GameContent/GenStoryStructures.cs-65-		ModSystemWorldGenStructures modSystem = api.ModLoader.GetModSystem<ModSystemWorldGenStructures>();
+Vintagestory.GameContent/GenStoryStructures.cs-66-		modSystem.RegisterProvider(Structures);
+Vintagestory.GameContent/GenStoryStructures.cs-67-		modSystem.OnRegenFinalized += FinalizeRegeneration;
+Vintagestory.GameContent/GenStoryStructures.cs-68-		if (TerraGenConfig.DoDecorationPass)
+Vintagestory.GameContent/GenStoryStructures.cs-69-		{
+Vintagestory.GameContent/GenStoryStructures.cs-70-			api.Event.InitWorldGenerator(InitWorldGen, "standard");
+Vintagestory.GameContent/GenStoryStructures.cs:71:			api.Event.ChunkColumnGeneration(OnChunkColumnGen, EnumWorldGenPass.Vegetation, "standard");
+Vintagestory.GameContent/GenStoryStructures.cs-72-			api.Event.GetWorldgenBlockAccessor(OnWorldGenBlockAccessor);
+Vintagestory.GameContent/GenStoryStructures.cs-73-			api.Event.WorldgenHook(GenerateHookStructure, "standard", "genHookStructure");
+Vintagestory.GameContent/GenStoryStructures.cs-74-			api.ModLoader.GetModSystem<GenVegetationAndPatches>().RegisterPatchModifier(this);
+Vintagestory.GameContent/GenStoryStructures.cs-75-			genBlockLayers = api.ModLoader.GetModSystem<GenBlockLayers>();
+Vintagestory.GameContent/GenStoryStructures.cs-76-		}
+Vintagestory.GameContent/GenStoryStructures.cs-77-		api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () =>
+Vintagestory.GameContent/GenStoryStructures.cs-78-		{
+Vintagestory.GameContent/GenStoryStructures.cs-79-			if (genStoryStructures)
+Vintagestory.GameContent/GenStoryStructures.cs-80-			{
+Vintagestory.GameContent/GenStoryStructures.cs-81-				api.ChatCommands.GetOrCreate("wgen").BeginSubCommand("story").BeginSubCommand("tp")
+Vintagestory.GameContent/GenStoryStructures.cs-82-					.WithRootAlias("tpstoryloc")
+Vintagestory.GameContent/GenStoryStructures.cs-83-					.WithDescription("Teleport to a story structure instance")
+Vintagestory.GameContent/GenStoryStructures.cs-84-					.RequiresPrivilege(Privilege.controlserver)
+Vintagestory.GameContent/GenStoryStructures.cs-85-					.RequiresPlayer()
+Vintagestory.GameContent/GenStoryStructures.cs-86-					.WithArgs(api.ChatCommands.Parsers.WordRange("code", scfg.Structures.Select((WorldGenStoryStructure s) => s.Code).ToArray()))
+Vintagestory.GameContent/GenStoryStructures.cs-87-					.HandleWith(OnTpStoryLoc)
+Vintagestory.GameContent/GenStoryStructures.cs-88-					.EndSubCommand()
+Vintagestory.GameContent/GenStoryStructures.cs-89-					.EndSubCommand();
+Vintagestory.GameContent/GenStoryStructures.cs-90-			}
+Vintagestory.GameContent/GenStoryStructures.cs-91-		});
+Vintagestory.GameContent/GenStoryStructures.cs-92-		api.ChatCommands.GetOrCreate("wgen").BeginSubCommand("story").BeginSubCommand("setpos")
+Vintagestory.GameContent/GenStoryStructures.cs-93-			.WithRootAlias("setstorystrucpos")
+Vintagestory.GameContent/GenStoryStructures.cs-94-			.WithDescription("Set the location of a story structure")
+Vintagestory.GameContent/GenStoryStructures.cs-95-			.RequiresPrivilege(Privilege.controlserver)
+Vintagestory.GameContent/GenStoryStructures.cs-96-			.WithArgs(api.ChatCommands.Parsers.Word("code"), api.ChatCommands.Parsers.WorldPosition("position"), api.ChatCommands.Parsers.OptionalBool("confirm"))
+--
+Vintagestory.GameContent/GenStoryStructures.cs-528-				item.AllowUseEveryone = false;
+Vintagestory.GameContent/GenStoryStructures.cs-529-				item.AllowTraverseEveryone = true;
+Vintagestory.GameContent/GenStoryStructures.cs-530-			}
+Vintagestory.GameContent/GenStoryStructures.cs-531-		}
+Vintagestory.GameContent/GenStoryStructures.cs-532-		api.WorldManager.SaveGame.StoreData("storyLocUpgrade-1.21.0-pre.3", data: true);
+Vintagestory.GameContent/GenStoryStructures.cs-533-	}
+Vintagestory.GameContent/GenStoryStructures.cs-534-
+Vintagestory.GameContent/GenStoryStructures.cs-535-	private void OnWorldGenBlockAccessor(IChunkProviderThread chunkProvider)
+Vintagestory.GameContent/GenStoryStructures.cs-536-	{
+Vintagestory.GameContent/GenStoryStructures.cs-537-		worldgenBlockAccessor = chunkProvider.GetBlockAccessor(updateHeightmap: false);
+Vintagestory.GameContent/GenStoryStructures.cs-538-	}
+Vintagestory.GameContent/GenStoryStructures.cs-539-
+Vintagestory.GameContent/GenStoryStructures.cs:540:	private void OnChunkColumnGen(IChunkColumnGenerateRequest request)
+Vintagestory.GameContent/GenStoryStructures.cs-541-	{
+Vintagestory.GameContent/GenStoryStructures.cs-542-		if (!genStoryStructures)
+Vintagestory.GameContent/GenStoryStructures.cs-543-		{
+Vintagestory.GameContent/GenStoryStructures.cs-544-			return;
+Vintagestory.GameContent/GenStoryStructures.cs-545-		}
+Vintagestory.GameContent/GenStoryStructures.cs-546-		IServerChunk[] chunks = request.Chunks;
+Vintagestory.GameContent/GenStoryStructures.cs-547-		int chunkX = request.ChunkX;
+Vintagestory.GameContent/GenStoryStructures.cs-548-		int chunkZ = request.ChunkZ;
+Vintagestory.GameContent/GenStoryStructures.cs-549-		tmpCuboid.Set(chunkX * 32, 0, chunkZ * 32, chunkX * 32 + 32, chunks.Length * 32, chunkZ * 32 + 32);
+Vintagestory.GameContent/GenStoryStructures.cs-550-		worldgenBlockAccessor.BeginColumn();
+Vintagestory.GameContent/GenStoryStructures.cs-551-		foreach (KeyValuePair<string, StoryStructureLocation> structure in Structures)
+Vintagestory.GameContent/GenStoryStructures.cs-552-		{
+Vintagestory.GameContent/GenStoryStructures.cs-553-			var (strucCode, storyStructureLocation2) = structure;
+Vintagestory.GameContent/GenStoryStructures.cs-554-			Cuboidi location = storyStructureLocation2.Location;
+Vintagestory.GameContent/GenStoryStructures.cs-555-			if (!location.Intersects(tmpCuboid))
+Vintagestory.GameContent/GenStoryStructures.cs-556-			{
+Vintagestory.GameContent/GenStoryStructures.cs-557-				continue;
+Vintagestory.GameContent/GenStoryStructures.cs-558-			}
+Vintagestory.GameContent/GenStoryStructures.cs-559-			if (!storyStructureLocation2.DidGenerate)
+Vintagestory.GameContent/GenStoryStructures.cs-560-			{
+Vintagestory.GameContent/GenStoryStructures.cs-561-				storyStructureLocation2.DidGenerate = true;
+Vintagestory.GameContent/GenStoryStructures.cs-562-				StoryStructureInstancesDirty = true;
+Vintagestory.GameContent/GenStoryStructures.cs-563-			}
+Vintagestory.GameContent/GenStoryStructures.cs-564-			BlockPos blockPos = new BlockPos(location.X1, location.Y1, location.Z1, 0);
+Vintagestory.GameContent/GenStoryStructures.cs-565-			WorldGenStoryStructure worldGenStoryStructure = scfg.Structures.First((WorldGenStoryStructure s) => s.Code == strucCode);
+--
+Vintagestory.ServerMods/GenDevastationLayer.cs-60-	}
+Vintagestory.ServerMods/GenDevastationLayer.cs-61-
+Vintagestory.ServerMods/GenDevastationLayer.cs-62-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.ServerMods/GenDevastationLayer.cs-63-	{
+Vintagestory.ServerMods/GenDevastationLayer.cs-64-		this.api = api;
+Vintagestory.ServerMods/GenDevastationLayer.cs-65-		if (api.World.Config.GetAsString("loreContent", "true").ToBool(defaultValue: true))
+Vintagestory.ServerMods/GenDevastationLayer.cs-66-		{
+Vintagestory.ServerMods/GenDevastationLayer.cs-67-			api.Event.InitWorldGenerator(InitWorldGen, "standard");
+Vintagestory.ServerMods/GenDevastationLayer.cs-68-			api.Event.PreventTerrainHeightSmoothing(SuppressSmoothing);
+Vintagestory.ServerMods/GenDevastationLayer.cs-69-			api.Event.PlayerJoin += Event_PlayerJoin;
+Vintagestory.ServerMods/GenDevastationLayer.cs-70-			if (TerraGenConfig.DoDecorationPass)
+Vintagestory.ServerMods/GenDevastationLayer.cs-71-			{
+Vintagestory.ServerMods/GenDevastationLayer.cs:72:				api.Event.ChunkColumnGeneration(OnChunkColumnGeneration, EnumWorldGenPass.Terrain, "standard");
+Vintagestory.ServerMods/GenDevastationLayer.cs-73-				api.Event.GetWorldgenBlockAccessor(OnWorldGenBlockAccessor);
+Vintagestory.ServerMods/GenDevastationLayer.cs-74-			}
+Vintagestory.ServerMods/GenDevastationLayer.cs-75-			distDistort = new SimplexNoise(new double[4] { 14.0, 9.0, 6.0, 3.0 }, new double[4] { 0.01, 0.02, 0.04, 0.08 }, api.World.SeaLevel + 20980);
+Vintagestory.ServerMods/GenDevastationLayer.cs-76-		}
+Vintagestory.ServerMods/GenDevastationLayer.cs-77-	}
+Vintagestory.ServerMods/GenDevastationLayer.cs-78-
+Vintagestory.ServerMods/GenDevastationLayer.cs-79-	public void SuppressSmoothing(int chunkX, int chunkZ, BoolRef prevent)
+Vintagestory.ServerMods/GenDevastationLayer.cs-80-	{
+Vintagestory.ServerMods/GenDevastationLayer.cs-81-		if (!prevent.GetValue() && devastationLocation != null)
+Vintagestory.ServerMods/GenDevastationLayer.cs-82-		{
+Vintagestory.ServerMods/GenDevastationLayer.cs-83-			BlockPos centerPos = devastationLocation.CenterPos;
+Vintagestory.ServerMods/GenDevastationLayer.cs-84-			int generationRadius = devastationLocation.GenerationRadius;
+Vintagestory.ServerMods/GenDevastationLayer.cs-85-			int num = chunkX * 32 + 16;
+Vintagestory.ServerMods/GenDevastationLayer.cs-86-			int num2 = chunkZ * 32 + 16;
+Vintagestory.ServerMods/GenDevastationLayer.cs-87-			if (centerPos.HorDistanceSqTo(num, num2) < (float)(generationRadius * generationRadius))
+Vintagestory.ServerMods/GenDevastationLayer.cs-88-			{
+Vintagestory.ServerMods/GenDevastationLayer.cs-89-				prevent.SetValue(value_: true);
+Vintagestory.ServerMods/GenDevastationLayer.cs-90-			}
+Vintagestory.ServerMods/GenDevastationLayer.cs-91-		}
+Vintagestory.ServerMods/GenDevastationLayer.cs-92-	}
+Vintagestory.ServerMods/GenDevastationLayer.cs-93-
+Vintagestory.ServerMods/GenDevastationLayer.cs-94-	private void Event_PlayerJoin(IServerPlayer byPlayer)
+Vintagestory.ServerMods/GenDevastationLayer.cs-95-	{
+Vintagestory.ServerMods/GenDevastationLayer.cs-96-		if (devastationLocation != null)
+Vintagestory.ServerMods/GenDevastationLayer.cs-97-		{
+--
+Vintagestory.ServerMods/GenDevastationLayer.cs-159-	}
+Vintagestory.ServerMods/GenDevastationLayer.cs-160-
+Vintagestory.ServerMods/GenDevastationLayer.cs-161-	private int GetBlockId(string code)
+Vintagestory.ServerMods/GenDevastationLayer.cs-162-	{
+Vintagestory.ServerMods/GenDevastationLayer.cs-163-		return api.World.GetBlock(new AssetLocation(code))?.BlockId ?? gcfg.defaultRockId;
+Vintagestory.ServerMods/GenDevastationLayer.cs-164-	}
+Vintagestory.ServerMods/GenDevastationLayer.cs-165-
+Vintagestory.ServerMods/GenDevastationLayer.cs-166-	public BitmapRef BitmapCreateFromPng(IAsset asset)
+Vintagestory.ServerMods/GenDevastationLayer.cs-167-	{
+Vintagestory.ServerMods/GenDevastationLayer.cs-168-		return new BitmapExternal(asset.Data, asset.Data.Length, api.Logger);
+Vintagestory.ServerMods/GenDevastationLayer.cs-169-	}
+Vintagestory.ServerMods/GenDevastationLayer.cs-170-
+Vintagestory.ServerMods/GenDevastationLayer.cs:171:	private void OnChunkColumnGeneration(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenDevastationLayer.cs-172-	{
+Vintagestory.ServerMods/GenDevastationLayer.cs-173-		if (devastationLocation == null)
+Vintagestory.ServerMods/GenDevastationLayer.cs-174-		{
+Vintagestory.ServerMods/GenDevastationLayer.cs-175-			return;
+Vintagestory.ServerMods/GenDevastationLayer.cs-176-		}
+Vintagestory.ServerMods/GenDevastationLayer.cs-177-		BlockPos centerPos = devastationLocation.CenterPos;
+Vintagestory.ServerMods/GenDevastationLayer.cs-178-		int generationRadius = devastationLocation.GenerationRadius;
+Vintagestory.ServerMods/GenDevastationLayer.cs-179-		int num = request.ChunkX * 32 + 16;
+Vintagestory.ServerMods/GenDevastationLayer.cs-180-		int num2 = request.ChunkZ * 32 + 16;
+Vintagestory.ServerMods/GenDevastationLayer.cs-181-		if ((double)centerPos.HorDistanceSqTo(num, num2) >= (double)((generationRadius + 200) * (generationRadius + 200)))
+Vintagestory.ServerMods/GenDevastationLayer.cs-182-		{
+Vintagestory.ServerMods/GenDevastationLayer.cs-183-			return;
+Vintagestory.ServerMods/GenDevastationLayer.cs-184-		}
+Vintagestory.ServerMods/GenDevastationLayer.cs-185-		Random rand = api.World.Rand;
+Vintagestory.ServerMods/GenDevastationLayer.cs-186-		IServerChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenDevastationLayer.cs-187-		IMapChunk mapChunk = chunks[0].MapChunk;
+Vintagestory.ServerMods/GenDevastationLayer.cs-188-		if (ShouldGenerateDim2Terrain(request.ChunkX, request.ChunkZ))
+Vintagestory.ServerMods/GenDevastationLayer.cs-189-		{
+Vintagestory.ServerMods/GenDevastationLayer.cs-190-			api.WorldManager.CreateChunkColumnForDimension(request.ChunkX, request.ChunkZ, 2);
+Vintagestory.ServerMods/GenDevastationLayer.cs-191-			GenerateDim2ChunkColumn(request.ChunkX, request.ChunkZ, mapChunk.WorldGenTerrainHeightMap);
+Vintagestory.ServerMods/GenDevastationLayer.cs-192-		}
+Vintagestory.ServerMods/GenDevastationLayer.cs-193-		float num3 = (float)DevastationBlockIds.Length - 1.01f;
+Vintagestory.ServerMods/GenDevastationLayer.cs-194-		float num4 = DevastationBlockIds.Length;
+Vintagestory.ServerMods/GenDevastationLayer.cs-195-		float num5 = (float)DevastationBlockIds.Length * 2f;
+Vintagestory.ServerMods/GenDevastationLayer.cs-196-		for (int i = 0; i < 32; i++)

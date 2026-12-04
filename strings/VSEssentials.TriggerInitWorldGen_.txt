@@ -1,0 +1,38 @@
+Vintagestory.ServerMods/WgenCommands.cs-1568-		}
+Vintagestory.ServerMods/WgenCommands.cs-1569-		else
+Vintagestory.ServerMods/WgenCommands.cs-1570-		{
+Vintagestory.ServerMods/WgenCommands.cs-1571-			api.Logger.Notification(message);
+Vintagestory.ServerMods/WgenCommands.cs-1572-		}
+Vintagestory.ServerMods/WgenCommands.cs-1573-		TextCommandResult result;
+Vintagestory.ServerMods/WgenCommands.cs-1574-		if (api.Server.PauseThread("chunkdbthread"))
+Vintagestory.ServerMods/WgenCommands.cs-1575-		{
+Vintagestory.ServerMods/WgenCommands.cs-1576-			api.Assets.Reload(AssetCategory.worldgen);
+Vintagestory.ServerMods/WgenCommands.cs-1577-			api.ModLoader.GetModSystem<ModJsonPatchLoader>().ApplyPatches("worldgen/");
+Vintagestory.ServerMods/WgenCommands.cs-1578-			NoiseLandforms.LoadLandforms(api);
+Vintagestory.ServerMods/WgenCommands.cs-1579-			api.ModLoader.GetModSystem<GenDeposits>().reloadWorldGen();
+Vintagestory.ServerMods/WgenCommands.cs:1580:			api.Event.TriggerInitWorldGen();
+Vintagestory.ServerMods/WgenCommands.cs-1581-			result = Regen(caller, onlydelete: false, landform, coords, regCoords, aroundPlayer, deleteRegion);
+Vintagestory.ServerMods/WgenCommands.cs-1582-		}
+Vintagestory.ServerMods/WgenCommands.cs-1583-		else
+Vintagestory.ServerMods/WgenCommands.cs-1584-		{
+Vintagestory.ServerMods/WgenCommands.cs-1585-			result = TextCommandResult.Success("Unable to regenerate chunks. Was not able to pause the chunk gen thread");
+Vintagestory.ServerMods/WgenCommands.cs-1586-		}
+Vintagestory.ServerMods/WgenCommands.cs-1587-		api.Server.ResumeThread("chunkdbthread");
+Vintagestory.ServerMods/WgenCommands.cs-1588-		return result;
+Vintagestory.ServerMods/WgenCommands.cs-1589-	}
+Vintagestory.ServerMods/WgenCommands.cs-1590-
+Vintagestory.ServerMods/WgenCommands.cs-1591-	private TextCommandResult Regen(Caller caller, bool onlydelete, string landforms, List<Vec2i> coords, HashSet<Vec2i> regCoords, bool aroundPlayer = false, bool deleteRegion = false)
+Vintagestory.ServerMods/WgenCommands.cs-1592-	{
+Vintagestory.ServerMods/WgenCommands.cs-1593-		int chunkMidX = api.WorldManager.MapSizeX / 32 / 2;
+Vintagestory.ServerMods/WgenCommands.cs-1594-		int chunkMidZ = api.WorldManager.MapSizeZ / 32 / 2;
+Vintagestory.ServerMods/WgenCommands.cs-1595-		IServerPlayer player = caller.Player as IServerPlayer;
+Vintagestory.ServerMods/WgenCommands.cs-1596-		if (aroundPlayer && player != null)
+Vintagestory.ServerMods/WgenCommands.cs-1597-		{
+Vintagestory.ServerMods/WgenCommands.cs-1598-			chunkMidX = (int)player.Entity.Pos.X / 32;
+Vintagestory.ServerMods/WgenCommands.cs-1599-			chunkMidZ = (int)player.Entity.Pos.Z / 32;
+Vintagestory.ServerMods/WgenCommands.cs-1600-		}
+Vintagestory.ServerMods/WgenCommands.cs-1601-		ModSystemWorldGenStructures modSys = api.ModLoader.GetModSystem<ModSystemWorldGenStructures>();
+Vintagestory.ServerMods/WgenCommands.cs-1602-		int num = api.WorldManager.RegionSize / 32;
+Vintagestory.ServerMods/WgenCommands.cs-1603-		TreeAttribute treeAttribute = null;
+Vintagestory.ServerMods/WgenCommands.cs-1604-		if (deleteRegion && !onlydelete)
+Vintagestory.ServerMods/WgenCommands.cs-1605-		{

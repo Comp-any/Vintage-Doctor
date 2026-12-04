@@ -1,0 +1,36 @@
+Vintagestory.Server/ServerLogger.cs-16-		switch (logType)
+Vintagestory.Server/ServerLogger.cs-17-		{
+Vintagestory.Server/ServerLogger.cs-18-		case EnumLogType.Audit:
+Vintagestory.Server/ServerLogger.cs-19-			return Path.Combine(GamePaths.Logs, "server-audit.log");
+Vintagestory.Server/ServerLogger.cs-20-		case EnumLogType.Chat:
+Vintagestory.Server/ServerLogger.cs-21-			return Path.Combine(GamePaths.Logs, "server-chat.log");
+Vintagestory.Server/ServerLogger.cs-22-		case EnumLogType.Build:
+Vintagestory.Server/ServerLogger.cs-23-			return Path.Combine(GamePaths.Logs, "server-build.log");
+Vintagestory.Server/ServerLogger.cs-24-		case EnumLogType.VerboseDebug:
+Vintagestory.Server/ServerLogger.cs-25-		case EnumLogType.Debug:
+Vintagestory.Server/ServerLogger.cs-26-			return Path.Combine(GamePaths.Logs, "server-debug.log");
+Vintagestory.Server/ServerLogger.cs-27-		case EnumLogType.Worldgen:
+Vintagestory.Server/ServerLogger.cs:28:			return Path.Combine(GamePaths.Logs, "server-worldgen.log");
+Vintagestory.Server/ServerLogger.cs-29-		default:
+Vintagestory.Server/ServerLogger.cs-30-			return Path.Combine(GamePaths.Logs, "server-main.log");
+Vintagestory.Server/ServerLogger.cs-31-		}
+Vintagestory.Server/ServerLogger.cs-32-	}
+Vintagestory.Server/ServerLogger.cs-33-
+Vintagestory.Server/ServerLogger.cs-34-	public override bool printToConsole(EnumLogType logType)
+Vintagestory.Server/ServerLogger.cs-35-	{
+Vintagestory.Server/ServerLogger.cs-36-		if (logType != EnumLogType.VerboseDebug && logType != EnumLogType.StoryEvent && logType != EnumLogType.Build)
+Vintagestory.Server/ServerLogger.cs-37-		{
+Vintagestory.Server/ServerLogger.cs-38-			return logType != EnumLogType.Audit;
+Vintagestory.Server/ServerLogger.cs-39-		}
+Vintagestory.Server/ServerLogger.cs-40-		return false;
+Vintagestory.Server/ServerLogger.cs-41-	}
+Vintagestory.Server/ServerLogger.cs-42-
+Vintagestory.Server/ServerLogger.cs-43-	public override bool printToDebugWindow(EnumLogType logType)
+Vintagestory.Server/ServerLogger.cs-44-	{
+Vintagestory.Server/ServerLogger.cs-45-		if (logType != EnumLogType.VerboseDebug && logType != EnumLogType.StoryEvent)
+Vintagestory.Server/ServerLogger.cs-46-		{
+Vintagestory.Server/ServerLogger.cs-47-			return logType != EnumLogType.Build;
+Vintagestory.Server/ServerLogger.cs-48-		}
+Vintagestory.Server/ServerLogger.cs-49-		return false;
+Vintagestory.Server/ServerLogger.cs-50-	}
+Vintagestory.Server/ServerLogger.cs-51-}

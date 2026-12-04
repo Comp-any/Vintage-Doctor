@@ -1,0 +1,22 @@
+Vintagestory.API.Server/IServerEventAPI.cs-264-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-265-	/// <param name="runPhase"></param>
+Vintagestory.API.Server/IServerEventAPI.cs-266-	/// <param name="handler"></param>
+Vintagestory.API.Server/IServerEventAPI.cs-267-	void ServerRunPhase(EnumServerRunPhase runPhase, Action handler);
+Vintagestory.API.Server/IServerEventAPI.cs-268-
+Vintagestory.API.Server/IServerEventAPI.cs-269-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-270-	/// Registers a low level method to be called every given interval. This runs independent of server state.
+Vintagestory.API.Server/IServerEventAPI.cs-271-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-272-	/// <param name="handler"></param>
+Vintagestory.API.Server/IServerEventAPI.cs-273-	/// <param name="interval"></param>
+Vintagestory.API.Server/IServerEventAPI.cs-274-	void Timer(Action handler, double interval);
+Vintagestory.API.Server/IServerEventAPI.cs-275-
+Vintagestory.API.Server/IServerEventAPI.cs:276:	object TriggerInitWorldGen();
+Vintagestory.API.Server/IServerEventAPI.cs-277-
+Vintagestory.API.Server/IServerEventAPI.cs-278-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-279-	/// Triggers an immediate ClientAwarenessEvent for the specified player
+Vintagestory.API.Server/IServerEventAPI.cs-280-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-281-	/// <param name="player"></param>
+Vintagestory.API.Server/IServerEventAPI.cs-282-	void PlayerChunkTransition(IServerPlayer player);
+Vintagestory.API.Server/IServerEventAPI.cs-283-
+Vintagestory.API.Server/IServerEventAPI.cs-284-	void TriggerMountGaitReceived(Entity mountEntity, string gaitCode);
+Vintagestory.API.Server/IServerEventAPI.cs-285-}

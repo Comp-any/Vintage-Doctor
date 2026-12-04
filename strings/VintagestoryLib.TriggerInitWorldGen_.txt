@@ -1,0 +1,77 @@
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1030-				ServerMain.Logger.Error("Failed deserializing a map region, we are in repair mode, so will initialize empty one.");
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1031-				ServerMain.Logger.Error(e);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1032-				return null;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1033-			}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1034-			ServerMain.Logger.Error("Failed deserializing a map region. Not in repair mode, will exit.");
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1035-			throw;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1036-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1037-		return null;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1038-	}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1039-
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1040-	public void InitWorldgenAndSpawnChunks()
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1041-	{
+Vintagestory.Server/ServerSystemSupplyChunks.cs:1042:		worldgenHandler = (WorldGenHandler)server.api.Event.TriggerInitWorldGen();
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1043-		ServerMain.Logger.Event("Loading {0}x{1}x{2} spawn chunks...", MagicNum.SpawnChunksWidth, MagicNum.SpawnChunksWidth, server.WorldMap.ChunkMapSizeY);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1044-		if (storyChunkSpawnEvents == null)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1045-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1046-			storyChunkSpawnEvents = new string[15]
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1047-			{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1048-				Lang.Get("...the carved mountains"),
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1049-				Lang.Get("...the rolling hills"),
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1050-				Lang.Get("...the vertical cliffs"),
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1051-				Lang.Get("...the endless plains"),
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1052-				Lang.Get("...the winter lands"),
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1053-				Lang.Get("...and scorching deserts"),
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1054-				Lang.Get("...spring waters"),
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1055-				Lang.Get("...tunnels deep below"),
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1056-				Lang.Get("...the luscious trees"),
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1057-				Lang.Get("...the fragrant flowers"),
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1058-				Lang.Get("...the roaming creatures"),
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1059-				Lang.Get("with their offspring..."),
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1060-				Lang.Get("...a misty sunrise"),
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1061-				Lang.Get("...dew drops on a blade of grass"),
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1062-				Lang.Get("...a soft breeze")
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1063-			};
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1064-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1065-		BlockPos blockPos = new BlockPos(server.WorldMap.MapSizeX / 2, 0, server.WorldMap.MapSizeZ / 2, 0);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1066-		if (GameVersion.IsLowerVersionThan(server.SaveGameData.CreatedGameVersion, "1.20.0-pre.14"))
+Vintagestory.Server/ServerSystemSupplyChunks.cs-1067-		{
+--
+Vintagestory.Server/ServerEventAPI.cs-646-	{
+Vintagestory.Server/ServerEventAPI.cs-647-		Trigger(TerrainHeightSmoothingPrevention?.GetInvocationList(), "TerrainHeightSmoothingPrevention", (PreventTerrainHeightSmoothingDelegate dele) =>
+Vintagestory.Server/ServerEventAPI.cs-648-		{
+Vintagestory.Server/ServerEventAPI.cs-649-			dele?.Invoke(chunkX, chunkZ, result);
+Vintagestory.Server/ServerEventAPI.cs-650-		});
+Vintagestory.Server/ServerEventAPI.cs-651-	}
+Vintagestory.Server/ServerEventAPI.cs-652-
+Vintagestory.Server/ServerEventAPI.cs-653-	public void InitWorldGenerator(Action handler, string worldType)
+Vintagestory.Server/ServerEventAPI.cs-654-	{
+Vintagestory.Server/ServerEventAPI.cs-655-		server.ModEventManager.GetOrCreateWorldGenHandler(worldType).OnInitWorldGen.Add(handler);
+Vintagestory.Server/ServerEventAPI.cs-656-	}
+Vintagestory.Server/ServerEventAPI.cs-657-
+Vintagestory.Server/ServerEventAPI.cs:658:	public object TriggerInitWorldGen()
+Vintagestory.Server/ServerEventAPI.cs-659-	{
+Vintagestory.Server/ServerEventAPI.cs-660-		server.ModEventManager.WorldgenHandlers.TryGetValue(server.SaveGameData.WorldType, out var value);
+Vintagestory.Server/ServerEventAPI.cs-661-		if (value == null)
+Vintagestory.Server/ServerEventAPI.cs-662-		{
+Vintagestory.Server/ServerEventAPI.cs-663-			server.api.Logger.Error("This save game requires world generator " + server.SaveGameData.WorldType + " but no such generator was found! No terrain will generate!");
+Vintagestory.Server/ServerEventAPI.cs-664-			value = new WorldGenHandler();
+Vintagestory.Server/ServerEventAPI.cs-665-		}
+Vintagestory.Server/ServerEventAPI.cs-666-		foreach (Action item in value.OnInitWorldGen)
+Vintagestory.Server/ServerEventAPI.cs-667-		{
+Vintagestory.Server/ServerEventAPI.cs-668-			try
+Vintagestory.Server/ServerEventAPI.cs-669-			{
+Vintagestory.Server/ServerEventAPI.cs-670-				server.api.Logger.VerboseDebug("Init worldgen for " + item.Target.GetType().Name);
+Vintagestory.Server/ServerEventAPI.cs-671-				item();
+Vintagestory.Server/ServerEventAPI.cs-672-			}
+Vintagestory.Server/ServerEventAPI.cs-673-			catch (Exception e)
+Vintagestory.Server/ServerEventAPI.cs-674-			{
+Vintagestory.Server/ServerEventAPI.cs-675-				server.api.Logger.Error("Error during Init worldgen for " + item.Target.GetType().FullName);
+Vintagestory.Server/ServerEventAPI.cs-676-				server.api.Logger.Error(e);
+Vintagestory.Server/ServerEventAPI.cs-677-			}
+Vintagestory.Server/ServerEventAPI.cs-678-		}
+Vintagestory.Server/ServerEventAPI.cs-679-		server.api.Logger.VerboseDebug("Done all worldgens");
+Vintagestory.Server/ServerEventAPI.cs-680-		return value;
+Vintagestory.Server/ServerEventAPI.cs-681-	}
+Vintagestory.Server/ServerEventAPI.cs-682-
+Vintagestory.Server/ServerEventAPI.cs-683-	public void WorldgenHook(WorldGenHookDelegate handler, string worldType, string hook)

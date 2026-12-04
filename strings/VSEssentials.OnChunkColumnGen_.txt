@@ -1,0 +1,660 @@
+Vintagestory.ServerMods/GenBlockLayers.cs-41-	public override double ExecuteOrder()
+Vintagestory.ServerMods/GenBlockLayers.cs-42-	{
+Vintagestory.ServerMods/GenBlockLayers.cs-43-		return 0.4;
+Vintagestory.ServerMods/GenBlockLayers.cs-44-	}
+Vintagestory.ServerMods/GenBlockLayers.cs-45-
+Vintagestory.ServerMods/GenBlockLayers.cs-46-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.ServerMods/GenBlockLayers.cs-47-	{
+Vintagestory.ServerMods/GenBlockLayers.cs-48-		this.api = api;
+Vintagestory.ServerMods/GenBlockLayers.cs-49-		this.api.Event.InitWorldGenerator(InitWorldGen, "standard");
+Vintagestory.ServerMods/GenBlockLayers.cs-50-		this.api.Event.InitWorldGenerator(InitWorldGen, "superflat");
+Vintagestory.ServerMods/GenBlockLayers.cs-51-		if (TerraGenConfig.DoDecorationPass)
+Vintagestory.ServerMods/GenBlockLayers.cs-52-		{
+Vintagestory.ServerMods/GenBlockLayers.cs:53:			this.api.Event.ChunkColumnGeneration(OnChunkColumnGeneration, EnumWorldGenPass.Terrain, "standard");
+Vintagestory.ServerMods/GenBlockLayers.cs-54-		}
+Vintagestory.ServerMods/GenBlockLayers.cs-55-		distort2dx = new SimplexNoise(new double[4] { 14.0, 9.0, 6.0, 3.0 }, new double[4] { 0.01, 0.02, 0.04, 0.08 }, api.World.SeaLevel + 20980);
+Vintagestory.ServerMods/GenBlockLayers.cs-56-		distort2dz = new SimplexNoise(new double[4] { 14.0, 9.0, 6.0, 3.0 }, new double[4] { 0.01, 0.02, 0.04, 0.08 }, api.World.SeaLevel + 20981);
+Vintagestory.ServerMods/GenBlockLayers.cs-57-	}
+Vintagestory.ServerMods/GenBlockLayers.cs-58-
+Vintagestory.ServerMods/GenBlockLayers.cs-59-	private void OnMapRegionGen(IMapRegion mapRegion, int regionX, int regionZ, ITreeAttribute chunkGenParams = null)
+Vintagestory.ServerMods/GenBlockLayers.cs-60-	{
+Vintagestory.ServerMods/GenBlockLayers.cs-61-	}
+Vintagestory.ServerMods/GenBlockLayers.cs-62-
+Vintagestory.ServerMods/GenBlockLayers.cs-63-	public void InitWorldGen()
+Vintagestory.ServerMods/GenBlockLayers.cs-64-	{
+Vintagestory.ServerMods/GenBlockLayers.cs-65-		LoadGlobalConfig(api);
+Vintagestory.ServerMods/GenBlockLayers.cs-66-		api.ObjectCache.Remove(BlockLayerConfig.cacheKey);
+Vintagestory.ServerMods/GenBlockLayers.cs-67-		blockLayerConfig = BlockLayerConfig.GetInstance(api);
+Vintagestory.ServerMods/GenBlockLayers.cs-68-		rnd = new LCGRandom(api.WorldManager.Seed);
+Vintagestory.ServerMods/GenBlockLayers.cs-69-		grassDensity = new ClampedSimplexNoise(new double[1] { 4.0 }, new double[1] { 0.5 }, rnd.NextInt());
+Vintagestory.ServerMods/GenBlockLayers.cs-70-		grassHeight = new ClampedSimplexNoise(new double[1] { 1.5 }, new double[1] { 0.5 }, rnd.NextInt());
+Vintagestory.ServerMods/GenBlockLayers.cs-71-		mapheight = api.WorldManager.MapSizeY;
+Vintagestory.ServerMods/GenBlockLayers.cs-72-		boilingWaterBlockId = gcfg.boilingWaterBlockId;
+Vintagestory.ServerMods/GenBlockLayers.cs-73-	}
+Vintagestory.ServerMods/GenBlockLayers.cs-74-
+Vintagestory.ServerMods/GenBlockLayers.cs:75:	private void OnChunkColumnGeneration(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenBlockLayers.cs-76-	{
+Vintagestory.ServerMods/GenBlockLayers.cs-77-		IServerChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenBlockLayers.cs-78-		int chunkX = request.ChunkX;
+Vintagestory.ServerMods/GenBlockLayers.cs-79-		int chunkZ = request.ChunkZ;
+Vintagestory.ServerMods/GenBlockLayers.cs-80-		rnd.InitPositionSeed(chunkX, chunkZ);
+Vintagestory.ServerMods/GenBlockLayers.cs-81-		IntDataMap2D forestMap = chunks[0].MapChunk.MapRegion.ForestMap;
+Vintagestory.ServerMods/GenBlockLayers.cs-82-		IntDataMap2D climateMap = chunks[0].MapChunk.MapRegion.ClimateMap;
+Vintagestory.ServerMods/GenBlockLayers.cs-83-		IntDataMap2D beachMap = chunks[0].MapChunk.MapRegion.BeachMap;
+Vintagestory.ServerMods/GenBlockLayers.cs-84-		IntDataMap2D biomeMap = chunks[0].MapChunk.MapRegion.BiomeMap;
+Vintagestory.ServerMods/GenBlockLayers.cs-85-		ushort[] rainHeightMap = chunks[0].MapChunk.RainHeightMap;
+Vintagestory.ServerMods/GenBlockLayers.cs-86-		int num = api.WorldManager.RegionSize / 32;
+Vintagestory.ServerMods/GenBlockLayers.cs-87-		int num2 = chunkX % num;
+Vintagestory.ServerMods/GenBlockLayers.cs-88-		int num3 = chunkZ % num;
+Vintagestory.ServerMods/GenBlockLayers.cs-89-		float num4 = (float)climateMap.InnerSize / (float)num;
+Vintagestory.ServerMods/GenBlockLayers.cs-90-		float num5 = (float)forestMap.InnerSize / (float)num;
+Vintagestory.ServerMods/GenBlockLayers.cs-91-		float num6 = (float)beachMap.InnerSize / (float)num;
+Vintagestory.ServerMods/GenBlockLayers.cs-92-		int unpaddedInt = forestMap.GetUnpaddedInt((int)((float)num2 * num5), (int)((float)num3 * num5));
+Vintagestory.ServerMods/GenBlockLayers.cs-93-		int unpaddedInt2 = forestMap.GetUnpaddedInt((int)((float)num2 * num5 + num5), (int)((float)num3 * num5));
+Vintagestory.ServerMods/GenBlockLayers.cs-94-		int unpaddedInt3 = forestMap.GetUnpaddedInt((int)((float)num2 * num5), (int)((float)num3 * num5 + num5));
+Vintagestory.ServerMods/GenBlockLayers.cs-95-		int unpaddedInt4 = forestMap.GetUnpaddedInt((int)((float)num2 * num5 + num5), (int)((float)num3 * num5 + num5));
+Vintagestory.ServerMods/GenBlockLayers.cs-96-		int unpaddedInt5 = beachMap.GetUnpaddedInt((int)((float)num2 * num6), (int)((float)num3 * num6));
+Vintagestory.ServerMods/GenBlockLayers.cs-97-		int unpaddedInt6 = beachMap.GetUnpaddedInt((int)((float)num2 * num6 + num6), (int)((float)num3 * num6));
+Vintagestory.ServerMods/GenBlockLayers.cs-98-		int unpaddedInt7 = beachMap.GetUnpaddedInt((int)((float)num2 * num6), (int)((float)num3 * num6 + num6));
+Vintagestory.ServerMods/GenBlockLayers.cs-99-		int unpaddedInt8 = beachMap.GetUnpaddedInt((int)((float)num2 * num6 + num6), (int)((float)num3 * num6 + num6));
+Vintagestory.ServerMods/GenBlockLayers.cs-100-		float blockLayerTransitionSize = blockLayerConfig.blockLayerTransitionSize;
+--
+Vintagestory.ServerMods/GenCreatures.cs-60-
+Vintagestory.ServerMods/GenCreatures.cs-61-	public override double ExecuteOrder()
+Vintagestory.ServerMods/GenCreatures.cs-62-	{
+Vintagestory.ServerMods/GenCreatures.cs-63-		return 0.1;
+Vintagestory.ServerMods/GenCreatures.cs-64-	}
+Vintagestory.ServerMods/GenCreatures.cs-65-
+Vintagestory.ServerMods/GenCreatures.cs-66-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.ServerMods/GenCreatures.cs-67-	{
+Vintagestory.ServerMods/GenCreatures.cs-68-		this.api = api;
+Vintagestory.ServerMods/GenCreatures.cs-69-		if (TerraGenConfig.DoDecorationPass)
+Vintagestory.ServerMods/GenCreatures.cs-70-		{
+Vintagestory.ServerMods/GenCreatures.cs-71-			api.Event.InitWorldGenerator(initWorldGen, "standard");
+Vintagestory.ServerMods/GenCreatures.cs:72:			api.Event.ChunkColumnGeneration(OnChunkColumnGen, EnumWorldGenPass.PreDone, "standard");
+Vintagestory.ServerMods/GenCreatures.cs-73-			api.Event.MapRegionGeneration(OnMapRegionGen, "standard");
+Vintagestory.ServerMods/GenCreatures.cs-74-			api.Event.MapRegionGeneration(OnMapRegionGen, "superflat");
+Vintagestory.ServerMods/GenCreatures.cs-75-			api.Event.GetWorldgenBlockAccessor(OnWorldGenBlockAccessor);
+Vintagestory.ServerMods/GenCreatures.cs-76-			api.Event.OnTrySpawnEntity += Event_OnTrySpawnEntity;
+Vintagestory.ServerMods/GenCreatures.cs-77-		}
+Vintagestory.ServerMods/GenCreatures.cs-78-	}
+Vintagestory.ServerMods/GenCreatures.cs-79-
+Vintagestory.ServerMods/GenCreatures.cs-80-	protected void OnWorldGenBlockAccessor(IChunkProviderThread chunkProvider)
+Vintagestory.ServerMods/GenCreatures.cs-81-	{
+Vintagestory.ServerMods/GenCreatures.cs-82-		wgenBlockAccessor = chunkProvider.GetBlockAccessor(updateHeightmap: true);
+Vintagestory.ServerMods/GenCreatures.cs-83-	}
+Vintagestory.ServerMods/GenCreatures.cs-84-
+Vintagestory.ServerMods/GenCreatures.cs-85-	protected void OnMapRegionGen(IMapRegion mapRegion, int regionX, int regionZ, ITreeAttribute chunkGenParams = null)
+Vintagestory.ServerMods/GenCreatures.cs-86-	{
+Vintagestory.ServerMods/GenCreatures.cs-87-		int num = api.WorldManager.RegionSize / TerraGenConfig.blockPatchesMapScale;
+Vintagestory.ServerMods/GenCreatures.cs-88-		foreach (KeyValuePair<string, MapLayerBase> animalMapGen in animalMapGens)
+Vintagestory.ServerMods/GenCreatures.cs-89-		{
+Vintagestory.ServerMods/GenCreatures.cs-90-			ByteDataMap2D byteDataMap2D = ByteDataMap2D.CreateEmpty();
+Vintagestory.ServerMods/GenCreatures.cs-91-			byteDataMap2D.Size = num + 1;
+Vintagestory.ServerMods/GenCreatures.cs-92-			byteDataMap2D.BottomRightPadding = 1;
+Vintagestory.ServerMods/GenCreatures.cs-93-			int[] array = animalMapGen.Value.GenLayer(regionX * num, regionZ * num, num + 1, num + 1);
+Vintagestory.ServerMods/GenCreatures.cs-94-			byte[] array2 = new byte[array.Length];
+Vintagestory.ServerMods/GenCreatures.cs-95-			for (int i = 0; i < array.Length; i++)
+Vintagestory.ServerMods/GenCreatures.cs-96-			{
+Vintagestory.ServerMods/GenCreatures.cs-97-				array2[i] = (byte)array[i];
+--
+Vintagestory.ServerMods/GenCreatures.cs-168-				hashSet.AddRange(spawnConditions.Runtime.RandomMapCodePool);
+Vintagestory.ServerMods/GenCreatures.cs-169-			}
+Vintagestory.ServerMods/GenCreatures.cs-170-		}
+Vintagestory.ServerMods/GenCreatures.cs-171-		animalMapGens.Clear();
+Vintagestory.ServerMods/GenCreatures.cs-172-		foreach (string item in hashSet)
+Vintagestory.ServerMods/GenCreatures.cs-173-		{
+Vintagestory.ServerMods/GenCreatures.cs-174-			int hashCode = item.GetHashCode();
+Vintagestory.ServerMods/GenCreatures.cs-175-			int num = api.World.Seed + 12897 + hashCode;
+Vintagestory.ServerMods/GenCreatures.cs-176-			animalMapGens[item] = new MapLayerWobbled(num, 2, 0.9f, TerraGenConfig.animalMapScale, 4000f, -2500);
+Vintagestory.ServerMods/GenCreatures.cs-177-		}
+Vintagestory.ServerMods/GenCreatures.cs-178-	}
+Vintagestory.ServerMods/GenCreatures.cs-179-
+Vintagestory.ServerMods/GenCreatures.cs:180:	protected void OnChunkColumnGen(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenCreatures.cs-181-	{
+Vintagestory.ServerMods/GenCreatures.cs-182-		IServerChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenCreatures.cs-183-		int chunkX = request.ChunkX;
+Vintagestory.ServerMods/GenCreatures.cs-184-		int chunkZ = request.ChunkZ;
+Vintagestory.ServerMods/GenCreatures.cs-185-		if (GetIntersectingStructure(chunkX * 32 + 16, chunkZ * 32 + 16, ModStdWorldGen.CreaturesHashCode) != null)
+Vintagestory.ServerMods/GenCreatures.cs-186-		{
+Vintagestory.ServerMods/GenCreatures.cs-187-			return;
+Vintagestory.ServerMods/GenCreatures.cs-188-		}
+Vintagestory.ServerMods/GenCreatures.cs-189-		wgenBlockAccessor.BeginColumn();
+Vintagestory.ServerMods/GenCreatures.cs-190-		IntDataMap2D climateMap = chunks[0].MapChunk.MapRegion.ClimateMap;
+Vintagestory.ServerMods/GenCreatures.cs-191-		ushort[] worldGenTerrainHeightMap = chunks[0].MapChunk.WorldGenTerrainHeightMap;
+Vintagestory.ServerMods/GenCreatures.cs-192-		int num = api.WorldManager.RegionSize / 32;
+Vintagestory.ServerMods/GenCreatures.cs-193-		int num2 = chunkX % num;
+Vintagestory.ServerMods/GenCreatures.cs-194-		int num3 = chunkZ % num;
+Vintagestory.ServerMods/GenCreatures.cs-195-		float num4 = (float)climateMap.InnerSize / (float)num;
+Vintagestory.ServerMods/GenCreatures.cs-196-		climateUpLeft = climateMap.GetUnpaddedInt((int)((float)num2 * num4), (int)((float)num3 * num4));
+Vintagestory.ServerMods/GenCreatures.cs-197-		climateUpRight = climateMap.GetUnpaddedInt((int)((float)num2 * num4 + num4), (int)((float)num3 * num4));
+Vintagestory.ServerMods/GenCreatures.cs-198-		climateBotLeft = climateMap.GetUnpaddedInt((int)((float)num2 * num4), (int)((float)num3 * num4 + num4));
+Vintagestory.ServerMods/GenCreatures.cs-199-		climateBotRight = climateMap.GetUnpaddedInt((int)((float)num2 * num4 + num4), (int)((float)num3 * num4 + num4));
+Vintagestory.ServerMods/GenCreatures.cs-200-		IntDataMap2D forestMap = chunks[0].MapChunk.MapRegion.ForestMap;
+Vintagestory.ServerMods/GenCreatures.cs-201-		float num5 = (float)forestMap.InnerSize / (float)num;
+Vintagestory.ServerMods/GenCreatures.cs-202-		forestUpLeft = forestMap.GetUnpaddedInt((int)((float)num2 * num5), (int)((float)num3 * num5));
+Vintagestory.ServerMods/GenCreatures.cs-203-		forestUpRight = forestMap.GetUnpaddedInt((int)((float)num2 * num5 + num5), (int)((float)num3 * num5));
+Vintagestory.ServerMods/GenCreatures.cs-204-		forestBotLeft = forestMap.GetUnpaddedInt((int)((float)num2 * num5), (int)((float)num3 * num5 + num5));
+Vintagestory.ServerMods/GenCreatures.cs-205-		forestBotRight = forestMap.GetUnpaddedInt((int)((float)num2 * num5 + num5), (int)((float)num3 * num5 + num5));
+--
+Vintagestory.ServerMods/GenPonds.cs-50-	public override bool ShouldLoad(EnumAppSide side)
+Vintagestory.ServerMods/GenPonds.cs-51-	{
+Vintagestory.ServerMods/GenPonds.cs-52-		return side == EnumAppSide.Server;
+Vintagestory.ServerMods/GenPonds.cs-53-	}
+Vintagestory.ServerMods/GenPonds.cs-54-
+Vintagestory.ServerMods/GenPonds.cs-55-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.ServerMods/GenPonds.cs-56-	{
+Vintagestory.ServerMods/GenPonds.cs-57-		this.api = api;
+Vintagestory.ServerMods/GenPonds.cs-58-		if (TerraGenConfig.DoDecorationPass)
+Vintagestory.ServerMods/GenPonds.cs-59-		{
+Vintagestory.ServerMods/GenPonds.cs-60-			api.Event.InitWorldGenerator(initWorldGen, "standard");
+Vintagestory.ServerMods/GenPonds.cs-61-			api.Event.GetWorldgenBlockAccessor(OnWorldGenBlockAccessor);
+Vintagestory.ServerMods/GenPonds.cs:62:			api.Event.ChunkColumnGeneration(OnChunkColumnGen, EnumWorldGenPass.TerrainFeatures, "standard");
+Vintagestory.ServerMods/GenPonds.cs-63-		}
+Vintagestory.ServerMods/GenPonds.cs-64-	}
+Vintagestory.ServerMods/GenPonds.cs-65-
+Vintagestory.ServerMods/GenPonds.cs-66-	private void OnWorldGenBlockAccessor(IChunkProviderThread chunkProvider)
+Vintagestory.ServerMods/GenPonds.cs-67-	{
+Vintagestory.ServerMods/GenPonds.cs-68-		blockAccessor = chunkProvider.GetBlockAccessor(updateHeightmap: true);
+Vintagestory.ServerMods/GenPonds.cs-69-	}
+Vintagestory.ServerMods/GenPonds.cs-70-
+Vintagestory.ServerMods/GenPonds.cs-71-	public void initWorldGen()
+Vintagestory.ServerMods/GenPonds.cs-72-	{
+Vintagestory.ServerMods/GenPonds.cs-73-		LoadGlobalConfig(api);
+Vintagestory.ServerMods/GenPonds.cs-74-		rand = new LCGRandom(api.WorldManager.Seed - 12);
+Vintagestory.ServerMods/GenPonds.cs-75-		searchSize = 96;
+Vintagestory.ServerMods/GenPonds.cs-76-		mapOffset = 32;
+Vintagestory.ServerMods/GenPonds.cs-77-		minBoundary = -31;
+Vintagestory.ServerMods/GenPonds.cs-78-		maxBoundary = 63;
+Vintagestory.ServerMods/GenPonds.cs-79-		mapheight = api.WorldManager.MapSizeY;
+Vintagestory.ServerMods/GenPonds.cs-80-		didCheckPosition = new int[searchSize * searchSize];
+Vintagestory.ServerMods/GenPonds.cs-81-		BlockLayerConfig instance = BlockLayerConfig.GetInstance(api);
+Vintagestory.ServerMods/GenPonds.cs-82-		lakebedLayerConfig = instance.LakeBedLayer;
+Vintagestory.ServerMods/GenPonds.cs-83-	}
+Vintagestory.ServerMods/GenPonds.cs-84-
+Vintagestory.ServerMods/GenPonds.cs:85:	private void OnChunkColumnGen(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenPonds.cs-86-	{
+Vintagestory.ServerMods/GenPonds.cs-87-		IServerChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenPonds.cs-88-		int chunkX = request.ChunkX;
+Vintagestory.ServerMods/GenPonds.cs-89-		int chunkZ = request.ChunkZ;
+Vintagestory.ServerMods/GenPonds.cs-90-		if (GetIntersectingStructure(chunkX * 32 + 16, chunkZ * 32 + 16, ModStdWorldGen.PondsHashCode) != null)
+Vintagestory.ServerMods/GenPonds.cs-91-		{
+Vintagestory.ServerMods/GenPonds.cs-92-			return;
+Vintagestory.ServerMods/GenPonds.cs-93-		}
+Vintagestory.ServerMods/GenPonds.cs-94-		blockAccessor.BeginColumn();
+Vintagestory.ServerMods/GenPonds.cs-95-		LCGRandom lCGRandom = rand;
+Vintagestory.ServerMods/GenPonds.cs-96-		lCGRandom.InitPositionSeed(chunkX, chunkZ);
+Vintagestory.ServerMods/GenPonds.cs-97-		int num = mapheight - 1;
+Vintagestory.ServerMods/GenPonds.cs-98-		ushort[] rainHeightMap = chunks[0].MapChunk.RainHeightMap;
+Vintagestory.ServerMods/GenPonds.cs-99-		IMapChunk mapChunk = chunks[0].MapChunk;
+Vintagestory.ServerMods/GenPonds.cs-100-		IntDataMap2D climateMap = chunks[0].MapChunk.MapRegion.ClimateMap;
+Vintagestory.ServerMods/GenPonds.cs-101-		int num2 = api.WorldManager.RegionSize / 32;
+Vintagestory.ServerMods/GenPonds.cs-102-		float num3 = (float)climateMap.InnerSize / (float)num2;
+Vintagestory.ServerMods/GenPonds.cs-103-		int num4 = chunkX % num2;
+Vintagestory.ServerMods/GenPonds.cs-104-		int num5 = chunkZ % num2;
+Vintagestory.ServerMods/GenPonds.cs-105-		climateUpLeft = climateMap.GetUnpaddedInt((int)((float)num4 * num3), (int)((float)num5 * num3));
+Vintagestory.ServerMods/GenPonds.cs-106-		climateUpRight = climateMap.GetUnpaddedInt((int)((float)num4 * num3 + num3), (int)((float)num5 * num3));
+Vintagestory.ServerMods/GenPonds.cs-107-		climateBotLeft = climateMap.GetUnpaddedInt((int)((float)num4 * num3), (int)((float)num5 * num3 + num3));
+Vintagestory.ServerMods/GenPonds.cs-108-		climateBotRight = climateMap.GetUnpaddedInt((int)((float)num4 * num3 + num3), (int)((float)num5 * num3 + num3));
+Vintagestory.ServerMods/GenPonds.cs-109-		int num6 = GameMath.BiLerpRgbColor(0.5f, 0.5f, climateUpLeft, climateUpRight, climateBotLeft, climateBotRight);
+Vintagestory.ServerMods/GenPonds.cs-110-		int num7 = (num6 >> 8) & 0xFF;
+--
+Vintagestory.ServerMods/GenTerra.cs-114-		api = (ICoreServerAPI)coreApi;
+Vintagestory.ServerMods/GenTerra.cs-115-		if (!(api.WorldManager.SaveGame.WorldType != "standard"))
+Vintagestory.ServerMods/GenTerra.cs-116-		{
+Vintagestory.ServerMods/GenTerra.cs-117-			TerraGenConfig.seaLevel = (int)(0.4313725490196078 * (double)api.WorldManager.MapSizeY);
+Vintagestory.ServerMods/GenTerra.cs-118-			api.WorldManager.SetSeaLevel(TerraGenConfig.seaLevel);
+Vintagestory.ServerMods/GenTerra.cs-119-			Climate.Sealevel = TerraGenConfig.seaLevel;
+Vintagestory.ServerMods/GenTerra.cs-120-		}
+Vintagestory.ServerMods/GenTerra.cs-121-	}
+Vintagestory.ServerMods/GenTerra.cs-122-
+Vintagestory.ServerMods/GenTerra.cs-123-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.ServerMods/GenTerra.cs-124-	{
+Vintagestory.ServerMods/GenTerra.cs-125-		api.Event.InitWorldGenerator(initWorldGen, "standard");
+Vintagestory.ServerMods/GenTerra.cs:126:		api.Event.ChunkColumnGeneration(OnChunkColumnGen, EnumWorldGenPass.Terrain, "standard");
+Vintagestory.ServerMods/GenTerra.cs-127-	}
+Vintagestory.ServerMods/GenTerra.cs-128-
+Vintagestory.ServerMods/GenTerra.cs-129-	public void initWorldGen()
+Vintagestory.ServerMods/GenTerra.cs-130-	{
+Vintagestory.ServerMods/GenTerra.cs-131-		LoadGlobalConfig(api);
+Vintagestory.ServerMods/GenTerra.cs-132-		LandformMapByRegion.Clear();
+Vintagestory.ServerMods/GenTerra.cs-133-		maxThreads = Math.Clamp(Environment.ProcessorCount - (api.Server.IsDedicated ? 4 : 6), 1, api.Server.Config.HostedMode ? 4 : 10);
+Vintagestory.ServerMods/GenTerra.cs-134-		if (api.Server.ReducedServerThreads && maxThreads > 1)
+Vintagestory.ServerMods/GenTerra.cs-135-		{
+Vintagestory.ServerMods/GenTerra.cs-136-			maxThreads = 2;
+Vintagestory.ServerMods/GenTerra.cs-137-		}
+Vintagestory.ServerMods/GenTerra.cs-138-		regionMapSize = (int)Math.Ceiling((double)api.WorldManager.MapSizeX / (double)api.WorldManager.RegionSize);
+Vintagestory.ServerMods/GenTerra.cs-139-		noiseScale = Math.Max(1f, (float)api.WorldManager.MapSizeY / 256f);
+Vintagestory.ServerMods/GenTerra.cs-140-		terrainGenOctaves = TerraGenConfig.GetTerrainOctaveCount(api.WorldManager.MapSizeY);
+Vintagestory.ServerMods/GenTerra.cs-141-		terrainNoise = NewNormalizedSimplexFractalNoise.FromDefaultOctaves(terrainGenOctaves, 0.00030618621784789723 / (double)noiseScale, 0.9, api.WorldManager.Seed);
+Vintagestory.ServerMods/GenTerra.cs-142-		distort2dx = new SimplexNoise(new double[4] { 55.0, 40.0, 30.0, 10.0 }, scaleAdjustedFreqs(new double[4] { 0.2, 0.4, 0.8, 1.5384615384615383 }, noiseScale), api.World.Seed + 9876);
+Vintagestory.ServerMods/GenTerra.cs-143-		distort2dz = new SimplexNoise(new double[4] { 55.0, 40.0, 30.0, 10.0 }, scaleAdjustedFreqs(new double[4] { 0.2, 0.4, 0.8, 1.5384615384615383 }, noiseScale), api.World.Seed + 9876 + 2);
+Vintagestory.ServerMods/GenTerra.cs-144-		geoUpheavalNoise = new NormalizedSimplexNoise(new double[6] { 55.0, 40.0, 30.0, 15.0, 7.0, 4.0 }, scaleAdjustedFreqs(new double[6]
+Vintagestory.ServerMods/GenTerra.cs-145-		{
+Vintagestory.ServerMods/GenTerra.cs-146-			186.0 / 1023.0,
+Vintagestory.ServerMods/GenTerra.cs-147-			0.4,
+Vintagestory.ServerMods/GenTerra.cs-148-			48.0 / 55.0,
+Vintagestory.ServerMods/GenTerra.cs-149-			1.6783216783216783,
+Vintagestory.ServerMods/GenTerra.cs-150-			2.6666666666666665,
+Vintagestory.ServerMods/GenTerra.cs-151-			4.8
+--
+Vintagestory.ServerMods/GenTerra.cs-172-		landforms = null;
+Vintagestory.ServerMods/GenTerra.cs-173-	}
+Vintagestory.ServerMods/GenTerra.cs-174-
+Vintagestory.ServerMods/GenTerra.cs-175-	private double[] scaleAdjustedFreqs(double[] vs, float horizontalScale)
+Vintagestory.ServerMods/GenTerra.cs-176-	{
+Vintagestory.ServerMods/GenTerra.cs-177-		for (int i = 0; i < vs.Length; i++)
+Vintagestory.ServerMods/GenTerra.cs-178-		{
+Vintagestory.ServerMods/GenTerra.cs-179-			vs[i] /= horizontalScale;
+Vintagestory.ServerMods/GenTerra.cs-180-		}
+Vintagestory.ServerMods/GenTerra.cs-181-		return vs;
+Vintagestory.ServerMods/GenTerra.cs-182-	}
+Vintagestory.ServerMods/GenTerra.cs-183-
+Vintagestory.ServerMods/GenTerra.cs:184:	private void OnChunkColumnGen(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenTerra.cs-185-	{
+Vintagestory.ServerMods/GenTerra.cs-186-		if (request.RequiresChunkBorderSmoothing && !PreventSmoothing(request.ChunkX, request.ChunkZ))
+Vintagestory.ServerMods/GenTerra.cs-187-		{
+Vintagestory.ServerMods/GenTerra.cs-188-			ushort[][] neighbourTerrainHeight = request.NeighbourTerrainHeight;
+Vintagestory.ServerMods/GenTerra.cs-189-			if (neighbourTerrainHeight[(int)Cardinal.North] != null)
+Vintagestory.ServerMods/GenTerra.cs-190-			{
+Vintagestory.ServerMods/GenTerra.cs-191-				neighbourTerrainHeight[(int)Cardinal.NorthEast] = null;
+Vintagestory.ServerMods/GenTerra.cs-192-				neighbourTerrainHeight[(int)Cardinal.NorthWest] = null;
+Vintagestory.ServerMods/GenTerra.cs-193-			}
+Vintagestory.ServerMods/GenTerra.cs-194-			if (neighbourTerrainHeight[(int)Cardinal.East] != null)
+Vintagestory.ServerMods/GenTerra.cs-195-			{
+Vintagestory.ServerMods/GenTerra.cs-196-				neighbourTerrainHeight[(int)Cardinal.NorthEast] = null;
+Vintagestory.ServerMods/GenTerra.cs-197-				neighbourTerrainHeight[(int)Cardinal.SouthEast] = null;
+Vintagestory.ServerMods/GenTerra.cs-198-			}
+Vintagestory.ServerMods/GenTerra.cs-199-			if (neighbourTerrainHeight[(int)Cardinal.South] != null)
+Vintagestory.ServerMods/GenTerra.cs-200-			{
+Vintagestory.ServerMods/GenTerra.cs-201-				neighbourTerrainHeight[(int)Cardinal.SouthWest] = null;
+Vintagestory.ServerMods/GenTerra.cs-202-				neighbourTerrainHeight[(int)Cardinal.SouthEast] = null;
+Vintagestory.ServerMods/GenTerra.cs-203-			}
+Vintagestory.ServerMods/GenTerra.cs-204-			if (neighbourTerrainHeight[(int)Cardinal.West] != null)
+Vintagestory.ServerMods/GenTerra.cs-205-			{
+Vintagestory.ServerMods/GenTerra.cs-206-				neighbourTerrainHeight[(int)Cardinal.SouthWest] = null;
+Vintagestory.ServerMods/GenTerra.cs-207-				neighbourTerrainHeight[(int)Cardinal.NorthWest] = null;
+Vintagestory.ServerMods/GenTerra.cs-208-			}
+Vintagestory.ServerMods/GenTerra.cs-209-			for (int i = 0; i < 32; i++)
+--
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-85-	public void RegisterPatchModifier(IBlockPatchModifier modifier)
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-86-	{
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-87-		patchMod = patchMod.Append(modifier);
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-88-	}
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-89-
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-90-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-91-	{
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-92-		sapi = api;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-93-		if (TerraGenConfig.DoDecorationPass)
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-94-		{
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-95-			api.Event.InitWorldGenerator(initWorldGen, "standard");
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-96-			api.Event.InitWorldGenerator(initWorldGenForSuperflat, "superflat");
+Vintagestory.ServerMods/GenVegetationAndPatches.cs:97:			api.Event.ChunkColumnGeneration(OnChunkColumnGen, EnumWorldGenPass.Vegetation, "standard");
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-98-			api.Event.MapRegionGeneration(OnMapRegionGen, "standard");
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-99-			api.Event.MapRegionGeneration(OnMapRegionGen, "superflat");
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-100-			api.Event.GetWorldgenBlockAccessor(OnWorldGenBlockAccessor);
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-101-		}
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-102-	}
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-103-
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-104-	private void OnMapRegionGen(IMapRegion mapRegion, int regionX, int regionZ, ITreeAttribute chunkGenParams = null)
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-105-	{
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-106-		int num = sapi.WorldManager.RegionSize / TerraGenConfig.blockPatchesMapScale;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-107-		foreach (KeyValuePair<string, MapLayerBase> blockPatchMapGen in blockPatchMapGens)
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-108-		{
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-109-			IntDataMap2D intDataMap2D = IntDataMap2D.CreateEmpty();
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-110-			intDataMap2D.Size = num + 1;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-111-			intDataMap2D.BottomRightPadding = 1;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-112-			intDataMap2D.Data = blockPatchMapGen.Value.GenLayer(regionX * num, regionZ * num, num + 1, num + 1);
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-113-			mapRegion.BlockPatchMaps[blockPatchMapGen.Key] = intDataMap2D;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-114-		}
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-115-	}
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-116-
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-117-	private void OnWorldGenBlockAccessor(IChunkProviderThread chunkProvider)
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-118-	{
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-119-		treeSupplier = new WgenTreeSupplier(sapi);
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-120-		blockAccessor = chunkProvider.GetBlockAccessor(updateHeightmap: true);
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-121-	}
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-122-
+--
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-160-		BlockPatch[] patches = bpc.Patches;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-161-		foreach (BlockPatch blockPatch in patches)
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-162-		{
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-163-			if (blockPatch.MapCode != null && !blockPatchMapGens.ContainsKey(blockPatch.MapCode))
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-164-			{
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-165-				int hashCode = blockPatch.MapCode.GetHashCode();
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-166-				int num2 = sapi.World.Seed + 112897 + hashCode;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-167-				blockPatchMapGens[blockPatch.MapCode] = new MapLayerWobbled(num2, 2, 0.9f, TerraGenConfig.forestMapScale, 4000f, -2500);
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-168-			}
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-169-		}
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-170-	}
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-171-
+Vintagestory.ServerMods/GenVegetationAndPatches.cs:172:	private void OnChunkColumnGen(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-173-	{
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-174-		IServerChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-175-		int chunkX = request.ChunkX;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-176-		int chunkZ = request.ChunkZ;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-177-		blockAccessor.BeginColumn();
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-178-		rnd.InitPositionSeed(chunkX, chunkZ);
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-179-		IMapChunk mapChunk = chunks[0].MapChunk;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-180-		IntDataMap2D forestMap = mapChunk.MapRegion.ForestMap;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-181-		IntDataMap2D shrubMap = mapChunk.MapRegion.ShrubMap;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-182-		IntDataMap2D climateMap = mapChunk.MapRegion.ClimateMap;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-183-		int num = chunkX % regionChunkSize;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-184-		int num2 = chunkZ % regionChunkSize;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-185-		float num3 = (float)shrubMap.InnerSize / (float)regionChunkSize;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-186-		shrubUpLeft = shrubMap.GetUnpaddedInt((int)((float)num * num3), (int)((float)num2 * num3));
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-187-		shrubUpRight = shrubMap.GetUnpaddedInt((int)((float)num * num3 + num3), (int)((float)num2 * num3));
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-188-		shrubBotLeft = shrubMap.GetUnpaddedInt((int)((float)num * num3), (int)((float)num2 * num3 + num3));
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-189-		shrubBotRight = shrubMap.GetUnpaddedInt((int)((float)num * num3 + num3), (int)((float)num2 * num3 + num3));
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-190-		float num4 = (float)forestMap.InnerSize / (float)regionChunkSize;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-191-		forestUpLeft = forestMap.GetUnpaddedInt((int)((float)num * num4), (int)((float)num2 * num4));
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-192-		forestUpRight = forestMap.GetUnpaddedInt((int)((float)num * num4 + num4), (int)((float)num2 * num4));
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-193-		forestBotLeft = forestMap.GetUnpaddedInt((int)((float)num * num4), (int)((float)num2 * num4 + num4));
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-194-		forestBotRight = forestMap.GetUnpaddedInt((int)((float)num * num4 + num4), (int)((float)num2 * num4 + num4));
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-195-		float num5 = (float)climateMap.InnerSize / (float)regionChunkSize;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-196-		climateUpLeft = climateMap.GetUnpaddedInt((int)((float)num * num5), (int)((float)num2 * num5));
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-197-		climateUpRight = climateMap.GetUnpaddedInt((int)((float)num * num5 + num5), (int)((float)num2 * num5));
+--
+Vintagestory.ServerMods/GenTerraPostProcess.cs-32-
+Vintagestory.ServerMods/GenTerraPostProcess.cs-33-	public override double ExecuteOrder()
+Vintagestory.ServerMods/GenTerraPostProcess.cs-34-	{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-35-		return 0.01;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-36-	}
+Vintagestory.ServerMods/GenTerraPostProcess.cs-37-
+Vintagestory.ServerMods/GenTerraPostProcess.cs-38-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.ServerMods/GenTerraPostProcess.cs-39-	{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-40-		this.api = api;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-41-		if (TerraGenConfig.DoDecorationPass)
+Vintagestory.ServerMods/GenTerraPostProcess.cs-42-		{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-43-			api.Event.GetWorldgenBlockAccessor(OnWorldGenBlockAccessor);
+Vintagestory.ServerMods/GenTerraPostProcess.cs:44:			api.Event.ChunkColumnGeneration(OnChunkColumnGen, EnumWorldGenPass.TerrainFeatures, "standard");
+Vintagestory.ServerMods/GenTerraPostProcess.cs-45-		}
+Vintagestory.ServerMods/GenTerraPostProcess.cs-46-	}
+Vintagestory.ServerMods/GenTerraPostProcess.cs-47-
+Vintagestory.ServerMods/GenTerraPostProcess.cs-48-	private void OnWorldGenBlockAccessor(IChunkProviderThread chunkProvider)
+Vintagestory.ServerMods/GenTerraPostProcess.cs-49-	{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-50-		blockAccessor = chunkProvider.GetBlockAccessor(updateHeightmap: true);
+Vintagestory.ServerMods/GenTerraPostProcess.cs-51-	}
+Vintagestory.ServerMods/GenTerraPostProcess.cs-52-
+Vintagestory.ServerMods/GenTerraPostProcess.cs:53:	private void OnChunkColumnGen(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenTerraPostProcess.cs-54-	{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-55-		IServerChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-56-		int chunkX = request.ChunkX;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-57-		int chunkZ = request.ChunkZ;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-58-		blockAccessor.BeginColumn();
+Vintagestory.ServerMods/GenTerraPostProcess.cs-59-		int num = TerraGenConfig.seaLevel - 1;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-60-		int num2 = num / 32;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-61-		int yMax = chunks[0].MapChunk.YMax;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-62-		int num3 = Math.Min(yMax / 32 + 1, api.World.BlockAccessor.MapSizeY / 32);
+Vintagestory.ServerMods/GenTerraPostProcess.cs-63-		chunkVisitedNodes.Clear();
+Vintagestory.ServerMods/GenTerraPostProcess.cs-64-		for (int i = num2; i < num3; i++)
+Vintagestory.ServerMods/GenTerraPostProcess.cs-65-		{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-66-			IChunkBlocks data = chunks[i].Data;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-67-			int num4 = ((i == 0) ? 1 : 0);
+Vintagestory.ServerMods/GenTerraPostProcess.cs-68-			int num5 = i * 32;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-69-			if (num5 < num)
+Vintagestory.ServerMods/GenTerraPostProcess.cs-70-			{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-71-				num4 = num - num5;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-72-			}
+Vintagestory.ServerMods/GenTerraPostProcess.cs-73-			int num6 = 31;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-74-			if (num5 + num6 > yMax)
+Vintagestory.ServerMods/GenTerraPostProcess.cs-75-			{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-76-				num6 = yMax - num5;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-77-			}
+Vintagestory.ServerMods/GenTerraPostProcess.cs-78-			for (int j = 0; j < 1024; j++)
+--
+Vintagestory.ServerMods/GenLightSurvival.cs-9-
+Vintagestory.ServerMods/GenLightSurvival.cs-10-	private IWorldGenBlockAccessor blockAccessor;
+Vintagestory.ServerMods/GenLightSurvival.cs-11-
+Vintagestory.ServerMods/GenLightSurvival.cs-12-	public override bool ShouldLoad(EnumAppSide side)
+Vintagestory.ServerMods/GenLightSurvival.cs-13-	{
+Vintagestory.ServerMods/GenLightSurvival.cs-14-		return side == EnumAppSide.Server;
+Vintagestory.ServerMods/GenLightSurvival.cs-15-	}
+Vintagestory.ServerMods/GenLightSurvival.cs-16-
+Vintagestory.ServerMods/GenLightSurvival.cs-17-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.ServerMods/GenLightSurvival.cs-18-	{
+Vintagestory.ServerMods/GenLightSurvival.cs-19-		this.api = api;
+Vintagestory.ServerMods/GenLightSurvival.cs-20-		this.api.Event.GetWorldgenBlockAccessor(OnWorldGenBlockAccessor);
+Vintagestory.ServerMods/GenLightSurvival.cs:21:		this.api.Event.ChunkColumnGeneration(OnChunkColumnGeneration, EnumWorldGenPass.Vegetation, "standard");
+Vintagestory.ServerMods/GenLightSurvival.cs:22:		this.api.Event.ChunkColumnGeneration(OnChunkColumnGenerationFlood, EnumWorldGenPass.NeighbourSunLightFlood, "standard");
+Vintagestory.ServerMods/GenLightSurvival.cs-23-	}
+Vintagestory.ServerMods/GenLightSurvival.cs-24-
+Vintagestory.ServerMods/GenLightSurvival.cs-25-	private void OnWorldGenBlockAccessor(IChunkProviderThread chunkProvider)
+Vintagestory.ServerMods/GenLightSurvival.cs-26-	{
+Vintagestory.ServerMods/GenLightSurvival.cs-27-		blockAccessor = chunkProvider.GetBlockAccessor(updateHeightmap: false);
+Vintagestory.ServerMods/GenLightSurvival.cs-28-	}
+Vintagestory.ServerMods/GenLightSurvival.cs-29-
+Vintagestory.ServerMods/GenLightSurvival.cs-30-	public override double ExecuteOrder()
+Vintagestory.ServerMods/GenLightSurvival.cs-31-	{
+Vintagestory.ServerMods/GenLightSurvival.cs-32-		return 0.95;
+Vintagestory.ServerMods/GenLightSurvival.cs-33-	}
+Vintagestory.ServerMods/GenLightSurvival.cs-34-
+Vintagestory.ServerMods/GenLightSurvival.cs:35:	private void OnChunkColumnGeneration(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenLightSurvival.cs-36-	{
+Vintagestory.ServerMods/GenLightSurvival.cs-37-		blockAccessor.BeginColumn();
+Vintagestory.ServerMods/GenLightSurvival.cs-38-		IWorldManagerAPI worldManager = api.WorldManager;
+Vintagestory.ServerMods/GenLightSurvival.cs-39-		IWorldChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenLightSurvival.cs-40-		worldManager.SunFloodChunkColumnForWorldGen(chunks, request.ChunkX, request.ChunkZ);
+Vintagestory.ServerMods/GenLightSurvival.cs-41-		blockAccessor.RunScheduledBlockLightUpdates(request.ChunkX, request.ChunkZ);
+Vintagestory.ServerMods/GenLightSurvival.cs-42-	}
+Vintagestory.ServerMods/GenLightSurvival.cs-43-
+Vintagestory.ServerMods/GenLightSurvival.cs:44:	private void OnChunkColumnGenerationFlood(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenLightSurvival.cs-45-	{
+Vintagestory.ServerMods/GenLightSurvival.cs-46-		IWorldManagerAPI worldManager = api.WorldManager;
+Vintagestory.ServerMods/GenLightSurvival.cs-47-		IWorldChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenLightSurvival.cs-48-		worldManager.SunFloodChunkColumnNeighboursForWorldGen(chunks, request.ChunkX, request.ChunkZ);
+Vintagestory.ServerMods/GenLightSurvival.cs-49-	}
+Vintagestory.ServerMods/GenLightSurvival.cs-50-}
+--
+Vintagestory.ServerMods/GenRivulets.cs-32-
+Vintagestory.ServerMods/GenRivulets.cs-33-	public override double ExecuteOrder()
+Vintagestory.ServerMods/GenRivulets.cs-34-	{
+Vintagestory.ServerMods/GenRivulets.cs-35-		return 0.9;
+Vintagestory.ServerMods/GenRivulets.cs-36-	}
+Vintagestory.ServerMods/GenRivulets.cs-37-
+Vintagestory.ServerMods/GenRivulets.cs-38-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.ServerMods/GenRivulets.cs-39-	{
+Vintagestory.ServerMods/GenRivulets.cs-40-		this.api = api;
+Vintagestory.ServerMods/GenRivulets.cs-41-		if (TerraGenConfig.DoDecorationPass)
+Vintagestory.ServerMods/GenRivulets.cs-42-		{
+Vintagestory.ServerMods/GenRivulets.cs-43-			api.Event.InitWorldGenerator(initWorldGen, "standard");
+Vintagestory.ServerMods/GenRivulets.cs:44:			api.Event.ChunkColumnGeneration(OnChunkColumnGen, EnumWorldGenPass.Vegetation, "standard");
+Vintagestory.ServerMods/GenRivulets.cs-45-			api.Event.GetWorldgenBlockAccessor(OnWorldGenBlockAccessor);
+Vintagestory.ServerMods/GenRivulets.cs-46-		}
+Vintagestory.ServerMods/GenRivulets.cs-47-	}
+Vintagestory.ServerMods/GenRivulets.cs-48-
+Vintagestory.ServerMods/GenRivulets.cs-49-	private void OnWorldGenBlockAccessor(IChunkProviderThread chunkProvider)
+Vintagestory.ServerMods/GenRivulets.cs-50-	{
+Vintagestory.ServerMods/GenRivulets.cs-51-		blockAccessor = chunkProvider.GetBlockAccessor(updateHeightmap: true);
+Vintagestory.ServerMods/GenRivulets.cs-52-		regionsize = blockAccessor.RegionSize;
+Vintagestory.ServerMods/GenRivulets.cs-53-	}
+Vintagestory.ServerMods/GenRivulets.cs-54-
+Vintagestory.ServerMods/GenRivulets.cs-55-	private void initWorldGen()
+Vintagestory.ServerMods/GenRivulets.cs-56-	{
+Vintagestory.ServerMods/GenRivulets.cs-57-		LoadGlobalConfig(api);
+Vintagestory.ServerMods/GenRivulets.cs-58-		rnd = new LCGRandom(api.WorldManager.Seed);
+Vintagestory.ServerMods/GenRivulets.cs-59-		chunkMapSizeY = api.WorldManager.MapSizeY / 32;
+Vintagestory.ServerMods/GenRivulets.cs-60-	}
+Vintagestory.ServerMods/GenRivulets.cs-61-
+Vintagestory.ServerMods/GenRivulets.cs:62:	private void OnChunkColumnGen(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenRivulets.cs-63-	{
+Vintagestory.ServerMods/GenRivulets.cs-64-		IServerChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenRivulets.cs-65-		int chunkX = request.ChunkX;
+Vintagestory.ServerMods/GenRivulets.cs-66-		int chunkZ = request.ChunkZ;
+Vintagestory.ServerMods/GenRivulets.cs-67-		blockAccessor.BeginColumn();
+Vintagestory.ServerMods/GenRivulets.cs-68-		IntDataMap2D climateMap = chunks[0].MapChunk.MapRegion.ClimateMap;
+Vintagestory.ServerMods/GenRivulets.cs-69-		int num = api.WorldManager.RegionSize / 32;
+Vintagestory.ServerMods/GenRivulets.cs-70-		float num2 = (float)climateMap.InnerSize / (float)num;
+Vintagestory.ServerMods/GenRivulets.cs-71-		int num3 = chunkX % num;
+Vintagestory.ServerMods/GenRivulets.cs-72-		int num4 = chunkZ % num;
+Vintagestory.ServerMods/GenRivulets.cs-73-		int unpaddedInt = climateMap.GetUnpaddedInt((int)((float)num3 * num2), (int)((float)num4 * num2));
+Vintagestory.ServerMods/GenRivulets.cs-74-		int unpaddedInt2 = climateMap.GetUnpaddedInt((int)((float)num3 * num2 + num2), (int)((float)num4 * num2));
+Vintagestory.ServerMods/GenRivulets.cs-75-		int unpaddedInt3 = climateMap.GetUnpaddedInt((int)((float)num3 * num2), (int)((float)num4 * num2 + num2));
+Vintagestory.ServerMods/GenRivulets.cs-76-		int unpaddedInt4 = climateMap.GetUnpaddedInt((int)((float)num3 * num2 + num2), (int)((float)num4 * num2 + num2));
+Vintagestory.ServerMods/GenRivulets.cs-77-		int num5 = GameMath.BiLerpRgbColor(0.5f, 0.5f, unpaddedInt, unpaddedInt2, unpaddedInt3, unpaddedInt4);
+Vintagestory.ServerMods/GenRivulets.cs-78-		structuresIntersectingChunk.Clear();
+Vintagestory.ServerMods/GenRivulets.cs-79-		api.World.BlockAccessor.WalkStructures(chunkBase.Set(chunkX * 32, 0, chunkZ * 32), chunkend.Set(chunkX * 32 + 32, chunkMapSizeY * 32, chunkZ * 32 + 32), (GeneratedStructure struc) =>
+Vintagestory.ServerMods/GenRivulets.cs-80-		{
+Vintagestory.ServerMods/GenRivulets.cs-81-			if (struc.SuppressRivulets)
+Vintagestory.ServerMods/GenRivulets.cs-82-			{
+Vintagestory.ServerMods/GenRivulets.cs-83-				structuresIntersectingChunk.Add(struc.Location.Clone().GrowBy(1, 1, 1));
+Vintagestory.ServerMods/GenRivulets.cs-84-			}
+Vintagestory.ServerMods/GenRivulets.cs-85-		});
+Vintagestory.ServerMods/GenRivulets.cs-86-		int num6 = (num5 >> 8) & 0xFF;
+Vintagestory.ServerMods/GenRivulets.cs-87-		int num7 = num5 & 0xFF;
+--
+Vintagestory.ServerMods/GenSnowLayer.cs-32-	public override double ExecuteOrder()
+Vintagestory.ServerMods/GenSnowLayer.cs-33-	{
+Vintagestory.ServerMods/GenSnowLayer.cs-34-		return 0.0;
+Vintagestory.ServerMods/GenSnowLayer.cs-35-	}
+Vintagestory.ServerMods/GenSnowLayer.cs-36-
+Vintagestory.ServerMods/GenSnowLayer.cs-37-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.ServerMods/GenSnowLayer.cs-38-	{
+Vintagestory.ServerMods/GenSnowLayer.cs-39-		this.api = api;
+Vintagestory.ServerMods/GenSnowLayer.cs-40-		if (TerraGenConfig.DoDecorationPass)
+Vintagestory.ServerMods/GenSnowLayer.cs-41-		{
+Vintagestory.ServerMods/GenSnowLayer.cs-42-			api.Event.InitWorldGenerator(initWorldGen, "standard");
+Vintagestory.ServerMods/GenSnowLayer.cs-43-			api.Event.GetWorldgenBlockAccessor(OnWorldGenBlockAccessor);
+Vintagestory.ServerMods/GenSnowLayer.cs:44:			api.Event.ChunkColumnGeneration(OnChunkColumnGen, EnumWorldGenPass.NeighbourSunLightFlood, "standard");
+Vintagestory.ServerMods/GenSnowLayer.cs-45-		}
+Vintagestory.ServerMods/GenSnowLayer.cs-46-	}
+Vintagestory.ServerMods/GenSnowLayer.cs-47-
+Vintagestory.ServerMods/GenSnowLayer.cs-48-	private void initWorldGen()
+Vintagestory.ServerMods/GenSnowLayer.cs-49-	{
+Vintagestory.ServerMods/GenSnowLayer.cs-50-		LoadGlobalConfig(api);
+Vintagestory.ServerMods/GenSnowLayer.cs-51-		IAsset asset = api.Assets.Get("worldgen/blocklayers.json");
+Vintagestory.ServerMods/GenSnowLayer.cs-52-		blockLayerConfig = asset.ToObject<BlockLayerConfig>();
+Vintagestory.ServerMods/GenSnowLayer.cs-53-		blockLayerConfig.SnowLayer.BlockId = api.WorldManager.GetBlockId(blockLayerConfig.SnowLayer.BlockCode);
+Vintagestory.ServerMods/GenSnowLayer.cs-54-		rnd = new Random(api.WorldManager.Seed);
+Vintagestory.ServerMods/GenSnowLayer.cs-55-		worldheight = api.WorldManager.MapSizeY;
+Vintagestory.ServerMods/GenSnowLayer.cs-56-		transSize = blockLayerConfig.SnowLayer.TransitionSize;
+Vintagestory.ServerMods/GenSnowLayer.cs-57-		maxTemp = blockLayerConfig.SnowLayer.MaxTemp;
+Vintagestory.ServerMods/GenSnowLayer.cs-58-		minTemp = maxTemp - transSize;
+Vintagestory.ServerMods/GenSnowLayer.cs-59-	}
+Vintagestory.ServerMods/GenSnowLayer.cs-60-
+Vintagestory.ServerMods/GenSnowLayer.cs-61-	private void OnWorldGenBlockAccessor(IChunkProviderThread chunkProvider)
+Vintagestory.ServerMods/GenSnowLayer.cs-62-	{
+Vintagestory.ServerMods/GenSnowLayer.cs-63-		blockAccessor = chunkProvider.GetBlockAccessor(updateHeightmap: true);
+Vintagestory.ServerMods/GenSnowLayer.cs-64-	}
+Vintagestory.ServerMods/GenSnowLayer.cs-65-
+Vintagestory.ServerMods/GenSnowLayer.cs:66:	private void OnChunkColumnGen(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenSnowLayer.cs-67-	{
+Vintagestory.ServerMods/GenSnowLayer.cs-68-		IServerChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenSnowLayer.cs-69-		int chunkX = request.ChunkX;
+Vintagestory.ServerMods/GenSnowLayer.cs-70-		int chunkZ = request.ChunkZ;
+Vintagestory.ServerMods/GenSnowLayer.cs-71-		blockAccessor.BeginColumn();
+Vintagestory.ServerMods/GenSnowLayer.cs-72-		IntDataMap2D climateMap = chunks[0].MapChunk.MapRegion.ClimateMap;
+Vintagestory.ServerMods/GenSnowLayer.cs-73-		ushort[] rainHeightMap = chunks[0].MapChunk.RainHeightMap;
+Vintagestory.ServerMods/GenSnowLayer.cs-74-		int num = api.WorldManager.RegionSize / 32;
+Vintagestory.ServerMods/GenSnowLayer.cs-75-		int num2 = chunkX % num;
+Vintagestory.ServerMods/GenSnowLayer.cs-76-		int num3 = chunkZ % num;
+Vintagestory.ServerMods/GenSnowLayer.cs-77-		float num4 = (float)climateMap.InnerSize / (float)num;
+Vintagestory.ServerMods/GenSnowLayer.cs-78-		int unpaddedInt = climateMap.GetUnpaddedInt((int)((float)num2 * num4), (int)((float)num3 * num4));
+Vintagestory.ServerMods/GenSnowLayer.cs-79-		int unpaddedInt2 = climateMap.GetUnpaddedInt((int)((float)num2 * num4 + num4), (int)((float)num3 * num4));
+Vintagestory.ServerMods/GenSnowLayer.cs-80-		int unpaddedInt3 = climateMap.GetUnpaddedInt((int)((float)num2 * num4), (int)((float)num3 * num4 + num4));
+Vintagestory.ServerMods/GenSnowLayer.cs-81-		int unpaddedInt4 = climateMap.GetUnpaddedInt((int)((float)num2 * num4 + num4), (int)((float)num3 * num4 + num4));
+Vintagestory.ServerMods/GenSnowLayer.cs-82-		for (int i = 0; i < 32; i++)
+Vintagestory.ServerMods/GenSnowLayer.cs-83-		{
+Vintagestory.ServerMods/GenSnowLayer.cs-84-			for (int j = 0; j < 32; j++)
+Vintagestory.ServerMods/GenSnowLayer.cs-85-			{
+Vintagestory.ServerMods/GenSnowLayer.cs-86-				int num5 = rainHeightMap[j * 32 + i];
+Vintagestory.ServerMods/GenSnowLayer.cs-87-				float scaledAdjustedTemperatureFloat = Climate.GetScaledAdjustedTemperatureFloat((GameMath.BiLerpRgbColor((float)i / 32f, (float)j / 32f, unpaddedInt, unpaddedInt2, unpaddedInt3, unpaddedInt4) >> 16) & 0xFF, num5 - TerraGenConfig.seaLevel);
+Vintagestory.ServerMods/GenSnowLayer.cs-88-				int posY = num5;
+Vintagestory.ServerMods/GenSnowLayer.cs-89-				if (PlaceSnowLayer(i, posY, j, chunks, scaledAdjustedTemperatureFloat))
+Vintagestory.ServerMods/GenSnowLayer.cs-90-				{
+Vintagestory.ServerMods/GenSnowLayer.cs-91-					rainHeightMap[j * 32 + i]++;
+--
+Vintagestory.ServerMods/GenStructures.cs-60-	{
+Vintagestory.ServerMods/GenStructures.cs-61-		return 0.3;
+Vintagestory.ServerMods/GenStructures.cs-62-	}
+Vintagestory.ServerMods/GenStructures.cs-63-
+Vintagestory.ServerMods/GenStructures.cs-64-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.ServerMods/GenStructures.cs-65-	{
+Vintagestory.ServerMods/GenStructures.cs-66-		this.api = api;
+Vintagestory.ServerMods/GenStructures.cs-67-		base.StartServerSide(api);
+Vintagestory.ServerMods/GenStructures.cs-68-		if (TerraGenConfig.DoDecorationPass)
+Vintagestory.ServerMods/GenStructures.cs-69-		{
+Vintagestory.ServerMods/GenStructures.cs-70-			api.Event.InitWorldGenerator(initWorldGen, "standard");
+Vintagestory.ServerMods/GenStructures.cs-71-			api.Event.InitWorldGenerator(InitSpecialBlocks, "superflat");
+Vintagestory.ServerMods/GenStructures.cs:72:			api.Event.ChunkColumnGeneration(OnChunkColumnGen, EnumWorldGenPass.TerrainFeatures, "standard");
+Vintagestory.ServerMods/GenStructures.cs-73-			api.Event.GetWorldgenBlockAccessor(OnWorldGenBlockAccessor);
+Vintagestory.ServerMods/GenStructures.cs:74:			api.ModLoader.GetModSystem<GenStructuresPosPass>().handler = OnChunkColumnGenPostPass;
+Vintagestory.ServerMods/GenStructures.cs-75-			api.ModLoader.GetModSystem<GenVegetationAndPatches>().RegisterPatchModifier(this);
+Vintagestory.ServerMods/GenStructures.cs-76-		}
+Vintagestory.ServerMods/GenStructures.cs-77-	}
+Vintagestory.ServerMods/GenStructures.cs-78-
+Vintagestory.ServerMods/GenStructures.cs-79-	private void OnWorldGenBlockAccessor(IChunkProviderThread chunkProvider)
+Vintagestory.ServerMods/GenStructures.cs-80-	{
+Vintagestory.ServerMods/GenStructures.cs-81-		worldgenBlockAccessor = chunkProvider.GetBlockAccessor(updateHeightmap: false);
+Vintagestory.ServerMods/GenStructures.cs-82-	}
+Vintagestory.ServerMods/GenStructures.cs-83-
+Vintagestory.ServerMods/GenStructures.cs-84-	public bool WouldSchematicOverlapAt(IBlockAccessor blockAccessor, BlockPos pos, Cuboidi schematicLocation, string locationCode)
+Vintagestory.ServerMods/GenStructures.cs-85-	{
+Vintagestory.ServerMods/GenStructures.cs-86-		if (OnPreventSchematicPlaceAt != null)
+Vintagestory.ServerMods/GenStructures.cs-87-		{
+Vintagestory.ServerMods/GenStructures.cs-88-			Delegate[] invocationList = OnPreventSchematicPlaceAt.GetInvocationList();
+Vintagestory.ServerMods/GenStructures.cs-89-			for (int i = 0; i < invocationList.Length; i++)
+Vintagestory.ServerMods/GenStructures.cs-90-			{
+Vintagestory.ServerMods/GenStructures.cs-91-				if (((PeventSchematicAtDelegate)invocationList[i])(blockAccessor, pos, schematicLocation, locationCode))
+Vintagestory.ServerMods/GenStructures.cs-92-				{
+Vintagestory.ServerMods/GenStructures.cs-93-					return true;
+Vintagestory.ServerMods/GenStructures.cs-94-				}
+Vintagestory.ServerMods/GenStructures.cs-95-			}
+Vintagestory.ServerMods/GenStructures.cs-96-		}
+Vintagestory.ServerMods/GenStructures.cs-97-		return false;
+Vintagestory.ServerMods/GenStructures.cs-98-	}
+Vintagestory.ServerMods/GenStructures.cs-99-
+--
+Vintagestory.ServerMods/GenStructures.cs-202-		Dictionary<AssetLocation, WorldGenVillageConfig> many = api.Assets.GetMany<WorldGenVillageConfig>(api.Logger, "worldgen/villages.json");
+Vintagestory.ServerMods/GenStructures.cs-203-		vcfg = new WorldGenVillageConfig();
+Vintagestory.ServerMods/GenStructures.cs-204-		vcfg.ChanceMultiplier = many.First((KeyValuePair<AssetLocation, WorldGenVillageConfig> v) => v.Key.Domain == "game").Value.ChanceMultiplier;
+Vintagestory.ServerMods/GenStructures.cs-205-		List<WorldGenVillage> list = new List<WorldGenVillage>();
+Vintagestory.ServerMods/GenStructures.cs-206-		foreach (var (_, worldGenVillageConfig2) in many)
+Vintagestory.ServerMods/GenStructures.cs-207-		{
+Vintagestory.ServerMods/GenStructures.cs-208-			list.AddRange(worldGenVillageConfig2.VillageTypes);
+Vintagestory.ServerMods/GenStructures.cs-209-		}
+Vintagestory.ServerMods/GenStructures.cs-210-		vcfg.VillageTypes = list.ToArray();
+Vintagestory.ServerMods/GenStructures.cs-211-		vcfg.Init(api, scfg);
+Vintagestory.ServerMods/GenStructures.cs-212-	}
+Vintagestory.ServerMods/GenStructures.cs-213-
+Vintagestory.ServerMods/GenStructures.cs:214:	private void OnChunkColumnGenPostPass(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenStructures.cs-215-	{
+Vintagestory.ServerMods/GenStructures.cs-216-		if (TerraGenConfig.GenerateStructures)
+Vintagestory.ServerMods/GenStructures.cs-217-		{
+Vintagestory.ServerMods/GenStructures.cs-218-			IStructureLocation intersectingStructure = GetIntersectingStructure(request.ChunkX * 32 + 16, request.ChunkZ * 32 + 16, ModStdWorldGen.StructuresHashCode);
+Vintagestory.ServerMods/GenStructures.cs-219-			IServerChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenStructures.cs-220-			int chunkX = request.ChunkX;
+Vintagestory.ServerMods/GenStructures.cs-221-			int chunkZ = request.ChunkZ;
+Vintagestory.ServerMods/GenStructures.cs-222-			worldgenBlockAccessor.BeginColumn();
+Vintagestory.ServerMods/GenStructures.cs-223-			IMapRegion mapRegion = chunks[0].MapChunk.MapRegion;
+Vintagestory.ServerMods/GenStructures.cs-224-			DoGenStructures(mapRegion, chunkX, chunkZ, postPass: true, intersectingStructure?.Code, request.ChunkGenParams);
+Vintagestory.ServerMods/GenStructures.cs-225-			TryGenVillages(mapRegion, chunkX, chunkZ, postPass: true, request.ChunkGenParams);
+Vintagestory.ServerMods/GenStructures.cs-226-		}
+Vintagestory.ServerMods/GenStructures.cs-227-	}
+Vintagestory.ServerMods/GenStructures.cs-228-
+Vintagestory.ServerMods/GenStructures.cs:229:	private void OnChunkColumnGen(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenStructures.cs-230-	{
+Vintagestory.ServerMods/GenStructures.cs-231-		if (TerraGenConfig.GenerateStructures)
+Vintagestory.ServerMods/GenStructures.cs-232-		{
+Vintagestory.ServerMods/GenStructures.cs-233-			IStructureLocation intersectingStructure = GetIntersectingStructure(request.ChunkX * 32 + 16, request.ChunkZ * 32 + 16, ModStdWorldGen.StructuresHashCode);
+Vintagestory.ServerMods/GenStructures.cs-234-			IServerChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenStructures.cs-235-			int chunkX = request.ChunkX;
+Vintagestory.ServerMods/GenStructures.cs-236-			int chunkZ = request.ChunkZ;
+Vintagestory.ServerMods/GenStructures.cs-237-			worldgenBlockAccessor.BeginColumn();
+Vintagestory.ServerMods/GenStructures.cs-238-			IMapRegion mapRegion = chunks[0].MapChunk.MapRegion;
+Vintagestory.ServerMods/GenStructures.cs-239-			IntDataMap2D climateMap = mapRegion.ClimateMap;
+Vintagestory.ServerMods/GenStructures.cs-240-			IntDataMap2D forestMap = mapRegion.ForestMap;
+Vintagestory.ServerMods/GenStructures.cs-241-			int num = chunkX % regionChunkSize;
+Vintagestory.ServerMods/GenStructures.cs-242-			int num2 = chunkZ % regionChunkSize;
+Vintagestory.ServerMods/GenStructures.cs-243-			float num3 = (float)climateMap.InnerSize / (float)regionChunkSize;
+Vintagestory.ServerMods/GenStructures.cs-244-			climateUpLeft = climateMap.GetUnpaddedInt((int)((float)num * num3), (int)((float)num2 * num3));
+Vintagestory.ServerMods/GenStructures.cs-245-			climateUpRight = climateMap.GetUnpaddedInt((int)((float)num * num3 + num3), (int)((float)num2 * num3));
+Vintagestory.ServerMods/GenStructures.cs-246-			climateBotLeft = climateMap.GetUnpaddedInt((int)((float)num * num3), (int)((float)num2 * num3 + num3));
+Vintagestory.ServerMods/GenStructures.cs-247-			climateBotRight = climateMap.GetUnpaddedInt((int)((float)num * num3 + num3), (int)((float)num2 * num3 + num3));
+Vintagestory.ServerMods/GenStructures.cs-248-			_ = (float)forestMap.InnerSize / (float)regionChunkSize;
+Vintagestory.ServerMods/GenStructures.cs-249-			forestUpLeft = forestMap.GetUnpaddedInt((int)((float)num * num3), (int)((float)num2 * num3));
+Vintagestory.ServerMods/GenStructures.cs-250-			forestUpRight = forestMap.GetUnpaddedInt((int)((float)num * num3 + num3), (int)((float)num2 * num3));
+Vintagestory.ServerMods/GenStructures.cs-251-			forestBotLeft = forestMap.GetUnpaddedInt((int)((float)num * num3), (int)((float)num2 * num3 + num3));
+Vintagestory.ServerMods/GenStructures.cs-252-			forestBotRight = forestMap.GetUnpaddedInt((int)((float)num * num3 + num3), (int)((float)num2 * num3 + num3));
+Vintagestory.ServerMods/GenStructures.cs-253-			heightmap = chunks[0].MapChunk.WorldGenTerrainHeightMap;
+Vintagestory.ServerMods/GenStructures.cs-254-			DoGenStructures(mapRegion, chunkX, chunkZ, postPass: false, intersectingStructure?.Code, request.ChunkGenParams);

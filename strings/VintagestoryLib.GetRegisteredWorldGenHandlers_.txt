@@ -1,0 +1,38 @@
+Vintagestory.Server/ServerEventAPI.cs-466-			{
+Vintagestory.Server/ServerEventAPI.cs-467-				onDele(obj);
+Vintagestory.Server/ServerEventAPI.cs-468-			}
+Vintagestory.Server/ServerEventAPI.cs-469-			catch (Exception e)
+Vintagestory.Server/ServerEventAPI.cs-470-			{
+Vintagestory.Server/ServerEventAPI.cs-471-				ServerMain.Logger.Error("Mod exception during event " + eventName + ". Will skip to next event");
+Vintagestory.Server/ServerEventAPI.cs-472-				ServerMain.Logger.Error(e);
+Vintagestory.Server/ServerEventAPI.cs-473-				onException?.Invoke();
+Vintagestory.Server/ServerEventAPI.cs-474-			}
+Vintagestory.Server/ServerEventAPI.cs-475-		}
+Vintagestory.Server/ServerEventAPI.cs-476-	}
+Vintagestory.Server/ServerEventAPI.cs-477-
+Vintagestory.Server/ServerEventAPI.cs:478:	public IWorldGenHandler GetRegisteredWorldGenHandlers(string worldType)
+Vintagestory.Server/ServerEventAPI.cs-479-	{
+Vintagestory.Server/ServerEventAPI.cs-480-		server.ModEventManager.WorldgenHandlers.TryGetValue(worldType, out var value);
+Vintagestory.Server/ServerEventAPI.cs-481-		return value;
+Vintagestory.Server/ServerEventAPI.cs-482-	}
+Vintagestory.Server/ServerEventAPI.cs-483-
+Vintagestory.Server/ServerEventAPI.cs-484-	public bool CanSuspendServer()
+Vintagestory.Server/ServerEventAPI.cs-485-	{
+Vintagestory.Server/ServerEventAPI.cs-486-		bool canSuspend = true;
+Vintagestory.Server/ServerEventAPI.cs-487-		if (ServerSuspend == null)
+Vintagestory.Server/ServerEventAPI.cs-488-		{
+Vintagestory.Server/ServerEventAPI.cs-489-			return true;
+Vintagestory.Server/ServerEventAPI.cs-490-		}
+Vintagestory.Server/ServerEventAPI.cs-491-		Trigger(ServerSuspend?.GetInvocationList(), "ServerSuspend", (SuspendServerDelegate dele) =>
+Vintagestory.Server/ServerEventAPI.cs-492-		{
+Vintagestory.Server/ServerEventAPI.cs-493-			if (dele() == EnumSuspendState.Wait)
+Vintagestory.Server/ServerEventAPI.cs-494-			{
+Vintagestory.Server/ServerEventAPI.cs-495-				canSuspend = false;
+Vintagestory.Server/ServerEventAPI.cs-496-			}
+Vintagestory.Server/ServerEventAPI.cs-497-		});
+Vintagestory.Server/ServerEventAPI.cs-498-		return canSuspend;
+Vintagestory.Server/ServerEventAPI.cs-499-	}
+Vintagestory.Server/ServerEventAPI.cs-500-
+Vintagestory.Server/ServerEventAPI.cs-501-	public void ResumeServer()
+Vintagestory.Server/ServerEventAPI.cs-502-	{
+Vintagestory.Server/ServerEventAPI.cs-503-		Trigger(ServerResume?.GetInvocationList(), "ServerResume", (ResumeServerDelegate dele) =>
