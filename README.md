@@ -100,6 +100,7 @@ taken out. **Copy this page** puts it on the clipboard; it is also saved to
 | `ServerReportPrivilege` | The privilege a player needs to see the server's half and use its fixes. Default `controlserver`. |
 | `TellAdminsOnJoin` | Tell admins in chat when they join if the check-up found a problem or the game crashed last time. Default on. |
 | `ScanAtStartup` | Write one line to the server log after start-up with the number of problems and warnings. Default on. |
+| `TellOfErrors` | Say in chat when the game's or a mod's code throws an error while the game runs: once for each kind, to admins for the server's side and to you for your own game's. Default on. |
 | `IgnoreLogMessages` | Log lines containing any of these are left out of the doctor's pages. |
 | `KnownProblems` | Your own explanations for log lines, in the form mods use ([docs/api.md](docs/api.md)). |
 | `AllowCommandFixes` | Let fix buttons that mods describe in JSON run a server command (the command is always shown). Default on. |

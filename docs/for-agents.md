@@ -227,7 +227,8 @@ of "didn't close properly". Vintage Auto Update does this (0.9.1+).
 - **Levels:** keep `problem` for things really broken. Say what you checked even when fine (an `ok` card).
 - **Fixes must be safe:** move, don't delete; say in the label what the button does.
 - **Don't repeat the doctor.** It already reports your mod's log errors, failed start, failed patches and broken
-  config files.
+  config files, and (1.13.0) says in chat when your code throws an error during play: catching an exception and
+  writing it to the log with your mod's logger is enough for the player to hear of it.
 - **Checks run on the main thread every time the check-up opens.** Keep them to a few milliseconds; work slow things
   out once (or off the main thread) and remember them.
 

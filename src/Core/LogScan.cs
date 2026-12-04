@@ -137,6 +137,9 @@ namespace VintageDoctor
         public static bool TryTime(string s, out DateTime t) => DateTime.TryParseExact(s ?? "", TimeFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out t);
 
         static readonly Regex LineStart = new Regex(@"^(\d{1,2}\.\d{1,2}\.\d{4} \d{2}:\d{2}:\d{2}) \[([A-Za-z ]+)\] ?(.*)$", RegexOptions.Compiled);
+        static readonly Regex EntryStart = new Regex(@"^\d{1,2}\.\d{1,2}\.\d{4} \d{2}:\d{2}:\d{2} \[[A-Za-z ]+\]", RegexOptions.Compiled);
+        /// <summary>Whether a line of a log begins an entry ("5.12.2026 02:01:41 [Error] ..."); the start of the line is enough.</summary>
+        public static bool StartsEntry(string line) => line != null && line.Length > 20 && char.IsDigit(line[0]) && EntryStart.IsMatch(line);
         static readonly Regex Prefix = new Regex(@"^\[([^\]\s]{2,80})\]\s+(.*)$", RegexOptions.Compiled | RegexOptions.Singleline);
         static readonly Regex DepLine = new Regex(@"^(\S+) - (.+)$", RegexOptions.Compiled);
         static readonly Regex PatchFail = new Regex(@"^Patch \d+ \(target: ([^)]*)\) in ([a-z0-9_.-]+):(\S*)", RegexOptions.Compiled);
@@ -200,7 +203,7 @@ namespace VintageDoctor
         /// After very many lines the game carries on in a new file (server-main-2.log, -3.log...): the newest of those
         /// holds what is happening now, the first file what happened at start-up. Null when there is none.
         /// </summary>
-        static string LatestSplit(string file)
+        internal static string LatestSplit(string file)
         {
             try
             {

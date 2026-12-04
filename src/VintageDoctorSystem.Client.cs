@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -65,6 +66,11 @@ namespace VintageDoctor
                 .WithDescription("Vintage Doctor: open the check-up (.doctor), one page (.doctor crash, perf, mods, mod [mod id], log, files...) or do a fix on this computer (.doctor fix [id] [argument])")
                 .WithArgs(api.ChatCommands.Parsers.OptionalWord("page"), api.ChatCommands.Parsers.OptionalAll("what"))
                 .HandleWith(OnClientCommand);
+
+            // Errors thrown in this game's own code while playing, said in chat as they turn up (1.13.0). The
+            // server's side says its own to its admins.
+            LiveHere = new LiveLog(Evidence.LogFile(EnumAppSide.Client));
+            api.Event.RegisterGameTickListener(_ => PollLiveLogHere(), 5000);
 
             // "/doctor" typed on a server that doesn't have the doctor still opens this game's half.
             api.Event.OnSendChatMessage += OnSendChat;
@@ -195,6 +201,53 @@ namespace VintageDoctor
                 });
             }
             else WithEvidence(fresh || serverFix, ev => { p.Ev = ev; Finish(p); });
+        }
+
+        // ---------------------------------------------------------------- errors while the game runs, on this side
+
+        /// <summary>This game's own log as it grows: each new kind of exception in it (see <see cref="LiveLog"/>).</summary>
+        public LiveLog LiveHere { get; private set; }
+        bool liveHerePolling;
+        int liveHereTold, liveHereNotices;
+        long inWorldSince = -1;
+
+        /// <summary>Every five seconds: what client-main.log gained is read off the main thread, then the player is told of what is new.</summary>
+        void PollLiveLogHere()
+        {
+            if (!Config.TellOfErrors || liveHerePolling || LiveHere == null || capi?.World?.Player?.Entity == null) return;
+            if (inWorldSince < 0) inWorldSince = capi.ElapsedMilliseconds;
+            liveHerePolling = true;
+            ModSnapshot snap = Snapshot();
+            Task.Run(() =>
+            {
+                try
+                {
+                    try { snap?.IndexTypes(); } catch { }
+                    LiveHere.Poll(snap, Known, Config, EnumAppSide.Client);
+                }
+                catch { }
+                capi.Event.EnqueueMainThreadTask(() =>
+                {
+                    liveHerePolling = false;
+                    try { TellOfErrorsHere(); }
+                    catch (Exception e) { capi.Logger.Warning("[vintagedoctor] Could not tell of a new error: {0}", e.Message); }
+                }, "vintagedoctor-live");
+            });
+        }
+
+        /// <summary>One chat line for the errors of this game's side the player hasn't been told of; at most <see cref="LiveLog.MostNotices"/> a session.</summary>
+        void TellOfErrorsHere()
+        {
+            int count = LiveHere?.Count ?? 0;
+            if (count <= liveHereTold || !Config.TellOfErrors || capi?.World?.Player == null) return;
+            // Not while the world is still coming in: the lines of joining would bury it.
+            if (inWorldSince < 0 || capi.ElapsedMilliseconds - inWorldSince < TellAfterMs) return;
+            int told = liveHereTold;
+            liveHereTold = count;
+            if (liveHereNotices >= LiveLog.MostNotices) return;
+            liveHereNotices++;
+            string text = LiveLog.Notice(LiveHere.From(told), ClientLang, ModNameOf, liveHereNotices >= LiveLog.MostNotices);
+            if (text != null) capi.ShowChatMessage(ChatSafe(text));
         }
 
         /// <summary>When the server's measured run ends, by this game's clock (0: none running, as far as the last page said).</summary>

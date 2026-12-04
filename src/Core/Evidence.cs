@@ -168,6 +168,11 @@ namespace VintageDoctor
         public bool TellAdminsOnJoin = true;
         /// <summary>Write one line to the log after start-up saying how many problems the check-up found.</summary>
         public bool ScanAtStartup = true;
+        /// <summary>
+        /// Say in chat when the game's or a mod's code throws an error while the game runs: once for each kind of
+        /// error, to admins for the server's side and to you for your own game's.
+        /// </summary>
+        public bool TellOfErrors = true;
         /// <summary>Log lines containing any of these are left out of the doctor's reports.</summary>
         public List<string> IgnoreLogMessages = new List<string>();
         /// <summary>Your own explanations for log lines, in the same form mods use (see docs/api.md).</summary>

@@ -136,6 +136,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
 
             t.Guard("small things", () => SmallThings(t));
             t.Guard("the log reader", () => LogReader(t, doctor));
+            t.Guard("errors while the game runs", () => LiveErrors(t, doctor, folder));
             t.Guard("the crash reader", () => CrashReader(t));
             t.Guard("the Mods folder", () => ModsFolder(t, folder));
             t.Guard("a Mods folder with two names", () => LinkedFolders(t, folder));
@@ -403,6 +404,93 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
         {
             var x = new DoctorContext { Doctor = doctor, LanguageCode = "en" };
             return Checks.Why(x, message);
+        }
+
+        /// <summary>
+        /// 1.13.0: the watch on a log that is being written (<see cref="LiveLog"/>), with the very lines a player sent
+        /// in on 2026-12-05: Vintage Doors caught an error in its StabilityTick while they were joining, wrote it to
+        /// the log, and the doctor said nothing because nobody had opened it since.
+        /// </summary>
+        static void LiveErrors(Run_ t, VintageDoctorSystem doctor, string folder)
+        {
+            string file = Path.Combine(folder, "live-main.log");
+            const string head = "5.12.2026 02:00:00 [Notification] Server logger started.\n5.12.2026 02:00:01 [Notification] Game Version: v1.22.7 (Stable)\n";
+            string[] doors =
+            {
+                "5.12.2026 02:01:41 [Error] [vintagedoors] System.NullReferenceException: Object reference not set to an instance of an object.",
+                "   at Vintagestory.API.Common.Entities.Entity.GetBehavior[TEntityBehavior]()",
+                "   at VintageDoors.StabilityTie.Apply(Entity entity, SystemTemporalStability system, Nullable`1 target, Boolean shelter)",
+                "   at VintageDoors.DoorsServer.StabilityTick()",
+                "   at VintageDoors.DoorsServer.Guard(Action a)"
+            };
+            const string other = "5.12.2026 02:02:10 [Error] [vintagedoors] System.InvalidOperationException: Sequence contains no elements\n"
+                + "   at System.Linq.ThrowHelper.ThrowNoElementsException()\n   at VintageDoors.RiftTick.Run()\n";
+            ModSnapshot mods = doctor.Snapshot();
+            var known = new KnownProblems();
+            var config = new DoctorConfig();
+            File.WriteAllText(file, head);
+            var live = new LiveLog(file);
+            int Look() => live.Poll(mods, known, config, EnumAppSide.Server);
+
+            int atStart = Look();
+            // The error's first lines are in the file, the rest of its trace not yet.
+            File.AppendAllText(file, doors[0] + "\n" + doors[1] + "\n");
+            int half = Look();
+            File.AppendAllText(file, string.Join("\n", doors.Skip(2)) + "\n");
+            int justWritten = Look();
+            int settled = Look();
+            int again = Look();
+            LiveError e = live.From(0).FirstOrDefault();
+            t.Check("live: an error is taken when its trace is whole (the file has stopped growing), and once", atStart == 0 && half == 0 && justWritten == 0 && settled == 1 && again == 0 && live.Count == 1,
+                atStart + "/" + half + "/" + justWritten + "/" + settled + "/" + again + ", " + live.Count + " kept");
+            t.Check("live: whose it is, what, when, and where: the first place in the trace that isn't the game's own", e != null && e.Mod == "vintagedoors" && e.What == "NullReferenceException"
+                && e.Where == "VintageDoors.StabilityTie.Apply" && e.Time == "02:01:41", e == null ? "none" : e.Mod + " | " + e.What + " | " + e.Where + " | " + e.Time);
+
+            // With another line after it an error is whole already; the same kind again is not news; an error that is no exception is the check-up's.
+            File.AppendAllText(file, other + "5.12.2026 02:02:11 [Notification] Saved the world\n");
+            int followed = Look();
+            File.AppendAllText(file, string.Join("\n", doors).Replace("02:01:41", "02:02:30") + "\n5.12.2026 02:02:31 [Error] [vintagedoors] Could not find the pocket of a player\n5.12.2026 02:02:32 [Notification] Saved the world\n");
+            int sameAgain = Look();
+            Look();
+            LiveError second = live.From(1).FirstOrDefault();
+            t.Check("live: an error followed by another line is taken at once; the same kind again and an error without an exception are not announced", followed == 1 && sameAgain == 0 && live.Count == 2
+                && second != null && second.What == "InvalidOperationException" && second.Where == "VintageDoors.RiftTick.Run", followed + "/" + sameAgain + ", " + live.Count + " kept, " + second?.What + " in " + second?.Where);
+
+            // What its author or the owner called harmless is not said in chat.
+            var explained = new KnownProblems();
+            explained.Add(new KnownProblem { Id = "selftest-live-harmless", ModId = "vintagedoors", Match = "Sequence contains no elements", Title = "Nothing to worry about", Level = DoctorLevel.Info });
+            var quiet = new LiveLog(file);
+            quiet.Poll(mods, explained, new DoctorConfig { IgnoreLogMessages = new List<string> { "NullReferenceException" } }, EnumAppSide.Server);
+            quiet.Poll(mods, explained, new DoctorConfig { IgnoreLogMessages = new List<string> { "NullReferenceException" } }, EnumAppSide.Server);
+            var warned = new KnownProblems();
+            warned.Add(new KnownProblem { Id = "selftest-live-warning", ModId = "vintagedoors", Match = "Sequence contains no elements", Title = "Worth knowing", Level = DoctorLevel.Warning });
+            var loud = new LiveLog(file);
+            loud.Poll(mods, warned, config, EnumAppSide.Server);
+            loud.Poll(mods, warned, config, EnumAppSide.Server);
+            t.Check("live: an error explained as harmless, or on the owner's list of lines to ignore, is not announced; one explained as a warning is", quiet.Count == 0 && loud.Count == 2, quiet.Count + " / " + loud.Count);
+
+            // The chat line.
+            System.Func<string, string> name = id => id == "vintagedoors" ? "Vintage Doors" : id;
+            string one = e == null ? "" : LiveLog.Notice(new[] { e }, "en", name, false);
+            t.Check("live: the chat line for one error says which mod, when, what and where, and how to see and copy it",
+                one == "[Vintage Doctor] Vintage Doors ran into an error at 02:01:41: NullReferenceException in VintageDoors.StabilityTie.Apply. Press Ctrl+Shift+D or type /doctor to see it. The card there has a button that copies it for the mod's author.", one);
+            var three = new List<LiveError> { e ?? new LiveError(), second ?? new LiveError(), new LiveError { What = "KeyNotFoundException", Where = "Some.<>c.<Start>b__0", Time = "02:03:00" } };
+            string many = LiveLog.Notice(three, "en", name, true);
+            t.Check("live: several new errors are one line, counted by mod, and the last line a player gets says it is the last", many.Contains("3 new kinds of errors since 02:01:41: Vintage Doors (2), The game or a mod that couldn't be named (1).")
+                && many.EndsWith("the check-up keeps count of them.") && LiveLog.Notice(new List<LiveError>(), "en", name, false) == null, many);
+            string lone = VintageDoctorSystem.ChatSafe(LiveLog.Notice(new[] { three[2] }, "en", name, false));
+            t.Check("live: a place with < and > in its name is written out for chat, which reads those as formatting", lone.Contains("KeyNotFoundException in Some.&lt;&gt;c.&lt;Start&gt;b__0") && lone.IndexOf('<') < 0 && lone.IndexOf('>') < 0, lone);
+            t.Check("live: what and where from the line and its trace", LiveLog.WhatOf("Exception: Object reference not set to an instance of an object.") == "Object reference not set to an instance of an object."
+                && LiveLog.WhatOf("[mymod] Could not save: System.IO.IOException: The disk is full") == "IOException"
+                && LiveLog.WhereOf(new[] { "at Vintagestory.Server.ServerMain.Process()", "at System.Threading.Thread.StartCallback()" }) == "Vintagestory.Server.ServerMain.Process"
+                && LiveLog.WhereOf(new string[0]) == null && LiveLog.WhereOf(null) == null,
+                LiveLog.WhatOf("Exception: Object reference not set to an instance of an object.") + " | " + LiveLog.WhatOf("[mymod] Could not save: System.IO.IOException: The disk is full"));
+
+            // A log that began anew under the same name (the game was started again) is read from its top.
+            File.WriteAllText(file, head + "5.12.2026 03:00:00 [Error] [othermod] System.ArgumentException: Bad value\n   at OtherMod.Thing.Do()\n");
+            Look();
+            int afterNew = Look() + Look();
+            t.Check("live: a log begun anew under the same name is read from its top", afterNew == 1 && live.Count == 3 && live.From(2)[0].Mod == "othermod" && live.From(2)[0].Where == "OtherMod.Thing.Do", afterNew + ", " + live.Count + " kept");
         }
 
         static void CrashReader(Run_ t)
@@ -1013,7 +1101,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                 t.Check("sick: in the list of mods, a mod with errors in the log has it too", spMods.Split('\n').Any(l => l.Contains("{{open|mod|doctorcrashy|") && l.Contains(logButton)), First(spMods, "{{open|mod|doctorcrashy|"));
                 t.Check("sick: this server's own pages, which its players would read from another computer, have none", !crash.Contains("Open server-crash.log") && !log.Contains("Open server-main.log") && !checkup.Contains("Open server-"));
             }
-            t.Check("sick: the same error three times is one kind, counted against its mod", log.Contains("×3 [Error] [doctorcrashy] a made-up error") && log.Contains("Doctor Crashy: 1 kind(s) of errors"), First(log, "Doctor Crashy"));
+            t.Check("sick: the same error three times is one kind, counted against its mod", log.Contains("×3 [Error] [doctorcrashy] a made-up error") && log.Contains("Doctor Crashy: 2 kind(s) of errors"), First(log, "Doctor Crashy"));
             t.Check("sick: the mods page puts the broken mod first", mods.Contains("Doctor Crashy 1.0.0: 1 error(s) while starting"), First(mods, "Doctor Crashy"));
             t.Check("sick: the broken mod's own page has all of it and offers to switch it off", crashy.Contains("threw an error while starting") && crashy.Contains("doctorcrashy.json can't be read")
                 && crashy.Contains("/doctor fix doctor:disable-mod doctorcrashy") && crashy.Contains("a made-up error"));
@@ -1063,6 +1151,29 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             string crashyPart = Under(checkup, "Doctor Crashy"), sickPart = Under(checkup, "Doctor Sick ");
             t.Check("sick: on the check-up a mod that failed to start has its own section, with the failure and its errors in the log", crashyPart.Contains("threw an error while starting") && crashyPart.Contains("kind(s) of errors in the log")
                 && crashyPart.Contains("/doctor mod doctorcrashy"), crashyPart.Length + " chars: " + First(crashyPart, "error"));
+            // ---- an error thrown in a mod's own tick, which the mod caught and wrote down (1.13.0): Vintage Doors'
+            // StabilityTick did that and its author heard nothing of it. The log's page and the mod's card on the
+            // check-up have it with where it was thrown, and the watch on the growing log has it for the chat.
+            t.Check("sick: an error a mod caught in its own tick is one of its errors, with where it was thrown", log.Contains("[Error] [doctorcrashy] System.NullReferenceException") && log.Contains("at DoctorCrashy.DoctorCrashySystem.Tie("),
+                First(log, "NullReferenceException") + " / " + First(log, "DoctorCrashySystem.Tie"));
+            t.Check("sick: the check-up has it on the mod's card with its trace, so the card's copy button holds what the author needs", crashyPart.Contains("[doctorcrashy] System.NullReferenceException")
+                && crashyPart.Contains("at DoctorCrashy.DoctorCrashySystem.Tie("), First(crashyPart, "NullReferenceException") + " / " + First(crashyPart, "DoctorCrashySystem.Tie"));
+            t.Guard("the watch on the sick server's log", () =>
+            {
+                var live = new LiveLog(Evidence.LogFile(EnumAppSide.Server));
+                // The game is still writing: the first look leaves the last entry, the second takes it if nothing was added.
+                live.Poll(doctor.Snapshot(), doctor.Known, doctor.Config, EnumAppSide.Server);
+                live.Poll(doctor.Snapshot(), doctor.Known, doctor.Config, EnumAppSide.Server);
+                List<LiveError> found = live.From(0);
+                File.WriteAllLines(Path.Combine(folder, "sick-live.txt"), found.Select(e => e.Time + " | " + (e.Mod ?? "-") + " | " + e.What + " | " + (e.Where ?? "-") + " | " + e.Line));
+                LiveError tie = found.FirstOrDefault(e => e.Mod == "doctorcrashy" && e.What == "NullReferenceException");
+                t.Check("sick live: the error in the mod's tick is found in the game's own log as it grows: whose, what, where and when", tie != null && tie.Where == "DoctorCrashy.DoctorCrashySystem.Tie" && tie.Time.Length == 8,
+                    tie == null ? found.Count + " kinds, none of them it" : tie.Where + " at " + tie.Time);
+                t.Check("sick live: an error that is no exception is left to the check-up", !found.Any(e => (e.Line ?? "").Contains("a made-up error")), found.Count + " kinds");
+                string notice = tie == null ? "" : LiveLog.Notice(new[] { tie }, "en", id => doctor.Snapshot().NameOf(id), false);
+                t.Check("sick live: the chat line says which mod, when, what and where, and how to see it", notice.StartsWith("[Vintage Doctor] Doctor Crashy ran into an error at " + tie?.Time + ": NullReferenceException in DoctorCrashy.DoctorCrashySystem.Tie.")
+                    && notice.Contains("/doctor"), notice);
+            });
             t.Check("sick: and a mod with broken files has them under its own heading", sickPart.Contains("need code that isn't in the game") && sickPart.Contains("kind(s) of errors in the log"), First(sickPart, "need code"));
             t.Check("sick: what isn't about one mod is the game's (the crash, files that aren't mods)", Under(checkup, "The game (").Contains("The game crashed") && Under(checkup, "The game (").Contains("aren't mods the game can load"),
                 First(Under(checkup, "The game ("), "crashed"));

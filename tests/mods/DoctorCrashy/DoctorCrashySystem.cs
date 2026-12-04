@@ -1,9 +1,11 @@
 using System;
+using System.Runtime.CompilerServices;
 using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Server;
 
-// A mod that is broken on purpose, for the doctor's "sick server" test: it writes the same error three times, slows
-// the making of new land down, and then fails to start the way a mod built for another game version does.
+// A mod that is broken on purpose, for the doctor's "sick server" test: it writes the same error three times, throws once
+// in a tick of its own, slows the making of new land down, and then fails to start the way a mod built for another game version does.
 namespace DoctorCrashy
 {
     public class DoctorCrashySystem : ModSystem
@@ -16,6 +18,11 @@ namespace DoctorCrashy
             // Trouble said in an ordinary line, the way many mods do, and an ordinary line that only sounds like it: for the log deep scan.
             api.Logger.Notification("[doctorcrashy] Could not read its settings, carrying on with what it had");
             api.Logger.Notification("[doctorcrashy] Looked through 12 gadgets, 0 errors");
+            // An error in one of the mod's own ticks, caught by the mod and written down, the way a mod that guards
+            // its ticks does (Vintage Doors' StabilityTick asked a player for a behaviour while they were still
+            // joining, 2026-12-05): once, a moment after the world starts, long after the mod "started".
+            bool tied = false;
+            api.Event.RegisterGameTickListener(_ => { if (tied) return; tied = true; Guard(Tie); }, 100);
             // A step in making new land that takes far too long, for the doctor's measured run to find whose it is.
             api.Event.ChunkColumnGeneration(SlowLand, EnumWorldGenPass.Vegetation, "standard");
             // Two texts of the doctorsick mod with formatting tags out of place, read by the game's own parser the
@@ -24,6 +31,26 @@ namespace DoctorCrashy
             Vintagestory.API.Common.VtmlParser.Tokenize(api.Logger, "Pull the lever -> the gate opens");   // font-ok: the broken text the test is about
             Vintagestory.API.Common.VtmlParser.Tokenize(api.Logger, "<strong>Hot!</font> Don't touch");
             throw new MissingMethodException("Method not found: 'Void Vintagestory.API.Common.DoesNotExist.Gone()'.");
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        void Guard(Action tick)
+        {
+            try { tick(); }
+            catch (Exception e) { Mod.Logger.Error(e.ToString()); }
+        }
+
+        /// <summary>Asks a creature the game hasn't set up for one of its behaviours: the game's own code throws.</summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static void Tie()
+        {
+            Entity entity = null;
+            try { entity = new EntityItem(); } catch { }
+            try { entity.GetBehavior<EntityBehavior>(); }
+            catch (NullReferenceException) { throw; }
+            catch { }
+            // (Should a game version answer instead of throwing, the error is the same kind from here.)
+            throw new NullReferenceException("Object reference not set to an instance of an object.");
         }
 
         static void SlowLand(IChunkColumnGenerateRequest request)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Datastructures;
@@ -35,8 +36,12 @@ namespace VintageDoctor
             Net.OnFinished = _ => OnNetFinished();
             Land = new LandWatch { OnFinished = OnLandFinished };
             RegisterCommand(api);
-            api.Event.PlayerDisconnect += p => { lock (gate) clientsWithDoctor.Remove(p.PlayerUID); };
+            api.Event.PlayerDisconnect += p => { lock (gate) clientsWithDoctor.Remove(p.PlayerUID); playingSince.Remove(p.PlayerUID); };
             api.Event.PlayerNowPlaying += OnPlayerNowPlaying;
+            api.Event.PlayerNowPlaying += p => playingSince[p.PlayerUID] = sapi.World.ElapsedMilliseconds;
+            // Errors thrown while the game runs, said in chat as they turn up (1.13.0).
+            Live = new LiveLog(Evidence.LogFile(EnumAppSide.Server));
+            api.Event.RegisterGameTickListener(_ => PollLiveLog(), 5000);
             api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () =>
             {
                 // A few seconds in, so the log holds the whole start-up.
@@ -71,6 +76,74 @@ namespace VintageDoctor
         }
 
         bool MaySeeServer(IServerPlayer player) => player != null && player.HasPrivilege(Config.ServerReportPrivilege);
+
+        // ---------------------------------------------------------------- errors while the game runs
+
+        /// <summary>The server's log as it grows: each new kind of exception in it (see <see cref="LiveLog"/>).</summary>
+        public LiveLog Live { get; private set; }
+        bool livePolling;
+        /// <summary>By player: how many of <see cref="Live"/>'s errors they were told of, how many chat lines that took, and when they came into the game.</summary>
+        readonly Dictionary<string, int> liveTold = new Dictionary<string, int>(StringComparer.Ordinal);
+        readonly Dictionary<string, int> liveNotices = new Dictionary<string, int>(StringComparer.Ordinal);
+        readonly Dictionary<string, long> playingSince = new Dictionary<string, long>(StringComparer.Ordinal);
+        /// <summary>A player who has just come in is told nine seconds later, below the lines of joining.</summary>
+        const int TellAfterMs = 9000;
+
+        /// <summary>Every five seconds: what the log gained is read off the main thread, then admins are told of what is new to them.</summary>
+        void PollLiveLog()
+        {
+            if (!Config.TellOfErrors || livePolling || Live == null) return;
+            livePolling = true;
+            ModSnapshot snap = Snapshot();
+            Task.Run(() =>
+            {
+                try
+                {
+                    // Whose code a trace is in (the same index the check-up uses; made once).
+                    try { snap?.IndexTypes(); } catch { }
+                    Live.Poll(snap, Known, Config, EnumAppSide.Server);
+                }
+                catch { }
+                sapi.Event.EnqueueMainThreadTask(() =>
+                {
+                    livePolling = false;
+                    try { TellOfErrors(); }
+                    catch (Exception e) { sapi.Logger.Warning("[vintagedoctor] Could not tell of a new error: {0}", e.Message); }
+                }, "vintagedoctor-live");
+            });
+        }
+
+        /// <summary>
+        /// Tells each admin who is in the game of the errors they haven't heard of: one chat line, however many are
+        /// new, and at most <see cref="LiveLog.MostNotices"/> lines a session. Somebody who joins later hears of what
+        /// happened before they came, once.
+        /// </summary>
+        void TellOfErrors()
+        {
+            int count = Live?.Count ?? 0;
+            if (count == 0 || !Config.TellOfErrors) return;
+            foreach (IPlayer online in sapi.World.AllOnlinePlayers)
+            {
+                if (!(online is IServerPlayer player) || player.ConnectionState != EnumClientState.Playing || !MaySeeServer(player)) continue;
+                string uid = player.PlayerUID;
+                if (!playingSince.TryGetValue(uid, out long since) || sapi.World.ElapsedMilliseconds - since < TellAfterMs) continue;
+                liveTold.TryGetValue(uid, out int told);
+                if (told >= count) continue;
+                liveTold[uid] = count;
+                liveNotices.TryGetValue(uid, out int notices);
+                if (notices >= LiveLog.MostNotices) continue;
+                liveNotices[uid] = notices + 1;
+                string text = LiveLog.Notice(Live.From(told), player.LanguageCode, ModNameOf, notices + 1 >= LiveLog.MostNotices);
+                if (text != null) player.SendMessage(GlobalConstants.GeneralChatGroup, ChatSafe(text), EnumChatType.Notification);
+            }
+        }
+
+        /// <summary>A mod's name as players know it; its id when the game has no such mod.</summary>
+        string ModNameOf(string id)
+        {
+            try { return Snapshot()?.Get(id)?.Name ?? id; }
+            catch { return id; }
+        }
 
         void OnPlayerNowPlaying(IServerPlayer player)
         {

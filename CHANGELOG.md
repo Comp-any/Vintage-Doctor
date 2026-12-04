@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.13.0
+
+- **Errors thrown while you play are said in chat.** Until now the doctor read the log when you opened it, and once after start-up. A mod whose code threw an error later wrote it to the log and nobody was told: Vintage Doors did exactly that in the seconds a player was joining, and its author found the line by hand. The doctor now follows the log while the game runs, and the first time each kind of error from the game's or a mod's code turns up it says so in chat: which mod, when, what and where ("Vintage Doors ran into an error at 02:01:41: NullReferenceException in VintageDoors.StabilityTie.Apply"), and how to see it.
+  - Admins are told of the server's side, and you of your own game's side. Someone who joins later hears once of what happened before they came.
+  - Each kind is said once, several new ones go in one line, and there are at most five lines a session. Errors that code didn't throw (a missing texture, a recipe that doesn't fit), errors a mod or the doctor explains as harmless, and lines on your list of messages to ignore are left to the check-up.
+  - The setting `TellOfErrors` (on by default) switches it off.
+- **A mod's errors on the check-up come with where they were thrown.** The card "X: N kind(s) of errors in the log" showed each error's first line and nothing else. Errors thrown by code now come first on it, each with the top of its trace, so the card's "Copy this for a report" holds what the mod's author needs.
+
 ## 1.12.3
 
 - **Code patches on the check-up, by mod.** The card "N mods change the game's code in M places" listed every mod and was repeated in each of their sections. It is in the game's section now, and each mod's own section has a card about that mod alone: how many places it changes, what it does at each, and how many other mods change the same places. Which mods those are, and what they do there, is still on the mod's own page and on the page about all code patches.

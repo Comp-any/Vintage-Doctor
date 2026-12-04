@@ -424,7 +424,13 @@ namespace VintageDoctor
                         int kinds = g.Count(), lines = g.Sum(i => i.Count);
                         x.Warn(named ? x.T("log-errors-mod", x.ModName(g.Key), kinds, lines) : x.T("log-errors-nomod", kinds, lines));
                         x.About(named ? g.Key : DoctorReport.GameSection);
-                        foreach (LogIssue i in g.OrderByDescending(i => i.Count).Take(3)) x.Detail((i.Count > 1 ? "×" + i.Count + " " : "") + LogScan.Shorten(Anonymise.Line(i.Message), 200));
+                        // An error of the mod's code first, with where it was thrown: the card's copy button then
+                        // holds what its author needs (1.13.0; before, the card had the first line and no trace).
+                        foreach (LogIssue i in g.OrderByDescending(i => i.Stack.Count > 0).ThenByDescending(i => i.Count).Take(3))
+                        {
+                            x.Detail((i.Count > 1 ? "×" + i.Count + " " : "") + LogScan.Shorten(Anonymise.Line(i.Message), 200));
+                            foreach (string frame in i.Stack.Take(4)) x.Detail(LogScan.Shorten(Anonymise.Line(frame), 220), 2);
+                        }
                         if (kinds > 3) x.Detail(x.T("more-lines", kinds - 3));
                         x.Explain(x.T("log-errors-why"));
                         x.LinkButton(TopicLog, named ? g.Key : "", named ? x.T("btn-log-mod", x.ModName(g.Key)) : x.T("btn-log"));

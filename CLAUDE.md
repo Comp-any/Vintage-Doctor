@@ -89,6 +89,14 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   dedicated server has none of the game's own sound files (its asset list has soundconfig.json and the mods' sounds, nothing else);
   the server for its console and for players without the doctor. Sick case: `doctor-sick-sounds.zip`
   (`tools/ci_sick_server.py`); the decompiled sound code was on the branch `ci-decompile-sounds`.
+- **Errors while the game runs** (1.13.0, `src/Core/LiveLog.cs`). The check-up only reads the log when it is opened, so an
+  error a mod threw and caught during play went unsaid (Vintage Doors' StabilityTick, 2026-12-05). `LiveLog` follows the
+  main log every five seconds, off the main thread: it reads what the file gained, takes an entry once it is whole (another
+  entry follows it, or the file stopped growing between two looks), and keeps each new kind of exception, read by
+  `LogScan` itself so the chat says what the check-up will show. `TellOfErrors` (Server.cs) tells admins of the server's
+  log, `TellOfErrorsHere` (Client.cs) the player of their own game's; a line of chat goes through `ChatSafe` (a trace has
+  `<` and `>` in it). Not announced: errors without an exception, ones explained at `info`, the owner's ignore list.
+  The sick server has the real thing: `DoctorCrashy` throws in a tick of its own and writes it down.
 - **Fixes move, they don't delete**, with one exception the user asked for (1.10.1): `doctor:delete-crashes` deletes this side's
   crash log (`client-crash.log` / `server-crash.log`). After it `CrashReportsDeleted` resets the remembered size, so the next crash
   counts as new.
