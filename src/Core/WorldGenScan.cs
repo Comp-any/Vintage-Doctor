@@ -17,13 +17,13 @@ namespace VintageDoctor
         /// Every mod's files whose path begins with this ("worldgen/structures.json", "worldgen/story/"), read, in the
         /// order the game goes through them: the mod (asset domain), the path and the text.
         /// </summary>
-        public Func<string, List<(string domain, string path, string text)>> Files;
+        public System.Func<string, List<(string domain, string path, string text)>> Files;
         /// <summary>The paths of the files that begin with this, not read: one mod's, or every mod's for a null domain.</summary>
-        public Func<string, string, List<(string domain, string path)>> Paths;
+        public System.Func<string, string, List<(string domain, string path)>> Paths;
         /// <summary>One file's text (mod, path); null when it isn't there.</summary>
-        public Func<string, string, string> Text;
+        public System.Func<string, string, string> Text;
         /// <summary>Whether a block or an item of this name ("game:soil-low-normal") is in the game.</summary>
-        public Func<string, bool> BlockExists, ItemExists;
+        public System.Func<string, bool> BlockExists, ItemExists;
         /// <summary>
         /// A structure file's block and item names as the game looks them up: a structure saved with an older game has
         /// the names that were changed since swapped for the new ones first (the game version it was saved with, its
@@ -34,7 +34,7 @@ namespace VintageDoctor
         /// The mod a file came with, when that isn't the mod its name says (the name and the path): a mod can ship a
         /// file under the game's name or another mod's. Null: the file is its name's own.
         /// </summary>
-        public Func<string, string, string> Owner;
+        public System.Func<string, string, string> Owner;
 
         /// <summary>The game's own files and names (on the server, where world generation's files are).</summary>
         public static WorldGenSource Of(ICoreAPI api)
@@ -443,11 +443,11 @@ namespace VintageDoctor
                     foreach (string code in items.Values.Distinct()) if (!src.ItemExists(code)) fault.Items.Add(code);
                     if (fault.Blocks.Count + fault.Items.Count > 0) SchematicFaults.Add(fault);
                     // Whose blocks and items it is built from, besides the game's and its own.
-                    foreach (string from in blocks.Values.Concat(items.Values).Select(DomainIn).Distinct())
+                    foreach (string other in blocks.Values.Concat(items.Values).Select(DomainIn).Distinct())
                     {
-                        if (IsGame(from) || from == owner || from == domain) continue;
+                        if (IsGame(other) || other == owner || other == domain) continue;
                         if (!BuiltFrom.TryGetValue(owner, out Dictionary<string, int> others)) BuiltFrom[owner] = others = new Dictionary<string, int>(StringComparer.Ordinal);
-                        others[from] = others.TryGetValue(from, out int n) ? n + 1 : 1;
+                        others[other] = others.TryGetValue(other, out int n) ? n + 1 : 1;
                     }
                 }
                 catch { }

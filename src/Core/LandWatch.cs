@@ -90,26 +90,26 @@ namespace VintageDoctor
 
             public void RunColumn(IChunkColumnGenerateRequest request)
             {
-                long from = Stopwatch.GetTimestamp();
+                long began = Stopwatch.GetTimestamp();
                 try { Column(request); }
                 catch { Interlocked.Increment(ref Step.Errors); throw; }
-                finally { Interlocked.Add(ref Step.Ticks, Stopwatch.GetTimestamp() - from); Interlocked.Increment(ref Step.Calls); }
+                finally { Interlocked.Add(ref Step.Ticks, Stopwatch.GetTimestamp() - began); Interlocked.Increment(ref Step.Calls); }
             }
 
             public void RunMapChunk(IMapChunk mapChunk, int chunkX, int chunkZ)
             {
-                long from = Stopwatch.GetTimestamp();
+                long began = Stopwatch.GetTimestamp();
                 try { MapChunk(mapChunk, chunkX, chunkZ); }
                 catch { Interlocked.Increment(ref Step.Errors); throw; }
-                finally { Interlocked.Add(ref Step.Ticks, Stopwatch.GetTimestamp() - from); Interlocked.Increment(ref Step.Calls); }
+                finally { Interlocked.Add(ref Step.Ticks, Stopwatch.GetTimestamp() - began); Interlocked.Increment(ref Step.Calls); }
             }
 
             public void RunRegion(IMapRegion mapRegion, int regionX, int regionZ, ITreeAttribute chunkGenParams = null)
             {
-                long from = Stopwatch.GetTimestamp();
+                long began = Stopwatch.GetTimestamp();
                 try { Region(mapRegion, regionX, regionZ, chunkGenParams); }
                 catch { Interlocked.Increment(ref Step.Errors); throw; }
-                finally { Interlocked.Add(ref Step.Ticks, Stopwatch.GetTimestamp() - from); Interlocked.Increment(ref Step.Calls); }
+                finally { Interlocked.Add(ref Step.Ticks, Stopwatch.GetTimestamp() - began); Interlocked.Increment(ref Step.Calls); }
             }
         }
 
@@ -165,7 +165,7 @@ namespace VintageDoctor
             return step;
         }
 
-        void Wrap<T>(List<T> list, string kind, string pass, ModSnapshot mods, Func<Timed, T, T> timer) where T : Delegate
+        void Wrap<T>(List<T> list, string kind, string pass, ModSnapshot mods, System.Func<Timed, T, T> timer) where T : Delegate
         {
             if (list == null) return;
             for (int i = 0; i < list.Count; i++)

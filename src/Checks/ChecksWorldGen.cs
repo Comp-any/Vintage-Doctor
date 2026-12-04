@@ -93,7 +93,7 @@ namespace VintageDoctor
         static WorldGenSource worldGenSource;
 
         /// <summary>The mods' world generation files, read once and remembered; the structures themselves are looked into a little more each time until all are done.</summary>
-        public static WorldGenScan WorldGenFiles(ICoreAPI api, int budgetMs = 250, Func<string, string, string> owner = null)
+        public static WorldGenScan WorldGenFiles(ICoreAPI api, int budgetMs = 250, System.Func<string, string, string> owner = null)
         {
             lock (worldGenGate)
             {
@@ -510,10 +510,10 @@ namespace VintageDoctor
                 x.About(g.Key);
                 foreach (WorldGenScan.OffsetClash c in g.Take(shown))
                 {
-                    string from = ModSnapshot.IsGameMod(c.From) ? x.T("the-game") : x.ModName(c.From);
-                    x.Detail(!c.HasFile ? x.T("wg-offset-notown", c.Key, c.Own ?? 0, from, c.Used)
-                        : c.Own.HasValue ? x.T("wg-offset-ignored", c.Key, c.Own.Value, from, c.Used)
-                        : x.T("wg-offset-borrowed", c.Key, c.Used, from));
+                    string whose = ModSnapshot.IsGameMod(c.From) ? x.T("the-game") : x.ModName(c.From);
+                    x.Detail(!c.HasFile ? x.T("wg-offset-notown", c.Key, c.Own ?? 0, whose, c.Used)
+                        : c.Own.HasValue ? x.T("wg-offset-ignored", c.Key, c.Own.Value, whose, c.Used)
+                        : x.T("wg-offset-borrowed", c.Key, c.Used, whose));
                 }
                 if (g.Count() > shown) x.Detail(x.T("more-lines", g.Count() - shown));
                 x.Explain(x.T("wg-offsets-why"));
