@@ -1,0 +1,33 @@
+== The world and its save ==
+✓ 86.4 GB free where the world is saved.
+  The save file is 3 MB.
+✓ Nothing in this world comes from a mod that isn't installed.
+✓ Time runs at the normal pace.
+
+== Dimensions that mods keep ==
+• Dimension 9 is in use (8 chunk(s) and 0 creature(s) loaded), and no mod has said it is theirs
+  The doctor can only tell that two mods share a number when both say which they use, and the mod that uses this one doesn't. For mod authors: the doctor's API has ClaimDimension, and a public int[] DimensionsInUse on a ModSystem does the same.
+
+== Making new land ==
+✓ Nothing wrong found with how new land is made (0 group(s) of structures from mods, 0 structure file(s) of theirs).
+✓ Making a piece of new land takes 29.5 ms here: 26.5 ms in the game's own steps, 3 ms in mods'
+  By mod:
+    3.01 ms  10%  Vintage Doctor
+    0.01 ms  0%  Primitive Survival
+  The slowest steps:
+    11.77 ms  GenTerra.OnChunkColumnGen (the ground)
+    3.01 ms  SelfTest.TestLandStep (plants and creatures)  Vintage Doctor
+    2.75 ms  GenDeposits.GenChunkColumn (structures and caves)
+    2.66 ms  GenStructures.OnChunkColumnGen (structures and caves)
+    2.45 ms  GenStructures.OnChunkColumnGenPostPass (structures and caves)
+    1.60 ms  GenCaves.GenChunkColumn (the ground)
+    1.36 ms  GenLightSurvival.OnChunkColumnGeneration (plants and creatures)
+    1.05 ms  GenVegetationAndPatches.OnChunkColumnGen (plants and creatures)
+    1.03 ms  GenLightSurvival.OnChunkColumnGenerationFlood (light)
+    0.78 ms  GenBlockLayers.OnChunkColumnGeneration (the ground)
+    0.66 ms  GenRockStrataNew.GenChunkColumn (the ground)
+    0.15 ms  GenCreatures.OnChunkColumnGen (finishing)
+  A new region (16 by 16 pieces of land) takes another 67 ms, once.
+  Measured at 13:01 on 1 piece(s) of test land and the land around them, in 1.8 s.
+  A measured run has the game make a few pieces of land far from anyone, times every step the game and the mods take in it, and throws the land away again: nothing is saved and nothing in the world changes. It takes a few seconds, during which new land for players has to wait.
+  Measure making land again (/doctor fix doctor:landmeasure)
