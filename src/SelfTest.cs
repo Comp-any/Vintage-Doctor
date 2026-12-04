@@ -1637,10 +1637,10 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
                     try
                     {
                         List<Checks.PlacedStructure> here = Checks.StructuresAt(sapi, at), away = Checks.StructuresAt(sapi, at.AddCopy(40, 0, 40));
-                        Checks.PlacedStructure hut = here.FirstOrDefault(s => s.File == "doctorexample:testhut.json");
+                        Checks.PlacedStructure found = here.FirstOrDefault(s => s.File == "doctorexample:testhut.json");
                         bool withExample = doctor.Snapshot().Has("doctorexample");
-                        t.Check("structures real: the structure a place is inside is found from what the game recorded, with its file, group and mod", hut != null && hut.Group == "doctor-test-group" && hut.Kind == "surface"
-                            && hut.Mod == "doctorexample" && !hut.Story && !away.Any(s => s.File == "doctorexample:testhut.json"), here.Count + " here: " + string.Join(" | ", here.Select(s => s.File + "/" + s.Group + " [" + s.Mod + "]")));
+                        t.Check("structures real: the structure a place is inside is found from what the game recorded, with its file, group and mod", found != null && found.Group == "doctor-test-group" && found.Kind == "surface"
+                            && found.Mod == "doctorexample" && !found.Story && !away.Any(s => s.File == "doctorexample:testhut.json"), here.Count + " here: " + string.Join(" | ", here.Select(s => s.File + "/" + s.Group + " [" + s.Mod + "]")));
                         var shipped = new Dictionary<string, string> { ["doctorexample:worldgen/schematics/deep/down/testhut.json"] = "someothermod", ["game:worldgen/schematics/testhut.json"] = "wrongmod" };
                         t.Check("structures real: a structure a mod ships under another's name is that mod's", Checks.StructuresAt(sapi, at, shipped).Any(s => s.File == "doctorexample:testhut.json" && s.Mod == "someothermod"));
                         var bx = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Topic = Checks.TopicBlock, Ev = evNow, LookedAt = at };
