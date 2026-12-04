@@ -115,6 +115,18 @@ namespace VintageDoctor
         readonly HashSet<int> expanded = new HashSet<int>();
         /// <summary>Check states hidden by clicking their chip at the top.</summary>
         readonly HashSet<State> hidden = new HashSet<State>();
+        /// <summary>
+        /// Every button on the page is hidden (the "Buttons" chip at the top was clicked): the ones under a card, the
+        /// lists of pages, a mod's own. What is left is only what was found. The window's own row of buttons stays.
+        /// </summary>
+        bool hideButtons;
+        static readonly List<(string kind, string target, string arg, string label)> NoButtons = new List<(string kind, string target, string arg, string label)>();
+
+        /// <summary>The buttons of a card or a line, or none while the buttons are hidden.</summary>
+        List<(string kind, string target, string arg, string label)> Shown(List<(string kind, string target, string arg, string label)> actions) => hideButtons ? NoButtons : actions;
+
+        /// <summary>Whether a plain line is drawn: one that is only buttons isn't while the buttons are hidden.</summary>
+        internal static bool LineShown(bool buttonsHidden, bool hasText, int graphs, int buttons) => !buttonsHidden || hasText || graphs > 0 || buttons == 0;
         /// <summary>On the check-up: the one section shown (a mod's id, or the game's), picked from the list at the top. Null for all of them.</summary>
         string modFilter;
         /// <summary>
@@ -353,6 +365,13 @@ namespace VintageDoctor
                 chips.Add((text, colour, cx, w));
                 cx += w + 10;
             }
+            // One more chip, without a count: it hides or shows every button on the page.
+            {
+                string text = Lang.Get("vintagedoctor:gui-buttons");
+                double w = TextWidth(chipFont, text) + 22;
+                chips.Add((text, Advice, cx, w));
+                cx += w + 10;
+            }
             // Run, Back and Copy are all the same width: the widest label plus padding (the game's button grows
             // past a narrower fixed width, which is what made them differ).
             CairoFont buttonFont = CairoFont.SmallButtonText(EnumButtonStyle.Normal);
@@ -400,8 +419,9 @@ namespace VintageDoctor
             for (int i = 0; i < chips.Count; i++)
             {
                 var chip = chips[i];
-                State state = chipStates[i];
-                bool off = hidden.Contains(state);
+                bool forButtons = i >= chipStates.Length;
+                State state = forButtons ? State.Info : chipStates[i];
+                bool off = forButtons ? hideButtons : hidden.Contains(state);
                 ElementBounds cb = ElementBounds.Fixed(chip.x, top, chip.w, 26);
                 bgBounds.WithChild(cb);
                 // Selected (its checks shown): a lighter tint of its colour behind the words; unselected: the plain dark chip.
@@ -409,10 +429,11 @@ namespace VintageDoctor
                 double[] fill = off ? null : new[] { colour[0], colour[1], colour[2], 0.32 };
                 Canvas(c, cb, (ctx, b) => DrawChip(ctx, b, colour, fill));
                 c.AddStaticText(chip.text, chipFont.Clone().WithColor(off ? new[] { colour[0], colour[1], colour[2], 0.75 } : colour), ElementBounds.Fixed(chip.x + 11, top + 4, chip.w, 24).WithParent(bgBounds));
-                // Click a chip to hide or show the checks of that kind.
+                // Click a chip to hide or show the checks of that kind (the last one: the buttons).
                 ElementBounds hb = ElementBounds.Fixed(chip.x, top, chip.w, 26);
                 bgBounds.WithChild(hb);
-                c.AddInteractiveElement(new GuiElementHotspot(capi, hb, () => ToggleFilter(state)));
+                if (forButtons) c.AddInteractiveElement(new GuiElementHotspot(capi, hb, () => ToggleButtons()));
+                else c.AddInteractiveElement(new GuiElementHotspot(capi, hb, () => ToggleFilter(state)));
             }
             if (sections.Count > 0) c.AddDropDown(filterValues, filterNames, Math.Max(0, Array.IndexOf(filterValues, modFilter ?? "")), OnModFilter, filterBounds, filterFont, "modfilter");
             c.AddSmallButton(busy ? Lang.Get("vintagedoctor:gui-scanning") : Lang.Get("vintagedoctor:gui-run"), OnRun, runBounds, EnumButtonStyle.Normal, "run");
@@ -446,6 +467,7 @@ namespace VintageDoctor
             foreach (Entry e in entries)
             {
                 if (e.Kind == Kind.Check && hidden.Contains(e.State)) continue;
+                if (e.Kind == Kind.Text && !LineShown(hideButtons, e.Title.Length > 0, e.Graphs.Count, e.Actions.Count)) continue;
                 y = AddEntry(c, content, e, y);
             }
             if (entries.Count == 0) y = AddRow(c, content, Lang.Get("vintagedoctor:gui-empty"), CairoFont.WhiteSmallText(), 0, y);
@@ -545,7 +567,7 @@ namespace VintageDoctor
                         ElementBounds box = In(parent, ElementBounds.Fixed(CardX, y, CardW, h));
                         Canvas(c, box, (ctx, b) => DrawCard(ctx, b, colour, DetailBg));
                         AddText(c, parent, e.Title, f, CardX + 16, y + 7, CardW - 28);
-                        y = AddActions(c, parent, e.Actions, CardX + 16, y + h - 4, CardW - 28, dense: true);
+                        y = AddActions(c, parent, Shown(e.Actions), CardX + 16, y + h - 4, CardW - 28, dense: true);
                         return y + 8;
                     }
                 case Kind.Text:
@@ -556,7 +578,7 @@ namespace VintageDoctor
                             : CairoFont.WhiteSmallText();
                         if (e.Title.Length > 0) y = AddText(c, parent, e.Title, f, CardX + 4 + e.Indent * 16, y, CardW - 8 - e.Indent * 16);
                         foreach (var g in e.Graphs) y = AddGraph(c, parent, g.values, g.unit, g.label, CardX + 4 + e.Indent * 16, y + 4, CardW - 8 - e.Indent * 16);
-                        if (e.Actions.Count > 0) y = AddActions(c, parent, e.Actions, CardX + 4 + e.Indent * 16, y + 2, CardW - 8, dense: e.Title.Length == 0, uniform: uniformWidth.TryGetValue(e, out double uw) ? uw : (double?)null);
+                        if (Shown(e.Actions).Count > 0) y = AddActions(c, parent, e.Actions, CardX + 4 + e.Indent * 16, y + 2, CardW - 8, dense: e.Title.Length == 0, uniform: uniformWidth.TryGetValue(e, out double uw) ? uw : (double?)null);
                         return y + 2;
                     }
                 default:
@@ -567,7 +589,8 @@ namespace VintageDoctor
         double AddCard(GuiComposer c, ElementBounds parent, Entry e, double y)
         {
             double[] colour = e.State == State.Ok ? Green : e.State == State.Warn ? Orange : e.State == State.Fail ? Red : Grey;
-            bool canOpen = e.Details.Count > 0 || e.Actions.Count > 0;
+            // (With the buttons hidden, a card opens only for what it has to say.)
+            bool canOpen = hideButtons ? e.Details.Any(d => d.Text.Length > 0) : e.Details.Count > 0 || e.Actions.Count > 0;
             bool open = canOpen && expanded.Contains(e.Index);
             CairoFont titleFont = CairoFont.WhiteSmallText();
             double titleW = CardW - TitleX - BadgeW - 24;
@@ -593,9 +616,9 @@ namespace VintageDoctor
                     if (d.Fix && text.Length > 0) arrows.Add((TitleX + inset, headH + dy + LineHeight(f, d.Text) / 2));
                     layout.Add((d, dy, h, f));
                     double aw = CardW - (TitleX + Math.Max(0, d.Indent - 1) * 14) - 20;
-                    dy += h + (d.Actions.Count > 0 ? ActionsHeight(d.Actions, aw, null) + 4 : 0);
+                    dy += h + (Shown(d.Actions).Count > 0 ? ActionsHeight(d.Actions, aw, null) + 4 : 0);
                 }
-                if (e.Actions.Count > 0) dy += ActionsHeight(e.Actions, CardW - TitleX - 20, null) + 4;
+                if (Shown(e.Actions).Count > 0) dy += ActionsHeight(e.Actions, CardW - TitleX - 20, null) + 4;
                 detailH = dy + 6;
             }
             double cardH = headH + detailH;
@@ -640,9 +663,9 @@ namespace VintageDoctor
                 {
                     double x = TitleX + Math.Max(0, d.Indent - 1) * 14, lead = d.Fix ? AdviceLead : 0;
                     if (d.Text.Length > 0) AddText(c, parent, d.Text, f, x + lead, baseY + dy, CardW - x - 20 - lead);
-                    if (d.Actions.Count > 0) AddActions(c, parent, d.Actions, x, baseY + dy + h + 2, CardW - x - 20, dense: true);
+                    if (Shown(d.Actions).Count > 0) AddActions(c, parent, d.Actions, x, baseY + dy + h + 2, CardW - x - 20, dense: true);
                 }
-                if (e.Actions.Count > 0) AddActions(c, parent, e.Actions, TitleX, baseY + detailH - ActionsHeight(e.Actions, CardW - TitleX - 20, null) - 8, CardW - TitleX - 20, dense: true);
+                if (Shown(e.Actions).Count > 0) AddActions(c, parent, e.Actions, TitleX, baseY + detailH - ActionsHeight(e.Actions, CardW - TitleX - 20, null) - 8, CardW - TitleX - 20, dense: true);
             }
             return y + cardH + 8;
         }
@@ -969,6 +992,12 @@ namespace VintageDoctor
         void ToggleFilter(State state)
         {
             if (!hidden.Remove(state)) hidden.Add(state);
+            Recompose();
+        }
+
+        void ToggleButtons()
+        {
+            hideButtons = !hideButtons;
             Recompose();
         }
 

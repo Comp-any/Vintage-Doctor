@@ -91,7 +91,9 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   crash log (`client-crash.log` / `server-crash.log`). After it `CrashReportsDeleted` resets the remembered size, so the next crash
   counts as new.
 - **Window:** `VintageDoctorSystem.Landing` sends another mod's open-request with no argument to the check-up;
-  `GuiDialogDoctor.FoldedAtFirst` decides which sections start folded.
+  `GuiDialogDoctor.FoldedAtFirst` decides which sections start folded. The chips at the top hide a kind of card each
+  (`hidden`); their numbers count the whole page, folded sections included. The last chip, "Buttons" (1.12.2), hides every
+  button on the page: drawing goes through `Shown(actions)`, and a line that is only buttons is left out (`LineShown`).
 - **Nothing client-side has been seen by a session** (the window, the hotkey, the frame-rate and settings checks):
   CI only runs a server. Say so when reporting, and ask the user to look.
 - **A Mods folder with two names** (1.9.1). A player's data folder's Mods can be a link to another folder the game

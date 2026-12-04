@@ -5,6 +5,7 @@
   "gui-warnings": "Warnings",
   "gui-problems": "Problems",
   "gui-info": "Info",
+  "gui-buttons": "Buttons",
   "gui-run": "Run checks again",
   "gui-scanning": "Looking...",
   "gui-scanning-long": "Reading the logs, the Mods folder and the config files...",

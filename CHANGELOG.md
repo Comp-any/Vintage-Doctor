@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.2
+
+- **A "Buttons" chip at the top of the window.** Next to the chips that hide the passed checks, the warnings, the problems and the info, it hides every button on the page: the lists of pages, the buttons under a card, a mod's own. What is left is only what was found. Click it again and they are back.
+
 ## 1.12.1
 
 - **Log deep scan: four more lines that mean nothing.** Tried on a server with 63 mods, the deep scan showed twelve ordinary lines, none of them trouble: Vintage-E's timing of its EMC mapping (one of its steps is called "coverage and missing items"), its count of crafting methods (which its own pages report), its note of compatibility files for mods that aren't installed, and Overhaul Lib's note that it added sharpening to items. They are on the list of lines that mean nothing now, and that server's deep scan is empty.
