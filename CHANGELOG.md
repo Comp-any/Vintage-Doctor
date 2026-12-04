@@ -7,7 +7,7 @@
   - **Files the game can't play.** The game plays Ogg Vorbis only. Opus and FLAC also come in files ending in .ogg, and so does a renamed MP3: the doctor reads how each file begins and says what it really is. Files with another ending (.wav, .mp3) are listed too.
   - **Stereo sounds used for things with a place in the world**: they don't get quieter with distance.
   - **Long sounds** (2 MB and more), on the sounds page and the mod's own page: the game unpacks a sound whole and keeps it.
-- A server that hasn't the game's own sound files leaves names of the game's sounds alone and says so.
+- A dedicated server hasn't the game's own sound files, so the looking is done by your game when it has the doctor. Asked from the server's console, or by a player without the doctor, the server looks at the mods' own sounds and says that it left names of the game's sounds alone.
 
 ## 1.11.0
 

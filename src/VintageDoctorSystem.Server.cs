@@ -94,6 +94,13 @@ namespace VintageDoctor
 
         // ---------------------------------------------------------------- requests from players' windows
 
+        /// <summary>Whether a player's game has the doctor too (it said hello, or asked for a page): its window shows that game's half next to the server's.</summary>
+        public bool HasDoctor(IPlayer player)
+        {
+            if (player?.PlayerUID == null) return false;
+            lock (gate) return clientsWithDoctor.Contains(player.PlayerUID);
+        }
+
         void OnRequest(IServerPlayer player, DoctorRequestPacket p)
         {
             if (p == null || player == null) return;

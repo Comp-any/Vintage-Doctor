@@ -818,7 +818,7 @@
   "sec-sounds-mod": "Sounds: {0}",
   "q-sounds": "Is a sound missing or wrong?",
   "sounds-help": "A mod's blocks, items and creatures name the sounds they make, and the mod brings the sound files. The doctor went through {0} sound name(s) in use and {1} sound file(s) the mods bring: whether every name leads to a file, and whether every file is one the game can play.",
-  "sounds-nogame": "The game's own sound files aren't on this server (a server plays nothing), so names of the game's sounds were left alone here.",
+  "sounds-nogame": "The game's own sound files aren't on this server (a server plays nothing), so names of the game's sounds were left alone here. Asked from a game that has Vintage Doctor, this page looks at those too.",
   "sounds-missing": "{0} names {1} sound(s) that aren't there",
   "sounds-missing-own": "It names {0} sound(s) that aren't there",
   "sounds-missing-line": "{0}: {1}",

@@ -83,7 +83,9 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   resolves a name the way the client does (ClientMain.ResolveSoundPath: a set in `sounds/soundconfig.json`, then a name ending in `*`,
   then name + ".ogg"); the game's own things naming the game's own sounds are never judged, and the game's sounds only where they are
   (a server may have none: the page says so). The game decodes with csvorbis and tells nobody when a file isn't Vorbis
-  (OggDecoder.OggToWav). One side does the check: the server when it has the doctor. Sick case: `doctor-sick-sounds.zip`
+  (OggDecoder.OggToWav). One side does the check (`Checks.SoundsHere`): the player's game when it has the doctor, because a
+  dedicated server has none of the game's own sound files (its asset list has soundconfig.json and the mods' sounds, nothing else);
+  the server for its console and for players without the doctor. Sick case: `doctor-sick-sounds.zip`
   (`tools/ci_sick_server.py`); the decompiled sound code was on the branch `ci-decompile-sounds`.
 - **Fixes move, they don't delete**, with one exception the user asked for (1.10.1): `doctor:delete-crashes` deletes this side's
   crash log (`client-crash.log` / `server-crash.log`). After it `CrashReportsDeleted` resets the remembered size, so the next crash

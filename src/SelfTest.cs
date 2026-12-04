@@ -2061,6 +2061,11 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             t.Check("sounds: with nothing wrong it says so", Page(true, null, fine).Contains(DoctorReport.OkMark + " Sounds: the 12 sound name(s)") && Page(false, null, fine).Contains("all lead to a file") && Page(false, "mymod", fine).Trim().Length == 0
                 && Page(true, "mymod", fine).Contains("mymod's sounds are all there"), First(Page(true, null, fine), "Sounds:"));
 
+            // ---- which side looks
+            DoctorContext Asked(EnumAppSide side, bool sameProcess) => new DoctorContext { Doctor = doctor, Api = sapi, Side = side, SameProcess = sameProcess };
+            t.Check("sounds: one side looks: the player's game when it has the doctor, the server for its console and for players without", Checks.SoundsHere(Asked(EnumAppSide.Client, false)) && Checks.SoundsHere(Asked(EnumAppSide.Client, true))
+                && Checks.SoundsHere(Asked(EnumAppSide.Server, false)) && !Checks.SoundsHere(Asked(EnumAppSide.Server, true)) && !doctor.HasDoctor(null));
+
             // ---- this server's own blocks, items, creatures and mods
             Evidence real = doctor.EvidenceNow(true);
             var rx = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Topic = Checks.TopicSounds, Ev = real, ListAll = true };

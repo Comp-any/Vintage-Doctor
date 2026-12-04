@@ -106,8 +106,8 @@ namespace VintageDoctor
                     break;
                 case Checks.TopicDeepScan: Checks.Guarded(x, "log deep scan", () => Checks.DeepScan(x, true, arg.Length > 0 && arg != "all" ? arg : null)); break;
                 case Checks.TopicSounds:
-                    // The sounds are files both sides have: one side looks, the server when it has the doctor.
-                    if (server || !x.Doctor.ServerAnswers) Checks.Guarded(x, "sounds", () => Checks.Sounds(x, true, arg.Length > 0 && arg != "all" ? arg : null));
+                    // One side looks: the player's game when it has the doctor (it has the game's own sounds too), else the server.
+                    if (Checks.SoundsHere(x)) Checks.Guarded(x, "sounds", () => Checks.Sounds(x, true, arg.Length > 0 && arg != "all" ? arg : null));
                     break;
                 case Checks.TopicMods: Checks.Guarded(x, "mods", () => Checks.ModsPage(x)); break;
                 case Checks.TopicMod:
@@ -351,7 +351,7 @@ namespace VintageDoctor
             Checks.Guarded(x, "conflicts", () => Checks.Conflicts(x));
             Checks.Guarded(x, "jsonpatches", () => Checks.JsonPatchOverlaps(x));
             Checks.Guarded(x, "names", () => Checks.MissingNames(x));
-            Checks.Guarded(x, "sounds", () => Checks.Sounds(x, false));
+            if (Checks.SoundsHere(x)) Checks.Guarded(x, "sounds", () => Checks.Sounds(x, false));
             Checks.Guarded(x, "tags", () => Checks.TextTagsCheck(x, false));
             if (!x.SameProcess)
             {
@@ -381,8 +381,8 @@ namespace VintageDoctor
             {
                 Checks.Guarded(x, "conflicts", () => Checks.Conflicts(x));
                 Checks.Guarded(x, "names", () => Checks.MissingNames(x));
-                Checks.Guarded(x, "sounds", () => Checks.Sounds(x, false));
             }
+            Checks.Guarded(x, "sounds", () => Checks.Sounds(x, false));
             Checks.Guarded(x, "tags", () => Checks.TextTagsCheck(x, false));
             Checks.Guarded(x, "patches", () => Checks.CodePatches(x, false));
             Checks.Guarded(x, "changes", () => Checks.Changes(x, false));

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Vintagestory.API.Common;
 
 namespace VintageDoctor
 {
@@ -35,6 +36,12 @@ namespace VintageDoctor
         {
             lock (soundGate) { soundScan = null; soundScanFor = null; }
         }
+
+        /// <summary>
+        /// Which side looks at the sounds. The player's game when it has the doctor: it has the game's own sound files,
+        /// which a server may not, and the same mods. The server for its console and for players whose game hasn't the doctor.
+        /// </summary>
+        public static bool SoundsHere(DoctorContext x) => x.Side == EnumAppSide.Client || !(x.SameProcess || (x.Doctor?.HasDoctor(x.Player) ?? false));
 
         /// <summary>
         /// Sounds: names that lead to no file, files the game can't play, stereo files used for things with a place in

@@ -345,7 +345,7 @@ namespace VintageDoctor
             try { TextTagsCheck(x, false, m.Id); } catch { }
             Conflicts(x, m.Id);
             // Its sounds: names that lead to no file, files the game can't play.
-            if (x.Side == EnumAppSide.Server || !x.Doctor.ServerAnswers) Guarded(x, "sounds", () => Sounds(x, false, m.Id));
+            if (SoundsHere(x)) Guarded(x, "sounds", () => Sounds(x, false, m.Id));
             // Measured time, if a run was made.
             TickProfile p = x.Doctor.Profile;
             if (p.HasResult)
