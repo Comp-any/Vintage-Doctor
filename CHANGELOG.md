@@ -3,6 +3,7 @@
 ## 1.12.2
 
 - **A "Buttons" chip at the top of the window.** Next to the chips that hide the passed checks, the warnings, the problems and the info, it hides every button on the page: the lists of pages, the buttons under a card, a mod's own. What is left is only what was found. Click it again and they are back.
+- **Errors while making new land whose record stops short.** The game's record of such an error sometimes leaves out which step threw it (.NET drops what it has built into faster code). Those were shown as a second problem that nobody could be named for. They are now counted with the other errors of the same step and the same cause when all of those come from one place; where that can't be told, the card says so.
 
 ## 1.12.1
 

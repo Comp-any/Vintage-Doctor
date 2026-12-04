@@ -715,6 +715,7 @@
   "wg-nostructures": "The game has no structures to place: reading them failed when the world started",
   "wg-chunk-errors": "Making new land goes wrong: {0} error(s) in the step {1}",
   "wg-chunk-errors-mod": "The error comes from {0}'s code.",
+  "wg-chunk-errors-bare": "The game's record of these stops short of the step that threw them, so the doctor can't say whose they are.",
   "wg-chunk-errors-follow": "This follows from the part of world generation that failed to start.",
   "wg-chunk-errors-where": "First at chunk column {0}. The game writes these to server-worldgen.log.",
   "wg-chunk-errors-more": "Only the end of that file was read: there were more.",

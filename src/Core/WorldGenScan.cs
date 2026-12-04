@@ -502,6 +502,10 @@ namespace VintageDoctor
             public string Pass, Error, Mod, Column;
             public List<string> Stack = new List<string>();
             public int Count;
+            /// <summary>The game's record of these stops at its own loop: it doesn't say which step threw them, and the others like it don't settle it.</summary>
+            public bool Bare;
+            /// <summary>How many of <see cref="Count"/> were recorded without their step and are counted here because every other error like them comes from this step.</summary>
+            public int Unplaced;
         }
 
         public string File;
@@ -516,6 +520,8 @@ namespace VintageDoctor
         static readonly Regex Entry = new Regex(@"^\d{1,2}\.\d{1,2}\.\d{4} \d{2}:\d{2}:\d{2}\s*(\[[^\]]*\]\s*)*", RegexOptions.Compiled);
         const long Tail = 3 * 1024 * 1024;
         const string TimerFrame = "VintageDoctor.LandWatch.";
+        /// <summary>The game's own loop that calls each step of world generation (ServerSystemSupplyChunks.runGenerators).</summary>
+        const string LoopFrame = "at Vintagestory.Server.";
 
         /// <summary>Reads the file's end. Never throws.</summary>
         public static WorldGenErrors Read(string file, ModSnapshot mods)
@@ -588,6 +594,42 @@ namespace VintageDoctor
                     Kinds.Add(kind);
                 }
                 kind.Count++;
+            }
+            PlaceBare();
+        }
+
+        static bool InLoop(string frame) => frame.StartsWith(LoopFrame, StringComparison.Ordinal);
+
+        /// <summary>The step the game's loop called: the type of the last frame before the game's own ("Vintagestory.ServerMods.GenStructures").</summary>
+        static string StepOf(Kind k)
+        {
+            string step = null;
+            foreach (string frame in k.Stack) { if (InLoop(frame)) break; step = frame; }
+            if (step == null || step.Length < 4) return null;
+            int paren = step.IndexOf('(');
+            string name = paren > 3 ? step.Substring(3, paren - 3) : step.Substring(3);
+            int dot = name.LastIndexOf('.');
+            return dot > 0 ? name.Substring(0, dot) : name;
+        }
+
+        /// <summary>
+        /// The game's record of an error sometimes stops at its own loop and leaves out the step that threw it: .NET
+        /// drops the frames of code it has built into the caller once that code has run often (on the sick server 144
+        /// of 338 errors of one cause were written that way, in one run out of four). Such errors are counted with the
+        /// others of the same pass and the same exception when all of those come from one step; when they don't, or
+        /// there are no others, the kind stays on its own and says that it can't tell.
+        /// </summary>
+        void PlaceBare()
+        {
+            foreach (Kind bare in Kinds.Where(k => k.Stack.All(InLoop)).ToList())
+            {
+                string error = LogScan.Normalise(bare.Error);
+                var like = Kinds.Where(k => k != bare && k.Pass == bare.Pass && StepOf(k) != null && LogScan.Normalise(k.Error) == error).ToList();
+                if (like.Count == 0 || like.Select(k => (k.Mod ?? "") + "|" + StepOf(k)).Distinct(StringComparer.Ordinal).Count() != 1) { bare.Bare = true; continue; }
+                Kind into = like.OrderByDescending(k => k.Count).First();
+                into.Count += bare.Count;
+                into.Unplaced += bare.Count;
+                Kinds.Remove(bare);
             }
         }
     }

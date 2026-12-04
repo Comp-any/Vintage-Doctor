@@ -430,6 +430,7 @@ namespace VintageDoctor
                     if (!string.IsNullOrEmpty(k.Error)) x.Detail(LogScan.Shorten(k.Error, 300));
                     foreach (string frame in k.Stack.Take(full ? 5 : 2)) x.Detail(LogScan.Shorten(Anonymise.Line(frame), 220), 2);
                     if (k.Mod != null) x.Detail(x.T("wg-chunk-errors-mod", x.ModName(k.Mod)));
+                    if (k.Bare) x.Detail(x.T("wg-chunk-errors-bare"));
                     x.Detail(x.T("wg-chunk-errors-where", k.Column));
                     if (landLog.Truncated) x.Detail(x.T("wg-chunk-errors-more"));
                     x.Explain(x.T("wg-chunk-errors-why"));

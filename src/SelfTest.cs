@@ -1497,6 +1497,24 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             WorldGenErrors bare = WorldGenErrors.FromText("An error was thrown in pass Terrain when generating chunk column X=1,Z=-2 in world 'w' with seed 5\nException System.NullReferenceException: nothing there\n   at A.B.C()\n"
                 + "4.12.2026 09:00:00 [Error] An error was thrown in pass Vegetation when generating chunk column X=3,Z=4 in world 'w' with seed 5\n4.12.2026 09:00:00 [Error] Exception: something else\n   at D.E.F()\n   at G.H.I()\n"
                 + "4.12.2026 09:00:01 [Error] Exception: this one is another error's\n   at J.K.L()\n", null);
+            // The game's record of an error sometimes stops at its own loop (seen on the sick server: 144 of 338 in one run).
+            string Thrown(string pass, string error, params string[] frames) => "4.12.2026 09:00:00 [Worldgen] An error was thrown in pass " + pass + " when generating chunk column X=7,Z=8 in world 'w' with seed 5\nException " + error + "\n"
+                + string.Concat(frames.Select(f => "   at " + f + "\n")) + "\n";
+            const string loop = "Vintagestory.Server.ServerSystemSupplyChunks.runGenerators(ChunkColumnLoadRequest chunkRequest, Int32 forPass) in SupplyChunks.cs:line 196", nre = "System.NullReferenceException: Object reference not set to an instance of an object.",
+                ioe = "System.InvalidOperationException: Nope";
+            WorldGenErrors stops = WorldGenErrors.FromText("4.12.2026 09:00:00 [Notification] Server logger started.\n"
+                + Thrown("TerrainFeatures", nre, "Vintagestory.ServerMods.GenStructures.TryGenVillages(IMapRegion region) in GenStructures.cs:line 453", "Vintagestory.ServerMods.GenStructures.OnChunkColumnGen(IChunkColumnGenerateRequest request) in GenStructures.cs:line 291", loop)
+                + Thrown("TerrainFeatures", nre, "Vintagestory.ServerMods.GenStructures.TryGenVillages(IMapRegion region) in GenStructures.cs:line 453", "Vintagestory.ServerMods.GenStructures.OnChunkColumnGenPostPass(IChunkColumnGenerateRequest request) in GenStructures.cs:line 260", loop)
+                + Thrown("TerrainFeatures", nre, "Vintagestory.ServerMods.GenStructures.OnChunkColumnGen(IChunkColumnGenerateRequest request) in GenStructures.cs:line 291", loop)
+                + Thrown("TerrainFeatures", nre, loop) + Thrown("TerrainFeatures", nre, loop)
+                + Thrown("Vegetation", nre, loop)
+                + Thrown("TerrainFeatures", ioe, "ModA.Gen.OnColumn(IChunkColumnGenerateRequest request)", loop) + Thrown("TerrainFeatures", ioe, "ModB.Gen.OnColumn(IChunkColumnGenerateRequest request)", loop) + Thrown("TerrainFeatures", ioe, loop), null);
+            string Stops() => string.Join(" | ", stops.Kinds.Select(k => k.Pass + " " + LogScan.Shorten(k.Error, 40) + " x" + k.Count + (k.Unplaced > 0 ? " (" + k.Unplaced + " without their step)" : "") + (k.Bare ? " bare" : "") + " " + k.Stack.Count + " frames"));
+            WorldGenErrors.Kind villages = stops.Kinds.FirstOrDefault(k => k.Stack.Any(f => f.Contains("TryGenVillages")));
+            t.Check("worldgen log: errors recorded without the step that threw them are counted with the others of that pass and that exception when those all come from one step", stops.Total == 9 && stops.Kinds.Count == 6
+                && villages != null && villages.Count == 4 && villages.Unplaced == 2 && !villages.Bare && stops.Kinds.Sum(k => k.Count) == 9, Stops());
+            t.Check("worldgen log: and are left on their own, saying so, when no other error is like them or the others come from more than one step",
+                stops.Kinds.Count(k => k.Bare) == 2 && stops.Kinds.Any(k => k.Bare && k.Pass == "Vegetation" && k.Count == 1) && stops.Kinds.Any(k => k.Bare && k.Pass == "TerrainFeatures" && k.Error == ioe && k.Count == 1), Stops());
             t.Check("worldgen log: the same without dates, and with the exception as an entry of its own", bare.Kinds.Count == 2 && bare.Kinds[0].Column == "1, -2" && bare.Kinds[0].Error == "System.NullReferenceException: nothing there"
                 && bare.Kinds[0].Stack.Count == 1 && bare.Kinds[1].Pass == "Vegetation" && bare.Kinds[1].Error == "something else" && bare.Kinds[1].Stack.Count == 2,
                 string.Join(" | ", bare.Kinds.Select(k => k.Pass + " " + k.Column + " / " + k.Error + " / " + k.Stack.Count)));
