@@ -191,6 +191,8 @@ namespace VintageDoctor
         public CrashScan Crash;
         public FolderScan Folder;
         public ConfigScan Configs;
+        /// <summary>On the server: the errors the game wrote to server-worldgen.log while making land.</summary>
+        public WorldGenErrors WorldGenLog;
         /// <summary>For the log's errors about formatting tags: the text the game was showing, by error, where the debug or chat log had it.</summary>
         public Dictionary<string, string> TagTexts = new Dictionary<string, string>(StringComparer.Ordinal);
         public long ReadMilliseconds;
@@ -228,6 +230,7 @@ namespace VintageDoctor
             try { mods?.IndexTypes(); } catch { }
             ev.Log = LogScan.Read(LogFile(side), mods);
             ev.Crash = CrashScan.Read(CrashFile(side), mods);
+            if (side == EnumAppSide.Server) ev.WorldGenLog = WorldGenErrors.Read(System.IO.Path.Combine(GamePaths.Logs, "server-worldgen.log"), mods);
             if (ev.Log?.TagErrors.Count > 0)
                 ev.TagTexts = TextTags.ShownTexts(GamePaths.Logs, side == EnumAppSide.Client ? "client" : "server", ev.Log.TagErrors.Select(t => t.message).Distinct().ToList());
             if (files)

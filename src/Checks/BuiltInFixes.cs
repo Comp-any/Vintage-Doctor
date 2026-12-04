@@ -33,7 +33,11 @@ namespace VintageDoctor
             Add("doctor:disable-mod", DisableMod);
             Add("doctor:profile", Profile);
             Add("doctor:netmeasure", NetMeasure);
-            if (api.Side == EnumAppSide.Server) Add("doctor:remove-items", RemoveItems);
+            if (api.Side == EnumAppSide.Server)
+            {
+                Add("doctor:remove-items", RemoveItems);
+                Add("doctor:landmeasure", LandMeasure);
+            }
             else
             {
                 Add("doctor:setting", Setting);
@@ -222,6 +226,17 @@ namespace VintageDoctor
             if (n.Running) return x.T("fix-netmeasure-running", n.SecondsLeft);
             if (!n.Start(seconds)) return x.Failed(x.T("fix-netmeasure-failed", n.MeasureError ?? "?"));
             return x.T("fix-netmeasure-started", n.RunSeconds);
+        }
+
+        /// <summary>Times the making of new land, step by step, on test land the game makes far away and throws away again (1.10.0).</summary>
+        static string LandMeasure(DoctorFixContext x)
+        {
+            var sapi = x.Api as ICoreServerAPI;
+            LandWatch land = x.Doctor.Land;
+            if (sapi == null || land == null) return x.Failed("server only");
+            if (land.Running) return x.T("fix-landmeasure-running");
+            if (!land.Start(sapi, x.Doctor.Snapshot())) return x.Failed(x.T("fix-landmeasure-failed", land.Error ?? "?"));
+            return x.T("fix-landmeasure-started", land.Spots);
         }
 
         /// <summary>Removes the items lying on the ground in the loaded part of the world.</summary>

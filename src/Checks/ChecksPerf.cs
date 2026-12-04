@@ -48,6 +48,12 @@ namespace VintageDoctor
             Entities(x, sapi, full);
             if (!x.SameProcess) Memory(x, full);
             if (full || x.Doctor.Profile.HasResult || x.Doctor.Profile.Running) ProfileResult(x, full);
+            // How long making new land takes, and whose code takes the time (ChecksWorldGen.cs).
+            if (full)
+            {
+                x.Section(x.T("sec-land"));
+                Guarded(x, "making land", () => LandSpeed(x, true));
+            }
         }
 
         static void ProfileButtons(DoctorContext x)

@@ -318,6 +318,9 @@ namespace VintageDoctor
             // What it adds to the game, and what of the game's and other mods' it replaces.
             Content(x, m);
             Guarded(x, "mod files", () => ModFiles(x, m));
+            // Its dimensions and what it adds to new land (the server's half of the page).
+            Guarded(x, "dimensions", () => DimensionNumbers(x, false, m.Id));
+            Guarded(x, "world generation", () => WorldGen(x, false, m.Id));
             // Its config files.
             if (x.Ev.Configs != null)
             {

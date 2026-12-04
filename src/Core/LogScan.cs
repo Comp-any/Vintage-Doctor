@@ -53,6 +53,16 @@ namespace VintageDoctor
         public List<string> Systems = new List<string>();  // mod systems the game said it could not start
     }
 
+    /// <summary>A part of world generation that threw while the world started ("Error during Init worldgen for X").</summary>
+    public sealed class WorldGenFailure
+    {
+        public string System;                // the class the game names: "Vintagestory.ServerMods.GenStructures"
+        public string Error, Time;
+        public List<string> Stack = new List<string>();
+        /// <summary>"GenStructures" of "Vintagestory.ServerMods.GenStructures".</summary>
+        public string ShortSystem => System == null ? "" : System.Substring(System.LastIndexOf('.') + 1);
+    }
+
     /// <summary>
     /// What a main log (server-main.log or client-main.log) says about this session: the errors and warnings, grouped
     /// and traced to mods, and what the game reported while loading mods and starting.
@@ -101,6 +111,18 @@ namespace VintageDoctor
         /// opened at 12..."), each time with when. Not counted among the errors: <see cref="TextTags"/> finds whose they are.
         /// </summary>
         public readonly List<(string time, string message)> TagErrors = new List<(string, string)>();
+        /// <summary>Parts of world generation that threw while the world started, each with the exception the game wrote on the next line.</summary>
+        public readonly List<WorldGenFailure> WorldGenFailures = new List<WorldGenFailure>();
+        /// <summary>
+        /// Groups of structures the game gave up on ("The following exception occurred while initialising structure for
+        /// worldgen: X"), by the group's name, with the exception's message.
+        /// </summary>
+        public readonly List<(string code, string error)> StructureFailures = new List<(string, string)>();
+        /// <summary>
+        /// Structures the game built with blocks or items missing ("Block schematic file X uses blocks that could no
+        /// longer be found"): the file as the game names it, whether it was items, and the names.
+        /// </summary>
+        public readonly List<(string file, bool items, string affected)> SchematicLosses = new List<(string, bool, string)>();
 
         public IEnumerable<LogIssue> For(string modId) => Issues.Where(i => string.Equals(i.Mod, modId, StringComparison.OrdinalIgnoreCase));
 
@@ -121,6 +143,8 @@ namespace VintageDoctor
         static readonly Regex DuplicateId = new Regex(@"^Multiple mods share the mod ID '([^']+)' \((.*)\)\. Will only load the highest version one - v(.+)\.$", RegexOptions.Compiled);
         static readonly Regex Overload = new Regex(@"^Server overloaded\. A tick took (\d+)ms", RegexOptions.Compiled);
         static readonly Regex FoundMods = new Regex(@"^Found (\d+) mods \((\d+) disabled\)", RegexOptions.Compiled);
+        static readonly Regex SchematicLoss = new Regex(@"^Block schematic file (.+?) uses (blocks|items) that could no longer be found\..*\(affected: (.*)\)\s*$", RegexOptions.Compiled);
+        const string WorldGenFailed = "Error during Init worldgen for ", StructureFailed = "The following exception occurred while initialising structure for worldgen: ";
         static readonly Regex AssetPath = new Regex(@"\b([a-z0-9_-]+):(?:blocktypes|itemtypes|entities|recipes|patches|shapes|textures|worldgen|config|lang|sounds|dialog|music|shaders|worldproperties)/", RegexOptions.Compiled);
         static readonly Regex Code = new Regex(@"\b([a-z][a-z0-9_-]{1,40}):[a-z0-9][a-z0-9_/.*-]*", RegexOptions.Compiled);
         static readonly Regex NamePrefix = new Regex(@"^([A-Za-z][A-Za-z0-9 _'.-]{2,40}?)\s*:\s", RegexOptions.Compiled);
@@ -296,6 +320,8 @@ namespace VintageDoctor
             SkippedMod depMod = null;
             StartFailure pending = null;   // a "… when trying to start the mod:" line waiting for its exception
             bool blockedList = false;
+            WorldGenFailure failedSystem = null;   // an "Error during Init worldgen for X" line waiting for its exception
+            int failedGroup = -1;                  // the same for a group of structures
 
             foreach (Entry e in entries)
             {
@@ -304,6 +330,35 @@ namespace VintageDoctor
                 Match p = Prefix.Match(text);
                 if (p.Success) { tag = p.Groups[1].Value; text = p.Groups[2].Value; }
                 if (e.Level == "Warning") WarningLines++; else ErrorLines++;
+
+                // ---- world generation: the game names what failed on one line and writes the exception on the next
+                if (failedSystem != null || failedGroup >= 0)
+                {
+                    if (tag == null && text.StartsWith("Exception: ", StringComparison.Ordinal))
+                    {
+                        string error = FirstLine(text.Substring(11));
+                        if (failedSystem != null) { failedSystem.Error = error; AddStack(failedSystem.Stack, text, e.More); }
+                        else StructureFailures[failedGroup] = (StructureFailures[failedGroup].code, error);
+                    }
+                    failedSystem = null;
+                    failedGroup = -1;
+                }
+                if (tag == null && text.StartsWith(WorldGenFailed, StringComparison.Ordinal))
+                {
+                    failedSystem = new WorldGenFailure { System = text.Substring(WorldGenFailed.Length).Trim(), Time = e.Time };
+                    WorldGenFailures.Add(failedSystem);
+                }
+                else if (tag == null && text.StartsWith(StructureFailed, StringComparison.Ordinal))
+                {
+                    StructureFailures.Add((text.Substring(StructureFailed.Length).Trim(), null));
+                    failedGroup = StructureFailures.Count - 1;
+                }
+                else if (tag == null && text.StartsWith("Block schematic file ", StringComparison.Ordinal))
+                {
+                    Match loss = SchematicLoss.Match(text);
+                    if (loss.Success && SchematicLosses.Count < 500) SchematicLosses.Add((loss.Groups[1].Value, loss.Groups[2].Value == "items", loss.Groups[3].Value));
+                }
+                // (No "continue" for these: they are errors in the log like any other, and counted there too.)
 
                 // ---- what the game says while it loads mods
                 if (blockedList)

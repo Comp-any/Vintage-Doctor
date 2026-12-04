@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.10.0
+
+- **Dimensions.** A dimension is a separate space of the world kept under a number, and the game keeps no list of who uses which. The world's page and the check-up now say which mod keeps which, and it is a problem when two mods use the same number (each one's land overwrites the other's) or a mod uses one of the game's own (1 and 2). Land and players in a dimension no mod has said is its own are listed too. Mods say theirs with a public `int[] DimensionsInUse` on a ModSystem, or through the doctor's API (`ClaimDimension`, API 4); Stacked Sky, Vintage Doors, Vintage Pools and Manifold are read as they are.
+- **A part of world generation that failed to start.** One mod's `worldgen/structures.json` without all three of its parts (or a `villages.json` without its village types) stops the game placing any structure at all, for every mod, and the game only says "Error during Init worldgen". The doctor now names the mod, the file and the parts it lacks, also before it has happened.
+- **Land made with errors.** After such a failure the game writes an error for every piece of land it makes, to a log of its own (`server-worldgen.log`). The doctor reads it: how many, in which step, whose code threw, and whether it follows from the part that failed to start.
+- **Groups of structures the game can't set up**, each with why: a structure file that isn't there, a pattern that matches no file, a ground block or a list of rock replacements that doesn't exist. Where a name only lacks `game:` in front (in a mod's file a bare name means the mod's own), it says so.
+- **Structures that name blocks and items that don't exist** (the game builds them with holes), by mod, with the mods those blocks would come from. And for a mod's author: structures built with another mod's blocks that the mod doesn't list as needed.
+- **Structures placed at a height another file chose.** The game keeps a structure's height offset by its file's name without the mod, and the first to give one wins: a mod's structure with the same file name as one of the game's is sunk as deep as the game's.
+- **Files under the game's name.** A structure or structures file that a mod ships in its `assets/game` folder is told to that mod, not to the game.
+- **Maps that lead nowhere**: a locator map that looks for a group of structures or a story location nothing makes.
+- **Story locations**: those the game could not place in this world (with the command that places one), a mod's story location that can never be placed because what it is to be near doesn't exist or comes later in the list, and one that can't be set up at all, which stops every story location.
+- **Plants, ore, rock and trees left out** because the block they name doesn't exist are gathered into one card.
+- **Measure making land.** A button on the world's page and the performance page has the game make a piece of test land far from anyone (the way a translocator looks for its other end: nothing is saved or changed), times every step the game and the mods take in it, and shows what a piece of land costs, by mod and by step. A mod whose steps take a fifth of the time or more is a warning.
+- **Which structure is this?** The page of the block you look at says which structure the game placed there, its group, and the mod it came with.
+- A mod's own page has what is about that mod of all of the above.
+
 ## 1.9.1
 
 - **A mod is no longer said to be installed twice when it is one file in a Mods folder that has two names.** If the Mods folder in the game's data folder is a link to another folder the game also looks in (the game's own Mods folder, say), the game looks through one folder twice. The doctor did too, listed every mod as "installed 2 times" with the same file twice, and offered to move "the older one" out, which would have moved the only one (to the doctor's backups; nothing is ever deleted). Folders are now told apart by where they really are, with links followed, and a folder with two names is read once.

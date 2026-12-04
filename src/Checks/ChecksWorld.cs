@@ -13,7 +13,10 @@ namespace VintageDoctor
     {
         public const string TopicWorld = "world", TopicItem = "item", TopicBlock = "block", TopicCraft = "craft";
 
-        /// <summary>The world and where it is kept: free disk space, things left behind by mods that are gone, the pace of time.</summary>
+        /// <summary>
+        /// The world and where it is kept: free disk space, things left behind by mods that are gone, the pace of time,
+        /// the dimensions mods keep, and whether new land is made as it should be.
+        /// </summary>
         public static void WorldChecks(DoctorContext x, bool full)
         {
             var sapi = x.Api as ICoreServerAPI;
@@ -81,6 +84,12 @@ namespace VintageDoctor
                 else if (Listed(x, full)) x.Ok(x.T("world-time-ok"));
             }
             catch { }
+
+            // Which mod keeps which dimension, and whether new land is being made as it should be (ChecksWorldGen.cs).
+            if (full) x.Section(x.T("sec-dimensions"));
+            Guarded(x, "dimensions", () => DimensionNumbers(x, full));
+            if (full) x.Section(x.T("sec-worldgen"));
+            Guarded(x, "world generation", () => WorldGen(x, full));
         }
 
         // ---------------------------------------------------------------- one block or item
@@ -171,6 +180,7 @@ namespace VintageDoctor
             catch (Exception e) { x.Info(x.T("block-error", e.Message)); return; }
             if (block?.Code == null || block.Id == 0) { x.Info(x.T("block-lookat")); return; }
             CollectibleCard(x, block);
+            Guarded(x, "the structure it is part of", () => StructureHere(x, pos));
             try
             {
                 BlockEntity be = x.Api.World.BlockAccessor.GetBlockEntity(pos);

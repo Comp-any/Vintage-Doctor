@@ -172,6 +172,8 @@ jobs:
           cp "$data"/ModData/vintagedoctor/selftest/*.txt results/sick/ 2>/dev/null
           cp "$data/ModData/vintagedoctor/selftest/selftest.txt" results/selftest-sick.txt 2>/dev/null
           cp "$data/Logs/server-main.log" results/sick-server-main.log 2>/dev/null
+          # What the game wrote about making land (the doctor reads this file: its real wording is what counts).
+          head -c 300000 "$data/Logs/server-worldgen.log" > results/sick-server-worldgen.log 2>/dev/null
           # Which of the server's logs got the full text of a broken formatting tag (the game's VerboseDebug line).
           ls -la "$data/Logs/" > results/sick-server-logs-list.txt 2>/dev/null || true
           grep -n -A2 "Found closing tag" "$data"/Logs/*.log > results/sick-server-tag-lines.txt 2>/dev/null || true
@@ -199,6 +201,7 @@ jobs:
           cp data/ModData/vintagedoctor/state-server.json results/ 2>/dev/null || true
           cp data/ModConfig/vintagedoctor.json results/vintagedoctor-config.json 2>/dev/null || true
           cp data/Logs/server-main.log results/server-main.log 2>/dev/null || true
+          head -c 300000 data/Logs/server-worldgen.log > results/server-worldgen.log 2>/dev/null || true
           cp data/Logs/*crash* results/ 2>/dev/null || true
           grep -n "vintagedoctor\|doctorexample" data/Logs/server-main.log > results/server-main-doctor-lines.txt 2>/dev/null || true
           echo "game=${VS_VERSION} commit=${GITHUB_SHA} ref=${GITHUB_REF_NAME} run=${GITHUB_RUN_ID} extraMods=${EXTRA_MODS} release=${RELEASE}" > results/README.txt

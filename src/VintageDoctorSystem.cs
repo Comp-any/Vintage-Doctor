@@ -48,11 +48,13 @@ namespace VintageDoctor
         public readonly MemoryWatch MemoryTrend = new MemoryWatch();
         /// <summary>The network traffic, sampled every second (1.9.0).</summary>
         public NetWatch Net;
+        /// <summary>Times the making of new land when asked to (the server's side).</summary>
+        public LandWatch Land;
         public string DataFolder { get; private set; }
         public bool IsDedicated { get; private set; }
 
         public string DoctorVersion => Mod?.Info?.Version ?? "?";
-        public int ApiVersion => 3;
+        public int ApiVersion => 4;
 
         // What this session started from (read once per side at start).
         public SessionRecord PreviousSession { get; internal set; }
@@ -69,6 +71,7 @@ namespace VintageDoctor
         readonly Dictionary<string, DoctorTopic> topics = new Dictionary<string, DoctorTopic>(StringComparer.Ordinal);
         readonly Dictionary<string, JsonFix> jsonFixes = new Dictionary<string, JsonFix>(StringComparer.Ordinal);
         readonly List<Incident> incidents = new List<Incident>();
+        readonly List<DimensionClaim> dimensionClaims = new List<DimensionClaim>();
 
         public override bool ShouldLoad(EnumAppSide forSide) => true;
         // Early, so the API is there when other mods start; the registries themselves exist from construction.
@@ -203,6 +206,30 @@ namespace VintageDoctor
             }
         }
 
+        public void ClaimDimension(string modId, int dimension, string what = null)
+        {
+            if (string.IsNullOrWhiteSpace(modId) || dimension == 0) return;
+            lock (gate)
+            {
+                dimensionClaims.RemoveAll(c => c.Dimension == dimension && c.ModId == modId);
+                dimensionClaims.Add(new DimensionClaim { Dimension = dimension, ModId = modId, What = what });
+            }
+        }
+
+        /// <summary>Every dimension a mod has said is its own: through the API, or by the names the doctor reads off the mods' systems.</summary>
+        public List<DimensionClaim> DimensionClaims()
+        {
+            List<DimensionClaim> told;
+            lock (gate) told = dimensionClaims.ToList();
+            return DimensionUse.Claims(api, told);
+        }
+
+        public string DimensionOwner(int dimension)
+        {
+            if (DimensionUse.IsGames(dimension)) return "game";
+            return DimensionClaims().FirstOrDefault(c => c.Dimension == dimension)?.ModId;
+        }
+
         public void Unregister(string modId)
         {
             if (string.IsNullOrEmpty(modId) || modId == DoctorApi.ModId) return;
@@ -212,6 +239,7 @@ namespace VintageDoctor
                 foreach (string id in fixes.Where(kv => kv.Value.ModId == modId).Select(kv => kv.Key).ToList()) fixes.Remove(id);
                 foreach (string id in topics.Where(kv => kv.Value.ModId == modId).Select(kv => kv.Key).ToList()) topics.Remove(id);
                 incidents.RemoveAll(i => i.Mod == modId);
+                dimensionClaims.RemoveAll(c => c.ModId == modId);
                 factProviders.Remove(modId);
             }
             Known.RemoveMod(modId);
@@ -494,6 +522,8 @@ namespace VintageDoctor
         {
             try { Profile.Stop(); } catch { }
             try { Net?.Stop(); } catch { }
+            try { Land?.Stop(); } catch { }
+            if (api?.Side == EnumAppSide.Server) Checks.ForgetWorld();
             EndSession();
             lock (live) live.Remove(this);
             base.Dispose();

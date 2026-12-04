@@ -8,6 +8,7 @@ using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Datastructures;
+using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 using VintageDoctor.API;
 
@@ -116,8 +117,21 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             if (File.Exists(Path.Combine(Vintagestory.API.Config.GamePaths.ModConfig, SickMarker)))
             {
                 t.Guard("the sick server", () => SickServer(t, doctor, sapi, folder));
-                Finish(t, doctor, sapi, folder);
-                return string.Join("\n", t.Lines);
+                // Making land is timed there too: one of the broken mods has a step in it that takes far too long.
+                bool timing = false;
+                t.Guard("timing land on the sick server", () =>
+                {
+                    timing = doctor.Land.Start(sapi, doctor.Snapshot());
+                    t.Check("sick land: the measured run starts, with timers around the steps", timing && doctor.Land.Running && doctor.Land.TimersInPlace >= 8, (doctor.Land.Error ?? "") + " " + doctor.Land.TimersInPlace + " timers");
+                });
+                if (!timing) { Finish(t, doctor, sapi, folder); return string.Join("\n", t.Lines); }
+                try { File.WriteAllText(Path.Combine(folder, "selftest-sync.txt"), string.Join("\n", t.Lines) + "\n" + t.Passed + " passed, " + t.Failed + " failed before land was timed\n"); } catch { }
+                WhenLandIsMeasured(doctor, sapi, () =>
+                {
+                    t.Guard("land on the sick server", () => MeasuredLand(t, doctor, sapi, folder, true));
+                    Finish(t, doctor, sapi, folder);
+                });
+                return string.Join("\n", t.Lines) + "\n" + t.Passed + " passed, " + t.Failed + " failed so far; timing land follows";
             }
 
             t.Guard("small things", () => SmallThings(t));
@@ -136,6 +150,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("where the window opens, and folded sections", () => WindowRules(t));
             t.Guard("a mod closing the game on purpose", () => AnnouncedClose(t, doctor, sapi));
             t.Guard("the example mods", () => Examples(t, doctor, sapi, folder));
+            t.Guard("new land and dimensions", () => WorldGenAndDimensions(t, doctor, sapi, folder));
             if (ci) t.Guard("fixes on the real server", () => RealFixes(t, doctor, sapi));
             else t.Skip("fixes on the real server", "only with SelfTestOnStart");
 
@@ -172,6 +187,21 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                 });
             };
 
+            // Making land is timed too: a step of the self-test's own goes in first, to be found and traced to this mod.
+            t.Guard("timing land", () =>
+            {
+                sapi.Event.ChunkColumnGeneration(TestLandStep, EnumWorldGenPass.Vegetation, sapi.WorldManager.SaveGame.WorldType);
+                bool timing = doctor.Land.Start(sapi, doctor.Snapshot());
+                t.Check("land real: the measured run starts, with a timer around every step", timing && doctor.Land.Running && doctor.Land.TimersInPlace >= 10 && doctor.Land.Spots == 1,
+                    (doctor.Land.Error ?? "") + " " + doctor.Land.TimersInPlace + " timers");
+                t.Check("land real: a second run can't start while one is going", !doctor.Land.Start(sapi, doctor.Snapshot()) && doctor.RunFix("doctor:landmeasure", "", null, "en", doctor.EvidenceNow(false)).Contains("already going"));
+            });
+            Action landThenFinish = () => WhenLandIsMeasured(doctor, sapi, () =>
+            {
+                t.Guard("land on the real server", () => MeasuredLand(t, doctor, sapi, folder, false));
+                Finish(t, doctor, sapi, folder);
+            });
+
             // The measured run takes a few seconds: its result is added when it is over, and the file written then.
             bool netStarted = doctor.Net.Start(5);
             t.Check("network: measuring starts, with the game's own count by kind switched on", netStarted && doctor.Net.GameCounting && doctor.Net.SecondsLeft >= 3, doctor.Net.MeasureError);
@@ -207,10 +237,10 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                             && doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicPerf, "").PlainText(sapi.World).Contains("/doctor network"), null);
                     });
                     whatCameLater();
-                    Finish(t, doctor, sapi, folder);
+                    landThenFinish();
                 }, 8000);
             }
-            else sapi.Event.RegisterCallback(_ => { whatCameLater(); Finish(t, doctor, sapi, folder); }, 4000);
+            else sapi.Event.RegisterCallback(_ => { whatCameLater(); landThenFinish(); }, 4000);
             return string.Join("\n", t.Lines) + "\n" + t.Passed + " passed, " + t.Failed + " failed so far; the profiler's result follows in " + Anonymise.Short(Path.Combine(folder, "selftest.txt"));
         }
 
@@ -598,7 +628,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
         static void Api(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi)
         {
             IDoctorApi api = DoctorApi.Get(sapi);
-            t.Check("api: other mods can find the doctor", api != null && api.ApiVersion == 3 && api.DoctorVersion == doctor.DoctorVersion);
+            t.Check("api: other mods can find the doctor", api != null && api.ApiVersion == 4 && api.DoctorVersion == doctor.DoctorVersion);
             if (api == null) return;
             const string me = "doctorselftest";
             bool fixRan = false;
@@ -1035,6 +1065,67 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Check("sick: what isn't about one mod is the game's (the crash, files that aren't mods)", Under(checkup, "The game (").Contains("The game crashed") && Under(checkup, "The game (").Contains("aren't mods the game can load"),
                 First(Under(checkup, "The game ("), "crashed"));
 
+            // ---- new land and dimensions (1.10.0): broken world generation files, from what the game itself wrote about
+            // them and from the files; whether the two agree is what a wrong guess about the game would show in.
+            {
+                string world = SickPage(doctor, sapi, ev, folder, Checks.TopicWorld, "", "sick-world");
+                string newLand = Under(world, "Making new land");
+                LogScan sickLog = ev.Log ?? LogScan.FromText("", doctor.Snapshot());
+                t.Check("sick land: the game says the part that places structures failed to start, and the doctor names the file that did it", sickLog.WorldGenFailures.Any(f => f.ShortSystem == WorldGenScan.StructuresSystem)
+                    && newLand.Contains(DoctorReport.ProblemMark + " A part of world generation failed to start: structures (ruins, villages, traders)") && newLand.Contains("Doctor Sick's file worldgen/villages.json has no 'villageTypes'")
+                    && newLand.Contains("Take Doctor Sick out until it is fixed"),
+                    string.Join(" | ", sickLog.WorldGenFailures.Select(f => f.System + ": " + f.Error)) + " / " + First(newLand, "failed to start") + " / " + First(newLand, "villages.json"));
+                t.Check("sick land: the story locations did start (the broken mod's own can be set up, it just can't be placed)", !sickLog.WorldGenFailures.Any(f => f.ShortSystem == WorldGenScan.StorySystem),
+                    string.Join(" | ", sickLog.WorldGenFailures.Select(f => f.System + ": " + f.Error)));
+                var gaveUp = sickLog.StructureFailures.Select(f => f.code).Distinct().OrderBy(c => c, StringComparer.Ordinal).ToList();
+                t.Check("sick land: the game gave up on exactly the groups of structures the doctor's reading of the files names", gaveUp.SequenceEqual(new[] { "doctorsick-nofile", "doctorsick-nolayer", "doctorsick-nomatch", "doctorsick-noremap" }),
+                    string.Join(" | ", sickLog.StructureFailures.Select(f => f.code + ": " + f.error)));
+                bool soil = sapi.World.GetBlock(new AssetLocation("game:soil-low-normal")) != null;
+                t.Check("sick land: each group the game can't set up is said in plain words, with why", newLand.Contains(DoctorReport.WarnMark + " Doctor Sick: 4 group(s) of structures can't be set up")
+                    && newLand.Contains("doctorsick-nofile: its structure file doctorsick:sickmissing isn't there") && newLand.Contains("doctorsick-nomatch: no structure file matches doctorsick:sicknothing/*")
+                    && newLand.Contains("doctorsick-nolayer: the ground block doctorsick:soil-low-normal it should blend into doesn't exist")
+                    && newLand.Contains("doctorsick-noremap: the list of rock replacements 'sicknogroup' it names doesn't exist") && !newLand.Contains("The game gave up on"),
+                    First(newLand, "can't be set up") + " / " + First(newLand, "doctorsick-nolayer") + " / " + First(newLand, "gave up on"));
+                t.Check("sick land: a name that only lacks 'game:' in front is pointed out", !soil || (newLand.Contains("The game has a block called soil-low-normal: 'game:soil-low-normal' would find it.")
+                    && newLand.Contains("The game's need 'game:' in front")), soil ? First(newLand, "would find it") : "this game has no soil-low-normal");
+                WorldGenErrors made = ev.WorldGenLog;
+                t.Check("sick land: the errors the game writes for every piece of land it makes are read from server-worldgen.log", made != null && made.Found && made.Total > 0
+                    && made.Kinds.Any(k => k.Pass == "TerrainFeatures" && k.Stack.Any(s => s.Contains("GenStructures."))), made == null ? "not read" : !made.Found ? "no such file" : made.Total + " error(s), " + made.Kinds.Count + " kind(s): "
+                    + string.Join(" | ", made.Kinds.Take(3).Select(k => k.Pass + " x" + k.Count + " at " + k.Column + ": " + k.Error + " @ " + string.Join(" < ", k.Stack.Take(2)))));
+                t.Check("sick land: and said as land being made wrong, following from the part that failed to start", newLand.Contains(DoctorReport.ProblemMark + " Making new land goes wrong: ") && newLand.Contains("in the step TerrainFeatures")
+                    && newLand.Contains("This follows from the part of world generation that failed to start.") && newLand.Contains("The game writes these to server-worldgen.log."),
+                    First(newLand, "goes wrong") + " / " + First(newLand, "follows from") + " / " + First(newLand, "server-worldgen.log"));
+                t.Check("sick land: structures that name blocks and items that don't exist, one of them shipped under the game's name, and the mod that isn't installed", newLand.Contains(DoctorReport.WarnMark
+                    + " Doctor Sick: 2 structure(s) name 4 block(s) or item(s) that don't exist") && newLand.Contains("doctorsick:ghostwall (in 1 structure(s))") && newLand.Contains("doctorsick:ghostroof (in 1 structure(s))")
+                    && newLand.Contains("Some belong to mods that aren't installed: sicknotinstalled")
+                    && newLand.Contains("1 of them it ships under another name than its own: game:worldgen/schematics/surface/sickgamehut.json"),
+                    First(newLand, "that don't exist") + " / " + First(newLand, "aren't installed") + " / " + First(newLand, "another name"));
+                t.Check("sick land: a structure with the same file name as one of the game's is placed at the game's height, and a height given to a structure that isn't the mod's is never used",
+                    newLand.Contains(DoctorReport.WarnMark + " Doctor Sick: 1 structure(s) are placed at a height someone else chose")
+                    && newLand.Contains("surface/standalone/witch-hut1: the mod says -3, but the game itself said -9 for a structure of the same name first")
+                    && newLand.Contains("surface/standalone/monument-s1: the mod says 4, but the structure isn't its own and the game itself said -2 first"), First(newLand, "someone else chose") + " / " + First(newLand, "witch-hut1") + " / " + First(newLand, "monument-s1"));
+                t.Check("sick land: a map that leads nowhere", newLand.Contains("can never find anything: it looks for structures called 'doctorsick-nowhere', which nothing makes") && newLand.Contains("doctorsick:sickmap")
+                    && newLand.Split('\n').Count(l => l.Contains("can never find anything")) == 1, First(newLand, "can never find"));
+                t.Check("sick land: a story location that can never be placed, from the file and from what the game itself says of this world", newLand.Contains(DoctorReport.WarnMark + " Doctor Sick: 1 story location(s) of its own can never be placed")
+                    && newLand.Contains("doctorsick-lost: it is to be placed near the story location 'doctorsick-nowhere', which doesn't exist")
+                    && newLand.Split('\n').Any(l => l.Contains("story location(s) could not be placed in this world") && l.Contains("doctorsick-lost")), First(newLand, "can never be placed") + " / " + First(newLand, "could not be placed"));
+                t.Check("sick land: for the mod's author: structures built with another mod's things, a 'how often' the game ignores, a group's name the game uses too", newLand.Contains(DoctorReport.InfoMark
+                    + " Doctor Sick's structures are built with blocks or items from doctordup, which it doesn't list as needed") && newLand.Contains("('chanceMultiplier' 1 in worldgen/structures.json), which the game doesn't use: it takes its own, 0.46")
+                    && newLand.Contains("1 name(s) of groups of structures are used by more than one mod") && newLand.Contains("raresurfaceruins: the game itself, Doctor Sick"),
+                    First(newLand, "built with") + " / " + First(newLand, "chanceMultiplier") + " / " + First(newLand, "raresurfaceruins"));
+                string sickLand = Under(checkup, "Doctor Sick ");
+                t.Check("sick land: on the check-up these are under the mod's own heading, and its own page has them", sickLand.Contains("A part of world generation failed to start") && sickLand.Contains("group(s) of structures can't be set up")
+                    && sickLand.Contains("can never find anything") && !sickLand.Contains("chanceMultiplier") && sickMod.Contains("group(s) of structures can't be set up") && sickMod.Contains("A part of world generation failed to start")
+                    && sickMod.Contains("chanceMultiplier") && sickMod.Contains("story location(s) of its own can never be placed"), First(sickLand, "failed to start") + " / " + First(sickMod, "can't be set up"));
+                t.Check("sick land: no mod keeps a dimension here, and the page says so", Under(world, "Dimensions that mods keep").Contains("No mod keeps a dimension of its own."), Under(world, "Dimensions that mods keep").Replace("\n", " / "));
+                // Read on the player's own computer, the card about land made wrong opens the file it names.
+                var sp = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Topic = Checks.TopicWorld, Argument = "", Ev = ev, SameProcess = true };
+                Pages.Build(sp);
+                string spWorld = string.Join("\n", sp.R.Lines.Select(l => new string(' ', l.Indent * 2) + l.Text));
+                t.Check("sick land: in a single-player game that card has a button that opens server-worldgen.log", spWorld.Contains("{{folder|logs|server-worldgen.log|Open server-worldgen.log}}") && !world.Contains("Open server-worldgen.log"),
+                    First(spWorld, "server-worldgen.log"));
+            }
+
             var counted = new DoctorReport();
             foreach (string line in overview.Split('\n')) if (line.StartsWith(DoctorReport.ProblemMark) || line.StartsWith(DoctorReport.WarnMark)) counted.Add(line, DoctorLineStyle.Check);
             t.Check("sick: the check-up counts the problems", counted.Problems >= 6 && counted.Warnings >= 5, counted.Problems + " problems, " + counted.Warnings + " warnings");
@@ -1075,6 +1166,529 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Check("sick: after the fixes the Mods folder and the config files are clean", filesAfter.Contains("nothing wrong with them") && filesAfter.Contains("read without a problem"), First(filesAfter, DoctorReport.ProblemMark) + First(filesAfter, DoctorReport.WarnMark));
             int kept = Directory.Exists(Path.Combine(doctor.DataFolder, "backups")) ? Directory.GetFiles(Path.Combine(doctor.DataFolder, "backups"), "*", SearchOption.AllDirectories).Length : 0;
             t.Check("sick: everything that was moved is in the backups, nothing deleted", kept == 10, kept + " files in the backups");
+        }
+
+        const string WorldGenFixtureLog = @"21.11.2026 10:00:00 [Notification] Server logger started.
+21.11.2026 10:00:00 [Notification] Game Version: v1.22.7 (Stable)
+21.11.2026 10:00:03 [Error] The following exception occurred while initialising structure for worldgen: beta-nofile
+21.11.2026 10:00:03 [Error] Exception: Asset beta:worldgen/schematics/missing.json could not be found
+   at Vintagestory.ServerMods.WorldGenStructure.Init(ICoreServerAPI api, WorldGenStructuresConfig scfg) in VSEssentials\Systems\WorldGen\WorldGenStructure.cs:line 120
+21.11.2026 10:00:03 [Error] The following exception occurred while initialising structure for worldgen: alpha-fine
+21.11.2026 10:00:03 [Error] Exception: Something else went wrong in there
+   at Vintagestory.ServerMods.WorldGenStructure.Init(ICoreServerAPI api, WorldGenStructuresConfig scfg) in VSEssentials\Systems\WorldGen\WorldGenStructure.cs:line 131
+21.11.2026 10:00:03 [Error] The following exception occurred while initialising structure for worldgen: whoknows
+21.11.2026 10:00:03 [Error] Exception: The given key 'x' was not present in the dictionary.
+21.11.2026 10:00:03 [Error] Error during Init worldgen for Vintagestory.ServerMods.GenStructures
+21.11.2026 10:00:03 [Error] Exception: Object reference not set to an instance of an object.
+   at Vintagestory.ServerMods.GenStructures.LoadStructures() in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 184
+   at Vintagestory.ServerMods.GenStructures.initWorldGen() in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 118
+21.11.2026 10:00:04 [Warning] Block schematic file beta:worldgen/schematics/bhut.json uses blocks that could no longer be found. These will turn into air blocks! (affected: beta:ghostwall,gone:lamp)
+21.11.2026 10:00:04 [Warning] Block schematic file omega:rooms/hall.json uses items that could no longer be found. These will turn into unknown items! (affected: omega:key)
+21.11.2026 10:00:04 [Warning] Block patch Nr. 12: Unable to resolve block with code gone:flower-poppy. Will ignore.
+21.11.2026 10:00:04 [Warning] Deposit gone:worldgen/deposits/tin.json: No block with code/wildcard 'gone:ore-tin-*' was found (unresolved code: gone:ore-tin-*)
+21.11.2026 10:00:05 [Notification] Starting world generators...
+";
+
+        // As the game writes them (ServerSystemSupplyChunks.runGenerators, 1.22): the error's first line, then "Exception " and the exception as text.
+        const string WorldGenFixtureLandLog = @"21.11.2026 10:00:00 [Notification] Server logger started.
+21.11.2026 10:00:06 [Worldgen] An error was thrown in pass TerrainFeatures when generating chunk column X=15998,Z=15998 in world 'test' with seed 12345
+Exception System.NullReferenceException: Object reference not set to an instance of an object.
+   at Vintagestory.ServerMods.GenStructures.TryGenVillages(IMapRegion region, Int32 chunkX, Int32 chunkZ, Boolean postPass, ITreeAttribute chunkGenParams) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 453
+   at Vintagestory.ServerMods.GenStructures.OnChunkColumnGen(IChunkColumnGenerateRequest request) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 290
+
+
+21.11.2026 10:00:06 [Worldgen] An error was thrown in pass TerrainFeatures when generating chunk column X=15999,Z=15998 in world 'test' with seed 12345
+Exception System.NullReferenceException: Object reference not set to an instance of an object.
+   at Vintagestory.ServerMods.GenStructures.TryGenVillages(IMapRegion region, Int32 chunkX, Int32 chunkZ, Boolean postPass, ITreeAttribute chunkGenParams) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 453
+   at Vintagestory.ServerMods.GenStructures.OnChunkColumnGen(IChunkColumnGenerateRequest request) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 290
+
+
+21.11.2026 10:00:07 [Worldgen] An error was thrown in pass Vegetation when generating chunk column X=16001,Z=15990 in world 'test' with seed 12345
+Exception System.IndexOutOfRangeException: Index was outside the bounds of the array.
+   at VintageDoctor.SelfTest.Run(VintageDoctorSystem doctor, ICoreServerAPI sapi) in x.cs:line 1
+
+
+21.11.2026 10:00:08 [Notification] Something else
+";
+
+        static int testLandCalls;
+
+        /// <summary>A step in making land that is the self-test's own, for the measured run to find and trace to this mod.</summary>
+        static void TestLandStep(IChunkColumnGenerateRequest request)
+        {
+            System.Threading.Interlocked.Increment(ref testLandCalls);
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            while (watch.Elapsed.TotalMilliseconds < 3) System.Threading.Thread.SpinWait(200);
+        }
+
+        /// <summary>Waits for a measured run of making land to end (it ends by itself after a while if the game never answers), then carries on.</summary>
+        static void WhenLandIsMeasured(VintageDoctorSystem doctor, ICoreServerAPI sapi, Action then)
+        {
+            int waited = 0;
+            Action<float> look = null;
+            look = _ =>
+            {
+                if (doctor.Land != null && doctor.Land.Running && waited++ < 110) { sapi.Event.RegisterCallback(look, 1000); return; }
+                then();
+            };
+            look(0);
+        }
+
+        /// <summary>What a measured run of making land found on the real server: every step timed, and the timers gone again.</summary>
+        static void MeasuredLand(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi, string folder, bool sick)
+        {
+            LandWatch land = doctor.Land;
+            LandWatch.Result r = land.Last;
+            string kind = sick ? "sick land: " : "land real: ";
+            t.Check(kind + "the measured run ended and left a result", !land.Running && r != null, land.Error);
+            if (r == null) return;
+            string Steps(IEnumerable<LandWatch.Step> steps) => string.Join(" | ", steps.Select(s => s.Name + " " + (s.Pass ?? s.Kind) + " x" + s.Calls + " " + s.Ms.ToString("0.00") + "ms" + (s.Errors > 0 ? " " + s.Errors + " errors" : "") + (s.Mod != null ? " [" + s.Mod + "]" : "")));
+            File.WriteAllText(Path.Combine(folder, "land-measured.txt"), "pieces " + r.SpotsDone + "/" + r.Spots + (r.TimedOut ? ", timed out" : "") + ", " + r.Seconds.ToString("0.0") + " s, a piece " + r.PieceMs.ToString("0.00") + " ms, a region "
+                + r.RegionMs.ToString("0") + " ms, " + r.Errors + " errors\n" + string.Join("\n", r.Steps.OrderByDescending(s => s.Ms).Select(s => Steps(new[] { s }))) + "\n");
+            t.Check(kind + "the game made the test land asked for", r.SpotsDone == r.Spots && r.Spots >= 1 && !r.TimedOut, r.SpotsDone + " of " + r.Spots + (r.TimedOut ? ", gave up waiting" : "") + " in " + r.Seconds.ToString("0.0") + " s");
+            var ran = r.PerPiece.ToList();
+            t.Check(kind + "the game's own steps were timed, in every pass that has any", ran.Count(s => s.Mod == null) >= 8 && r.PieceMs > 0 && ran.Any(s => s.Pass == "Terrain" && s.Calls >= 9) && ran.Any(s => s.Pass == "TerrainFeatures")
+                && ran.Any(s => s.Pass == "Vegetation") && ran.Any(s => s.Kind == "mapchunk"), ran.Count + " steps ran, a piece takes " + r.PieceMs.ToString("0.00") + " ms: " + Steps(ran.OrderByDescending(s => s.Ms).Take(6)));
+            // No timer is left in the game's lists.
+            int left = 0, steps = 0;
+            IWorldGenHandler handlers = sapi.Event.GetRegisteredWorldGenHandlers(sapi.WorldManager.SaveGame.WorldType);
+            foreach (var list in handlers.OnChunkColumnGen) if (list != null) foreach (var d in list) { steps++; if (d.Target?.GetType().DeclaringType == typeof(LandWatch)) left++; }
+            foreach (var d in handlers.OnMapChunkGen) { steps++; if (d.Target?.GetType().DeclaringType == typeof(LandWatch)) left++; }
+            foreach (var d in handlers.OnMapRegionGen) { steps++; if (d.Target?.GetType().DeclaringType == typeof(LandWatch)) left++; }
+            t.Check(kind + "when the run is over every step is the game's and the mods' own again", left == 0 && land.TimersInPlace == 0 && steps >= r.Steps.Count, left + " timers left among " + steps + " steps; " + r.Steps.Count + " were timed");
+
+            Evidence ev = doctor.EvidenceNow(true);
+            string world = doctor.BuildPage(ev, null, "en", Checks.TopicWorld, "").PlainText(sapi.World);
+            string perf = doctor.BuildPage(ev, null, "en", Checks.TopicPerf, "").PlainText(sapi.World);
+            File.WriteAllText(Path.Combine(folder, (sick ? "sick-" : "") + "page-world-measured.txt"), world);
+            t.Check(kind + "the world's page and the performance page show what it found", world.Contains("Making a piece of new land takes") && world.Contains("The slowest steps:") && world.Contains("Measure making land again")
+                && Under(perf, "How long making new land takes").Contains("Making a piece of new land takes"), First(world, "Making a piece") + " / " + First(perf, "Making a piece"));
+            if (!sick)
+            {
+                LandWatch.Step mine = r.Steps.FirstOrDefault(s => s.Type == "SelfTest" && s.Method == "TestLandStep");
+                t.Check(kind + "a step a mod added is timed and traced to that mod", mine != null && mine.Mod == DoctorApi.ModId && mine.Calls >= 1 && mine.Pass == "Vegetation" && mine.Ms >= 2.5 && testLandCalls >= mine.Calls,
+                    mine == null ? "not among the steps" : mine.Calls + " calls, " + mine.Ms.ToString("0.00") + " ms, [" + mine.Mod + "]; called " + testLandCalls + " times in all");
+                t.Check(kind + "the page has that mod in its list by mod", world.Contains("By mod:") && Under(world, "Making new land").Contains("Vintage Doctor"), First(world, "By mod") + " / " + First(Under(world, "Making new land"), "Vintage Doctor"));
+                // Whether the game's own steps get through land that is only looked at: what this run finds out.
+                t.Check(kind + "no step threw an error on the test land", r.Errors == 0, Steps(r.Steps.Where(s => s.Errors > 0)));
+                t.Check(kind + "and the game wrote none about making land", ev.WorldGenLog != null && ev.WorldGenLog.Total == 0, ev.WorldGenLog == null ? "not read" : ev.WorldGenLog.Total + " error(s): "
+                    + string.Join(" | ", ev.WorldGenLog.Kinds.Take(3).Select(k => k.Pass + " x" + k.Count + " " + k.Error + " @ " + string.Join(" < ", k.Stack.Take(2)))));
+            }
+            else
+            {
+                LandWatch.Step slow = r.Steps.FirstOrDefault(s => s.Method == "SlowLand");
+                t.Check(kind + "the broken mod's slow step is found and traced to it", slow != null && slow.Mod == "doctorcrashy" && slow.Type == "DoctorCrashySystem" && slow.Calls >= 1 && slow.Ms >= 50,
+                    slow == null ? "not among the steps: " + Steps(r.Steps.Where(s => s.Mod != null)) : slow.Calls + " calls, " + slow.Ms.ToString("0.00") + " ms, [" + slow.Mod + "]");
+                t.Check(kind + "it is slow enough to be a warning, on the world's page, the check-up and the mod's own page", r.IsSlow("doctorcrashy") && world.Contains(DoctorReport.WarnMark + " Doctor Crashy makes new land slow: its code takes")
+                    && doctor.CheckUp(doctor.BuildPage(ev, null, "en", Pages.Overview, ""), ev, null, "en").PlainText(sapi.World).Contains("Doctor Crashy makes new land slow")
+                    && doctor.BuildPage(ev, null, "en", Checks.TopicMod, "doctorcrashy").PlainText(sapi.World).Contains("makes new land slow"),
+                    "a piece " + r.PieceMs.ToString("0.00") + " ms, Doctor Crashy " + r.ModMs("doctorcrashy").ToString("0.00") + " ms / " + First(world, "makes new land slow"));
+                // Structures fail on every piece of land here (the villages file): the run counts what was thrown while it timed.
+                t.Check(kind + "the errors the game's structures step throws on this server are counted", r.Errors > 0 && world.Contains("a step threw an error while it was measured"),
+                    r.Errors + " errors: " + Steps(r.Steps.Where(s => s.Errors > 0)));
+            }
+        }
+
+        /// <summary>A mod's system that says which dimensions it keeps, the way the doctor reads it without the mod knowing the doctor.</summary>
+        sealed class SaysItsDimensions
+        {
+            public int[] DimensionsInUse => new[] { 5, 0 };
+            public List<int> LayerDimensions = new List<int> { 6, 5 };
+            public string PoolDimensions = "not numbers";
+        }
+
+        /// <summary>
+        /// New land and dimensions: the mods' world generation files read from made-up files, the game's lines about
+        /// them from a made-up log, the cards they make, and on the real server what the game itself holds.
+        /// </summary>
+        static void WorldGenAndDimensions(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi, string folder)
+        {
+            // ---- the files, as five made-up mods have them
+            const string hut = "{\"GameVersion\":\"1.22.7\",\"SizeX\":1,\"BlockCodes\":{\"1\":\"game:cobblestone-granite\"},\"ItemCodes\":{},\"Indices\":[0],\"BlockIds\":[1]}";
+            var files = new List<(string domain, string path, string text)>
+            {
+                ("game", "worldgen/structures.json", "{ \"chanceMultiplier\": 0.46, \"rocktypeRemapGroups\": { \"std\": {} }, \"schematicYOffsets\": { \"surface/hut\": -9, \"surface/tower\": -2 }, \"structures\": [ { \"code\": \"ruins\", \"schematics\": [\"surface/hut\"] } ] }"),
+                ("game", "worldgen/schematics/surface/hut.json", hut),
+                ("game", "worldgen/villages.json", "{ \"chanceMultiplier\": 1, \"villageTypes\": [] }"),
+                ("game", "worldgen/storystructures.json", "{ \"rocktypeRemapGroups\": {}, \"schematicYOffsets\": {}, \"structures\": [ { \"code\": \"resonancearchive\" } ] }"),
+                ("alpha", "worldgen/structures.json", "{ \"structures\": [ { \"code\": \"alpha-fine\", \"schematics\": [\"ahut\"] } ] }"),
+                ("alpha", "worldgen/schematics/ahut.json", "{\"GameVersion\":\"1.19.0\",\"BlockCodes\":{\"1\":\"game:oldname\"},\"ItemCodes\":{\"1\":\"" + DoctorApi.ModId + ":pill\"},\"Indices\":[0,1,2],\"BlockIds\":[1,1,1]}"),
+                ("beta", "worldgen/structures.json", "{ \"chanceMultiplier\": 3, \"rocktypeRemapGroups\": {}, \"schematicYOffsets\": { \"surface/hut\": -3, \"surface/tower\": 5, \"bhut\": 1 }, \"structures\": ["
+                    + "{ \"code\": \"beta-nofile\", \"schematics\": [\"missing\"] },"
+                    + "{ \"code\": \"beta-nomatch\", \"schematics\": [\"nothing/*\"] },"
+                    + "{ \"code\": \"beta-none\", \"schematics\": [] },"
+                    + "{ \"code\": \"beta-nolayer\", \"schematics\": [\"bhut\"], \"replacewithblocklayers\": [\"soil-low-normal\"] },"
+                    + "{ \"code\": \"beta-noinside\", \"schematics\": [\"bhut\"], \"insideblockcodes\": [\"game:nosuchblock\"] },"
+                    + "{ \"code\": \"beta-noremap\", \"schematics\": [\"bhut\"], \"rockTypeRemapGroup\": \"nogroup\" },"
+                    + "{ \"code\": \"beta-remap-ok\", \"schematics\": [\"game:surface/hut\"], \"rockTypeRemapGroup\": \"std\", \"replacewithblocklayers\": [\"game:soil-low-normal\"] },"
+                    + "{ \"code\": \"beta-wild\", \"schematics\": [\"sub/*\"] },"
+                    + "{ \"code\": \"ruins\", \"schematics\": [\"bhut\"] } ] }"),
+                ("beta", "worldgen/schematics/bhut.json", "{\"GameVersion\":\"1.22.7\",\"SizeX\":2,\"BlockCodes\":{\"1\":\"game:cobblestone-granite\",\"2\":\"beta:ghostwall\",\"3\":\"gone:lamp\"},\"ItemCodes\":{\"1\":\"game:flint\",\"2\":\"beta:lostcoin\"},"
+                    + "\"Indices\":[0,1,2],\"BlockIds\":[1,2,3],\"BlockEntities\":{\"5\":\"abc\"},\"Entities\":[\"x\"]}"),
+                ("beta", "worldgen/schematics/sub/one.json", hut),
+                ("beta", "worldgen/schematics/surface/hut.json", hut),
+                ("gamma", "worldgen/schematics/surface/hut.json", hut),
+                ("gamma", "worldgen/villages.json", "{ \"chanceMultiplier\": 1 }"),
+                ("delta", "worldgen/storystructures.json", "{ \"structures\": ["
+                    + "{ \"code\": \"deltaplace\", \"schematics\": [\"dhall\"], \"dependsOnStructure\": \"spawn\" },"
+                    + "{ \"code\": \"deltalost\", \"schematics\": [\"dhall\"], \"dependsOnStructure\": \"nowhere\" },"
+                    + "{ \"code\": \"deltaearly\", \"schematics\": [\"dhall\"], \"dependsOnStructure\": \"deltalate\" },"
+                    + "{ \"code\": \"deltalate\", \"schematics\": [\"dhall\"], \"insideblockcodes\": [\"game:nosuchblock\"] },"
+                    + "{ \"code\": \"deltabroken\", \"schematics\": [\"dgone\"], \"dependsOnStructure\": \"resonancearchive\", \"rockTypeRemapGroup\": \"nogroup\" } ] }"),
+                ("delta", "worldgen/schematics/dhall.json", hut),
+                ("delta", "worldgen/story/deltaplace/structures.json", "{ \"chanceMultiplier\": 1 }"),
+                // A structure a mod ships under the game's name (it sits in the mod's assets/game folder).
+                ("game", "worldgen/schematics/surface/undername.json", "{\"GameVersion\":\"1.22.7\",\"BlockCodes\":{\"1\":\"epsilon:roof\"},\"ItemCodes\":{},\"Indices\":[0],\"BlockIds\":[1]}"),
+            };
+            var blocks = new HashSet<string> { "game:soil-low-normal", "game:cobblestone-granite" };
+            var items = new HashSet<string> { "game:flint", DoctorApi.ModId + ":pill" };   // an item of a mod that is installed here, the doctor itself
+            var src = new WorldGenSource
+            {
+                Files = begins => files.Where(f => f.path.StartsWith(begins, StringComparison.Ordinal)).ToList(),
+                Paths = (domain, begins) => files.Where(f => (domain == null || f.domain == domain) && f.path.StartsWith(begins, StringComparison.Ordinal)).Select(f => (f.domain, f.path)).ToList(),
+                Text = (domain, path) => files.Where(f => f.domain == domain && f.path == path).Select(f => f.text).FirstOrDefault(),
+                BlockExists = blocks.Contains,
+                ItemExists = items.Contains,
+                // A structure saved with an older game: the names that changed since are swapped for today's first.
+                Rename = (version, b, i) => { if (version == "1.19.0") foreach (int k in b.Keys.ToList()) if (b[k] == "game:oldname") b[k] = "game:cobblestone-granite"; },
+                Owner = (domain, path) => domain == "game" && path == "worldgen/schematics/surface/undername.json" ? "epsilon" : null,
+            };
+            WorldGenScan scan = WorldGenScan.Read(src);
+            string Broken() => string.Join(" | ", scan.BrokenFiles.Select(b => b.Domain + ":" + b.Path + " [" + b.System + "] " + string.Join(",", b.Lacks)));
+            t.Check("worldgen: the made-up files are read without error", scan.Error == null && scan.Files == 3 && scan.Groups == 10 && scan.SchematicsTotal == 7 && scan.StoryLocations == 5,
+                scan.Error ?? scan.Files + " files, " + scan.Groups + " groups, " + scan.SchematicsTotal + " structure files, " + scan.StoryLocations + " story locations");
+            t.Check("worldgen: files that stop the game reading every mod's, each with the parts it lacks and what it stops", scan.BrokenFiles.Count == 4
+                && scan.BrokenFiles.Any(b => b.Domain == "alpha" && b.System == WorldGenScan.StructuresSystem && b.Lacks.SequenceEqual(new[] { "rocktypeRemapGroups", "schematicYOffsets" }))
+                && scan.BrokenFiles.Any(b => b.Domain == "gamma" && b.Path == "worldgen/villages.json" && b.Lacks.SequenceEqual(new[] { "villageTypes" }))
+                && scan.BrokenFiles.Any(b => b.Domain == "delta" && b.System == WorldGenScan.StorySystem && b.Lacks.Count == 2)
+                && scan.BrokenFiles.Any(b => b.Domain == "delta" && b.Path == "worldgen/story/deltaplace/structures.json" && b.Lacks.SequenceEqual(new[] { "structures" })), Broken());
+            string Faults() => string.Join(" | ", scan.GroupFaults.Select(f => f.Domain + " " + f.Code + " " + f.Kind + " " + f.What));
+            bool Fault(string code, string kind, string what) => scan.GroupFaults.Any(f => f.Domain == "beta" && !f.Story && f.Code == code && f.Kind == kind && f.What == what);
+            bool StoryFault(string code, string kind, string what) => scan.GroupFaults.Any(f => f.Domain == "delta" && f.Story && f.Code == code && f.Kind == kind && f.What == what);
+            t.Check("worldgen: story locations that can't be set up (which stops them all) or can never be placed: near nothing, near one that doesn't exist, near one further down the list",
+                scan.GroupFaults.Count(f => f.Story) == 5 && StoryFault("deltalost", "nodepend", "nowhere") && StoryFault("deltaearly", "latedepend", "deltalate") && StoryFault("deltalate", "nodepend", "")
+                && StoryFault("deltabroken", "nofile", "delta:dgone") && StoryFault("deltabroken", "noremap", "nogroup") && scan.GroupFaults.Count(f => f.Story && !f.NeverPlaced) == 2, Faults());
+            t.Check("worldgen: groups of structures the game can't set up, each with why; a name without a mod is the mod's own", scan.GroupFaults.Count(f => !f.Story) == 6
+                && Fault("beta-nofile", "nofile", "beta:missing") && Fault("beta-nomatch", "nomatch", "beta:nothing/*") && Fault("beta-none", "nomatch", "")
+                && Fault("beta-nolayer", "nolayer", "beta:soil-low-normal") && Fault("beta-noinside", "noinside", "game:nosuchblock") && Fault("beta-noremap", "noremap", "nogroup"), Faults());
+            t.Check("worldgen: a group's name two mods use, and the story locations there are", scan.GroupDomains.TryGetValue("ruins", out List<string> ruins) && ruins.SequenceEqual(new[] { "game", "beta" })
+                && scan.StoryCodes.SetEquals(new[] { "resonancearchive", "deltaplace", "deltalost", "deltaearly", "deltalate", "deltabroken" }) && scan.VillageCodes.Count == 0, string.Join(",", scan.StoryCodes));
+            string Offsets() => string.Join(" | ", scan.OffsetClashes.Select(c => c.Domain + " " + c.Key + " own " + (c.Own?.ToString() ?? "-") + " used " + c.Used + " from " + c.From + (c.HasFile ? "" : " (not its file)")));
+            t.Check("worldgen: heights that go by the file's name alone: one a mod gives and the game's wins, one borrowed, one given to a structure that isn't the mod's", scan.OffsetClashes.Count == 3
+                && scan.OffsetClashes.Any(c => c.Domain == "beta" && c.Key == "surface/hut" && c.Own == -3 && c.Used == -9 && c.From == "game" && c.HasFile)
+                && scan.OffsetClashes.Any(c => c.Domain == "gamma" && c.Key == "surface/hut" && c.Own == null && c.Used == -9 && c.HasFile)
+                && scan.OffsetClashes.Any(c => c.Domain == "beta" && c.Key == "surface/tower" && c.Own == 5 && c.Used == -2 && !c.HasFile), Offsets());
+            t.Check("worldgen: a mod's own 'how often', which the game doesn't use; the same number as the game's is left alone", scan.IgnoredChances.Count == 1 && scan.IgnoredChances[0].Domain == "beta"
+                && scan.IgnoredChances[0].Own == 3 && scan.IgnoredChances[0].Games == 0.46, string.Join(" | ", scan.IgnoredChances.Select(c => c.Domain + " " + c.Path + " " + c.Own + " vs " + c.Games)));
+            t.Check("worldgen: the structures themselves are looked into later, a few at a time", !scan.SchematicsDone && scan.SchematicFaults.Count == 0);
+            scan.ReadSchematics(src, -1);
+            WorldGenScan.SchematicFault bhut = scan.SchematicFaults.FirstOrDefault(f => f.Domain == "beta"), under = scan.SchematicFaults.FirstOrDefault(f => f.Domain == "epsilon");
+            t.Check("worldgen: a structure that names blocks and items that don't exist; one saved with an older game has its names brought up to date first", scan.SchematicsDone && scan.SchematicsRead == 7
+                && scan.SchematicFaults.Count == 2 && bhut != null && bhut.Path == "worldgen/schematics/bhut.json" && bhut.Blocks.SequenceEqual(new[] { "beta:ghostwall", "gone:lamp" })
+                && bhut.Items.SequenceEqual(new[] { "beta:lostcoin" }),
+                scan.SchematicsRead + " read; " + string.Join(" | ", scan.SchematicFaults.Select(f => f.Domain + ":" + f.Path + " " + string.Join(",", f.Blocks) + " / " + string.Join(",", f.Items))));
+            t.Check("worldgen: a structure a mod ships under the game's name is that mod's, not the game's", under != null && under.FileDomain == "game" && under.Path == "worldgen/schematics/surface/undername.json"
+                && under.Blocks.SequenceEqual(new[] { "epsilon:roof" }), under == null ? "not found" : under.FileDomain + ":" + under.Path);
+            t.Check("worldgen: whose blocks and items a mod's structures are built from, besides the game's and its own", scan.BuiltFrom.TryGetValue("alpha", out Dictionary<string, int> alphaFrom) && alphaFrom.Count == 1
+                && alphaFrom[DoctorApi.ModId] == 1 && scan.BuiltFrom.TryGetValue("beta", out Dictionary<string, int> betaFrom) && betaFrom.ContainsKey("gone") && !scan.BuiltFrom.ContainsKey("gamma") && !scan.BuiltFrom.ContainsKey("epsilon"),
+                string.Join(" | ", scan.BuiltFrom.Select(kv => kv.Key + ": " + string.Join(",", kv.Value.Select(v => v.Key + " " + v.Value)))));
+            t.Check("worldgen: a structure file's names are read without the rest of it", WorldGenScan.Header("{\"Indices\":[1,2,3],\"gameversion\":\"1.20.1\",\"blockcodes\":{\"7\":\"game:a\",\"x\":\"game:b\",\"8\":5},\"BlockEntities\":{\"1\":{\"a\":[1]}},\"ItemCodes\":{\"2\":\"game:c\"}}",
+                out string hv, out Dictionary<int, string> hb, out Dictionary<int, string> hi) && hv == "1.20.1" && hb.Count == 1 && hb[7] == "game:a" && hi.Count == 1 && hi[2] == "game:c"
+                && !WorldGenScan.Header("[1,2]", out _, out _, out _));
+            var empty = WorldGenScan.Read(new WorldGenSource { Files = b => throw new InvalidOperationException("no files here"), Paths = (d, b) => new List<(string, string)>(), Text = (d, p) => null, BlockExists = c => true, ItemExists = c => true });
+            t.Check("worldgen: files that can't be read are said, not thrown", empty.Error != null && empty.Error.Contains("no files here"), empty.Error);
+
+            // ---- the game's own lines
+            LogScan log = LogScan.FromText(WorldGenFixtureLog, doctor.Snapshot());
+            WorldGenFailure failed = log.WorldGenFailures.FirstOrDefault();
+            t.Check("worldgen log: a part of world generation that failed to start, with its error and trace", log.WorldGenFailures.Count == 1 && failed.System == "Vintagestory.ServerMods.GenStructures"
+                && failed.ShortSystem == "GenStructures" && failed.Error == "Object reference not set to an instance of an object." && failed.Stack.Count == 2,
+                failed == null ? "none" : failed.System + " / " + failed.Error + " / " + failed.Stack.Count + " frames");
+            t.Check("worldgen log: groups of structures the game gave up on, each with its error", log.StructureFailures.Count == 3 && log.StructureFailures[0].code == "beta-nofile"
+                && log.StructureFailures[0].error.StartsWith("Asset beta:worldgen/schematics/missing.json") && log.StructureFailures[2].code == "whoknows" && log.StructureFailures[2].error.StartsWith("The given key"),
+                string.Join(" | ", log.StructureFailures.Select(f => f.code + ": " + f.error)));
+            t.Check("worldgen log: structures the game found blocks or items missing in", log.SchematicLosses.Count == 2 && log.SchematicLosses[0].file == "beta:worldgen/schematics/bhut.json" && !log.SchematicLosses[0].items
+                && log.SchematicLosses[0].affected == "beta:ghostwall,gone:lamp" && log.SchematicLosses[1].items && log.SchematicLosses[1].affected == "omega:key",
+                string.Join(" | ", log.SchematicLosses.Select(l => l.file + (l.items ? " items " : " blocks ") + l.affected)));
+            WorldGenErrors land = WorldGenErrors.FromText(WorldGenFixtureLandLog, doctor.Snapshot());
+            WorldGenErrors.Kind structures = land.Kinds.FirstOrDefault(k => k.Pass == "TerrainFeatures"), plants = land.Kinds.FirstOrDefault(k => k.Pass == "Vegetation");
+            t.Check("worldgen log: land made with errors: the same error is one kind with a count, its step, where it first happened and whose code it was", land.Total == 3 && land.Kinds.Count == 2
+                && structures != null && structures.Count == 2 && structures.Column == "15998, 15998" && structures.Error == "System.NullReferenceException: Object reference not set to an instance of an object."
+                && structures.Stack.Count == 2 && structures.Mod == null && plants != null && plants.Count == 1 && plants.Mod == DoctorApi.ModId && plants.Error.StartsWith("System.IndexOutOfRangeException: Index was outside"),
+                land.Total + " errors, " + land.Kinds.Count + " kinds: " + string.Join(" | ", land.Kinds.Select(k => k.Pass + " x" + k.Count + " at " + k.Column + " [" + k.Mod + "] " + k.Error + " (" + k.Stack.Count + " frames)")));
+            WorldGenErrors bare = WorldGenErrors.FromText("An error was thrown in pass Terrain when generating chunk column X=1,Z=-2 in world 'w' with seed 5\nException System.NullReferenceException: nothing there\n   at A.B.C()\n"
+                + "4.12.2026 09:00:00 [Error] An error was thrown in pass Vegetation when generating chunk column X=3,Z=4 in world 'w' with seed 5\n4.12.2026 09:00:00 [Error] Exception: something else\n   at D.E.F()\n   at G.H.I()\n"
+                + "4.12.2026 09:00:01 [Error] Exception: this one is another error's\n   at J.K.L()\n", null);
+            t.Check("worldgen log: the same without dates, and with the exception as an entry of its own", bare.Kinds.Count == 2 && bare.Kinds[0].Column == "1, -2" && bare.Kinds[0].Error == "System.NullReferenceException: nothing there"
+                && bare.Kinds[0].Stack.Count == 1 && bare.Kinds[1].Pass == "Vegetation" && bare.Kinds[1].Error == "something else" && bare.Kinds[1].Stack.Count == 2,
+                string.Join(" | ", bare.Kinds.Select(k => k.Pass + " " + k.Column + " / " + k.Error + " / " + k.Stack.Count)));
+
+            // ---- the cards
+            string Cards(bool full, string onlyMod, WorldGenScan s, LogScan l, WorldGenErrors made, Checks.WorldGenState state, List<(string item, string name, string wants)> maps)
+            {
+                var ev = new Evidence { Side = EnumAppSide.Server, Mods = doctor.Snapshot(), Log = l ?? LogScan.FromText("", doctor.Snapshot()) };
+                var x = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Topic = Checks.TopicWorld, Ev = ev, ListAll = true };
+                Checks.WorldGenCards(x, full, onlyMod, s, l, made, state, maps, src);
+                return x.R.PlainText(sapi.World);
+            }
+            var theMaps = new List<(string item, string name, string wants)>
+            {
+                ("beta:deadmap", "Map to nowhere", "beta-nowhere"), ("game:locatormap-archive", "Map", "resonancearchive"), ("beta:okmap", "Ruin map", "ruins"), ("beta:filemap", null, "bhut.json"),
+            };
+            var theState = new Checks.WorldGenState { StructuresUnread = true, MissingStory = new List<string> { "resonancearchive" }, StoryAsked = true };
+            string page = Cards(true, null, scan, log, land, theState, theMaps);
+            File.WriteAllText(Path.Combine(folder, "worldgen-cards.txt"), page);
+            t.Check("worldgen cards: the part that failed to start is a problem, with the game's error and the files that did it", page.Contains(DoctorReport.ProblemMark + " A part of world generation failed to start: structures (ruins, villages, traders)")
+                && page.Contains("Vintagestory.ServerMods.GenStructures: Object reference not set to an instance of an object.") && page.Contains("alpha's file worldgen/structures.json has no 'rocktypeRemapGroups', 'schematicYOffsets'")
+                && page.Contains("gamma's file worldgen/villages.json has no 'villageTypes'") && page.Contains("delta's file worldgen/story/deltaplace/structures.json has no 'structures'")
+                && page.Contains("One file without them stops it reading all of them") && page.Contains("Take alpha, gamma and delta out until it is fixed"), First(page, "failed to start") + " / " + First(page, "'s file") + " / " + First(page, "Take "));
+            t.Check("worldgen cards: a file that will stop another part, which the log doesn't show failing", page.Contains(DoctorReport.ProblemMark + " delta will stop the game reading story locations: its file worldgen/storystructures.json has no 'rocktypeRemapGroups', 'schematicYOffsets'")
+                && !page.Contains("The game has no structures to place"), First(page, "will stop"));
+            t.Check("worldgen cards: a story location that can't be set up stops them all, and is a problem", page.Contains(DoctorReport.ProblemMark + " delta will stop the game setting up every story location: 1 of its own can't be set up")
+                && page.Contains("deltabroken: its structure file delta:dgone isn't there") && page.Contains("deltabroken: the list of rock replacements 'nogroup' it names doesn't exist")
+                && page.Contains("doesn't carry on past one it can't set up"), First(page, "every story location") + " / " + First(page, "deltabroken"));
+            t.Check("worldgen cards: story locations that can never be placed, each with why", page.Contains(DoctorReport.WarnMark + " delta: 3 story location(s) of its own can never be placed")
+                && page.Contains("deltalost: it is to be placed near the story location 'nowhere', which doesn't exist") && page.Contains("deltaearly: it is to be placed near the story location 'deltalate', which comes after it in the list")
+                && page.Contains("deltalate: it doesn't say what it is to be placed near") && !page.Contains("deltaplace:"), First(page, "can never be placed") + " / " + First(page, "deltaearly"));
+            {
+                LogScan storyLog = LogScan.FromText("21.11.2026 10:00:00 [Notification] Server logger started.\n21.11.2026 10:00:03 [Error] Error during Init worldgen for Vintagestory.GameContent.GenStoryStructures\n"
+                    + "21.11.2026 10:00:03 [Error] Exception: Asset delta:worldgen/schematics/dgone.json could not be found\n   at Vintagestory.ServerMods.WorldGenStructureBase.LoadSchematics[T](ICoreAPI api) in x.cs:line 358\n", doctor.Snapshot());
+                string storyPage = Cards(true, null, scan, storyLog, null, new Checks.WorldGenState(), null);
+                t.Check("worldgen cards: when the log shows the story locations failing to start, the location that did it is named there and not a second time",
+                    storyPage.Contains(DoctorReport.ProblemMark + " A part of world generation failed to start: story locations") && storyPage.Contains("delta's file worldgen/storystructures.json has no")
+                    && storyPage.Contains("delta's story location deltabroken: its structure file delta:dgone isn't there") && !storyPage.Contains("will stop the game setting up every story location")
+                    && !storyPage.Contains("will stop the game reading story locations") && storyPage.Contains("Story locations aren't placed"), First(storyPage, "failed to start") + " / " + First(storyPage, "story location deltabroken"));
+            }
+            t.Check("worldgen cards: land made with errors, by step, with what follows from the failed part and whose code the other is", page.Contains(DoctorReport.ProblemMark + " Making new land goes wrong: 2 error(s) in the step TerrainFeatures")
+                && page.Contains("This follows from the part of world generation that failed to start.") && page.Contains("First at chunk column 15998, 15998. The game writes these to server-worldgen.log.")
+                && page.Contains("Making new land goes wrong: 1 error(s) in the step Vegetation") && page.Contains("The error comes from Vintage Doctor's code."), First(page, "goes wrong") + " / " + First(page, "follows") + " / " + First(page, "comes from"));
+            t.Check("worldgen cards: a mod's groups the game can't set up, each in plain words, with the slip of a missing 'game:' pointed out", page.Contains(DoctorReport.WarnMark + " beta: 6 group(s) of structures can't be set up")
+                && page.Contains("beta-nofile: its structure file beta:missing isn't there") && page.Contains("beta-nomatch: no structure file matches beta:nothing/*") && page.Contains("beta-none: it names no structure files")
+                && page.Contains("beta-nolayer: the ground block beta:soil-low-normal it should blend into doesn't exist") && page.Contains("The game has a block called soil-low-normal: 'game:soil-low-normal' would find it.")
+                && page.Contains("beta-noinside: the block game:nosuchblock it must be placed in doesn't exist") && page.Contains("beta-noremap: the list of rock replacements 'nogroup' it names doesn't exist")
+                && page.Contains("The game's need 'game:' in front"), First(page, "can't be set up") + " / " + First(page, "beta-nolayer") + " / " + First(page, "would find it"));
+            t.Check("worldgen cards: what the game gave up on and the files don't explain is said from the log; what they do explain isn't said twice", page.Contains(DoctorReport.WarnMark + " The game gave up on alpha's group of structures 'alpha-fine'")
+                && page.Contains("Something else went wrong in there") && page.Contains("The game gave up on the group of structures 'whoknows'") && !page.Contains("group of structures 'beta-nofile'"), First(page, "gave up on"));
+            t.Check("worldgen cards: structures that name things that don't exist, and the mods that would have them", page.Contains(DoctorReport.WarnMark + " beta: 1 structure(s) name 3 block(s) or item(s) that don't exist")
+                && page.Contains("beta:ghostwall (in 1 structure(s))") && page.Contains("Some belong to mods that aren't installed: gone")
+                && page.Contains("The game went to build 1 more structure(s) and found blocks or items missing") && page.Contains("omega:rooms/hall.json: omega:key") && !page.Contains("bhut.json: beta:ghostwall"),
+                First(page, "that don't exist") + " / " + First(page, "aren't installed") + " / " + First(page, "went to build"));
+            t.Check("worldgen cards: a structure shipped under the game's name is told to the mod that ships it, with the name it goes by", page.Contains(DoctorReport.WarnMark + " epsilon: 1 structure(s) name 1 block(s) or item(s) that don't exist")
+                && page.Contains("1 of them it ships under another name than its own: game:worldgen/schematics/surface/undername.json"), First(page, "epsilon: 1") + " / " + First(page, "another name"));
+            t.Check("worldgen cards: structures built with another mod's things that the mod doesn't list as needed; a mod that isn't installed is the missing blocks' business", page.Contains(DoctorReport.InfoMark
+                + " alpha's structures are built with blocks or items from Vintage Doctor, which it doesn't list as needed") && page.Contains("Vintage Doctor: in 1 of its structure(s)") && !page.Contains("from gone"),
+                First(page, "built with"));
+            t.Check("worldgen cards: heights someone else chose", page.Contains(DoctorReport.WarnMark + " beta: 1 structure(s) are placed at a height someone else chose")
+                && page.Contains("surface/hut: the mod says -3, but the game itself said -9 for a structure of the same name first") && page.Contains("surface/tower: the mod says 5, but the structure isn't its own and the game itself said -2 first")
+                && page.Contains(DoctorReport.WarnMark + " gamma: 1 structure(s) are placed at a height someone else chose") && page.Contains("surface/hut: the height offset -9 is used, which the game itself gives to a structure of the same name"),
+                First(page, "someone else chose") + " / " + First(page, "surface/tower") + " / " + First(page, "is used"));
+            t.Check("worldgen cards: a map that leads nowhere; one to a group, to a story location or to one structure file is left alone", page.Contains(DoctorReport.WarnMark + " Map to nowhere (beta:deadmap) can never find anything: it looks for structures called 'beta-nowhere', which nothing makes")
+                && !page.Contains("okmap") && !page.Contains("locatormap-archive") && !page.Contains("filemap"), First(page, "can never find"));
+            t.Check("worldgen cards: story locations that found no room, with the command that places one", page.Contains(DoctorReport.WarnMark + " 1 story location(s) could not be placed in this world: resonancearchive")
+                && page.Contains("/wgen story setpos [name]"), First(page, "story location(s)"));
+            t.Check("worldgen cards: plants and ore left out for want of their blocks", page.Contains(DoctorReport.WarnMark + " World generation leaves out 2 thing(s) whose blocks don't exist") && page.Contains("gone:flower-poppy") && page.Contains("gone:ore-tin-*"),
+                First(page, "leaves out"));
+            t.Check("worldgen cards: a group's name two use, and a mod's own 'how often' the game ignores, are things to know", page.Contains(DoctorReport.InfoMark + " 1 name(s) of groups of structures are used by more than one mod")
+                && page.Contains("ruins: the game itself, beta") && page.Contains(DoctorReport.InfoMark + " beta sets how often structures are placed ('chanceMultiplier' 3 in worldgen/structures.json), which the game doesn't use: it takes its own, 0.46"),
+                First(page, "more than one mod") + " / " + First(page, "ruins:") + " / " + First(page, "how often"));
+            t.Check("worldgen cards: nothing in them is a text missing from the lang file, or a character the game's font may lack", !System.Text.RegularExpressions.Regex.IsMatch(page, @"vintagedoctor:[a-z]+-[a-z0-9-]+")
+                && Undrawable(GameFont.Drawable(page)).Length == 0, Undrawable(GameFont.Drawable(page)));
+            string betas = Cards(false, "beta", scan, log, land, theState, theMaps), gammas = Cards(false, "gamma", scan, log, land, theState, theMaps), nobodys = Cards(false, "zeta", scan, log, land, theState, theMaps);
+            t.Check("worldgen cards: a mod's own page has what is about that mod and nothing else", betas.Contains("beta: 6 group(s) of structures can't be set up") && betas.Contains("Map to nowhere") && betas.Contains("sets how often")
+                && !betas.Contains("alpha") && !betas.Contains("gamma") && !betas.Contains("story location(s)") && !betas.Contains("leaves out")
+                && gammas.Contains("A part of world generation failed to start") && gammas.Contains("gamma: 1 structure(s) are placed at a height") && !gammas.Contains("can't be set up")
+                && nobodys.Trim().Length == 0, "beta: " + First(betas, "group(s)") + " / gamma: " + First(gammas, "failed to start") + " / zeta: " + nobodys.Trim().Length + " chars");
+            string checkupCards = Cards(false, null, scan, log, land, theState, theMaps);
+            t.Check("worldgen cards: the check-up has the same findings but not what is only for a mod's author", checkupCards.Contains("failed to start") && checkupCards.Contains("can't be set up") && !checkupCards.Contains("sets how often")
+                && !checkupCards.Contains("built with"), First(checkupCards, "how often") + " / " + First(checkupCards, "built with"));
+            var noFailure = LogScan.FromText("", doctor.Snapshot());
+            string unread = Cards(true, null, new WorldGenScan(), noFailure, null, new Checks.WorldGenState { StructuresUnread = true }, null);
+            t.Check("worldgen cards: the game holding no structures at all is said even when the log doesn't show why", unread.Contains(DoctorReport.ProblemMark + " The game has no structures to place"), unread.Replace("\n", " / "));
+            var cleanScan = WorldGenScan.Read(new WorldGenSource { Files = b => files.Where(f => f.domain == "game" && f.path.StartsWith(b, StringComparison.Ordinal)).ToList(),
+                Paths = (d, b) => new List<(string, string)>(), Text = (d, p) => null, BlockExists = c => true, ItemExists = c => true });
+            string clean = Cards(true, null, cleanScan, noFailure, WorldGenErrors.FromText("", null), new Checks.WorldGenState { StructuresUnread = false }, new List<(string, string, string)> { ("game:locatormap-archive", "Map", "resonancearchive") });
+            t.Check("worldgen cards: with nothing wrong it says so", clean.Contains(DoctorReport.OkMark + " Nothing wrong found with how new land is made (0 group(s) of structures from mods, 0 structure file(s) of theirs)."), clean.Replace("\n", " / "));
+
+            // ---- dimensions, from made-up claims
+            string Dims(bool full, string onlyMod, Dictionary<int, DimensionUse.Loaded> use, params (int dim, string mod, string what)[] claims)
+            {
+                var ev = new Evidence { Side = EnumAppSide.Server, Mods = doctor.Snapshot(), Log = LogScan.FromText("", doctor.Snapshot()) };
+                var x = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Topic = Checks.TopicWorld, Ev = ev, ListAll = true };
+                Checks.DimensionCards(x, full, onlyMod, claims.Select(c => new DimensionClaim { Dimension = c.dim, ModId = c.mod, What = c.what }).ToList(), use);
+                return x.R.PlainText(sapi.World);
+            }
+            var loaded = new Dictionary<int, DimensionUse.Loaded>
+            {
+                [0] = new DimensionUse.Loaded { Chunks = 900, Entities = 40 }, [1] = new DimensionUse.Loaded { Chunks = 2 }, [2] = new DimensionUse.Loaded { Chunks = 30 },
+                [5] = new DimensionUse.Loaded { Chunks = 8, Entities = 2, Players = new List<string> { "Tester" } }, [7] = new DimensionUse.Loaded { Chunks = 16, Entities = 1, Players = new List<string> { "Lost" } },
+            };
+            var onlyWorld = new Dictionary<int, DimensionUse.Loaded> { [0] = new DimensionUse.Loaded { Chunks = 900, Entities = 40 }, [2] = new DimensionUse.Loaded { Chunks = 30 } };
+            string none = Dims(true, null, onlyWorld), fine = Dims(true, null, onlyWorld, (5, "alpha", "the pools"), (6, "beta", null));
+            t.Check("dimensions: no mod keeps one, and the game's own aren't anyone's", none.Contains(DoctorReport.OkMark + " No mod keeps a dimension of its own.") && !none.Contains("in use"), none.Replace("\n", " / "));
+            t.Check("dimensions: each mod its own number", fine.Contains(DoctorReport.OkMark + " 2 dimension(s) kept by mods, no number used twice: 5 alpha, 6 beta") && fine.Contains("5: alpha (the pools)") && fine.Contains("6: beta"), fine.Replace("\n", " / "));
+            string clash = Dims(true, null, loaded, (5, "alpha", "the pools"), (5, "beta", "rooms"), (7, "gamma", null), (5, "alpha", "the pools again"));
+            t.Check("dimensions: two mods under one number is a problem, with what each keeps there and who is there now", clash.Contains(DoctorReport.ProblemMark + " alpha and beta keep their dimensions under the same number, 5")
+                && clash.Contains("alpha: the pools") && clash.Contains("beta: rooms") && clash.Contains("Loaded there now: 8 chunk(s) and 2 creature(s).") && clash.Contains("Players there now: Tester")
+                && clash.Contains("each one's land overwrites the other's") && !clash.Contains("no number used twice") && !clash.Contains("Dimension 7"), clash.Replace("\n", " / "));
+            string games = Dims(true, null, onlyWorld, (2, "alpha", null), (1, "beta", "boats"));
+            t.Check("dimensions: a mod on one of the game's own numbers", games.Contains(DoctorReport.ProblemMark + " The number 2, which the game uses itself for the other time of the Devastation, is also used by alpha for a dimension of its own")
+                && games.Contains("The number 1, which the game uses itself for small moving spaces (the WorldEdit preview, vehicles), is also used by beta"), games.Replace("\n", " / "));
+            string unclaimed = Dims(true, null, loaded, (5, "alpha", null));
+            t.Check("dimensions: land and players in a dimension no mod has said is theirs is something to know; the game's own aren't", unclaimed.Contains(DoctorReport.InfoMark + " Dimension 7 is in use (16 chunk(s) and 1 creature(s) loaded), and no mod has said it is theirs")
+                && unclaimed.Contains("Players there now: Lost") && unclaimed.Contains("ClaimDimension") && !unclaimed.Contains("Dimension 1 ") && !unclaimed.Contains("Dimension 2 ") && !unclaimed.Contains("Dimension 0 "),
+                unclaimed.Replace("\n", " / "));
+            string alphas = Dims(false, "alpha", loaded, (5, "alpha", "the pools"), (6, "beta", null)), alphaClash = Dims(false, "alpha", loaded, (5, "alpha", null), (5, "beta", null)), others = Dims(false, "gamma", loaded, (5, "alpha", null), (5, "beta", null));
+            t.Check("dimensions: a mod's own page says its number, or the clash it is in, and another mod's page nothing", alphas.Contains(DoctorReport.InfoMark + " It keeps a dimension of its own under the number 5.") && !alphas.Contains("beta")
+                && alphaClash.Contains("keep their dimensions under the same number, 5") && others.Trim().Length == 0, alphas.Replace("\n", " / ") + " // " + others.Trim().Length + " chars");
+            var said = DimensionUse.Conventional(new SaysItsDimensions());
+            t.Check("dimensions: a mod's system says its numbers with a public int[] DimensionsInUse (or a list), without knowing the doctor", said.SequenceEqual(new[] { 5, 0, 6 }) && DimensionUse.Conventional(new object()).Count == 0
+                && DimensionUse.Conventional(null).Count == 0 && DimensionUse.IsGames(0) && DimensionUse.IsGames(1) && DimensionUse.IsGames(2) && !DimensionUse.IsGames(3), string.Join(",", said));
+
+            // ---- how long making land takes, from a made-up run
+            LandWatch.Step Took(string kind, string pass, string type, string method, string mod, double ms, int calls, int errors = 0) => new LandWatch.Step
+            {
+                Kind = kind, Pass = pass, Type = type, Method = method, Mod = mod, Calls = calls, Errors = errors, Ticks = (long)(ms * calls * System.Diagnostics.Stopwatch.Frequency / 1000.0),
+            };
+            var measured = new LandWatch.Result
+            {
+                Spots = 1, SpotsDone = 1, Seconds = 4.2, At = new DateTime(2026, 12, 4, 10, 30, 0), WorldType = "standard",
+                Steps = new List<LandWatch.Step>
+                {
+                    Took("column", "Terrain", "GenTerra", "OnChunkColumnGen", null, 20, 81), Took("column", "TerrainFeatures", "GenStructures", "OnChunkColumnGen", null, 6, 49, 3),
+                    Took("column", "Vegetation", "GenVegetationAndPatches", "OnChunkColumnGen", null, 10, 25), Took("column", "Vegetation", "SlowThing", "Grow", "slowmod", 30, 25),
+                    Took("column", "PreDone", "Tidy", "Finish", "quickmod", 0.5, 1), Took("mapchunk", null, "GenMaps", "OnMapChunkGen", null, 1, 81),
+                    Took("region", null, "GenMaps", "OnMapRegionGen", null, 400, 2), Took("column", "Terrain", "Unused", "Never", "idlemod", 0, 0),
+                },
+            };
+            string Land(bool full, string onlyMod, LandWatch.Result r, bool running = false, string error = null)
+            {
+                var ev = new Evidence { Side = EnumAppSide.Server, Mods = doctor.Snapshot(), Log = LogScan.FromText("", doctor.Snapshot()) };
+                var x = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Topic = Checks.TopicWorld, Ev = ev, ListAll = true };
+                Checks.LandCards(x, full, onlyMod, r, running, error);
+                return x.R.PlainText(sapi.World);
+            }
+            t.Check("land: a piece of land costs every step's average added up; a mod's share, and whether it is slow enough to feel", Math.Abs(measured.PieceMs - 67.5) < 0.01 && Math.Abs(measured.ModMs("slowmod") - 30) < 0.01
+                && Math.Abs(measured.ModMs(null) - 37) < 0.01 && Math.Abs(measured.RegionMs - 400) < 0.01 && measured.Errors == 3 && measured.IsSlow("slowmod") && !measured.IsSlow("quickmod") && !measured.IsSlow(null)
+                && measured.Mods.Select(m => m.mod).SequenceEqual(new[] { "slowmod", "quickmod" }), measured.PieceMs + " ms, slowmod " + measured.ModMs("slowmod") + ", the game " + measured.ModMs(null));
+            string landPage = Land(true, null, measured);
+            File.WriteAllText(Path.Combine(folder, "land-cards.txt"), landPage);
+            t.Check("land cards: a mod that makes new land slow is a warning, with its steps", landPage.Contains(DoctorReport.WarnMark + " slowmod makes new land slow: its code takes 30 ms of the 67.5 ms a piece of land takes (44%)")
+                && landPage.Contains("30.00 ms  SlowThing.Grow (plants and creatures)") && landPage.Contains("players wait at the edge of the land they have seen"), First(landPage, "makes new land slow") + " / " + First(landPage, "SlowThing"));
+            t.Check("land cards: what a piece of land takes, by mod and by step, with what a new region adds and the errors thrown", landPage.Contains(DoctorReport.InfoMark + " Making a piece of new land takes 67.5 ms here: 37 ms in the game's own steps, 30.5 ms in mods'")
+                && landPage.Contains("By mod:") && landPage.Contains("30.00 ms  44%  slowmod") && landPage.Contains("0.50 ms  1%  quickmod") && !landPage.Contains("idlemod") && landPage.Contains("The slowest steps:")
+                && landPage.Contains("20.00 ms  GenTerra.OnChunkColumnGen (the ground)") && landPage.Contains("6.00 ms  GenStructures.OnChunkColumnGen (structures and caves)  (3 error(s))")
+                && landPage.Contains("1.00 ms  GenMaps.OnMapChunkGen (the map)") && landPage.Contains("0.50 ms  Tidy.Finish (finishing)  quickmod") && !landPage.Contains("OnMapRegionGen")
+                && landPage.Contains("A new region (16 by 16 pieces of land) takes another 400 ms, once.") && landPage.Contains("3 time(s) a step threw an error while it was measured.")
+                && landPage.Contains("Measured at 10:30 on 1 piece(s) of test land and the land around them, in 4.2 s.") && landPage.Contains("fix doctor:landmeasure") && landPage.Contains("Measure making land again"),
+                First(landPage, "Making a piece") + " / " + First(landPage, "GenStructures") + " / " + First(landPage, "Measured at"));
+            string slowsPage = Land(false, "slowmod", measured), quicksPage = Land(false, "quickmod", measured), upLand = Land(false, null, measured);
+            t.Check("land cards: a mod's own page has its share, a warning only when it is slow; a mod with no step in it nothing", slowsPage.Contains(DoctorReport.WarnMark + " slowmod makes new land slow")
+                && quicksPage.Contains(DoctorReport.InfoMark + " Its code takes 0.50 ms of the 67.5 ms it takes to make a piece of new land (1%).") && quicksPage.Contains("Tidy.Finish") && !quicksPage.Contains("slowmod")
+                && Land(false, "idlemod", measured).Trim().Length == 0 && Land(false, "nosuchmod", measured).Trim().Length == 0, quicksPage.Replace("\n", " / "));
+            t.Check("land cards: the check-up has the result once it has been measured, without the button", upLand.Contains("slowmod makes new land slow") && upLand.Contains("Making a piece of new land takes 67.5 ms")
+                && !upLand.Contains("doctor:landmeasure"), First(upLand, "doctor:landmeasure"));
+            string notYet = Land(true, null, null, false, "the world hasn't started yet");
+            t.Check("land cards: before a run the world's page offers one, and the check-up says nothing", notYet.Contains("hasn't been measured this session") && notYet.Contains("fix doctor:landmeasure") && notYet.Contains("Measure making land")
+                && notYet.Contains("the world hasn't started yet") && notYet.Contains("nothing is saved and nothing in the world changes") && Land(false, null, null).Trim().Length == 0 && Land(false, "slowmod", null).Trim().Length == 0, notYet.Replace("\n", " / "));
+            t.Check("land cards: while a run is going the page says so", Land(true, null, measured, true).Contains("Measuring how long making new land takes") && Land(false, null, measured, true).Trim().Length == 0);
+            var gameOnly = new LandWatch.Result { Spots = 1, SpotsDone = 0, TimedOut = true, At = DateTime.Now, Steps = new List<LandWatch.Step> { Took("column", "Terrain", "GenTerra", "OnChunkColumnGen", null, 31, 9) } };
+            string gamePage = Land(true, null, gameOnly);
+            t.Check("land cards: with no mod in it, it is all the game's; a run the game didn't finish says how far it got", gamePage.Contains(DoctorReport.OkMark + " Making a piece of new land takes 31 ms here, all of it in the game's own steps")
+                && !gamePage.Contains("By mod:") && gamePage.Contains("The game made 0 of the 1 pieces of test land asked for"), gamePage.Replace("\n", " / "));
+            string nothingRan = Land(true, null, new LandWatch.Result { Spots = 1, TimedOut = true, At = DateTime.Now, Steps = new List<LandWatch.Step> { Took("column", "Terrain", "GenTerra", "OnChunkColumnGen", null, 0, 0) } });
+            t.Check("land cards: a run in which nothing ran says so", nothingRan.Contains("couldn't be measured") && nothingRan.Contains("fix doctor:landmeasure"), nothingRan.Replace("\n", " / "));
+            LandWatch.Step named = LandWatch.Describe((ChunkColumnGenerationDelegate)TestLandStep, "column", "Vegetation", doctor.Snapshot());
+            ChunkColumnGenerationDelegate unnamed = request => { if (request == null) testLandCalls += 0; };
+            LandWatch.Step lambda = LandWatch.Describe(unnamed, "column", "Terrain", doctor.Snapshot());
+            t.Check("land: a step is named by its class and method and traced to its mod, a nameless one by where it was written", named.Type == "SelfTest" && named.Method == "TestLandStep" && named.Mod == DoctorApi.ModId
+                && named.Name == "SelfTest.TestLandStep" && lambda.Type == "SelfTest" && lambda.Method == "WorldGenAndDimensions" && lambda.Mod == DoctorApi.ModId
+                && LandWatch.Describe((ChunkColumnGenerationDelegate)TestLandStep, "column", "Vegetation", null).Mod == null, named.Name + " [" + named.Mod + "] / " + lambda.Name + " [" + lambda.Mod + "]");
+
+            // ---- the real server: what the game itself holds, and a dimension made here
+            Checks.WorldGenState real = Checks.WorldGenState.Of(sapi);
+            string worldType = sapi.WorldManager.SaveGame?.WorldType ?? "?";
+            if (string.Equals(worldType, "standard", StringComparison.OrdinalIgnoreCase))
+                t.Check("worldgen real: the game is asked whether it read the mods' structures, and it did", real.StructuresUnread == false, "StructuresUnread " + (real.StructuresUnread?.ToString() ?? "can't tell"));
+            else t.Skip("worldgen real: whether the game read the mods' structures", "this world is '" + worldType + "'");
+            t.Check("worldgen real: the game is asked for the story locations it couldn't place", real.StoryAsked, real.MissingStory.Count + " missing: " + string.Join(",", real.MissingStory) + " (world type " + worldType + ")");
+            WorldGenScan realScan = Checks.WorldGenFiles(sapi, -1);
+            t.Check("worldgen real: the game's own files are read: its groups of structures and its story locations", realScan.Error == null && realScan.GroupDomains.Values.Count(v => v.Contains("game")) >= 10 && realScan.StoryCodes.Count >= 1
+                && realScan.SchematicsDone, realScan.Error ?? realScan.GroupDomains.Count + " group names, " + realScan.StoryCodes.Count + " story locations (" + string.Join(",", realScan.StoryCodes.Take(8)) + "), "
+                + realScan.Groups + " groups and " + realScan.SchematicsTotal + " structure files from mods, " + realScan.BrokenFiles.Count + " broken files, " + realScan.GroupFaults.Count + " group faults");
+            Evidence evNow = doctor.EvidenceNow(true);
+            t.Check("worldgen real: the land-making log is looked for", evNow.WorldGenLog != null, evNow.WorldGenLog == null ? "not read" : (evNow.WorldGenLog.Found ? "found, " + evNow.WorldGenLog.Total + " error(s)" : "no such file yet"));
+            string world = doctor.BuildPage(evNow, null, "en", Checks.TopicWorld, "").PlainText(sapi.World);
+            File.WriteAllText(Path.Combine(folder, "page-world-newland.txt"), world);
+            string newLand = Under(world, "Making new land");
+            t.Check("worldgen real: the world's page has a part about making new land, and none of the game's own maps is called dead", newLand.Trim().Length > 0 && !world.Contains("can never find anything")
+                && !world.Contains("failed to start") && !world.Contains("The game has no structures to place"), newLand.Replace("\n", " / "));
+
+            // A structure the game placed is on the list of the map region it is in: one is put there for the test.
+            {
+                BlockPos at = sapi.World.DefaultSpawnPosition.AsBlockPos;
+                at.Y = Math.Max(2, sapi.World.BlockAccessor.GetTerrainMapheightAt(at));
+                int regionSize = sapi.WorldManager.RegionSize;
+                IMapRegion region = sapi.World.BlockAccessor.GetMapRegion(at.X / regionSize, at.Z / regionSize);
+                if (region == null) t.Skip("structures real: the structure a block is part of", "the map region at the world's start isn't loaded");
+                else
+                {
+                    var placed = new GeneratedStructure { Code = "doctorexample:testhut.json/doctor-test-group", Group = "surface", Location = new Cuboidi(at.X - 3, at.Y - 3, at.Z - 3, at.X + 3, at.Y + 3, at.Z + 3) };
+                    region.AddGeneratedStructures(new[] { placed });
+                    try
+                    {
+                        List<Checks.PlacedStructure> here = Checks.StructuresAt(sapi, at), away = Checks.StructuresAt(sapi, at.AddCopy(40, 0, 40));
+                        Checks.PlacedStructure hut = here.FirstOrDefault(s => s.File == "doctorexample:testhut.json");
+                        bool withExample = doctor.Snapshot().Has("doctorexample");
+                        t.Check("structures real: the structure a place is inside is found from what the game recorded, with its file, group and mod", hut != null && hut.Group == "doctor-test-group" && hut.Kind == "surface"
+                            && hut.Mod == "doctorexample" && !hut.Story && !away.Any(s => s.File == "doctorexample:testhut.json"), here.Count + " here: " + string.Join(" | ", here.Select(s => s.File + "/" + s.Group + " [" + s.Mod + "]")));
+                        var shipped = new Dictionary<string, string> { ["doctorexample:worldgen/schematics/deep/down/testhut.json"] = "someothermod", ["game:worldgen/schematics/testhut.json"] = "wrongmod" };
+                        t.Check("structures real: a structure a mod ships under another's name is that mod's", Checks.StructuresAt(sapi, at, shipped).Any(s => s.File == "doctorexample:testhut.json" && s.Mod == "someothermod"));
+                        var bx = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Topic = Checks.TopicBlock, Ev = evNow, LookedAt = at };
+                        Checks.StructureHere(bx, at);
+                        string blockCard = bx.R.PlainText(sapi.World);
+                        t.Check("structures real: a block's page says which structure it is part of and whose", blockCard.Contains("It is part of a structure the game placed: doctorexample:testhut.json, of the group 'doctor-test-group', from "
+                            + (withExample ? doctor.Snapshot().Get("doctorexample").Name : "doctorexample")), blockCard.Replace("\n", " / "));
+                        var pageX = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Topic = Checks.TopicBlock, Ev = evNow, LookedAt = at };
+                        Pages.Build(pageX);
+                        string blockPage = pageX.R.PlainText(sapi.World);
+                        File.WriteAllText(Path.Combine(folder, "page-block-in-structure.txt"), blockPage);
+                        t.Check("structures real: the page of the block looked at has it", blockPage.Contains("It is part of a structure the game placed") || blockPage.Contains("Look at a block"), First(blockPage, "structure") + " / " + First(blockPage, DoctorReport.InfoMark));
+                    }
+                    finally { region.GeneratedStructures.Remove(placed); }
+                    t.Check("structures real: with the test's structure taken away again there is none there", !Checks.StructuresAt(sapi, at).Any(s => s.File == "doctorexample:testhut.json"));
+                }
+            }
+
+            IDoctorApi api = DoctorApi.Get(sapi);
+            const string me = "doctorselftest";
+            const int dim = 9;
+            Dictionary<int, DimensionUse.Loaded> before = DimensionUse.InUse(sapi, true);
+            t.Check("dimensions real: the world itself has land loaded, and dimension " + dim + " none yet", before.TryGetValue(0, out DimensionUse.Loaded home) && home.Chunks > 0 && !before.ContainsKey(dim),
+                string.Join(", ", before.OrderBy(kv => kv.Key).Select(kv => kv.Key + ": " + kv.Value.Chunks + " chunks, " + kv.Value.Entities + " creatures")));
+            int cx = sapi.World.DefaultSpawnPosition.AsBlockPos.X / 32, cz = sapi.World.DefaultSpawnPosition.AsBlockPos.Z / 32;
+            sapi.WorldManager.CreateChunkColumnForDimension(cx, cz, dim);
+            Dictionary<int, DimensionUse.Loaded> withIt = DimensionUse.InUse(sapi, true);
+            t.Check("dimensions real: land made in dimension " + dim + " is counted there", withIt.TryGetValue(dim, out DimensionUse.Loaded made9) && made9.Chunks > 0 && withIt.Keys.All(k => k == 0 || k == dim || before.ContainsKey(k)),
+                string.Join(", ", withIt.OrderBy(kv => kv.Key).Select(kv => kv.Key + ": " + kv.Value.Chunks + " chunks")));
+            string WorldPage() { return doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicWorld, "").PlainText(sapi.World); }
+            string nobody = WorldPage();
+            t.Check("dimensions real: the world's page says a dimension is in use that no mod has said is theirs", nobody.Contains("Dimension " + dim + " is in use (") && nobody.Contains("no mod has said it is theirs"), First(nobody, "Dimension " + dim));
+            api.ClaimDimension(me, dim, "test land");
+            api.ClaimDimension(me, dim, "test land");
+            api.ClaimDimension(me, 0, "the world itself is nobody's");
+            string mine = WorldPage();
+            t.Check("dimensions real: a mod says through the API that the number is its own, and the page names it", api.DimensionOwner(dim) == me && api.DimensionOwner(2) == "game" && api.DimensionOwner(dim + 1) == null
+                && doctor.DimensionClaims().Count(c => c.ModId == me) == 1 && mine.Contains("no number used twice") && mine.Contains(dim + " " + me) && mine.Contains(dim + ": " + me + " (test land)") && !mine.Contains("no mod has said it is theirs"),
+                First(mine, "no number used twice") + " / " + First(mine, dim + ": "));
+            api.ClaimDimension("doctorselftest2", dim, "more test land");
+            string both = WorldPage();
+            string up = doctor.CheckUp(doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Pages.Overview, ""), doctor.EvidenceNow(false), null, "en").PlainText(sapi.World);
+            t.Check("dimensions real: a second mod under the same number is a problem on the world's page and on the check-up", both.Contains(DoctorReport.ProblemMark + " " + me + " and doctorselftest2 keep their dimensions under the same number, " + dim)
+                && both.Contains("doctorselftest2: more test land") && both.Contains("Loaded there now: ") && up.Contains("keep their dimensions under the same number, " + dim), First(both, "same number") + " / check-up: " + First(up, "same number"));
+            api.Unregister(me);
+            api.Unregister("doctorselftest2");
+            t.Check("dimensions real: unregistering a mod takes its dimensions away", api.DimensionOwner(dim) == null && !doctor.DimensionClaims().Any(c => c.ModId.StartsWith(me)), string.Join(", ", doctor.DimensionClaims().Select(c => c.Dimension + " " + c.ModId)));
+            t.Check("api: the page for mod authors says how to tell the doctor a dimension", doctor.BuildPage(evNow, null, "en", Pages.Api, "").PlainText(sapi.World).Contains("ClaimDimension"));
         }
 
         /// <summary>The first line of a page that has a word in it, for a failed check's detail.</summary>

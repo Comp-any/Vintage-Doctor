@@ -1,0 +1,25 @@
+{
+  "GameVersion": "1.22.7",
+  "SizeX": 2,
+  "SizeY": 1,
+  "SizeZ": 1,
+  "BlockCodes": {
+    "1": "game:cobblestone-granite",
+    "2": "doctorsick:ghostroof"
+  },
+  "ItemCodes": {},
+  "Indices": [
+    0,
+    1
+  ],
+  "BlockIds": [
+    1,
+    2
+  ],
+  "DecorIndices": [],
+  "DecorIds": [],
+  "BlockEntities": {},
+  "Entities": [],
+  "ReplaceMode": 0,
+  "EntranceRotation": -1
+}

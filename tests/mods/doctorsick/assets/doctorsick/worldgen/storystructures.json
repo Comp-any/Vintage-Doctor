@@ -1,0 +1,25 @@
+{
+  "rocktypeRemapGroups": {},
+  "schematicYOffsets": {},
+  "structures": [
+    {
+      "code": "doctorsick-lost",
+      "group": "storystructure",
+      "name": "The lost place",
+      "schematics": [
+        "doctorsick:sickstory"
+      ],
+      "placement": "surface",
+      "dependsOnStructure": "doctorsick-nowhere",
+      "minSpawnDistX": 300,
+      "maxSpawnDistX": 400,
+      "minSpawnDistZ": 300,
+      "maxSpawnDistZ": 400,
+      "landformRadius": 0,
+      "generationRadius": 0,
+      "skipGenerationCategories": {
+        "structures": 0
+      }
+    }
+  ]
+}

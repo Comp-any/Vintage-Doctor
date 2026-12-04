@@ -1,0 +1,13 @@
+{
+  "code": "sickmap",
+  "class": "ItemLocatorMap",
+  "maxstacksize": 1,
+  "attributes": {
+    "locatorProps": {
+      "schematiccode": "doctorsick-nowhere",
+      "waypointtext": "doctorsick:location-nowhere",
+      "waypointicon": "x",
+      "waypointcolor": [ 1, 0.25, 0.2, 1 ]
+    }
+  }
+}

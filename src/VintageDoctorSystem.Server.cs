@@ -18,7 +18,7 @@ namespace VintageDoctor
         /// <summary>What the check-up found right after start-up, for the log line and the note to admins.</summary>
         public int StartupProblems { get; private set; } = -1;
         public int StartupWarnings { get; private set; }
-        string profileAsker, netAsker;
+        string profileAsker, netAsker, landAsker;
 
         public override void StartServerSide(ICoreServerAPI api)
         {
@@ -33,6 +33,7 @@ namespace VintageDoctor
             api.Event.RegisterGameTickListener(_ => Net.Sample(), 1000);
             Profile.OnFinished = _ => OnProfileFinished();
             Net.OnFinished = _ => OnNetFinished();
+            Land = new LandWatch { OnFinished = OnLandFinished };
             RegisterCommand(api);
             api.Event.PlayerDisconnect += p => { lock (gate) clientsWithDoctor.Remove(p.PlayerUID); };
             api.Event.PlayerNowPlaying += OnPlayerNowPlaying;
@@ -159,6 +160,7 @@ namespace VintageDoctor
                     {
                         if (p.FixId == "doctor:profile") profileAsker = player.PlayerUID;
                         if (p.FixId == "doctor:netmeasure") netAsker = player.PlayerUID;
+                        if (p.FixId == "doctor:landmeasure") landAsker = player.PlayerUID;
                         // What was read may no longer be true after a fix.
                         RunFixThen(p.FixId, p.FixArg, player, lang, ev, facts, outcome => WithEvidence(true, fresh => Answer(fresh, outcome)), Working);
                     });
@@ -174,6 +176,7 @@ namespace VintageDoctor
 
         void OnProfileFinished() => OpenWhenDone(ref profileAsker, Checks.TopicPerf);
         void OnNetFinished() => OpenWhenDone(ref netAsker, Checks.TopicNetwork);
+        void OnLandFinished() => OpenWhenDone(ref landAsker, Checks.TopicWorld);
 
         /// <summary>A measured run is done: the page it belongs to opens again on the game of whoever started it.</summary>
         void OpenWhenDone(ref string asker, string topic)

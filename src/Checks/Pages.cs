@@ -176,6 +176,7 @@ namespace VintageDoctor
             { "targets-optional-why", 'm' }, { "notadded-why", 'm' }, { "guest-timeout", 'm' },
             { "gui-scanning-long", '-' }, { "questions-console", '-' }, { "btn-crash", '-' }, { "btn-crash-all", '-' }, { "btn-open-logs", '-' },
             { "api-help", '-' }, { "api-counts", '-' }, { "guest-fix-working", '-' },
+            { "wg-chunk-errors-where", '-' },
             { "tags-mod", 'm' }, { "tags-mod-maybe", 'm' }, { "tags-nomod", 'm' }, { "tags-ok", 'm' }, { "tags-why", '-' }, { "tags-advice-nomod", '-' }, { "tags-lang-why", '-' },
         };
         // log-texts-end
@@ -738,6 +739,14 @@ namespace VintageDoctor
                 foreach (string e in known.LoadErrors.Take(30)) x.Detail(e);
             }
             if (known.Conflicts.Count > 0) x.Info(x.T("api-conflicts", known.Conflicts.Count));
+            // The dimensions mods have said are theirs (the doctor can only tell two mods share one when both say so).
+            if (x.Api is Vintagestory.API.Server.ICoreServerAPI)
+            {
+                var claims = x.Doctor.DimensionClaims();
+                x.Info(x.T("api-dimensions", claims.Count));
+                foreach (DimensionClaim c in claims.OrderBy(c => c.Dimension)) x.Detail(c.Dimension + ": " + x.ModName(c.ModId) + (string.IsNullOrWhiteSpace(c.What) ? "" : " (" + c.What + ")"));
+                x.Explain(x.T("api-dimensions-how"));
+            }
             x.Line(x.T("api-docs"), DoctorLineStyle.Note);
             if (!x.Compact) x.Line(DoctorReport.Url("https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/api.md", x.T("btn-api-docs")));
         }

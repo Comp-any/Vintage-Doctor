@@ -1,0 +1,16 @@
+{
+  "GameVersion": "1.22.7",
+  "SizeX": 1,
+  "SizeY": 1,
+  "SizeZ": 1,
+  "BlockCodes": { "1": "game:cobblestone-granite" },
+  "ItemCodes": {},
+  "Indices": [ 0 ],
+  "BlockIds": [ 1 ],
+  "DecorIndices": [],
+  "DecorIds": [],
+  "BlockEntities": {},
+  "Entities": [],
+  "ReplaceMode": 0,
+  "EntranceRotation": -1
+}

@@ -240,11 +240,33 @@ Don't list `vintagedoctor` under `dependencies` in your modinfo.json unless you 
 | `Unregister(modId)` | Takes everything of your mod away again. |
 | `RegisterClientFacts(modId, collect)` | (API 2, on the player's side) Something your server-side checks need to know about this player's game. `collect(topic, argument)` returns bytes (64 KB at most); they travel with each request and your check reads them with `ctx.ClientFacts(modId)`. |
 | `OpenPage(topic, argument, player)` | (API 2) Opens the doctor's window at a page. On the server it asks that player's game; false when their game doesn't have the doctor. |
-| `DoctorVersion`, `ApiVersion` | `ApiVersion` is 3 since Vintage Doctor 1.4.0 (2 since 1.2.0, 1 before). It only goes up when something is added; nothing is removed. |
+| `ClaimDimension(modId, dimension, what)` | (API 4, on the server) Says a dimension's number is your mod's, with a few words on what is kept there. See "A dimension of your own" below. |
+| `DimensionOwner(dimension)` | (API 4, on the server) The mod that has said a dimension is its own: `"game"` for 0, 1 and 2, null when nobody has. Ask before you pick a number. |
+| `DoctorVersion`, `ApiVersion` | `ApiVersion` is 4 since Vintage Doctor 1.10.0 (3 since 1.4.0, 2 since 1.2.0, 1 before). It only goes up when something is added; nothing is removed. |
 
-Everything marked "API 2" needs Vintage Doctor 1.2.0, and "API 3" needs 1.4.0. If your mod should also work with an
-older doctor, check `ApiVersion >= 2` (or `>= 3`) and keep the code that uses those members in a class of its own, as
-the example mod does (`WithDoctor2`, `WithDoctor3`).
+Everything marked "API 2" needs Vintage Doctor 1.2.0, "API 3" needs 1.4.0 and "API 4" needs 1.10.0. If your mod should
+also work with an older doctor, check `ApiVersion >= 2` (or `>= 3`, `>= 4`) and keep the code that uses those members
+in a class of its own, as the example mod does (`WithDoctor2`, `WithDoctor3`).
+
+### A dimension of your own
+
+A dimension is a separate space of the world kept under a number. The game keeps no list of who uses which number:
+a mod picks one, and two mods that pick the same one read and write the same space. The game's own are 0 (the world),
+1 (the small moving spaces of the WorldEdit preview and of vehicles) and 2 (the other time of the Devastation).
+
+The doctor can only tell that two mods share a number when both say which they use. Either way of saying it will do:
+
+- **Without knowing the doctor:** a public property or field `int[] DimensionsInUse` (or a list of ints) on one of
+  your `ModSystem`s. The doctor reads it each time it looks, so it may change when your config does.
+
+      public int[] DimensionsInUse => new[] { config.PoolDimension };
+
+- **Through the API:** `api.ClaimDimension("mymod", 7, "the pools")` once the number is known (on the server). Calling
+  it again for the same mod and number changes the words; `Unregister` takes the claims away.
+
+A clash is a problem on the check-up, under both mods, with what each keeps there. So is a mod on one of the game's
+own numbers. Land or players in a dimension nobody has claimed is listed as something to know. `DimensionOwner(n)`
+lets you pick a free number at start-up instead of a fixed one.
 
 **`DoctorCheck`** has, since API 2, `Pages`: the pages the check runs on. (`Deep` is still there so older mods load, but
 does nothing since 1.3.0: there is no second round of checks any more.) Left empty it runs on the

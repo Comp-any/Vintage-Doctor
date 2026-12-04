@@ -33,7 +33,8 @@ namespace VintageDoctor.API
         /// The API's version. Raised only when something is added; nothing is ever removed from version 1.
         /// Version 2 (Vintage Doctor 1.2.0) added <see cref="RegisterClientFacts"/>, <see cref="OpenPage"/>,
         /// <see cref="DoctorCheck.Pages"/>, <see cref="DoctorTopic.OwnHeadings"/> and, on <see cref="IDoctorContext"/>,
-        /// LookedAt, Subject, ClientFacts, Write, LinkText and FixText. Check it before using any of those.
+        /// LookedAt, Subject, ClientFacts, Write, LinkText and FixText. Version 3 (1.4.0) added LogButton. Version 4
+        /// (1.10.0) added <see cref="ClaimDimension"/> and <see cref="DimensionOwner"/>. Check it before using any of those.
         /// </summary>
         int ApiVersion { get; }
 
@@ -73,6 +74,23 @@ namespace VintageDoctor.API
         /// can't be done (the player's game doesn't have Vintage Doctor), so you can fall back to something of your own.
         /// </summary>
         bool OpenPage(string topic, string argument = "", IPlayer player = null);
+
+        /// <summary>
+        /// (API 4, on the server) Says that your mod keeps a dimension of its own under this number (a separate space
+        /// of the world: the number you give BlockPos and EntityPos). The game keeps no list of who uses which, and two
+        /// mods with the same number write over each other's land; the doctor warns when two mods claim one number or
+        /// a mod claims one of the game's own (1 and 2). Call it once the number is known, and again if it changes
+        /// (after <see cref="Unregister"/>). <paramref name="what"/> says what is kept there in a few words ("the pools").
+        /// <para>Without a reference to this DLL: a public <c>int[] DimensionsInUse</c> property on your ModSystem does the same.</para>
+        /// </summary>
+        void ClaimDimension(string modId, int dimension, string what = null);
+
+        /// <summary>
+        /// (API 4, on the server) Who uses a dimension's number: a mod's id, "game" for the game's own (0, 1 and 2), or
+        /// null when no mod has said it is theirs. For picking a free number in a new world: ask once the other mods
+        /// have started (from the run phase WorldReady on), and say yours with <see cref="ClaimDimension"/>.
+        /// </summary>
+        string DimensionOwner(int dimension);
     }
 
     /// <summary>One check: a piece of code that looks at something and says what it found.</summary>

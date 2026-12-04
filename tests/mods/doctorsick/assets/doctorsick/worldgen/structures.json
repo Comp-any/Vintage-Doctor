@@ -1,0 +1,64 @@
+{
+  "chanceMultiplier": 1,
+  "rocktypeRemapGroups": {},
+  "schematicYOffsets": {
+    "surface/standalone/witch-hut1": -3,
+    "surface/standalone/monument-s1": 4
+  },
+  "structures": [
+    {
+      "code": "doctorsick-nofile",
+      "chance": 0,
+      "schematics": [
+        "sickmissing"
+      ]
+    },
+    {
+      "code": "doctorsick-nomatch",
+      "chance": 0,
+      "schematics": [
+        "sicknothing/*"
+      ]
+    },
+    {
+      "code": "doctorsick-nolayer",
+      "chance": 0,
+      "schematics": [
+        "sickhut"
+      ],
+      "replacewithblocklayers": [
+        "soil-low-normal"
+      ]
+    },
+    {
+      "code": "doctorsick-noremap",
+      "chance": 0,
+      "schematics": [
+        "sickhut"
+      ],
+      "rockTypeRemapGroup": "sicknogroup"
+    },
+    {
+      "code": "doctorsick-fine",
+      "chance": 0,
+      "schematics": [
+        "sickhut",
+        "surface/standalone/witch-hut1"
+      ]
+    },
+    {
+      "code": "raresurfaceruins",
+      "chance": 0,
+      "schematics": [
+        "sickhut"
+      ]
+    },
+    {
+      "code": "doctorsick-undername",
+      "chance": 0,
+      "schematics": [
+        "game:surface/sickgamehut"
+      ]
+    }
+  ]
+}

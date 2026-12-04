@@ -52,6 +52,21 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   `VtmlParser.Tokenize` and gives its error messages word for word, so an error in the log is matched to the lang
   entry that makes exactly it. The log reader sets those errors aside (`LogScan.TagErrors`). The sick server has the
   real thing: `tests/mods/DoctorCrashy` runs the game's parser on two texts that are also in doctorsick's lang file.
+- **New land and dimensions** (1.10.0, `src/Core/WorldGenScan.cs`, `DimensionUse.cs`, `LandWatch.cs`, `src/Checks/ChecksWorldGen.cs`).
+  `WorldGenScan` reads every mod's `worldgen/` files the way the game does (GenStructures.LoadStructures, GenStoryStructures.InitWorldGen,
+  WorldGenStructure.Init: public source, `anegostudios/vsessentialsmod` and `vssurvivalmod` at the game version's commit) and says what
+  the game will trip over; `LogScan` reads the game's own lines about it ("Error during Init worldgen for X", "The following exception
+  occurred while initialising structure for worldgen: X"), `WorldGenErrors` the per-chunk errors in `server-worldgen.log`. The sick
+  server has one of each (`tests/mods/doctorsick/assets/doctorsick/worldgen/`, and a structure under the game's name in `assets/game`);
+  `SelfTest.SickServer` checks that **the game gave up on exactly the groups the file reading names**, so a game version that reads these
+  files differently fails there. A file is told to the mod that ships it (`WorldGenSource.Owner`, from the zips' `ForeignAssets`), not
+  to the name it goes by. A story location that can't be set up stops them all (no try/catch in the game), a group only itself.
+- **Timing land** (`LandWatch`): only for a measured run, timers are swapped into the game's public lists of world generation steps
+  (`GetRegisteredWorldGenHandlers`; the game walks them by number) and swapped back. Never leave them in: mods find the game's steps
+  in those lists by their class, and an error's trace would have the doctor in it. `InitWorldGenerator` steps are never wrapped (the
+  game names the failing class from the step's own target). The test land is made with `PeekChunkColumn` (not saved, not sent).
+- **Dimensions**: mods say theirs with `int[] DimensionsInUse` on a ModSystem or `IDoctorApi.ClaimDimension` (API 4); what is loaded
+  per dimension comes from `AllLoadedChunks` (a chunk's number divided down to its y, then by 1024), remembered for 20 s.
 - **Window:** `VintageDoctorSystem.Landing` sends another mod's open-request with no argument to the check-up;
   `GuiDialogDoctor.FoldedAtFirst` decides which sections start folded.
 - **Nothing client-side has been seen by a session** (the window, the hotkey, the frame-rate and settings checks):

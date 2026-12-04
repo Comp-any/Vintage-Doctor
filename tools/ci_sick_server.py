@@ -34,7 +34,8 @@ os.remove(inner)
 with open(os.path.join(mods, "doctor-sick-corrupt.zip"), "wb") as f: f.write(b"this is not a zip file at all, only text pretending to be one " * 4)
 with open(os.path.join(mods, "doctor-sick-packed.rar"), "wb") as f: f.write(b"Rar!\x1a\x07\x00 not really")
 write_zip("doctordup_1.0.0.zip", [("modinfo.json", info("doctordup", "1.0.0"))])
-write_zip("doctordup_1.1.0.zip", [("modinfo.json", info("doctordup", "1.1.0"))])
+# (The newer copy, the one the game loads, has an item: the sick mod's structure is built with it without saying it needs this mod.)
+write_zip("doctordup_1.1.0.zip", [("modinfo.json", info("doctordup", "1.1.0")), ("assets/doctordup/itemtypes/token.json", '{ "code": "token" }')])
 
 
 # A .dll in a subfolder: the game refuses the whole mod.
