@@ -1,0 +1,26 @@
+== Sounds ==
+A mod's blocks, items and creatures name the sounds they make, and the mod brings the sound files. The doctor went through 156 sound name(s) in use and 5 sound file(s) the mods bring: whether every name leads to a file, and whether every file is one the game can play.
+The game's own sound files aren't on this server (a server plays nothing), so names of the game's sounds were left alone here. Asked from a game that has Vintage Doctor, this page looks at those too.
+⚠ doctorsicksound names 5 sound(s) that aren't there
+  doctorsicksound:sounds/block/planks: named by block doctorsicksound:drum (place)
+  doctorsicksound:sounds/drum/nosuchhit: named by block doctorsicksound:drum (break)
+  doctorsicksound:sounds/drum/nosuchswing: named by item doctorsicksound:drumstick (attack)
+  doctorsicksound:sounds/drum/roll*: named by block doctorsicksound:drum (walk)
+    No sound file begins with that.
+  doctorsicksound:sounds/drum/thump: named by block doctorsicksound:drum (hit)
+    There is a file of that name ending in .wav. The game only looks for .ogg.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  doctorsicksound's page (/doctor mod doctorsicksound)
+⚠ doctorsicksound has 3 sound file(s) the game can't play
+  doctorsicksound:sounds/drum/thump.wav: the game only looks for sound files ending in .ogg
+  doctorsicksound:sounds/drum/hum.ogg: Opus sound in an Ogg file
+  doctorsicksound:sounds/drum/song.ogg: MP3 sound under a name ending in .ogg
+  The game plays one kind of sound file: Ogg Vorbis, with a name ending in .ogg. Given another kind it says nothing at all: the sound is simply never heard.
+  → The mod's author can save these again as Ogg Vorbis. Most sound editors can; Ogg Opus is a different thing with the same ending.
+  doctorsicksound's page (/doctor mod doctorsicksound)
+• doctorsicksound uses 1 stereo sound(s) for things that have a place in the world
+  doctorsicksound:sounds/drum/wide.ogg: named by block doctorsicksound:drum (inside)
+  A stereo sound can't come from a place: it doesn't get quieter with distance and is heard the same from everywhere in range. The game makes a note of it every time one plays.
+  → The mod's author can save them again as mono.
+  doctorsicksound's page (/doctor mod doctorsicksound)
