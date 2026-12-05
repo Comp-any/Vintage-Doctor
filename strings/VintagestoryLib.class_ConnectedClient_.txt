@@ -1,0 +1,38 @@
+Vintagestory.Server/ConnectedClient.cs-3-using System.Linq;
+Vintagestory.Server/ConnectedClient.cs-4-using System.Threading.Tasks;
+Vintagestory.Server/ConnectedClient.cs-5-using Vintagestory.API.Common;
+Vintagestory.Server/ConnectedClient.cs-6-using Vintagestory.API.Common.Entities;
+Vintagestory.Server/ConnectedClient.cs-7-using Vintagestory.API.Config;
+Vintagestory.Server/ConnectedClient.cs-8-using Vintagestory.API.MathTools;
+Vintagestory.Server/ConnectedClient.cs-9-using Vintagestory.API.Server;
+Vintagestory.Server/ConnectedClient.cs-10-using Vintagestory.API.Util;
+Vintagestory.Server/ConnectedClient.cs-11-using Vintagestory.Common;
+Vintagestory.Server/ConnectedClient.cs-12-
+Vintagestory.Server/ConnectedClient.cs-13-namespace Vintagestory.Server;
+Vintagestory.Server/ConnectedClient.cs-14-
+Vintagestory.Server/ConnectedClient.cs:15:public class ConnectedClient
+Vintagestory.Server/ConnectedClient.cs-16-{
+Vintagestory.Server/ConnectedClient.cs-17-	public int AuditFlySuspicion;
+Vintagestory.Server/ConnectedClient.cs-18-
+Vintagestory.Server/ConnectedClient.cs-19-	public long AuditFlySuspicionPrintedTotalMs = -99999L;
+Vintagestory.Server/ConnectedClient.cs-20-
+Vintagestory.Server/ConnectedClient.cs-21-	public long LastAuditFlySuspicionTotalMs;
+Vintagestory.Server/ConnectedClient.cs-22-
+Vintagestory.Server/ConnectedClient.cs-23-	public long LastActivityTotalMs;
+Vintagestory.Server/ConnectedClient.cs-24-
+Vintagestory.Server/ConnectedClient.cs-25-	public int TotalFlySuspicions;
+Vintagestory.Server/ConnectedClient.cs-26-
+Vintagestory.Server/ConnectedClient.cs-27-	public int TotalTeleSupicions;
+Vintagestory.Server/ConnectedClient.cs-28-
+Vintagestory.Server/ConnectedClient.cs-29-	public string LoginToken;
+Vintagestory.Server/ConnectedClient.cs-30-
+Vintagestory.Server/ConnectedClient.cs-31-	private ServerWorldPlayerData worlddata;
+Vintagestory.Server/ConnectedClient.cs-32-
+Vintagestory.Server/ConnectedClient.cs-33-	public EntityControls previousControls = new EntityControls();
+Vintagestory.Server/ConnectedClient.cs-34-
+Vintagestory.Server/ConnectedClient.cs-35-	public ServerPlayer Player;
+Vintagestory.Server/ConnectedClient.cs-36-
+Vintagestory.Server/ConnectedClient.cs-37-	public string SentPlayerUid;
+Vintagestory.Server/ConnectedClient.cs-38-
+Vintagestory.Server/ConnectedClient.cs-39-	public bool IsNewEntityPlayer;
+Vintagestory.Server/ConnectedClient.cs-40-
