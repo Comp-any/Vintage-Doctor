@@ -1,0 +1,38 @@
+Vintagestory.Server/ServerMain.cs-4360-			if (!udpPacketBenchmark.TryAdd(packet.Id, 1))
+Vintagestory.Server/ServerMain.cs-4361-			{
+Vintagestory.Server/ServerMain.cs-4362-				udpPacketBenchmark[packet.Id]++;
+Vintagestory.Server/ServerMain.cs-4363-				udpPacketBenchmarkBytes[packet.Id] += byteCount;
+Vintagestory.Server/ServerMain.cs-4364-			}
+Vintagestory.Server/ServerMain.cs-4365-			else
+Vintagestory.Server/ServerMain.cs-4366-			{
+Vintagestory.Server/ServerMain.cs-4367-				udpPacketBenchmarkBytes[packet.Id] = byteCount;
+Vintagestory.Server/ServerMain.cs-4368-			}
+Vintagestory.Server/ServerMain.cs-4369-		}
+Vintagestory.Server/ServerMain.cs-4370-	}
+Vintagestory.Server/ServerMain.cs-4371-
+Vintagestory.Server/ServerMain.cs:4372:	public void SendPacket(IServerPlayer player, Packet_Server packet)
+Vintagestory.Server/ServerMain.cs-4373-	{
+Vintagestory.Server/ServerMain.cs-4374-		if (player != null && player.ConnectionState != EnumClientState.Offline)
+Vintagestory.Server/ServerMain.cs-4375-		{
+Vintagestory.Server/ServerMain.cs-4376-			SendPacket(player.ClientId, packet);
+Vintagestory.Server/ServerMain.cs-4377-		}
+Vintagestory.Server/ServerMain.cs-4378-	}
+Vintagestory.Server/ServerMain.cs-4379-
+Vintagestory.Server/ServerMain.cs-4380-	private void SendPacket(IServerPlayer player, byte[] packetBytes)
+Vintagestory.Server/ServerMain.cs-4381-	{
+Vintagestory.Server/ServerMain.cs-4382-		if (player != null && player.ConnectionState != EnumClientState.Offline)
+Vintagestory.Server/ServerMain.cs-4383-		{
+Vintagestory.Server/ServerMain.cs-4384-			SendPacket(player.ClientId, packetBytes);
+Vintagestory.Server/ServerMain.cs-4385-		}
+Vintagestory.Server/ServerMain.cs-4386-	}
+Vintagestory.Server/ServerMain.cs-4387-
+Vintagestory.Server/ServerMain.cs-4388-	private void SendPacket(int clientId, byte[] packetBytes)
+Vintagestory.Server/ServerMain.cs-4389-	{
+Vintagestory.Server/ServerMain.cs-4390-		bool compressed = false;
+Vintagestory.Server/ServerMain.cs-4391-		if (packetBytes.Length > 5120 && Config.CompressPackets && !Clients[clientId].IsSinglePlayerClient)
+Vintagestory.Server/ServerMain.cs-4392-		{
+Vintagestory.Server/ServerMain.cs-4393-			packetBytes = Compression.Compress(packetBytes);
+Vintagestory.Server/ServerMain.cs-4394-			compressed = true;
+Vintagestory.Server/ServerMain.cs-4395-		}
+Vintagestory.Server/ServerMain.cs-4396-		StatsCollection obj = StatsCollector[StatsCollectorIndex];
+Vintagestory.Server/ServerMain.cs-4397-		obj.statTotalPackets++;

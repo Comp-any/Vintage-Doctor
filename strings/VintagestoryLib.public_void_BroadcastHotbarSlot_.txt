@@ -1,0 +1,38 @@
+Vintagestory.Server/ServerMain.cs-725-
+Vintagestory.Server/ServerMain.cs-726-	private void HandleChatLine(Packet_Client packet, ConnectedClient client)
+Vintagestory.Server/ServerMain.cs-727-	{
+Vintagestory.Server/ServerMain.cs-728-		string message = packet.Chatline.Message.Trim();
+Vintagestory.Server/ServerMain.cs-729-		int num = packet.Chatline.Groupid;
+Vintagestory.Server/ServerMain.cs-730-		if (num < -1)
+Vintagestory.Server/ServerMain.cs-731-		{
+Vintagestory.Server/ServerMain.cs-732-			num = 0;
+Vintagestory.Server/ServerMain.cs-733-		}
+Vintagestory.Server/ServerMain.cs-734-		HandleChatMessage(client.Player, num, message);
+Vintagestory.Server/ServerMain.cs-735-	}
+Vintagestory.Server/ServerMain.cs-736-
+Vintagestory.Server/ServerMain.cs:737:	public void BroadcastHotbarSlot(IServerPlayer ofPlayer, bool skipSelf = true)
+Vintagestory.Server/ServerMain.cs-738-	{
+Vintagestory.Server/ServerMain.cs-739-		IServerPlayer[] skipPlayers = ((!skipSelf) ? Array.Empty<IServerPlayer>() : new IServerPlayer[1] { ofPlayer });
+Vintagestory.Server/ServerMain.cs-740-		if (ofPlayer.InventoryManager?.ActiveHotbarSlot == null)
+Vintagestory.Server/ServerMain.cs-741-		{
+Vintagestory.Server/ServerMain.cs-742-			if (ofPlayer.InventoryManager == null)
+Vintagestory.Server/ServerMain.cs-743-			{
+Vintagestory.Server/ServerMain.cs-744-				Logger.Error("BroadcastHotbarSlot: InventoryManager is null?! Ignoring.");
+Vintagestory.Server/ServerMain.cs-745-			}
+Vintagestory.Server/ServerMain.cs-746-			else
+Vintagestory.Server/ServerMain.cs-747-			{
+Vintagestory.Server/ServerMain.cs-748-				Logger.Error("BroadcastHotbarSlot: ActiveHotbarSlot is null?! Ignoring.");
+Vintagestory.Server/ServerMain.cs-749-			}
+Vintagestory.Server/ServerMain.cs-750-			return;
+Vintagestory.Server/ServerMain.cs-751-		}
+Vintagestory.Server/ServerMain.cs-752-		ItemStack itemstack = ofPlayer.InventoryManager.ActiveHotbarSlot.Itemstack;
+Vintagestory.Server/ServerMain.cs-753-		ItemStack itemStack = ofPlayer.Entity?.LeftHandItemSlot?.Itemstack;
+Vintagestory.Server/ServerMain.cs-754-		BroadcastPacket(new Packet_Server
+Vintagestory.Server/ServerMain.cs-755-		{
+Vintagestory.Server/ServerMain.cs-756-			SelectedHotbarSlot = new Packet_SelectedHotbarSlot
+Vintagestory.Server/ServerMain.cs-757-			{
+Vintagestory.Server/ServerMain.cs-758-				ClientId = ofPlayer.ClientId,
+Vintagestory.Server/ServerMain.cs-759-				SlotNumber = ofPlayer.InventoryManager.ActiveHotbarSlotNumber,
+Vintagestory.Server/ServerMain.cs-760-				Itemstack = ((itemstack == null) ? null : StackConverter.ToPacket(itemstack)),
+Vintagestory.Server/ServerMain.cs-761-				OffhandStack = ((itemStack == null) ? null : StackConverter.ToPacket(itemStack))
+Vintagestory.Server/ServerMain.cs-762-			},
