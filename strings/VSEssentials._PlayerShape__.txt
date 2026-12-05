@@ -1,0 +1,38 @@
+Vintagestory.ServerMods/Core.cs-26-	}
+Vintagestory.ServerMods/Core.cs-27-
+Vintagestory.ServerMods/Core.cs-28-	public override void StartPre(ICoreAPI api)
+Vintagestory.ServerMods/Core.cs-29-	{
+Vintagestory.ServerMods/Core.cs-30-		GameVersion.EnsureEqualVersionOrKillExecutable(api, FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion, "1.22.7", "VSEssentials");
+Vintagestory.ServerMods/Core.cs-31-	}
+Vintagestory.ServerMods/Core.cs-32-
+Vintagestory.ServerMods/Core.cs-33-	public override void StartClientSide(ICoreClientAPI api)
+Vintagestory.ServerMods/Core.cs-34-	{
+Vintagestory.ServerMods/Core.cs-35-		api.RegisterEntityRendererClass("Item", typeof(EntityItemRenderer));
+Vintagestory.ServerMods/Core.cs-36-		api.RegisterEntityRendererClass("Dummy", typeof(EntityRendererInvisible));
+Vintagestory.ServerMods/Core.cs-37-		api.RegisterEntityRendererClass("Shape", typeof(EntityShapeRenderer));
+Vintagestory.ServerMods/Core.cs:38:		api.RegisterEntityRendererClass("PlayerShape", typeof(EntityPlayerShapeRenderer));
+Vintagestory.ServerMods/Core.cs-39-		api.Event.BlockTexturesLoaded += Event_BlockTexturesLoaded;
+Vintagestory.ServerMods/Core.cs-40-		capi = api;
+Vintagestory.ServerMods/Core.cs-41-	}
+Vintagestory.ServerMods/Core.cs-42-
+Vintagestory.ServerMods/Core.cs-43-	private void Event_BlockTexturesLoaded()
+Vintagestory.ServerMods/Core.cs-44-	{
+Vintagestory.ServerMods/Core.cs-45-		capi.Event.ReloadShader += LoadShader;
+Vintagestory.ServerMods/Core.cs-46-		LoadShader();
+Vintagestory.ServerMods/Core.cs-47-	}
+Vintagestory.ServerMods/Core.cs-48-
+Vintagestory.ServerMods/Core.cs-49-	public bool LoadShader()
+Vintagestory.ServerMods/Core.cs-50-	{
+Vintagestory.ServerMods/Core.cs-51-		prog = capi.Shader.NewShaderProgram();
+Vintagestory.ServerMods/Core.cs-52-		prog.VertexShader = capi.Shader.NewShader(EnumShaderType.VertexShader);
+Vintagestory.ServerMods/Core.cs-53-		prog.FragmentShader = capi.Shader.NewShader(EnumShaderType.FragmentShader);
+Vintagestory.ServerMods/Core.cs-54-		capi.Shader.RegisterFileShaderProgram("instanced", prog);
+Vintagestory.ServerMods/Core.cs-55-		return prog.Compile();
+Vintagestory.ServerMods/Core.cs-56-	}
+Vintagestory.ServerMods/Core.cs-57-
+Vintagestory.ServerMods/Core.cs-58-	public override void Start(ICoreAPI api)
+Vintagestory.ServerMods/Core.cs-59-	{
+Vintagestory.ServerMods/Core.cs-60-		this.api = api;
+Vintagestory.ServerMods/Core.cs-61-		RegisterDefaultBlocks();
+Vintagestory.ServerMods/Core.cs-62-		RegisterDefaultBlockBehaviors();
+Vintagestory.ServerMods/Core.cs-63-		RegisterDefaultCropBehaviors();

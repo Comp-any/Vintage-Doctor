@@ -1,0 +1,38 @@
+Vintagestory.API.Client/ICoreClientAPI.cs-177-	/// <param name="descriptionMsg"></param>
+Vintagestory.API.Client/ICoreClientAPI.cs-178-	/// <param name="syntaxMsg"></param>
+Vintagestory.API.Client/ICoreClientAPI.cs-179-	/// <param name="handler"></param>
+Vintagestory.API.Client/ICoreClientAPI.cs-180-	/// <returns></returns>
+Vintagestory.API.Client/ICoreClientAPI.cs-181-	[Obsolete("Use ChatCommand subapi instead")]
+Vintagestory.API.Client/ICoreClientAPI.cs-182-	bool RegisterCommand(string command, string descriptionMsg, string syntaxMsg, ClientChatCommandDelegate handler);
+Vintagestory.API.Client/ICoreClientAPI.cs-183-
+Vintagestory.API.Client/ICoreClientAPI.cs-184-	/// <summary>
+Vintagestory.API.Client/ICoreClientAPI.cs-185-	/// Registers an entity renderer for given entity
+Vintagestory.API.Client/ICoreClientAPI.cs-186-	/// </summary>
+Vintagestory.API.Client/ICoreClientAPI.cs-187-	/// <param name="className"></param>
+Vintagestory.API.Client/ICoreClientAPI.cs-188-	/// <param name="rendererType"></param>
+Vintagestory.API.Client/ICoreClientAPI.cs:189:	void RegisterEntityRendererClass(string className, Type rendererType);
+Vintagestory.API.Client/ICoreClientAPI.cs-190-
+Vintagestory.API.Client/ICoreClientAPI.cs-191-	/// <summary>
+Vintagestory.API.Client/ICoreClientAPI.cs-192-	/// Register a link protocol handler
+Vintagestory.API.Client/ICoreClientAPI.cs-193-	/// </summary>
+Vintagestory.API.Client/ICoreClientAPI.cs-194-	/// <param name="protocolname"></param>
+Vintagestory.API.Client/ICoreClientAPI.cs-195-	/// <param name="onLinkClicked"></param>
+Vintagestory.API.Client/ICoreClientAPI.cs-196-	void RegisterLinkProtocol(string protocolname, Action<LinkTextComponent> onLinkClicked);
+Vintagestory.API.Client/ICoreClientAPI.cs-197-
+Vintagestory.API.Client/ICoreClientAPI.cs-198-	/// <summary>
+Vintagestory.API.Client/ICoreClientAPI.cs-199-	/// Shows a client side only chat message in the current chat channel. Uses the same code paths a server =&gt; client message takes. Does not execute client commands.
+Vintagestory.API.Client/ICoreClientAPI.cs-200-	/// </summary>
+Vintagestory.API.Client/ICoreClientAPI.cs-201-	/// <param name="message"></param>
+Vintagestory.API.Client/ICoreClientAPI.cs-202-	void ShowChatMessage(string message);
+Vintagestory.API.Client/ICoreClientAPI.cs-203-
+Vintagestory.API.Client/ICoreClientAPI.cs-204-	/// <summary>
+Vintagestory.API.Client/ICoreClientAPI.cs-205-	/// Triggers a discovery event. HudDiscoveryMessage registers to this event and fades in/out a "discovery message" on the players screen
+Vintagestory.API.Client/ICoreClientAPI.cs-206-	/// </summary>
+Vintagestory.API.Client/ICoreClientAPI.cs-207-	/// <param name="sender"></param>
+Vintagestory.API.Client/ICoreClientAPI.cs-208-	/// <param name="errorCode"></param>
+Vintagestory.API.Client/ICoreClientAPI.cs-209-	/// <param name="text"></param>
+Vintagestory.API.Client/ICoreClientAPI.cs-210-	void TriggerIngameDiscovery(object sender, string errorCode, string text);
+Vintagestory.API.Client/ICoreClientAPI.cs-211-
+Vintagestory.API.Client/ICoreClientAPI.cs-212-	/// <summary>
+Vintagestory.API.Client/ICoreClientAPI.cs-213-	/// Triggers an in-game-error event. HudIngameError registers to this event and shows a vibrating red text on the players screen
+Vintagestory.API.Client/ICoreClientAPI.cs-214-	/// </summary>

@@ -1,0 +1,77 @@
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-176-	}
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-177-
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-178-	public void TriggerIngameError(object sender, string errorCode, string text)
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-179-	{
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-180-		game.eventManager?.TriggerIngameError(sender, errorCode, text);
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-181-	}
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-182-
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-183-	public void TriggerIngameDiscovery(object sender, string errorCode, string text)
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-184-	{
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-185-		game.eventManager?.TriggerIngameDiscovery(sender, errorCode, text);
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-186-	}
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-187-
+Vintagestory.Client.NoObf/ClientCoreAPI.cs:188:	public void RegisterEntityRendererClass(string className, Type rendererType)
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-189-	{
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-190-		ClientMain.ClassRegistry.RegisterEntityRendererType(className, rendererType);
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-191-	}
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-192-
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-193-	public void ShowChatMessage(string message)
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-194-	{
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-195-		game.ShowChatMessage(message);
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-196-	}
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-197-
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-198-	public void TriggerChatMessage(string message)
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-199-	{
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-200-		game.SendMessageToClient(message);
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-201-	}
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-202-
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-203-	public void SendChatMessage(string message, int groupId, string data = null)
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-204-	{
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-205-		game.SendPacketClient(ClientPackets.Chat(groupId, message, data));
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-206-	}
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-207-
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-208-	public void SendChatMessage(string message, string data = null)
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-209-	{
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-210-		game.SendPacketClient(ClientPackets.Chat(game.currentGroupid, message, data));
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-211-	}
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-212-
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-213-	public void ShowChatNotification(string message)
+--
+Vintagestory.Client.Gui/MainMenuAPI.cs-396-	}
+Vintagestory.Client.Gui/MainMenuAPI.cs-397-
+Vintagestory.Client.Gui/MainMenuAPI.cs-398-	public void RegisterEntityBehaviorClass(string className, Type entityBehavior)
+Vintagestory.Client.Gui/MainMenuAPI.cs-399-	{
+Vintagestory.Client.Gui/MainMenuAPI.cs-400-		throw new NotImplementedException();
+Vintagestory.Client.Gui/MainMenuAPI.cs-401-	}
+Vintagestory.Client.Gui/MainMenuAPI.cs-402-
+Vintagestory.Client.Gui/MainMenuAPI.cs-403-	public void RegisterEntityClass(string entityClassName, EntityProperties config)
+Vintagestory.Client.Gui/MainMenuAPI.cs-404-	{
+Vintagestory.Client.Gui/MainMenuAPI.cs-405-		throw new NotImplementedException();
+Vintagestory.Client.Gui/MainMenuAPI.cs-406-	}
+Vintagestory.Client.Gui/MainMenuAPI.cs-407-
+Vintagestory.Client.Gui/MainMenuAPI.cs:408:	public void RegisterEntityRendererClass(string className, Type rendererType)
+Vintagestory.Client.Gui/MainMenuAPI.cs-409-	{
+Vintagestory.Client.Gui/MainMenuAPI.cs-410-		throw new NotImplementedException();
+Vintagestory.Client.Gui/MainMenuAPI.cs-411-	}
+Vintagestory.Client.Gui/MainMenuAPI.cs-412-
+Vintagestory.Client.Gui/MainMenuAPI.cs-413-	public void RegisterHotKey(string hotkeyCode, string name, Keys key, HotkeyType type = HotkeyType.CharacterControls, bool altPressed = false, bool ctrlPressed = false, bool shiftPressed = false)
+Vintagestory.Client.Gui/MainMenuAPI.cs-414-	{
+Vintagestory.Client.Gui/MainMenuAPI.cs-415-		throw new NotImplementedException();
+Vintagestory.Client.Gui/MainMenuAPI.cs-416-	}
+Vintagestory.Client.Gui/MainMenuAPI.cs-417-
+Vintagestory.Client.Gui/MainMenuAPI.cs-418-	public void RegisterItemClass(string className, Type itemType)
+Vintagestory.Client.Gui/MainMenuAPI.cs-419-	{
+Vintagestory.Client.Gui/MainMenuAPI.cs-420-		throw new NotImplementedException();
+Vintagestory.Client.Gui/MainMenuAPI.cs-421-	}
+Vintagestory.Client.Gui/MainMenuAPI.cs-422-
+Vintagestory.Client.Gui/MainMenuAPI.cs-423-	public void RegisterMountable(string className, GetMountableDelegate mountableInstancer)
+Vintagestory.Client.Gui/MainMenuAPI.cs-424-	{
+Vintagestory.Client.Gui/MainMenuAPI.cs-425-		throw new NotImplementedException();
+Vintagestory.Client.Gui/MainMenuAPI.cs-426-	}
+Vintagestory.Client.Gui/MainMenuAPI.cs-427-
+Vintagestory.Client.Gui/MainMenuAPI.cs-428-	public void TriggerChatMessage(string message)
+Vintagestory.Client.Gui/MainMenuAPI.cs-429-	{
+Vintagestory.Client.Gui/MainMenuAPI.cs-430-		throw new NotImplementedException();
+Vintagestory.Client.Gui/MainMenuAPI.cs-431-	}
+Vintagestory.Client.Gui/MainMenuAPI.cs-432-
+Vintagestory.Client.Gui/MainMenuAPI.cs-433-	public void SendChatMessage(string message, int groupId, string data = null)

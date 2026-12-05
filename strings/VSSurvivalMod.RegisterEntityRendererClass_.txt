@@ -1,0 +1,38 @@
+Vintagestory.GameContent/SurvivalCoreSystem.cs-100-	public override void AssetsFinalize(ICoreAPI api)
+Vintagestory.GameContent/SurvivalCoreSystem.cs-101-	{
+Vintagestory.GameContent/SurvivalCoreSystem.cs-102-		if (api.Side == EnumAppSide.Server)
+Vintagestory.GameContent/SurvivalCoreSystem.cs-103-		{
+Vintagestory.GameContent/SurvivalCoreSystem.cs-104-			loadConfig();
+Vintagestory.GameContent/SurvivalCoreSystem.cs-105-		}
+Vintagestory.GameContent/SurvivalCoreSystem.cs-106-	}
+Vintagestory.GameContent/SurvivalCoreSystem.cs-107-
+Vintagestory.GameContent/SurvivalCoreSystem.cs-108-	public override void StartClientSide(ICoreClientAPI api)
+Vintagestory.GameContent/SurvivalCoreSystem.cs-109-	{
+Vintagestory.GameContent/SurvivalCoreSystem.cs-110-		capi = api;
+Vintagestory.GameContent/SurvivalCoreSystem.cs-111-		BlockEntitySignRenderer.RegisterAndReserveRenderOrderRange(api);
+Vintagestory.GameContent/SurvivalCoreSystem.cs:112:		api.RegisterEntityRendererClass("EchoChamber", typeof(EchoChamberRenderer));
+Vintagestory.GameContent/SurvivalCoreSystem.cs-113-		api.Event.LevelFinalize += () =>
+Vintagestory.GameContent/SurvivalCoreSystem.cs-114-		{
+Vintagestory.GameContent/SurvivalCoreSystem.cs-115-			api.World.Calendar.OnGetSolarSphericalCoords = GetSolarSphericalCoords;
+Vintagestory.GameContent/SurvivalCoreSystem.cs-116-			api.World.Calendar.OnGetHemisphere = GetHemisphere;
+Vintagestory.GameContent/SurvivalCoreSystem.cs-117-			applySeasonConfig();
+Vintagestory.GameContent/SurvivalCoreSystem.cs-118-		};
+Vintagestory.GameContent/SurvivalCoreSystem.cs-119-		api.Event.ReloadShader += LoadShader;
+Vintagestory.GameContent/SurvivalCoreSystem.cs-120-		LoadShader();
+Vintagestory.GameContent/SurvivalCoreSystem.cs-121-	}
+Vintagestory.GameContent/SurvivalCoreSystem.cs-122-
+Vintagestory.GameContent/SurvivalCoreSystem.cs-123-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.GameContent/SurvivalCoreSystem.cs-124-	{
+Vintagestory.GameContent/SurvivalCoreSystem.cs-125-		sapi = api;
+Vintagestory.GameContent/SurvivalCoreSystem.cs-126-		api.Event.PlayerCreate += Event_PlayerCreate;
+Vintagestory.GameContent/SurvivalCoreSystem.cs-127-		api.Event.PlayerNowPlaying += Event_PlayerPlaying;
+Vintagestory.GameContent/SurvivalCoreSystem.cs-128-		api.Event.PlayerJoin += Event_PlayerJoin;
+Vintagestory.GameContent/SurvivalCoreSystem.cs-129-		api.Event.ServerRunPhase(EnumServerRunPhase.GameReady, () =>
+Vintagestory.GameContent/SurvivalCoreSystem.cs-130-		{
+Vintagestory.GameContent/SurvivalCoreSystem.cs-131-			config.ResolveStartItems(api.World);
+Vintagestory.GameContent/SurvivalCoreSystem.cs-132-			api.World.Calendar.OnGetSolarSphericalCoords = GetSolarSphericalCoords;
+Vintagestory.GameContent/SurvivalCoreSystem.cs-133-			api.World.Calendar.OnGetHemisphere = GetHemisphere;
+Vintagestory.GameContent/SurvivalCoreSystem.cs-134-		});
+Vintagestory.GameContent/SurvivalCoreSystem.cs-135-		AiTaskRegistry.Register<AiTaskBellAlarm>("bellalarm");
+Vintagestory.GameContent/SurvivalCoreSystem.cs-136-		AiTaskRegistry.Register<AiTaskThrowAtEntity>("throwatentity");
+Vintagestory.GameContent/SurvivalCoreSystem.cs-137-		AiTaskRegistry.Register<AiTaskStayInRange>("stayinrange");
