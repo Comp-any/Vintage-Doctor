@@ -1,0 +1,106 @@
+== Doctor Sick ==
+• Doctor Sick 1.0.0, by demonic69
+  Mod id doctorsick; Content mod; runs on: Universal; file doctorsick
+  Broken on purpose: patches that don't fit or have nothing to change, a recipe that names something that doesn't exist, two recipes with the same ingredients, a block and an item whose code is missing, an item file that can't be read, groups of structures the …
+  Find Doctor Sick on the Mod DB (https://mods.vintagestory.at/list/mod?text=Doctor%20Sick)
+✓ Everything it needs is there (1).
+  The game: wants 1.22.0 or newer, this is 1.22.7
+⚠ 2 of its JSON patches didn't apply
+  Patch 0 (target: game:itemtypes/resource/ingot.json) in doctorsick:patches/bad.json failed because supplied path /doesnotexist/deeper/still is invalid: The json path /doesnotexist/deeper/still was not found. No such element 'doesnotexist' at the root path
+  A patch is how one mod changes another's (or the game's) blocks, items and recipes. One that doesn't fit is skipped, so that change isn't in the game: the thing it was for behaves as if the mod weren't there.
+• 1 recipe(s) or drop(s) name things of this mod that don't exist
+  doctorsick:doesnotexist
+  The game skips those recipes. Usually the mod expects another mod (or another version of one) to be installed.
+✓ In the game from this mod: 1 blocks, 2 items, 0 creatures.
+✖ Doctor Sick: 2 block(s) or item(s) need code that isn't in the game (DoctorGhostItem, DoctorGhostBehavior, DoctorGhostBlock, DoctorGhostEntity)
+  doctorsick:ghost (its code: DoctorGhostItem)
+  doctorsick:ghost (a behaviour: DoctorGhostBehavior)
+  doctorsick:ghostblock (its code: DoctorGhostBlock)
+  doctorsick:ghostblock (its data code: DoctorGhostEntity)
+  Each of these names a piece of code that should make it work, and no loaded mod has that code: the mod's own code didn't load, it needs another mod that isn't installed, or this version of the mod doesn't match its files. They are in the game but act like plain blocks and items: machines don't open, tools don't do their job.
+  → Update the mod and install every mod its page lists as required. For a mod of your own: the name in the file has to be exactly the one given to RegisterBlockClass, RegisterItemClass or RegisterBlockEntityClass.
+⚠ Doctor Sick: 1 block(s) or item(s) couldn't be added to the game
+  doctorsick:ghost
+  The game refused them while loading. Most often something with the same name was already there: two mods, or two files of one mod, add a thing with the same name, and only the first one exists. The log has the game's reason for each.
+⚠ Doctor Sick: 1 of its files couldn't be read, so what they describe isn't in the game
+  doctorsick:itemtypes/broken.json
+  Each of these files has a mistake in it (most often a missing comma or bracket) or uses something this version of the game doesn't know, and the game skipped the whole file: the blocks, items or recipes in it don't exist. The mod's page has the game's own error for each, with the place.
+⚠ Doctor Sick tries to change 1 file(s) that aren't there
+  game:itemtypes/doctor-no-such-file.json
+  A patch changes one thing inside another file. These files don't exist in this version of the game (or of the mod they belong to): they were renamed, moved or removed in an update, and the mod hasn't caught up. Whatever those patches were for doesn't happen.
+• Doctor Sick has 1 patch(es) for mods that aren't installed (doctornosuchmod)
+  That is how one mod supports another, and harmless: the game writes each one into the log as an error, but nothing is missing.
+• It replaces 1 of the game's own files and puts 0 file(s) into other mods' folders
+  game:recipes/grid/anchor.json
+  A mod can change a file of the game with a patch (one value) or by shipping its own copy of the whole file. A whole copy also throws away whatever the game's updates and other mods' patches changed in that file, so it is the first thing to look at when something else stops working.
+✖ A part of world generation failed to start: structures (ruins, villages, traders)
+  Vintagestory.ServerMods.GenStructures: Value cannot be null. (Parameter 'collection')
+  Doctor Sick's file worldgen/villages.json has no 'villageTypes'
+  The game reads this file from every mod and takes for granted that each one has these parts, even if empty. One file without them stops it reading all of them.
+  Land made from now on gets no ruins, villages, traders or other structures, and the game writes an error for every piece of it. Land that already exists isn't changed; land made now stays without them.
+  → Take Doctor Sick out until it is fixed, and tell its author what this page says.
+⚠ Doctor Sick: 1 story location(s) of its own can never be placed
+  doctorsick-lost: it is to be placed near the story location 'doctorsick-nowhere', which doesn't exist
+  The game places a story location at a distance from where players first arrive or from another story location that comes before it. Without that it gives up on it when the world is made, and the maps and quests that lead there lead nowhere.
+✖ Making new land goes wrong: 338 error(s) in the step structures and caves (TerrainFeatures)
+  System.NullReferenceException: Object reference not set to an instance of an object.
+    at Vintagestory.ServerMods.GenStructures.TryGenVillages(IMapRegion region, Int32 chunkX, Int32 chunkZ, Boolean postPass, ITreeAttribute chunkGenParams) in C:\Users\<user>\Documents\game\VSEssentials\Systems\WorldGen\Sta…
+    at Vintagestory.ServerMods.GenStructures.OnChunkColumnGenPostPass(IChunkColumnGenerateRequest request) in C:\Users\<user>\Documents\game\VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:l…
+  This follows from the part of world generation that failed to start.
+  First at chunk column 15998, 15998. The game writes these to server-worldgen.log.
+  Each time, a piece of land was left without what that step adds (structures, plants, light and so on). It stays that way: the game doesn't make the same land twice.
+⚠ Doctor Sick: 4 group(s) of structures can't be set up
+  doctorsick-nofile: its structure file doctorsick:sickmissing isn't there
+  doctorsick-nomatch: no structure file matches doctorsick:sicknothing/*
+  doctorsick-nolayer: the ground block doctorsick:soil-low-normal it should blend into doesn't exist
+    The game has a block called soil-low-normal: 'game:soil-low-normal' would find it.
+  doctorsick-noremap: the list of rock replacements 'sicknogroup' it names doesn't exist
+  The game gives up on a group it can't set up and writes an error as the world starts. Its structures are never placed, and when the group's turn comes while land is made, that can fail with an error too.
+  In a mod's file, a name without a mod in front of it means the mod's own block or file. The game's need 'game:' in front.
+⚠ Doctor Sick: 2 structure(s) name 4 block(s) or item(s) that don't exist
+  doctorsick:ghostroof (in 1 structure(s))
+  doctorsick:ghostwall (in 1 structure(s))
+  doctorsick:lostcoin (in 1 structure(s))
+  sicknotinstalled:lamp (in 1 structure(s))
+  Some belong to mods that aren't installed: sicknotinstalled
+  1 of them it ships under another name than its own: game:worldgen/schematics/surface/sickgamehut.json
+  The game builds a structure without the blocks it can't find, which leaves holes, and puts unknown items where items are missing.
+⚠ Doctor Sick: 1 structure(s) are placed at a height someone else chose
+  surface/standalone/witch-hut1: the mod says -3, but the game itself said -9 for a structure of the same name first
+  surface/standalone/monument-s1: the mod says 4, but the structure isn't its own and the game itself said -2 first
+  The game keeps a structure's height offset (how far it is sunk into the ground) by the name of its file alone, without the mod, and the first to give one wins; the game's own files come first. Structures with the same name in different mods share one offset.
+  → For the mod's author: give the structure file a name no other mod uses.
+• Doctor Sick's structures are built with blocks or items from doctordup, which it doesn't list as needed
+  doctordup: in 1 of its structure(s)
+  Without that mod those structures are built with holes. For the mod's author: list it as a dependency in modinfo.json.
+• Doctor Sick sets how often structures are placed ('chanceMultiplier' 1 in worldgen/structures.json), which the game doesn't use: it takes its own, 0.46
+  The game takes this number from its own file alone, whatever a mod's file says. For the mod's author: to make them more or less common, change each group's own chance.
+• Doctor Sick sets how often villages are placed ('chanceMultiplier' 1 in worldgen/villages.json), which the game doesn't use: it takes its own, 0.05
+  The game takes this number from its own file alone, whatever a mod's file says. For the mod's author: to make them more or less common, change each group's own chance.
+⚠ Map to nowhere (doctorsick:sickmap) can never find anything: it looks for structures called 'doctorsick-nowhere', which nothing makes
+  A locator map marks the nearest structure of the group, or the story location, that it names. No mod has either under that name, so the map always says there is no location.
+⚠ Doctor Sick's texts have formatting tags out of place: 2 error(s) about them in the log this session
+  doctorsick:lever-help: a > with no < before it, at character 16: Pull the lever -> the gate opens
+  doctorsick:hot-warning: </font> while <strong> is still open, at character 18: <strong>Hot!</font> Don't touch
+  The game reads < and > in texts (chat, item descriptions, tooltips, the handbook) as formatting tags. A > on its own, or a closing tag that doesn't match, makes it write an error every time the text is shown; the text is usually still shown. The error never says whose text it was, so the doctor reads every mod's texts the way the game does and finds the ones that make that very error. The whole text is also in server-debug.log, on the line after each error.
+  → Tell Doctor Sick's author which texts these are (the names above are their keys in the mod's lang file): a > that isn't part of a tag has to be written &gt;, and a < as &lt;.
+  Doctor Sick's page (/doctor mod doctorsick)
+
+== Errors and warnings from Doctor Sick ==
+6 kind(s) of errors (6 line(s)) and 1 kind(s) of warnings (1 line(s)) in server-main.log, most frequent first. The same message counts once however often it was written.
+⚠ Doctor Sick: 6 kind(s) of errors, 1 kind(s) of warnings
+  [Error] Syntax error in json file 'doctorsick:itemtypes/broken.json': Failed deserializing broken.json: Unexpected end when reading token. Path ''.
+    A JSON file can't be read: a missing comma or bracket, usually in a config file edited by hand or a file cut short by a crash. The message says which line.
+  [Error] Item with code doctorsick:ghost has defined an item class DoctorGhostItem, but no such class registered. Will ignore.
+  [Error] Failed registering item doctorsick:ghost:
+  [Error] Exception: Attempted to register Item with code doctorsick:ghost, but an item with such code already exists. Must use a unique code
+    at Vintagestory.Server.ServerMain.RegisterItem(Item item) in VintagestoryLib\Server\ServerMain.cs:line 1980
+    at Vintagestory.Server.ServerCoreAPI.RegisterItem(Item item) in VintagestoryLib\Server\API\ServerCoreAPI.cs:line 132
+    at Vintagestory.ServerMods.NoObf.ModRegistryObjectTypeLoader.<LoadItems>b__14_0(List`1 variants) in VSEssentials\Loading\RegistryObjectTypeLoader.cs:line 253
+    Something was added under a name that is already taken: two mods add a thing with the same name, the same mod was loaded twice, or one mod adds the same thing twice. One of the two is left out, and what depends on it may misbehave.
+  [Error] Block with code doctorsick:ghostblock has defined a block class DoctorGhostBlock, no such class registered. Will ignore.
+  [Error] Block with code doctorsick:ghostblock has defined a block entity class DoctorGhostEntity, no such class registered. Will ignore.
+  [Warning] Collectible behavior DoctorGhostBehavior for item doctorsick:ghost not found
+
+== Next ==
+Switch Doctor Sick off (/doctor fix doctor:disable-mod doctorsick) A report about Doctor Sick (/doctor bugreport doctorsick) Every mod at a glance (/doctor mods) Back to the check-up (/doctor)

@@ -1,0 +1,1 @@
+294 texts looked for in 6 game DLLs (VintagestoryAPI.dll, VintagestoryLib.dll, VintagestoryServer.dll, VSCreativeMod.dll, VSEssentials.dll, VSSurvivalMod.dll), 13 left alone, 0 problems

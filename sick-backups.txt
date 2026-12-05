@@ -1,0 +1,10 @@
+ModData/vintagedoctor/backups/2026-12-05_01-53-31/doctor-sick-notamod.zip
+ModData/vintagedoctor/backups/2026-12-05_01-53-31/doctordup_1.0.0.zip
+ModData/vintagedoctor/backups/2026-12-05_01-53-31/doctor-sick-backslash.zip
+ModData/vintagedoctor/backups/2026-12-05_01-53-31/doctor-sick-corrupt.zip
+ModData/vintagedoctor/backups/2026-12-05_01-53-31/doctor-sick-bundled.zip
+ModData/vintagedoctor/backups/2026-12-05_01-53-31/doctorcrashy.json
+ModData/vintagedoctor/backups/2026-12-05_01-53-31/doctor-sick-packed.rar
+ModData/vintagedoctor/backups/2026-12-05_01-53-31/doctor-sick-nested.zip
+ModData/vintagedoctor/backups/2026-12-05_01-53-31/doctor-sick-straydll.zip
+ModData/vintagedoctor/backups/2026-12-05_01-53-31/doctor-sick-wrapped.zip

@@ -1,0 +1,33 @@
+== doctorsicksound ==
+• doctorsicksound 1.0.0, by demonic69
+  Mod id doctorsicksound; Content mod; runs on: Universal; file doctor-sick-sounds.zip
+  Find doctorsicksound on the Mod DB (https://mods.vintagestory.at/list/mod?text=doctorsicksound)
+✓ Everything it needs is there (1).
+  The game: wants 1.22.0 or newer, this is 1.22.7
+✓ In the game from this mod: 1 blocks, 1 items, 0 creatures.
+⚠ It names 5 sound(s) that aren't there
+  doctorsicksound:sounds/block/planks: named by block doctorsicksound:drum (place)
+  doctorsicksound:sounds/drum/nosuchhit: named by block doctorsicksound:drum (break)
+  doctorsicksound:sounds/drum/nosuchswing: named by item doctorsicksound:drumstick (attack)
+  ... and 2 more
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  doctorsicksound's sounds (/doctor sounds doctorsicksound)
+⚠ It has 3 sound file(s) the game can't play
+  doctorsicksound:sounds/drum/thump.wav: the game only looks for sound files ending in .ogg
+  doctorsicksound:sounds/drum/hum.ogg: Opus sound in an Ogg file
+  doctorsicksound:sounds/drum/song.ogg: MP3 sound under a name ending in .ogg
+  The game plays one kind of sound file: Ogg Vorbis, with a name ending in .ogg. Given another kind it says nothing at all: the sound is simply never heard.
+  → The mod's author can save these again as Ogg Vorbis. Most sound editors can; Ogg Opus is a different thing with the same ending.
+  doctorsicksound's sounds (/doctor sounds doctorsicksound)
+• It uses 1 stereo sound(s) for things that have a place in the world
+  doctorsicksound:sounds/drum/wide.ogg: named by block doctorsicksound:drum (inside)
+  A stereo sound can't come from a place: it doesn't get quieter with distance and is heard the same from everywhere in range. The game makes a note of it every time one plays.
+  → The mod's author can save them again as mono.
+  doctorsicksound's sounds (/doctor sounds doctorsicksound)
+
+== Errors and warnings from doctorsicksound ==
+✓ Nothing from doctorsicksound in the log this session.
+
+== Next ==
+Switch doctorsicksound off (/doctor fix doctor:disable-mod doctorsicksound) A report about doctorsicksound (/doctor bugreport doctorsicksound) Every mod at a glance (/doctor mods) Back to the check-up (/doctor)

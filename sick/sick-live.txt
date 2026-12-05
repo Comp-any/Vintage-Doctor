@@ -1,0 +1,2 @@
+01:52:55 | doctorsick | Attempted to register Item with code doctorsick:ghost, but an item with such code already… | Vintagestory.Server.ServerMain.RegisterItem | Exception: Attempted to register Item with code doctorsick:ghost, but an item with such code already exists. Must use a unique code
+01:53:26 | doctorcrashy | NullReferenceException | DoctorCrashy.DoctorCrashySystem.Tie | [doctorcrashy] System.NullReferenceException: Object reference not set to an instance of an object.
