@@ -1,0 +1,146 @@
+Vintagestory.GameContent/ModSystemAuction.cs-363-		EnumAuctionState? enumAuctionState;
+Vintagestory.GameContent/ModSystemAuction.cs-364-		ItemStack itemStack;
+Vintagestory.GameContent/ModSystemAuction.cs-365-		string failureCode3;
+Vintagestory.GameContent/ModSystemAuction.cs-366-		int stackSize;
+Vintagestory.GameContent/ModSystemAuction.cs-367-		bool flag2;
+Vintagestory.GameContent/ModSystemAuction.cs-368-		bool flag;
+Vintagestory.GameContent/ModSystemAuction.cs-369-		string text;
+Vintagestory.GameContent/ModSystemAuction.cs-370-		switch (pkt.Action)
+Vintagestory.GameContent/ModSystemAuction.cs-371-		{
+Vintagestory.GameContent/ModSystemAuction.cs-372-		case EnumAuctionAction.EnterAuctionHouse:
+Vintagestory.GameContent/ModSystemAuction.cs-373-		{
+Vintagestory.GameContent/ModSystemAuction.cs-374-			Entity entityById3 = sapi.World.GetEntityById(pkt.AtAuctioneerEntityId);
+Vintagestory.GameContent/ModSystemAuction.cs:375:			if (!fromPlayer.IsInInteractionRangeOf(entityById3, 0f))
+Vintagestory.GameContent/ModSystemAuction.cs-376-			{
+Vintagestory.GameContent/ModSystemAuction.cs-377-				break;
+Vintagestory.GameContent/ModSystemAuction.cs-378-			}
+Vintagestory.GameContent/ModSystemAuction.cs-379-			if (!createAuctionSlotByPlayer.TryGetValue(fromPlayer.PlayerUID, out var ainv))
+Vintagestory.GameContent/ModSystemAuction.cs-380-			{
+Vintagestory.GameContent/ModSystemAuction.cs-381-				InventoryGeneric inventoryGeneric = (createAuctionSlotByPlayer[fromPlayer.PlayerUID] = new InventoryGeneric(1, "auctionslot-" + fromPlayer.PlayerUID, sapi, (int idx, InventoryGeneric inv) => new ItemSlotAuction(inv)));
+Vintagestory.GameContent/ModSystemAuction.cs-382-				ainv = inventoryGeneric;
+Vintagestory.GameContent/ModSystemAuction.cs-383-				ainv.OnGetSuitability = (ItemSlot s, ItemSlot t, bool isMerge) => -1f;
+Vintagestory.GameContent/ModSystemAuction.cs-384-				ainv.OnInventoryClosed += (IPlayer plr) =>
+Vintagestory.GameContent/ModSystemAuction.cs-385-				{
+Vintagestory.GameContent/ModSystemAuction.cs-386-					ainv.DropAll(plr.Entity.Pos.XYZ);
+Vintagestory.GameContent/ModSystemAuction.cs-387-				};
+Vintagestory.GameContent/ModSystemAuction.cs-388-			}
+Vintagestory.GameContent/ModSystemAuction.cs-389-			fromPlayer.InventoryManager.OpenInventory(ainv);
+Vintagestory.GameContent/ModSystemAuction.cs-390-			sendAuctions(auctions.Values, null, isFullUpdate: true, fromPlayer);
+Vintagestory.GameContent/ModSystemAuction.cs-391-			break;
+Vintagestory.GameContent/ModSystemAuction.cs-392-		}
+Vintagestory.GameContent/ModSystemAuction.cs-393-		case EnumAuctionAction.LeaveAuctionHouse:
+Vintagestory.GameContent/ModSystemAuction.cs-394-			Event_PlayerDisconnect(fromPlayer);
+Vintagestory.GameContent/ModSystemAuction.cs-395-			break;
+Vintagestory.GameContent/ModSystemAuction.cs-396-		case EnumAuctionAction.PurchaseAuction:
+Vintagestory.GameContent/ModSystemAuction.cs-397-		{
+Vintagestory.GameContent/ModSystemAuction.cs-398-			Entity entityById2 = sapi.World.GetEntityById(pkt.AtAuctioneerEntityId);
+Vintagestory.GameContent/ModSystemAuction.cs:399:			if (fromPlayer.IsInInteractionRangeOf(entityById2, 0f))
+Vintagestory.GameContent/ModSystemAuction.cs-400-			{
+Vintagestory.GameContent/ModSystemAuction.cs-401-				PurchaseAuction(pkt.AuctionId, fromPlayer.Entity, entityById2, pkt.WithDelivery, out var failureCode2);
+Vintagestory.GameContent/ModSystemAuction.cs-402-				serverCh.SendPacket(new AuctionActionResponsePacket
+Vintagestory.GameContent/ModSystemAuction.cs-403-				{
+Vintagestory.GameContent/ModSystemAuction.cs-404-					Action = pkt.Action,
+Vintagestory.GameContent/ModSystemAuction.cs-405-					AuctionId = pkt.AuctionId,
+Vintagestory.GameContent/ModSystemAuction.cs-406-					ErrorCode = failureCode2
+Vintagestory.GameContent/ModSystemAuction.cs-407-				}, fromPlayer);
+Vintagestory.GameContent/ModSystemAuction.cs-408-			}
+Vintagestory.GameContent/ModSystemAuction.cs-409-			break;
+Vintagestory.GameContent/ModSystemAuction.cs-410-		}
+Vintagestory.GameContent/ModSystemAuction.cs-411-		case EnumAuctionAction.RetrieveAuction:
+Vintagestory.GameContent/ModSystemAuction.cs-412-		{
+Vintagestory.GameContent/ModSystemAuction.cs-413-			Entity entityById4 = sapi.World.GetEntityById(pkt.AtAuctioneerEntityId);
+Vintagestory.GameContent/ModSystemAuction.cs:414:			if (!fromPlayer.IsInInteractionRangeOf(entityById4, 0f))
+Vintagestory.GameContent/ModSystemAuction.cs-415-			{
+Vintagestory.GameContent/ModSystemAuction.cs-416-				break;
+Vintagestory.GameContent/ModSystemAuction.cs-417-			}
+Vintagestory.GameContent/ModSystemAuction.cs-418-			auctions.TryGetValue(pkt.AuctionId, out value3);
+Vintagestory.GameContent/ModSystemAuction.cs-419-			enumAuctionState = value3?.State;
+Vintagestory.GameContent/ModSystemAuction.cs-420-			itemStack = RetrieveAuction(pkt.AuctionId, pkt.AtAuctioneerEntityId, fromPlayer.Entity, out failureCode3);
+Vintagestory.GameContent/ModSystemAuction.cs-421-			if (itemStack != null)
+Vintagestory.GameContent/ModSystemAuction.cs-422-			{
+Vintagestory.GameContent/ModSystemAuction.cs-423-				stackSize = itemStack.StackSize;
+Vintagestory.GameContent/ModSystemAuction.cs-424-				if (!fromPlayer.InventoryManager.TryGiveItemstack(itemStack, slotNotifyEffect: true))
+Vintagestory.GameContent/ModSystemAuction.cs-425-				{
+Vintagestory.GameContent/ModSystemAuction.cs-426-					sapi.World.SpawnItemEntity(itemStack, fromPlayer.Entity.Pos.XYZ);
+Vintagestory.GameContent/ModSystemAuction.cs-427-				}
+Vintagestory.GameContent/ModSystemAuction.cs-428-				if (enumAuctionState.HasValue)
+Vintagestory.GameContent/ModSystemAuction.cs-429-				{
+Vintagestory.GameContent/ModSystemAuction.cs-430-					EnumAuctionState valueOrDefault = enumAuctionState.GetValueOrDefault();
+Vintagestory.GameContent/ModSystemAuction.cs-431-					if ((uint)(valueOrDefault - 1) <= 1u)
+Vintagestory.GameContent/ModSystemAuction.cs-432-					{
+Vintagestory.GameContent/ModSystemAuction.cs-433-						flag2 = true;
+Vintagestory.GameContent/ModSystemAuction.cs-434-						goto IL_0292;
+Vintagestory.GameContent/ModSystemAuction.cs-435-					}
+Vintagestory.GameContent/ModSystemAuction.cs-436-				}
+Vintagestory.GameContent/ModSystemAuction.cs-437-				flag2 = false;
+Vintagestory.GameContent/ModSystemAuction.cs-438-				goto IL_0292;
+Vintagestory.GameContent/ModSystemAuction.cs-439-			}
+Vintagestory.GameContent/ModSystemAuction.cs-440-			goto IL_0364;
+Vintagestory.GameContent/ModSystemAuction.cs-441-		}
+Vintagestory.GameContent/ModSystemAuction.cs-442-		case EnumAuctionAction.PlaceAuction:
+Vintagestory.GameContent/ModSystemAuction.cs-443-			{
+Vintagestory.GameContent/ModSystemAuction.cs-444-				Entity entityById = sapi.World.GetEntityById(pkt.AtAuctioneerEntityId);
+Vintagestory.GameContent/ModSystemAuction.cs:445:				if (!fromPlayer.IsInInteractionRangeOf(entityById, 0f) || !createAuctionSlotByPlayer.TryGetValue(fromPlayer.PlayerUID, out var value))
+Vintagestory.GameContent/ModSystemAuction.cs-446-				{
+Vintagestory.GameContent/ModSystemAuction.cs-447-					break;
+Vintagestory.GameContent/ModSystemAuction.cs-448-				}
+Vintagestory.GameContent/ModSystemAuction.cs-449-				if (value.Empty)
+Vintagestory.GameContent/ModSystemAuction.cs-450-				{
+Vintagestory.GameContent/ModSystemAuction.cs-451-					serverCh.SendPacket(new AuctionActionResponsePacket
+Vintagestory.GameContent/ModSystemAuction.cs-452-					{
+Vintagestory.GameContent/ModSystemAuction.cs-453-						Action = pkt.Action,
+Vintagestory.GameContent/ModSystemAuction.cs-454-						AuctionId = pkt.AuctionId,
+Vintagestory.GameContent/ModSystemAuction.cs-455-						ErrorCode = "emptyauctionslot"
+Vintagestory.GameContent/ModSystemAuction.cs-456-					}, fromPlayer);
+Vintagestory.GameContent/ModSystemAuction.cs-457-					break;
+Vintagestory.GameContent/ModSystemAuction.cs-458-				}
+Vintagestory.GameContent/ModSystemAuction.cs-459-				if (pkt.Price < 1)
+Vintagestory.GameContent/ModSystemAuction.cs-460-				{
+Vintagestory.GameContent/ModSystemAuction.cs-461-					serverCh.SendPacket(new AuctionActionResponsePacket
+Vintagestory.GameContent/ModSystemAuction.cs-462-					{
+Vintagestory.GameContent/ModSystemAuction.cs-463-						Action = pkt.Action,
+Vintagestory.GameContent/ModSystemAuction.cs-464-						AuctionId = pkt.AuctionId,
+Vintagestory.GameContent/ModSystemAuction.cs-465-						ErrorCode = "atleast1gear"
+Vintagestory.GameContent/ModSystemAuction.cs-466-					}, fromPlayer);
+Vintagestory.GameContent/ModSystemAuction.cs-467-					break;
+Vintagestory.GameContent/ModSystemAuction.cs-468-				}
+Vintagestory.GameContent/ModSystemAuction.cs-469-				if (pkt.Price > 10000)
+Vintagestory.GameContent/ModSystemAuction.cs-470-				{
+--
+Vintagestory.GameContent/ModSystemCatchCreature.cs-19-		api.Network.RegisterChannel("catchcreature").RegisterMessageType<CatchCreaturePacket>();
+Vintagestory.GameContent/ModSystemCatchCreature.cs-20-	}
+Vintagestory.GameContent/ModSystemCatchCreature.cs-21-
+Vintagestory.GameContent/ModSystemCatchCreature.cs-22-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.GameContent/ModSystemCatchCreature.cs-23-	{
+Vintagestory.GameContent/ModSystemCatchCreature.cs-24-		sapi = api;
+Vintagestory.GameContent/ModSystemCatchCreature.cs-25-		api.Network.GetChannel("catchcreature").SetMessageHandler<CatchCreaturePacket>(onCatchCreature);
+Vintagestory.GameContent/ModSystemCatchCreature.cs-26-	}
+Vintagestory.GameContent/ModSystemCatchCreature.cs-27-
+Vintagestory.GameContent/ModSystemCatchCreature.cs-28-	private void onCatchCreature(IServerPlayer fromPlayer, CatchCreaturePacket packet)
+Vintagestory.GameContent/ModSystemCatchCreature.cs-29-	{
+Vintagestory.GameContent/ModSystemCatchCreature.cs-30-		Entity entityById = sapi.World.GetEntityById(packet.entityId);
+Vintagestory.GameContent/ModSystemCatchCreature.cs:31:		if (entityById == null || !fromPlayer.IsInInteractionRangeOf(entityById, 0f))
+Vintagestory.GameContent/ModSystemCatchCreature.cs-32-		{
+Vintagestory.GameContent/ModSystemCatchCreature.cs-33-			return;
+Vintagestory.GameContent/ModSystemCatchCreature.cs-34-		}
+Vintagestory.GameContent/ModSystemCatchCreature.cs-35-		JsonObject attributes = entityById.Properties.Attributes;
+Vintagestory.GameContent/ModSystemCatchCreature.cs-36-		if (attributes != null && attributes["netCaughtItemCode"].Exists)
+Vintagestory.GameContent/ModSystemCatchCreature.cs-37-		{
+Vintagestory.GameContent/ModSystemCatchCreature.cs-38-			entityById.Die(EnumDespawnReason.Death, new DamageSource
+Vintagestory.GameContent/ModSystemCatchCreature.cs-39-			{
+Vintagestory.GameContent/ModSystemCatchCreature.cs-40-				Source = EnumDamageSource.Entity,
+Vintagestory.GameContent/ModSystemCatchCreature.cs-41-				SourceEntity = fromPlayer.Entity,
+Vintagestory.GameContent/ModSystemCatchCreature.cs-42-				Type = EnumDamageType.BluntAttack
+Vintagestory.GameContent/ModSystemCatchCreature.cs-43-			});
+Vintagestory.GameContent/ModSystemCatchCreature.cs-44-			ItemStack itemstack = new ItemStack(sapi.World.GetItem(new AssetLocation(entityById.Properties.Attributes["netCaughtItemCode"].AsString())));
+Vintagestory.GameContent/ModSystemCatchCreature.cs-45-			if (!fromPlayer.Entity.TryGiveItemStack(itemstack))
+Vintagestory.GameContent/ModSystemCatchCreature.cs-46-			{
+Vintagestory.GameContent/ModSystemCatchCreature.cs-47-				sapi.World.SpawnItemEntity(itemstack, fromPlayer.Entity.Pos.XYZ);
+Vintagestory.GameContent/ModSystemCatchCreature.cs-48-			}
+Vintagestory.GameContent/ModSystemCatchCreature.cs-49-			if (fromPlayer.Entity.ActiveHandItemSlot?.Itemstack?.Collectible is ItemBugnet && fromPlayer.WorldData.CurrentGameMode != EnumGameMode.Creative)
+Vintagestory.GameContent/ModSystemCatchCreature.cs-50-			{
+Vintagestory.GameContent/ModSystemCatchCreature.cs-51-				fromPlayer.Entity.ActiveHandItemSlot.Itemstack.Collectible.DamageItem(sapi.World, fromPlayer.Entity, fromPlayer.Entity.ActiveHandItemSlot);
+Vintagestory.GameContent/ModSystemCatchCreature.cs-52-			}
+Vintagestory.GameContent/ModSystemCatchCreature.cs-53-		}
+Vintagestory.GameContent/ModSystemCatchCreature.cs-54-	}
+Vintagestory.GameContent/ModSystemCatchCreature.cs-55-}

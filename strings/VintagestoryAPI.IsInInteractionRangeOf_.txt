@@ -1,0 +1,150 @@
+Vintagestory.API.Common.Entities/Entity.cs-33-		public EnumBlockAccessFlags GrantedFlags = EnumBlockAccessFlags.None;
+Vintagestory.API.Common.Entities/Entity.cs-34-
+Vintagestory.API.Common.Entities/Entity.cs-35-		public EnumReachability Reachable = EnumReachability.Unknown;
+Vintagestory.API.Common.Entities/Entity.cs-36-
+Vintagestory.API.Common.Entities/Entity.cs-37-		/// <summary>Test for permissions and log an audit message if the permission is not given.</summary>
+Vintagestory.API.Common.Entities/Entity.cs-38-		/// <param name="accessToCheck">These are block access flags that will be checked for the position the entity is located in.</param>
+Vintagestory.API.Common.Entities/Entity.cs-39-		public bool IsInteractingPlayerAllowedTo(EnumBlockAccessFlags accessToCheck, bool validatePickRange, string thingNameForLog)
+Vintagestory.API.Common.Entities/Entity.cs-40-		{
+Vintagestory.API.Common.Entities/Entity.cs-41-			if (validatePickRange)
+Vintagestory.API.Common.Entities/Entity.cs-42-			{
+Vintagestory.API.Common.Entities/Entity.cs-43-				if (Reachable == EnumReachability.Unknown)
+Vintagestory.API.Common.Entities/Entity.cs-44-				{
+Vintagestory.API.Common.Entities/Entity.cs:45:					Reachable = (player.IsInInteractionRangeOf(entity) ? EnumReachability.Reachable : EnumReachability.OutOfReach);
+Vintagestory.API.Common.Entities/Entity.cs-46-					if (Reachable != EnumReachability.Reachable)
+Vintagestory.API.Common.Entities/Entity.cs-47-					{
+Vintagestory.API.Common.Entities/Entity.cs-48-						entity.World.Logger.Audit("Player {0} sent a packet to {1} at {2} but is too far away. Rejected.", player.PlayerName, thingNameForLog, entity);
+Vintagestory.API.Common.Entities/Entity.cs-49-					}
+Vintagestory.API.Common.Entities/Entity.cs-50-				}
+Vintagestory.API.Common.Entities/Entity.cs-51-				if (Reachable != EnumReachability.Reachable)
+Vintagestory.API.Common.Entities/Entity.cs-52-				{
+Vintagestory.API.Common.Entities/Entity.cs-53-					return false;
+Vintagestory.API.Common.Entities/Entity.cs-54-				}
+Vintagestory.API.Common.Entities/Entity.cs-55-			}
+Vintagestory.API.Common.Entities/Entity.cs-56-			if ((accessToCheck & TestedFlags) != accessToCheck)
+Vintagestory.API.Common.Entities/Entity.cs-57-			{
+Vintagestory.API.Common.Entities/Entity.cs-58-				if (entity.World.Claims.TryAccess(player, entity.Pos.AsBlockPos, accessToCheck))
+Vintagestory.API.Common.Entities/Entity.cs-59-				{
+Vintagestory.API.Common.Entities/Entity.cs-60-					GrantedFlags |= accessToCheck;
+Vintagestory.API.Common.Entities/Entity.cs-61-				}
+Vintagestory.API.Common.Entities/Entity.cs-62-				else
+Vintagestory.API.Common.Entities/Entity.cs-63-				{
+Vintagestory.API.Common.Entities/Entity.cs-64-					entity.World.Logger.Audit("Player {0} sent a packet to {1} at {2} but has no claim access. Rejected.", player.PlayerName, thingNameForLog, entity);
+Vintagestory.API.Common.Entities/Entity.cs-65-				}
+Vintagestory.API.Common.Entities/Entity.cs-66-				TestedFlags |= accessToCheck;
+Vintagestory.API.Common.Entities/Entity.cs-67-			}
+Vintagestory.API.Common.Entities/Entity.cs-68-			if ((accessToCheck & GrantedFlags) != accessToCheck)
+Vintagestory.API.Common.Entities/Entity.cs-69-			{
+Vintagestory.API.Common.Entities/Entity.cs-70-				return false;
+--
+Vintagestory.API.Client/GuiDialogGeneric.cs-65-	public virtual void FocusElement(int index)
+Vintagestory.API.Client/GuiDialogGeneric.cs-66-	{
+Vintagestory.API.Client/GuiDialogGeneric.cs-67-		SingleComposer.FocusElement(index);
+Vintagestory.API.Client/GuiDialogGeneric.cs-68-	}
+Vintagestory.API.Client/GuiDialogGeneric.cs-69-
+Vintagestory.API.Client/GuiDialogGeneric.cs-70-	/// <summary>
+Vintagestory.API.Client/GuiDialogGeneric.cs-71-	/// Checks if the player is in range of the block.
+Vintagestory.API.Client/GuiDialogGeneric.cs-72-	/// </summary>
+Vintagestory.API.Client/GuiDialogGeneric.cs-73-	/// <param name="blockEntityPos">The block's position.</param>
+Vintagestory.API.Client/GuiDialogGeneric.cs-74-	/// <returns>In range or no?</returns>
+Vintagestory.API.Client/GuiDialogGeneric.cs-75-	public virtual bool IsInRangeOfBlock(BlockPos blockEntityPos)
+Vintagestory.API.Client/GuiDialogGeneric.cs-76-	{
+Vintagestory.API.Client/GuiDialogGeneric.cs:77:		return capi.World.Player.IsInInteractionRangeOf(blockEntityPos, 0.5f);
+Vintagestory.API.Client/GuiDialogGeneric.cs-78-	}
+Vintagestory.API.Client/GuiDialogGeneric.cs-79-}
+--
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-66-		{
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-67-			BlockEntityPosition = blockEntityPos;
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-68-		}
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-69-	}
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-70-
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-71-	/// <summary>
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-72-	/// This occurs right before the frame is pushed to the screen.
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-73-	/// </summary>
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-74-	/// <param name="dt">The time elapsed.</param>
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-75-	public override void OnFinalizeFrame(float dt)
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-76-	{
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-77-		base.OnFinalizeFrame(dt);
+Vintagestory.API.Client/GuiDialogBlockEntity.cs:78:		if (!capi.World.Player.IsInInteractionRangeOf(BlockEntityPosition, 0.5f))
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-79-		{
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-80-			capi.Event.EnqueueMainThreadTask(() =>
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-81-			{
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-82-				TryClose();
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-83-			}, "closedlg");
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-84-		}
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-85-	}
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-86-
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-87-	/// <summary>
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-88-	/// Render's the object in Orthographic mode.
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-89-	/// </summary>
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-90-	/// <param name="deltaTime">The time elapsed.</param>
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-91-	public override void OnRenderGUI(float deltaTime)
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-92-	{
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-93-		if (capi.Settings.Bool["immersiveMouseMode"])
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-94-		{
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-95-			Vec3d vec3d = MatrixToolsd.Project(new Vec3d((double)BlockEntityPosition.X + 0.5, (double)BlockEntityPosition.Y + FloatyDialogPosition, (double)BlockEntityPosition.Z + 0.5), capi.Render.PerspectiveProjectionMat, capi.Render.PerspectiveViewMat, capi.Render.FrameWidth, capi.Render.FrameHeight);
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-96-			if (vec3d.Z < 0.0)
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-97-			{
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-98-				return;
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-99-			}
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-100-			SingleComposer.Bounds.Alignment = EnumDialogArea.None;
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-101-			SingleComposer.Bounds.fixedOffsetX = 0.0;
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-102-			SingleComposer.Bounds.fixedOffsetY = 0.0;
+Vintagestory.API.Client/GuiDialogBlockEntity.cs-103-			SingleComposer.Bounds.absFixedX = vec3d.X - SingleComposer.Bounds.OuterWidth / 2.0;
+--
+Vintagestory.API.Common/BlockEntity.cs-36-
+Vintagestory.API.Common/BlockEntity.cs-37-		private readonly BlockPos blockPos = blockPos;
+Vintagestory.API.Common/BlockEntity.cs-38-
+Vintagestory.API.Common/BlockEntity.cs-39-		private readonly IPlayer player = player;
+Vintagestory.API.Common/BlockEntity.cs-40-
+Vintagestory.API.Common/BlockEntity.cs-41-		/// <summary>Test for permissions and log an audit message if the permission is not given.</summary>
+Vintagestory.API.Common/BlockEntity.cs-42-		public bool IsInteractingPlayerAllowedTo(EnumBlockAccessFlags accessToCheck, bool validatePickRange, string thingNameForLog)
+Vintagestory.API.Common/BlockEntity.cs-43-		{
+Vintagestory.API.Common/BlockEntity.cs-44-			if (validatePickRange)
+Vintagestory.API.Common/BlockEntity.cs-45-			{
+Vintagestory.API.Common/BlockEntity.cs-46-				if (Reachable == EnumReachability.Unknown)
+Vintagestory.API.Common/BlockEntity.cs-47-				{
+Vintagestory.API.Common/BlockEntity.cs:48:					Reachable = (player.IsInInteractionRangeOf(blockPos) ? EnumReachability.Reachable : EnumReachability.OutOfReach);
+Vintagestory.API.Common/BlockEntity.cs-49-					if (Reachable != EnumReachability.Reachable)
+Vintagestory.API.Common/BlockEntity.cs-50-					{
+Vintagestory.API.Common/BlockEntity.cs-51-						world.Logger.Audit("Player {0} sent a packet to {1} at {2} but is too far away. Rejected.", player.PlayerName, thingNameForLog, blockPos);
+Vintagestory.API.Common/BlockEntity.cs-52-					}
+Vintagestory.API.Common/BlockEntity.cs-53-				}
+Vintagestory.API.Common/BlockEntity.cs-54-				if (Reachable != EnumReachability.Reachable)
+Vintagestory.API.Common/BlockEntity.cs-55-				{
+Vintagestory.API.Common/BlockEntity.cs-56-					return false;
+Vintagestory.API.Common/BlockEntity.cs-57-				}
+Vintagestory.API.Common/BlockEntity.cs-58-			}
+Vintagestory.API.Common/BlockEntity.cs-59-			if ((accessToCheck & TestedFlags) != accessToCheck)
+Vintagestory.API.Common/BlockEntity.cs-60-			{
+Vintagestory.API.Common/BlockEntity.cs-61-				if (world.Claims.TryAccess(player, blockPos, accessToCheck))
+Vintagestory.API.Common/BlockEntity.cs-62-				{
+Vintagestory.API.Common/BlockEntity.cs-63-					GrantedFlags |= accessToCheck;
+Vintagestory.API.Common/BlockEntity.cs-64-				}
+Vintagestory.API.Common/BlockEntity.cs-65-				else
+Vintagestory.API.Common/BlockEntity.cs-66-				{
+Vintagestory.API.Common/BlockEntity.cs-67-					world.Logger.Audit("Player {0} sent a packet to {1} at {2} but has no claim access. Rejected.", player.PlayerName, thingNameForLog, blockPos);
+Vintagestory.API.Common/BlockEntity.cs-68-				}
+Vintagestory.API.Common/BlockEntity.cs-69-				TestedFlags |= accessToCheck;
+Vintagestory.API.Common/BlockEntity.cs-70-			}
+Vintagestory.API.Common/BlockEntity.cs-71-			if ((accessToCheck & GrantedFlags) != accessToCheck)
+Vintagestory.API.Common/BlockEntity.cs-72-			{
+Vintagestory.API.Common/BlockEntity.cs-73-				return false;
+--
+Vintagestory.API.Common/IPlayer.cs-88-	/// <returns></returns>
+Vintagestory.API.Common/IPlayer.cs-89-	PlayerGroupMembership GetGroup(int groupId);
+Vintagestory.API.Common/IPlayer.cs-90-
+Vintagestory.API.Common/IPlayer.cs-91-	/// <summary>
+Vintagestory.API.Common/IPlayer.cs-92-	/// Check if a player has the given privilege
+Vintagestory.API.Common/IPlayer.cs-93-	/// </summary>
+Vintagestory.API.Common/IPlayer.cs-94-	/// <param name="privilegeCode">The privilege to check</param>
+Vintagestory.API.Common/IPlayer.cs-95-	/// <returns>true if the player has the given privilege, false otherwise</returns>
+Vintagestory.API.Common/IPlayer.cs-96-	bool HasPrivilege(string privilegeCode);
+Vintagestory.API.Common/IPlayer.cs-97-
+Vintagestory.API.Common/IPlayer.cs-98-	/// <param name="slack">The slack allowed for in the test in blocks. If you set this close to zero you might find that the server disagrees with the client.</param>
+Vintagestory.API.Common/IPlayer.cs-99-	[Obsolete("This signature will change in 1.23. Avoid it for now.")]
+Vintagestory.API.Common/IPlayer.cs:100:	internal bool IsInInteractionRangeOf(BlockPos blockPos, float slack = 0.25f);
+Vintagestory.API.Common/IPlayer.cs-101-
+Vintagestory.API.Common/IPlayer.cs-102-	/// <param name="slack">The slack allowed for in the test in blocks. If you set this close to zero you might find that the server disagrees with the client.</param>
+Vintagestory.API.Common/IPlayer.cs:103:	bool IsInInteractionRangeOf(Entity entity, float slack = 0.25f);
+Vintagestory.API.Common/IPlayer.cs-104-}

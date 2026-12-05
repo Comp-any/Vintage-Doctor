@@ -1,0 +1,238 @@
+Vintagestory.Client.NoObf/ClientPlayer.cs-250-				value.Properties.Client.Renderer = null;
+Vintagestory.Client.NoObf/ClientPlayer.cs-251-				game.WorldMap.GetClientChunk(value.InChunkIndex3d)?.RemoveEntity(entityId);
+Vintagestory.Client.NoObf/ClientPlayer.cs-252-				game.LoadedEntities.Remove(entityId);
+Vintagestory.Client.NoObf/ClientPlayer.cs-253-			}
+Vintagestory.Client.NoObf/ClientPlayer.cs-254-			catch (Exception e)
+Vintagestory.Client.NoObf/ClientPlayer.cs-255-			{
+Vintagestory.Client.NoObf/ClientPlayer.cs-256-				game.Logger.Error(e);
+Vintagestory.Client.NoObf/ClientPlayer.cs-257-			}
+Vintagestory.Client.NoObf/ClientPlayer.cs-258-		}
+Vintagestory.Client.NoObf/ClientPlayer.cs-259-	}
+Vintagestory.Client.NoObf/ClientPlayer.cs-260-
+Vintagestory.Client.NoObf/ClientPlayer.cs-261-	[Obsolete("This signature will change in 1.23. Avoid it for now.")]
+Vintagestory.Client.NoObf/ClientPlayer.cs:262:	bool IPlayer.IsInInteractionRangeOf(BlockPos blockPos, float slack = 0.25f)
+Vintagestory.Client.NoObf/ClientPlayer.cs-263-	{
+Vintagestory.Client.NoObf/ClientPlayer.cs-264-		return ServerPlayer.isInInteractionRangeOf(this, game.api.World.BlockAccessor, blockPos, slack);
+Vintagestory.Client.NoObf/ClientPlayer.cs-265-	}
+Vintagestory.Client.NoObf/ClientPlayer.cs-266-
+Vintagestory.Client.NoObf/ClientPlayer.cs:267:	public bool IsInInteractionRangeOf(Entity entity, float slack = 0.25f)
+Vintagestory.Client.NoObf/ClientPlayer.cs-268-	{
+Vintagestory.Client.NoObf/ClientPlayer.cs-269-		return ServerPlayer.isInInteractionRangeOf(this, entity, slack);
+Vintagestory.Client.NoObf/ClientPlayer.cs-270-	}
+Vintagestory.Client.NoObf/ClientPlayer.cs-271-}
+--
+Vintagestory.Server/ServerPlayer.cs-291-		for (int i = 0; i < invocationList.Length; i++)
+Vintagestory.Server/ServerPlayer.cs-292-		{
+Vintagestory.Server/ServerPlayer.cs-293-			((OnEntityAction)invocationList[i])(action, on, ref handled);
+Vintagestory.Server/ServerPlayer.cs-294-			if (handled == EnumHandling.PreventSubsequent)
+Vintagestory.Server/ServerPlayer.cs-295-			{
+Vintagestory.Server/ServerPlayer.cs-296-				return handled;
+Vintagestory.Server/ServerPlayer.cs-297-			}
+Vintagestory.Server/ServerPlayer.cs-298-		}
+Vintagestory.Server/ServerPlayer.cs-299-		return handled;
+Vintagestory.Server/ServerPlayer.cs-300-	}
+Vintagestory.Server/ServerPlayer.cs-301-
+Vintagestory.Server/ServerPlayer.cs-302-	[Obsolete("This signature will change in 1.23. Avoid it for now.")]
+Vintagestory.Server/ServerPlayer.cs:303:	bool IPlayer.IsInInteractionRangeOf(BlockPos blockPos, float slack = 0.25f)
+Vintagestory.Server/ServerPlayer.cs-304-	{
+Vintagestory.Server/ServerPlayer.cs-305-		return isInInteractionRangeOf(this, server.api.World.BlockAccessor, blockPos, slack);
+Vintagestory.Server/ServerPlayer.cs-306-	}
+Vintagestory.Server/ServerPlayer.cs-307-
+Vintagestory.Server/ServerPlayer.cs-308-	[Obsolete("This signature will change in 1.23. Avoid it for now.")]
+Vintagestory.Server/ServerPlayer.cs-309-	internal static bool isInInteractionRangeOf(IPlayer player, IBlockAccessor blockAccessor, BlockPos blockPos, float slack)
+Vintagestory.Server/ServerPlayer.cs-310-	{
+Vintagestory.Server/ServerPlayer.cs-311-		if (player.Entity.Pos.Dimension != blockPos.dimension)
+Vintagestory.Server/ServerPlayer.cs-312-		{
+Vintagestory.Server/ServerPlayer.cs-313-			return false;
+Vintagestory.Server/ServerPlayer.cs-314-		}
+Vintagestory.Server/ServerPlayer.cs-315-		EntityPlayer entity = player.Entity;
+Vintagestory.Server/ServerPlayer.cs-316-		FastVec3d fastVec3d = new FastVec3d(entity.Pos.X, entity.Pos.Y, entity.Pos.Z).Add(player.Entity.LocalEyePos);
+Vintagestory.Server/ServerPlayer.cs-317-		Cuboidf[] selectionBoxes = blockAccessor.GetBlock(blockPos).GetSelectionBoxes(blockAccessor, blockPos);
+Vintagestory.Server/ServerPlayer.cs-318-		float num = player.WorldData.PickingRange + slack;
+Vintagestory.Server/ServerPlayer.cs-319-		if (selectionBoxes == null || selectionBoxes.Length == 0)
+Vintagestory.Server/ServerPlayer.cs-320-		{
+Vintagestory.Server/ServerPlayer.cs-321-			return fastVec3d.DistanceSq(blockPos.X, blockPos.Y, blockPos.Z) < (double)(num * num);
+Vintagestory.Server/ServerPlayer.cs-322-		}
+Vintagestory.Server/ServerPlayer.cs-323-		double num2 = double.PositiveInfinity;
+Vintagestory.Server/ServerPlayer.cs-324-		Cuboidf[] array = selectionBoxes;
+Vintagestory.Server/ServerPlayer.cs-325-		foreach (Cuboidf cuboidf in array)
+Vintagestory.Server/ServerPlayer.cs-326-		{
+Vintagestory.Server/ServerPlayer.cs-327-			num2 = Math.Min(num2, cuboidf.ToDouble().Translate(blockPos.X, blockPos.Y, blockPos.Z).ShortestDistanceFrom(fastVec3d.X, fastVec3d.Y, fastVec3d.Z));
+Vintagestory.Server/ServerPlayer.cs-328-		}
+Vintagestory.Server/ServerPlayer.cs-329-		return num2 <= (double)num;
+Vintagestory.Server/ServerPlayer.cs-330-	}
+Vintagestory.Server/ServerPlayer.cs-331-
+Vintagestory.Server/ServerPlayer.cs:332:	public bool IsInInteractionRangeOf(Entity entity, float slack = 0.25f)
+Vintagestory.Server/ServerPlayer.cs-333-	{
+Vintagestory.Server/ServerPlayer.cs-334-		return isInInteractionRangeOf(this, entity, slack);
+Vintagestory.Server/ServerPlayer.cs-335-	}
+Vintagestory.Server/ServerPlayer.cs-336-
+Vintagestory.Server/ServerPlayer.cs-337-	internal static bool isInInteractionRangeOf(IPlayer player, Entity entity, float slack)
+Vintagestory.Server/ServerPlayer.cs-338-	{
+Vintagestory.Server/ServerPlayer.cs-339-		if (player.Entity.Pos.Dimension != entity.Pos.Dimension)
+Vintagestory.Server/ServerPlayer.cs-340-		{
+Vintagestory.Server/ServerPlayer.cs-341-			return false;
+Vintagestory.Server/ServerPlayer.cs-342-		}
+Vintagestory.Server/ServerPlayer.cs-343-		EntityPlayer entity2 = player.Entity;
+Vintagestory.Server/ServerPlayer.cs-344-		FastVec3d fastVec3d = new FastVec3d(entity2.Pos.X, entity2.Pos.Y, entity2.Pos.Z).Add(player.Entity.LocalEyePos);
+Vintagestory.Server/ServerPlayer.cs-345-		double num = entity.SelectionBox.ToDouble().Translate(entity.Pos.X, entity.Pos.Y, entity.Pos.Z).ShortestDistanceFrom(fastVec3d.X, fastVec3d.Y, fastVec3d.Z);
+Vintagestory.Server/ServerPlayer.cs-346-		float num2 = player.WorldData.PickingRange + slack;
+Vintagestory.Server/ServerPlayer.cs-347-		return num <= (double)num2;
+Vintagestory.Server/ServerPlayer.cs-348-	}
+Vintagestory.Server/ServerPlayer.cs-349-}
+--
+Vintagestory.Server/ServerSystemEntitySimulation.cs-245-		EntityPos pos = client.Entityplayer.Pos;
+Vintagestory.Server/ServerSystemEntitySimulation.cs-246-		ItemStack itemStack = client.Player.InventoryManager?.ActiveHotbarSlot?.Itemstack;
+Vintagestory.Server/ServerSystemEntitySimulation.cs-247-		float num = itemStack?.Collectible.GetAttackRange(itemStack) ?? GlobalConstants.DefaultAttackRange;
+Vintagestory.Server/ServerSystemEntitySimulation.cs-248-		double x = pos.X + client.Entityplayer.LocalEyePos.X;
+Vintagestory.Server/ServerSystemEntitySimulation.cs-249-		double y = pos.Y + client.Entityplayer.LocalEyePos.Y;
+Vintagestory.Server/ServerSystemEntitySimulation.cs-250-		double z = pos.Z + client.Entityplayer.LocalEyePos.Z;
+Vintagestory.Server/ServerSystemEntitySimulation.cs-251-		bool flag = p.MouseButton == 0;
+Vintagestory.Server/ServerSystemEntitySimulation.cs-252-		if (((cuboidd.ShortestDistanceFrom(x, y, z) > (double)(num * 2f)) & flag) || (flag && (((!server.Config.AllowPvP || !player.HasPrivilege("attackplayers")) && entity is EntityPlayer) || (!player.HasPrivilege("attackcreatures") && entity is EntityAgent))) || (entity is EntityPlayer entityPlayer && !(entityPlayer.Player is IServerPlayer { Conn
+Vintagestory.Server/ServerSystemEntitySimulation.cs-253-		{
+Vintagestory.Server/ServerSystemEntitySimulation.cs-254-			return;
+Vintagestory.Server/ServerSystemEntitySimulation.cs-255-		}
+Vintagestory.Server/ServerSystemEntitySimulation.cs-256-		Vec3d vec3d = new Vec3d(CollectibleNet.DeserializeDouble(p.HitX), CollectibleNet.DeserializeDouble(p.HitY), CollectibleNet.DeserializeDouble(p.HitZ));
+Vintagestory.Server/ServerSystemEntitySimulation.cs:257:		if (server.Config.AntiAbuse >= EnumProtectionLevel.Basic && !player.IsInInteractionRangeOf(entity))
+Vintagestory.Server/ServerSystemEntitySimulation.cs-258-		{
+Vintagestory.Server/ServerSystemEntitySimulation.cs-259-			ServerMain.Logger.Audit("{0} tried to interact with an entity out of range.", player.PlayerName);
+Vintagestory.Server/ServerSystemEntitySimulation.cs-260-			return;
+Vintagestory.Server/ServerSystemEntitySimulation.cs-261-		}
+Vintagestory.Server/ServerSystemEntitySimulation.cs-262-		if (p.EntityId != player.CurrentEntitySelection?.Entity?.EntityId)
+Vintagestory.Server/ServerSystemEntitySimulation.cs-263-		{
+Vintagestory.Server/ServerSystemEntitySimulation.cs-264-			player.Entity.EntitySelection = new EntitySelection
+Vintagestory.Server/ServerSystemEntitySimulation.cs-265-			{
+Vintagestory.Server/ServerSystemEntitySimulation.cs-266-				Entity = entity,
+Vintagestory.Server/ServerSystemEntitySimulation.cs-267-				SelectionBoxIndex = p.SelectionBoxIndex,
+Vintagestory.Server/ServerSystemEntitySimulation.cs-268-				Position = vec3d
+Vintagestory.Server/ServerSystemEntitySimulation.cs-269-			};
+Vintagestory.Server/ServerSystemEntitySimulation.cs-270-		}
+Vintagestory.Server/ServerSystemEntitySimulation.cs-271-		else
+Vintagestory.Server/ServerSystemEntitySimulation.cs-272-		{
+Vintagestory.Server/ServerSystemEntitySimulation.cs-273-			player.CurrentEntitySelection.Position = vec3d;
+Vintagestory.Server/ServerSystemEntitySimulation.cs-274-			player.CurrentEntitySelection.SelectionBoxIndex = p.SelectionBoxIndex;
+Vintagestory.Server/ServerSystemEntitySimulation.cs-275-		}
+Vintagestory.Server/ServerSystemEntitySimulation.cs-276-		EnumHandling handling = EnumHandling.PassThrough;
+Vintagestory.Server/ServerSystemEntitySimulation.cs-277-		server.EventManager.TriggerPlayerInteractEntity(entity, player, player.inventoryMgr.ActiveHotbarSlot, vec3d, p.MouseButton, ref handling);
+Vintagestory.Server/ServerSystemEntitySimulation.cs-278-		if (handling == EnumHandling.PassThrough)
+Vintagestory.Server/ServerSystemEntitySimulation.cs-279-		{
+Vintagestory.Server/ServerSystemEntitySimulation.cs-280-			entity.OnInteract(player.Entity, player.InventoryManager.ActiveHotbarSlot, vec3d, (p.MouseButton != 0) ? EnumInteractMode.Interact : EnumInteractMode.Attack);
+Vintagestory.Server/ServerSystemEntitySimulation.cs-281-		}
+Vintagestory.Server/ServerSystemEntitySimulation.cs-282-	}
+--
+Vintagestory.Server/ServerSystemInventory.cs-362-			if (value2 == null)
+Vintagestory.Server/ServerSystemInventory.cs-363-			{
+Vintagestory.Server/ServerSystemInventory.cs-364-				return;
+Vintagestory.Server/ServerSystemInventory.cs-365-			}
+Vintagestory.Server/ServerSystemInventory.cs-366-			entitySelection = new EntitySelection
+Vintagestory.Server/ServerSystemInventory.cs-367-			{
+Vintagestory.Server/ServerSystemInventory.cs-368-				Face = face,
+Vintagestory.Server/ServerSystemInventory.cs-369-				HitPosition = hitPosition,
+Vintagestory.Server/ServerSystemInventory.cs-370-				Entity = value2,
+Vintagestory.Server/ServerSystemInventory.cs-371-				Position = value2.Pos.XYZ
+Vintagestory.Server/ServerSystemInventory.cs-372-			};
+Vintagestory.Server/ServerSystemInventory.cs-373-		}
+Vintagestory.Server/ServerSystemInventory.cs:374:		if (server.Config.AntiAbuse >= EnumProtectionLevel.Basic && (blockSelection != null || entitySelection != null) && !((blockSelection?.Position != null) ? ((IPlayer)player).IsInInteractionRangeOf(blockSelection.Position, 0f) : player.IsInInteractionRangeOf(entitySelection.Entity, 0f)))
+Vintagestory.Server/ServerSystemInventory.cs-375-		{
+Vintagestory.Server/ServerSystemInventory.cs-376-			ServerMain.Logger.Audit("{0} tried to interact with {1} out of range.", player.PlayerName, (blockSelection?.Position != null) ? "a block" : "an entity");
+Vintagestory.Server/ServerSystemInventory.cs-377-			if (blockSelection != null)
+Vintagestory.Server/ServerSystemInventory.cs-378-			{
+Vintagestory.Server/ServerSystemInventory.cs-379-				(server.GetBlock(blockSelection.Position)?.GetBlockEntity<BlockEntity>(blockSelection.Position))?.MarkDirty();
+Vintagestory.Server/ServerSystemInventory.cs-380-			}
+Vintagestory.Server/ServerSystemInventory.cs-381-			return;
+Vintagestory.Server/ServerSystemInventory.cs-382-		}
+Vintagestory.Server/ServerSystemInventory.cs-383-		player.CurrentUsingBlockSelection = blockSelection;
+Vintagestory.Server/ServerSystemInventory.cs-384-		player.CurrentUsingEntitySelection = entitySelection;
+Vintagestory.Server/ServerSystemInventory.cs-385-		EntityControls controls = player.Entity.Controls;
+Vintagestory.Server/ServerSystemInventory.cs-386-		float secondsPassed = (float)(server.ElapsedMilliseconds - controls.UsingBeginMS) / 1000f;
+Vintagestory.Server/ServerSystemInventory.cs-387-		EnumHandling handling = EnumHandling.PassThrough;
+Vintagestory.Server/ServerSystemInventory.cs-388-		server.EventManager.TriggerHandInteraction(player, (EnumHandInteractNw)handInteraction.EnumHandInteract, secondsPassed, ref handling);
+Vintagestory.Server/ServerSystemInventory.cs-389-		if (handling == EnumHandling.PreventDefault)
+Vintagestory.Server/ServerSystemInventory.cs-390-		{
+Vintagestory.Server/ServerSystemInventory.cs-391-			return;
+Vintagestory.Server/ServerSystemInventory.cs-392-		}
+Vintagestory.Server/ServerSystemInventory.cs-393-		switch ((EnumHandInteractNw)handInteraction.EnumHandInteract)
+Vintagestory.Server/ServerSystemInventory.cs-394-		{
+Vintagestory.Server/ServerSystemInventory.cs-395-		case EnumHandInteractNw.StartHeldItemUse:
+Vintagestory.Server/ServerSystemInventory.cs-396-		{
+Vintagestory.Server/ServerSystemInventory.cs-397-			EnumHandHandling handling2 = EnumHandHandling.NotHandled;
+Vintagestory.Server/ServerSystemInventory.cs-398-			itemSlot.Itemstack.Collectible.OnHeldUseStart(itemSlot, player.Entity, blockSelection, entitySelection, useType, handInteraction.FirstEvent > 0, ref handling2);
+Vintagestory.Server/ServerSystemInventory.cs-399-			controls.HandUse = ((handling2 != EnumHandHandling.NotHandled) ? useType : EnumHandInteract.None);
+--
+Vintagestory.Server/ServerSystemBlockSimulation.cs-395-		}
+Vintagestory.Server/ServerSystemBlockSimulation.cs-396-		BlockPos blockPos = new BlockPos(handInteraction.X, handInteraction.Y, handInteraction.Z);
+Vintagestory.Server/ServerSystemBlockSimulation.cs-397-		BlockFacing face = BlockFacing.ALLFACES[handInteraction.OnBlockFace];
+Vintagestory.Server/ServerSystemBlockSimulation.cs-398-		Vec3d hitPosition = new Vec3d(CollectibleNet.DeserializeDoublePrecise(handInteraction.HitX), CollectibleNet.DeserializeDoublePrecise(handInteraction.HitY), CollectibleNet.DeserializeDoublePrecise(handInteraction.HitZ));
+Vintagestory.Server/ServerSystemBlockSimulation.cs-399-		BlockSelection blockSelection = new BlockSelection
+Vintagestory.Server/ServerSystemBlockSimulation.cs-400-		{
+Vintagestory.Server/ServerSystemBlockSimulation.cs-401-			Position = blockPos,
+Vintagestory.Server/ServerSystemBlockSimulation.cs-402-			Face = face,
+Vintagestory.Server/ServerSystemBlockSimulation.cs-403-			HitPosition = hitPosition,
+Vintagestory.Server/ServerSystemBlockSimulation.cs-404-			SelectionBoxIndex = handInteraction.SelectionBoxIndex,
+Vintagestory.Server/ServerSystemBlockSimulation.cs-405-			SelectionBoxId = handInteraction.SelectionBoxId
+Vintagestory.Server/ServerSystemBlockSimulation.cs-406-		};
+Vintagestory.Server/ServerSystemBlockSimulation.cs:407:		if (server.Config.AntiAbuse >= EnumProtectionLevel.Basic && !((IPlayer)player).IsInInteractionRangeOf(blockPos, 0f))
+Vintagestory.Server/ServerSystemBlockSimulation.cs-408-		{
+Vintagestory.Server/ServerSystemBlockSimulation.cs-409-			ServerMain.Logger.Audit("{0} tried to interact with a block out of range.", player.PlayerName);
+Vintagestory.Server/ServerSystemBlockSimulation.cs-410-			RevertBlockInteractions(client.Player, blockSelection.Position);
+Vintagestory.Server/ServerSystemBlockSimulation.cs-411-			return;
+Vintagestory.Server/ServerSystemBlockSimulation.cs-412-		}
+Vintagestory.Server/ServerSystemBlockSimulation.cs-413-		EnumWorldAccessResponse enumWorldAccessResponse;
+Vintagestory.Server/ServerSystemBlockSimulation.cs-414-		if ((enumWorldAccessResponse = server.WorldMap.TestBlockAccess(client.Player, blockSelection, EnumBlockAccessFlags.Use)) != EnumWorldAccessResponse.Granted)
+Vintagestory.Server/ServerSystemBlockSimulation.cs-415-		{
+Vintagestory.Server/ServerSystemBlockSimulation.cs-416-			RevertBlockInteractions(client.Player, blockSelection.Position);
+Vintagestory.Server/ServerSystemBlockSimulation.cs-417-			string code = "noprivilege-use-" + enumWorldAccessResponse.ToString().ToLowerInvariant();
+Vintagestory.Server/ServerSystemBlockSimulation.cs-418-			LandClaim blockingLandClaimant = server.WorldMap.GetBlockingLandClaimant(client.Player, blockSelection.Position, EnumBlockAccessFlags.BuildOrBreak);
+Vintagestory.Server/ServerSystemBlockSimulation.cs-419-			client.Player.SendIngameError(code, null, blockingLandClaimant?.LastKnownOwnerName);
+Vintagestory.Server/ServerSystemBlockSimulation.cs-420-			return;
+Vintagestory.Server/ServerSystemBlockSimulation.cs-421-		}
+Vintagestory.Server/ServerSystemBlockSimulation.cs-422-		Block block = server.BlockAccessor.GetBlock(blockPos);
+Vintagestory.Server/ServerSystemBlockSimulation.cs-423-		EntityControls controls = player.Entity.Controls;
+Vintagestory.Server/ServerSystemBlockSimulation.cs-424-		float secondsPassed = (float)(server.ElapsedMilliseconds - controls.UsingBeginMS) / 1000f;
+Vintagestory.Server/ServerSystemBlockSimulation.cs-425-		switch ((EnumHandInteractNw)handInteraction.EnumHandInteract)
+Vintagestory.Server/ServerSystemBlockSimulation.cs-426-		{
+Vintagestory.Server/ServerSystemBlockSimulation.cs-427-		default:
+Vintagestory.Server/ServerSystemBlockSimulation.cs-428-			return;
+Vintagestory.Server/ServerSystemBlockSimulation.cs-429-		case EnumHandInteractNw.StartBlockUse:
+Vintagestory.Server/ServerSystemBlockSimulation.cs-430-			controls.HandUse = (block.OnBlockInteractStart(server, player, blockSelection) ? EnumHandInteract.BlockInteract : EnumHandInteract.None);
+Vintagestory.Server/ServerSystemBlockSimulation.cs-431-			controls.UsingBeginMS = server.ElapsedMilliseconds;
+Vintagestory.Server/ServerSystemBlockSimulation.cs-432-			controls.UsingCount = 0;
+--
+Vintagestory.Server/ServerSystemBlockSimulation.cs-496-		if (sendPlayerData)
+Vintagestory.Server/ServerSystemBlockSimulation.cs-497-		{
+Vintagestory.Server/ServerSystemBlockSimulation.cs-498-			server.SendOwnPlayerData(targetPlayer);
+Vintagestory.Server/ServerSystemBlockSimulation.cs-499-		}
+Vintagestory.Server/ServerSystemBlockSimulation.cs-500-	}
+Vintagestory.Server/ServerSystemBlockSimulation.cs-501-
+Vintagestory.Server/ServerSystemBlockSimulation.cs-502-	private bool TryModifyBlockInWorld(ServerPlayer player, Packet_ClientBlockPlaceOrBreak cmd)
+Vintagestory.Server/ServerSystemBlockSimulation.cs-503-	{
+Vintagestory.Server/ServerSystemBlockSimulation.cs-504-		BlockPos blockPos = new BlockPos(cmd.X, cmd.Y, cmd.Z);
+Vintagestory.Server/ServerSystemBlockSimulation.cs-505-		Vec3d hitPosition = new Vec3d(CollectibleNet.DeserializeDouble(cmd.HitX), CollectibleNet.DeserializeDouble(cmd.HitY), CollectibleNet.DeserializeDouble(cmd.HitZ));
+Vintagestory.Server/ServerSystemBlockSimulation.cs-506-		ItemSlot activeHotbarSlot = player.inventoryMgr.ActiveHotbarSlot;
+Vintagestory.Server/ServerSystemBlockSimulation.cs-507-		bool flag = server.PlayerHasPrivilege(player.ClientId, Privilege.pickingrange);
+Vintagestory.Server/ServerSystemBlockSimulation.cs:508:		if (server.Config.AntiAbuse >= EnumProtectionLevel.Basic && !flag && !((IPlayer)player).IsInInteractionRangeOf(blockPos, 0.7f))
+Vintagestory.Server/ServerSystemBlockSimulation.cs-509-		{
+Vintagestory.Server/ServerSystemBlockSimulation.cs-510-			ServerMain.Logger.Audit("Client {0} tried to break/place a block out of range | {1}", player.PlayerName, activeHotbarSlot.Itemstack?.ToString());
+Vintagestory.Server/ServerSystemBlockSimulation.cs-511-			activeHotbarSlot.MarkDirty();
+Vintagestory.Server/ServerSystemBlockSimulation.cs-512-			return false;
+Vintagestory.Server/ServerSystemBlockSimulation.cs-513-		}
+Vintagestory.Server/ServerSystemBlockSimulation.cs-514-		BlockSelection blockSelection = new BlockSelection
+Vintagestory.Server/ServerSystemBlockSimulation.cs-515-		{
+Vintagestory.Server/ServerSystemBlockSimulation.cs-516-			Face = BlockFacing.ALLFACES[cmd.OnBlockFace],
+Vintagestory.Server/ServerSystemBlockSimulation.cs-517-			Position = blockPos,
+Vintagestory.Server/ServerSystemBlockSimulation.cs-518-			HitPosition = hitPosition,
+Vintagestory.Server/ServerSystemBlockSimulation.cs-519-			SelectionBoxIndex = cmd.SelectionBoxIndex,
+Vintagestory.Server/ServerSystemBlockSimulation.cs-520-			DidOffset = (cmd.DidOffset > 0)
+Vintagestory.Server/ServerSystemBlockSimulation.cs-521-		};
+Vintagestory.Server/ServerSystemBlockSimulation.cs-522-		if (cmd.Mode == 1)
+Vintagestory.Server/ServerSystemBlockSimulation.cs-523-		{
+Vintagestory.Server/ServerSystemBlockSimulation.cs-524-			if (activeHotbarSlot == null || activeHotbarSlot.Itemstack == null)
+Vintagestory.Server/ServerSystemBlockSimulation.cs-525-			{
+Vintagestory.Server/ServerSystemBlockSimulation.cs-526-				ServerMain.Logger.Audit("{0} tried to place a block but rejected because the client hand is empty", player.PlayerName);
+Vintagestory.Server/ServerSystemBlockSimulation.cs-527-				return false;
+Vintagestory.Server/ServerSystemBlockSimulation.cs-528-			}
+Vintagestory.Server/ServerSystemBlockSimulation.cs-529-			if (activeHotbarSlot.Itemstack.Class != EnumItemClass.Block)
+Vintagestory.Server/ServerSystemBlockSimulation.cs-530-			{
+Vintagestory.Server/ServerSystemBlockSimulation.cs-531-				ServerMain.Logger.Audit("{0} tried to place a block but rejected because the itemstack in client hand is not a block {1}", player.PlayerName, activeHotbarSlot.Itemstack);
+Vintagestory.Server/ServerSystemBlockSimulation.cs-532-				return false;
+Vintagestory.Server/ServerSystemBlockSimulation.cs-533-			}

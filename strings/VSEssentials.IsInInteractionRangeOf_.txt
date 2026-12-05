@@ -1,0 +1,32 @@
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-107-			SingleComposer.Bounds.fixedOffsetY = 0.0;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-108-			SingleComposer.Bounds.absFixedX = vec3d.X - SingleComposer.Bounds.OuterWidth / 2.0;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-109-			SingleComposer.Bounds.absFixedY = (double)capi.Render.FrameHeight - vec3d.Y - SingleComposer.Bounds.OuterHeight * FloatyDialogAlign;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-110-			SingleComposer.Bounds.absMarginX = 0.0;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-111-			SingleComposer.Bounds.absMarginY = 0.0;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-112-		}
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-113-		base.OnRenderGUI(deltaTime);
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-114-	}
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-115-
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-116-	public override void OnFinalizeFrame(float dt)
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-117-	{
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-118-		base.OnFinalizeFrame(dt);
+Vintagestory.GameContent/GuiDialogCreatureContents.cs:119:		if (!capi.World.Player.IsInInteractionRangeOf(owningEntity))
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-120-		{
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-121-			capi.Event.EnqueueMainThreadTask(() =>
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-122-			{
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-123-				TryClose();
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-124-			}, "closedlg");
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-125-		}
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-126-	}
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-127-
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-128-	public override bool TryClose()
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-129-	{
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-130-		return base.TryClose();
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-131-	}
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-132-
+Vintagestory.GameContent/GuiDialogCreatureContents.cs:133:	[Obsolete("Prefer using player.IsInInteractionRangeOf. The dialog does not have an in-world position.", true)]
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-134-	public virtual bool IsInRangeOfBlock()
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-135-	{
+Vintagestory.GameContent/GuiDialogCreatureContents.cs:136:		return capi.World.Player.IsInInteractionRangeOf(owningEntity, 0f);
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-137-	}
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-138-}
