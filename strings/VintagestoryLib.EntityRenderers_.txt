@@ -1,0 +1,310 @@
+Vintagestory.Client.NoObf/ClientMain.cs-377-	internal Dictionary<BlockPos, BlockDamage> damagedBlocks = new Dictionary<BlockPos, BlockDamage>();
+Vintagestory.Client.NoObf/ClientMain.cs-378-
+Vintagestory.Client.NoObf/ClientMain.cs-379-	internal PickingRayUtil pickingRayUtil = new PickingRayUtil();
+Vintagestory.Client.NoObf/ClientMain.cs-380-
+Vintagestory.Client.NoObf/ClientMain.cs-381-	public TrackedPlayerProperties playerProperties = new TrackedPlayerProperties();
+Vintagestory.Client.NoObf/ClientMain.cs-382-
+Vintagestory.Client.NoObf/ClientMain.cs-383-	internal object asyncParticleSpawnersLock = new object();
+Vintagestory.Client.NoObf/ClientMain.cs-384-
+Vintagestory.Client.NoObf/ClientMain.cs-385-	internal List<ContinousParticleSpawnTaskDelegate> asyncParticleSpawners = new List<ContinousParticleSpawnTaskDelegate>();
+Vintagestory.Client.NoObf/ClientMain.cs-386-
+Vintagestory.Client.NoObf/ClientMain.cs-387-	internal List<IPointLight> pointlights = new List<IPointLight>();
+Vintagestory.Client.NoObf/ClientMain.cs-388-
+Vintagestory.Client.NoObf/ClientMain.cs:389:	internal Dictionary<long, EntityRenderer> EntityRenderers = new Dictionary<long, EntityRenderer>();
+Vintagestory.Client.NoObf/ClientMain.cs-390-
+Vintagestory.Client.NoObf/ClientMain.cs-391-	internal float[] toShadowMapSpaceMatrixFar = Mat4f.Create();
+Vintagestory.Client.NoObf/ClientMain.cs-392-
+Vintagestory.Client.NoObf/ClientMain.cs-393-	internal float[] toShadowMapSpaceMatrixNear = Mat4f.Create();
+Vintagestory.Client.NoObf/ClientMain.cs-394-
+Vintagestory.Client.NoObf/ClientMain.cs-395-	internal float[] shadowMvpMatrix = Mat4f.Create();
+Vintagestory.Client.NoObf/ClientMain.cs-396-
+Vintagestory.Client.NoObf/ClientMain.cs-397-	internal Vec3f FogColorSky = new Vec3f();
+Vintagestory.Client.NoObf/ClientMain.cs-398-
+Vintagestory.Client.NoObf/ClientMain.cs-399-	internal int skyGlowTextureId;
+Vintagestory.Client.NoObf/ClientMain.cs-400-
+Vintagestory.Client.NoObf/ClientMain.cs-401-	internal int skyTextureId;
+Vintagestory.Client.NoObf/ClientMain.cs-402-
+Vintagestory.Client.NoObf/ClientMain.cs-403-	internal int frameSeed;
+Vintagestory.Client.NoObf/ClientMain.cs-404-
+Vintagestory.Client.NoObf/ClientMain.cs-405-	internal ChunkRenderer chunkRenderer;
+Vintagestory.Client.NoObf/ClientMain.cs-406-
+Vintagestory.Client.NoObf/ClientMain.cs-407-	internal object dirtyChunksLastLock = new object();
+Vintagestory.Client.NoObf/ClientMain.cs-408-
+Vintagestory.Client.NoObf/ClientMain.cs-409-	internal UniqueQueue<long> dirtyChunksLast = new UniqueQueue<long>();
+Vintagestory.Client.NoObf/ClientMain.cs-410-
+Vintagestory.Client.NoObf/ClientMain.cs-411-	internal object dirtyChunksLock = new object();
+Vintagestory.Client.NoObf/ClientMain.cs-412-
+Vintagestory.Client.NoObf/ClientMain.cs-413-	internal UniqueQueue<long> dirtyChunks = new UniqueQueue<long>();
+Vintagestory.Client.NoObf/ClientMain.cs-414-
+--
+Vintagestory.Client.NoObf/ClientMain.cs-3518-	public void HighlightBlocks(IPlayer player, int slotId, List<BlockPos> blocks, List<int> colors, EnumHighlightBlocksMode mode = EnumHighlightBlocksMode.Absolute, EnumHighlightShape shape = EnumHighlightShape.Arbitrary, float scale = 1f)
+Vintagestory.Client.NoObf/ClientMain.cs-3519-	{
+Vintagestory.Client.NoObf/ClientMain.cs-3520-		eventManager?.TriggerHighlightBlocks(player, slotId, blocks, colors, mode, shape, scale);
+Vintagestory.Client.NoObf/ClientMain.cs-3521-	}
+Vintagestory.Client.NoObf/ClientMain.cs-3522-
+Vintagestory.Client.NoObf/ClientMain.cs-3523-	public void HighlightBlocks(IPlayer player, int slotId, List<BlockPos> blocks, EnumHighlightBlocksMode mode = EnumHighlightBlocksMode.Absolute, EnumHighlightShape shape = EnumHighlightShape.Arbitrary)
+Vintagestory.Client.NoObf/ClientMain.cs-3524-	{
+Vintagestory.Client.NoObf/ClientMain.cs-3525-		eventManager?.TriggerHighlightBlocks(player, slotId, blocks, null, mode, shape);
+Vintagestory.Client.NoObf/ClientMain.cs-3526-	}
+Vintagestory.Client.NoObf/ClientMain.cs-3527-
+Vintagestory.Client.NoObf/ClientMain.cs-3528-	public void RemoveEntityRenderer(Entity forEntity)
+Vintagestory.Client.NoObf/ClientMain.cs-3529-	{
+Vintagestory.Client.NoObf/ClientMain.cs:3530:		EntityRenderers.TryGetValue(forEntity.EntityId, out var value);
+Vintagestory.Client.NoObf/ClientMain.cs-3531-		value?.Dispose();
+Vintagestory.Client.NoObf/ClientMain.cs:3532:		EntityRenderers.Remove(forEntity.EntityId);
+Vintagestory.Client.NoObf/ClientMain.cs-3533-		forEntity.Properties.Client.Renderer = null;
+Vintagestory.Client.NoObf/ClientMain.cs-3534-	}
+Vintagestory.Client.NoObf/ClientMain.cs-3535-}
+--
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-18-		game.eventManager.RegisterRenderer(OnRenderOIT, EnumRenderStage.OIT, Name, 0.4);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-19-		game.eventManager.RegisterRenderer(OnRenderAfterOIT, EnumRenderStage.AfterOIT, Name, 0.7);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-20-		game.eventManager.RegisterRenderer(OnRenderFrame2D, EnumRenderStage.Ortho, Name, 0.4);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-21-		game.eventManager.RegisterRenderer(OnRenderFrameShadows, EnumRenderStage.ShadowFar, Name, 0.4);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-22-		game.eventManager.RegisterRenderer(OnRenderFrameShadows, EnumRenderStage.ShadowNear, Name, 0.4);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-23-	}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-24-
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-25-	private void OnBeforeRender(float dt)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-26-	{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-27-		int num = ClientSettings.ViewDistance * ClientSettings.ViewDistance;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-28-		Vec3d xYZ = game.EntityPlayer.Pos.XYZ;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-29-		int dimension = game.EntityPlayer.Pos.Dimension;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs:30:		foreach (KeyValuePair<long, EntityRenderer> entityRenderer in game.EntityRenderers)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-31-		{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-32-			Entity entity = entityRenderer.Value.entity;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-33-			if (game.frustumCuller.SphereInFrustum((float)entity.Pos.X, (float)entity.Pos.InternalY, (float)entity.Pos.Z, entity.FrustumSphereRadius) && entity.Pos.Dimension == dimension && (entity.AllowOutsideLoadedRange || (xYZ.HorizontalSquareDistanceTo(entity.Pos.X, entity.Pos.Z) < (float)num && (entity == game.EntityPlayer || game.WorldMap.IsChunkRe
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-34-			{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-35-				entity.IsRendered = true;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-36-				entityRenderer.Value.BeforeRender(dt);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-37-			}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-38-			else
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-39-			{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-40-				entity.IsRendered = false;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-41-			}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-42-			game.api.World.FrameProfiler.Mark("esr-beforeanim");
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-43-			try
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-44-			{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-45-				entity.AnimManager?.OnClientFrame(dt);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-46-			}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-47-			catch (Exception)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-48-			{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-49-				game.Logger.Error("Animations error for entity " + entity.Code.ToShortString() + " at " + entity.Pos.AsBlockPos);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-50-				throw;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-51-			}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-52-			game.api.World.FrameProfiler.Mark("esr-afteranim");
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-53-		}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-54-	}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-55-
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-56-	public void OnRenderOpaque3D(float deltaTime)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-57-	{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-58-		RuntimeStats.renderedEntities = 0;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-59-		game.GlMatrixModeModelView();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-60-		game.Platform.GlDisableCullFace();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-61-		game.Platform.GlToggleBlend(on: true);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-62-		game.Platform.GlEnableDepthTest();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs:63:		foreach (KeyValuePair<long, EntityRenderer> entityRenderer in game.EntityRenderers)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-64-		{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-65-			if (entityRenderer.Value.entity.IsRendered)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-66-			{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-67-				entityRenderer.Value.DoRender3DOpaque(deltaTime, isShadowPass: false);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-68-				RuntimeStats.renderedEntities++;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-69-			}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-70-		}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-71-		ScreenManager.FrameProfiler.Mark("ree-op");
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-72-		ShaderProgramEntityanimated entityanimated = ShaderPrograms.Entityanimated;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-73-		entityanimated.Use();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-74-		entityanimated.RgbaAmbientIn = game.api.renderapi.AmbientColor;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-75-		entityanimated.RgbaFogIn = game.api.renderapi.FogColor;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-76-		entityanimated.FogMinIn = game.api.renderapi.FogMin;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-77-		entityanimated.FogDensityIn = game.api.renderapi.FogDensity;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-78-		entityanimated.ProjectionMatrix = game.CurrentProjectionMatrix;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-79-		entityanimated.EntityTex2D = game.EntityAtlasManager.AtlasTextures[0].TextureId;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-80-		entityanimated.AlphaTest = 0.05f;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-81-		entityanimated.LightPosition = game.shUniforms.LightPosition3D;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-82-		game.Platform.GlDisableCullFace();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-83-		game.GlMatrixModeModelView();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-84-		game.GlPushMatrix();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-85-		game.GlLoadMatrix(game.MainCamera.CameraMatrixOrigin);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-86-		game.Platform.GlToggleBlend(on: true);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs:87:		foreach (KeyValuePair<long, EntityRenderer> entityRenderer2 in game.EntityRenderers)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-88-		{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-89-			if (entityRenderer2.Value.entity.IsRendered)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-90-			{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-91-				entityRenderer2.Value.DoRender3DOpaqueBatched(deltaTime, isShadowPass: false);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-92-			}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-93-		}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-94-		game.GlPopMatrix();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-95-		entityanimated.Stop();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-96-		ScreenManager.FrameProfiler.Mark("ree-op-b");
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-97-		game.Platform.GlToggleBlend(on: false);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-98-	}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-99-
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-100-	private void OnRenderOIT(float dt)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-101-	{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-102-	}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-103-
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-104-	private void OnRenderAfterOIT(float dt)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-105-	{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-106-		game.GlMatrixModeModelView();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-107-		game.Platform.GlDisableCullFace();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-108-		game.Platform.GlToggleBlend(on: true);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-109-		game.Platform.GlEnableDepthTest();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs:110:		foreach (KeyValuePair<long, EntityRenderer> entityRenderer in game.EntityRenderers)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-111-		{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-112-			if (entityRenderer.Value.entity.IsRendered)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-113-			{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-114-				entityRenderer.Value.DoRender3DAfterOIT(dt, isShadowPass: false);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-115-			}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-116-		}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-117-	}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-118-
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-119-	private void OnRenderFrameShadows(float dt)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-120-	{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-121-		int dimension = game.EntityPlayer.Pos.Dimension;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-122-		ShaderProgramChunkshadowmap shaderProgramChunkshadowmap = (ShaderProgramChunkshadowmap)ShaderProgramBase.CurrentShaderProgram;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-123-		if (game.api.Render.UseSSBOs)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-124-		{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-125-			shaderProgramChunkshadowmap.Stop();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-126-			shaderProgramChunkshadowmap = (ShaderProgramChunkshadowmap)game.api.Shader.GetProgram(42);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-127-			shaderProgramChunkshadowmap.Use();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-128-		}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs:129:		foreach (KeyValuePair<long, EntityRenderer> entityRenderer in game.EntityRenderers)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-130-		{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-131-			Entity entity = entityRenderer.Value.entity;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-132-			if (game.frustumCuller.SphereInFrustum((float)entity.Pos.X, (float)entity.Pos.InternalY, (float)entity.Pos.Z, 3.0) && (entity == game.EntityPlayer || (game.WorldMap.IsValidPos((int)entity.Pos.X, (int)entity.Pos.InternalY, (int)entity.Pos.Z) && game.WorldMap.IsChunkRendered(entity.Pos))) && entity.Pos.Dimension == dimension)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-133-			{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-134-				entity.IsShadowRendered = true;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-135-				entityRenderer.Value.DoRender3DOpaque(dt, isShadowPass: true);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-136-			}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-137-			else
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-138-			{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-139-				entity.IsShadowRendered = false;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-140-			}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-141-		}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-142-		shaderProgramChunkshadowmap.Stop();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-143-		ShaderProgramShadowmapentityanimated shadowmapentityanimated = ShaderPrograms.Shadowmapentityanimated;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-144-		shadowmapentityanimated.Use();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-145-		shadowmapentityanimated.ProjectionMatrix = game.CurrentProjectionMatrix;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-146-		shadowmapentityanimated.EntityTex2D = game.EntityAtlasManager.AtlasTextures[0].TextureId;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-147-		_ = game.api.Render;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-148-		_ = game.api.World.Player.Entity;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs:149:		foreach (KeyValuePair<long, EntityRenderer> entityRenderer2 in game.EntityRenderers)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-150-		{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-151-			if (entityRenderer2.Value.entity.IsShadowRendered)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-152-			{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-153-				entityRenderer2.Value.DoRender3DOpaqueBatched(dt, isShadowPass: true);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-154-			}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-155-		}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-156-		shadowmapentityanimated.Stop();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-157-		shaderProgramChunkshadowmap.Use();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-158-		shaderProgramChunkshadowmap.MvpMatrix = game.shadowMvpMatrix;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-159-	}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-160-
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-161-	private void OnRenderFrame2D(float dt)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-162-	{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs:163:		foreach (KeyValuePair<long, EntityRenderer> entityRenderer in game.EntityRenderers)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-164-		{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-165-			Entity entity = entityRenderer.Value.entity;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-166-			EntityRenderer value = entityRenderer.Value;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-167-			if (entity.IsRendered)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-168-			{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-169-				value.DoRender2D(dt);
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-170-			}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-171-		}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-172-		ScreenManager.FrameProfiler.Mark("ree2d-d");
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-173-	}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-174-
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-175-	public override void Dispose(ClientMain game)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-176-	{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs:177:		foreach (KeyValuePair<long, EntityRenderer> entityRenderer in game.EntityRenderers)
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-178-		{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-179-			entityRenderer.Value.Dispose();
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-180-		}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-181-	}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-182-
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-183-	public override EnumClientSystemType GetSystemType()
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-184-	{
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-185-		return EnumClientSystemType.Render;
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-186-	}
+Vintagestory.Client.NoObf/SystemRenderEntities.cs-187-}
+--
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-14-	{
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-15-		TryOpen();
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-16-		game = (ClientMain)capi.World;
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-17-	}
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-18-
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-19-	public override void OnRenderGUI(float deltaTime)
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-20-	{
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-21-		int dimension = game.EntityPlayer.Pos.Dimension;
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-22-		foreach (Entity value2 in game.LoadedEntities.Values)
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-23-		{
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-24-			if (game.frustumCuller.SphereInFrustum((float)value2.Pos.X, (float)(value2.Pos.Y + value2.LocalEyePos.Y), (float)value2.Pos.Z, 0.5) && value2.Pos.Dimension == dimension)
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-25-			{
+Vintagestory.Client.NoObf/HudEntityNameTags.cs:26:				game.EntityRenderers.TryGetValue(value2.EntityId, out var value);
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-27-				value?.DoRender2D(deltaTime);
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-28-			}
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-29-		}
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-30-	}
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-31-
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-32-	public override bool TryClose()
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-33-	{
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-34-		return false;
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-35-	}
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-36-
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-37-	public override bool ShouldReceiveKeyboardEvents()
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-38-	{
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-39-		return false;
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-40-	}
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-41-
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-42-	public override bool ShouldReceiveRenderEvents()
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-43-	{
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-44-		return true;
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-45-	}
+Vintagestory.Client.NoObf/HudEntityNameTags.cs-46-}
+--
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-89-		{
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-90-			value.NearestPlayerDistance = (float)value.Pos.DistanceTo(game.EntityPlayer.Pos);
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-91-			long num = game.WorldMap.ChunkIndex3D(value.Pos);
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-92-			if (value.InChunkIndex3d != num)
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-93-			{
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-94-				game.UpdateEntityChunk(value, num);
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-95-			}
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-96-		}
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-97-	}
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-98-
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-99-	private void OnEntitySpawnOrLoaded(Entity entity, bool loaded)
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-100-	{
+Vintagestory.Client.NoObf/ClientSystemEntities.cs:101:		if (game.EntityRenderers.ContainsKey(entity.EntityId) || string.IsNullOrEmpty(entity.Properties.Client.RendererName))
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-102-		{
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-103-			return;
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-104-		}
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-105-		if (ClientMain.ClassRegistry.EntityRendererClassNameToTypeMapping.ContainsKey(entity.Properties.Client.RendererName))
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-106-		{
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-107-			try
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-108-			{
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-109-				entity.Properties.Client.Renderer = ClientMain.ClassRegistry.CreateEntityRenderer(entity.Properties.Client.RendererName, entity, game.api);
+Vintagestory.Client.NoObf/ClientSystemEntities.cs:110:				game.EntityRenderers.Add(entity.EntityId, entity.Properties.Client.Renderer);
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-111-			}
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-112-			catch (Exception e)
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-113-			{
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-114-				game.Platform.Logger.Error("Exception while loading entity " + entity.GetType()?.ToString() + " and creating renderer, entity will be invisible!");
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-115-				if (entity is EntityItem entityItem)
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-116-				{
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-117-					game.Platform.Logger.Error("Was EntityItem with slot:" + ((entityItem.Slot == null) ? "null" : entityItem.Slot.ToString()));
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-118-				}
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-119-				game.Platform.Logger.Error(e);
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-120-			}
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-121-		}
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-122-		else
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-123-		{
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-124-			game.Platform.Logger.Error("Couldn't find renderer for entity " + entity.GetType()?.ToString() + ", entity will be invisible!");
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-125-		}
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-126-		if (loaded)
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-127-		{
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-128-			entity.OnEntityLoaded();
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-129-		}
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-130-		else
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-131-		{
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-132-			entity.OnEntitySpawn();
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-133-		}
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-134-		if (entity is EntityPlayer entityPlayer)
+Vintagestory.Client.NoObf/ClientSystemEntities.cs-135-		{

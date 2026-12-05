@@ -1,0 +1,99 @@
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-186-					{
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-187-						renderMode = RenderMode.ImmersiveFirstPerson;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-188-						return;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-189-					}
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-190-				}
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-191-				renderMode = RenderMode.FirstPerson;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-192-				return;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-193-			}
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-194-		}
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-195-		renderMode = RenderMode.ThirdPerson;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-196-	}
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-197-
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs:198:	public override void RenderToGui(float dt, double posX, double posY, double posZ, float yawDelta, float size)
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-199-	{
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-200-		if (entityPlayer.TpAnimManager?.Animator != null && entity.AnimManager?.Animator != null)
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-201-		{
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-202-			IShaderProgram currentActiveShader = capi.Render.CurrentActiveShader;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-203-			if (capi.IsGamePaused)
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-204-			{
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-205-				entityPlayer.TpAnimManager.StopAllAnimations();
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-206-				entityPlayer.TpAnimManager.StartAnimation("idle");
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-207-				bool isRendered = entity.IsRendered;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-208-				entity.IsRendered = true;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-209-				entityPlayer.TpAnimManager.RunWhilePaused = true;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-210-				entityPlayer.TpAnimManager.OnClientFrame(dt);
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-211-				entity.IsRendered = isRendered;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-212-				entityPlayer.TpAnimManager.RunWhilePaused = false;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-213-			}
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-214-			currentActiveShader.Uniform("applyAnimation", guiAnimations ? 1 : 0);
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-215-			currentActiveShader.UBOs["Animation"].Update((object)entityPlayer.TpAnimManager.Animator.Matrices, 0, entity.AnimManager.Animator.MaxJointId * 16 * 4);
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-216-			if (IsSelf)
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-217-			{
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-218-				meshRefOpaque = thirdPersonMeshRef;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-219-			}
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs:220:			base.RenderToGui(dt, posX, posY, posZ, yawDelta, size);
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-221-			currentActiveShader.Uniform("applyAnimation", 0);
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-222-		}
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-223-	}
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-224-
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-225-	public override void DoRender2D(float dt)
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-226-	{
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-227-		if (IsSelf)
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-228-		{
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-229-			IClientPlayer clientPlayer = player;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-230-			if (clientPlayer != null && clientPlayer.CameraMode == EnumCameraMode.FirstPerson)
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-231-			{
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-232-				return;
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-233-			}
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-234-		}
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-235-		base.DoRender2D(dt);
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-236-	}
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-237-
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-238-	public override Vec3d getAboveHeadPosition(EntityPlayer entityPlayer)
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-239-	{
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-240-		if (IsSelf)
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-241-		{
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-242-			return new Vec3d(entityPlayer.CameraPos.X + entityPlayer.LocalEyePos.X, entityPlayer.CameraPos.Y + 0.4 + entityPlayer.LocalEyePos.Y, entityPlayer.CameraPos.Z + entityPlayer.LocalEyePos.Z);
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-243-		}
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-244-		return base.getAboveHeadPosition(entityPlayer);
+Vintagestory.GameContent/EntityPlayerShapeRenderer.cs-245-	}
+--
+Vintagestory.GameContent/EntityShapeRenderer.cs-569-			foreach (AdvancedParticleProperties advancedParticleProperties in array)
+Vintagestory.GameContent/EntityShapeRenderer.cs-570-			{
+Vintagestory.GameContent/EntityShapeRenderer.cs-571-				advancedParticleProperties.WindAffectednesAtPos = num3;
+Vintagestory.GameContent/EntityShapeRenderer.cs-572-				advancedParticleProperties.WindAffectednes = num3;
+Vintagestory.GameContent/EntityShapeRenderer.cs-573-				advancedParticleProperties.basePos.X = (double)vec4f.X + entityPlayer.CameraPos.X;
+Vintagestory.GameContent/EntityShapeRenderer.cs-574-				advancedParticleProperties.basePos.Y = (double)vec4f.Y + entityPlayer.CameraPos.Y;
+Vintagestory.GameContent/EntityShapeRenderer.cs-575-				advancedParticleProperties.basePos.Z = (double)vec4f.Z + entityPlayer.CameraPos.Z;
+Vintagestory.GameContent/EntityShapeRenderer.cs-576-				eagent.World.SpawnParticles(advancedParticleProperties);
+Vintagestory.GameContent/EntityShapeRenderer.cs-577-			}
+Vintagestory.GameContent/EntityShapeRenderer.cs-578-		}
+Vintagestory.GameContent/EntityShapeRenderer.cs-579-	}
+Vintagestory.GameContent/EntityShapeRenderer.cs-580-
+Vintagestory.GameContent/EntityShapeRenderer.cs:581:	public override void RenderToGui(float dt, double posX, double posY, double posZ, float yawDelta, float size)
+Vintagestory.GameContent/EntityShapeRenderer.cs-582-	{
+Vintagestory.GameContent/EntityShapeRenderer.cs-583-		float[] array = new float[16];
+Vintagestory.GameContent/EntityShapeRenderer.cs-584-		ModelMat.CopyTo(array);
+Vintagestory.GameContent/EntityShapeRenderer.cs-585-		loadModelMatrixForGui(entity, posX, posY, posZ, yawDelta, size);
+Vintagestory.GameContent/EntityShapeRenderer.cs-586-		if (meshRefOpaque != null)
+Vintagestory.GameContent/EntityShapeRenderer.cs-587-		{
+Vintagestory.GameContent/EntityShapeRenderer.cs-588-			capi.Render.CurrentActiveShader.UniformMatrix("projectionMatrix", capi.Render.CurrentProjectionMatrix);
+Vintagestory.GameContent/EntityShapeRenderer.cs-589-			capi.Render.CurrentActiveShader.UniformMatrix("modelViewMatrix", GetModelMatrixForGui(dt, posX, posY, posZ, yawDelta, size));
+Vintagestory.GameContent/EntityShapeRenderer.cs-590-			capi.Render.RenderMultiTextureMesh(meshRefOpaque, "tex2d");
+Vintagestory.GameContent/EntityShapeRenderer.cs-591-		}
+Vintagestory.GameContent/EntityShapeRenderer.cs-592-		if (!entity.ShapeFresh)
+Vintagestory.GameContent/EntityShapeRenderer.cs-593-		{
+Vintagestory.GameContent/EntityShapeRenderer.cs-594-			TesselateShape();
+Vintagestory.GameContent/EntityShapeRenderer.cs-595-		}
+Vintagestory.GameContent/EntityShapeRenderer.cs-596-		ModelMat = array;
+Vintagestory.GameContent/EntityShapeRenderer.cs-597-	}
+Vintagestory.GameContent/EntityShapeRenderer.cs-598-
+Vintagestory.GameContent/EntityShapeRenderer.cs-599-	protected virtual float[] GetModelMatrixForGui(float dt, double posX, double posY, double posZ, float yawDelta, float size)
+Vintagestory.GameContent/EntityShapeRenderer.cs-600-	{
+Vintagestory.GameContent/EntityShapeRenderer.cs-601-		Mat4f.Mul(ModelMat, capi.Render.CurrentModelviewMatrix, ModelMat);
+Vintagestory.GameContent/EntityShapeRenderer.cs-602-		Mat4f.Translate(ModelMat, ModelMat, new float[3] { 0.5f, 0f, 0.5f });
+Vintagestory.GameContent/EntityShapeRenderer.cs-603-		Mat4f.Scale(ModelMat, ModelMat, new float[3] { 1f, 1f, -1f });
+Vintagestory.GameContent/EntityShapeRenderer.cs-604-		Mat4f.Translate(ModelMat, ModelMat, new float[3] { -0.5f, 0f, -0.5f });
+Vintagestory.GameContent/EntityShapeRenderer.cs-605-		return ModelMat;
+Vintagestory.GameContent/EntityShapeRenderer.cs-606-	}

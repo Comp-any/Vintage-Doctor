@@ -1,0 +1,450 @@
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-10-
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-11-	private float accum1s;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-12-
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-13-	private float targetIntensity;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-14-
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-15-	public DrunkPerceptionEffect(ICoreClientAPI capi)
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-16-		: base(capi)
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-17-	{
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-18-	}
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-19-
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-20-	public override void OnBeforeGameRender(float dt)
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-21-	{
+Vintagestory.API.Client/DrunkPerceptionEffect.cs:22:		if (!capi.IsGamePaused && capi.World.Player.Entity.AnimManager.HeadController != null)
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-23-		{
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-24-			capi.Render.ShaderUniforms.PerceptionEffectIntensity = Intensity;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-25-			accum1s += dt;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-26-			if (accum1s > 1f)
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-27-			{
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-28-				accum1s = 0f;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-29-				targetIntensity = capi.World.Player.Entity.WatchedAttributes.GetFloat("intoxication");
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-30-			}
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-31-			Intensity += (targetIntensity - Intensity) * dt / 3f;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-32-			accum = (float)((double)capi.InWorldEllapsedMilliseconds / 3000.0 % 100.0 * Math.PI);
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-33-			float num = Intensity / 250f;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-34-			float num2 = (float)(Math.Cos((double)accum / 1.15) + Math.Cos(accum / 1.35f)) * num / 2f;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-35-			capi.World.Player.Entity.Pos.Pitch += num2;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-36-			capi.Input.MousePitch += num2;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-37-			capi.Input.MouseYaw += (float)(Math.Sin((double)accum / 1.1) + Math.Sin(accum / 1.5f) + Math.Sin(accum / 5f) * 0.20000000298023224) * num;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-38-			if (!capi.Input.MouseGrabbed)
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-39-			{
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-40-				capi.World.Player.Entity.Pos.Yaw = capi.Input.MouseYaw;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-41-			}
+Vintagestory.API.Client/DrunkPerceptionEffect.cs:42:			IHeadController headController = capi.World.Player.Entity.AnimManager.HeadController;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-43-			headController.YawOffset = (float)(Math.Cos((double)accum / 1.12) + Math.Cos(accum / 1.2f) + Math.Cos(accum / 4f) * 0.20000000298023224) * num * 60f;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-44-			accum /= 2f;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-45-			headController.PitchOffset = (float)(Math.Sin((double)accum / 1.12) + Math.Sin(accum / 1.2f) + Math.Sin(accum / 4f) * 0.20000000298023224) * num * 30f;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-46-			headController.PitchOffset = (float)(Math.Sin((double)accum / 1.12) + Math.Sin(accum / 1.2f) + Math.Sin(accum / 4f) * 0.20000000298023224) * num * 30f;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-47-			double num3 = (float)((double)capi.InWorldEllapsedMilliseconds / 9000.0 % 100.0 * Math.PI);
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-48-			float perceptionEffectIntensity = capi.Render.ShaderUniforms.PerceptionEffectIntensity;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-49-			float num4 = GameMath.Clamp((float)Math.Abs(Math.Cos(num3 / 1.12) + Math.Sin(num3 / 2.2) + Math.Cos(num3 * 2.3)) * perceptionEffectIntensity * 2f, perceptionEffectIntensity / 3f, 1.8f);
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-50-			capi.Render.ShaderUniforms.AmbientBloomLevelAdd[1] = num4;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-51-		}
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-52-	}
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-53-
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-54-	public override void ApplyToFpHand(Matrixf modelMat)
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-55-	{
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-56-		float num = Intensity / 10f;
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-57-		modelMat.Translate(GameMath.Sin(accum) * num, (double)GameMath.Sin(accum) * 1.2 * (double)num, 0.0);
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-58-		modelMat.RotateX(GameMath.Cos(accum * 0.8f) * num);
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-59-		modelMat.RotateZ(GameMath.Cos(accum * 1.1f) * num);
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-60-	}
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-61-
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-62-	public override void ApplyToTpPlayer(EntityPlayer entityPlr, float[] modelMatrix, float? playerIntensity = null)
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-63-	{
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-64-		if (entityPlr.Player is IClientPlayer clientPlayer && entityPlr.AnimManager.Animator != null && (clientPlayer.CameraMode != EnumCameraMode.FirstPerson || clientPlayer.ImmersiveFpMode))
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-65-		{
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-66-			float num = ((!playerIntensity.HasValue) ? Intensity : playerIntensity.Value);
+Vintagestory.API.Client/DrunkPerceptionEffect.cs-67-			ElementPose posebyName = entityPlr.AnimManager.Animator.GetPosebyName("root");
+--
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-10-
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-11-	private float accum1s;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-12-
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-13-	private float targetIntensity;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-14-
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-15-	public PsychedelicPerceptionEffect(ICoreClientAPI capi)
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-16-		: base(capi)
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-17-	{
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-18-	}
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-19-
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-20-	public override void OnBeforeGameRender(float dt)
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-21-	{
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs:22:		if (!capi.IsGamePaused && capi.World.Player.Entity.AnimManager.HeadController != null)
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-23-		{
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-24-			capi.Render.ShaderUniforms.PerceptionEffectIntensity = Intensity;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-25-			capi.Render.ShaderUniforms.PsychedelicStrength = Intensity * 2f;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-26-			capi.World.Player.Entity.HeadBobbingAmplitude = GameMath.Clamp(1f - Intensity * 5f, 0f, 1f);
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-27-			accum1s += dt;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-28-			if (accum1s > 1f)
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-29-			{
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-30-				accum1s = 0f;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-31-				targetIntensity = capi.World.Player.Entity.WatchedAttributes.GetFloat("psychedelic") / 2f;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-32-			}
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-33-			Intensity += (targetIntensity - Intensity) * dt / 3f;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-34-			accum = (float)((double)capi.InWorldEllapsedMilliseconds / 3000.0 % 100.0 * Math.PI);
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-35-			float num = Intensity / 250f / 2f / 4f;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-36-			float num2 = accum / 4f;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-37-			float num3 = (float)(Math.Cos((double)num2 / 1.15) + Math.Cos(num2 / 1.35f)) * num;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-38-			capi.World.Player.Entity.Pos.Pitch += num3;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-39-			capi.Input.MousePitch += num3;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-40-			capi.Input.MouseYaw += (float)(Math.Sin((double)num2 / 1.1) + Math.Sin(num2 / 1.5f) + Math.Sin(num2 / 5f) * 0.20000000298023224) * num;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-41-			if (!capi.Input.MouseGrabbed)
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-42-			{
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-43-				capi.World.Player.Entity.Pos.Yaw = capi.Input.MouseYaw;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-44-			}
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs:45:			IHeadController headController = capi.World.Player.Entity.AnimManager.HeadController;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-46-			headController.YawOffset = (float)(Math.Cos((double)num2 / 1.12) + Math.Cos(num2 / 1.2f) + Math.Cos(num2 / 4f) * 0.20000000298023224) * num * 60f;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-47-			num2 /= 2f;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-48-			headController.PitchOffset = (float)(Math.Sin((double)num2 / 1.12) + Math.Sin(num2 / 1.2f) + Math.Sin(num2 / 4f) * 0.20000000298023224) * num * 30f;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-49-			double num4 = (float)((double)capi.InWorldEllapsedMilliseconds / 9000.0 % 100.0 * Math.PI);
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-50-			float perceptionEffectIntensity = capi.Render.ShaderUniforms.PerceptionEffectIntensity;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-51-			float num5 = GameMath.Clamp((0.4f + (float)Math.Abs(Math.Cos(num4 / 1.12) + Math.Sin(num4 / 2.2) + Math.Cos(num4 * 2.3))) * perceptionEffectIntensity, 0f, 1.5f);
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-52-			capi.Render.ShaderUniforms.AmbientBloomLevelAdd[2] = num5;
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-53-		}
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-54-	}
+Vintagestory.API.Client/PsychedelicPerceptionEffect.cs-55-}
+--
+Vintagestory.API.Common/IHeadController.cs-1-namespace Vintagestory.API.Common;
+Vintagestory.API.Common/IHeadController.cs-2-
+Vintagestory.API.Common/IHeadController.cs:3:public interface IHeadController
+Vintagestory.API.Common/IHeadController.cs-4-{
+Vintagestory.API.Common/IHeadController.cs-5-	float YawOffset { get; set; }
+Vintagestory.API.Common/IHeadController.cs-6-
+Vintagestory.API.Common/IHeadController.cs-7-	float PitchOffset { get; set; }
+Vintagestory.API.Common/IHeadController.cs-8-
+Vintagestory.API.Common/IHeadController.cs-9-	void OnFrame(float dt);
+Vintagestory.API.Common/IHeadController.cs-10-}
+--
+Vintagestory.API.Common/IAnimationManager.cs-10-/// Currently implemented by <see cref="T:Vintagestory.API.Common.ServerAnimator" />
+Vintagestory.API.Common/IAnimationManager.cs-11-/// </summary>
+Vintagestory.API.Common/IAnimationManager.cs-12-public interface IAnimationManager : IDisposable
+Vintagestory.API.Common/IAnimationManager.cs-13-{
+Vintagestory.API.Common/IAnimationManager.cs-14-	/// <summary>
+Vintagestory.API.Common/IAnimationManager.cs-15-	/// The animator for this animation manager
+Vintagestory.API.Common/IAnimationManager.cs-16-	/// </summary>
+Vintagestory.API.Common/IAnimationManager.cs-17-	IAnimator Animator { get; set; }
+Vintagestory.API.Common/IAnimationManager.cs-18-
+Vintagestory.API.Common/IAnimationManager.cs-19-	/// <summary>
+Vintagestory.API.Common/IAnimationManager.cs-20-	/// The head controller for this manager.
+Vintagestory.API.Common/IAnimationManager.cs-21-	/// </summary>
+Vintagestory.API.Common/IAnimationManager.cs:22:	IHeadController HeadController { get; set; }
+Vintagestory.API.Common/IAnimationManager.cs-23-
+Vintagestory.API.Common/IAnimationManager.cs-24-	/// <summary>
+Vintagestory.API.Common/IAnimationManager.cs-25-	/// Whether or not the animation is dirty.
+Vintagestory.API.Common/IAnimationManager.cs-26-	/// </summary>
+Vintagestory.API.Common/IAnimationManager.cs-27-	bool AnimationsDirty { get; set; }
+Vintagestory.API.Common/IAnimationManager.cs-28-
+Vintagestory.API.Common/IAnimationManager.cs-29-	/// <summary>
+Vintagestory.API.Common/IAnimationManager.cs-30-	/// Gets the AnimationMetaData for the target action.
+Vintagestory.API.Common/IAnimationManager.cs-31-	/// </summary>
+Vintagestory.API.Common/IAnimationManager.cs-32-	Dictionary<string, AnimationMetaData> ActiveAnimationsByAnimCode { get; }
+Vintagestory.API.Common/IAnimationManager.cs-33-
+Vintagestory.API.Common/IAnimationManager.cs-34-	bool AdjustCollisionBoxToAnimation { get; }
+Vintagestory.API.Common/IAnimationManager.cs-35-
+Vintagestory.API.Common/IAnimationManager.cs-36-	event StartAnimationDelegate OnStartAnimation;
+Vintagestory.API.Common/IAnimationManager.cs-37-
+Vintagestory.API.Common/IAnimationManager.cs-38-	event StartAnimationDelegate OnAnimationReceived;
+Vintagestory.API.Common/IAnimationManager.cs-39-
+Vintagestory.API.Common/IAnimationManager.cs-40-	event Action<string> OnAnimationStopped;
+Vintagestory.API.Common/IAnimationManager.cs-41-
+Vintagestory.API.Common/IAnimationManager.cs-42-	/// <summary>
+Vintagestory.API.Common/IAnimationManager.cs-43-	/// Initialization call for the animation manager.
+Vintagestory.API.Common/IAnimationManager.cs-44-	/// </summary>
+Vintagestory.API.Common/IAnimationManager.cs-45-	/// <param name="api">The core API</param>
+Vintagestory.API.Common/IAnimationManager.cs-46-	/// <param name="entity">The entity being animated.</param>
+Vintagestory.API.Common/IAnimationManager.cs-47-	void Init(ICoreAPI api, Entity entity);
+--
+Vintagestory.API.Common/NoAnimationManager.cs-7-
+Vintagestory.API.Common/NoAnimationManager.cs-8-/// <summary>
+Vintagestory.API.Common/NoAnimationManager.cs-9-/// A No-Animation Manager built off of <see cref="T:Vintagestory.API.Common.IAnimationManager" />.
+Vintagestory.API.Common/NoAnimationManager.cs-10-/// </summary>
+Vintagestory.API.Common/NoAnimationManager.cs-11-public class NoAnimationManager : IAnimationManager, IDisposable
+Vintagestory.API.Common/NoAnimationManager.cs-12-{
+Vintagestory.API.Common/NoAnimationManager.cs-13-	public IAnimator Animator { get; set; }
+Vintagestory.API.Common/NoAnimationManager.cs-14-
+Vintagestory.API.Common/NoAnimationManager.cs-15-	public bool AnimationsDirty { get; set; }
+Vintagestory.API.Common/NoAnimationManager.cs-16-
+Vintagestory.API.Common/NoAnimationManager.cs-17-	public Dictionary<string, AnimationMetaData> ActiveAnimationsByAnimCode => new Dictionary<string, AnimationMetaData>();
+Vintagestory.API.Common/NoAnimationManager.cs-18-
+Vintagestory.API.Common/NoAnimationManager.cs:19:	public IHeadController HeadController { get; set; }
+Vintagestory.API.Common/NoAnimationManager.cs-20-
+Vintagestory.API.Common/NoAnimationManager.cs-21-	public bool AdjustCollisionBoxToAnimation
+Vintagestory.API.Common/NoAnimationManager.cs-22-	{
+Vintagestory.API.Common/NoAnimationManager.cs-23-		get
+Vintagestory.API.Common/NoAnimationManager.cs-24-		{
+Vintagestory.API.Common/NoAnimationManager.cs-25-			throw new NotImplementedException();
+Vintagestory.API.Common/NoAnimationManager.cs-26-		}
+Vintagestory.API.Common/NoAnimationManager.cs-27-	}
+Vintagestory.API.Common/NoAnimationManager.cs-28-
+Vintagestory.API.Common/NoAnimationManager.cs-29-	public event StartAnimationDelegate OnStartAnimation;
+Vintagestory.API.Common/NoAnimationManager.cs-30-
+Vintagestory.API.Common/NoAnimationManager.cs-31-	public event Action<string> OnAnimationStopped;
+Vintagestory.API.Common/NoAnimationManager.cs-32-
+Vintagestory.API.Common/NoAnimationManager.cs-33-	public event StartAnimationDelegate OnAnimationReceived;
+Vintagestory.API.Common/NoAnimationManager.cs-34-
+Vintagestory.API.Common/NoAnimationManager.cs-35-	public NoAnimationManager()
+Vintagestory.API.Common/NoAnimationManager.cs-36-	{
+Vintagestory.API.Common/NoAnimationManager.cs-37-		Animator = new NoAnimator();
+Vintagestory.API.Common/NoAnimationManager.cs-38-	}
+Vintagestory.API.Common/NoAnimationManager.cs-39-
+Vintagestory.API.Common/NoAnimationManager.cs-40-	public void CopyOverAnimStates(RunningAnimation[] copyOverAnims, IAnimator animator)
+Vintagestory.API.Common/NoAnimationManager.cs-41-	{
+Vintagestory.API.Common/NoAnimationManager.cs-42-		throw new NotImplementedException();
+Vintagestory.API.Common/NoAnimationManager.cs-43-	}
+Vintagestory.API.Common/NoAnimationManager.cs-44-
+--
+Vintagestory.API.Common/AnimationManager.cs-39-	/// Are the animations dirty in this AnimationManager?
+Vintagestory.API.Common/AnimationManager.cs-40-	/// </summary>
+Vintagestory.API.Common/AnimationManager.cs-41-	public bool AnimationsDirty { get; set; }
+Vintagestory.API.Common/AnimationManager.cs-42-
+Vintagestory.API.Common/AnimationManager.cs-43-	/// <summary>
+Vintagestory.API.Common/AnimationManager.cs-44-	/// The animator for the animation manager.
+Vintagestory.API.Common/AnimationManager.cs-45-	/// </summary>
+Vintagestory.API.Common/AnimationManager.cs-46-	public IAnimator Animator { get; set; }
+Vintagestory.API.Common/AnimationManager.cs-47-
+Vintagestory.API.Common/AnimationManager.cs-48-	/// <summary>
+Vintagestory.API.Common/AnimationManager.cs-49-	/// The entity head controller for this animator.
+Vintagestory.API.Common/AnimationManager.cs-50-	/// </summary>
+Vintagestory.API.Common/AnimationManager.cs:51:	public IHeadController HeadController { get; set; }
+Vintagestory.API.Common/AnimationManager.cs-52-
+Vintagestory.API.Common/AnimationManager.cs-53-	Dictionary<string, AnimationMetaData> IAnimationManager.ActiveAnimationsByAnimCode => ActiveAnimationsByAnimCode;
+Vintagestory.API.Common/AnimationManager.cs-54-
+Vintagestory.API.Common/AnimationManager.cs-55-	public bool AdjustCollisionBoxToAnimation { get; set; }
+Vintagestory.API.Common/AnimationManager.cs-56-
+Vintagestory.API.Common/AnimationManager.cs-57-	public event StartAnimationDelegate OnStartAnimation;
+Vintagestory.API.Common/AnimationManager.cs-58-
+Vintagestory.API.Common/AnimationManager.cs-59-	public event StartAnimationDelegate OnAnimationReceived;
+Vintagestory.API.Common/AnimationManager.cs-60-
+Vintagestory.API.Common/AnimationManager.cs-61-	public event Action<string> OnAnimationStopped;
+Vintagestory.API.Common/AnimationManager.cs-62-
+Vintagestory.API.Common/AnimationManager.cs-63-	/// <summary>
+Vintagestory.API.Common/AnimationManager.cs-64-	/// Initializes the Animation Manager.
+Vintagestory.API.Common/AnimationManager.cs-65-	/// </summary>
+Vintagestory.API.Common/AnimationManager.cs-66-	/// <param name="api">The Core API.</param>
+Vintagestory.API.Common/AnimationManager.cs-67-	/// <param name="entity">The entity this manager is attached to.</param>
+Vintagestory.API.Common/AnimationManager.cs-68-	public virtual void Init(ICoreAPI api, Entity entity)
+Vintagestory.API.Common/AnimationManager.cs-69-	{
+Vintagestory.API.Common/AnimationManager.cs-70-		this.api = api;
+Vintagestory.API.Common/AnimationManager.cs-71-		this.entity = entity;
+Vintagestory.API.Common/AnimationManager.cs-72-		capi = api as ICoreClientAPI;
+Vintagestory.API.Common/AnimationManager.cs-73-	}
+Vintagestory.API.Common/AnimationManager.cs-74-
+Vintagestory.API.Common/AnimationManager.cs-75-	public IAnimator LoadAnimator(ICoreAPI api, Entity entity, Shape entityShape, RunningAnimation[] copyOverAnims, bool requirePosesOnServer, string[] disableElements, params string[] requireJointsForElements)
+Vintagestory.API.Common/AnimationManager.cs-76-	{
+--
+Vintagestory.API.Common/AnimationManager.cs-442-	}
+Vintagestory.API.Common/AnimationManager.cs-443-
+Vintagestory.API.Common/AnimationManager.cs-444-	/// <summary>
+Vintagestory.API.Common/AnimationManager.cs-445-	/// The event fired each time the client ticks.
+Vintagestory.API.Common/AnimationManager.cs-446-	/// </summary>
+Vintagestory.API.Common/AnimationManager.cs-447-	/// <param name="dt"></param>
+Vintagestory.API.Common/AnimationManager.cs-448-	public virtual void OnClientFrame(float dt)
+Vintagestory.API.Common/AnimationManager.cs-449-	{
+Vintagestory.API.Common/AnimationManager.cs-450-		if ((!RunWhilePaused && capi.IsGamePaused) || Animator == null)
+Vintagestory.API.Common/AnimationManager.cs-451-		{
+Vintagestory.API.Common/AnimationManager.cs-452-			return;
+Vintagestory.API.Common/AnimationManager.cs-453-		}
+Vintagestory.API.Common/AnimationManager.cs:454:		if (HeadController != null)
+Vintagestory.API.Common/AnimationManager.cs-455-		{
+Vintagestory.API.Common/AnimationManager.cs:456:			HeadController.OnFrame(dt);
+Vintagestory.API.Common/AnimationManager.cs-457-		}
+Vintagestory.API.Common/AnimationManager.cs-458-		if (entity.IsRendered || entity.IsShadowRendered || !entity.Alive)
+Vintagestory.API.Common/AnimationManager.cs-459-		{
+Vintagestory.API.Common/AnimationManager.cs-460-			Animator.OnFrame(ActiveAnimationsByAnimCode, dt);
+Vintagestory.API.Common/AnimationManager.cs-461-			AdjustCollisionBoxToAnimation = ActiveAnimationsByAnimCode.Any((KeyValuePair<string, AnimationMetaData> anim) => anim.Value.AdjustCollisionBox);
+Vintagestory.API.Common/AnimationManager.cs-462-			runTriggers();
+Vintagestory.API.Common/AnimationManager.cs-463-		}
+Vintagestory.API.Common/AnimationManager.cs-464-		if (loopingSounds == null)
+Vintagestory.API.Common/AnimationManager.cs-465-		{
+Vintagestory.API.Common/AnimationManager.cs-466-			return;
+Vintagestory.API.Common/AnimationManager.cs-467-		}
+Vintagestory.API.Common/AnimationManager.cs-468-		foreach (KeyValuePair<string, ILoadedSound> loopingSound in loopingSounds)
+Vintagestory.API.Common/AnimationManager.cs-469-		{
+Vintagestory.API.Common/AnimationManager.cs-470-			if (!ActiveAnimationsByAnimCode.ContainsKey(loopingSound.Key))
+Vintagestory.API.Common/AnimationManager.cs-471-			{
+Vintagestory.API.Common/AnimationManager.cs-472-				loopingSound.Value.Stop();
+Vintagestory.API.Common/AnimationManager.cs-473-				loopingSound.Value.Dispose();
+Vintagestory.API.Common/AnimationManager.cs-474-				loopingSounds.Remove(loopingSound.Key);
+Vintagestory.API.Common/AnimationManager.cs-475-				break;
+Vintagestory.API.Common/AnimationManager.cs-476-			}
+Vintagestory.API.Common/AnimationManager.cs-477-		}
+Vintagestory.API.Common/AnimationManager.cs-478-	}
+Vintagestory.API.Common/AnimationManager.cs-479-
+Vintagestory.API.Common/AnimationManager.cs-480-	public virtual void RegisterFrameCallback(AnimFrameCallback trigger)
+Vintagestory.API.Common/AnimationManager.cs-481-	{
+--
+Vintagestory.API.Common/EntityPlayer.cs-437-	{
+Vintagestory.API.Common/EntityPlayer.cs-438-		updateEyeHeight(dt);
+Vintagestory.API.Common/EntityPlayer.cs-439-		HandleSeraphHandAnimations(dt);
+Vintagestory.API.Common/EntityPlayer.cs-440-	}
+Vintagestory.API.Common/EntityPlayer.cs-441-
+Vintagestory.API.Common/EntityPlayer.cs-442-	public override void OnTesselation(ref Shape entityShape, string shapePathForLogging)
+Vintagestory.API.Common/EntityPlayer.cs-443-	{
+Vintagestory.API.Common/EntityPlayer.cs-444-		tesselating = true;
+Vintagestory.API.Common/EntityPlayer.cs-445-		base.OnTesselation(ref entityShape, shapePathForLogging);
+Vintagestory.API.Common/EntityPlayer.cs-446-		ICoreAPI api = Api;
+Vintagestory.API.Common/EntityPlayer.cs-447-		if (api != null && api.Side == EnumAppSide.Client)
+Vintagestory.API.Common/EntityPlayer.cs-448-		{
+Vintagestory.API.Common/EntityPlayer.cs:449:			AnimManager.HeadController = new PlayerHeadController(AnimManager, this, entityShape);
+Vintagestory.API.Common/EntityPlayer.cs-450-		}
+Vintagestory.API.Common/EntityPlayer.cs-451-		if (IsSelf)
+Vintagestory.API.Common/EntityPlayer.cs-452-		{
+Vintagestory.API.Common/EntityPlayer.cs-453-			OtherAnimManager.LoadAnimator(World.Api, this, entityShape, OtherAnimManager.Animator?.Animations, true, null, "head");
+Vintagestory.API.Common/EntityPlayer.cs-454-			ICoreAPI api2 = Api;
+Vintagestory.API.Common/EntityPlayer.cs-455-			if (api2 != null && api2.Side == EnumAppSide.Client)
+Vintagestory.API.Common/EntityPlayer.cs-456-			{
+Vintagestory.API.Common/EntityPlayer.cs:457:				OtherAnimManager.HeadController = new PlayerHeadController(OtherAnimManager, this, entityShape);
+Vintagestory.API.Common/EntityPlayer.cs-458-			}
+Vintagestory.API.Common/EntityPlayer.cs-459-		}
+Vintagestory.API.Common/EntityPlayer.cs-460-	}
+Vintagestory.API.Common/EntityPlayer.cs-461-
+Vintagestory.API.Common/EntityPlayer.cs-462-	public override void OnTesselated()
+Vintagestory.API.Common/EntityPlayer.cs-463-	{
+Vintagestory.API.Common/EntityPlayer.cs-464-		tesselating = false;
+Vintagestory.API.Common/EntityPlayer.cs-465-	}
+Vintagestory.API.Common/EntityPlayer.cs-466-
+Vintagestory.API.Common/EntityPlayer.cs-467-	private void updateEyeHeight(float dt)
+Vintagestory.API.Common/EntityPlayer.cs-468-	{
+Vintagestory.API.Common/EntityPlayer.cs-469-		IPlayer player = World.PlayerByUid(PlayerUID);
+Vintagestory.API.Common/EntityPlayer.cs-470-		PrevFrameCanStandUp = true;
+Vintagestory.API.Common/EntityPlayer.cs-471-		if (tesselating || player == null || (player != null && player.WorldData?.CurrentGameMode == EnumGameMode.Spectator))
+Vintagestory.API.Common/EntityPlayer.cs-472-		{
+Vintagestory.API.Common/EntityPlayer.cs-473-			return;
+Vintagestory.API.Common/EntityPlayer.cs-474-		}
+Vintagestory.API.Common/EntityPlayer.cs-475-		EntityControls entityControls = ((MountedOn != null) ? MountedOn.Controls : servercontrols);
+Vintagestory.API.Common/EntityPlayer.cs-476-		PrevFrameCanStandUp = !entityControls.Sneak && canStandUp();
+Vintagestory.API.Common/EntityPlayer.cs-477-		int num;
+Vintagestory.API.Common/EntityPlayer.cs-478-		int num2;
+Vintagestory.API.Common/EntityPlayer.cs-479-		if (entityControls.TriesToMove && Pos.Motion.LengthSq() > 1E-05 && !entityControls.NoClip)
+Vintagestory.API.Common/EntityPlayer.cs-480-		{
+Vintagestory.API.Common/EntityPlayer.cs-481-			num = ((!entityControls.DetachedMode) ? 1 : 0);
+Vintagestory.API.Common/EntityPlayer.cs-482-			if (num != 0)
+--
+Vintagestory.API.Common/EntityHeadController.cs-1-using System;
+Vintagestory.API.Common/EntityHeadController.cs-2-
+Vintagestory.API.Common/EntityHeadController.cs-3-namespace Vintagestory.API.Common;
+Vintagestory.API.Common/EntityHeadController.cs-4-
+Vintagestory.API.Common/EntityHeadController.cs:5:public class EntityHeadController : IHeadController
+Vintagestory.API.Common/EntityHeadController.cs-6-{
+Vintagestory.API.Common/EntityHeadController.cs-7-	protected readonly EntityAgent entity;
+Vintagestory.API.Common/EntityHeadController.cs-8-
+Vintagestory.API.Common/EntityHeadController.cs-9-	protected readonly IAnimationManager animationManager;
+Vintagestory.API.Common/EntityHeadController.cs-10-
+Vintagestory.API.Common/EntityHeadController.cs-11-	protected readonly ElementPose headPose;
+Vintagestory.API.Common/EntityHeadController.cs-12-
+Vintagestory.API.Common/EntityHeadController.cs-13-	protected readonly ElementPose neckPose;
+Vintagestory.API.Common/EntityHeadController.cs-14-
+Vintagestory.API.Common/EntityHeadController.cs-15-	protected float headYOffsetFactor = 0.45f;
+Vintagestory.API.Common/EntityHeadController.cs-16-
+Vintagestory.API.Common/EntityHeadController.cs-17-	protected float headZOffsetFactor = 0.35f;
+Vintagestory.API.Common/EntityHeadController.cs-18-
+Vintagestory.API.Common/EntityHeadController.cs-19-	protected float neckYOffsetFactor = 0.35f;
+Vintagestory.API.Common/EntityHeadController.cs-20-
+Vintagestory.API.Common/EntityHeadController.cs-21-	protected float neckZOffsetFactor = 0.4f;
+Vintagestory.API.Common/EntityHeadController.cs-22-
+Vintagestory.API.Common/EntityHeadController.cs-23-	public float YawOffset { get; set; }
+Vintagestory.API.Common/EntityHeadController.cs-24-
+Vintagestory.API.Common/EntityHeadController.cs-25-	public float PitchOffset { get; set; }
+Vintagestory.API.Common/EntityHeadController.cs-26-
+Vintagestory.API.Common/EntityHeadController.cs:27:	public EntityHeadController(IAnimationManager animationManager, EntityAgent entity, Shape entityShape)
+Vintagestory.API.Common/EntityHeadController.cs-28-	{
+Vintagestory.API.Common/EntityHeadController.cs-29-		this.entity = entity;
+Vintagestory.API.Common/EntityHeadController.cs-30-		this.animationManager = animationManager;
+Vintagestory.API.Common/EntityHeadController.cs-31-		headPose = GetPose("Head");
+Vintagestory.API.Common/EntityHeadController.cs-32-		neckPose = GetPose("Neck");
+Vintagestory.API.Common/EntityHeadController.cs-33-	}
+Vintagestory.API.Common/EntityHeadController.cs-34-
+Vintagestory.API.Common/EntityHeadController.cs-35-	/// <summary>
+Vintagestory.API.Common/EntityHeadController.cs-36-	/// Called from AnimationManager each frame before frame.
+Vintagestory.API.Common/EntityHeadController.cs-37-	/// </summary>
+Vintagestory.API.Common/EntityHeadController.cs-38-	/// <param name="dt"></param>
+Vintagestory.API.Common/EntityHeadController.cs-39-	public virtual void OnFrame(float dt)
+Vintagestory.API.Common/EntityHeadController.cs-40-	{
+Vintagestory.API.Common/EntityHeadController.cs-41-		headPose.degOffY = 0f;
+Vintagestory.API.Common/EntityHeadController.cs-42-		headPose.degOffZ = 0f;
+Vintagestory.API.Common/EntityHeadController.cs-43-		neckPose.degOffZ = 0f;
+Vintagestory.API.Common/EntityHeadController.cs-44-		if (entity.Pos.HeadYaw != 0f || entity.Pos.HeadPitch != 0f)
+Vintagestory.API.Common/EntityHeadController.cs-45-		{
+Vintagestory.API.Common/EntityHeadController.cs-46-			var (num, num2) = GetOffsets(dt);
+Vintagestory.API.Common/EntityHeadController.cs-47-			headPose.degOffY = num * headYOffsetFactor;
+Vintagestory.API.Common/EntityHeadController.cs-48-			headPose.degOffZ = num2 * headZOffsetFactor;
+Vintagestory.API.Common/EntityHeadController.cs-49-			neckPose.degOffY = num * neckYOffsetFactor;
+Vintagestory.API.Common/EntityHeadController.cs-50-			neckPose.degOffZ = num2 * neckZOffsetFactor;
+Vintagestory.API.Common/EntityHeadController.cs-51-		}
+Vintagestory.API.Common/EntityHeadController.cs-52-	}
+--
+Vintagestory.API.Common/PlayerHeadController.cs-1-using System;
+Vintagestory.API.Common/PlayerHeadController.cs-2-using Vintagestory.API.Client;
+Vintagestory.API.Common/PlayerHeadController.cs-3-using Vintagestory.API.MathTools;
+Vintagestory.API.Common/PlayerHeadController.cs-4-
+Vintagestory.API.Common/PlayerHeadController.cs-5-namespace Vintagestory.API.Common;
+Vintagestory.API.Common/PlayerHeadController.cs-6-
+Vintagestory.API.Common/PlayerHeadController.cs:7:public class PlayerHeadController : EntityHeadController
+Vintagestory.API.Common/PlayerHeadController.cs-8-{
+Vintagestory.API.Common/PlayerHeadController.cs-9-	protected readonly EntityPlayer entityPlayer;
+Vintagestory.API.Common/PlayerHeadController.cs-10-
+Vintagestory.API.Common/PlayerHeadController.cs-11-	protected ICoreClientAPI clientApi;
+Vintagestory.API.Common/PlayerHeadController.cs-12-
+Vintagestory.API.Common/PlayerHeadController.cs-13-	protected bool turnOpposite;
+Vintagestory.API.Common/PlayerHeadController.cs-14-
+Vintagestory.API.Common/PlayerHeadController.cs-15-	protected bool rotateTpYawNow;
+Vintagestory.API.Common/PlayerHeadController.cs-16-
+Vintagestory.API.Common/PlayerHeadController.cs-17-	protected float upperTorsoYOffsetFactor = 0.3f;
+Vintagestory.API.Common/PlayerHeadController.cs-18-
+Vintagestory.API.Common/PlayerHeadController.cs-19-	protected float upperTorsoZOffsetFactor = 0.2f;
+Vintagestory.API.Common/PlayerHeadController.cs-20-
+Vintagestory.API.Common/PlayerHeadController.cs-21-	protected float lowerTorsoZOffsetFactor = 0.1f;
+Vintagestory.API.Common/PlayerHeadController.cs-22-
+Vintagestory.API.Common/PlayerHeadController.cs-23-	protected float upperFootROffsetFactor = 0.1f;
+Vintagestory.API.Common/PlayerHeadController.cs-24-
+Vintagestory.API.Common/PlayerHeadController.cs-25-	protected float upperFootLOffsetFactor = 0.1f;
+Vintagestory.API.Common/PlayerHeadController.cs-26-
+Vintagestory.API.Common/PlayerHeadController.cs-27-	protected float bodyFollowSpeedFactor = 1f;
+Vintagestory.API.Common/PlayerHeadController.cs-28-
+Vintagestory.API.Common/PlayerHeadController.cs-29-	protected float bodyFollowThresholdDeg = 69f;
+Vintagestory.API.Common/PlayerHeadController.cs-30-
+Vintagestory.API.Common/PlayerHeadController.cs-31-	protected float headYawLimitsDeg = 43f;
+Vintagestory.API.Common/PlayerHeadController.cs-32-
+--
+Vintagestory.API.Common/PlayerHeadController.cs-35-	protected float headFollowEntityPitchFactor = 0.75f;
+Vintagestory.API.Common/PlayerHeadController.cs-36-
+Vintagestory.API.Common/PlayerHeadController.cs-37-	protected readonly ElementPose upperTorsoPose;
+Vintagestory.API.Common/PlayerHeadController.cs-38-
+Vintagestory.API.Common/PlayerHeadController.cs-39-	protected readonly ElementPose lowerTorsoPose;
+Vintagestory.API.Common/PlayerHeadController.cs-40-
+Vintagestory.API.Common/PlayerHeadController.cs-41-	protected readonly ElementPose upperFootLPose;
+Vintagestory.API.Common/PlayerHeadController.cs-42-
+Vintagestory.API.Common/PlayerHeadController.cs-43-	protected readonly ElementPose upperFootRPose;
+Vintagestory.API.Common/PlayerHeadController.cs-44-
+Vintagestory.API.Common/PlayerHeadController.cs-45-	protected IClientPlayer? player => entityPlayer.Player as IClientPlayer;
+Vintagestory.API.Common/PlayerHeadController.cs-46-
+Vintagestory.API.Common/PlayerHeadController.cs:47:	public PlayerHeadController(IAnimationManager animator, EntityPlayer entity, Shape entityShape)
+Vintagestory.API.Common/PlayerHeadController.cs-48-		: base(animator, entity, entityShape)
+Vintagestory.API.Common/PlayerHeadController.cs-49-	{
+Vintagestory.API.Common/PlayerHeadController.cs-50-		entityPlayer = entity;
+Vintagestory.API.Common/PlayerHeadController.cs:51:		clientApi = (entity.Api as ICoreClientAPI) ?? throw new InvalidOperationException("PlayerHeadController have to be created client side");
+Vintagestory.API.Common/PlayerHeadController.cs-52-		upperTorsoPose = GetPose(entity.GetBoneName("upperTorsoBoneName", "UpperTorso"));
+Vintagestory.API.Common/PlayerHeadController.cs-53-		lowerTorsoPose = GetPose(entity.GetBoneName("lowerTorsoBoneName", "LowerTorso"));
+Vintagestory.API.Common/PlayerHeadController.cs-54-		upperFootRPose = GetPose(entity.GetBoneName("upperFootRBoneName", "UpperFootR"));
+Vintagestory.API.Common/PlayerHeadController.cs-55-		upperFootLPose = GetPose(entity.GetBoneName("upperFootLBoneName", "UpperFootL"));
+Vintagestory.API.Common/PlayerHeadController.cs-56-	}
+Vintagestory.API.Common/PlayerHeadController.cs-57-
+Vintagestory.API.Common/PlayerHeadController.cs-58-	public override void OnFrame(float dt)
+Vintagestory.API.Common/PlayerHeadController.cs-59-	{
+Vintagestory.API.Common/PlayerHeadController.cs-60-		if (player == null)
+Vintagestory.API.Common/PlayerHeadController.cs-61-		{
+Vintagestory.API.Common/PlayerHeadController.cs-62-			return;
+Vintagestory.API.Common/PlayerHeadController.cs-63-		}
+Vintagestory.API.Common/PlayerHeadController.cs-64-		upperTorsoPose.degOffY = 0f;
+Vintagestory.API.Common/PlayerHeadController.cs-65-		upperTorsoPose.degOffZ = 0f;
+Vintagestory.API.Common/PlayerHeadController.cs-66-		lowerTorsoPose.degOffZ = 0f;
+Vintagestory.API.Common/PlayerHeadController.cs-67-		upperFootRPose.degOffZ = 0f;
+Vintagestory.API.Common/PlayerHeadController.cs-68-		upperFootLPose.degOffZ = 0f;
+Vintagestory.API.Common/PlayerHeadController.cs-69-		if (!IsSelf())
+Vintagestory.API.Common/PlayerHeadController.cs-70-		{
+Vintagestory.API.Common/PlayerHeadController.cs-71-			base.OnFrame(dt);
+Vintagestory.API.Common/PlayerHeadController.cs-72-			if (entity.BodyYawServer == 0f)
+Vintagestory.API.Common/PlayerHeadController.cs-73-			{
+Vintagestory.API.Common/PlayerHeadController.cs-74-				entity.BodyYaw = entity.Pos.Yaw;
+Vintagestory.API.Common/PlayerHeadController.cs-75-			}
+Vintagestory.API.Common/PlayerHeadController.cs-76-			return;

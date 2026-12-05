@@ -1,0 +1,38 @@
+Vintagestory.API.Common.Entities/EntityRenderer.cs-66-	{
+Vintagestory.API.Common.Entities/EntityRenderer.cs-67-	}
+Vintagestory.API.Common.Entities/EntityRenderer.cs-68-
+Vintagestory.API.Common.Entities/EntityRenderer.cs-69-	/// <summary>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-70-	/// Called before gui rendering starts. Drawing of the whole model into a gui dialog. Gui shader initialized already.
+Vintagestory.API.Common.Entities/EntityRenderer.cs-71-	/// </summary>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-72-	/// <param name="dt"></param>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-73-	/// <param name="posX"></param>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-74-	/// <param name="posY"></param>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-75-	/// <param name="posZ"></param>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-76-	/// <param name="yawDelta"></param>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-77-	/// <param name="size"></param>
+Vintagestory.API.Common.Entities/EntityRenderer.cs:78:	public virtual void RenderToGui(float dt, double posX, double posY, double posZ, float yawDelta, float size)
+Vintagestory.API.Common.Entities/EntityRenderer.cs-79-	{
+Vintagestory.API.Common.Entities/EntityRenderer.cs-80-	}
+Vintagestory.API.Common.Entities/EntityRenderer.cs-81-
+Vintagestory.API.Common.Entities/EntityRenderer.cs-82-	/// <summary>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-83-	/// Called before in-world rendering starts
+Vintagestory.API.Common.Entities/EntityRenderer.cs-84-	/// </summary>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-85-	/// <param name="dt"></param>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-86-	public virtual void BeforeRender(float dt)
+Vintagestory.API.Common.Entities/EntityRenderer.cs-87-	{
+Vintagestory.API.Common.Entities/EntityRenderer.cs-88-	}
+Vintagestory.API.Common.Entities/EntityRenderer.cs-89-
+Vintagestory.API.Common.Entities/EntityRenderer.cs-90-	/// <summary>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-91-	/// Should free up all the resources
+Vintagestory.API.Common.Entities/EntityRenderer.cs-92-	/// </summary>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-93-	public abstract void Dispose();
+Vintagestory.API.Common.Entities/EntityRenderer.cs-94-
+Vintagestory.API.Common.Entities/EntityRenderer.cs-95-	/// <summary>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-96-	/// Render call for the transparent pass
+Vintagestory.API.Common.Entities/EntityRenderer.cs-97-	/// </summary>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-98-	/// <param name="dt"></param>
+Vintagestory.API.Common.Entities/EntityRenderer.cs-99-	public virtual void DoRender3DOIT(float dt)
+Vintagestory.API.Common.Entities/EntityRenderer.cs-100-	{
+Vintagestory.API.Common.Entities/EntityRenderer.cs-101-	}
+Vintagestory.API.Common.Entities/EntityRenderer.cs-102-
+Vintagestory.API.Common.Entities/EntityRenderer.cs-103-	/// <summary>

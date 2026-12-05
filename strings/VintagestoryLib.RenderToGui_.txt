@@ -1,0 +1,38 @@
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-215-	}
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-216-
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-217-	public void RenderEntityToGui(float dt, Entity entity, double posX, double posY, double posZ, float yawDelta, float size, int color)
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-218-	{
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-219-		game.guiShaderProg.RgbaIn = new Vec4f(1f, 1f, 1f, 1f);
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-220-		game.guiShaderProg.ExtraGlow = 0;
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-221-		game.guiShaderProg.ApplyColor = 1;
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-222-		game.guiShaderProg.Tex2d2D = game.EntityAtlasManager.AtlasTextures[0].TextureId;
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-223-		game.guiShaderProg.AlphaTest = 0.1f;
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-224-		game.guiShaderProg.NoTexture = 0f;
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-225-		game.guiShaderProg.OverlayOpacity = 0f;
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-226-		game.guiShaderProg.NormalShaded = 1;
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs:227:		entity.Properties.Client.Renderer.RenderToGui(dt, posX, posY, posZ, yawDelta, size);
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-228-		game.guiShaderProg.NormalShaded = 0;
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-229-	}
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-230-
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-231-	public void RenderItemstackToGui(ItemSlot inSlot, double posX, double posY, double posZ, float size, int color, bool shading = true, bool origRotate = false, bool showStackSize = true)
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-232-	{
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-233-		RenderItemstackToGui(inSlot, posX, posY, posZ, size, color, 0f, shading, origRotate, showStackSize);
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-234-	}
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-235-
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-236-	public void RenderItemstackToGui(ItemSlot inSlot, double posX, double posY, double posZ, float size, int color, float dt, bool shading = true, bool origRotate = false, bool showStackSize = true)
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-237-	{
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-238-		try
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-239-		{
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-240-			ItemStack itemstack = inSlot.Itemstack;
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-241-			ItemRenderInfo itemStackRenderInfo = GetItemStackRenderInfo(game, inSlot, EnumItemRenderTarget.Gui, dt);
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-242-			if (itemStackRenderInfo.ModelRef == null)
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-243-			{
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-244-				return;
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-245-			}
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-246-			bool flag = dt == -1.0125f;
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-247-			itemstack.Collectible.InGuiIdle(game, itemstack);
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-248-			ModelTransform transform = itemStackRenderInfo.Transform;
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-249-			if (transform == null)
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-250-			{
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-251-				return;
+Vintagestory.Client.NoObf/InventoryItemRenderer.cs-252-			}
