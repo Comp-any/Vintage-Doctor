@@ -1,0 +1,49 @@
+== Is the server keeping up? ==
+✓ The server keeps up: a tick every 39.9 ms (25 a second).
+  Last minute: average 39.9 ms, 95% under 34 ms, worst 1785 ms (347 ticks).
+  Measure where the time goes (20 seconds) (/doctor fix doctor:profile 20) The whole performance page (/doctor perf)
+✓ 2 creatures and things loaded (0 items on the ground), 72 chunks, 0 player(s).
+  Most of: game:pig 2
+  72 chunks loaded for 0 player(s).
+✓ Memory: the game holds 1.4 GB of the 15.6 GB it can use.
+  783.2 MB in the game's own objects; 15 full clean-ups so far; 4 processor threads.
+
+== Where the server's time goes ==
+• Measured for 5 seconds (134 ticks): 4.97 ms of work per tick, at 2026-12-05 01:48
+  The parts that took the most time, per tick. The name in square brackets is the mod the code belongs to; (N×) is how many of them ran each tick.
+  4.78 ms  96%  garbagecollector (no clients online)
+  0.03 ms  1%  Ticking: VintageDoctorSystem [Vintage Doctor]
+  0.02 ms  0%  despawned-1-pig-eurasian-adult-male
+• By mod: Vintage Doctor 0.03 ms, Doctor Example 0.01 ms
+  0.03 ms  1%  Vintage Doctor its page (/doctor mod vintagedoctor)
+  0.01 ms  0%  Doctor Example its page (/doctor mod doctorexample)
+  Only the work the game can tell apart by its code (things that tick, windows, timers) is counted against a mod; what a mod adds to creatures or to the world's generation isn't. A mod with many machines running is not broken for being first here.
+  Measure again (20 seconds) (/doctor fix doctor:profile 20)
+
+== How long making new land takes ==
+✓ Making a piece of new land takes 44.5 ms here: 41.4 ms in the game's own steps, 3.1 ms in mods'
+  By mod:
+    3.01 ms  7%  Vintage Doctor
+    0.09 ms  0%  Primitive Survival
+  The slowest steps:
+    21.51 ms  GenTerra.OnChunkColumnGen (the ground)
+    8.26 ms  GenLightSurvival.OnChunkColumnGeneration (plants and creatures)
+    3.01 ms  SelfTest.TestLandStep (plants and creatures)  Vintage Doctor
+    1.90 ms  GenDeposits.GenChunkColumn (structures and caves)
+    1.74 ms  GenStructures.OnChunkColumnGen (structures and caves)
+    1.69 ms  GenStructures.OnChunkColumnGenPostPass (structures and caves)
+    1.35 ms  GenVegetationAndPatches.OnChunkColumnGen (plants and creatures)
+    1.32 ms  GenLightSurvival.OnChunkColumnGenerationFlood (light)
+    1.30 ms  GenCaves.GenChunkColumn (the ground)
+    0.83 ms  GenBlockLayers.OnChunkColumnGeneration (the ground)
+    0.75 ms  GenRockStrataNew.GenChunkColumn (the ground)
+    0.37 ms  GenTerraPostProcess.OnChunkColumnGen (structures and caves)
+  A new region (16 by 16 pieces of land) takes another 36 ms, once.
+  Measured at 01:48 on 1 piece(s) of test land and the land around them, in 2.7 s.
+  A measured run has the game make a few pieces of land far from anyone, times every step the game and the mods take in it, and throws the land away again: nothing is saved and nothing in the world changes. It takes a few seconds, during which new land for players has to wait.
+  Measure making land again (/doctor fix doctor:landmeasure)
+
+== Network traffic ==
+✓ Network: sending 0 B/s and receiving 0 B/s on average over the last 14 s, 0 player(s) online.
+  Since the server started: sent 1 KB, received 1 KB. Busiest second of the last minute: sent 0 B/s, received 0 B/s.
+  The network page (/doctor network)
