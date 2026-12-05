@@ -1,0 +1,1500 @@
+Vintagestory.GameContent/BlockSkep.cs-35-		{
+Vintagestory.GameContent/BlockSkep.cs-36-			return false;
+Vintagestory.GameContent/BlockSkep.cs-37-		}
+Vintagestory.GameContent/BlockSkep.cs-38-		if (byPlayer.WorldData.CurrentGameMode == EnumGameMode.Creative && collectibleObject?.FirstCodePart() == "honeycomb")
+Vintagestory.GameContent/BlockSkep.cs-39-		{
+Vintagestory.GameContent/BlockSkep.cs-40-			if (world.BlockAccessor.GetBlockEntity(blockSel.Position) is BlockEntityBeehive { Harvestable: false } blockEntityBeehive)
+Vintagestory.GameContent/BlockSkep.cs-41-			{
+Vintagestory.GameContent/BlockSkep.cs-42-				blockEntityBeehive.Harvestable = true;
+Vintagestory.GameContent/BlockSkep.cs-43-				blockEntityBeehive.MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BlockSkep.cs-44-			}
+Vintagestory.GameContent/BlockSkep.cs-45-			return true;
+Vintagestory.GameContent/BlockSkep.cs-46-		}
+Vintagestory.GameContent/BlockSkep.cs:47:		if (byPlayer.InventoryManager.TryGiveItemstack(new ItemStack(world.BlockAccessor.GetBlock(CodeWithVariant("side", "east")))))
+Vintagestory.GameContent/BlockSkep.cs-48-		{
+Vintagestory.GameContent/BlockSkep.cs-49-			world.BlockAccessor.SetBlock(0, blockSel.Position);
+Vintagestory.GameContent/BlockSkep.cs-50-			world.PlaySoundAt(new AssetLocation("sounds/block/planks"), blockSel.Position, -0.5, byPlayer, randomizePitch: false);
+Vintagestory.GameContent/BlockSkep.cs-51-			return true;
+Vintagestory.GameContent/BlockSkep.cs-52-		}
+Vintagestory.GameContent/BlockSkep.cs-53-		return false;
+Vintagestory.GameContent/BlockSkep.cs-54-	}
+Vintagestory.GameContent/BlockSkep.cs-55-
+Vintagestory.GameContent/BlockSkep.cs-56-	public override void OnLoaded(ICoreAPI api)
+Vintagestory.GameContent/BlockSkep.cs-57-	{
+Vintagestory.GameContent/BlockSkep.cs-58-		base.OnLoaded(api);
+Vintagestory.GameContent/BlockSkep.cs-59-		beemobSpawnChance = Attributes?["beemobSpawnChance"].AsFloat(0.4f) ?? 0.4f;
+Vintagestory.GameContent/BlockSkep.cs-60-	}
+Vintagestory.GameContent/BlockSkep.cs-61-
+Vintagestory.GameContent/BlockSkep.cs-62-	public override void OnBlockBroken(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, float dropQuantityMultiplier = 1f)
+Vintagestory.GameContent/BlockSkep.cs-63-	{
+Vintagestory.GameContent/BlockSkep.cs-64-		base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+Vintagestory.GameContent/BlockSkep.cs-65-		if (world.Side == EnumAppSide.Server && !IsEmpty() && world.Rand.NextDouble() < (double)beemobSpawnChance)
+Vintagestory.GameContent/BlockSkep.cs-66-		{
+Vintagestory.GameContent/BlockSkep.cs-67-			Entity entity = world.ClassRegistry.CreateEntity(world.GetEntityType("beemob"));
+Vintagestory.GameContent/BlockSkep.cs-68-			if (entity != null)
+Vintagestory.GameContent/BlockSkep.cs-69-			{
+Vintagestory.GameContent/BlockSkep.cs-70-				entity.Pos.X = (float)pos.X + 0.5f;
+Vintagestory.GameContent/BlockSkep.cs-71-				entity.Pos.Y = (float)pos.Y + 0.5f;
+Vintagestory.GameContent/BlockSkep.cs-72-				entity.Pos.Z = (float)pos.Z + 0.5f;
+--
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-10-public class BlockBehaviorSnowballable : BlockBehavior
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-11-{
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-12-	public BlockBehaviorSnowballable(Block block)
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-13-		: base(block)
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-14-	{
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-15-	}
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-16-
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-17-	public override bool OnBlockInteractStart(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, ref EnumHandling handling)
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-18-	{
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-19-		if (canPickSnowballFrom(block, blockSel.Position, byPlayer))
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-20-		{
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-21-			ItemStack itemstack = new ItemStack(world.GetItem(new AssetLocation("snowball-snow")), 2);
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs:22:			if (!byPlayer.InventoryManager.TryGiveItemstack(itemstack))
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-23-			{
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-24-				world.SpawnItemEntity(itemstack, byPlayer.Entity.Pos.XYZ.Add(0.0, 0.5, 0.0));
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-25-			}
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-26-			Block decrementedSnowLayerBlock = getDecrementedSnowLayerBlock(world, block);
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-27-			world.BlockAccessor.SetBlock(decrementedSnowLayerBlock.Id, blockSel.Position);
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-28-			world.PlaySoundAt(new AssetLocation("sounds/block/snow"), byPlayer, byPlayer);
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-29-			handling = EnumHandling.PreventDefault;
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-30-			return true;
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-31-		}
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-32-		handling = EnumHandling.PassThrough;
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-33-		return false;
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-34-	}
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-35-
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-36-	private Block getDecrementedSnowLayerBlock(IWorldAccessor world, Block block)
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-37-	{
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-38-		if (block.Attributes != null && block.Attributes.KeyExists("snowballableDecrementedBlockCode"))
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-39-		{
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-40-			return world.GetBlock(AssetLocation.Create(block.Attributes["snowballableDecrementedBlockCode"].AsString(), block.Code.Domain));
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-41-		}
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-42-		if (block.snowLevel > 3f)
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-43-		{
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-44-			return world.GetBlock(block.CodeWithVariant("height", (block.snowLevel - 1f).ToString() ?? ""));
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-45-		}
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-46-		if (block != block.snowCovered3)
+Vintagestory.GameContent/BlockBehaviorSnowballable.cs-47-		{
+--
+Vintagestory.GameContent/BlockEntityCondenser.cs-79-	}
+Vintagestory.GameContent/BlockEntityCondenser.cs-80-
+Vintagestory.GameContent/BlockEntityCondenser.cs-81-	public bool OnBlockInteractStart(IPlayer byPlayer, BlockSelection blockSel)
+Vintagestory.GameContent/BlockEntityCondenser.cs-82-	{
+Vintagestory.GameContent/BlockEntityCondenser.cs-83-		ItemSlot activeHotbarSlot = byPlayer.InventoryManager.ActiveHotbarSlot;
+Vintagestory.GameContent/BlockEntityCondenser.cs-84-		ItemStack itemstack = activeHotbarSlot.Itemstack;
+Vintagestory.GameContent/BlockEntityCondenser.cs-85-		if (blockSel.SelectionBoxIndex < 2)
+Vintagestory.GameContent/BlockEntityCondenser.cs-86-		{
+Vintagestory.GameContent/BlockEntityCondenser.cs-87-			if (activeHotbarSlot.Empty && !inventory[1].Empty)
+Vintagestory.GameContent/BlockEntityCondenser.cs-88-			{
+Vintagestory.GameContent/BlockEntityCondenser.cs-89-				SoundAttributes? soundAttributes = inventory[1].Itemstack?.Block?.Sounds?.Place;
+Vintagestory.GameContent/BlockEntityCondenser.cs-90-				Api.World.PlaySoundAt(soundAttributes ?? GlobalConstants.DefaultBuildSound, byPlayer.Entity, byPlayer);
+Vintagestory.GameContent/BlockEntityCondenser.cs:91:				if (!byPlayer.InventoryManager.TryGiveItemstack(inventory[1].Itemstack, slotNotifyEffect: true))
+Vintagestory.GameContent/BlockEntityCondenser.cs-92-				{
+Vintagestory.GameContent/BlockEntityCondenser.cs-93-					Api.World.SpawnItemEntity(inventory[1].Itemstack, Pos);
+Vintagestory.GameContent/BlockEntityCondenser.cs-94-				}
+Vintagestory.GameContent/BlockEntityCondenser.cs-95-				Api.World.Logger.Audit("{0} Took 1x{1} from Condenser at {2}.", byPlayer.PlayerName, inventory[1].Itemstack?.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityCondenser.cs-96-				inventory[1].Itemstack = null;
+Vintagestory.GameContent/BlockEntityCondenser.cs-97-				MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BlockEntityCondenser.cs-98-				bucketMesh?.Clear();
+Vintagestory.GameContent/BlockEntityCondenser.cs-99-				return true;
+Vintagestory.GameContent/BlockEntityCondenser.cs-100-			}
+Vintagestory.GameContent/BlockEntityCondenser.cs-101-			if (itemstack != null && itemstack.Collectible is BlockLiquidContainerTopOpened { CapacityLitres: >=1f, CapacityLitres: <20f } && inventory[1].Empty)
+Vintagestory.GameContent/BlockEntityCondenser.cs-102-			{
+Vintagestory.GameContent/BlockEntityCondenser.cs-103-				if (activeHotbarSlot.TryPutInto(Api.World, inventory[1]) > 0)
+Vintagestory.GameContent/BlockEntityCondenser.cs-104-				{
+Vintagestory.GameContent/BlockEntityCondenser.cs-105-					SoundAttributes? soundAttributes2 = inventory[1].Itemstack?.Block?.Sounds?.Place;
+Vintagestory.GameContent/BlockEntityCondenser.cs-106-					Api.World.PlaySoundAt(soundAttributes2 ?? GlobalConstants.DefaultBuildSound, byPlayer.Entity, byPlayer);
+Vintagestory.GameContent/BlockEntityCondenser.cs-107-					activeHotbarSlot.MarkDirty();
+Vintagestory.GameContent/BlockEntityCondenser.cs-108-					MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BlockEntityCondenser.cs-109-					genBucketMesh();
+Vintagestory.GameContent/BlockEntityCondenser.cs-110-				}
+Vintagestory.GameContent/BlockEntityCondenser.cs-111-				return true;
+Vintagestory.GameContent/BlockEntityCondenser.cs-112-			}
+Vintagestory.GameContent/BlockEntityCondenser.cs-113-		}
+Vintagestory.GameContent/BlockEntityCondenser.cs-114-		return false;
+Vintagestory.GameContent/BlockEntityCondenser.cs-115-	}
+Vintagestory.GameContent/BlockEntityCondenser.cs-116-
+--
+Vintagestory.GameContent/BlockBunchOCandles.cs-94-		Block block = world.GetBlock(CodeWithVariant("quantity", (result - 1).ToString() ?? ""));
+Vintagestory.GameContent/BlockBunchOCandles.cs-95-		if (block == null)
+Vintagestory.GameContent/BlockBunchOCandles.cs-96-		{
+Vintagestory.GameContent/BlockBunchOCandles.cs-97-			world.BlockAccessor.SetBlock(0, blockSel.Position);
+Vintagestory.GameContent/BlockBunchOCandles.cs-98-			world.BlockAccessor.TriggerNeighbourBlockUpdate(blockSel.Position);
+Vintagestory.GameContent/BlockBunchOCandles.cs-99-		}
+Vintagestory.GameContent/BlockBunchOCandles.cs-100-		else
+Vintagestory.GameContent/BlockBunchOCandles.cs-101-		{
+Vintagestory.GameContent/BlockBunchOCandles.cs-102-			world.BlockAccessor.SetBlock(block.BlockId, blockSel.Position);
+Vintagestory.GameContent/BlockBunchOCandles.cs-103-		}
+Vintagestory.GameContent/BlockBunchOCandles.cs-104-		world.PlaySoundAt(Sounds.Place, blockSel.Position, -0.4, byPlayer);
+Vintagestory.GameContent/BlockBunchOCandles.cs-105-		ItemStack itemStack = new ItemStack(world.GetItem("candle"));
+Vintagestory.GameContent/BlockBunchOCandles.cs:106:		if (itemStack != null && !byPlayer.InventoryManager.TryGiveItemstack(itemStack, slotNotifyEffect: true))
+Vintagestory.GameContent/BlockBunchOCandles.cs-107-		{
+Vintagestory.GameContent/BlockBunchOCandles.cs-108-			world.SpawnItemEntity(itemStack, blockSel.Position);
+Vintagestory.GameContent/BlockBunchOCandles.cs-109-		}
+Vintagestory.GameContent/BlockBunchOCandles.cs-110-		return true;
+Vintagestory.GameContent/BlockBunchOCandles.cs-111-	}
+Vintagestory.GameContent/BlockBunchOCandles.cs-112-
+Vintagestory.GameContent/BlockBunchOCandles.cs-113-	public override void OnAsyncClientParticleTick(IAsyncParticleManager manager, BlockPos pos, float windAffectednessAtPos, float secondsTicking)
+Vintagestory.GameContent/BlockBunchOCandles.cs-114-	{
+Vintagestory.GameContent/BlockBunchOCandles.cs-115-		if (ParticleProperties == null || ParticleProperties.Length == 0)
+Vintagestory.GameContent/BlockBunchOCandles.cs-116-		{
+Vintagestory.GameContent/BlockBunchOCandles.cs-117-			return;
+Vintagestory.GameContent/BlockBunchOCandles.cs-118-		}
+Vintagestory.GameContent/BlockBunchOCandles.cs-119-		int num = GameMath.MurmurHash3Mod(pos.X, pos.Y, pos.Z, 4);
+Vintagestory.GameContent/BlockBunchOCandles.cs-120-		Vec3f[] array = candleWickPositionsByRot[num];
+Vintagestory.GameContent/BlockBunchOCandles.cs-121-		for (int i = 0; i < ParticleProperties.Length; i++)
+Vintagestory.GameContent/BlockBunchOCandles.cs-122-		{
+Vintagestory.GameContent/BlockBunchOCandles.cs-123-			AdvancedParticleProperties advancedParticleProperties = ParticleProperties[i];
+Vintagestory.GameContent/BlockBunchOCandles.cs-124-			advancedParticleProperties.WindAffectednesAtPos = windAffectednessAtPos;
+Vintagestory.GameContent/BlockBunchOCandles.cs-125-			for (int j = 0; j < QuantityCandles; j++)
+Vintagestory.GameContent/BlockBunchOCandles.cs-126-			{
+Vintagestory.GameContent/BlockBunchOCandles.cs-127-				Vec3f vec3f = array[j];
+Vintagestory.GameContent/BlockBunchOCandles.cs-128-				advancedParticleProperties.basePos.X = (float)pos.X + vec3f.X - 1f / 64f;
+Vintagestory.GameContent/BlockBunchOCandles.cs-129-				advancedParticleProperties.basePos.Y = (float)pos.InternalY + vec3f.Y;
+Vintagestory.GameContent/BlockBunchOCandles.cs-130-				advancedParticleProperties.basePos.Z = (float)pos.Z + vec3f.Z;
+Vintagestory.GameContent/BlockBunchOCandles.cs-131-				manager.Spawn(advancedParticleProperties);
+--
+Vintagestory.GameContent/BlockEntityToolrack.cs-170-			Api.World.Logger.Audit("{0} Put 1x{1} into Tool rack at {2}.", player.PlayerName, assetLocation, Pos);
+Vintagestory.GameContent/BlockEntityToolrack.cs-171-			didInteract(player);
+Vintagestory.GameContent/BlockEntityToolrack.cs-172-			return true;
+Vintagestory.GameContent/BlockEntityToolrack.cs-173-		}
+Vintagestory.GameContent/BlockEntityToolrack.cs-174-		goto IL_005b;
+Vintagestory.GameContent/BlockEntityToolrack.cs-175-		IL_005b:
+Vintagestory.GameContent/BlockEntityToolrack.cs-176-		return false;
+Vintagestory.GameContent/BlockEntityToolrack.cs-177-	}
+Vintagestory.GameContent/BlockEntityToolrack.cs-178-
+Vintagestory.GameContent/BlockEntityToolrack.cs-179-	private bool TakeFromSlot(IPlayer player, int slot)
+Vintagestory.GameContent/BlockEntityToolrack.cs-180-	{
+Vintagestory.GameContent/BlockEntityToolrack.cs-181-		ItemStack itemStack = inventory[slot].TakeOutWhole();
+Vintagestory.GameContent/BlockEntityToolrack.cs:182:		if (!player.InventoryManager.TryGiveItemstack(itemStack))
+Vintagestory.GameContent/BlockEntityToolrack.cs-183-		{
+Vintagestory.GameContent/BlockEntityToolrack.cs-184-			Api.World.SpawnItemEntity(itemStack, Pos);
+Vintagestory.GameContent/BlockEntityToolrack.cs-185-		}
+Vintagestory.GameContent/BlockEntityToolrack.cs-186-		AssetLocation assetLocation = itemStack?.Collectible.Code;
+Vintagestory.GameContent/BlockEntityToolrack.cs-187-		Api.World.Logger.Audit("{0} Took 1x{1} from Tool rack at {2}.", player.PlayerName, assetLocation, Pos);
+Vintagestory.GameContent/BlockEntityToolrack.cs-188-		didInteract(player);
+Vintagestory.GameContent/BlockEntityToolrack.cs-189-		return true;
+Vintagestory.GameContent/BlockEntityToolrack.cs-190-	}
+Vintagestory.GameContent/BlockEntityToolrack.cs-191-
+Vintagestory.GameContent/BlockEntityToolrack.cs-192-	private void didInteract(IPlayer player)
+Vintagestory.GameContent/BlockEntityToolrack.cs-193-	{
+Vintagestory.GameContent/BlockEntityToolrack.cs-194-		Api.World.PlaySoundAt(new AssetLocation("sounds/player/buildhigh"), Pos, 0.0, player, randomizePitch: false);
+Vintagestory.GameContent/BlockEntityToolrack.cs-195-		if (Api is ICoreClientAPI)
+Vintagestory.GameContent/BlockEntityToolrack.cs-196-		{
+Vintagestory.GameContent/BlockEntityToolrack.cs-197-			meshesDirty = true;
+Vintagestory.GameContent/BlockEntityToolrack.cs-198-		}
+Vintagestory.GameContent/BlockEntityToolrack.cs-199-		MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BlockEntityToolrack.cs-200-	}
+Vintagestory.GameContent/BlockEntityToolrack.cs-201-
+Vintagestory.GameContent/BlockEntityToolrack.cs-202-	public override void OnBlockRemoved()
+Vintagestory.GameContent/BlockEntityToolrack.cs-203-	{
+Vintagestory.GameContent/BlockEntityToolrack.cs-204-	}
+Vintagestory.GameContent/BlockEntityToolrack.cs-205-
+Vintagestory.GameContent/BlockEntityToolrack.cs-206-	public override void OnBlockBroken(IPlayer byPlayer = null)
+Vintagestory.GameContent/BlockEntityToolrack.cs-207-	{
+--
+Vintagestory.GameContent/ModSystemAuction.cs-412-		{
+Vintagestory.GameContent/ModSystemAuction.cs-413-			Entity entityById4 = sapi.World.GetEntityById(pkt.AtAuctioneerEntityId);
+Vintagestory.GameContent/ModSystemAuction.cs-414-			if (!fromPlayer.IsInInteractionRangeOf(entityById4, 0f))
+Vintagestory.GameContent/ModSystemAuction.cs-415-			{
+Vintagestory.GameContent/ModSystemAuction.cs-416-				break;
+Vintagestory.GameContent/ModSystemAuction.cs-417-			}
+Vintagestory.GameContent/ModSystemAuction.cs-418-			auctions.TryGetValue(pkt.AuctionId, out value3);
+Vintagestory.GameContent/ModSystemAuction.cs-419-			enumAuctionState = value3?.State;
+Vintagestory.GameContent/ModSystemAuction.cs-420-			itemStack = RetrieveAuction(pkt.AuctionId, pkt.AtAuctioneerEntityId, fromPlayer.Entity, out failureCode3);
+Vintagestory.GameContent/ModSystemAuction.cs-421-			if (itemStack != null)
+Vintagestory.GameContent/ModSystemAuction.cs-422-			{
+Vintagestory.GameContent/ModSystemAuction.cs-423-				stackSize = itemStack.StackSize;
+Vintagestory.GameContent/ModSystemAuction.cs:424:				if (!fromPlayer.InventoryManager.TryGiveItemstack(itemStack, slotNotifyEffect: true))
+Vintagestory.GameContent/ModSystemAuction.cs-425-				{
+Vintagestory.GameContent/ModSystemAuction.cs-426-					sapi.World.SpawnItemEntity(itemStack, fromPlayer.Entity.Pos.XYZ);
+Vintagestory.GameContent/ModSystemAuction.cs-427-				}
+Vintagestory.GameContent/ModSystemAuction.cs-428-				if (enumAuctionState.HasValue)
+Vintagestory.GameContent/ModSystemAuction.cs-429-				{
+Vintagestory.GameContent/ModSystemAuction.cs-430-					EnumAuctionState valueOrDefault = enumAuctionState.GetValueOrDefault();
+Vintagestory.GameContent/ModSystemAuction.cs-431-					if ((uint)(valueOrDefault - 1) <= 1u)
+Vintagestory.GameContent/ModSystemAuction.cs-432-					{
+Vintagestory.GameContent/ModSystemAuction.cs-433-						flag2 = true;
+Vintagestory.GameContent/ModSystemAuction.cs-434-						goto IL_0292;
+Vintagestory.GameContent/ModSystemAuction.cs-435-					}
+Vintagestory.GameContent/ModSystemAuction.cs-436-				}
+Vintagestory.GameContent/ModSystemAuction.cs-437-				flag2 = false;
+Vintagestory.GameContent/ModSystemAuction.cs-438-				goto IL_0292;
+Vintagestory.GameContent/ModSystemAuction.cs-439-			}
+Vintagestory.GameContent/ModSystemAuction.cs-440-			goto IL_0364;
+Vintagestory.GameContent/ModSystemAuction.cs-441-		}
+Vintagestory.GameContent/ModSystemAuction.cs-442-		case EnumAuctionAction.PlaceAuction:
+Vintagestory.GameContent/ModSystemAuction.cs-443-			{
+Vintagestory.GameContent/ModSystemAuction.cs-444-				Entity entityById = sapi.World.GetEntityById(pkt.AtAuctioneerEntityId);
+Vintagestory.GameContent/ModSystemAuction.cs-445-				if (!fromPlayer.IsInInteractionRangeOf(entityById, 0f) || !createAuctionSlotByPlayer.TryGetValue(fromPlayer.PlayerUID, out var value))
+Vintagestory.GameContent/ModSystemAuction.cs-446-				{
+Vintagestory.GameContent/ModSystemAuction.cs-447-					break;
+Vintagestory.GameContent/ModSystemAuction.cs-448-				}
+Vintagestory.GameContent/ModSystemAuction.cs-449-				if (value.Empty)
+--
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-147-		}
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-148-		if (bECheeseCurdsBundle.Rotten || bECheeseCurdsBundle.Inventory.Empty)
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-149-		{
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-150-			bECheeseCurdsBundle.Inventory.DropAll(bECheeseCurdsBundle.Pos.ToVec3d().Add(0.5, 0.2, 0.5));
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-151-			api.World.BlockAccessor.SetBlock(api.World.GetBlock(new AssetLocation("linen-normal-down")).Id, blockSel.Position);
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-152-			return true;
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-153-		}
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-154-		if (bECheeseCurdsBundle.State == EnumCurdsBundleState.BundledStick && bECheeseCurdsBundle.Squuezed)
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-155-		{
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-156-			bECheeseCurdsBundle.State = EnumCurdsBundleState.Opened;
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-157-			api.World.PlaySoundAt(Sounds.Place, blockSel.Position, -0.5, byPlayer);
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-158-			ItemStack itemStack = new ItemStack(api.World.GetItem(new AssetLocation("stick")));
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs:159:			if (!byPlayer.InventoryManager.TryGiveItemstack(itemStack, slotNotifyEffect: true))
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-160-			{
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-161-				api.World.SpawnItemEntity(itemStack, byPlayer.Entity.Pos.XYZ.Add(0.0, 0.5, 0.0));
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-162-			}
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-163-			api.World.Logger.Audit("{0} Took 1x{1} at {2}.", byPlayer.PlayerName, itemStack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-164-			return true;
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-165-		}
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-166-		if (bECheeseCurdsBundle.State == EnumCurdsBundleState.Opened)
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-167-		{
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-168-			if (activeHotbarSlot.Itemstack?.Collectible.Code.Path == "salt" && activeHotbarSlot.StackSize >= 5)
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-169-			{
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-170-				bECheeseCurdsBundle.State = EnumCurdsBundleState.OpenedSalted;
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-171-				activeHotbarSlot.TakeOut(5);
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-172-				activeHotbarSlot.MarkDirty();
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-173-			}
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-174-			return true;
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-175-		}
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-176-		if (bECheeseCurdsBundle.State == EnumCurdsBundleState.OpenedSalted)
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-177-		{
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-178-			ItemStack itemStack2 = new ItemStack(api.World.GetItem(new AssetLocation("rawcheese-salted")));
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs:179:			if (!byPlayer.InventoryManager.TryGiveItemstack(itemStack2, slotNotifyEffect: true))
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-180-			{
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-181-				api.World.SpawnItemEntity(itemStack2, byPlayer.Entity.Pos.XYZ.Add(0.0, 0.5, 0.0));
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-182-			}
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-183-			api.World.Logger.Audit("{0} Took 1x{1} at {2}.", byPlayer.PlayerName, itemStack2.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-184-			api.World.BlockAccessor.SetBlock(api.World.GetBlock(new AssetLocation("linen-normal-down")).Id, blockSel.Position);
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-185-			return true;
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-186-		}
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-187-		return true;
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-188-	}
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-189-
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-190-	public override bool OnBlockInteractStep(float secondsUsed, IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel)
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-191-	{
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-192-		return base.OnBlockInteractStep(secondsUsed, world, byPlayer, blockSel);
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-193-	}
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-194-
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-195-	public override void OnBlockInteractStop(float secondsUsed, IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel)
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-196-	{
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-197-		base.OnBlockInteractStop(secondsUsed, world, byPlayer, blockSel);
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-198-	}
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-199-
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-200-	public override bool OnBlockInteractCancel(float secondsUsed, IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, EnumItemUseCancelReason cancelReason)
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-201-	{
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-202-		return base.OnBlockInteractCancel(secondsUsed, world, byPlayer, blockSel, cancelReason);
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-203-	}
+Vintagestory.GameContent/BlockCheeseCurdsBundle.cs-204-
+--
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-61-		{
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-62-			return false;
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-63-		}
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-64-		if (!byPlayer.Entity.Controls.ShiftKey)
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-65-		{
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-66-			if (world.Side == EnumAppSide.Server && BlockBehaviorReinforcable.AllowRightClickPickup(world, blockSel.Position, byPlayer))
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-67-			{
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-68-				bool flag2 = true;
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-69-				ItemStack[] array3 = array;
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-70-				foreach (ItemStack itemStack in array3)
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-71-				{
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-72-					ItemStack itemStack2 = itemStack.Clone();
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs:73:					if (!byPlayer.InventoryManager.TryGiveItemstack(itemStack, slotNotifyEffect: true))
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-74-					{
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-75-						world.SpawnItemEntity(itemStack, blockSel.Position.ToVec3d().AddCopy(0.5, 0.1, 0.5));
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-76-					}
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-77-					world.Logger.Audit("{0} Took {1}x{2} from Ground at {3}.", byPlayer.PlayerName, itemStack2.StackSize, itemStack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-78-					TreeAttribute treeAttribute = new TreeAttribute();
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-79-					treeAttribute["itemstack"] = new ItemstackAttribute(itemStack2.Clone());
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-80-					treeAttribute["byentityid"] = new LongAttribute(byPlayer.Entity.EntityId);
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-81-					world.Api.Event.PushEvent("onitemcollected", treeAttribute);
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-82-					if (flag2)
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-83-					{
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-84-						flag2 = false;
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-85-						world.BlockAccessor.SetBlock(0, blockSel.Position);
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-86-						world.BlockAccessor.TriggerNeighbourBlockUpdate(blockSel.Position);
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-87-					}
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-88-					world.PlaySoundAt((pickupSound.Location != null) ? pickupSound : block.GetSounds(world.BlockAccessor, blockSel).Place, byPlayer);
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-89-				}
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-90-			}
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-91-			handling = EnumHandling.PreventDefault;
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-92-			return true;
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-93-		}
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-94-		return false;
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-95-	}
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-96-
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-97-	public override ItemStack OnPickBlock(IWorldAccessor world, BlockPos pos, ref EnumHandling handling)
+Vintagestory.GameContent/BlockBehaviorRightClickPickup.cs-98-	{
+--
+Vintagestory.GameContent/BlockEntityClayForm.cs-260-			return;
+Vintagestory.GameContent/BlockEntityClayForm.cs-261-		}
+Vintagestory.GameContent/BlockEntityClayForm.cs-262-		int num = 500;
+Vintagestory.GameContent/BlockEntityClayForm.cs-263-		while (itemStack.StackSize > 0 && num-- > 0)
+Vintagestory.GameContent/BlockEntityClayForm.cs-264-		{
+Vintagestory.GameContent/BlockEntityClayForm.cs-265-			ItemStack itemStack2 = itemStack.Clone();
+Vintagestory.GameContent/BlockEntityClayForm.cs-266-			itemStack2.StackSize = Math.Min(itemStack.StackSize, itemStack.Collectible.MaxStackSize);
+Vintagestory.GameContent/BlockEntityClayForm.cs-267-			itemStack.StackSize -= itemStack2.StackSize;
+Vintagestory.GameContent/BlockEntityClayForm.cs-268-			TreeAttribute treeAttribute = new TreeAttribute();
+Vintagestory.GameContent/BlockEntityClayForm.cs-269-			treeAttribute["itemstack"] = new ItemstackAttribute(itemStack2);
+Vintagestory.GameContent/BlockEntityClayForm.cs-270-			treeAttribute["byentityid"] = new LongAttribute(byPlayer.Entity.EntityId);
+Vintagestory.GameContent/BlockEntityClayForm.cs-271-			Api.Event.PushEvent("onitemclayformed", treeAttribute);
+Vintagestory.GameContent/BlockEntityClayForm.cs:272:			if (byPlayer.InventoryManager.TryGiveItemstack(itemStack2))
+Vintagestory.GameContent/BlockEntityClayForm.cs-273-			{
+Vintagestory.GameContent/BlockEntityClayForm.cs-274-				Api.World.PlaySoundAt(new AssetLocation("sounds/player/collect"), byPlayer);
+Vintagestory.GameContent/BlockEntityClayForm.cs-275-			}
+Vintagestory.GameContent/BlockEntityClayForm.cs-276-			else
+Vintagestory.GameContent/BlockEntityClayForm.cs-277-			{
+Vintagestory.GameContent/BlockEntityClayForm.cs-278-				Api.World.SpawnItemEntity(itemStack2, Pos);
+Vintagestory.GameContent/BlockEntityClayForm.cs-279-			}
+Vintagestory.GameContent/BlockEntityClayForm.cs-280-		}
+Vintagestory.GameContent/BlockEntityClayForm.cs-281-		if (num <= 1)
+Vintagestory.GameContent/BlockEntityClayForm.cs-282-		{
+Vintagestory.GameContent/BlockEntityClayForm.cs-283-			Api.World.Logger.Error("Tried to drop finished clay forming item but failed after 500 times?! Gave up doing so. Out stack was " + itemStack);
+Vintagestory.GameContent/BlockEntityClayForm.cs-284-		}
+Vintagestory.GameContent/BlockEntityClayForm.cs-285-		Api.World.BlockAccessor.SetBlock(0, Pos);
+Vintagestory.GameContent/BlockEntityClayForm.cs-286-	}
+Vintagestory.GameContent/BlockEntityClayForm.cs-287-
+Vintagestory.GameContent/BlockEntityClayForm.cs-288-	private bool MatchesRecipe(int layer)
+Vintagestory.GameContent/BlockEntityClayForm.cs-289-	{
+Vintagestory.GameContent/BlockEntityClayForm.cs-290-		if (SelectedRecipe == null)
+Vintagestory.GameContent/BlockEntityClayForm.cs-291-		{
+Vintagestory.GameContent/BlockEntityClayForm.cs-292-			return false;
+Vintagestory.GameContent/BlockEntityClayForm.cs-293-		}
+Vintagestory.GameContent/BlockEntityClayForm.cs-294-		return NextNotMatchingRecipeLayer(layer) >= SelectedRecipe.Pattern.Length;
+Vintagestory.GameContent/BlockEntityClayForm.cs-295-	}
+Vintagestory.GameContent/BlockEntityClayForm.cs-296-
+Vintagestory.GameContent/BlockEntityClayForm.cs-297-	private int NextNotMatchingRecipeLayer(int layerStart = 0)
+--
+Vintagestory.GameContent/BlockPan.cs-330-			{
+Vintagestory.GameContent/BlockPan.cs-331-				num2 = byEntity.Stats.GetBlended(panningDrop.DropModbyStat);
+Vintagestory.GameContent/BlockPan.cs-332-			}
+Vintagestory.GameContent/BlockPan.cs-333-			float num3 = panningDrop.Chance.nextFloat() * num2;
+Vintagestory.GameContent/BlockPan.cs-334-			ItemStack itemStack = panningDrop.ResolvedItemstack;
+Vintagestory.GameContent/BlockPan.cs-335-			if (array[i].Code.Path.Contains("{rocktype}"))
+Vintagestory.GameContent/BlockPan.cs-336-			{
+Vintagestory.GameContent/BlockPan.cs-337-				itemStack = Resolve(array[i].Type, array[i].Code.Path.Replace("{rocktype}", newValue));
+Vintagestory.GameContent/BlockPan.cs-338-			}
+Vintagestory.GameContent/BlockPan.cs-339-			if (num < (double)num3 && itemStack != null)
+Vintagestory.GameContent/BlockPan.cs-340-			{
+Vintagestory.GameContent/BlockPan.cs-341-				itemStack = itemStack.Clone();
+Vintagestory.GameContent/BlockPan.cs:342:				if (player == null || !player.InventoryManager.TryGiveItemstack(itemStack, slotNotifyEffect: true))
+Vintagestory.GameContent/BlockPan.cs-343-				{
+Vintagestory.GameContent/BlockPan.cs-344-					api.World.SpawnItemEntity(itemStack, byEntity.Pos.XYZ);
+Vintagestory.GameContent/BlockPan.cs-345-				}
+Vintagestory.GameContent/BlockPan.cs-346-				break;
+Vintagestory.GameContent/BlockPan.cs-347-			}
+Vintagestory.GameContent/BlockPan.cs-348-		}
+Vintagestory.GameContent/BlockPan.cs-349-	}
+Vintagestory.GameContent/BlockPan.cs-350-
+Vintagestory.GameContent/BlockPan.cs-351-	public virtual bool IsPannableMaterial(Block block)
+Vintagestory.GameContent/BlockPan.cs-352-	{
+Vintagestory.GameContent/BlockPan.cs-353-		return block.Attributes?.IsTrue("pannable") ?? false;
+Vintagestory.GameContent/BlockPan.cs-354-	}
+Vintagestory.GameContent/BlockPan.cs-355-
+Vintagestory.GameContent/BlockPan.cs-356-	protected virtual void TryTakeMaterial(ItemSlot slot, EntityAgent byEntity, BlockPos position)
+Vintagestory.GameContent/BlockPan.cs-357-	{
+Vintagestory.GameContent/BlockPan.cs-358-		Block block = api.World.BlockAccessor.GetBlock(position);
+Vintagestory.GameContent/BlockPan.cs-359-		if (!IsPannableMaterial(block))
+Vintagestory.GameContent/BlockPan.cs-360-		{
+Vintagestory.GameContent/BlockPan.cs-361-			return;
+Vintagestory.GameContent/BlockPan.cs-362-		}
+Vintagestory.GameContent/BlockPan.cs-363-		if (api.World.BlockAccessor.GetBlock(position.UpCopy()).Id != 0)
+Vintagestory.GameContent/BlockPan.cs-364-		{
+Vintagestory.GameContent/BlockPan.cs-365-			if (api.Side == EnumAppSide.Client)
+Vintagestory.GameContent/BlockPan.cs-366-			{
+Vintagestory.GameContent/BlockPan.cs-367-				(api as ICoreClientAPI).TriggerIngameError(this, "noair", Lang.Get("ingameerror-panning-requireairabove"));
+--
+Vintagestory.GameContent/BlockFirepit.cs-255-					{
+Vintagestory.GameContent/BlockFirepit.cs-256-						itemSlot = blockEntityFirepit.outputSlot;
+Vintagestory.GameContent/BlockFirepit.cs-257-					}
+Vintagestory.GameContent/BlockFirepit.cs-258-					if (itemSlot != null)
+Vintagestory.GameContent/BlockFirepit.cs-259-					{
+Vintagestory.GameContent/BlockFirepit.cs-260-						BlockCookedContainer blockCookedContainer = itemSlot.Itemstack.Collectible as BlockCookedContainer;
+Vintagestory.GameContent/BlockFirepit.cs-261-						ItemSlot activeHotbarSlot = byPlayer.InventoryManager.ActiveHotbarSlot;
+Vintagestory.GameContent/BlockFirepit.cs-262-						if (byPlayer.InventoryManager.ActiveHotbarSlot.StackSize > 1)
+Vintagestory.GameContent/BlockFirepit.cs-263-						{
+Vintagestory.GameContent/BlockFirepit.cs-264-							activeHotbarSlot = new DummySlot(activeHotbarSlot.TakeOut(1));
+Vintagestory.GameContent/BlockFirepit.cs-265-							byPlayer.InventoryManager.ActiveHotbarSlot.MarkDirty();
+Vintagestory.GameContent/BlockFirepit.cs-266-							blockCookedContainer.ServeIntoStack(activeHotbarSlot, itemSlot, world);
+Vintagestory.GameContent/BlockFirepit.cs:267:							if (!byPlayer.InventoryManager.TryGiveItemstack(activeHotbarSlot.Itemstack, slotNotifyEffect: true))
+Vintagestory.GameContent/BlockFirepit.cs-268-							{
+Vintagestory.GameContent/BlockFirepit.cs-269-								world.SpawnItemEntity(activeHotbarSlot.Itemstack, byPlayer.Entity.Pos.XYZ);
+Vintagestory.GameContent/BlockFirepit.cs-270-							}
+Vintagestory.GameContent/BlockFirepit.cs-271-						}
+Vintagestory.GameContent/BlockFirepit.cs-272-						else
+Vintagestory.GameContent/BlockFirepit.cs-273-						{
+Vintagestory.GameContent/BlockFirepit.cs-274-							blockCookedContainer.ServeIntoStack(activeHotbarSlot, itemSlot, world);
+Vintagestory.GameContent/BlockFirepit.cs-275-						}
+Vintagestory.GameContent/BlockFirepit.cs-276-					}
+Vintagestory.GameContent/BlockFirepit.cs-277-					else if (!blockEntityFirepit.inputSlot.Empty || byPlayer.InventoryManager.ActiveHotbarSlot.TryPutInto(api.World, blockEntityFirepit.inputSlot) == 0)
+Vintagestory.GameContent/BlockFirepit.cs-278-					{
+Vintagestory.GameContent/BlockFirepit.cs-279-						blockEntityFirepit.OnPlayerRightClick(byPlayer, blockSel);
+Vintagestory.GameContent/BlockFirepit.cs-280-					}
+Vintagestory.GameContent/BlockFirepit.cs-281-					flag = true;
+Vintagestory.GameContent/BlockFirepit.cs-282-				}
+Vintagestory.GameContent/BlockFirepit.cs-283-				CollectibleObject collectibleObject = itemStack?.Collectible;
+Vintagestory.GameContent/BlockFirepit.cs-284-				bool flag2 = ((collectibleObject is BlockSmeltingContainer || collectibleObject is BlockSmeltedContainer) ? true : false);
+Vintagestory.GameContent/BlockFirepit.cs-285-				if (flag2 && !flag && byPlayer.InventoryManager.ActiveHotbarSlot.TryPutInto(api.World, blockEntityFirepit.inputSlot) > 0)
+Vintagestory.GameContent/BlockFirepit.cs-286-				{
+Vintagestory.GameContent/BlockFirepit.cs-287-					flag = true;
+Vintagestory.GameContent/BlockFirepit.cs-288-				}
+Vintagestory.GameContent/BlockFirepit.cs-289-				if (flag)
+Vintagestory.GameContent/BlockFirepit.cs-290-				{
+Vintagestory.GameContent/BlockFirepit.cs-291-					(byPlayer as IClientPlayer)?.TriggerFpAnimation(EnumHandInteract.HeldItemInteract);
+Vintagestory.GameContent/BlockFirepit.cs-292-					JsonObject itemAttributes = itemStack.ItemAttributes;
+--
+Vintagestory.GameContent/ItemSlotWatertight.cs-70-			{
+Vintagestory.GameContent/ItemSlotWatertight.cs-71-				itemstack = itemStack3;
+Vintagestory.GameContent/ItemSlotWatertight.cs-72-			}
+Vintagestory.GameContent/ItemSlotWatertight.cs-73-			MarkDirty();
+Vintagestory.GameContent/ItemSlotWatertight.cs-74-			ItemStack itemStack4 = new ItemStack(world.GetBlock(AssetLocation.Create(sourceSlot.Itemstack.ItemAttributes["emptiedBlockCode"].AsString(), sourceSlot.Itemstack.Collectible.Code.Domain)));
+Vintagestory.GameContent/ItemSlotWatertight.cs-75-			if (sourceSlot.StackSize == 1)
+Vintagestory.GameContent/ItemSlotWatertight.cs-76-			{
+Vintagestory.GameContent/ItemSlotWatertight.cs-77-				sourceSlot.Itemstack = itemStack4;
+Vintagestory.GameContent/ItemSlotWatertight.cs-78-			}
+Vintagestory.GameContent/ItemSlotWatertight.cs-79-			else
+Vintagestory.GameContent/ItemSlotWatertight.cs-80-			{
+Vintagestory.GameContent/ItemSlotWatertight.cs-81-				sourceSlot.Itemstack.StackSize--;
+Vintagestory.GameContent/ItemSlotWatertight.cs:82:				if (!op.ActingPlayer.InventoryManager.TryGiveItemstack(itemStack4))
+Vintagestory.GameContent/ItemSlotWatertight.cs-83-				{
+Vintagestory.GameContent/ItemSlotWatertight.cs-84-					world.SpawnItemEntity(itemStack4, op.ActingPlayer.Entity.Pos.XYZ);
+Vintagestory.GameContent/ItemSlotWatertight.cs-85-				}
+Vintagestory.GameContent/ItemSlotWatertight.cs-86-			}
+Vintagestory.GameContent/ItemSlotWatertight.cs-87-			sourceSlot.MarkDirty();
+Vintagestory.GameContent/ItemSlotWatertight.cs-88-		}
+Vintagestory.GameContent/ItemSlotWatertight.cs-89-		else
+Vintagestory.GameContent/ItemSlotWatertight.cs-90-		{
+Vintagestory.GameContent/ItemSlotWatertight.cs-91-			ItemStack? itemStack5 = sourceSlot.Itemstack;
+Vintagestory.GameContent/ItemSlotWatertight.cs-92-			if (itemStack5 == null || itemStack5.ItemAttributes?["contentItem2BlockCodes"].Exists != true)
+Vintagestory.GameContent/ItemSlotWatertight.cs-93-			{
+Vintagestory.GameContent/ItemSlotWatertight.cs-94-				base.ActivateSlotLeftClick(sourceSlot, ref op);
+Vintagestory.GameContent/ItemSlotWatertight.cs-95-			}
+Vintagestory.GameContent/ItemSlotWatertight.cs-96-		}
+Vintagestory.GameContent/ItemSlotWatertight.cs-97-	}
+Vintagestory.GameContent/ItemSlotWatertight.cs-98-
+Vintagestory.GameContent/ItemSlotWatertight.cs-99-	protected override void ActivateSlotRightClick(ItemSlot sourceSlot, ref ItemStackMoveOperation op)
+Vintagestory.GameContent/ItemSlotWatertight.cs-100-	{
+Vintagestory.GameContent/ItemSlotWatertight.cs-101-		IWorldAccessor world = inventory.Api.World;
+Vintagestory.GameContent/ItemSlotWatertight.cs-102-		if (sourceSlot.Itemstack?.Block is BlockLiquidContainerBase blockLiquidContainerBase)
+Vintagestory.GameContent/ItemSlotWatertight.cs-103-		{
+Vintagestory.GameContent/ItemSlotWatertight.cs-104-			if (!Empty)
+Vintagestory.GameContent/ItemSlotWatertight.cs-105-			{
+Vintagestory.GameContent/ItemSlotWatertight.cs-106-				ItemStack content = blockLiquidContainerBase.GetContent(sourceSlot.Itemstack);
+Vintagestory.GameContent/ItemSlotWatertight.cs-107-				float num = (op.ShiftDown ? blockLiquidContainerBase.CapacityLitres : blockLiquidContainerBase.TransferSizeLitres);
+--
+Vintagestory.GameContent/ItemSlotWatertight.cs-133-				if (text == null)
+Vintagestory.GameContent/ItemSlotWatertight.cs-134-				{
+Vintagestory.GameContent/ItemSlotWatertight.cs-135-					return;
+Vintagestory.GameContent/ItemSlotWatertight.cs-136-				}
+Vintagestory.GameContent/ItemSlotWatertight.cs-137-				ItemStack itemStack2 = new ItemStack(world.GetBlock(AssetLocation.Create(text, sourceSlot.Itemstack.Collectible.Code.Domain)));
+Vintagestory.GameContent/ItemSlotWatertight.cs-138-				if (sourceSlot.StackSize == 1)
+Vintagestory.GameContent/ItemSlotWatertight.cs-139-				{
+Vintagestory.GameContent/ItemSlotWatertight.cs-140-					sourceSlot.Itemstack = itemStack2;
+Vintagestory.GameContent/ItemSlotWatertight.cs-141-				}
+Vintagestory.GameContent/ItemSlotWatertight.cs-142-				else
+Vintagestory.GameContent/ItemSlotWatertight.cs-143-				{
+Vintagestory.GameContent/ItemSlotWatertight.cs-144-					sourceSlot.Itemstack.StackSize--;
+Vintagestory.GameContent/ItemSlotWatertight.cs:145:					if (!op.ActingPlayer.InventoryManager.TryGiveItemstack(itemStack2))
+Vintagestory.GameContent/ItemSlotWatertight.cs-146-					{
+Vintagestory.GameContent/ItemSlotWatertight.cs-147-						world.SpawnItemEntity(itemStack2, op.ActingPlayer.Entity.Pos.XYZ);
+Vintagestory.GameContent/ItemSlotWatertight.cs-148-					}
+Vintagestory.GameContent/ItemSlotWatertight.cs-149-				}
+Vintagestory.GameContent/ItemSlotWatertight.cs-150-				sourceSlot.MarkDirty();
+Vintagestory.GameContent/ItemSlotWatertight.cs-151-				TakeOut(1);
+Vintagestory.GameContent/ItemSlotWatertight.cs-152-				return;
+Vintagestory.GameContent/ItemSlotWatertight.cs-153-			}
+Vintagestory.GameContent/ItemSlotWatertight.cs-154-		}
+Vintagestory.GameContent/ItemSlotWatertight.cs-155-		ItemStack? itemStack3 = sourceSlot.Itemstack;
+Vintagestory.GameContent/ItemSlotWatertight.cs-156-		if ((itemStack3 == null || itemStack3.ItemAttributes?["contentItem2BlockCodes"].Exists != true) && sourceSlot.Itemstack?.ItemAttributes?["contentItemCode"].AsString() == null)
+Vintagestory.GameContent/ItemSlotWatertight.cs-157-		{
+Vintagestory.GameContent/ItemSlotWatertight.cs-158-			base.ActivateSlotRightClick(sourceSlot, ref op);
+Vintagestory.GameContent/ItemSlotWatertight.cs-159-		}
+Vintagestory.GameContent/ItemSlotWatertight.cs-160-	}
+Vintagestory.GameContent/ItemSlotWatertight.cs-161-}
+--
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-165-		JsonObject attributes = block.Attributes;
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-166-		if (attributes != null && attributes.IsTrue("forageStatAffected"))
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-167-		{
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-168-			dropRate *= byPlayer.Entity.Stats.GetBlended("forageDropRate");
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-169-		}
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-170-		harvestedStacks.Foreach((BlockDropItemStack harvestedStack) =>
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-171-		{
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-172-			ItemStack nextItemStack = harvestedStack.GetNextItemStack(dropRate);
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-173-			if (nextItemStack != null)
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-174-			{
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-175-				ItemStack itemStack = nextItemStack.Clone();
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-176-				int stackSize = nextItemStack.StackSize;
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs:177:				if (!byPlayer.InventoryManager.TryGiveItemstack(nextItemStack))
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-178-				{
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-179-					world.SpawnItemEntity(nextItemStack, blockSel.Position);
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-180-				}
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-181-				world.Logger.Audit("{0} Took {1}x{2} from {3} at {4}.", byPlayer.PlayerName, stackSize, nextItemStack.Collectible.Code, block.Code, blockSel.Position);
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-182-				TreeAttribute data = new TreeAttribute
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-183-				{
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-184-					["itemstack"] = new ItemstackAttribute(itemStack.Clone()),
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-185-					["byentityid"] = new LongAttribute(byPlayer.Entity.EntityId)
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-186-				};
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-187-				world.Api.Event.PushEvent("onitemcollected", data);
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-188-			}
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-189-		});
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-190-		if (harvestedBlock != null)
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-191-		{
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-192-			if (!exchangeBlock)
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-193-			{
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-194-				world.BlockAccessor.SetBlock(harvestedBlock.BlockId, blockSel.Position);
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-195-			}
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-196-			else
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-197-			{
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-198-				world.BlockAccessor.ExchangeBlock(harvestedBlock.BlockId, blockSel.Position);
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-199-			}
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-200-		}
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-201-		if (Tool.HasValue)
+Vintagestory.GameContent/BlockBehaviorHarvestable.cs-202-		{
+--
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-192-				if (nextItemStack != null)
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-193-				{
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-194-					ItemStack itemStack3 = nextItemStack.Clone();
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-195-					int stackSize2 = nextItemStack.StackSize;
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-196-					if (transferFreshness)
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-197-					{
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-198-						TransitionableProperties transitionableProperties2 = nextItemStack.Collectible.GetTransitionableProperties(be.Api.World, nextItemStack, null)?.FirstOrDefault((TransitionableProperties p) => p.Type == EnumTransitionType.Perish);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-199-						if (transitionableProperties2 != null)
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-200-						{
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-201-							CollectibleObject.CarryOverFreshness(be.Api, slot, nextItemStack, transitionableProperties2);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-202-						}
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-203-					}
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs:204:					if (!byPlayer.InventoryManager.TryGiveItemstack(nextItemStack))
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-205-					{
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-206-						be.Api.World.SpawnItemEntity(nextItemStack, blockSel.Position);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-207-					}
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-208-					be.Api.World.Logger.Audit("{0} Took {1}x{2} from {3} at {4}.", byPlayer.PlayerName, stackSize2, nextItemStack.Collectible.Code, collObj.Code, blockSel.Position);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-209-					TreeAttribute data = new TreeAttribute
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-210-					{
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-211-						["itemstack"] = new ItemstackAttribute(itemStack3.Clone()),
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-212-						["byentityid"] = new LongAttribute(byPlayer.Entity.EntityId)
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-213-					};
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-214-					be.Api.World.Api.Event.PushEvent("onitemcollected", data);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-215-				}
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-216-			});
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-217-		}
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-218-		ItemStack itemStack = RemainingItem?.ResolvedItemstack?.Clone();
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-219-		if (transferFreshness)
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-220-		{
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-221-			TransitionableProperties[] array = itemStack?.Collectible.GetTransitionableProperties(be.Api.World, itemStack, null);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-222-			TransitionableProperties transitionableProperties = ((array != null) ? array.FirstOrDefault((TransitionableProperties p) => p.Type == EnumTransitionType.Perish) : null);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-223-			if (transitionableProperties != null)
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-224-			{
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-225-				CollectibleObject.CarryOverFreshness(be.Api, slot, itemStack, transitionableProperties);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-226-			}
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-227-		}
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-228-		if (slot.Itemstack.StackSize > 1)
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-229-		{
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-230-			if (itemStack != null)
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-231-			{
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-232-				ItemStack itemStack2 = itemStack.Clone();
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-233-				int stackSize = itemStack.StackSize;
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs:234:				if (!byPlayer.InventoryManager.TryGiveItemstack(itemStack))
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-235-				{
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-236-					be.Api.World.SpawnItemEntity(itemStack, blockSel.Position);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-237-				}
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-238-				be.Api.World.Logger.Audit("{0} Took {1}x{2} from {3} at {4}.", byPlayer.PlayerName, stackSize, itemStack.Collectible.Code, collObj.Code, blockSel.Position);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-239-				TreeAttribute treeAttribute = new TreeAttribute();
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-240-				treeAttribute["itemstack"] = new ItemstackAttribute(itemStack2.Clone());
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-241-				treeAttribute["byentityid"] = new LongAttribute(byPlayer.Entity.EntityId);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-242-				be.Api.World.Api.Event.PushEvent("onitemcollected", treeAttribute);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-243-			}
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-244-			slot.TakeOut(1);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-245-		}
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-246-		else
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-247-		{
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-248-			slot.Itemstack = itemStack;
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-249-		}
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-250-		be.MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-251-		if (be.Inventory.Empty)
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-252-		{
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-253-			be.Api.World.BlockAccessor.SetBlock(0, blockSel.Position);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-254-		}
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-255-		if (Tool.HasValue)
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-256-		{
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-257-			ItemSlot activeHotbarSlot = byPlayer.InventoryManager.ActiveHotbarSlot;
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-258-			activeHotbarSlot.Itemstack?.Collectible.DamageItem(be.Api.World, byPlayer.Entity, activeHotbarSlot, toolDamage);
+Vintagestory.GameContent/CollectibleBehaviorGroundStoredProcessable.cs-259-		}
+--
+Vintagestory.GameContent/BlockEntityResonator.cs-63-				track.Sound.SetPitch(GameMath.Clamp(1f - coreClientAPI.Render.ShaderUniforms.GlitchStrength, 0.1f, 1f));
+Vintagestory.GameContent/BlockEntityResonator.cs-64-			}
+Vintagestory.GameContent/BlockEntityResonator.cs-65-		}
+Vintagestory.GameContent/BlockEntityResonator.cs-66-	}
+Vintagestory.GameContent/BlockEntityResonator.cs-67-
+Vintagestory.GameContent/BlockEntityResonator.cs-68-	public void OnInteract(IWorldAccessor world, IPlayer byPlayer)
+Vintagestory.GameContent/BlockEntityResonator.cs-69-	{
+Vintagestory.GameContent/BlockEntityResonator.cs-70-		if (HasDisc)
+Vintagestory.GameContent/BlockEntityResonator.cs-71-		{
+Vintagestory.GameContent/BlockEntityResonator.cs-72-			ItemStack itemstack = inventory[0].Itemstack;
+Vintagestory.GameContent/BlockEntityResonator.cs-73-			inventory[0].Itemstack = null;
+Vintagestory.GameContent/BlockEntityResonator.cs-74-			inventory[0].MarkDirty();
+Vintagestory.GameContent/BlockEntityResonator.cs:75:			if (!byPlayer.InventoryManager.TryGiveItemstack(itemstack, slotNotifyEffect: true))
+Vintagestory.GameContent/BlockEntityResonator.cs-76-			{
+Vintagestory.GameContent/BlockEntityResonator.cs-77-				world.SpawnItemEntity(itemstack, Pos.ToVec3d().Add(0.5, 1.0, 0.5));
+Vintagestory.GameContent/BlockEntityResonator.cs-78-			}
+Vintagestory.GameContent/BlockEntityResonator.cs-79-			Api.World.Logger.Audit("{0} Took 1x{1} from Resonator at {2}.", byPlayer.PlayerName, itemstack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityResonator.cs-80-			StopMusic();
+Vintagestory.GameContent/BlockEntityResonator.cs-81-			IsPlaying = false;
+Vintagestory.GameContent/BlockEntityResonator.cs-82-			MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BlockEntityResonator.cs-83-		}
+Vintagestory.GameContent/BlockEntityResonator.cs-84-		else
+Vintagestory.GameContent/BlockEntityResonator.cs-85-		{
+Vintagestory.GameContent/BlockEntityResonator.cs-86-			ItemSlot activeHotbarSlot = byPlayer.InventoryManager.ActiveHotbarSlot;
+Vintagestory.GameContent/BlockEntityResonator.cs-87-			if (activeHotbarSlot?.Itemstack?.ItemAttributes != null && activeHotbarSlot.Itemstack.ItemAttributes["isPlayableDisc"].AsBool() && activeHotbarSlot.Itemstack.ItemAttributes["musicTrack"].AsString() != null)
+Vintagestory.GameContent/BlockEntityResonator.cs-88-			{
+Vintagestory.GameContent/BlockEntityResonator.cs-89-				inventory[0].Itemstack = activeHotbarSlot.TakeOut(1);
+Vintagestory.GameContent/BlockEntityResonator.cs-90-				Api.World.Logger.Audit("{0} Put 1x{1} into Resonator at {2}.", byPlayer.PlayerName, inventory[0].Itemstack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityResonator.cs-91-				activeHotbarSlot.MarkDirty();
+Vintagestory.GameContent/BlockEntityResonator.cs-92-				StartMusic();
+Vintagestory.GameContent/BlockEntityResonator.cs-93-				IsPlaying = true;
+Vintagestory.GameContent/BlockEntityResonator.cs-94-				MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BlockEntityResonator.cs-95-			}
+Vintagestory.GameContent/BlockEntityResonator.cs-96-		}
+Vintagestory.GameContent/BlockEntityResonator.cs-97-	}
+Vintagestory.GameContent/BlockEntityResonator.cs-98-
+Vintagestory.GameContent/BlockEntityResonator.cs-99-	private void StartMusic()
+Vintagestory.GameContent/BlockEntityResonator.cs-100-	{
+--
+Vintagestory.GameContent/ItemOpenedBeenade.cs-105-			return;
+Vintagestory.GameContent/ItemOpenedBeenade.cs-106-		}
+Vintagestory.GameContent/ItemOpenedBeenade.cs-107-		Block block = byEntity.World.BlockAccessor.GetBlock(blockSel.Position);
+Vintagestory.GameContent/ItemOpenedBeenade.cs-108-		if (block is BlockSkep && block.Variant["type"].Equals("populated") && !(secondsUsed < 3.9f))
+Vintagestory.GameContent/ItemOpenedBeenade.cs-109-		{
+Vintagestory.GameContent/ItemOpenedBeenade.cs-110-			slot.TakeOut(1);
+Vintagestory.GameContent/ItemOpenedBeenade.cs-111-			slot.MarkDirty();
+Vintagestory.GameContent/ItemOpenedBeenade.cs-112-			IPlayer player = null;
+Vintagestory.GameContent/ItemOpenedBeenade.cs-113-			if (byEntity is EntityPlayer)
+Vintagestory.GameContent/ItemOpenedBeenade.cs-114-			{
+Vintagestory.GameContent/ItemOpenedBeenade.cs-115-				player = byEntity.World.PlayerByUid(((EntityPlayer)byEntity).PlayerUID);
+Vintagestory.GameContent/ItemOpenedBeenade.cs-116-			}
+Vintagestory.GameContent/ItemOpenedBeenade.cs:117:			player?.InventoryManager.TryGiveItemstack(new ItemStack(byEntity.World.GetItem(CodeWithVariant("type", "closed"))));
+Vintagestory.GameContent/ItemOpenedBeenade.cs-118-			Block block2 = byEntity.World.GetBlock(block.CodeWithVariant("type", "empty"));
+Vintagestory.GameContent/ItemOpenedBeenade.cs-119-			byEntity.World.BlockAccessor.SetBlock(block2.BlockId, blockSel.Position);
+Vintagestory.GameContent/ItemOpenedBeenade.cs-120-		}
+Vintagestory.GameContent/ItemOpenedBeenade.cs-121-	}
+Vintagestory.GameContent/ItemOpenedBeenade.cs-122-
+Vintagestory.GameContent/ItemOpenedBeenade.cs-123-	public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
+Vintagestory.GameContent/ItemOpenedBeenade.cs-124-	{
+Vintagestory.GameContent/ItemOpenedBeenade.cs-125-		base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
+Vintagestory.GameContent/ItemOpenedBeenade.cs-126-		if (inSlot.Itemstack.Collectible.Attributes != null)
+Vintagestory.GameContent/ItemOpenedBeenade.cs-127-		{
+Vintagestory.GameContent/ItemOpenedBeenade.cs-128-			dsc.AppendLine(Lang.Get("Fill it up with bees and throw it for a stingy surprise"));
+Vintagestory.GameContent/ItemOpenedBeenade.cs-129-		}
+Vintagestory.GameContent/ItemOpenedBeenade.cs-130-	}
+Vintagestory.GameContent/ItemOpenedBeenade.cs-131-
+Vintagestory.GameContent/ItemOpenedBeenade.cs-132-	public override WorldInteraction[] GetHeldInteractionHelp(ItemSlot inSlot)
+Vintagestory.GameContent/ItemOpenedBeenade.cs-133-	{
+Vintagestory.GameContent/ItemOpenedBeenade.cs-134-		return interactions.Append(base.GetHeldInteractionHelp(inSlot));
+Vintagestory.GameContent/ItemOpenedBeenade.cs-135-	}
+Vintagestory.GameContent/ItemOpenedBeenade.cs-136-}
+--
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-89-		{
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-90-			for (int i = 0; i < inventory.Count; i++)
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-91-			{
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-92-				if (!inventory[i].Empty)
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-93-				{
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-94-					num = i;
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-95-				}
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-96-			}
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-97-		}
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-98-		if (!inventory[num].Empty)
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-99-		{
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-100-			ItemStack itemStack = inventory[num].TakeOut(1);
+Vintagestory.GameContent/BlockEntityDisplayCase.cs:101:			if (byPlayer.InventoryManager.TryGiveItemstack(itemStack))
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-102-			{
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-103-				SoundAttributes? soundAttributes = itemStack.Block?.Sounds?.Place;
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-104-				Api.World.PlaySoundAt(soundAttributes ?? GlobalConstants.DefaultBuildSound, byPlayer.Entity, byPlayer);
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-105-				Api.World.Logger.Audit("{0} Took 1x{1} from DisplayCase slotid {2} at {3}.", byPlayer.PlayerName, itemStack.Collectible.Code, num, Pos);
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-106-			}
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-107-			if (itemStack.StackSize > 0)
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-108-			{
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-109-				Api.World.SpawnItemEntity(itemStack, Pos);
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-110-			}
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-111-			updateMesh(num);
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-112-			MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-113-			return true;
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-114-		}
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-115-		return false;
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-116-	}
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-117-
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-118-	public override void GetBlockInfo(IPlayer forPlayer, StringBuilder sb)
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-119-	{
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-120-		base.GetBlockInfo(forPlayer, sb);
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-121-		sb.AppendLine();
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-122-		if (forPlayer?.CurrentBlockSelection != null)
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-123-		{
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-124-			int selectionBoxIndex = forPlayer.CurrentBlockSelection.SelectionBoxIndex;
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-125-			if (selectionBoxIndex < inventory.Count && !inventory[selectionBoxIndex].Empty)
+Vintagestory.GameContent/BlockEntityDisplayCase.cs-126-			{
+--
+Vintagestory.GameContent/BlockEntityPie.cs-162-			flag = false;
+Vintagestory.GameContent/BlockEntityPie.cs-163-			break;
+Vintagestory.GameContent/BlockEntityPie.cs-164-		}
+Vintagestory.GameContent/BlockEntityPie.cs-165-		if (flag)
+Vintagestory.GameContent/BlockEntityPie.cs-166-		{
+Vintagestory.GameContent/BlockEntityPie.cs-167-			if (blockPie.State != "raw")
+Vintagestory.GameContent/BlockEntityPie.cs-168-			{
+Vintagestory.GameContent/BlockEntityPie.cs-169-				if (Api.Side == EnumAppSide.Server)
+Vintagestory.GameContent/BlockEntityPie.cs-170-				{
+Vintagestory.GameContent/BlockEntityPie.cs-171-					ItemStack itemStack = TakeSlice();
+Vintagestory.GameContent/BlockEntityPie.cs-172-					if (itemStack != null)
+Vintagestory.GameContent/BlockEntityPie.cs-173-					{
+Vintagestory.GameContent/BlockEntityPie.cs:174:						if (!byPlayer.InventoryManager.TryGiveItemstack(itemStack))
+Vintagestory.GameContent/BlockEntityPie.cs-175-						{
+Vintagestory.GameContent/BlockEntityPie.cs-176-							Api.World.SpawnItemEntity(itemStack, Pos);
+Vintagestory.GameContent/BlockEntityPie.cs-177-						}
+Vintagestory.GameContent/BlockEntityPie.cs-178-						Api.World.Logger.Audit("{0} Took 1x{1} slice from Pie at {2}.", byPlayer.PlayerName, itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityPie.cs-179-					}
+Vintagestory.GameContent/BlockEntityPie.cs-180-				}
+Vintagestory.GameContent/BlockEntityPie.cs-181-			}
+Vintagestory.GameContent/BlockEntityPie.cs-182-			else
+Vintagestory.GameContent/BlockEntityPie.cs-183-			{
+Vintagestory.GameContent/BlockEntityPie.cs-184-				ItemStack[] contents = blockPie.GetContents(Api.World, inv[0].Itemstack);
+Vintagestory.GameContent/BlockEntityPie.cs-185-				if (!HasAnyFilling || contents[5] == null)
+Vintagestory.GameContent/BlockEntityPie.cs-186-				{
+Vintagestory.GameContent/BlockEntityPie.cs-187-					return true;
+Vintagestory.GameContent/BlockEntityPie.cs-188-				}
+Vintagestory.GameContent/BlockEntityPie.cs-189-				inv[0].Itemstack = BlockPie.CycleTopCrustType(inv[0].Itemstack);
+Vintagestory.GameContent/BlockEntityPie.cs-190-				MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BlockEntityPie.cs-191-			}
+Vintagestory.GameContent/BlockEntityPie.cs-192-			return true;
+Vintagestory.GameContent/BlockEntityPie.cs-193-		}
+Vintagestory.GameContent/BlockEntityPie.cs-194-		if (activeHotbarSlot != null && !activeHotbarSlot.Empty && blockPie.State == "raw")
+Vintagestory.GameContent/BlockEntityPie.cs-195-		{
+Vintagestory.GameContent/BlockEntityPie.cs-196-			bool flag2 = TryAddIngredientFrom(activeHotbarSlot, byPlayer);
+Vintagestory.GameContent/BlockEntityPie.cs-197-			if (flag2)
+Vintagestory.GameContent/BlockEntityPie.cs-198-			{
+Vintagestory.GameContent/BlockEntityPie.cs-199-				loadMesh();
+--
+Vintagestory.GameContent/BlockEntityPie.cs-209-		}
+Vintagestory.GameContent/BlockEntityPie.cs-210-		if (SlicesLeft == 1)
+Vintagestory.GameContent/BlockEntityPie.cs-211-		{
+Vintagestory.GameContent/BlockEntityPie.cs-212-			ItemStack? itemstack2 = inv[0].Itemstack;
+Vintagestory.GameContent/BlockEntityPie.cs-213-			if (itemstack2 == null || !itemstack2.Attributes.HasAttribute("quantityServings"))
+Vintagestory.GameContent/BlockEntityPie.cs-214-			{
+Vintagestory.GameContent/BlockEntityPie.cs-215-				inv[0].Itemstack?.Attributes.SetBool("bakeable", value: false);
+Vintagestory.GameContent/BlockEntityPie.cs-216-				inv[0].Itemstack?.Attributes.SetFloat("quantityServings", 0.25f);
+Vintagestory.GameContent/BlockEntityPie.cs-217-			}
+Vintagestory.GameContent/BlockEntityPie.cs-218-		}
+Vintagestory.GameContent/BlockEntityPie.cs-219-		if (Api.Side == EnumAppSide.Server)
+Vintagestory.GameContent/BlockEntityPie.cs-220-		{
+Vintagestory.GameContent/BlockEntityPie.cs:221:			if (!byPlayer.InventoryManager.TryGiveItemstack(inv[0].Itemstack))
+Vintagestory.GameContent/BlockEntityPie.cs-222-			{
+Vintagestory.GameContent/BlockEntityPie.cs-223-				Api.World.SpawnItemEntity(inv[0].Itemstack, Pos.ToVec3d().Add(0.5, 0.25, 0.5));
+Vintagestory.GameContent/BlockEntityPie.cs-224-			}
+Vintagestory.GameContent/BlockEntityPie.cs-225-			Api.World.Logger.Audit("{0} Took 1x{1} at {2}.", byPlayer.PlayerName, inv[0].Itemstack?.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityPie.cs-226-			inv[0].Itemstack = null;
+Vintagestory.GameContent/BlockEntityPie.cs-227-		}
+Vintagestory.GameContent/BlockEntityPie.cs-228-		Api.World.BlockAccessor.SetBlock(0, Pos);
+Vintagestory.GameContent/BlockEntityPie.cs-229-		return true;
+Vintagestory.GameContent/BlockEntityPie.cs-230-	}
+Vintagestory.GameContent/BlockEntityPie.cs-231-
+Vintagestory.GameContent/BlockEntityPie.cs-232-	private bool TryAddIngredientFrom(ItemSlot slot, IPlayer? byPlayer = null)
+Vintagestory.GameContent/BlockEntityPie.cs-233-	{
+Vintagestory.GameContent/BlockEntityPie.cs-234-		ICoreClientAPI coreClientAPI = Api as ICoreClientAPI;
+Vintagestory.GameContent/BlockEntityPie.cs-235-		InPieProperties inPieProperties = slot.Itemstack?.ItemAttributes?["inPieProperties"]?.AsObject<InPieProperties>(null, slot.Itemstack.Collectible.Code.Domain);
+Vintagestory.GameContent/BlockEntityPie.cs-236-		if (inPieProperties == null)
+Vintagestory.GameContent/BlockEntityPie.cs-237-		{
+Vintagestory.GameContent/BlockEntityPie.cs-238-			if (byPlayer != null)
+Vintagestory.GameContent/BlockEntityPie.cs-239-			{
+Vintagestory.GameContent/BlockEntityPie.cs-240-				coreClientAPI?.TriggerIngameError(this, "notpieable", Lang.Get("This item can not be added to pies"));
+Vintagestory.GameContent/BlockEntityPie.cs-241-			}
+Vintagestory.GameContent/BlockEntityPie.cs-242-			return false;
+Vintagestory.GameContent/BlockEntityPie.cs-243-		}
+Vintagestory.GameContent/BlockEntityPie.cs-244-		if (slot.StackSize < 2)
+Vintagestory.GameContent/BlockEntityPie.cs-245-		{
+Vintagestory.GameContent/BlockEntityPie.cs-246-			if (byPlayer != null)
+--
+Vintagestory.GameContent/BELantern.cs-124-		ItemSlot activeHotbarSlot = byPlayer.InventoryManager.ActiveHotbarSlot;
+Vintagestory.GameContent/BELantern.cs-125-		if (activeHotbarSlot.Empty)
+Vintagestory.GameContent/BELantern.cs-126-		{
+Vintagestory.GameContent/BELantern.cs-127-			return false;
+Vintagestory.GameContent/BELantern.cs-128-		}
+Vintagestory.GameContent/BELantern.cs-129-		CollectibleObject collectible = activeHotbarSlot.Itemstack.Collectible;
+Vintagestory.GameContent/BELantern.cs-130-		Block block = Api.World.GetBlock(AssetLocation.Create("glass-" + glass));
+Vintagestory.GameContent/BELantern.cs-131-		if (block != null && collectible.FirstCodePart() == "glass" && collectible.Variant.ContainsKey("color"))
+Vintagestory.GameContent/BELantern.cs-132-		{
+Vintagestory.GameContent/BELantern.cs-133-			if (glass != "quartz" && byPlayer.WorldData.CurrentGameMode != EnumGameMode.Creative)
+Vintagestory.GameContent/BELantern.cs-134-			{
+Vintagestory.GameContent/BELantern.cs-135-				ItemStack itemStack = new ItemStack(block);
+Vintagestory.GameContent/BELantern.cs:136:				if (!byPlayer.InventoryManager.TryGiveItemstack(itemStack, slotNotifyEffect: true))
+Vintagestory.GameContent/BELantern.cs-137-				{
+Vintagestory.GameContent/BELantern.cs-138-					Api.World.SpawnItemEntity(itemStack, Pos.ToVec3d().Add(0.5, 0.0, 0.5));
+Vintagestory.GameContent/BELantern.cs-139-				}
+Vintagestory.GameContent/BELantern.cs-140-				Api.World.Logger.Audit("{0} Replaced glass {1} with {2} for Lantern at {3}.", byPlayer.PlayerName, itemStack.Collectible.Code, collectible.Code, Pos);
+Vintagestory.GameContent/BELantern.cs-141-			}
+Vintagestory.GameContent/BELantern.cs-142-			glass = collectible.Variant["color"];
+Vintagestory.GameContent/BELantern.cs-143-			if (byPlayer.WorldData.CurrentGameMode != EnumGameMode.Creative && glass != "quartz")
+Vintagestory.GameContent/BELantern.cs-144-			{
+Vintagestory.GameContent/BELantern.cs-145-				activeHotbarSlot.TakeOut(1);
+Vintagestory.GameContent/BELantern.cs-146-			}
+Vintagestory.GameContent/BELantern.cs-147-			if (Api.Side == EnumAppSide.Client)
+Vintagestory.GameContent/BELantern.cs-148-			{
+Vintagestory.GameContent/BELantern.cs-149-				(byPlayer as IClientPlayer).TriggerFpAnimation(EnumHandInteract.HeldItemInteract);
+Vintagestory.GameContent/BELantern.cs-150-			}
+Vintagestory.GameContent/BELantern.cs-151-			Api.World.PlaySoundAt(block?.Sounds.Place ?? GlobalConstants.DefaultBuildSound, Pos, -0.4, byPlayer);
+Vintagestory.GameContent/BELantern.cs-152-			setLightColor(origlightHsv, lightHsv, glass);
+Vintagestory.GameContent/BELantern.cs-153-			Api.World.BlockAccessor.ExchangeBlock(Block.Id, Pos);
+Vintagestory.GameContent/BELantern.cs-154-			MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BELantern.cs-155-			return true;
+Vintagestory.GameContent/BELantern.cs-156-		}
+Vintagestory.GameContent/BELantern.cs-157-		if (lining == null || (lining == "plain" && collectible is ItemMetalPlate && (collectible.Variant["metal"] == "gold" || collectible.Variant["metal"] == "silver" || collectible.Variant["metal"] == "electrum")))
+Vintagestory.GameContent/BELantern.cs-158-		{
+Vintagestory.GameContent/BELantern.cs-159-			lining = collectible.Variant["metal"];
+Vintagestory.GameContent/BELantern.cs-160-			if (Api.Side == EnumAppSide.Client)
+Vintagestory.GameContent/BELantern.cs-161-			{
+--
+Vintagestory.GameContent/BlockEntityForge.cs-255-		{
+Vintagestory.GameContent/BlockEntityForge.cs-256-			if (WorkItemStack == null)
+Vintagestory.GameContent/BlockEntityForge.cs-257-			{
+Vintagestory.GameContent/BlockEntityForge.cs-258-				return false;
+Vintagestory.GameContent/BlockEntityForge.cs-259-			}
+Vintagestory.GameContent/BlockEntityForge.cs-260-			ItemStack itemStack = WorkItemStack.Clone();
+Vintagestory.GameContent/BlockEntityForge.cs-261-			itemStack.StackSize = 1;
+Vintagestory.GameContent/BlockEntityForge.cs-262-			WorkItemStack.StackSize--;
+Vintagestory.GameContent/BlockEntityForge.cs-263-			if (WorkItemStack.StackSize == 0)
+Vintagestory.GameContent/BlockEntityForge.cs-264-			{
+Vintagestory.GameContent/BlockEntityForge.cs-265-				WorkItemSlot.Itemstack = null;
+Vintagestory.GameContent/BlockEntityForge.cs-266-			}
+Vintagestory.GameContent/BlockEntityForge.cs:267:			if (byPlayer.InventoryManager.TryGiveItemstack(itemStack))
+Vintagestory.GameContent/BlockEntityForge.cs-268-			{
+Vintagestory.GameContent/BlockEntityForge.cs-269-				Api.ModLoader.GetModSystem<ModSystemSubTongsDurability>()?.OnItemPickedUp(byPlayer.Entity, itemStack);
+Vintagestory.GameContent/BlockEntityForge.cs-270-			}
+Vintagestory.GameContent/BlockEntityForge.cs-271-			else
+Vintagestory.GameContent/BlockEntityForge.cs-272-			{
+Vintagestory.GameContent/BlockEntityForge.cs-273-				world.SpawnItemEntity(itemStack, Pos);
+Vintagestory.GameContent/BlockEntityForge.cs-274-			}
+Vintagestory.GameContent/BlockEntityForge.cs-275-			Api.World.Logger.Audit("{0} Took 1x{1} from Forge at {2}.", byPlayer.PlayerName, itemStack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityForge.cs-276-			renderer?.SetContents(WorkItemStack, FuelLevel, burning, regen: true, extraOxygenRateRender);
+Vintagestory.GameContent/BlockEntityForge.cs-277-			MarkDirty();
+Vintagestory.GameContent/BlockEntityForge.cs-278-			Api.World.PlaySoundAt(new AssetLocation("sounds/block/ingot"), Pos, 0.4375, byPlayer);
+Vintagestory.GameContent/BlockEntityForge.cs-279-			return true;
+Vintagestory.GameContent/BlockEntityForge.cs-280-		}
+Vintagestory.GameContent/BlockEntityForge.cs-281-		if (activeHotbarSlot.Itemstack == null)
+Vintagestory.GameContent/BlockEntityForge.cs-282-		{
+Vintagestory.GameContent/BlockEntityForge.cs-283-			return false;
+Vintagestory.GameContent/BlockEntityForge.cs-284-		}
+Vintagestory.GameContent/BlockEntityForge.cs-285-		CombustibleProperties combustibleProperties = activeHotbarSlot.Itemstack.Collectible.GetCombustibleProperties(world, activeHotbarSlot.Itemstack, null);
+Vintagestory.GameContent/BlockEntityForge.cs-286-		if (combustibleProperties != null && combustibleProperties.BurnTemperature > 1000)
+Vintagestory.GameContent/BlockEntityForge.cs-287-		{
+Vintagestory.GameContent/BlockEntityForge.cs-288-			if (FuelLevel > 4.5f)
+Vintagestory.GameContent/BlockEntityForge.cs-289-			{
+Vintagestory.GameContent/BlockEntityForge.cs-290-				return false;
+Vintagestory.GameContent/BlockEntityForge.cs-291-			}
+Vintagestory.GameContent/BlockEntityForge.cs-292-			CollectibleObject collectible = activeHotbarSlot.Itemstack.Collectible;
+--
+Vintagestory.GameContent/ItemFishingPole.cs-68-			if (itemstack2 != null && itemstack2.ItemAttributes?.IsTrue("isFishBait") == true)
+Vintagestory.GameContent/ItemFishingPole.cs-69-			{
+Vintagestory.GameContent/ItemFishingPole.cs-70-				ItemStack itemStack = op.SinkSlot.Itemstack?.Attributes.GetItemstack("fishingBait");
+Vintagestory.GameContent/ItemFishingPole.cs-71-				op.SinkSlot.Itemstack?.Attributes.SetItemstack("fishingBait", op.SourceSlot.TakeOut(1));
+Vintagestory.GameContent/ItemFishingPole.cs-72-				op.MovedQuantity = 1;
+Vintagestory.GameContent/ItemFishingPole.cs-73-				if (itemStack != null)
+Vintagestory.GameContent/ItemFishingPole.cs-74-				{
+Vintagestory.GameContent/ItemFishingPole.cs-75-					if (op.SourceSlot.StackSize <= 1)
+Vintagestory.GameContent/ItemFishingPole.cs-76-					{
+Vintagestory.GameContent/ItemFishingPole.cs-77-						op.SourceSlot.Itemstack = itemStack;
+Vintagestory.GameContent/ItemFishingPole.cs-78-						op.SourceSlot.MarkDirty();
+Vintagestory.GameContent/ItemFishingPole.cs-79-					}
+Vintagestory.GameContent/ItemFishingPole.cs:80:					else if (!op.ActingPlayer.InventoryManager.TryGiveItemstack(itemStack))
+Vintagestory.GameContent/ItemFishingPole.cs-81-					{
+Vintagestory.GameContent/ItemFishingPole.cs-82-						op.ActingPlayer.Entity.World.SpawnItemEntity(itemStack, op.ActingPlayer.Entity.Pos.XYZ);
+Vintagestory.GameContent/ItemFishingPole.cs-83-					}
+Vintagestory.GameContent/ItemFishingPole.cs-84-				}
+Vintagestory.GameContent/ItemFishingPole.cs-85-				return;
+Vintagestory.GameContent/ItemFishingPole.cs-86-			}
+Vintagestory.GameContent/ItemFishingPole.cs-87-		}
+Vintagestory.GameContent/ItemFishingPole.cs-88-		base.TryMergeStacks(op);
+Vintagestory.GameContent/ItemFishingPole.cs-89-	}
+Vintagestory.GameContent/ItemFishingPole.cs-90-
+Vintagestory.GameContent/ItemFishingPole.cs-91-	public override void OnBeforeRender(ICoreClientAPI capi, ItemStack itemstack, EnumItemRenderTarget target, ref ItemRenderInfo renderinfo)
+Vintagestory.GameContent/ItemFishingPole.cs-92-	{
+Vintagestory.GameContent/ItemFishingPole.cs-93-		if (target == EnumItemRenderTarget.HandTp && itemstack.Attributes.GetBool("fishing") && ropelessShapeLoc != null)
+Vintagestory.GameContent/ItemFishingPole.cs-94-		{
+Vintagestory.GameContent/ItemFishingPole.cs-95-			MultiTextureMeshRef orCreate = ObjectCacheUtil.GetOrCreate(capi, "fishingPoleRopelessShape" + Code, () =>
+Vintagestory.GameContent/ItemFishingPole.cs-96-			{
+Vintagestory.GameContent/ItemFishingPole.cs-97-				Shape shape = capi.Assets.Get(ropelessShapeLoc.Base.WithPathPrefixOnce("shapes/").WithPathAppendixOnce(".json")).ToObject<Shape>();
+Vintagestory.GameContent/ItemFishingPole.cs-98-				capi.Tesselator.TesselateShape(this, shape, out var modeldata);
+Vintagestory.GameContent/ItemFishingPole.cs-99-				return capi.Render.UploadMultiTextureMesh(modeldata);
+Vintagestory.GameContent/ItemFishingPole.cs-100-			});
+Vintagestory.GameContent/ItemFishingPole.cs-101-			renderinfo.ModelRef = orCreate;
+Vintagestory.GameContent/ItemFishingPole.cs-102-		}
+Vintagestory.GameContent/ItemFishingPole.cs-103-		base.OnBeforeRender(capi, itemstack, target, ref renderinfo);
+Vintagestory.GameContent/ItemFishingPole.cs-104-	}
+Vintagestory.GameContent/ItemFishingPole.cs-105-
+--
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-73-		if (byPlayer == null || Api.Side != EnumAppSide.Server || (retrievedTotalDaysByPlayerUid.TryGetValue(byPlayer.PlayerUID, out var value) && (resetDays < 0.0 || Api.World.Calendar.TotalDays - value < resetDays)))
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-74-		{
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-75-			return;
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-76-		}
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-77-		retrievedTotalDaysByPlayerUid[byPlayer.PlayerUID] = Api.World.Calendar.TotalDays;
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-78-		JsonItemStack jsonItemStack = Block.Attributes["giveItem"].AsObject<JsonItemStack>();
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-79-		if (jsonItemStack == null)
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-80-		{
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-81-			Api.Logger.Warning(string.Concat("Block code ", Block.Code, " attribute giveItem has GiveItemPerPlayer behavior but no giveItem defined"));
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-82-		}
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-83-		else if (jsonItemStack.Resolve(Api.World, string.Concat("Block code ", Block.Code, " attribute giveItem"), printWarningOnError: true))
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-84-		{
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs:85:			if (!byPlayer.InventoryManager.TryGiveItemstack(jsonItemStack.ResolvedItemstack))
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-86-			{
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-87-				Api.World.SpawnItemEntity(jsonItemStack.ResolvedItemstack, Pos);
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-88-			}
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-89-			Blockentity.MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-90-		}
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-91-	}
+Vintagestory.GameContent/BEBehaviorGiveItemPerPlayer.cs-92-}
+--
+Vintagestory.GameContent/BlockEntityHenBox.cs-344-			}
+Vintagestory.GameContent/BlockEntityHenBox.cs-345-			return false;
+Vintagestory.GameContent/BlockEntityHenBox.cs-346-		}
+Vintagestory.GameContent/BlockEntityHenBox.cs-347-		bool flag = false;
+Vintagestory.GameContent/BlockEntityHenBox.cs-348-		for (int j = 0; j < inventory.Count; j++)
+Vintagestory.GameContent/BlockEntityHenBox.cs-349-		{
+Vintagestory.GameContent/BlockEntityHenBox.cs-350-			if (inventory[j].Empty)
+Vintagestory.GameContent/BlockEntityHenBox.cs-351-			{
+Vintagestory.GameContent/BlockEntityHenBox.cs-352-				continue;
+Vintagestory.GameContent/BlockEntityHenBox.cs-353-			}
+Vintagestory.GameContent/BlockEntityHenBox.cs-354-			string text = inventory[j].Itemstack.Collectible?.Code;
+Vintagestory.GameContent/BlockEntityHenBox.cs-355-			int stackSize = inventory[j].Itemstack.StackSize;
+Vintagestory.GameContent/BlockEntityHenBox.cs:356:			bool flag2 = byPlayer.InventoryManager.TryGiveItemstack(inventory[j].Itemstack);
+Vintagestory.GameContent/BlockEntityHenBox.cs-357-			int num = stackSize - (inventory[j].Itemstack?.StackSize ?? 0);
+Vintagestory.GameContent/BlockEntityHenBox.cs-358-			if (flag2)
+Vintagestory.GameContent/BlockEntityHenBox.cs-359-			{
+Vintagestory.GameContent/BlockEntityHenBox.cs-360-				if (inventory[j].Itemstack != null && stackSize == inventory[j].Itemstack.StackSize)
+Vintagestory.GameContent/BlockEntityHenBox.cs-361-				{
+Vintagestory.GameContent/BlockEntityHenBox.cs-362-					inventory[j].TakeOutWhole();
+Vintagestory.GameContent/BlockEntityHenBox.cs-363-					num = stackSize;
+Vintagestory.GameContent/BlockEntityHenBox.cs-364-				}
+Vintagestory.GameContent/BlockEntityHenBox.cs-365-				flag = true;
+Vintagestory.GameContent/BlockEntityHenBox.cs-366-				world.Api.Logger.Audit(string.Concat(new string[9]
+Vintagestory.GameContent/BlockEntityHenBox.cs-367-				{
+Vintagestory.GameContent/BlockEntityHenBox.cs-368-					byPlayer.PlayerName,
+Vintagestory.GameContent/BlockEntityHenBox.cs-369-					" took ",
+Vintagestory.GameContent/BlockEntityHenBox.cs-370-					num.ToString(),
+Vintagestory.GameContent/BlockEntityHenBox.cs-371-					"x ",
+Vintagestory.GameContent/BlockEntityHenBox.cs-372-					text,
+Vintagestory.GameContent/BlockEntityHenBox.cs-373-					" from ",
+Vintagestory.GameContent/BlockEntityHenBox.cs-374-					Block.Code,
+Vintagestory.GameContent/BlockEntityHenBox.cs-375-					" at ",
+Vintagestory.GameContent/BlockEntityHenBox.cs-376-					Pos?.ToString()
+Vintagestory.GameContent/BlockEntityHenBox.cs-377-				}));
+Vintagestory.GameContent/BlockEntityHenBox.cs-378-				inventory.DidModifyItemSlot(inventory[j]);
+Vintagestory.GameContent/BlockEntityHenBox.cs-379-			}
+Vintagestory.GameContent/BlockEntityHenBox.cs-380-			if (inventory[j].Itemstack != null && inventory[j].Itemstack.StackSize == 0)
+Vintagestory.GameContent/BlockEntityHenBox.cs-381-			{
+--
+Vintagestory.GameContent/BlockEntityBookshelf.cs-159-	}
+Vintagestory.GameContent/BlockEntityBookshelf.cs-160-
+Vintagestory.GameContent/BlockEntityBookshelf.cs-161-	private bool TryTake(IPlayer byPlayer, BlockSelection blockSel)
+Vintagestory.GameContent/BlockEntityBookshelf.cs-162-	{
+Vintagestory.GameContent/BlockEntityBookshelf.cs-163-		int num = blockSel.SelectionBoxIndex - 5;
+Vintagestory.GameContent/BlockEntityBookshelf.cs-164-		if (num < 0 || num >= inv.Count)
+Vintagestory.GameContent/BlockEntityBookshelf.cs-165-		{
+Vintagestory.GameContent/BlockEntityBookshelf.cs-166-			return false;
+Vintagestory.GameContent/BlockEntityBookshelf.cs-167-		}
+Vintagestory.GameContent/BlockEntityBookshelf.cs-168-		if (!inv[num].Empty)
+Vintagestory.GameContent/BlockEntityBookshelf.cs-169-		{
+Vintagestory.GameContent/BlockEntityBookshelf.cs-170-			ItemStack itemStack = inv[num].TakeOut(1);
+Vintagestory.GameContent/BlockEntityBookshelf.cs:171:			if (byPlayer.InventoryManager.TryGiveItemstack(itemStack))
+Vintagestory.GameContent/BlockEntityBookshelf.cs-172-			{
+Vintagestory.GameContent/BlockEntityBookshelf.cs-173-				SoundAttributes? soundAttributes = itemStack.Block?.Sounds?.Place;
+Vintagestory.GameContent/BlockEntityBookshelf.cs-174-				Api.World.PlaySoundAt(soundAttributes ?? GlobalConstants.DefaultBuildSound, byPlayer.Entity, byPlayer);
+Vintagestory.GameContent/BlockEntityBookshelf.cs-175-			}
+Vintagestory.GameContent/BlockEntityBookshelf.cs-176-			Api.World.Logger.Audit("{0} Took 1x{1} from Bookshelf slotid {2} at {3}.", byPlayer.PlayerName, itemStack.Collectible.Code, num, Pos);
+Vintagestory.GameContent/BlockEntityBookshelf.cs-177-			if (itemStack.StackSize > 0)
+Vintagestory.GameContent/BlockEntityBookshelf.cs-178-			{
+Vintagestory.GameContent/BlockEntityBookshelf.cs-179-				Api.World.SpawnItemEntity(itemStack, Pos);
+Vintagestory.GameContent/BlockEntityBookshelf.cs-180-			}
+Vintagestory.GameContent/BlockEntityBookshelf.cs-181-			MarkDirty();
+Vintagestory.GameContent/BlockEntityBookshelf.cs-182-			return true;
+Vintagestory.GameContent/BlockEntityBookshelf.cs-183-		}
+Vintagestory.GameContent/BlockEntityBookshelf.cs-184-		return false;
+Vintagestory.GameContent/BlockEntityBookshelf.cs-185-	}
+Vintagestory.GameContent/BlockEntityBookshelf.cs-186-
+Vintagestory.GameContent/BlockEntityBookshelf.cs-187-	protected override float[][] genTransformationMatrices()
+Vintagestory.GameContent/BlockEntityBookshelf.cs-188-	{
+Vintagestory.GameContent/BlockEntityBookshelf.cs-189-		tfMatrices = new float[Inventory.Count][];
+Vintagestory.GameContent/BlockEntityBookshelf.cs-190-		for (int i = 0; i < Inventory.Count; i++)
+Vintagestory.GameContent/BlockEntityBookshelf.cs-191-		{
+Vintagestory.GameContent/BlockEntityBookshelf.cs-192-			float x = (float)(i % 7) * 2f / 16f + 0.0625f - 0.5f + 0.0625f;
+Vintagestory.GameContent/BlockEntityBookshelf.cs-193-			float y = (float)(i / 7) * 7.5f / 16f + 0.0625f;
+Vintagestory.GameContent/BlockEntityBookshelf.cs-194-			float z = -0.25f;
+Vintagestory.GameContent/BlockEntityBookshelf.cs-195-			Vec3f vec3f = new Vec3f(x, y, z);
+Vintagestory.GameContent/BlockEntityBookshelf.cs-196-			vec3f = new Matrixf().RotateY(MeshAngleRad).TransformVector(vec3f.ToVec4f(0f)).XYZ;
+--
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-202-		}
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-203-		if (packetid != 12312)
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-204-		{
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-205-			return;
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-206-		}
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-207-		if (!new Entity.CachedAccessPerms(entity, player).IsInteractingPlayerAllowedTo(EnumBlockAccessFlags.Use, validatePickRange: true, "entity behavior writing surface"))
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-208-		{
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-209-			((ICoreServerAPI)entity.Api).Network.SendEntityPacket(player, entity.EntityId, 12313, SerializerUtil.Serialize(new TextDataPacket
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-210-			{
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-211-				FontSize = FontSize,
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-212-				Text = Text
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-213-			}));
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs:214:			player.InventoryManager.TryGiveItemstack(tempStack);
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-215-			tempStack = null;
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-216-			return;
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-217-		}
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-218-		if (entity.World.Rand.NextDouble() < 0.85)
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-219-		{
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-220-			player.Entity.TryGiveItemStack(tempStack);
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-221-		}
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-222-		tempStack = null;
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-223-		TextDataPacket textDataPacket = SerializerUtil.Deserialize<TextDataPacket>(data);
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-224-		Text = textDataPacket.Text;
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-225-		FontSize = textDataPacket.FontSize;
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-226-		entity.MarkShapeModified();
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-227-		Color = tempColor;
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-228-	}
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-229-
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-230-	public override void OnReceivedServerPacket(int packetId, byte[] data, ref EnumHandling handled)
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-231-	{
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-232-		if (packetId == 12313)
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-233-		{
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-234-			TextDataPacket textDataPacket = SerializerUtil.Deserialize<TextDataPacket>(data);
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-235-			Text = textDataPacket.Text;
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-236-			FontSize = textDataPacket.FontSize;
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-237-			entity.MarkShapeModified();
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-238-			handled = EnumHandling.Handled;
+Vintagestory.GameContent/EntityBehaviorWritingSurface.cs-239-		}
+--
+Vintagestory.GameContent/BlockEntityFruitPress.cs-454-				activeHotbarSlot.MarkDirty();
+Vintagestory.GameContent/BlockEntityFruitPress.cs-455-				MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-456-				renderer?.reloadMeshes(juiceableProps, mustReload: true);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-457-				(byPlayer as IClientPlayer)?.TriggerFpAnimation(EnumHandInteract.HeldItemInteract);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-458-			}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-459-			return true;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-460-		}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-461-		if (MashSlot.Empty)
+Vintagestory.GameContent/BlockEntityFruitPress.cs-462-		{
+Vintagestory.GameContent/BlockEntityFruitPress.cs-463-			return false;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-464-		}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-465-		convertDryMash();
+Vintagestory.GameContent/BlockEntityFruitPress.cs:466:		if (!byPlayer.InventoryManager.TryGiveItemstack(mashStack, slotNotifyEffect: true))
+Vintagestory.GameContent/BlockEntityFruitPress.cs-467-		{
+Vintagestory.GameContent/BlockEntityFruitPress.cs-468-			Api.World.SpawnItemEntity(mashStack, Pos);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-469-		}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-470-		Api.World.Logger.Audit("{0} Took 1x{1} from Fruitpress at {2}.", byPlayer.PlayerName, mashStack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-471-		MashSlot.Itemstack = null;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-472-		renderer?.reloadMeshes(null, mustReload: true);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-473-		if (Api.Side == EnumAppSide.Server)
+Vintagestory.GameContent/BlockEntityFruitPress.cs-474-		{
+Vintagestory.GameContent/BlockEntityFruitPress.cs-475-			MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-476-		}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-477-		return true;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-478-	}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-479-
+Vintagestory.GameContent/BlockEntityFruitPress.cs-480-	private bool InteractGround(IPlayer byPlayer, BlockSelection blockSel)
+Vintagestory.GameContent/BlockEntityFruitPress.cs-481-	{
+Vintagestory.GameContent/BlockEntityFruitPress.cs-482-		ItemSlot activeHotbarSlot = byPlayer.InventoryManager.ActiveHotbarSlot;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-483-		ItemStack itemstack = activeHotbarSlot.Itemstack;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-484-		if (activeHotbarSlot.Empty && !BucketSlot.Empty)
+Vintagestory.GameContent/BlockEntityFruitPress.cs-485-		{
+Vintagestory.GameContent/BlockEntityFruitPress.cs:486:			if (!byPlayer.InventoryManager.TryGiveItemstack(BucketSlot.Itemstack, slotNotifyEffect: true))
+Vintagestory.GameContent/BlockEntityFruitPress.cs-487-			{
+Vintagestory.GameContent/BlockEntityFruitPress.cs-488-				Api.World.SpawnItemEntity(BucketSlot.Itemstack, Pos);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-489-			}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-490-			Api.World.Logger.Audit("{0} Took 1x{1} from Fruitpress at {2}.", byPlayer.PlayerName, BucketSlot.Itemstack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-491-			if (BucketSlot.Itemstack.Block != null)
+Vintagestory.GameContent/BlockEntityFruitPress.cs-492-			{
+Vintagestory.GameContent/BlockEntityFruitPress.cs-493-				Api.World.PlaySoundAt(BucketSlot.Itemstack.Block.Sounds.Place, Pos, -0.5, byPlayer);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-494-			}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-495-			BucketSlot.Itemstack = null;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-496-			MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-497-			bucketMesh?.Clear();
+Vintagestory.GameContent/BlockEntityFruitPress.cs-498-		}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-499-		else if (itemstack != null && itemstack.Collectible is BlockLiquidContainerBase { AllowHeldLiquidTransfer: not false, IsTopOpened: not false, CapacityLitres: <20f } && BucketSlot.Empty && activeHotbarSlot.TryPutInto(Api.World, BucketSlot) > 0)
+Vintagestory.GameContent/BlockEntityFruitPress.cs-500-		{
+Vintagestory.GameContent/BlockEntityFruitPress.cs-501-			Api.World.Logger.Audit("{0} Put 1x{1} into Fruitpress at {2}.", byPlayer.PlayerName, BucketSlot.Itemstack.Collectible.Code, blockSel.Position);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-502-			activeHotbarSlot.MarkDirty();
+Vintagestory.GameContent/BlockEntityFruitPress.cs-503-			MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-504-			genBucketMesh();
+Vintagestory.GameContent/BlockEntityFruitPress.cs-505-			Api.World.PlaySoundAt(itemstack.Block.Sounds.Place, Pos, -0.5, byPlayer);
+Vintagestory.GameContent/BlockEntityFruitPress.cs-506-		}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-507-		return true;
+Vintagestory.GameContent/BlockEntityFruitPress.cs-508-	}
+Vintagestory.GameContent/BlockEntityFruitPress.cs-509-
+Vintagestory.GameContent/BlockEntityFruitPress.cs-510-	public bool OnBlockInteractStep(float secondsUsed, IPlayer byPlayer, EnumFruitPressSection section)
+Vintagestory.GameContent/BlockEntityFruitPress.cs-511-	{
+--
+Vintagestory.GameContent/BlockCookedContainer.cs-349-	public override bool OnBlockInteractStart(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel)
+Vintagestory.GameContent/BlockCookedContainer.cs-350-	{
+Vintagestory.GameContent/BlockCookedContainer.cs-351-		ItemSlot activeHotbarSlot = byPlayer.InventoryManager.ActiveHotbarSlot;
+Vintagestory.GameContent/BlockCookedContainer.cs-352-		if (!activeHotbarSlot.Empty)
+Vintagestory.GameContent/BlockCookedContainer.cs-353-		{
+Vintagestory.GameContent/BlockCookedContainer.cs-354-			JsonObject attributes = activeHotbarSlot.Itemstack.Collectible.Attributes;
+Vintagestory.GameContent/BlockCookedContainer.cs-355-			if (attributes != null && attributes.IsTrue("mealContainer"))
+Vintagestory.GameContent/BlockCookedContainer.cs-356-			{
+Vintagestory.GameContent/BlockCookedContainer.cs-357-				return (world.BlockAccessor.GetBlockEntity(blockSel.Position) as BlockEntityCookedContainer)?.ServeInto(byPlayer, activeHotbarSlot) ?? false;
+Vintagestory.GameContent/BlockCookedContainer.cs-358-			}
+Vintagestory.GameContent/BlockCookedContainer.cs-359-		}
+Vintagestory.GameContent/BlockCookedContainer.cs-360-		ItemStack itemstack = OnPickBlock(world, blockSel.Position);
+Vintagestory.GameContent/BlockCookedContainer.cs:361:		if (byPlayer.InventoryManager.TryGiveItemstack(itemstack, slotNotifyEffect: true))
+Vintagestory.GameContent/BlockCookedContainer.cs-362-		{
+Vintagestory.GameContent/BlockCookedContainer.cs-363-			world.BlockAccessor.SetBlock(0, blockSel.Position);
+Vintagestory.GameContent/BlockCookedContainer.cs-364-			world.PlaySoundAt(Sounds.Place, byPlayer, byPlayer);
+Vintagestory.GameContent/BlockCookedContainer.cs-365-			return true;
+Vintagestory.GameContent/BlockCookedContainer.cs-366-		}
+Vintagestory.GameContent/BlockCookedContainer.cs-367-		return base.OnBlockInteractStart(world, byPlayer, blockSel);
+Vintagestory.GameContent/BlockCookedContainer.cs-368-	}
+Vintagestory.GameContent/BlockCookedContainer.cs-369-
+Vintagestory.GameContent/BlockCookedContainer.cs-370-	public override void OnHeldInteractStart(ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel, bool firstEvent, ref EnumHandHandling handHandling)
+Vintagestory.GameContent/BlockCookedContainer.cs-371-	{
+Vintagestory.GameContent/BlockCookedContainer.cs-372-		if (blockSel != null)
+Vintagestory.GameContent/BlockCookedContainer.cs-373-		{
+Vintagestory.GameContent/BlockCookedContainer.cs-374-			BlockPos position = blockSel.Position;
+Vintagestory.GameContent/BlockCookedContainer.cs-375-			Block block = byEntity.World.BlockAccessor.GetBlock(position);
+Vintagestory.GameContent/BlockCookedContainer.cs-376-			if (block is BlockClayOven)
+Vintagestory.GameContent/BlockCookedContainer.cs-377-			{
+Vintagestory.GameContent/BlockCookedContainer.cs-378-				return;
+Vintagestory.GameContent/BlockCookedContainer.cs-379-			}
+Vintagestory.GameContent/BlockCookedContainer.cs-380-			Block block2 = byEntity.World.BlockAccessor.GetBlock(blockSel.Position);
+Vintagestory.GameContent/BlockCookedContainer.cs-381-			if (block2 != null && block2.Attributes?.IsTrue("mealContainer") == true)
+Vintagestory.GameContent/BlockCookedContainer.cs-382-			{
+Vintagestory.GameContent/BlockCookedContainer.cs-383-				if (byEntity.Controls.ShiftKey)
+Vintagestory.GameContent/BlockCookedContainer.cs-384-				{
+Vintagestory.GameContent/BlockCookedContainer.cs-385-					ServeIntoBowl(block2, blockSel.Position, slot, byEntity.World);
+Vintagestory.GameContent/BlockCookedContainer.cs-386-					handHandling = EnumHandHandling.PreventDefault;
+--
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-415-			return;
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-416-		}
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-417-		FoliageState = EnumFoliageState.Plain;
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-418-		MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-419-		harvested = true;
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-420-		AssetLocation blockCode = AssetLocation.Create(Block.Attributes["branchBlock"].AsString(), Block.Code.Domain);
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-421-		BlockDropItemStack[] fruitStacks = (Api.World.GetBlock(blockCode) as BlockFruitTreeBranch).TypeProps[TreeType].FruitStacks;
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-422-		foreach (BlockDropItemStack blockDropItemStack in fruitStacks)
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-423-		{
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-424-			ItemStack nextItemStack = blockDropItemStack.GetNextItemStack();
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-425-			if (nextItemStack != null)
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-426-			{
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs:427:				if (!byPlayer.InventoryManager.TryGiveItemstack(nextItemStack, slotNotifyEffect: true))
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-428-				{
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-429-					Api.World.SpawnItemEntity(nextItemStack, byPlayer.Entity.Pos.XYZ.Add(0.0, 0.5, 0.0));
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-430-				}
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-431-				if (blockDropItemStack.LastDrop)
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-432-				{
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-433-					break;
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-434-				}
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-435-			}
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-436-		}
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-437-	}
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-438-
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-439-	public override void OnBlockBroken(IPlayer byPlayer = null)
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-440-	{
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-441-		base.OnBlockBroken(byPlayer);
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-442-		if (FoliageState != EnumFoliageState.Ripe)
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-443-		{
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-444-			return;
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-445-		}
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-446-		AssetLocation blockCode = AssetLocation.Create(Block.Attributes["branchBlock"].AsString(), Block.Code.Domain);
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-447-		BlockDropItemStack[] fruitStacks = (Api.World.GetBlock(blockCode) as BlockFruitTreeBranch).TypeProps[TreeType].FruitStacks;
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-448-		foreach (BlockDropItemStack blockDropItemStack in fruitStacks)
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-449-		{
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-450-			ItemStack nextItemStack = blockDropItemStack.GetNextItemStack();
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-451-			if (nextItemStack != null)
+Vintagestory.GameContent/BlockEntityFruitTreePart.cs-452-			{
+--
+Vintagestory.GameContent/BlockBehaviorLadder.cs-219-		BlockBehaviorLadder behavior = block.GetBehavior<BlockBehaviorLadder>();
+Vintagestory.GameContent/BlockBehaviorLadder.cs-220-		if (behavior == null || !behavior.isFlexible)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-221-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-222-			return false;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-223-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-224-		if (!world.Claims.TryAccess(byPlayer, blockPos, EnumBlockAccessFlags.BuildOrBreak))
+Vintagestory.GameContent/BlockBehaviorLadder.cs-225-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-226-			return false;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-227-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-228-		ItemStack[] drops = block.GetDrops(world, pos, byPlayer);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-229-		world.BlockAccessor.SetBlock(0, blockPos);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-230-		world.PlaySoundAt(block.Sounds.Break, pos, 0.0, byPlayer);
+Vintagestory.GameContent/BlockBehaviorLadder.cs:231:		if (drops.Length != 0 && !byPlayer.InventoryManager.TryGiveItemstack(drops[0], slotNotifyEffect: true))
+Vintagestory.GameContent/BlockBehaviorLadder.cs-232-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-233-			world.SpawnItemEntity(drops[0], byPlayer.Entity.Pos.XYZ);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-234-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-235-		return true;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-236-	}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-237-
+Vintagestory.GameContent/BlockBehaviorLadder.cs-238-	public override void OnNeighbourBlockChange(IWorldAccessor world, BlockPos pos, BlockPos neibpos, ref EnumHandling handling)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-239-	{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-240-		if (!HasSupport(block, world.BlockAccessor, pos))
+Vintagestory.GameContent/BlockBehaviorLadder.cs-241-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-242-			handling = EnumHandling.PreventSubsequent;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-243-			world.BlockAccessor.BreakBlock(pos, null);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-244-			world.BlockAccessor.TriggerNeighbourBlockUpdate(pos.Copy());
+Vintagestory.GameContent/BlockBehaviorLadder.cs-245-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-246-		else
+Vintagestory.GameContent/BlockBehaviorLadder.cs-247-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-248-			base.OnNeighbourBlockChange(world, pos, neibpos, ref handling);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-249-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-250-	}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-251-
+Vintagestory.GameContent/BlockBehaviorLadder.cs-252-	public bool HasSupportUp(Block forBlock, IBlockAccessor blockAccess, BlockPos pos)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-253-	{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-254-		BlockFacing facing = BlockFacing.FromCode(forBlock.LastCodePart());
+Vintagestory.GameContent/BlockBehaviorLadder.cs-255-		BlockPos pos2 = pos.UpCopy();
+Vintagestory.GameContent/BlockBehaviorLadder.cs-256-		Block block = ((pos.Y < blockAccess.MapSizeY - 1) ? blockAccess.GetBlock(pos2) : null);
+--
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-222-				IPlayer byPlayer = world.PlayerByUid((byEntity as EntityPlayer)?.PlayerUID);
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-223-				JsonItemStack[]? returnStacks = ReturnStacks;
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-224-				if (returnStacks == null)
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-225-				{
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-226-					return;
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-227-				}
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-228-				returnStacks.Foreach((JsonItemStack returnStack) =>
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-229-				{
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-230-					ItemStack itemStack = returnStack.ResolvedItemstack?.Clone();
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-231-					if (itemStack != null)
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-232-					{
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-233-						IPlayer player = byPlayer;
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs:234:						if (player == null || !player.InventoryManager.TryGiveItemstack(itemStack))
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-235-						{
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-236-							world.SpawnItemEntity(itemStack, blockSel.Position);
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-237-						}
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-238-					}
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-239-				});
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-240-				return;
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-241-			}
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-242-		}
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-243-		base.OnHeldInteractStop(secondsUsed, slot, byEntity, blockSel, entitySel, ref handling);
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-244-	}
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-245-
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-246-	public override bool OnHeldInteractCancel(float secondsUsed, ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel, EnumItemUseCancelReason cancelReason, ref EnumHandling handling)
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-247-	{
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-248-		byEntity.StopAnimation(AnimationCode);
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-249-		return base.OnHeldInteractCancel(secondsUsed, slot, byEntity, blockSel, entitySel, cancelReason, ref handling);
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-250-	}
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-251-
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-252-	public override WorldInteraction[] GetHeldInteractionHelp(ItemSlot inSlot, ref EnumHandling handling)
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-253-	{
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-254-		return interactions.Append(base.GetHeldInteractionHelp(inSlot, ref handling));
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-255-	}
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-256-
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-257-	protected virtual void AddSqueezableHandbookInfo(ICoreClientAPI capi)
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-258-	{
+Vintagestory.GameContent/CollectibleBehaviorSqueezable.cs-259-		ExtraHandbookSection[] array = collObj.Attributes?["handbook"]?["extraSections"]?.AsObject<ExtraHandbookSection[]>();
+--
+Vintagestory.GameContent/BEBehaviorDisplay.cs-190-	protected bool TryTake(IPlayer byPlayer, BlockSelection blockSel, ref EnumHandling handling)
+Vintagestory.GameContent/BEBehaviorDisplay.cs-191-	{
+Vintagestory.GameContent/BEBehaviorDisplay.cs-192-		string selectedNonEmptySlotId = getSelectedNonEmptySlotId(blockSel);
+Vintagestory.GameContent/BEBehaviorDisplay.cs-193-		if (selectedNonEmptySlotId == null)
+Vintagestory.GameContent/BEBehaviorDisplay.cs-194-		{
+Vintagestory.GameContent/BEBehaviorDisplay.cs-195-			return false;
+Vintagestory.GameContent/BEBehaviorDisplay.cs-196-		}
+Vintagestory.GameContent/BEBehaviorDisplay.cs-197-		ItemSlot itemSlot = inventory[selectedNonEmptySlotId];
+Vintagestory.GameContent/BEBehaviorDisplay.cs-198-		if (itemSlot != null && !itemSlot.Empty)
+Vintagestory.GameContent/BEBehaviorDisplay.cs-199-		{
+Vintagestory.GameContent/BEBehaviorDisplay.cs-200-			handling = EnumHandling.PreventDefault;
+Vintagestory.GameContent/BEBehaviorDisplay.cs-201-			ItemStack itemStack = itemSlot.TakeOut(1);
+Vintagestory.GameContent/BEBehaviorDisplay.cs:202:			if (byPlayer.InventoryManager.TryGiveItemstack(itemStack))
+Vintagestory.GameContent/BEBehaviorDisplay.cs-203-			{
+Vintagestory.GameContent/BEBehaviorDisplay.cs-204-				SoundAttributes? soundAttributes = itemStack?.Block?.Sounds?.Place;
+Vintagestory.GameContent/BEBehaviorDisplay.cs-205-				Api.World.PlaySoundAt(soundAttributes ?? GlobalConstants.DefaultBuildSound, byPlayer.Entity, byPlayer);
+Vintagestory.GameContent/BEBehaviorDisplay.cs-206-			}
+Vintagestory.GameContent/BEBehaviorDisplay.cs-207-			if (itemStack != null && itemStack.StackSize > 0)
+Vintagestory.GameContent/BEBehaviorDisplay.cs-208-			{
+Vintagestory.GameContent/BEBehaviorDisplay.cs-209-				Api.World.SpawnItemEntity(itemStack, Pos);
+Vintagestory.GameContent/BEBehaviorDisplay.cs-210-			}
+Vintagestory.GameContent/BEBehaviorDisplay.cs-211-			Api.World.Logger.Audit("{0} Took 1x{1} from Shelf at {2}.", byPlayer.PlayerName, itemStack?.Collectible.Code, Pos);
+Vintagestory.GameContent/BEBehaviorDisplay.cs-212-			(Api as ICoreClientAPI)?.World.Player.TriggerFpAnimation(EnumHandInteract.HeldItemInteract);
+Vintagestory.GameContent/BEBehaviorDisplay.cs-213-			MarkMeshesDirty(Api.World);
+Vintagestory.GameContent/BEBehaviorDisplay.cs-214-			Blockentity.MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BEBehaviorDisplay.cs-215-			SlotLocation slotLocation = BlockBehaviorDisplay.decodeSlotid(selectedNonEmptySlotId);
+Vintagestory.GameContent/BEBehaviorDisplay.cs-216-			SlotLocation slotLocation2 = slotLocation.UpCopy();
+Vintagestory.GameContent/BEBehaviorDisplay.cs-217-			while (true)
+Vintagestory.GameContent/BEBehaviorDisplay.cs-218-			{
+Vintagestory.GameContent/BEBehaviorDisplay.cs-219-				ItemSlot itemSlot2 = inventory[slotLocation2.EncodedLocation];
+Vintagestory.GameContent/BEBehaviorDisplay.cs-220-				if (itemSlot2 == null || itemSlot2.Empty)
+Vintagestory.GameContent/BEBehaviorDisplay.cs-221-				{
+Vintagestory.GameContent/BEBehaviorDisplay.cs-222-					break;
+Vintagestory.GameContent/BEBehaviorDisplay.cs-223-				}
+Vintagestory.GameContent/BEBehaviorDisplay.cs-224-				inventory[slotLocation.EncodedLocation].Itemstack = inventory[slotLocation2.EncodedLocation].Itemstack;
+Vintagestory.GameContent/BEBehaviorDisplay.cs-225-				inventory[slotLocation2.EncodedLocation].Itemstack = null;
+Vintagestory.GameContent/BEBehaviorDisplay.cs-226-				slotLocation.Y++;
+Vintagestory.GameContent/BEBehaviorDisplay.cs-227-				slotLocation2.Y++;
+--
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-75-					handling = EnumHandling.PreventSubsequent;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-76-					Blockentity.MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-77-					return true;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-78-				}
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-79-			}
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-80-			return false;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-81-		}
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-82-		if (byPlayer.Entity.Controls.CtrlKey)
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-83-		{
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-84-			ItemStack? itemstack = byPlayer.InventoryManager.ActiveHotbarSlot.Itemstack;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-85-			if (itemstack != null && itemstack.Collectible.Tool == EnumTool.Wrench)
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-86-			{
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs:87:				if (byPlayer.WorldData.CurrentGameMode != EnumGameMode.Creative && !byPlayer.InventoryManager.TryGiveItemstack(doorStack))
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-88-				{
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-89-					world.SpawnItemEntity(doorStack, blockSel.Position);
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-90-				}
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-91-				playDoorPlaceRemoveSound(DoorStack, byPlayer);
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-92-				doorStack = null;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-93-				doorMesh = null;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-94-				opened = false;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-95-				animUtil.animator = null;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-96-				animUtil.renderer?.Dispose();
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-97-				animUtil.renderer = null;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-98-				handling = EnumHandling.PreventSubsequent;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-99-				Blockentity.MarkDirty(redrawOnClient: true);
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-100-				return true;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-101-			}
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-102-		}
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-103-		if (blockSel.SelectionBoxId == "door")
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-104-		{
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-105-			opened = !opened;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-106-			updateAnimationState();
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-107-			handling = EnumHandling.PreventDefault;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-108-			return true;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-109-		}
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-110-		return false;
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-111-	}
+Vintagestory.GameContent/BEBehaviorCabinetDoors.cs-112-
+--
+Vintagestory.GameContent/BEBehaviorMannequin.cs-145-			bool flag = false;
+Vintagestory.GameContent/BEBehaviorMannequin.cs-146-			while (num < placementOrder.Length)
+Vintagestory.GameContent/BEBehaviorMannequin.cs-147-			{
+Vintagestory.GameContent/BEBehaviorMannequin.cs-148-				int num2 = placementOrder[GameMath.Mod(placementIndex - num - 1, placementOrder.Length)];
+Vintagestory.GameContent/BEBehaviorMannequin.cs-149-				num++;
+Vintagestory.GameContent/BEBehaviorMannequin.cs-150-				if (num2 == -1)
+Vintagestory.GameContent/BEBehaviorMannequin.cs-151-				{
+Vintagestory.GameContent/BEBehaviorMannequin.cs-152-					break;
+Vintagestory.GameContent/BEBehaviorMannequin.cs-153-				}
+Vintagestory.GameContent/BEBehaviorMannequin.cs-154-				ItemSlot itemSlot = Inventory[num2];
+Vintagestory.GameContent/BEBehaviorMannequin.cs-155-				if (!itemSlot.Empty)
+Vintagestory.GameContent/BEBehaviorMannequin.cs-156-				{
+Vintagestory.GameContent/BEBehaviorMannequin.cs:157:					if (!byPlayer.InventoryManager.TryGiveItemstack(itemSlot.Itemstack))
+Vintagestory.GameContent/BEBehaviorMannequin.cs-158-					{
+Vintagestory.GameContent/BEBehaviorMannequin.cs-159-						Api.World.SpawnItemEntity(itemSlot.Itemstack, Pos);
+Vintagestory.GameContent/BEBehaviorMannequin.cs-160-					}
+Vintagestory.GameContent/BEBehaviorMannequin.cs-161-					itemSlot.Itemstack = null;
+Vintagestory.GameContent/BEBehaviorMannequin.cs-162-					flag = true;
+Vintagestory.GameContent/BEBehaviorMannequin.cs-163-					break;
+Vintagestory.GameContent/BEBehaviorMannequin.cs-164-				}
+Vintagestory.GameContent/BEBehaviorMannequin.cs-165-			}
+Vintagestory.GameContent/BEBehaviorMannequin.cs-166-			if (!flag)
+Vintagestory.GameContent/BEBehaviorMannequin.cs-167-			{
+Vintagestory.GameContent/BEBehaviorMannequin.cs-168-				ItemSlot firstNonEmptySlot = Inventory.FirstNonEmptySlot;
+Vintagestory.GameContent/BEBehaviorMannequin.cs-169-				if (firstNonEmptySlot != null)
+Vintagestory.GameContent/BEBehaviorMannequin.cs-170-				{
+Vintagestory.GameContent/BEBehaviorMannequin.cs:171:					if (!byPlayer.InventoryManager.TryGiveItemstack(firstNonEmptySlot.Itemstack))
+Vintagestory.GameContent/BEBehaviorMannequin.cs-172-					{
+Vintagestory.GameContent/BEBehaviorMannequin.cs-173-						Api.World.SpawnItemEntity(firstNonEmptySlot.Itemstack, Pos);
+Vintagestory.GameContent/BEBehaviorMannequin.cs-174-					}
+Vintagestory.GameContent/BEBehaviorMannequin.cs-175-					firstNonEmptySlot.Itemstack = null;
+Vintagestory.GameContent/BEBehaviorMannequin.cs-176-				}
+Vintagestory.GameContent/BEBehaviorMannequin.cs-177-			}
+Vintagestory.GameContent/BEBehaviorMannequin.cs-178-		}
+Vintagestory.GameContent/BEBehaviorMannequin.cs-179-		else
+Vintagestory.GameContent/BEBehaviorMannequin.cs-180-		{
+Vintagestory.GameContent/BEBehaviorMannequin.cs-181-			ItemSlot activeHotbarSlot = byPlayer.InventoryManager.ActiveHotbarSlot;
+Vintagestory.GameContent/BEBehaviorMannequin.cs-182-			if (!activeHotbarSlot.Empty)
+Vintagestory.GameContent/BEBehaviorMannequin.cs-183-			{
+Vintagestory.GameContent/BEBehaviorMannequin.cs-184-				string value = activeHotbarSlot.Itemstack.ItemAttributes?["clothescategory"].AsString();
+Vintagestory.GameContent/BEBehaviorMannequin.cs-185-				IWearableStatsSupplier collectibleInterface = activeHotbarSlot.Itemstack.Collectible.GetCollectibleInterface<IWearableStatsSupplier>();
+Vintagestory.GameContent/BEBehaviorMannequin.cs-186-				if (collectibleInterface != null)
+Vintagestory.GameContent/BEBehaviorMannequin.cs-187-				{
+Vintagestory.GameContent/BEBehaviorMannequin.cs-188-					value = collectibleInterface.GetDressType(activeHotbarSlot).ToString().ToLowerInvariant();
+Vintagestory.GameContent/BEBehaviorMannequin.cs-189-				}
+Vintagestory.GameContent/BEBehaviorMannequin.cs-190-				if (!allowedDresstypes.Contains(value))
+Vintagestory.GameContent/BEBehaviorMannequin.cs-191-				{
+Vintagestory.GameContent/BEBehaviorMannequin.cs-192-					return false;
+Vintagestory.GameContent/BEBehaviorMannequin.cs-193-				}
+Vintagestory.GameContent/BEBehaviorMannequin.cs-194-				int num3 = 0;
+Vintagestory.GameContent/BEBehaviorMannequin.cs-195-				foreach (ItemSlot item in Inventory)
+Vintagestory.GameContent/BEBehaviorMannequin.cs-196-				{
+--
+Vintagestory.GameContent/BlockEntityMoldRack.cs-95-				return num > 0;
+Vintagestory.GameContent/BlockEntityMoldRack.cs-96-			}
+Vintagestory.GameContent/BlockEntityMoldRack.cs-97-		}
+Vintagestory.GameContent/BlockEntityMoldRack.cs-98-		return false;
+Vintagestory.GameContent/BlockEntityMoldRack.cs-99-	}
+Vintagestory.GameContent/BlockEntityMoldRack.cs-100-
+Vintagestory.GameContent/BlockEntityMoldRack.cs-101-	private bool TryTake(IPlayer byPlayer, BlockSelection blockSel)
+Vintagestory.GameContent/BlockEntityMoldRack.cs-102-	{
+Vintagestory.GameContent/BlockEntityMoldRack.cs-103-		int selectionBoxIndex = blockSel.SelectionBoxIndex;
+Vintagestory.GameContent/BlockEntityMoldRack.cs-104-		if (!inv[selectionBoxIndex].Empty)
+Vintagestory.GameContent/BlockEntityMoldRack.cs-105-		{
+Vintagestory.GameContent/BlockEntityMoldRack.cs-106-			ItemStack itemStack = inv[selectionBoxIndex].TakeOut(1);
+Vintagestory.GameContent/BlockEntityMoldRack.cs:107:			if (byPlayer.InventoryManager.TryGiveItemstack(itemStack))
+Vintagestory.GameContent/BlockEntityMoldRack.cs-108-			{
+Vintagestory.GameContent/BlockEntityMoldRack.cs-109-				SoundAttributes? soundAttributes = itemStack.Block?.Sounds?.Place;
+Vintagestory.GameContent/BlockEntityMoldRack.cs-110-				Api.World.PlaySoundAt(soundAttributes ?? GlobalConstants.DefaultBuildSound, byPlayer.Entity, byPlayer);
+Vintagestory.GameContent/BlockEntityMoldRack.cs-111-			}
+Vintagestory.GameContent/BlockEntityMoldRack.cs-112-			if (itemStack.StackSize > 0)
+Vintagestory.GameContent/BlockEntityMoldRack.cs-113-			{
+Vintagestory.GameContent/BlockEntityMoldRack.cs-114-				Api.World.SpawnItemEntity(itemStack, Pos);
+Vintagestory.GameContent/BlockEntityMoldRack.cs-115-			}
+Vintagestory.GameContent/BlockEntityMoldRack.cs-116-			Api.World.Logger.Audit("{0} Took 1x{1} from Rack at {2}.", byPlayer.PlayerName, itemStack.Collectible.Code, Pos);
+Vintagestory.GameContent/BlockEntityMoldRack.cs-117-			MarkDirty();
+Vintagestory.GameContent/BlockEntityMoldRack.cs-118-			return true;
+Vintagestory.GameContent/BlockEntityMoldRack.cs-119-		}
+Vintagestory.GameContent/BlockEntityMoldRack.cs-120-		return false;
+Vintagestory.GameContent/BlockEntityMoldRack.cs-121-	}
+Vintagestory.GameContent/BlockEntityMoldRack.cs-122-
+Vintagestory.GameContent/BlockEntityMoldRack.cs-123-	protected override float[][] genTransformationMatrices()
+Vintagestory.GameContent/BlockEntityMoldRack.cs-124-	{
+Vintagestory.GameContent/BlockEntityMoldRack.cs-125-		float[][] array = new float[Inventory.Count][];
+Vintagestory.GameContent/BlockEntityMoldRack.cs-126-		for (int i = 0; i < array.Length; i++)
+Vintagestory.GameContent/BlockEntityMoldRack.cs-127-		{
+Vintagestory.GameContent/BlockEntityMoldRack.cs-128-			float x = 0.1875f + 0.1875f * (float)i - 1f;
+Vintagestory.GameContent/BlockEntityMoldRack.cs-129-			float y = 0f;
+Vintagestory.GameContent/BlockEntityMoldRack.cs-130-			float z = 0f;
+Vintagestory.GameContent/BlockEntityMoldRack.cs-131-			array[i] = new Matrixf().Translate(0.5f, 0f, 0.5f).RotateYDeg(block.Shape.rotateY).Translate(x, y, z)
+Vintagestory.GameContent/BlockEntityMoldRack.cs-132-				.Translate(-0.5f, 0f, -0.5f)
+--
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-139-			return;
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-140-		}
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-141-		int num = 0;
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-142-		while (itemStack.StackSize > 0)
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-143-		{
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-144-			ItemStack itemStack2 = itemStack.Clone();
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-145-			itemStack2.StackSize = Math.Min(itemStack.StackSize, itemStack.Collectible.MaxStackSize);
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-146-			itemStack.StackSize -= itemStack2.StackSize;
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-147-			TreeAttribute treeAttribute = new TreeAttribute();
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-148-			treeAttribute["itemstack"] = new ItemstackAttribute(itemStack2);
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-149-			treeAttribute["byentityid"] = new LongAttribute(byPlayer.Entity.EntityId);
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-150-			Api.Event.PushEvent("onitemknapped", treeAttribute);
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs:151:			if (byPlayer.InventoryManager.TryGiveItemstack(itemStack2))
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-152-			{
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-153-				Api.World.PlaySoundAt(new AssetLocation("sounds/player/collect"), byPlayer);
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-154-			}
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-155-			else
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-156-			{
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-157-				Api.World.SpawnItemEntity(itemStack2, Pos);
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-158-			}
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-159-			if (num++ > 1000)
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-160-			{
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-161-				throw new Exception("Endless loop prevention triggered. Something seems broken with a matching knapping recipe with number " + selectedRecipeId + ". Tried 1000 times to drop the resulting stack " + itemStack.ToString());
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-162-			}
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-163-		}
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-164-		Api.World.BlockAccessor.SetBlock(0, Pos);
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-165-	}
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-166-
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-167-	private void spawnParticles(Vec3d pos)
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-168-	{
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-169-		Random rand = Api.World.Rand;
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-170-		for (int i = 0; i < 3; i++)
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-171-		{
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-172-			Api.World.SpawnParticles(new SimpleParticleProperties
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-173-			{
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-174-				MinQuantity = 1f,
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-175-				AddQuantity = 2f,
+Vintagestory.GameContent/BlockEntityKnappingSurface.cs-176-				Color = BaseMaterial.Collectible.GetRandomColor(Api as ICoreClientAPI, BaseMaterial),
+--
+Vintagestory.GameContent/BEJonasLensTower.cs-54-		return base.OnTesselation(mesher, tessThreadTesselator);
+Vintagestory.GameContent/BEJonasLensTower.cs-55-	}
+Vintagestory.GameContent/BEJonasLensTower.cs-56-
+Vintagestory.GameContent/BEJonasLensTower.cs-57-	internal void OnInteract(IPlayer byPlayer)
+Vintagestory.GameContent/BEJonasLensTower.cs-58-	{
+Vintagestory.GameContent/BEJonasLensTower.cs-59-		if (Api.ModLoader.GetModSystem<ModSystemDevastationEffects>().ErelAnnoyed)

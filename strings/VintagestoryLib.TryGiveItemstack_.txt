@@ -1,0 +1,38 @@
+Vintagestory.Common/PlayerInventoryManager.cs-172-			if ((!onlyPlayerInventory || item is InventoryBasePlayer) && item.HasOpened(player) && item.CanPlayerAccess(player, new EntityPos()))
+Vintagestory.Common/PlayerInventoryManager.cs-173-			{
+Vintagestory.Common/PlayerInventoryManager.cs-174-				WeightedSlot bestSuitedSlot = item.GetBestSuitedSlot(sourceSlot, op, skipSlots);
+Vintagestory.Common/PlayerInventoryManager.cs-175-				if (bestSuitedSlot.weight > weightedSlot.weight)
+Vintagestory.Common/PlayerInventoryManager.cs-176-				{
+Vintagestory.Common/PlayerInventoryManager.cs-177-					weightedSlot = bestSuitedSlot;
+Vintagestory.Common/PlayerInventoryManager.cs-178-				}
+Vintagestory.Common/PlayerInventoryManager.cs-179-			}
+Vintagestory.Common/PlayerInventoryManager.cs-180-		}
+Vintagestory.Common/PlayerInventoryManager.cs-181-		return weightedSlot.slot;
+Vintagestory.Common/PlayerInventoryManager.cs-182-	}
+Vintagestory.Common/PlayerInventoryManager.cs-183-
+Vintagestory.Common/PlayerInventoryManager.cs:184:	public bool TryGiveItemstack(ItemStack itemstack, bool slotNotifyEffect = false)
+Vintagestory.Common/PlayerInventoryManager.cs-185-	{
+Vintagestory.Common/PlayerInventoryManager.cs-186-		if (itemstack == null || itemstack.StackSize == 0)
+Vintagestory.Common/PlayerInventoryManager.cs-187-		{
+Vintagestory.Common/PlayerInventoryManager.cs-188-			return false;
+Vintagestory.Common/PlayerInventoryManager.cs-189-		}
+Vintagestory.Common/PlayerInventoryManager.cs-190-		ItemSlot itemSlot = new DummySlot(null);
+Vintagestory.Common/PlayerInventoryManager.cs-191-		itemSlot.Itemstack = itemstack;
+Vintagestory.Common/PlayerInventoryManager.cs-192-		ItemStackMoveOperation op = new ItemStackMoveOperation(player.Entity.World, EnumMouseButton.Left, (EnumModifierKey)0, EnumMergePriority.AutoMerge, itemstack.StackSize);
+Vintagestory.Common/PlayerInventoryManager.cs-193-		object[] array = TryTransferAway(itemSlot, ref op, onlyPlayerInventory: true, null, slotNotifyEffect);
+Vintagestory.Common/PlayerInventoryManager.cs-194-		if (itemSlot.Itemstack == null)
+Vintagestory.Common/PlayerInventoryManager.cs-195-		{
+Vintagestory.Common/PlayerInventoryManager.cs-196-			itemstack.StackSize = 0;
+Vintagestory.Common/PlayerInventoryManager.cs-197-		}
+Vintagestory.Common/PlayerInventoryManager.cs-198-		return array != null;
+Vintagestory.Common/PlayerInventoryManager.cs-199-	}
+Vintagestory.Common/PlayerInventoryManager.cs-200-
+Vintagestory.Common/PlayerInventoryManager.cs-201-	public object[] TryTransferAway(ItemSlot sourceSlot, ref ItemStackMoveOperation op, bool onlyPlayerInventory, bool slotNotifyEffect = false)
+Vintagestory.Common/PlayerInventoryManager.cs-202-	{
+Vintagestory.Common/PlayerInventoryManager.cs-203-		return TryTransferAway(sourceSlot, ref op, onlyPlayerInventory, null, slotNotifyEffect);
+Vintagestory.Common/PlayerInventoryManager.cs-204-	}
+Vintagestory.Common/PlayerInventoryManager.cs-205-
+Vintagestory.Common/PlayerInventoryManager.cs-206-	public object[] TryTransferAway(ItemSlot sourceSlot, ref ItemStackMoveOperation op, bool onlyPlayerInventory, StringBuilder shiftClickDebugText, bool slotNotifyEffect = false)
+Vintagestory.Common/PlayerInventoryManager.cs-207-	{
+Vintagestory.Common/PlayerInventoryManager.cs-208-		if (sourceSlot.Itemstack == null || !sourceSlot.CanTake())
+Vintagestory.Common/PlayerInventoryManager.cs-209-		{

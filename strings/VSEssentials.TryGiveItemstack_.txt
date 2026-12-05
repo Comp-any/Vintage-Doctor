@@ -1,0 +1,31 @@
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-80-						ropestack.Attributes.RemoveAttribute("ropeHeldByEntityId");
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-81-					}
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-82-				}
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-83-			}
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-84-			if (ropestack == null)
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-85-			{
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-86-				if (activeHotbarSlot.Empty)
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-87-				{
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-88-					activeHotbarSlot.Itemstack = itemStack;
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-89-					activeHotbarSlot.MarkDirty();
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-90-					clothPoint.PinTo(byEntity, vec3d.ToVec3f());
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-91-				}
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs:92:				else if (byPlayer.InventoryManager.TryGiveItemstack(itemStack, slotNotifyEffect: true))
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-93-				{
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-94-					clothPoint.PinTo(byEntity, vec3d.ToVec3f());
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-95-				}
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-96-				else
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-97-				{
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-98-					Entity entity = world.SpawnItemEntity(itemStack, blockSel.Position);
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-99-					if (entity != null)
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-100-					{
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-101-						clothPoint.PinTo(entity, new Vec3f(0f, 0.1f, 0f));
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-102-					}
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-103-				}
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-104-			}
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-105-			handling = EnumHandling.PreventDefault;
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-106-			return true;
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-107-		}
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-108-		return base.OnBlockInteractStart(world, byPlayer, blockSel, ref handling);
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-109-	}
+Vintagestory.GameContent/BlockBehaviorRopeTieable.cs-110-}

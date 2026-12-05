@@ -1,0 +1,155 @@
+Vintagestory.API.Common/CollectibleObject.cs-1001-			}
+Vintagestory.API.Common/CollectibleObject.cs-1002-			return;
+Vintagestory.API.Common/CollectibleObject.cs-1003-		}
+Vintagestory.API.Common/CollectibleObject.cs-1004-		stackInSlot.Itemstack.StackSize -= quantity;
+Vintagestory.API.Common/CollectibleObject.cs-1005-		if (stackInSlot.Itemstack.StackSize <= 0)
+Vintagestory.API.Common/CollectibleObject.cs-1006-		{
+Vintagestory.API.Common/CollectibleObject.cs-1007-			stackInSlot.Itemstack = null;
+Vintagestory.API.Common/CollectibleObject.cs-1008-			stackInSlot.MarkDirty();
+Vintagestory.API.Common/CollectibleObject.cs-1009-		}
+Vintagestory.API.Common/CollectibleObject.cs-1010-		if (fromIngredient.ReturnedStack != null)
+Vintagestory.API.Common/CollectibleObject.cs-1011-		{
+Vintagestory.API.Common/CollectibleObject.cs-1012-			ItemStack itemstack = fromIngredient.ReturnedStack.ResolvedItemstack.Clone();
+Vintagestory.API.Common/CollectibleObject.cs:1013:			if (!byPlayer.InventoryManager.TryGiveItemstack(itemstack, slotNotifyEffect: true))
+Vintagestory.API.Common/CollectibleObject.cs-1014-			{
+Vintagestory.API.Common/CollectibleObject.cs-1015-				api.World.SpawnItemEntity(itemstack, byPlayer.Entity.Pos.XYZ);
+Vintagestory.API.Common/CollectibleObject.cs-1016-			}
+Vintagestory.API.Common/CollectibleObject.cs-1017-		}
+Vintagestory.API.Common/CollectibleObject.cs-1018-	}
+Vintagestory.API.Common/CollectibleObject.cs-1019-
+Vintagestory.API.Common/CollectibleObject.cs-1020-	/// <summary>
+Vintagestory.API.Common/CollectibleObject.cs-1021-	/// Called when a matching recipe has been found and an item is placed into the crafting output slot (which is still before the player clicks on the output slot to actually craft the item and consume the ingredients)
+Vintagestory.API.Common/CollectibleObject.cs-1022-	/// </summary>
+Vintagestory.API.Common/CollectibleObject.cs-1023-	/// <param name="allInputslots"></param>
+Vintagestory.API.Common/CollectibleObject.cs-1024-	/// <param name="outputSlot"></param>
+Vintagestory.API.Common/CollectibleObject.cs-1025-	/// <param name="byRecipe"></param>
+Vintagestory.API.Common/CollectibleObject.cs-1026-	public virtual void OnCreatedByCrafting(ItemSlot[] allInputSlots, ItemSlot outputSlot, IRecipeBase byRecipe)
+Vintagestory.API.Common/CollectibleObject.cs-1027-	{
+Vintagestory.API.Common/CollectibleObject.cs-1028-		WalkBehaviors(delegate(CollectibleBehavior bh, ref EnumHandling hd)
+Vintagestory.API.Common/CollectibleObject.cs-1029-		{
+Vintagestory.API.Common/CollectibleObject.cs-1030-			bh.OnCreatedByCrafting(allInputSlots, outputSlot, byRecipe, ref hd);
+Vintagestory.API.Common/CollectibleObject.cs-1031-		}, () =>
+Vintagestory.API.Common/CollectibleObject.cs-1032-		{
+Vintagestory.API.Common/CollectibleObject.cs-1033-			float num = 0f;
+Vintagestory.API.Common/CollectibleObject.cs-1034-			float num2 = 0f;
+Vintagestory.API.Common/CollectibleObject.cs-1035-			if (byRecipe.AverageDurability)
+Vintagestory.API.Common/CollectibleObject.cs-1036-			{
+Vintagestory.API.Common/CollectibleObject.cs-1037-				IEnumerable<IRecipeIngredient> recipeIngredients = byRecipe.RecipeIngredients;
+Vintagestory.API.Common/CollectibleObject.cs-1038-				ItemSlot[] array = allInputSlots;
+--
+Vintagestory.API.Common/CollectibleObject.cs-1790-		IPlayer player = null;
+Vintagestory.API.Common/CollectibleObject.cs-1791-		if (byEntity is EntityPlayer)
+Vintagestory.API.Common/CollectibleObject.cs-1792-		{
+Vintagestory.API.Common/CollectibleObject.cs-1793-			player = byEntity.World.PlayerByUid(((EntityPlayer)byEntity).PlayerUID);
+Vintagestory.API.Common/CollectibleObject.cs-1794-		}
+Vintagestory.API.Common/CollectibleObject.cs-1795-		slot.TakeOut(1);
+Vintagestory.API.Common/CollectibleObject.cs-1796-		if (nutritionProperties.EatenStack != null)
+Vintagestory.API.Common/CollectibleObject.cs-1797-		{
+Vintagestory.API.Common/CollectibleObject.cs-1798-			if (slot.Empty)
+Vintagestory.API.Common/CollectibleObject.cs-1799-			{
+Vintagestory.API.Common/CollectibleObject.cs-1800-				slot.Itemstack = nutritionProperties.EatenStack.ResolvedItemstack.Clone();
+Vintagestory.API.Common/CollectibleObject.cs-1801-			}
+Vintagestory.API.Common/CollectibleObject.cs:1802:			else if (player == null || !player.InventoryManager.TryGiveItemstack(nutritionProperties.EatenStack.ResolvedItemstack.Clone(), slotNotifyEffect: true))
+Vintagestory.API.Common/CollectibleObject.cs-1803-			{
+Vintagestory.API.Common/CollectibleObject.cs-1804-				byEntity.World.SpawnItemEntity(nutritionProperties.EatenStack.ResolvedItemstack.Clone(), byEntity.Pos.XYZ);
+Vintagestory.API.Common/CollectibleObject.cs-1805-			}
+Vintagestory.API.Common/CollectibleObject.cs-1806-		}
+Vintagestory.API.Common/CollectibleObject.cs-1807-		float num3 = nutritionProperties.Health * num2;
+Vintagestory.API.Common/CollectibleObject.cs-1808-		float num4 = byEntity.WatchedAttributes.GetFloat("intoxication");
+Vintagestory.API.Common/CollectibleObject.cs-1809-		byEntity.WatchedAttributes.SetFloat("intoxication", Math.Min(1.1f, num4 + nutritionProperties.Intoxication));
+Vintagestory.API.Common/CollectibleObject.cs-1810-		float num5 = byEntity.WatchedAttributes.GetFloat("psychedelic");
+Vintagestory.API.Common/CollectibleObject.cs-1811-		byEntity.WatchedAttributes.SetFloat("psychedelic", Math.Min(2f, num5 + nutritionProperties.Psychedelic));
+Vintagestory.API.Common/CollectibleObject.cs-1812-		if (num3 != 0f)
+Vintagestory.API.Common/CollectibleObject.cs-1813-		{
+Vintagestory.API.Common/CollectibleObject.cs-1814-			float valueOrDefault = (slot.Itemstack?.Collectible?.Attributes?["eatHealthEffectDurationSec"].AsFloat()).GetValueOrDefault();
+Vintagestory.API.Common/CollectibleObject.cs-1815-			int ticksPerDuration = slot.Itemstack?.Collectible?.Attributes?["eatHealthEffectTicks"].AsInt(1) ?? 1;
+Vintagestory.API.Common/CollectibleObject.cs-1816-			byEntity.ReceiveDamage(new DamageSource
+Vintagestory.API.Common/CollectibleObject.cs-1817-			{
+Vintagestory.API.Common/CollectibleObject.cs-1818-				Source = EnumDamageSource.Internal,
+Vintagestory.API.Common/CollectibleObject.cs-1819-				Type = ((num3 > 0f) ? EnumDamageType.Heal : EnumDamageType.Poison),
+Vintagestory.API.Common/CollectibleObject.cs-1820-				Duration = TimeSpan.FromSeconds(valueOrDefault),
+Vintagestory.API.Common/CollectibleObject.cs-1821-				TicksPerDuration = ticksPerDuration,
+Vintagestory.API.Common/CollectibleObject.cs-1822-				DamageOverTimeTypeEnum = ((!(num3 > 0f)) ? EnumDamageOverTimeEffectType.Poison : EnumDamageOverTimeEffectType.Unknown)
+Vintagestory.API.Common/CollectibleObject.cs-1823-			}, Math.Abs(num3));
+Vintagestory.API.Common/CollectibleObject.cs-1824-		}
+Vintagestory.API.Common/CollectibleObject.cs-1825-		slot.MarkDirty();
+Vintagestory.API.Common/CollectibleObject.cs-1826-		player.InventoryManager.BroadcastHotbarSlot();
+Vintagestory.API.Common/CollectibleObject.cs-1827-	}
+--
+Vintagestory.API.Common/EntityPlayer.cs-1115-		foreach (Cuboidf cuboidf in array)
+Vintagestory.API.Common/EntityPlayer.cs-1116-		{
+Vintagestory.API.Common/EntityPlayer.cs-1117-			if (cuboidf != null && entityBox.Intersects(cuboidf, blockSel.Position.X, blockSel.Position.Y, blockSel.Position.Z))
+Vintagestory.API.Common/EntityPlayer.cs-1118-			{
+Vintagestory.API.Common/EntityPlayer.cs-1119-				return block;
+Vintagestory.API.Common/EntityPlayer.cs-1120-			}
+Vintagestory.API.Common/EntityPlayer.cs-1121-		}
+Vintagestory.API.Common/EntityPlayer.cs-1122-		return null;
+Vintagestory.API.Common/EntityPlayer.cs-1123-	}
+Vintagestory.API.Common/EntityPlayer.cs-1124-
+Vintagestory.API.Common/EntityPlayer.cs-1125-	public override bool TryGiveItemStack(ItemStack itemstack)
+Vintagestory.API.Common/EntityPlayer.cs-1126-	{
+Vintagestory.API.Common/EntityPlayer.cs:1127:		return World.PlayerByUid(PlayerUID)?.InventoryManager.TryGiveItemstack(itemstack, slotNotifyEffect: true) ?? false;
+Vintagestory.API.Common/EntityPlayer.cs-1128-	}
+Vintagestory.API.Common/EntityPlayer.cs-1129-
+Vintagestory.API.Common/EntityPlayer.cs-1130-	public override void Die(EnumDespawnReason reason = EnumDespawnReason.Death, DamageSource damageSourceForDeath = null)
+Vintagestory.API.Common/EntityPlayer.cs-1131-	{
+Vintagestory.API.Common/EntityPlayer.cs-1132-		base.Die(reason, damageSourceForDeath);
+Vintagestory.API.Common/EntityPlayer.cs-1133-		DeathReason = damageSourceForDeath;
+Vintagestory.API.Common/EntityPlayer.cs-1134-		DespawnReason = null;
+Vintagestory.API.Common/EntityPlayer.cs-1135-		DeadNotify = true;
+Vintagestory.API.Common/EntityPlayer.cs-1136-		TryStopHandAction(true, EnumItemUseCancelReason.Death);
+Vintagestory.API.Common/EntityPlayer.cs-1137-		TryUnmount();
+Vintagestory.API.Common/EntityPlayer.cs-1138-		WatchedAttributes.SetFloat("intoxication", 0f);
+Vintagestory.API.Common/EntityPlayer.cs-1139-		WatchedAttributes.SetFloat("psychedelic", 0f);
+Vintagestory.API.Common/EntityPlayer.cs-1140-	}
+Vintagestory.API.Common/EntityPlayer.cs-1141-
+Vintagestory.API.Common/EntityPlayer.cs-1142-	public override bool TryMount(IMountableSeat onmount)
+Vintagestory.API.Common/EntityPlayer.cs-1143-	{
+Vintagestory.API.Common/EntityPlayer.cs-1144-		bool flag = base.TryMount(onmount);
+Vintagestory.API.Common/EntityPlayer.cs-1145-		if (flag && Alive && Player != null)
+Vintagestory.API.Common/EntityPlayer.cs-1146-		{
+Vintagestory.API.Common/EntityPlayer.cs-1147-			Player.WorldData.FreeMove = false;
+Vintagestory.API.Common/EntityPlayer.cs-1148-		}
+Vintagestory.API.Common/EntityPlayer.cs-1149-		return flag;
+Vintagestory.API.Common/EntityPlayer.cs-1150-	}
+Vintagestory.API.Common/EntityPlayer.cs-1151-
+Vintagestory.API.Common/EntityPlayer.cs-1152-	public override void Revive()
+--
+Vintagestory.API.Common/IPlayerInventoryManager.cs-160-	/// <param name="sourceSlot"></param>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-161-	/// <param name="targetSlot"></param>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-162-	/// <param name="op">If successfull, a client packet that may be sent to the server for synchronisation</param>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-163-	/// <returns></returns>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-164-	object TryTransferTo(ItemSlot sourceSlot, ItemSlot targetSlot, ref ItemStackMoveOperation op);
+Vintagestory.API.Common/IPlayerInventoryManager.cs-165-
+Vintagestory.API.Common/IPlayerInventoryManager.cs-166-	/// <summary>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-167-	/// Tries to add given itemstack to the players inventory
+Vintagestory.API.Common/IPlayerInventoryManager.cs-168-	/// </summary>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-169-	/// <param name="itemstack"></param>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-170-	/// <param name="slotNotifyEffect"></param>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-171-	/// <returns></returns>
+Vintagestory.API.Common/IPlayerInventoryManager.cs:172:	bool TryGiveItemstack(ItemStack itemstack, bool slotNotifyEffect = false);
+Vintagestory.API.Common/IPlayerInventoryManager.cs-173-
+Vintagestory.API.Common/IPlayerInventoryManager.cs-174-	/// <summary>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-175-	/// Notifies the inventory manager that the player has opened an inventory. Should always be called on both sides (client and server).
+Vintagestory.API.Common/IPlayerInventoryManager.cs-176-	/// Only then interaction with other inventories becomes possible
+Vintagestory.API.Common/IPlayerInventoryManager.cs-177-	/// </summary>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-178-	/// <param name="inventory"></param>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-179-	object OpenInventory(IInventory inventory);
+Vintagestory.API.Common/IPlayerInventoryManager.cs-180-
+Vintagestory.API.Common/IPlayerInventoryManager.cs-181-	/// <summary>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-182-	/// Notifies the inventory manager that the player has closed an inventory. Should always be called on both sides (client and server). After closing interaction with given inventory becomes no longer possible until reopened
+Vintagestory.API.Common/IPlayerInventoryManager.cs-183-	/// </summary>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-184-	/// <param name="inventory"></param>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-185-	object CloseInventory(IInventory inventory);
+Vintagestory.API.Common/IPlayerInventoryManager.cs-186-
+Vintagestory.API.Common/IPlayerInventoryManager.cs-187-	/// <summary>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-188-	/// Like CloseInventory() but also sends the necessary packet to the server, if called from the client side: exactly like CloseInventory() if called from the server side
+Vintagestory.API.Common/IPlayerInventoryManager.cs-189-	/// </summary>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-190-	/// <param name="inventory"></param>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-191-	void CloseInventoryAndSync(IInventory inventory);
+Vintagestory.API.Common/IPlayerInventoryManager.cs-192-
+Vintagestory.API.Common/IPlayerInventoryManager.cs-193-	/// <summary>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-194-	/// Iterates over all inventory slots, returns true if your matcher returns true
+Vintagestory.API.Common/IPlayerInventoryManager.cs-195-	/// </summary>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-196-	/// <param name="matcher"></param>
+Vintagestory.API.Common/IPlayerInventoryManager.cs-197-	/// <returns></returns>
