@@ -1,0 +1,38 @@
+Vintagestory.Server/ServerPlayer.cs-155-
+Vintagestory.Server/ServerPlayer.cs-156-	public EntitySelection CurrentUsingEntitySelection { get; set; }
+Vintagestory.Server/ServerPlayer.cs-157-
+Vintagestory.Server/ServerPlayer.cs-158-	public long LastReceivedClientPosition { get; set; }
+Vintagestory.Server/ServerPlayer.cs-159-
+Vintagestory.Server/ServerPlayer.cs-160-	public event OnEntityAction InWorldAction;
+Vintagestory.Server/ServerPlayer.cs-161-
+Vintagestory.Server/ServerPlayer.cs-162-	public FuzzyEntityPos GetSpawnPosition(bool consumeSpawnUse)
+Vintagestory.Server/ServerPlayer.cs-163-	{
+Vintagestory.Server/ServerPlayer.cs-164-		return server.GetSpawnPosition(worlddata.PlayerUID, onlyGlobalDefaultSpawn: false, consumeSpawnUse);
+Vintagestory.Server/ServerPlayer.cs-165-	}
+Vintagestory.Server/ServerPlayer.cs-166-
+Vintagestory.Server/ServerPlayer.cs:167:	public ServerPlayer(ServerMain server, ServerWorldPlayerData worlddata)
+Vintagestory.Server/ServerPlayer.cs-168-	{
+Vintagestory.Server/ServerPlayer.cs-169-		this.server = server;
+Vintagestory.Server/ServerPlayer.cs-170-		this.worlddata = worlddata;
+Vintagestory.Server/ServerPlayer.cs-171-		LanguageCode = Lang.CurrentLocale;
+Vintagestory.Server/ServerPlayer.cs-172-		Init();
+Vintagestory.Server/ServerPlayer.cs-173-	}
+Vintagestory.Server/ServerPlayer.cs-174-
+Vintagestory.Server/ServerPlayer.cs-175-	protected virtual void Init()
+Vintagestory.Server/ServerPlayer.cs-176-	{
+Vintagestory.Server/ServerPlayer.cs-177-		inventoryMgr = new ServerPlayerInventoryManager(worlddata.inventories, this, server);
+Vintagestory.Server/ServerPlayer.cs-178-		inventoryMgr.ActiveHotbarSlotNumber = worlddata.SelectedHotbarSlot;
+Vintagestory.Server/ServerPlayer.cs-179-		if (inventoryMgr.ActiveHotbarSlot == null)
+Vintagestory.Server/ServerPlayer.cs-180-		{
+Vintagestory.Server/ServerPlayer.cs-181-			inventoryMgr.ActiveHotbarSlotNumber = 0;
+Vintagestory.Server/ServerPlayer.cs-182-		}
+Vintagestory.Server/ServerPlayer.cs-183-		serverdata = server.PlayerDataManager.GetOrCreateServerPlayerData(worlddata.PlayerUID);
+Vintagestory.Server/ServerPlayer.cs-184-	}
+Vintagestory.Server/ServerPlayer.cs-185-
+Vintagestory.Server/ServerPlayer.cs-186-	public void SetInventory(InventoryBasePlayer inv)
+Vintagestory.Server/ServerPlayer.cs-187-	{
+Vintagestory.Server/ServerPlayer.cs-188-		inventoryMgr.Inventories[inv.InventoryID] = inv;
+Vintagestory.Server/ServerPlayer.cs-189-	}
+Vintagestory.Server/ServerPlayer.cs-190-
+Vintagestory.Server/ServerPlayer.cs-191-	public virtual void BroadcastPlayerData(bool sendInventory = false)
+Vintagestory.Server/ServerPlayer.cs-192-	{
