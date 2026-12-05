@@ -371,7 +371,7 @@ namespace VintageDoctor
             // bring a sound under that name too (assets/game/sounds/...), and on a server, which has none of the game's
             // sound files, one such file used to count as "the game's sounds are here" (1.13.1): every sound of the
             // game's that a mod's block named was then looked for, not found, and told to that mod. Seen on a server
-            // with 50 mods: 25 of them "named sounds that aren't there", game:sounds/block/planks with 23,000 blocks.
+            // with 50 mods: 16 of them "named" sounds of the game's "that aren't there", game:sounds/block/planks with 23,000 blocks.
             var brought = new HashSet<string>(StringComparer.Ordinal);
             foreach (var (_, files) in src.ModFiles) foreach (SoundFile f in files) brought.Add(f.Key);
             foreach (string f in src.Files) { if (f.StartsWith("game:", StringComparison.Ordinal) && !brought.Contains(f)) scan.GameFiles++; else scan.ModFilesHere++; }

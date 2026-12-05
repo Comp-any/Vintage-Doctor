@@ -2,7 +2,7 @@
 
 ## 1.13.1
 
-- **A server no longer says the game's own sounds are missing.** A server has none of the game's sound files, so the doctor leaves the names of the game's sounds alone there and says so. But a mod can bring a sound of its own under the game's name, and one such file was taken for the game's sounds being there: every sound of the game's that a mod's block, item or creature names was then looked for, not found, and told to that mod as "names N sound(s) that aren't there". On a server with 50 mods 25 of them got that warning, `game:sounds/block/planks` with 23,000 blocks behind it.
+- **A server no longer says the game's own sounds are missing.** A server has none of the game's sound files, so the doctor leaves the names of the game's sounds alone there and says so. But a mod can bring a sound of its own under the game's name, and one such file was taken for the game's sounds being there: every sound of the game's that a mod's block, item or creature names was then looked for, not found, and told to that mod as "names N sound(s) that aren't there". On a server with 50 mods, 16 of them got that warning for sounds of the game's, `game:sounds/block/planks` with 23,000 blocks behind it.
   - Only sounds under the game's name that no mod brought count as the game's own now. Seen from a player's game nothing changes: the game's sounds are there, and a name that leads nowhere is still told.
   - On the card of a sound several mods name, the things of the mod the card is under come first.
 
