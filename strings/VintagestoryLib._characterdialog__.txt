@@ -1,0 +1,77 @@
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-28-	protected List<GuiTab> tabs;
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-29-
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-30-	public List<Action<GuiComposer>> rendertabhandlers;
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-31-
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-32-	protected Size2d mainTabInnerSize;
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-33-
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-34-	protected Vec4f lighPos;
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-35-
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-36-	protected Matrixf mat;
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-37-
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-38-	protected int lastItemIdSelected;
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-39-
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs:40:	public override string ToggleKeyCombinationCode => "characterdialog";
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-41-
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-42-	public override bool PrefersUngrabbedMouse => false;
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-43-
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-44-	public override float ZSize => RuntimeEnv.GUIScale * 400f;
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-45-
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-46-	public override List<GuiTab> Tabs => tabs;
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-47-
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-48-	public override List<Action<GuiComposer>> RenderTabHandlers => rendertabhandlers;
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-49-
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-50-	public override event Action ComposeExtraGuis;
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-51-
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-52-	public override event Action<int> TabClicked;
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-53-
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-54-	public GuiDialogCharacter(ICoreClientAPI capi)
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-55-	{
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-56-		int num = 1;
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-57-		List<GuiTab> list = new List<GuiTab>(num);
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-58-		CollectionsMarshal.SetCount(list, num);
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-59-		CollectionsMarshal.AsSpan(list)[0] = new GuiTab
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-60-		{
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-61-			Name = Lang.Get("charactertab-character"),
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-62-			DataInt = 0
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-63-		};
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-64-		tabs = list;
+Vintagestory.Client.NoObf/GuiDialogCharacter.cs-65-		rendertabhandlers = new List<Action<GuiComposer>>();
+--
+Vintagestory.Client/HotkeyManager.cs-23-		RegisterHotKey("middlemouse", Lang.Get("Middle mouse button"), EnumMouseButton.Middle, HotkeyType.MouseControls);
+Vintagestory.Client/HotkeyManager.cs-24-		RegisterHotKey("walkforward", Lang.Get("Walk forward"), GlKeys.W, HotkeyType.MovementControls);
+Vintagestory.Client/HotkeyManager.cs-25-		RegisterHotKey("walkbackward", Lang.Get("Walk backward"), GlKeys.S, HotkeyType.MovementControls);
+Vintagestory.Client/HotkeyManager.cs-26-		RegisterHotKey("walkleft", Lang.Get("Walk left"), GlKeys.A, HotkeyType.MovementControls);
+Vintagestory.Client/HotkeyManager.cs-27-		RegisterHotKey("walkright", Lang.Get("Walk right"), GlKeys.D, HotkeyType.MovementControls);
+Vintagestory.Client/HotkeyManager.cs-28-		RegisterHotKey("sneak", Lang.Get("Sneak"), GlKeys.LShift, HotkeyType.MovementControls);
+Vintagestory.Client/HotkeyManager.cs-29-		RegisterHotKey("sprint", Lang.Get("Sprint"), GlKeys.LControl, HotkeyType.MovementControls);
+Vintagestory.Client/HotkeyManager.cs-30-		RegisterHotKey("shift", Lang.Get("Shift-click"), GlKeys.LShift, HotkeyType.MouseModifiers);
+Vintagestory.Client/HotkeyManager.cs-31-		RegisterHotKey("ctrl", Lang.Get("Ctrl-click"), GlKeys.LControl, HotkeyType.MouseModifiers);
+Vintagestory.Client/HotkeyManager.cs-32-		RegisterHotKey("jump", Lang.Get("Jump"), GlKeys.Space, HotkeyType.MovementControls);
+Vintagestory.Client/HotkeyManager.cs-33-		RegisterHotKey("sitdown", Lang.Get("Sit down"), GlKeys.G, HotkeyType.MovementControls);
+Vintagestory.Client/HotkeyManager.cs-34-		RegisterHotKey("inventorydialog", Lang.Get("Open Inventory"), GlKeys.E);
+Vintagestory.Client/HotkeyManager.cs:35:		RegisterHotKey("characterdialog", Lang.Get("Open character Inventory"), GlKeys.C);
+Vintagestory.Client/HotkeyManager.cs-36-		RegisterHotKey("dropitem", Lang.Get("Drop one item"), GlKeys.Q);
+Vintagestory.Client/HotkeyManager.cs-37-		RegisterHotKey("dropitems", Lang.Get("Drop all items"), GlKeys.Q, HotkeyType.CharacterControls, altPressed: false, ctrlPressed: true);
+Vintagestory.Client/HotkeyManager.cs-38-		RegisterHotKey("toolmodeselect", Lang.Get("Select Tool Mode"), GlKeys.F);
+Vintagestory.Client/HotkeyManager.cs-39-		RegisterHotKey("coordinateshud", Lang.Get("Show/Hide distance to spawn"), GlKeys.V, HotkeyType.HelpAndOverlays, altPressed: false, ctrlPressed: true);
+Vintagestory.Client/HotkeyManager.cs-40-		RegisterHotKey("blockinfohud", Lang.Get("Show/Hide block and entity info overlay"), GlKeys.B, HotkeyType.HelpAndOverlays, altPressed: false, ctrlPressed: true);
+Vintagestory.Client/HotkeyManager.cs-41-		RegisterHotKey("blockinteractionhelp", Lang.Get("Show/Hide block and entity interaction info overlay"), GlKeys.N, HotkeyType.HelpAndOverlays, altPressed: false, ctrlPressed: true);
+Vintagestory.Client/HotkeyManager.cs-42-		RegisterHotKey("escapemenudialog", Lang.Get("Show/Hide escape menu dialog"), GlKeys.Escape, HotkeyType.GUIOrOtherControls);
+Vintagestory.Client/HotkeyManager.cs-43-		RegisterHotKey("togglehud", Lang.Get("Hide/Show HUD"), GlKeys.F4, HotkeyType.GUIOrOtherControls);
+Vintagestory.Client/HotkeyManager.cs-44-		RegisterHotKey("cyclecamera", Lang.Get("First-, Third-person or Overhead camera"), GlKeys.F5, HotkeyType.GUIOrOtherControls);
+Vintagestory.Client/HotkeyManager.cs-45-		RegisterHotKey("zoomout", Lang.Get("3rd Person Camera: Zoom out"), GlKeys.Minus, HotkeyType.GUIOrOtherControls);
+Vintagestory.Client/HotkeyManager.cs-46-		RegisterHotKey("zoomin", Lang.Get("3rd Person Camera: Zoom in"), GlKeys.Plus, HotkeyType.GUIOrOtherControls);
+Vintagestory.Client/HotkeyManager.cs-47-		RegisterHotKey("togglemousecontrol", Lang.Get("Lock/Unlock Mouse Cursor"), GlKeys.AltLeft, HotkeyType.GUIOrOtherControls);
+Vintagestory.Client/HotkeyManager.cs-48-		RegisterHotKey("beginchat", Lang.Get("Chat: Begin Typing"), GlKeys.T, HotkeyType.GUIOrOtherControls);
+Vintagestory.Client/HotkeyManager.cs-49-		RegisterHotKey("beginclientcommand", Lang.Get("Chat: Begin Typing a client command"), GlKeys.Period, HotkeyType.GUIOrOtherControls);
+Vintagestory.Client/HotkeyManager.cs-50-		RegisterHotKey("beginservercommand", Lang.Get("Chat: Begin Typing a server command"), GlKeys.Slash, HotkeyType.GUIOrOtherControls);
+Vintagestory.Client/HotkeyManager.cs-51-		RegisterHotKey("chatdialog", Lang.Get("Chat: Show/Hide chat dialog"), GlKeys.Tab, HotkeyType.GUIOrOtherControls);
+Vintagestory.Client/HotkeyManager.cs-52-		RegisterHotKey("macroeditor", Lang.Get("Open Macro Editor"), GlKeys.M, HotkeyType.GUIOrOtherControls, altPressed: false, ctrlPressed: true);
+Vintagestory.Client/HotkeyManager.cs-53-		RegisterHotKey("togglefullscreen", Lang.Get("Toggle Fullscreen mode"), GlKeys.F11, HotkeyType.GUIOrOtherControls);
+Vintagestory.Client/HotkeyManager.cs-54-		RegisterHotKey("screenshot", Lang.Get("Take screenshot"), GlKeys.F12, HotkeyType.GUIOrOtherControls);
+Vintagestory.Client/HotkeyManager.cs-55-		RegisterHotKey("megascreenshot", Lang.Get("Take mega screenshot"), GlKeys.F12, HotkeyType.GUIOrOtherControls, altPressed: false, ctrlPressed: true);
+Vintagestory.Client/HotkeyManager.cs-56-		RegisterHotKey("fliphandslots", Lang.Get("Flip left/right hand contents"), GlKeys.X, HotkeyType.InventoryHotkeys);
+Vintagestory.Client/HotkeyManager.cs-57-		RegisterHotKey("hotbarslot1", Lang.Get("Select Hotbar Slot {0}", 1), GlKeys.Number1, HotkeyType.InventoryHotkeys);
+Vintagestory.Client/HotkeyManager.cs-58-		RegisterHotKey("hotbarslot2", Lang.Get("Select Hotbar Slot {0}", 2), GlKeys.Number2, HotkeyType.InventoryHotkeys);
+Vintagestory.Client/HotkeyManager.cs-59-		RegisterHotKey("hotbarslot3", Lang.Get("Select Hotbar Slot {0}", 3), GlKeys.Number3, HotkeyType.InventoryHotkeys);
+Vintagestory.Client/HotkeyManager.cs-60-		RegisterHotKey("hotbarslot4", Lang.Get("Select Hotbar Slot {0}", 4), GlKeys.Number4, HotkeyType.InventoryHotkeys);

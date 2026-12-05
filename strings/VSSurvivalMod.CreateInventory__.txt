@@ -1,0 +1,131 @@
+Vintagestory.GameContent/BlockEntityHenBox.cs-158-				inventory[i].Itemstack = null;
+Vintagestory.GameContent/BlockEntityHenBox.cs-159-				inventory.DidModifyItemSlot(inventory[i]);
+Vintagestory.GameContent/BlockEntityHenBox.cs-160-			}
+Vintagestory.GameContent/BlockEntityHenBox.cs-161-		}
+Vintagestory.GameContent/BlockEntityHenBox.cs-162-	}
+Vintagestory.GameContent/BlockEntityHenBox.cs-163-
+Vintagestory.GameContent/BlockEntityHenBox.cs-164-	public override void Initialize(ICoreAPI api)
+Vintagestory.GameContent/BlockEntityHenBox.cs-165-	{
+Vintagestory.GameContent/BlockEntityHenBox.cs-166-		inventoryClassName = Block.Attributes?["inventoryClassName"]?.AsString() ?? inventoryClassName;
+Vintagestory.GameContent/BlockEntityHenBox.cs-167-		int capacity = Capacity;
+Vintagestory.GameContent/BlockEntityHenBox.cs-168-		if (inventory == null)
+Vintagestory.GameContent/BlockEntityHenBox.cs-169-		{
+Vintagestory.GameContent/BlockEntityHenBox.cs:170:			CreateInventory(capacity, api);
+Vintagestory.GameContent/BlockEntityHenBox.cs-171-		}
+Vintagestory.GameContent/BlockEntityHenBox.cs-172-		else if (capacity != inventory.Count)
+Vintagestory.GameContent/BlockEntityHenBox.cs-173-		{
+Vintagestory.GameContent/BlockEntityHenBox.cs-174-			api.Logger.Warning(string.Concat(new string[7]
+Vintagestory.GameContent/BlockEntityHenBox.cs-175-			{
+Vintagestory.GameContent/BlockEntityHenBox.cs-176-				"Nest ",
+Vintagestory.GameContent/BlockEntityHenBox.cs-177-				Block.Code,
+Vintagestory.GameContent/BlockEntityHenBox.cs-178-				" loaded with ",
+Vintagestory.GameContent/BlockEntityHenBox.cs-179-				inventory.Count.ToString(),
+Vintagestory.GameContent/BlockEntityHenBox.cs-180-				" capacity when it should be ",
+Vintagestory.GameContent/BlockEntityHenBox.cs-181-				capacity.ToString(),
+Vintagestory.GameContent/BlockEntityHenBox.cs-182-				"."
+Vintagestory.GameContent/BlockEntityHenBox.cs-183-			}));
+Vintagestory.GameContent/BlockEntityHenBox.cs-184-			InventoryGeneric inventoryGeneric = inventory;
+Vintagestory.GameContent/BlockEntityHenBox.cs:185:			CreateInventory(capacity, api);
+Vintagestory.GameContent/BlockEntityHenBox.cs-186-			int i = 0;
+Vintagestory.GameContent/BlockEntityHenBox.cs-187-			for (int j = 0; j < capacity; j++)
+Vintagestory.GameContent/BlockEntityHenBox.cs-188-			{
+Vintagestory.GameContent/BlockEntityHenBox.cs-189-				for (; i < inventoryGeneric.Count && inventoryGeneric[i].Empty; i++)
+Vintagestory.GameContent/BlockEntityHenBox.cs-190-				{
+Vintagestory.GameContent/BlockEntityHenBox.cs-191-				}
+Vintagestory.GameContent/BlockEntityHenBox.cs-192-				if (i < inventoryGeneric.Count)
+Vintagestory.GameContent/BlockEntityHenBox.cs-193-				{
+Vintagestory.GameContent/BlockEntityHenBox.cs-194-					inventory[j].Itemstack = inventoryGeneric[i].Itemstack;
+Vintagestory.GameContent/BlockEntityHenBox.cs-195-					inventory.DidModifyItemSlot(inventory[j]);
+Vintagestory.GameContent/BlockEntityHenBox.cs-196-					i++;
+Vintagestory.GameContent/BlockEntityHenBox.cs-197-				}
+Vintagestory.GameContent/BlockEntityHenBox.cs-198-			}
+Vintagestory.GameContent/BlockEntityHenBox.cs-199-		}
+Vintagestory.GameContent/BlockEntityHenBox.cs-200-		base.Initialize(api);
+Vintagestory.GameContent/BlockEntityHenBox.cs-201-		if (api.Side != EnumAppSide.Server)
+Vintagestory.GameContent/BlockEntityHenBox.cs-202-		{
+Vintagestory.GameContent/BlockEntityHenBox.cs-203-			return;
+Vintagestory.GameContent/BlockEntityHenBox.cs-204-		}
+Vintagestory.GameContent/BlockEntityHenBox.cs-205-		int num = -1;
+Vintagestory.GameContent/BlockEntityHenBox.cs-206-		if (Block.Code.Path.EndsWith("empty"))
+Vintagestory.GameContent/BlockEntityHenBox.cs-207-		{
+Vintagestory.GameContent/BlockEntityHenBox.cs-208-			num = 0;
+Vintagestory.GameContent/BlockEntityHenBox.cs-209-		}
+Vintagestory.GameContent/BlockEntityHenBox.cs-210-		else if (Block.Code.Path.EndsWith("1egg"))
+--
+Vintagestory.GameContent/BlockEntityHenBox.cs-227-			ItemSlot itemSlot = inventory[k];
+Vintagestory.GameContent/BlockEntityHenBox.cs-228-			if (itemSlot.Itemstack == null)
+Vintagestory.GameContent/BlockEntityHenBox.cs-229-			{
+Vintagestory.GameContent/BlockEntityHenBox.cs-230-				ItemStack itemStack = (itemSlot.Itemstack = new ItemStack(api.World.GetItem("egg-chicken-raw")));
+Vintagestory.GameContent/BlockEntityHenBox.cs-231-			}
+Vintagestory.GameContent/BlockEntityHenBox.cs-232-			inventory.DidModifyItemSlot(inventory[k]);
+Vintagestory.GameContent/BlockEntityHenBox.cs-233-		}
+Vintagestory.GameContent/BlockEntityHenBox.cs-234-		IsOccupiedClientside = false;
+Vintagestory.GameContent/BlockEntityHenBox.cs-235-		api.ModLoader.GetModSystem<POIRegistry>().AddPOI(this);
+Vintagestory.GameContent/BlockEntityHenBox.cs-236-		RegisterGameTickListener(On1500msTick, 1500);
+Vintagestory.GameContent/BlockEntityHenBox.cs-237-	}
+Vintagestory.GameContent/BlockEntityHenBox.cs-238-
+Vintagestory.GameContent/BlockEntityHenBox.cs:239:	protected void CreateInventory(int capacity, ICoreAPI api)
+Vintagestory.GameContent/BlockEntityHenBox.cs-240-	{
+Vintagestory.GameContent/BlockEntityHenBox.cs-241-		inventory = new InventoryGeneric(capacity, InventoryClassName, Pos?.ToString(), api);
+Vintagestory.GameContent/BlockEntityHenBox.cs-242-		inventory.Pos = Pos;
+Vintagestory.GameContent/BlockEntityHenBox.cs-243-		inventory.SlotModified += OnSlotModified;
+Vintagestory.GameContent/BlockEntityHenBox.cs-244-	}
+Vintagestory.GameContent/BlockEntityHenBox.cs-245-
+Vintagestory.GameContent/BlockEntityHenBox.cs-246-	protected virtual void OnSlotModified(int slot)
+Vintagestory.GameContent/BlockEntityHenBox.cs-247-	{
+Vintagestory.GameContent/BlockEntityHenBox.cs-248-		MarkDirty();
+Vintagestory.GameContent/BlockEntityHenBox.cs-249-	}
+Vintagestory.GameContent/BlockEntityHenBox.cs-250-
+Vintagestory.GameContent/BlockEntityHenBox.cs-251-	public override void OnBlockRemoved()
+Vintagestory.GameContent/BlockEntityHenBox.cs-252-	{
+Vintagestory.GameContent/BlockEntityHenBox.cs-253-		base.OnBlockRemoved();
+Vintagestory.GameContent/BlockEntityHenBox.cs-254-		if (Api.Side == EnumAppSide.Server)
+Vintagestory.GameContent/BlockEntityHenBox.cs-255-		{
+Vintagestory.GameContent/BlockEntityHenBox.cs-256-			Api.ModLoader.GetModSystem<POIRegistry>().RemovePOI(this);
+Vintagestory.GameContent/BlockEntityHenBox.cs-257-		}
+Vintagestory.GameContent/BlockEntityHenBox.cs-258-	}
+Vintagestory.GameContent/BlockEntityHenBox.cs-259-
+Vintagestory.GameContent/BlockEntityHenBox.cs-260-	public override void OnBlockUnloaded()
+Vintagestory.GameContent/BlockEntityHenBox.cs-261-	{
+Vintagestory.GameContent/BlockEntityHenBox.cs-262-		base.OnBlockUnloaded();
+Vintagestory.GameContent/BlockEntityHenBox.cs-263-		ICoreAPI api = Api;
+Vintagestory.GameContent/BlockEntityHenBox.cs-264-		if (api != null && api.Side == EnumAppSide.Server)
+--
+Vintagestory.GameContent/BlockEntityHenBox.cs-272-		base.ToTreeAttributes(tree);
+Vintagestory.GameContent/BlockEntityHenBox.cs-273-		tree.SetDouble("inc", timeToIncubate);
+Vintagestory.GameContent/BlockEntityHenBox.cs-274-		tree.SetDouble("occ", occupiedTimeLast);
+Vintagestory.GameContent/BlockEntityHenBox.cs-275-		tree.SetBool("isOccupied", occupier != null && occupier.Alive);
+Vintagestory.GameContent/BlockEntityHenBox.cs-276-	}
+Vintagestory.GameContent/BlockEntityHenBox.cs-277-
+Vintagestory.GameContent/BlockEntityHenBox.cs-278-	public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor worldForResolving)
+Vintagestory.GameContent/BlockEntityHenBox.cs-279-	{
+Vintagestory.GameContent/BlockEntityHenBox.cs-280-		TreeAttribute treeAttribute = (TreeAttribute)tree["inventory"];
+Vintagestory.GameContent/BlockEntityHenBox.cs-281-		if (inventory == null)
+Vintagestory.GameContent/BlockEntityHenBox.cs-282-		{
+Vintagestory.GameContent/BlockEntityHenBox.cs-283-			int capacity = treeAttribute?.GetInt("qslots") ?? Capacity;
+Vintagestory.GameContent/BlockEntityHenBox.cs:284:			CreateInventory(capacity, worldForResolving.Api);
+Vintagestory.GameContent/BlockEntityHenBox.cs-285-		}
+Vintagestory.GameContent/BlockEntityHenBox.cs-286-		base.FromTreeAttributes(tree, worldForResolving);
+Vintagestory.GameContent/BlockEntityHenBox.cs-287-		timeToIncubate = tree.GetDouble("inc");
+Vintagestory.GameContent/BlockEntityHenBox.cs-288-		occupiedTimeLast = tree.GetDouble("occ");
+Vintagestory.GameContent/BlockEntityHenBox.cs-289-		for (int i = 0; i < 10; i++)
+Vintagestory.GameContent/BlockEntityHenBox.cs-290-		{
+Vintagestory.GameContent/BlockEntityHenBox.cs-291-			string text = tree.GetString("chick" + i);
+Vintagestory.GameContent/BlockEntityHenBox.cs-292-			if (text != null)
+Vintagestory.GameContent/BlockEntityHenBox.cs-293-			{
+Vintagestory.GameContent/BlockEntityHenBox.cs-294-				int value = tree.GetInt("gen" + i);
+Vintagestory.GameContent/BlockEntityHenBox.cs-295-				inventory[i].Itemstack = new ItemStack(worldForResolving.GetItem("egg-chicken-raw"));
+Vintagestory.GameContent/BlockEntityHenBox.cs-296-				TreeAttribute treeAttribute2 = new TreeAttribute();
+Vintagestory.GameContent/BlockEntityHenBox.cs-297-				treeAttribute2.SetString("code", text);
+Vintagestory.GameContent/BlockEntityHenBox.cs-298-				treeAttribute2.SetInt("generation", value);
+Vintagestory.GameContent/BlockEntityHenBox.cs-299-				inventory[i].Itemstack.Attributes["chick"] = treeAttribute2;
+Vintagestory.GameContent/BlockEntityHenBox.cs-300-				inventory.DidModifyItemSlot(inventory[i]);
+Vintagestory.GameContent/BlockEntityHenBox.cs-301-			}
+Vintagestory.GameContent/BlockEntityHenBox.cs-302-		}
+Vintagestory.GameContent/BlockEntityHenBox.cs-303-		IsOccupiedClientside = tree.GetBool("isOccupied");
+Vintagestory.GameContent/BlockEntityHenBox.cs-304-		RedrawAfterReceivingTreeAttributes(worldForResolving);
+Vintagestory.GameContent/BlockEntityHenBox.cs-305-	}
+Vintagestory.GameContent/BlockEntityHenBox.cs-306-
+Vintagestory.GameContent/BlockEntityHenBox.cs-307-	public virtual bool CanPlayerPlaceItem(ItemStack itemstack)
+Vintagestory.GameContent/BlockEntityHenBox.cs-308-	{
+Vintagestory.GameContent/BlockEntityHenBox.cs-309-		return false;

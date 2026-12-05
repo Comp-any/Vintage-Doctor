@@ -1,0 +1,194 @@
+Vintagestory.Client.NoObf/ClientPlayer.cs-138-	}
+Vintagestory.Client.NoObf/ClientPlayer.cs-139-
+Vintagestory.Client.NoObf/ClientPlayer.cs-140-	private void AddOrUpdateInventory(ClientMain game, Packet_InventoryContents packet)
+Vintagestory.Client.NoObf/ClientPlayer.cs-141-	{
+Vintagestory.Client.NoObf/ClientPlayer.cs-142-		string inventoryId = packet.InventoryId;
+Vintagestory.Client.NoObf/ClientPlayer.cs-143-		ScreenManager.Platform.Logger.VerboseDebug("Received inventory contents " + inventoryId);
+Vintagestory.Client.NoObf/ClientPlayer.cs-144-		if (packet.InventoryClass == null)
+Vintagestory.Client.NoObf/ClientPlayer.cs-145-		{
+Vintagestory.Client.NoObf/ClientPlayer.cs-146-			throw new Exception("Illegal inventory contents packet, classname is null! " + packet.InventoryId);
+Vintagestory.Client.NoObf/ClientPlayer.cs-147-		}
+Vintagestory.Client.NoObf/ClientPlayer.cs-148-		if (!inventoryMgr.Inventories.ContainsKey(inventoryId))
+Vintagestory.Client.NoObf/ClientPlayer.cs-149-		{
+Vintagestory.Client.NoObf/ClientPlayer.cs:150:			inventoryMgr.Inventories[inventoryId] = (InventoryBasePlayer)ClientMain.ClassRegistry.CreateInventory(packet.InventoryClass, packet.InventoryId, game.api);
+Vintagestory.Client.NoObf/ClientPlayer.cs-151-		}
+Vintagestory.Client.NoObf/ClientPlayer.cs-152-		(inventoryMgr.Inventories[inventoryId].InvNetworkUtil as InventoryNetworkUtil).UpdateFromPacket(game, packet);
+Vintagestory.Client.NoObf/ClientPlayer.cs-153-	}
+Vintagestory.Client.NoObf/ClientPlayer.cs-154-
+Vintagestory.Client.NoObf/ClientPlayer.cs-155-	public void UpdateFromPacket(ClientMain game, Packet_PlayerData packet)
+Vintagestory.Client.NoObf/ClientPlayer.cs-156-	{
+Vintagestory.Client.NoObf/ClientPlayer.cs-157-		if (packet.Entitlements != null)
+Vintagestory.Client.NoObf/ClientPlayer.cs-158-		{
+Vintagestory.Client.NoObf/ClientPlayer.cs-159-			Entitlements.Clear();
+Vintagestory.Client.NoObf/ClientPlayer.cs-160-			string[] array = packet.Entitlements.Split(',');
+Vintagestory.Client.NoObf/ClientPlayer.cs-161-			foreach (string text in array)
+Vintagestory.Client.NoObf/ClientPlayer.cs-162-			{
+Vintagestory.Client.NoObf/ClientPlayer.cs-163-				Entitlements.Add(new Entitlement
+Vintagestory.Client.NoObf/ClientPlayer.cs-164-				{
+Vintagestory.Client.NoObf/ClientPlayer.cs-165-					Code = text,
+Vintagestory.Client.NoObf/ClientPlayer.cs-166-					Name = Lang.Get("entitlement-" + text)
+Vintagestory.Client.NoObf/ClientPlayer.cs-167-				});
+Vintagestory.Client.NoObf/ClientPlayer.cs-168-			}
+Vintagestory.Client.NoObf/ClientPlayer.cs-169-		}
+Vintagestory.Client.NoObf/ClientPlayer.cs-170-		InventoryManager.ActiveHotbarSlotNumber = packet.HotbarSlotId;
+Vintagestory.Client.NoObf/ClientPlayer.cs-171-		worlddata.UpdateFromPacket(game, packet);
+Vintagestory.Client.NoObf/ClientPlayer.cs-172-		for (int j = 0; j < packet.InventoryContentsCount; j++)
+Vintagestory.Client.NoObf/ClientPlayer.cs-173-		{
+Vintagestory.Client.NoObf/ClientPlayer.cs-174-			AddOrUpdateInventory(game, packet.InventoryContents[j]);
+Vintagestory.Client.NoObf/ClientPlayer.cs-175-		}
+--
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-263-		if (playerFromClientId == null)
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-264-		{
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-265-			game.Logger.Error("Server sent me inventory contents for a player that i don't have? Ignoring. Clientid was " + packet.InventoryContents.ClientId);
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-266-			return;
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-267-		}
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-268-		if (!playerFromClientId.inventoryMgr.Inventories.ContainsKey(inventoryId))
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-269-		{
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-270-			if (!ClientMain.ClassRegistry.inventoryClassToTypeMapping.ContainsKey(packet.InventoryContents.InventoryClass))
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-271-			{
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-272-				game.Logger.Error("Server sent me inventory contents from with an inventory class name '{0}' - no idea how to instantiate that. Ignoring.", packet.InventoryContents.InventoryClass);
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-273-				return;
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-274-			}
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs:275:			playerFromClientId.inventoryMgr.Inventories[inventoryId] = ClientMain.ClassRegistry.CreateInventory(packet.InventoryContents.InventoryClass, packet.InventoryContents.InventoryId, game.api);
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-276-			playerFromClientId.inventoryMgr.Inventories[inventoryId].AfterBlocksLoaded(game);
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-277-		}
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-278-		(playerFromClientId.inventoryMgr.Inventories[inventoryId].InvNetworkUtil as InventoryNetworkUtil).UpdateFromPacket(game, packet.InventoryContents);
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-279-	}
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-280-
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-281-	private void HandleInventoryUpdate(Packet_Server packet)
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-282-	{
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-283-		string inventoryId = packet.InventoryUpdate.InventoryId;
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-284-		ClientPlayer playerFromClientId = game.GetPlayerFromClientId(packet.InventoryUpdate.ClientId);
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-285-		if (playerFromClientId == null || !playerFromClientId.inventoryMgr.Inventories.TryGetValue(inventoryId, out var value))
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-286-		{
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-287-			return;
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-288-		}
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-289-		if (value.InventoryID != inventoryId)
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-290-		{
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-291-			playerFromClientId.inventoryMgr.Inventories.TryGetValue(inventoryId, out value);
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-292-			if (value.InventoryID != inventoryId)
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-293-			{
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-294-				throw new Exception("Inventory manager inventories mismatched: key " + inventoryId + " had value " + value.InventoryID);
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-295-			}
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-296-		}
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-297-		(value.InvNetworkUtil as InventoryNetworkUtil).UpdateFromPacket(game, packet.InventoryUpdate);
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-298-	}
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-299-
+Vintagestory.Client.NoObf/GeneralPacketHandler.cs-300-	private void HandleNotifyItemSlot(Packet_Server packet)
+--
+Vintagestory.Common/ClassRegistry.cs-89-		if (mountableEntries.TryGetValue(key, out var value))
+Vintagestory.Common/ClassRegistry.cs-90-		{
+Vintagestory.Common/ClassRegistry.cs-91-			return value(world, tree);
+Vintagestory.Common/ClassRegistry.cs-92-		}
+Vintagestory.Common/ClassRegistry.cs-93-		return null;
+Vintagestory.Common/ClassRegistry.cs-94-	}
+Vintagestory.Common/ClassRegistry.cs-95-
+Vintagestory.Common/ClassRegistry.cs-96-	public void RegisterInventoryClass(string inventoryClass, Type inventory)
+Vintagestory.Common/ClassRegistry.cs-97-	{
+Vintagestory.Common/ClassRegistry.cs-98-		inventoryClassToTypeMapping[inventoryClass] = inventory;
+Vintagestory.Common/ClassRegistry.cs-99-	}
+Vintagestory.Common/ClassRegistry.cs-100-
+Vintagestory.Common/ClassRegistry.cs:101:	public InventoryBase CreateInventory(string inventoryClass, string inventoryId, ICoreAPI api)
+Vintagestory.Common/ClassRegistry.cs-102-	{
+Vintagestory.Common/ClassRegistry.cs-103-		if (!inventoryClassToTypeMapping.TryGetValue(inventoryClass, out var value))
+Vintagestory.Common/ClassRegistry.cs-104-		{
+Vintagestory.Common/ClassRegistry.cs-105-			throw new Exception("Don't know how to instantiate inventory of class '" + inventoryClass + "' did you forget to register a mapping?");
+Vintagestory.Common/ClassRegistry.cs-106-		}
+Vintagestory.Common/ClassRegistry.cs-107-		try
+Vintagestory.Common/ClassRegistry.cs-108-		{
+Vintagestory.Common/ClassRegistry.cs-109-			return (InventoryBase)Activator.CreateInstance(value, inventoryId, api);
+Vintagestory.Common/ClassRegistry.cs-110-		}
+Vintagestory.Common/ClassRegistry.cs-111-		catch (Exception ex)
+Vintagestory.Common/ClassRegistry.cs-112-		{
+Vintagestory.Common/ClassRegistry.cs-113-			throw new Exception($"Error while instantiating inventory of class '{inventoryClass}' and id '{inventoryId}':\n {ex}", ex);
+Vintagestory.Common/ClassRegistry.cs-114-		}
+Vintagestory.Common/ClassRegistry.cs-115-	}
+Vintagestory.Common/ClassRegistry.cs-116-
+Vintagestory.Common/ClassRegistry.cs-117-	private void RegisterDefaultInventories()
+Vintagestory.Common/ClassRegistry.cs-118-	{
+Vintagestory.Common/ClassRegistry.cs-119-		RegisterInventoryClass("creative", typeof(InventoryPlayerCreative));
+Vintagestory.Common/ClassRegistry.cs-120-		RegisterInventoryClass("backpack", typeof(InventoryPlayerBackpacks));
+Vintagestory.Common/ClassRegistry.cs-121-		RegisterInventoryClass("ground", typeof(InventoryPlayerGround));
+Vintagestory.Common/ClassRegistry.cs-122-		RegisterInventoryClass("hotbar", typeof(InventoryPlayerHotbar));
+Vintagestory.Common/ClassRegistry.cs-123-		RegisterInventoryClass("mouse", typeof(InventoryPlayerMouseCursor));
+Vintagestory.Common/ClassRegistry.cs-124-		RegisterInventoryClass("craftinggrid", typeof(InventoryCraftingGrid));
+Vintagestory.Common/ClassRegistry.cs-125-		RegisterInventoryClass("character", typeof(InventoryCharacter));
+Vintagestory.Common/ClassRegistry.cs-126-	}
+--
+Vintagestory.Server/ServerWorldPlayerData.cs-261-	public void Init(ServerMain server)
+Vintagestory.Server/ServerWorldPlayerData.cs-262-	{
+Vintagestory.Server/ServerWorldPlayerData.cs-263-		if (inventoriesSerialized == null)
+Vintagestory.Server/ServerWorldPlayerData.cs-264-		{
+Vintagestory.Server/ServerWorldPlayerData.cs-265-			inventoriesSerialized = new Dictionary<string, byte[]>();
+Vintagestory.Server/ServerWorldPlayerData.cs-266-		}
+Vintagestory.Server/ServerWorldPlayerData.cs-267-		bool flag = server.ClearPlayerInvs.Remove(PlayerUID);
+Vintagestory.Server/ServerWorldPlayerData.cs-268-		foreach (KeyValuePair<string, byte[]> item in inventoriesSerialized)
+Vintagestory.Server/ServerWorldPlayerData.cs-269-		{
+Vintagestory.Server/ServerWorldPlayerData.cs-270-			string[] array = item.Key.Split('-');
+Vintagestory.Server/ServerWorldPlayerData.cs-271-			try
+Vintagestory.Server/ServerWorldPlayerData.cs-272-			{
+Vintagestory.Server/ServerWorldPlayerData.cs:273:				InventoryBase inventoryBase = ServerMain.ClassRegistry.CreateInventory(array[0], item.Key, server.api);
+Vintagestory.Server/ServerWorldPlayerData.cs-274-				BinaryReader stream = new BinaryReader(new MemoryStream(item.Value));
+Vintagestory.Server/ServerWorldPlayerData.cs-275-				TreeAttribute treeAttribute = new TreeAttribute();
+Vintagestory.Server/ServerWorldPlayerData.cs-276-				treeAttribute.FromBytes(stream);
+Vintagestory.Server/ServerWorldPlayerData.cs-277-				inventoryBase.FromTreeAttributes(treeAttribute);
+Vintagestory.Server/ServerWorldPlayerData.cs-278-				inventories.Add(item.Key, inventoryBase);
+Vintagestory.Server/ServerWorldPlayerData.cs-279-				if (flag)
+Vintagestory.Server/ServerWorldPlayerData.cs-280-				{
+Vintagestory.Server/ServerWorldPlayerData.cs-281-					inventoryBase.Clear();
+Vintagestory.Server/ServerWorldPlayerData.cs-282-				}
+Vintagestory.Server/ServerWorldPlayerData.cs-283-			}
+Vintagestory.Server/ServerWorldPlayerData.cs-284-			catch (Exception e)
+Vintagestory.Server/ServerWorldPlayerData.cs-285-			{
+Vintagestory.Server/ServerWorldPlayerData.cs-286-				ServerMain.Logger.Error("Could not load a players inventory. Will ignore.");
+Vintagestory.Server/ServerWorldPlayerData.cs-287-				ServerMain.Logger.Error(e);
+Vintagestory.Server/ServerWorldPlayerData.cs-288-			}
+Vintagestory.Server/ServerWorldPlayerData.cs-289-		}
+Vintagestory.Server/ServerWorldPlayerData.cs-290-		if (EntityPlayerSerialized != null && EntityPlayerSerialized.Length != 0)
+Vintagestory.Server/ServerWorldPlayerData.cs-291-		{
+Vintagestory.Server/ServerWorldPlayerData.cs-292-			using MemoryStream input = new MemoryStream(EntityPlayerSerialized);
+Vintagestory.Server/ServerWorldPlayerData.cs-293-			BinaryReader binaryReader = new BinaryReader(input);
+Vintagestory.Server/ServerWorldPlayerData.cs-294-			string className = binaryReader.ReadString();
+Vintagestory.Server/ServerWorldPlayerData.cs-295-			try
+Vintagestory.Server/ServerWorldPlayerData.cs-296-			{
+Vintagestory.Server/ServerWorldPlayerData.cs-297-				Entityplayer = (EntityPlayer)ServerMain.ClassRegistry.CreateEntity(className);
+Vintagestory.Server/ServerWorldPlayerData.cs-298-				Entityplayer.Code = GlobalConstants.EntityPlayerTypeCode;
+--
+Vintagestory.Server/ServerSystemInventory.cs-261-			}
+Vintagestory.Server/ServerSystemInventory.cs-262-			if (player.WorldData.CurrentGameMode == EnumGameMode.Creative || PlayerInventoryManager.defaultInventories[i] != "creative")
+Vintagestory.Server/ServerSystemInventory.cs-263-			{
+Vintagestory.Server/ServerSystemInventory.cs-264-				player.inventoryMgr.Inventories[key].Open(player);
+Vintagestory.Server/ServerSystemInventory.cs-265-			}
+Vintagestory.Server/ServerSystemInventory.cs-266-		}
+Vintagestory.Server/ServerSystemInventory.cs-267-		OnPlayerSwitchGameMode(player);
+Vintagestory.Server/ServerSystemInventory.cs-268-	}
+Vintagestory.Server/ServerSystemInventory.cs-269-
+Vintagestory.Server/ServerSystemInventory.cs-270-	private string CreateNewInventory(ServerPlayer player, string inventoryClassName)
+Vintagestory.Server/ServerSystemInventory.cs-271-	{
+Vintagestory.Server/ServerSystemInventory.cs-272-		string text = inventoryClassName + "-" + player.PlayerUID;
+Vintagestory.Server/ServerSystemInventory.cs:273:		InventoryBasePlayer inventoryBasePlayer = (InventoryBasePlayer)ServerMain.ClassRegistry.CreateInventory(inventoryClassName, text, server.api);
+Vintagestory.Server/ServerSystemInventory.cs-274-		player.SetInventory(inventoryBasePlayer);
+Vintagestory.Server/ServerSystemInventory.cs-275-		inventoryBasePlayer.AfterBlocksLoaded(server);
+Vintagestory.Server/ServerSystemInventory.cs-276-		return text;
+Vintagestory.Server/ServerSystemInventory.cs-277-	}
+Vintagestory.Server/ServerSystemInventory.cs-278-
+Vintagestory.Server/ServerSystemInventory.cs-279-	public override void OnPlayerSwitchGameMode(ServerPlayer player)
+Vintagestory.Server/ServerSystemInventory.cs-280-	{
+Vintagestory.Server/ServerSystemInventory.cs-281-		IInventory ownInventory = player.InventoryManager.GetOwnInventory("creative");
+Vintagestory.Server/ServerSystemInventory.cs-282-		IInventory ownInventory2 = player.InventoryManager.GetOwnInventory("craftinggrid");
+Vintagestory.Server/ServerSystemInventory.cs-283-		if (player.WorldData.CurrentGameMode == EnumGameMode.Creative)
+Vintagestory.Server/ServerSystemInventory.cs-284-		{
+Vintagestory.Server/ServerSystemInventory.cs-285-			ownInventory?.Open(player);
+Vintagestory.Server/ServerSystemInventory.cs-286-			ownInventory2?.Close(player);
+Vintagestory.Server/ServerSystemInventory.cs-287-		}
+Vintagestory.Server/ServerSystemInventory.cs-288-		if (player.WorldData.CurrentGameMode == EnumGameMode.Guest || player.WorldData.CurrentGameMode == EnumGameMode.Survival)
+Vintagestory.Server/ServerSystemInventory.cs-289-		{
+Vintagestory.Server/ServerSystemInventory.cs-290-			ownInventory?.Close(player);
+Vintagestory.Server/ServerSystemInventory.cs-291-			ownInventory2?.Open(player);
+Vintagestory.Server/ServerSystemInventory.cs-292-		}
+Vintagestory.Server/ServerSystemInventory.cs-293-	}
+Vintagestory.Server/ServerSystemInventory.cs-294-
+Vintagestory.Server/ServerSystemInventory.cs-295-	private void HandleHandInteraction(Packet_Client packet, ConnectedClient client)
+Vintagestory.Server/ServerSystemInventory.cs-296-	{
+Vintagestory.Server/ServerSystemInventory.cs-297-		ServerPlayer player = client.Player;
+Vintagestory.Server/ServerSystemInventory.cs-298-		Packet_ClientHandInteraction handInteraction = packet.HandInteraction;

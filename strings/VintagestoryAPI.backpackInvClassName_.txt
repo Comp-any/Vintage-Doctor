@@ -1,0 +1,38 @@
+Vintagestory.API.Config/GlobalConstants.cs-178-
+Vintagestory.API.Config/GlobalConstants.cs-179-	/// <summary>
+Vintagestory.API.Config/GlobalConstants.cs-180-	/// These reserved characters or sequences should not be used in texture filenames or asset locations, they can mess up the BakedTexture system
+Vintagestory.API.Config/GlobalConstants.cs-181-	/// </summary>
+Vintagestory.API.Config/GlobalConstants.cs-182-	public static string[] ReservedCharacterSequences = new string[6] { "å", "~", "++", "@90", "@180", "@270" };
+Vintagestory.API.Config/GlobalConstants.cs-183-
+Vintagestory.API.Config/GlobalConstants.cs-184-	public const string WorldSaveExtension = ".vcdbs";
+Vintagestory.API.Config/GlobalConstants.cs-185-
+Vintagestory.API.Config/GlobalConstants.cs-186-	public const string hotBarInvClassName = "hotbar";
+Vintagestory.API.Config/GlobalConstants.cs-187-
+Vintagestory.API.Config/GlobalConstants.cs-188-	public const string creativeInvClassName = "creative";
+Vintagestory.API.Config/GlobalConstants.cs-189-
+Vintagestory.API.Config/GlobalConstants.cs:190:	public const string backpackInvClassName = "backpack";
+Vintagestory.API.Config/GlobalConstants.cs-191-
+Vintagestory.API.Config/GlobalConstants.cs-192-	public const string groundInvClassName = "ground";
+Vintagestory.API.Config/GlobalConstants.cs-193-
+Vintagestory.API.Config/GlobalConstants.cs-194-	public const string mousecursorInvClassName = "mouse";
+Vintagestory.API.Config/GlobalConstants.cs-195-
+Vintagestory.API.Config/GlobalConstants.cs-196-	public const string characterInvClassName = "character";
+Vintagestory.API.Config/GlobalConstants.cs-197-
+Vintagestory.API.Config/GlobalConstants.cs-198-	public const string craftingInvClassName = "craftinggrid";
+Vintagestory.API.Config/GlobalConstants.cs-199-
+Vintagestory.API.Config/GlobalConstants.cs-200-	public static Dictionary<string, double[]> playerColorByEntitlement = new Dictionary<string, double[]>
+Vintagestory.API.Config/GlobalConstants.cs-201-	{
+Vintagestory.API.Config/GlobalConstants.cs-202-		{
+Vintagestory.API.Config/GlobalConstants.cs-203-			"vsteam",
+Vintagestory.API.Config/GlobalConstants.cs-204-			new double[4]
+Vintagestory.API.Config/GlobalConstants.cs-205-			{
+Vintagestory.API.Config/GlobalConstants.cs-206-				13.0 / 255.0,
+Vintagestory.API.Config/GlobalConstants.cs-207-				128.0 / 255.0,
+Vintagestory.API.Config/GlobalConstants.cs-208-				62.0 / 255.0,
+Vintagestory.API.Config/GlobalConstants.cs-209-				1.0
+Vintagestory.API.Config/GlobalConstants.cs-210-			}
+Vintagestory.API.Config/GlobalConstants.cs-211-		},
+Vintagestory.API.Config/GlobalConstants.cs-212-		{
+Vintagestory.API.Config/GlobalConstants.cs-213-			"glintteam",
+Vintagestory.API.Config/GlobalConstants.cs-214-			new double[4]
+Vintagestory.API.Config/GlobalConstants.cs-215-			{

@@ -1,0 +1,30 @@
+Vintagestory.GameContent/FirstStepsTutorial.cs-5-namespace Vintagestory.GameContent;
+Vintagestory.GameContent/FirstStepsTutorial.cs-6-
+Vintagestory.GameContent/FirstStepsTutorial.cs-7-public class FirstStepsTutorial : TutorialBase
+Vintagestory.GameContent/FirstStepsTutorial.cs-8-{
+Vintagestory.GameContent/FirstStepsTutorial.cs-9-	public FirstStepsTutorial(ICoreClientAPI capi)
+Vintagestory.GameContent/FirstStepsTutorial.cs-10-		: base(capi, "tutorial-firststeps")
+Vintagestory.GameContent/FirstStepsTutorial.cs-11-	{
+Vintagestory.GameContent/FirstStepsTutorial.cs-12-	}
+Vintagestory.GameContent/FirstStepsTutorial.cs-13-
+Vintagestory.GameContent/FirstStepsTutorial.cs-14-	protected override void initTutorialSteps()
+Vintagestory.GameContent/FirstStepsTutorial.cs-15-	{
+Vintagestory.GameContent/FirstStepsTutorial.cs-16-		steps.Clear();
+Vintagestory.GameContent/FirstStepsTutorial.cs:17:		addSteps(TutorialStepBase.Press(capi, "wasdkeys", "tutorial-firststeps-1", "walkforward", "walkbackward", "walkleft", "walkright", "jump", "sneak", "sprint"), TutorialStepBase.Press(capi, "clicklink", "tutorial-firststeps-2", "togglemousecontrol"), TutorialStepBase.Press(capi, "keymods", "tutorial-firststeps-3", "inventorydialog", "characterdialo
+Vintagestory.GameContent/FirstStepsTutorial.cs-18-		{
+Vintagestory.GameContent/FirstStepsTutorial.cs-19-			BlockFirepit obj = blocksel.Block as BlockFirepit;
+Vintagestory.GameContent/FirstStepsTutorial.cs-20-			return obj != null && obj.Stage == 5;
+Vintagestory.GameContent/FirstStepsTutorial.cs-21-		}), TutorialStepBase.Craft(capi, "createfirestarter", "tutorial-firststeps-17", (ItemStack stack) => stack.Collectible is ItemFirestarter, 1), TutorialStepBase.LookAt(capi, "ignitefirepit", "tutorial-firststeps-18", (BlockSelection blocksel) =>
+Vintagestory.GameContent/FirstStepsTutorial.cs-22-		{
+Vintagestory.GameContent/FirstStepsTutorial.cs-23-			if (!(blocksel.Block is BlockFirepit))
+Vintagestory.GameContent/FirstStepsTutorial.cs-24-			{
+Vintagestory.GameContent/FirstStepsTutorial.cs-25-				return false;
+Vintagestory.GameContent/FirstStepsTutorial.cs-26-			}
+Vintagestory.GameContent/FirstStepsTutorial.cs-27-			return capi.World.BlockAccessor.GetBlockEntity(blocksel.Position) is BlockEntityFirepit blockEntityFirepit && blockEntityFirepit.IsBurning;
+Vintagestory.GameContent/FirstStepsTutorial.cs-28-		}), TutorialStepBase.Craft(capi, "maketorch", "tutorial-firststeps-19", (ItemStack stack) => stack.Collectible.Code.Path.Contains("torch-basic-extinct"), 1), TutorialStepBase.Grab(capi, "ignitetorch", "tutorial-firststeps-20", (ItemStack stack) =>
+Vintagestory.GameContent/FirstStepsTutorial.cs-29-		{
+Vintagestory.GameContent/FirstStepsTutorial.cs-30-			BlockTorch obj = stack.Collectible as BlockTorch;
+Vintagestory.GameContent/FirstStepsTutorial.cs-31-			return obj != null && !obj.IsExtinct;
+Vintagestory.GameContent/FirstStepsTutorial.cs-32-		}, 1), TutorialStepBase.Place(capi, "finished", "tutorial-firststeps-21", (BlockPos pos, Block block, ItemStack stack) => block is BlockTorch blockTorch && !blockTorch.IsExtinct, 1));
+Vintagestory.GameContent/FirstStepsTutorial.cs-33-	}
+Vintagestory.GameContent/FirstStepsTutorial.cs-34-}
