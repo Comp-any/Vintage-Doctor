@@ -87,7 +87,9 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   (a server may have none: the page says so). The game decodes with csvorbis and tells nobody when a file isn't Vorbis
   (OggDecoder.OggToWav). One side does the check (`Checks.SoundsHere`): the player's game when it has the doctor, because a
   dedicated server has none of the game's own sound files (its asset list has soundconfig.json and the mods' sounds, nothing else);
-  the server for its console and for players without the doctor. Sick case: `doctor-sick-sounds.zip`
+  the server for its console and for players without the doctor. The game's own sounds count as here only when
+  there are sounds under the game's name that no mod brought (1.13.1): a mod's `assets/game/sounds/...` file made a
+  50-mod server call every game sound missing. Sick case: `doctor-sick-sounds.zip`
   (`tools/ci_sick_server.py`); the decompiled sound code was on the branch `ci-decompile-sounds`.
 - **Errors while the game runs** (1.13.0, `src/Core/LiveLog.cs`). The check-up only reads the log when it is opened, so an
   error a mod threw and caught during play went unsaid (Vintage Doors' StabilityTick, 2026-12-05). `LiveLog` follows the

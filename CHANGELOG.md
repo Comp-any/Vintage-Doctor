@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.13.1
+
+- **A server no longer says the game's own sounds are missing.** A server has none of the game's sound files, so the doctor leaves the names of the game's sounds alone there and says so. But a mod can bring a sound of its own under the game's name, and one such file was taken for the game's sounds being there: every sound of the game's that a mod's block, item or creature names was then looked for, not found, and told to that mod as "names N sound(s) that aren't there". On a server with 50 mods 25 of them got that warning, `game:sounds/block/planks` with 23,000 blocks behind it.
+  - Only sounds under the game's name that no mod brought count as the game's own now. Seen from a player's game nothing changes: the game's sounds are there, and a name that leads nowhere is still told.
+  - On the card of a sound several mods name, the things of the mod the card is under come first.
+
 ## 1.13.0
 
 - **Errors thrown while you play are said in chat.** Until now the doctor read the log when you opened it, and once after start-up. A mod whose code threw an error later wrote it to the log and nobody was told: Vintage Doors did exactly that in the seconds a player was joining, and its author found the line by hand. The doctor now follows the log while the game runs, and the first time each kind of error from the game's or a mod's code turns up it says so in chat: which mod, when, what and where ("Vintage Doors ran into an error at 02:01:41: NullReferenceException in VintageDoors.StabilityTie.Apply"), and how to see it.

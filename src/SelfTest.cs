@@ -1276,6 +1276,13 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                 bool gameHere = !sounds.Contains("aren't on this server");
                 t.Check("sick sounds: where the game's own sounds are here, a name the game has is said to need game: in front", !gameHere || sounds.Contains("it has to be written game:block/planks"),
                     (gameHere ? "the game's sounds are on this server" : "the game's sounds aren't on this server") + " / " + First(sounds, "has to be written"));
+                // 1.13.1: the sick mod brings one sound under the game's name, and its stick names one of the game's own. On a
+                // server without the game's sound files that name is left alone, as before the mod brought its file.
+                int underGamesName = sapi.Assets.GetLocations("sounds/", "game").Count(l => l.Path.EndsWith(".ogg", StringComparison.Ordinal));
+                bool broughtOne = sapi.Assets.Exists(new AssetLocation("game", "sounds/drum/extra.ogg"));
+                t.Check("sick sounds: a sound the mod brings under the game's name doesn't make the game's own sounds count as here, and a name of the game's own isn't called missing",
+                    broughtOne && !sounds.Contains("game:sounds/block/planks: named by") && (underGamesName > 1) == gameHere,
+                    underGamesName + " sound file(s) under the game's name on this server (the sick mod's is there: " + broughtOne + "); the page says the game's own sounds " + (gameHere ? "are here" : "aren't here"));
                 t.Check("sick sounds: files the game can't play: a .wav, Opus in an Ogg file, an MP3 under the name .ogg", sounds.Contains(d + " has 3 sound file(s) the game can't play")
                     && sounds.Contains(d + ":sounds/drum/thump.wav: the game only looks for sound files ending in .ogg") && sounds.Contains(d + ":sounds/drum/hum.ogg: Opus sound in an Ogg file")
                     && sounds.Contains(d + ":sounds/drum/song.ogg: MP3 sound under a name ending in .ogg") && !sounds.Contains("fine.ogg"), First(sounds, "can't play") + " / " + First(sounds, "hum.ogg") + " / " + First(sounds, "song.ogg"));
@@ -2126,7 +2133,7 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             finally { try { Directory.Delete(temp, true); } catch { } }
 
             // ---- names and files, with the game's own sounds here (a player's game) and without (a server that has none)
-            SoundSource Source(bool gameHere)
+            SoundSource Source(bool gameHere, bool broughtGame = false)
             {
                 var s = new SoundSource { IsMod = d => d == "mymod" };
                 foreach (string f in new[] { "mymod:sounds/a/ok.ogg", "mymod:sounds/a/wide.ogg", "mymod:sounds/a/hum.ogg", "mymod:sounds/roll1.ogg", "mymod:sounds/roll2.ogg", "mymod:sounds/walk/metal1.ogg", "mymod:sounds/walk/metal2.ogg" }) s.Files.Add(f);
@@ -2157,9 +2164,17 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
                     F("sounds/a/ok.ogg", SoundHeader.Vorbis), F("sounds/a/wide.ogg", SoundHeader.Vorbis, 2), F("sounds/a/thump.wav", SoundHeader.Wav), F("sounds/a/hum.ogg", SoundHeader.Opus), F("sounds/a/song.ogg", SoundHeader.Mp3),
                     F("sounds/a/big.ogg", SoundHeader.Vorbis, 1, 3 * 1024 * 1024), F("music/track.ogg", SoundHeader.Opus, 2, 5 * 1024 * 1024), F("sounds/roll1.ogg", SoundHeader.Vorbis), F("sounds/a/notlooked.ogg", null),
                 }));
+                // A mod that brings a sound under the game's name (assets/game/sounds/...), and a block of its that names one of the game's own.
+                if (broughtGame)
+                {
+                    s.Files.Add("game:sounds/block/new.ogg");
+                    s.ModFiles.Add(("mymod", new List<SoundFile> { new SoundFile { Domain = "game", Path = "sounds/block/new.ogg", Kind = SoundHeader.Vorbis, Channels = 1, Bytes = 20000 } }));
+                    U("block", "mymod", "game:sounds/block/planks", 2, "mymod:shelf (place)", "mymod:shelf (break)");
+                }
                 return s;
             }
             SoundScan scan = SoundScan.Read(Source(true)), bare = SoundScan.Read(Source(false));
+            SoundScan broughtBare = SoundScan.Read(Source(false, true)), broughtHere = SoundScan.Read(Source(true, true));
             string Gone(SoundScan s) => string.Join(" | ", s.Missings.Select(m => m.Mod + " " + m.Sound + " " + m.Why + (m.HintKind != null ? "/" + m.HintKind : "") + (m.Hint != null ? "=" + m.Hint : "") + " x" + m.Uses));
             SoundScan.Missing Lost(SoundScan s, string sound) => s.Missings.FirstOrDefault(m => m.Sound == sound) ?? new SoundScan.Missing();
             t.Check("sounds: names that lead to no file, each told to the mod whose thing names it; a set of sounds and a name ending in * count as found when a file is there",
@@ -2177,6 +2192,11 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
                 string.Join(", ", scan.Unplayables.Select(u => u.Path + "=" + u.Kind)) + " / stereo: " + string.Join(", ", scan.Stereos.Select(s => s.Path + " x" + s.Uses)) + " / long: " + string.Join(", ", scan.Longs.Select(l => l.Path)));
             t.Check("sounds: on a side without the game's own sounds, names of the game's sounds are left alone and a mod's numbered files are taken for a set", !bare.GameSoundsHere && !bare.ConfigRead && bare.Missings.Count == 6
                 && !bare.Missings.Any(m => m.Sound.StartsWith("game:") || m.Sound.Contains("metal")) && Lost(bare, "mymod:sounds/block/planks").Why == "nofile" && Lost(bare, "mymod:sounds/block/planks").HintKind == null, Gone(bare));
+
+            t.Check("sounds: a sound a mod brings under the game's name doesn't make the game's own sounds count as here: on a server the game's names are still left alone, with them here they are found",
+                !broughtBare.GameSoundsHere && broughtBare.GameFiles == 0 && broughtBare.Missings.Count == bare.Missings.Count && !broughtBare.Missings.Any(m => m.Sound.StartsWith("game:"))
+                && broughtHere.GameSoundsHere && broughtHere.GameFiles == scan.GameFiles && broughtHere.Missings.Count == scan.Missings.Count,
+                "on a server: the game's sound files " + broughtBare.GameFiles + ", " + broughtBare.Missings.Count + " missing (" + Gone(broughtBare) + ") / with the game's sounds: " + broughtHere.GameFiles + " files, " + broughtHere.Missings.Count + " missing");
 
             string Page(bool full, string onlyMod, SoundScan s)
             {

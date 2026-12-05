@@ -57,13 +57,15 @@ opus = ogg_page(b"OpusHead" + bytes([1, 2, 0, 0]) + (48000).to_bytes(4, "little"
 wav = b"RIFF" + (36).to_bytes(4, "little") + b"WAVEfmt " + bytes(24)
 mp3 = b"ID3" + bytes([3, 0, 0, 0, 0, 0, 10]) + bytes(10) + bytes([0xFF, 0xFB, 0x90, 0])
 drum = {"code": "drum", "sounds": {"place": "block/planks", "break": "drum/nosuchhit", "hit": "drum/thump", "walk": "drum/roll*", "inside": "drum/wide", "ambient": "drum/hum"}}
-stick = {"code": "drumstick", "heldSounds": {"attack": "drum/nosuchswing"}}
+# The stick also names one of the game's own sounds, and the mod brings a sound under the game's name (1.13.1): a server
+# has none of the game's sound files, and that one file must not make the doctor look for the game's sounds there.
+stick = {"code": "drumstick", "heldSounds": {"attack": "drum/nosuchswing", "equip": "game:block/planks"}}
 write_zip("doctor-sick-sounds.zip", [("modinfo.json", info("doctorsicksound")),
     ("assets/doctorsicksound/blocktypes/drum.json", json.dumps(drum)), ("assets/doctorsicksound/itemtypes/drumstick.json", json.dumps(stick)),
     ("assets/doctorsicksound/lang/en.json", json.dumps({"block-drum": "Sick drum", "item-drumstick": "Sick drumstick"})),
     ("assets/doctorsicksound/sounds/drum/thump.wav", wav), ("assets/doctorsicksound/sounds/drum/wide.ogg", vorbis(2)),
     ("assets/doctorsicksound/sounds/drum/hum.ogg", opus), ("assets/doctorsicksound/sounds/drum/song.ogg", mp3),
-    ("assets/doctorsicksound/sounds/drum/fine.ogg", vorbis(1))])
+    ("assets/doctorsicksound/sounds/drum/fine.ogg", vorbis(1)), ("assets/game/sounds/drum/extra.ogg", vorbis(1))])
 if game:
     oggs = glob.glob(os.path.join(game, "assets", "*", "sounds", "**", "*.ogg"), recursive=True)
     print("the game's own sound files in this package: %d" % len(oggs))

@@ -367,7 +367,14 @@ namespace VintageDoctor
         public static SoundScan Read(SoundSource src)
         {
             var scan = new SoundScan();
-            foreach (string f in src.Files) { if (f.StartsWith("game:", StringComparison.Ordinal)) scan.GameFiles++; else scan.ModFilesHere++; }
+            // The game's own sounds are here when there are sounds under the game's name that no mod brought. A mod can
+            // bring a sound under that name too (assets/game/sounds/...), and on a server, which has none of the game's
+            // sound files, one such file used to count as "the game's sounds are here" (1.13.1): every sound of the
+            // game's that a mod's block named was then looked for, not found, and told to that mod. Seen on a server
+            // with 50 mods: 25 of them "named sounds that aren't there", game:sounds/block/planks with 23,000 blocks.
+            var brought = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var (_, files) in src.ModFiles) foreach (SoundFile f in files) brought.Add(f.Key);
+            foreach (string f in src.Files) { if (f.StartsWith("game:", StringComparison.Ordinal) && !brought.Contains(f)) scan.GameFiles++; else scan.ModFilesHere++; }
             scan.GameSoundsHere = scan.GameFiles > 0;
 
             // ---- the sets of sounds
@@ -459,7 +466,8 @@ namespace VintageDoctor
                 {
                     SoundUse first = uses.OrderByDescending(u => src.IsMod(u.ThingDomain)).ThenByDescending(u => u.Count).First();
                     var m = new Missing { Mod = src.ModOf(src.IsMod(first.ThingDomain) ? first.ThingDomain : domain), Sound = sound, Why = why, HintKind = hintKind, Hint = hint, Uses = uses.Sum(u => u.Count), Kind = first.Kind };
-                    foreach (SoundUse u in uses.OrderByDescending(u => u.Kind == first.Kind)) foreach (string t in u.Things) if (m.Things.Count < SoundSource.MostThings) m.Things.Add(t);
+                    // The mod's own things first: the card is under its name, so it begins with what that mod names.
+                    foreach (SoundUse u in uses.OrderByDescending(u => u == first).ThenByDescending(u => u.Kind == first.Kind)) foreach (string t in u.Things) if (m.Things.Count < SoundSource.MostThings) m.Things.Add(t);
                     scan.Missings.Add(m);
                     continue;
                 }
