@@ -1,0 +1,38 @@
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-18-	private EnumPosFlag screenPos;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-19-
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-20-	private string title;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-21-
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-22-	private ICustomDialogPositioning icdp;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-23-
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-24-	public override string ToggleKeyCombinationCode => null;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-25-
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-26-	protected double FloatyDialogPosition => 0.6;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-27-
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-28-	protected double FloatyDialogAlign => 0.8;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-29-
+Vintagestory.GameContent/GuiDialogCreatureContents.cs:30:	public override bool UnregisterOnClose => true;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-31-
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-32-	public override bool PrefersUngrabbedMouse => false;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-33-
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-34-	public GuiDialogCreatureContents(InventoryGeneric inv, Entity owningEntity, ICoreClientAPI capi, string code, string title = null, ICustomDialogPositioning icdp = null)
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-35-		: base(capi)
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-36-	{
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-37-		this.inv = inv;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-38-		this.title = title;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-39-		this.owningEntity = owningEntity;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-40-		this.icdp = icdp;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-41-		Compose(code);
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-42-	}
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-43-
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-44-	public void Compose(string code)
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-45-	{
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-46-		double unscaledSlotPadding = GuiElementItemSlotGridBase.unscaledSlotPadding;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-47-		int rows = (int)Math.Ceiling((float)inv.Count / 4f);
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-48-		ElementBounds elementBounds = ElementStdBounds.SlotGrid(EnumDialogArea.None, unscaledSlotPadding, 40.0 + unscaledSlotPadding, 4, rows).FixedGrow(2.0 * unscaledSlotPadding, 2.0 * unscaledSlotPadding);
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-49-		screenPos = GetFreePos("smallblockgui");
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-50-		float num = 10f;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-51-		ElementBounds elementBounds2 = elementBounds.ForkBoundingParent(num, num + 30f, num, num).WithFixedAlignmentOffset(IsRight(screenPos) ? (0.0 - GuiStyle.DialogToScreenPadding) : GuiStyle.DialogToScreenPadding, 0.0).WithAlignment(IsRight(screenPos) ? EnumDialogArea.RightMiddle : EnumDialogArea.LeftMiddle);
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-52-		if (!capi.Settings.Bool["immersiveMouseMode"])
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-53-		{
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-54-			elementBounds2.fixedOffsetY += (elementBounds2.fixedHeight + 10.0) * (double)YOffsetMul(screenPos);
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-55-			elementBounds2.fixedOffsetX += (elementBounds2.fixedWidth + 10.0) * (double)XOffsetMul(screenPos);

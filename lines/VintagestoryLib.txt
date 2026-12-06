@@ -1,0 +1,136 @@
+Vintagestory.Client.NoObf/ClientSystemIntroMenu.cs:81:				game.LoadedGuis.FirstOrDefault((GuiDialog dlg) => dlg is GuiDialogFirstlaunchInfo).TryOpen();
+Vintagestory.Client.NoObf/ClientSystemIntroMenu.cs-82-			}
+Vintagestory.Client.NoObf/ClientSystemIntroMenu.cs-83-			slideInTextBoxTexture.Dispose();
+--
+Vintagestory.Client.NoObf/GuiManager.cs:75:		if (dialog.UnregisterOnClose)
+Vintagestory.Client.NoObf/GuiManager.cs-76-		{
+Vintagestory.Client.NoObf/GuiManager.cs:77:			game.LoadedGuis.Remove(dialog);
+Vintagestory.Client.NoObf/GuiManager.cs-78-		}
+Vintagestory.Client.NoObf/GuiManager.cs-79-		bool flag = game.DialogsOpened > 0;
+--
+Vintagestory.Client.NoObf/GuiManager.cs:123:		if (!game.LoadedGuis.Contains(dialog))
+Vintagestory.Client.NoObf/GuiManager.cs-124-		{
+Vintagestory.Client.NoObf/GuiManager.cs-125-			game.Logger.Error("The dialog {0} requested focus, but was not added yet. Missing call to api.Gui.RegisterDialog()", dialog.DebugName);
+--
+Vintagestory.Client.NoObf/GuiManager.cs:133:			Move(game.LoadedGuis, dialog, game.LoadedGuis.FindIndex((GuiDialog d) => d.InputOrder == dialog.InputOrder && d.DrawOrder == dialog.DrawOrder));
+Vintagestory.Client.NoObf/GuiManager.cs-134-			Move(game.OpenedGuis, dialog, game.OpenedGuis.FindIndex((GuiDialog d) => d.DrawOrder == dialog.DrawOrder));
+Vintagestory.Client.NoObf/GuiManager.cs-135-			ignoreFocusEvents = true;
+Vintagestory.Client.NoObf/GuiManager.cs:136:			foreach (GuiDialog item in game.LoadedGuis.Where((GuiDialog d) => d != dialog).ToList())
+Vintagestory.Client.NoObf/GuiManager.cs-137-			{
+Vintagestory.Client.NoObf/GuiManager.cs-138-				item.UnFocus();
+--
+Vintagestory.Client.NoObf/GuiManager.cs:171:		foreach (GuiDialog item in game.LoadedGuis.ToList())
+Vintagestory.Client.NoObf/GuiManager.cs-172-		{
+Vintagestory.Client.NoObf/GuiManager.cs-173-			item.OnBlockTexturesLoaded();
+--
+Vintagestory.Client.NoObf/GuiManager.cs:179:		foreach (GuiDialog item in game.LoadedGuis.ToList())
+Vintagestory.Client.NoObf/GuiManager.cs-180-		{
+Vintagestory.Client.NoObf/GuiManager.cs-181-			item.OnLevelFinalize();
+--
+Vintagestory.Client.NoObf/GuiManager.cs:187:		foreach (GuiDialog item in game.LoadedGuis.ToList())
+Vintagestory.Client.NoObf/GuiManager.cs-188-		{
+Vintagestory.Client.NoObf/GuiManager.cs-189-			item.OnOwnPlayerDataReceived();
+--
+Vintagestory.Client.NoObf/GuiManager.cs:229:		foreach (GuiDialog item in game.LoadedGuis.ToList())
+Vintagestory.Client.NoObf/GuiManager.cs-230-		{
+Vintagestory.Client.NoObf/GuiManager.cs-231-			item.OnFinalizeFrame(dt);
+--
+Vintagestory.Client.NoObf/GuiManager.cs:272:		foreach (GuiDialog item in game.LoadedGuis.ToList())
+Vintagestory.Client.NoObf/GuiManager.cs-273-		{
+Vintagestory.Client.NoObf/GuiManager.cs-274-			if (item.ShouldReceiveKeyboardEvents())
+--
+Vintagestory.Client.NoObf/GuiManager.cs:287:		foreach (GuiDialog item in game.LoadedGuis.ToList())
+Vintagestory.Client.NoObf/GuiManager.cs-288-		{
+Vintagestory.Client.NoObf/GuiManager.cs-289-			if (item.ShouldReceiveKeyboardEvents())
+--
+Vintagestory.Client.NoObf/GuiManager.cs:302:		foreach (GuiDialog item in game.LoadedGuis.ToList())
+Vintagestory.Client.NoObf/GuiManager.cs-303-		{
+Vintagestory.Client.NoObf/GuiManager.cs-304-			if (!item.ShouldReceiveMouseEvents())
+--
+Vintagestory.Client.NoObf/GuiManager.cs:323:		foreach (GuiDialog item in game.LoadedGuis.ToList())
+Vintagestory.Client.NoObf/GuiManager.cs-324-		{
+Vintagestory.Client.NoObf/GuiManager.cs-325-			if (!item.ShouldReceiveMouseEvents())
+--
+Vintagestory.Client.NoObf/GuiManager.cs:344:		foreach (GuiDialog item in game.LoadedGuis.ToList())
+Vintagestory.Client.NoObf/GuiManager.cs-345-		{
+Vintagestory.Client.NoObf/GuiManager.cs-346-			if (item.ShouldReceiveMouseEvents())
+--
+Vintagestory.Client.NoObf/GuiManager.cs:378:		foreach (GuiDialog loadedGui in game.LoadedGuis)
+Vintagestory.Client.NoObf/GuiManager.cs-379-		{
+Vintagestory.Client.NoObf/GuiManager.cs-380-			if (loadedGui.ShouldReceiveMouseEvents() && loadedGui.OnMouseLeaveSlot(itemSlot))
+--
+Vintagestory.Client.NoObf/GuiManager.cs:401:		foreach (GuiDialog loadedGui in game.LoadedGuis)
+Vintagestory.Client.NoObf/GuiManager.cs-402-		{
+Vintagestory.Client.NoObf/GuiManager.cs-403-			if (!loadedGui.IsOpened())
+--
+Vintagestory.Client.NoObf/GuiManager.cs:421:		foreach (GuiDialog loadedGui2 in game.LoadedGuis)
+Vintagestory.Client.NoObf/GuiManager.cs-422-		{
+Vintagestory.Client.NoObf/GuiManager.cs-423-			if (loadedGui2.ShouldReceiveMouseEvents())
+--
+Vintagestory.Client.NoObf/GuiManager.cs:466:		foreach (GuiDialog loadedGui in game.LoadedGuis)
+Vintagestory.Client.NoObf/GuiManager.cs-467-		{
+Vintagestory.Client.NoObf/GuiManager.cs-468-			loadedGui?.Dispose();
+--
+Vintagestory.Client.NoObf/GuiDialogEscapeMenu.cs:479:		game.LoadedGuis.FirstOrDefault((GuiDialog dlg) => dlg is GuiDialogMacroEditor)?.TryOpen();
+Vintagestory.Client.NoObf/GuiDialogEscapeMenu.cs-480-	}
+Vintagestory.Client.NoObf/GuiDialogEscapeMenu.cs-481-}
+--
+Vintagestory.Client.NoObf/GuiDialogTransformEditor.cs:370:		(capi.Gui.LoadedGuis.FirstOrDefault((GuiDialog dlg) => dlg is HudHotbar) as HudHotbar).moveToHotbarSlot(-1);
+Vintagestory.Client.NoObf/GuiDialogTransformEditor.cs-371-		OnGuiOpened();
+Vintagestory.Client.NoObf/GuiDialogTransformEditor.cs-372-		updateJson(updateField: true);
+--
+Vintagestory.Client.NoObf/ClientMain.cs:365:	internal List<GuiDialog> LoadedGuis = new List<GuiDialog>();
+Vintagestory.Client.NoObf/ClientMain.cs-366-
+Vintagestory.Client.NoObf/ClientMain.cs-367-	internal List<GuiDialog> OpenedGuis = new List<GuiDialog>();
+--
+Vintagestory.Client.NoObf/ClientMain.cs:3490:			if (!LoadedGuis.Contains(dialog))
+Vintagestory.Client.NoObf/ClientMain.cs-3491-			{
+Vintagestory.Client.NoObf/ClientMain.cs:3492:				int num = LoadedGuis.FindIndex((GuiDialog d) => d.InputOrder >= dialog.InputOrder);
+Vintagestory.Client.NoObf/ClientMain.cs-3493-				if (num < 0)
+Vintagestory.Client.NoObf/ClientMain.cs-3494-				{
+Vintagestory.Client.NoObf/ClientMain.cs:3495:					num = LoadedGuis.Count;
+Vintagestory.Client.NoObf/ClientMain.cs-3496-				}
+Vintagestory.Client.NoObf/ClientMain.cs:3497:				int num2 = LoadedGuis.FindIndex(num, (GuiDialog d) => d.InputOrder < dialog.InputOrder);
+Vintagestory.Client.NoObf/ClientMain.cs-3498-				if (num2 < 0)
+Vintagestory.Client.NoObf/ClientMain.cs-3499-				{
+Vintagestory.Client.NoObf/ClientMain.cs:3500:					num2 = LoadedGuis.Count;
+Vintagestory.Client.NoObf/ClientMain.cs-3501-				}
+Vintagestory.Client.NoObf/ClientMain.cs:3502:				int num3 = LoadedGuis.FindIndex(num, num2 - num, (GuiDialog d) => d.DrawOrder < dialog.DrawOrder);
+Vintagestory.Client.NoObf/ClientMain.cs-3503-				if (num3 < 0)
+Vintagestory.Client.NoObf/ClientMain.cs-3504-				{
+--
+Vintagestory.Client.NoObf/ClientMain.cs:3507:				LoadedGuis.Insert(num3, dialog);
+Vintagestory.Client.NoObf/ClientMain.cs-3508-			}
+Vintagestory.Client.NoObf/ClientMain.cs-3509-		}
+--
+Vintagestory.Client.NoObf/ClientMain.cs:3514:		LoadedGuis.Remove(dialog);
+Vintagestory.Client.NoObf/ClientMain.cs-3515-		OpenedGuis.Remove(dialog);
+Vintagestory.Client.NoObf/ClientMain.cs-3516-	}
+--
+Vintagestory.Client.NoObf/ClientCoreAPI.cs:121:	public IEnumerable<object> LoadedGuis => game.LoadedGuis;
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-122-
+Vintagestory.Client.NoObf/ClientCoreAPI.cs-123-	public ISettings Settings => ClientSettings.Inst;
+--
+Vintagestory.Client.NoObf/GuiAPI.cs:31:	public List<GuiDialog> LoadedGuis => game.LoadedGuis;
+Vintagestory.Client.NoObf/GuiAPI.cs-32-
+Vintagestory.Client.NoObf/GuiAPI.cs-33-	List<GuiDialog> IGuiAPI.OpenedGuis => game.OpenedGuis;
+--
+Vintagestory.Client.NoObf/ClientEventManager.cs:603:		foreach (GuiDialog loadedGui in game.LoadedGuis)
+Vintagestory.Client.NoObf/ClientEventManager.cs-604-		{
+Vintagestory.Client.NoObf/ClientEventManager.cs-605-			if (loadedGui.OnMouseEnterSlot(slot))
+--
+Vintagestory.Client.NoObf/ClientEventManager.cs:618:		foreach (GuiDialog loadedGui in game.LoadedGuis)
+Vintagestory.Client.NoObf/ClientEventManager.cs-619-		{
+Vintagestory.Client.NoObf/ClientEventManager.cs-620-			if (loadedGui.OnMouseLeaveSlot(itemSlot))
+--
+Vintagestory.Client.NoObf/InputAPI.cs:113:		foreach (GuiDialog loadedGui in game.LoadedGuis)
+Vintagestory.Client.NoObf/InputAPI.cs-114-		{
+Vintagestory.Client.NoObf/InputAPI.cs-115-			if (loadedGui.OnMouseClickSlot(itemSlot))
+--
+Vintagestory.Client.Gui/MainMenuGuiAPI.cs:32:	public List<GuiDialog> LoadedGuis
+Vintagestory.Client.Gui/MainMenuGuiAPI.cs-33-	{
+Vintagestory.Client.Gui/MainMenuGuiAPI.cs-34-		get
+--
+Vintagestory.Client.Gui/MainMenuAPI.cs:236:	public IEnumerable<object> LoadedGuis
+Vintagestory.Client.Gui/MainMenuAPI.cs-237-	{
+Vintagestory.Client.Gui/MainMenuAPI.cs-238-		get

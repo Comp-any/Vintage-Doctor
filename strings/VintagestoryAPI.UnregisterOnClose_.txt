@@ -1,0 +1,77 @@
+Vintagestory.API.Client/GuiDialogGeneric.cs-7-/// Mainly used for block entity based guis
+Vintagestory.API.Client/GuiDialogGeneric.cs-8-/// </summary>
+Vintagestory.API.Client/GuiDialogGeneric.cs-9-public abstract class GuiDialogGeneric : GuiDialog
+Vintagestory.API.Client/GuiDialogGeneric.cs-10-{
+Vintagestory.API.Client/GuiDialogGeneric.cs-11-	/// <summary>
+Vintagestory.API.Client/GuiDialogGeneric.cs-12-	/// The title of the Dialog.
+Vintagestory.API.Client/GuiDialogGeneric.cs-13-	/// </summary>
+Vintagestory.API.Client/GuiDialogGeneric.cs-14-	public string DialogTitle;
+Vintagestory.API.Client/GuiDialogGeneric.cs-15-
+Vintagestory.API.Client/GuiDialogGeneric.cs-16-	/// <summary>
+Vintagestory.API.Client/GuiDialogGeneric.cs-17-	/// Should this Dialog de-register itself once closed?
+Vintagestory.API.Client/GuiDialogGeneric.cs-18-	/// </summary>
+Vintagestory.API.Client/GuiDialogGeneric.cs:19:	public override bool UnregisterOnClose => true;
+Vintagestory.API.Client/GuiDialogGeneric.cs-20-
+Vintagestory.API.Client/GuiDialogGeneric.cs-21-	/// <summary>
+Vintagestory.API.Client/GuiDialogGeneric.cs-22-	/// The tree attributes for this dialog.
+Vintagestory.API.Client/GuiDialogGeneric.cs-23-	/// </summary>
+Vintagestory.API.Client/GuiDialogGeneric.cs-24-	public virtual ITreeAttribute Attributes { get; protected set; }
+Vintagestory.API.Client/GuiDialogGeneric.cs-25-
+Vintagestory.API.Client/GuiDialogGeneric.cs-26-	public override string ToggleKeyCombinationCode => null;
+Vintagestory.API.Client/GuiDialogGeneric.cs-27-
+Vintagestory.API.Client/GuiDialogGeneric.cs-28-	/// <summary>
+Vintagestory.API.Client/GuiDialogGeneric.cs-29-	/// Constructor for a generic Dialog.
+Vintagestory.API.Client/GuiDialogGeneric.cs-30-	/// </summary>
+Vintagestory.API.Client/GuiDialogGeneric.cs-31-	/// <param name="DialogTitle">The title of the dialog.</param>
+Vintagestory.API.Client/GuiDialogGeneric.cs-32-	/// <param name="capi">The Client API</param>
+Vintagestory.API.Client/GuiDialogGeneric.cs-33-	public GuiDialogGeneric(string DialogTitle, ICoreClientAPI capi)
+Vintagestory.API.Client/GuiDialogGeneric.cs-34-		: base(capi)
+Vintagestory.API.Client/GuiDialogGeneric.cs-35-	{
+Vintagestory.API.Client/GuiDialogGeneric.cs-36-		this.DialogTitle = DialogTitle;
+Vintagestory.API.Client/GuiDialogGeneric.cs-37-	}
+Vintagestory.API.Client/GuiDialogGeneric.cs-38-
+Vintagestory.API.Client/GuiDialogGeneric.cs-39-	/// <summary>
+Vintagestory.API.Client/GuiDialogGeneric.cs-40-	/// Recomposes the dialog with it's set of elements.
+Vintagestory.API.Client/GuiDialogGeneric.cs-41-	/// </summary>
+Vintagestory.API.Client/GuiDialogGeneric.cs-42-	public virtual void Recompose()
+Vintagestory.API.Client/GuiDialogGeneric.cs-43-	{
+Vintagestory.API.Client/GuiDialogGeneric.cs-44-		foreach (GuiComposer value in Composers.Values)
+--
+Vintagestory.API.Client/GuiDialog.cs-212-	/// Determines the order on which dialog receives keyboard input first when the dialog is opened. 0 = handle inputs first, 9999 = handle inputs last.<br />
+Vintagestory.API.Client/GuiDialog.cs-213-	/// Reference list:<br />
+Vintagestory.API.Client/GuiDialog.cs-214-	/// 0: Escape menu<br />
+Vintagestory.API.Client/GuiDialog.cs-215-	/// 0.5 (default): tick profiler, selection box editor, macro editor, survival&amp;creative inventory, first launch info dialog, dead dialog, character dialog, etc.<br />
+Vintagestory.API.Client/GuiDialog.cs-216-	/// 1: hotbar<br />
+Vintagestory.API.Client/GuiDialog.cs-217-	/// 1.1: chat dialog
+Vintagestory.API.Client/GuiDialog.cs-218-	/// </summary>
+Vintagestory.API.Client/GuiDialog.cs-219-	public virtual double InputOrder => 0.5;
+Vintagestory.API.Client/GuiDialog.cs-220-
+Vintagestory.API.Client/GuiDialog.cs-221-	/// <summary>
+Vintagestory.API.Client/GuiDialog.cs-222-	/// Should this dialogue de-register itself once it's closed? (Defaults to no)
+Vintagestory.API.Client/GuiDialog.cs-223-	/// </summary>
+Vintagestory.API.Client/GuiDialog.cs:224:	public virtual bool UnregisterOnClose => false;
+Vintagestory.API.Client/GuiDialog.cs-225-
+Vintagestory.API.Client/GuiDialog.cs-226-	/// <summary>
+Vintagestory.API.Client/GuiDialog.cs-227-	/// Gets whether it is preferred for the mouse to be not grabbed while this dialog is opened.
+Vintagestory.API.Client/GuiDialog.cs-228-	/// If true (default), the Alt button needs to be held to manually grab the mouse.
+Vintagestory.API.Client/GuiDialog.cs-229-	/// </summary>
+Vintagestory.API.Client/GuiDialog.cs-230-	public virtual bool PrefersUngrabbedMouse => RequiresUngrabbedMouse();
+Vintagestory.API.Client/GuiDialog.cs-231-
+Vintagestory.API.Client/GuiDialog.cs-232-	/// <summary>
+Vintagestory.API.Client/GuiDialog.cs-233-	/// Gets whether ability to grab the mouse cursor is disabled while
+Vintagestory.API.Client/GuiDialog.cs-234-	/// this dialog is opened. For example, the escape menu. (Default: false)
+Vintagestory.API.Client/GuiDialog.cs-235-	/// </summary>
+Vintagestory.API.Client/GuiDialog.cs-236-	public virtual bool DisableMouseGrab => false;
+Vintagestory.API.Client/GuiDialog.cs-237-
+Vintagestory.API.Client/GuiDialog.cs-238-	/// <summary>
+Vintagestory.API.Client/GuiDialog.cs-239-	/// The key combination string that toggles this GUI object.
+Vintagestory.API.Client/GuiDialog.cs-240-	/// </summary>
+Vintagestory.API.Client/GuiDialog.cs-241-	public abstract string ToggleKeyCombinationCode { get; }
+Vintagestory.API.Client/GuiDialog.cs-242-
+Vintagestory.API.Client/GuiDialog.cs-243-	/// <summary>
+Vintagestory.API.Client/GuiDialog.cs-244-	/// The event fired when this dialogue is opened.
+Vintagestory.API.Client/GuiDialog.cs-245-	/// </summary>
+Vintagestory.API.Client/GuiDialog.cs-246-	public event Action OnOpened;
+Vintagestory.API.Client/GuiDialog.cs-247-
+Vintagestory.API.Client/GuiDialog.cs-248-	/// <summary>
+Vintagestory.API.Client/GuiDialog.cs-249-	/// The event fired when this dialogue is closed.

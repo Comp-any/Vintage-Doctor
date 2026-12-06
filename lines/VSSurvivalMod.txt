@@ -1,0 +1,23 @@
+Vintagestory.GameContent/GuiHandbookTutorialPage.cs:81:			capi.Gui.LoadedGuis.FirstOrDefault((GuiDialog dlg) => dlg is GuiDialogSurvivalHandbook)?.TryClose();
+Vintagestory.GameContent/GuiHandbookTutorialPage.cs-82-		}, "closehandbook");
+Vintagestory.GameContent/GuiHandbookTutorialPage.cs-83-		recomposeButton();
+--
+Vintagestory.GameContent/GuiHandbookTutorialPage.cs:105:				capi.Gui.LoadedGuis.FirstOrDefault((GuiDialog dlg) => dlg is GuiDialogSurvivalHandbook)?.TryClose();
+Vintagestory.GameContent/GuiHandbookTutorialPage.cs-106-			}, "closehandbook");
+Vintagestory.GameContent/GuiHandbookTutorialPage.cs-107-		}
+--
+Vintagestory.GameContent/CharacterSystem.cs:58:		charDlg = api.Gui.LoadedGuis.Find((GuiDialog dlg) => dlg is GuiDialogCharacterBase) as GuiDialogCharacterBase;
+Vintagestory.GameContent/CharacterSystem.cs-59-		charDlg.Tabs.Add(new GuiTab
+Vintagestory.GameContent/CharacterSystem.cs-60-		{
+--
+Vintagestory.GameContent/ItemTextureFlipper.cs:92:			GuiDialog? guiDialog = capi.Gui.LoadedGuis.FirstOrDefault((GuiDialog dlg) => dlg.ToggleKeyCombinationCode == "toolmodeselect");
+Vintagestory.GameContent/ItemTextureFlipper.cs-93-			if (guiDialog != null && guiDialog.IsOpened())
+Vintagestory.GameContent/ItemTextureFlipper.cs-94-			{
+--
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs:25:	public override bool UnregisterOnClose => true;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-26-
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-27-	public override string ToggleKeyCombinationCode => null;
+--
+Vintagestory.GameContent/GuiDialogCreateAuction.cs:26:	public override bool UnregisterOnClose => true;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-27-
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-28-	public override string ToggleKeyCombinationCode => null;

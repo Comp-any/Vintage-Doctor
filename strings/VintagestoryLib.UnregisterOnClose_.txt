@@ -1,0 +1,38 @@
+Vintagestory.Client.NoObf/GuiManager.cs-63-			bool flag2 = game.OpenedGuis[i].OnEscapePressed();
+Vintagestory.Client.NoObf/GuiManager.cs-64-			flag &= flag2;
+Vintagestory.Client.NoObf/GuiManager.cs-65-			if (flag2)
+Vintagestory.Client.NoObf/GuiManager.cs-66-			{
+Vintagestory.Client.NoObf/GuiManager.cs-67-				i--;
+Vintagestory.Client.NoObf/GuiManager.cs-68-			}
+Vintagestory.Client.NoObf/GuiManager.cs-69-		}
+Vintagestory.Client.NoObf/GuiManager.cs-70-	}
+Vintagestory.Client.NoObf/GuiManager.cs-71-
+Vintagestory.Client.NoObf/GuiManager.cs-72-	internal void OnGuiClosed(GuiDialog dialog)
+Vintagestory.Client.NoObf/GuiManager.cs-73-	{
+Vintagestory.Client.NoObf/GuiManager.cs-74-		game.OpenedGuis.Remove(dialog);
+Vintagestory.Client.NoObf/GuiManager.cs:75:		if (dialog.UnregisterOnClose)
+Vintagestory.Client.NoObf/GuiManager.cs-76-		{
+Vintagestory.Client.NoObf/GuiManager.cs-77-			game.LoadedGuis.Remove(dialog);
+Vintagestory.Client.NoObf/GuiManager.cs-78-		}
+Vintagestory.Client.NoObf/GuiManager.cs-79-		bool flag = game.DialogsOpened > 0;
+Vintagestory.Client.NoObf/GuiManager.cs-80-		if (game.player == null)
+Vintagestory.Client.NoObf/GuiManager.cs-81-		{
+Vintagestory.Client.NoObf/GuiManager.cs-82-			return;
+Vintagestory.Client.NoObf/GuiManager.cs-83-		}
+Vintagestory.Client.NoObf/GuiManager.cs-84-		ClientPlayerInventoryManager inventoryMgr = game.player.inventoryMgr;
+Vintagestory.Client.NoObf/GuiManager.cs-85-		if (inventoryMgr.currentHoveredSlot != null)
+Vintagestory.Client.NoObf/GuiManager.cs-86-		{
+Vintagestory.Client.NoObf/GuiManager.cs-87-			InventoryBase inventory = inventoryMgr.currentHoveredSlot.Inventory;
+Vintagestory.Client.NoObf/GuiManager.cs-88-			if ((inventory != null && !inventory.HasOpened(game.player)) || !flag)
+Vintagestory.Client.NoObf/GuiManager.cs-89-			{
+Vintagestory.Client.NoObf/GuiManager.cs-90-				inventoryMgr.currentHoveredSlot = null;
+Vintagestory.Client.NoObf/GuiManager.cs-91-			}
+Vintagestory.Client.NoObf/GuiManager.cs-92-		}
+Vintagestory.Client.NoObf/GuiManager.cs-93-		if (game.OpenedGuis.FirstOrDefault((GuiDialog dlg) => dlg.Focused) == null)
+Vintagestory.Client.NoObf/GuiManager.cs-94-		{
+Vintagestory.Client.NoObf/GuiManager.cs-95-			GuiDialog dialog2 = game.OpenedGuis.FirstOrDefault((GuiDialog dlg) => dlg.Focusable);
+Vintagestory.Client.NoObf/GuiManager.cs-96-			RequestFocus(dialog2);
+Vintagestory.Client.NoObf/GuiManager.cs-97-		}
+Vintagestory.Client.NoObf/GuiManager.cs-98-		if (!flag)
+Vintagestory.Client.NoObf/GuiManager.cs-99-		{
+Vintagestory.Client.NoObf/GuiManager.cs-100-			game.UpdateFreeMouse();

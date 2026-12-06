@@ -1,0 +1,77 @@
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-13-	private EntityAgent buyerEntity;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-14-
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-15-	private EntityAgent traderEntity;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-16-
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-17-	private Auction auction;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-18-
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-19-	private ElementBounds dialogBounds;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-20-
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-21-	public override double InputOrder => 0.1;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-22-
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-23-	public override double DrawOrder => 1.0;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-24-
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs:25:	public override bool UnregisterOnClose => true;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-26-
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-27-	public override string ToggleKeyCombinationCode => null;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-28-
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-29-	public GuiDialogConfirmPurchase(ICoreClientAPI capi, EntityAgent buyerEntity, EntityAgent auctioneerEntity, Auction auction)
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-30-		: base(capi)
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-31-	{
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-32-		this.buyerEntity = buyerEntity;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-33-		traderEntity = auctioneerEntity;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-34-		this.auction = auction;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-35-		auctionSys = capi.ModLoader.GetModSystem<ModSystemAuction>();
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-36-		Init();
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-37-	}
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-38-
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-39-	public void Init()
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-40-	{
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-41-		ElementBounds elementBounds = ElementBounds.Fixed(0.0, 30.0, 400.0, 80.0);
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-42-		ElementBounds elementBounds2 = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-43-		elementBounds2.BothSizing = ElementSizing.FitToChildren;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-44-		dialogBounds = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle).WithFixedAlignmentOffset(0.0 - GuiStyle.DialogToScreenPadding, 0.0);
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-45-		elementBounds2.verticalSizing = ElementSizing.FitToChildren;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-46-		elementBounds2.horizontalSizing = ElementSizing.Fixed;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-47-		elementBounds2.fixedWidth = 300.0;
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-48-		int num = auctionSys.DeliveryCostsByDistance(traderEntity.Pos.XYZ, auction.SrcAuctioneerEntityPos);
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-49-		RichTextComponentBase[] array = new RichTextComponentBase[2]
+Vintagestory.GameContent/GuiDialogConfirmPurchase.cs-50-		{
+--
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-14-	private EntityAgent owningEntity;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-15-
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-16-	private InventoryGeneric auctionSlotInv;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-17-
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-18-	protected string gearIcon = "<itemstack type='item' code='gear-rusty' rsize='1.5' offy='0'>";
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-19-
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-20-	private ElementBounds dialogBounds;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-21-
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-22-	public override double InputOrder => 0.1;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-23-
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-24-	public override double DrawOrder => 1.0;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-25-
+Vintagestory.GameContent/GuiDialogCreateAuction.cs:26:	public override bool UnregisterOnClose => true;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-27-
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-28-	public override string ToggleKeyCombinationCode => null;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-29-
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-30-	public GuiDialogCreateAuction(ICoreClientAPI capi, EntityAgent owningEntity, InventoryGeneric auctionSlotInv)
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-31-		: base(capi)
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-32-	{
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-33-		this.owningEntity = owningEntity;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-34-		this.auctionSlotInv = auctionSlotInv;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-35-		auctionSys = capi.ModLoader.GetModSystem<ModSystemAuction>();
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-36-		Init();
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-37-	}
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-38-
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-39-	public void Init()
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-40-	{
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-41-		ElementBounds elementBounds = ElementBounds.Fixed(0.0, 30.0, 50.0, 50.0);
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-42-		ElementBounds elementBounds2 = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-43-		elementBounds2.BothSizing = ElementSizing.FitToChildren;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-44-		dialogBounds = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle).WithFixedAlignmentOffset(0.0 - GuiStyle.DialogToScreenPadding, 0.0);
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-45-		elementBounds2.verticalSizing = ElementSizing.FitToChildren;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-46-		elementBounds2.horizontalSizing = ElementSizing.Fixed;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-47-		elementBounds2.fixedWidth = 300.0;
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-48-		ElementBounds elementBounds3 = ElementBounds.Fixed(EnumDialogArea.LeftFixed, 0.0, 0.0, 0.0, 0.0).WithFixedPadding(10.0, 1.0);
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-49-		ElementBounds elementBounds4 = ElementBounds.Fixed(EnumDialogArea.RightFixed, 0.0, 0.0, 0.0, 0.0).WithFixedPadding(10.0, 1.0);
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-50-		ElementBounds elementBounds5 = ElementBounds.Fixed(0.0, 0.0, 250.0, 25.0).FixedUnder(elementBounds, 20.0);
+Vintagestory.GameContent/GuiDialogCreateAuction.cs-51-		ElementBounds elementBounds6 = ElementBounds.Fixed(0.0, 0.0, 100.0, 30.0).FixedUnder(elementBounds5);

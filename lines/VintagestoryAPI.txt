@@ -1,0 +1,19 @@
+Vintagestory.API.Client/ICoreClientAPI.cs:153:	IEnumerable<object> LoadedGuis { get; }
+Vintagestory.API.Client/ICoreClientAPI.cs-154-
+Vintagestory.API.Client/ICoreClientAPI.cs-155-	/// <summary>
+--
+Vintagestory.API.Client/GuiDialogGeneric.cs:19:	public override bool UnregisterOnClose => true;
+Vintagestory.API.Client/GuiDialogGeneric.cs-20-
+Vintagestory.API.Client/GuiDialogGeneric.cs-21-	/// <summary>
+--
+Vintagestory.API.Client/IGuiAPI.cs:18:	List<GuiDialog> LoadedGuis { get; }
+Vintagestory.API.Client/IGuiAPI.cs-19-
+Vintagestory.API.Client/IGuiAPI.cs-20-	/// <summary>
+--
+Vintagestory.API.Client/GuiDialog.cs:224:	public virtual bool UnregisterOnClose => false;
+Vintagestory.API.Client/GuiDialog.cs-225-
+Vintagestory.API.Client/GuiDialog.cs-226-	/// <summary>
+--
+Vintagestory.API.Client/GuiDialog.cs:327:		if (!capi.Gui.LoadedGuis.Contains(this))
+Vintagestory.API.Client/GuiDialog.cs-328-		{
+Vintagestory.API.Client/GuiDialog.cs-329-			capi.Gui.RegisterDialog(this);

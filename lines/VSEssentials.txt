@@ -1,0 +1,7 @@
+Vintagestory.GameContent/CharacterExtraDialogs.cs:36:		dlg = api.Gui.LoadedGuis.Find((GuiDialog dlg) => dlg is GuiDialogCharacterBase) as GuiDialogCharacterBase;
+Vintagestory.GameContent/CharacterExtraDialogs.cs-37-		dlg.OnOpened += Dlg_OnOpened;
+Vintagestory.GameContent/CharacterExtraDialogs.cs-38-		dlg.OnClosed += Dlg_OnClosed;
+--
+Vintagestory.GameContent/GuiDialogCreatureContents.cs:30:	public override bool UnregisterOnClose => true;
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-31-
+Vintagestory.GameContent/GuiDialogCreatureContents.cs-32-	public override bool PrefersUngrabbedMouse => false;
