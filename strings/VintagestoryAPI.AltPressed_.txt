@@ -1,0 +1,92 @@
+Vintagestory.API.Client/HotKey.cs-50-	public bool TriggerOnUpAlso;
+Vintagestory.API.Client/HotKey.cs-51-
+Vintagestory.API.Client/HotKey.cs-52-	/// <summary>
+Vintagestory.API.Client/HotKey.cs-53-	/// Was this hotkey pressed?
+Vintagestory.API.Client/HotKey.cs-54-	/// </summary>
+Vintagestory.API.Client/HotKey.cs-55-	/// <param name="keyEventargs">Event arguments for the given key.</param>
+Vintagestory.API.Client/HotKey.cs-56-	/// <param name="world">The current world for the key.</param>
+Vintagestory.API.Client/HotKey.cs-57-	/// <param name="player">The player that pressed the buttons.</param>
+Vintagestory.API.Client/HotKey.cs-58-	/// <param name="allowCharacterControls">Do we allow character control functions.</param>
+Vintagestory.API.Client/HotKey.cs-59-	/// <returns>If the hotkey was pressed or not.</returns>
+Vintagestory.API.Client/HotKey.cs-60-	public virtual bool DidPress(KeyEvent keyEventargs, IWorldAccessor world, IPlayer player, bool allowCharacterControls)
+Vintagestory.API.Client/HotKey.cs-61-	{
+Vintagestory.API.Client/HotKey.cs:62:		if (keyEventargs.KeyCode == CurrentMapping.KeyCode && (MouseControlsIgnoreModifiers() || (keyEventargs.AltPressed == CurrentMapping.Alt && keyEventargs.CtrlPressed == CurrentMapping.Ctrl && keyEventargs.ShiftPressed == CurrentMapping.Shift)) && ((KeyCombinationType != HotkeyType.CharacterControls && KeyCombinationType != HotkeyType.MovementControls) | allowCh
+Vintagestory.API.Client/HotKey.cs-63-		{
+Vintagestory.API.Client/HotKey.cs-64-			if (keyEventargs.KeyCode2 != CurrentMapping.SecondKeyCode && CurrentMapping.SecondKeyCode.HasValue)
+Vintagestory.API.Client/HotKey.cs-65-			{
+Vintagestory.API.Client/HotKey.cs-66-				return CurrentMapping.SecondKeyCode == 0;
+Vintagestory.API.Client/HotKey.cs-67-			}
+Vintagestory.API.Client/HotKey.cs-68-			return true;
+Vintagestory.API.Client/HotKey.cs-69-		}
+Vintagestory.API.Client/HotKey.cs-70-		return false;
+Vintagestory.API.Client/HotKey.cs-71-	}
+Vintagestory.API.Client/HotKey.cs-72-
+Vintagestory.API.Client/HotKey.cs-73-	/// <summary>
+Vintagestory.API.Client/HotKey.cs-74-	/// If this hotkey is a mouse control (primary or secondary mouse click), and this hotkey does not specifically require modifiers, then let's ignore modifiers when matching, because Shift+click or Ctrl+click is common; Alt+click might be used if Alt is being held
+Vintagestory.API.Client/HotKey.cs-75-	/// </summary>
+Vintagestory.API.Client/HotKey.cs-76-	/// <returns></returns>
+Vintagestory.API.Client/HotKey.cs-77-	private bool MouseControlsIgnoreModifiers()
+Vintagestory.API.Client/HotKey.cs-78-	{
+Vintagestory.API.Client/HotKey.cs-79-		if (CurrentMapping.IsMouseButton(CurrentMapping.KeyCode))
+Vintagestory.API.Client/HotKey.cs-80-		{
+Vintagestory.API.Client/HotKey.cs-81-			return !CurrentMapping.Alt && !CurrentMapping.Ctrl && !CurrentMapping.Shift;
+Vintagestory.API.Client/HotKey.cs-82-		}
+Vintagestory.API.Client/HotKey.cs-83-		return false;
+Vintagestory.API.Client/HotKey.cs-84-	}
+Vintagestory.API.Client/HotKey.cs-85-
+Vintagestory.API.Client/HotKey.cs-86-	/// <summary>
+Vintagestory.API.Client/HotKey.cs-87-	/// Fallback version of the DidPress event.
+--
+Vintagestory.API.Client/KeyEvent.cs-31-	/// Is mac os command key being held down?
+Vintagestory.API.Client/KeyEvent.cs-32-	/// </summary>
+Vintagestory.API.Client/KeyEvent.cs-33-	public bool CommandPressed { get; set; }
+Vintagestory.API.Client/KeyEvent.cs-34-
+Vintagestory.API.Client/KeyEvent.cs-35-	/// <summary>
+Vintagestory.API.Client/KeyEvent.cs-36-	/// Is Shift being held down?
+Vintagestory.API.Client/KeyEvent.cs-37-	/// </summary>
+Vintagestory.API.Client/KeyEvent.cs-38-	public bool ShiftPressed { get; set; }
+Vintagestory.API.Client/KeyEvent.cs-39-
+Vintagestory.API.Client/KeyEvent.cs-40-	/// <summary>
+Vintagestory.API.Client/KeyEvent.cs-41-	/// Is Alt being held down?
+Vintagestory.API.Client/KeyEvent.cs-42-	/// </summary>
+Vintagestory.API.Client/KeyEvent.cs:43:	public bool AltPressed { get; set; }
+Vintagestory.API.Client/KeyEvent.cs-44-}
+--
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-579-	public override void OnKeyDown(ICoreClientAPI api, KeyEvent args)
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-580-	{
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-581-		if (HasFocus)
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-582-		{
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-583-			handlingOnKeyEvent = true;
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-584-			OnKeyDownInternal(api, args);
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-585-			handlingOnKeyEvent = false;
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-586-		}
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-587-	}
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-588-
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-589-	private void OnKeyDownInternal(ICoreClientAPI api, KeyEvent args)
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-590-	{
+Vintagestory.API.Client/GuiElementEditableTextBase.cs:591:		if (args.AltPressed)
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-592-		{
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-593-			args.Handled = true;
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-594-			return;
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-595-		}
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-596-		if ((args.CtrlPressed || args.CommandPressed) && OnControlAction(args))
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-597-		{
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-598-			api.Gui.PlaySound("tick");
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-599-			args.Handled = true;
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-600-			return;
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-601-		}
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-602-		bool handled = multilineMode || args.KeyCode != 52;
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-603-		bool flag = enabled;
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-604-		bool flag2;
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-605-		if (flag)
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-606-		{
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-607-			int keyCode = args.KeyCode;
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-608-			flag2 = ((keyCode == 53 || keyCode == 55) ? true : false);
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-609-			flag = flag2;
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-610-		}
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-611-		if (flag)
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-612-		{
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-613-			if (!args.CtrlPressed || !OnDeleteWord((args.KeyCode != 53) ? 1 : (-1)))
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-614-			{
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-615-				if (!selectedTextStart.HasValue)
+Vintagestory.API.Client/GuiElementEditableTextBase.cs-616-				{

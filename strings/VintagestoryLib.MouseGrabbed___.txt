@@ -1,0 +1,355 @@
+Vintagestory.Client.NoObf/ClientMain.cs-548-		}
+Vintagestory.Client.NoObf/ClientMain.cs-549-	}
+Vintagestory.Client.NoObf/ClientMain.cs-550-
+Vintagestory.Client.NoObf/ClientMain.cs-551-	public bool MouseGrabbed
+Vintagestory.Client.NoObf/ClientMain.cs-552-	{
+Vintagestory.Client.NoObf/ClientMain.cs-553-		get
+Vintagestory.Client.NoObf/ClientMain.cs-554-		{
+Vintagestory.Client.NoObf/ClientMain.cs-555-			return Platform.MouseGrabbed;
+Vintagestory.Client.NoObf/ClientMain.cs-556-		}
+Vintagestory.Client.NoObf/ClientMain.cs-557-		set
+Vintagestory.Client.NoObf/ClientMain.cs-558-		{
+Vintagestory.Client.NoObf/ClientMain.cs-559-			bool mouseGrabbed = Platform.MouseGrabbed;
+Vintagestory.Client.NoObf/ClientMain.cs:560:			Platform.MouseGrabbed = value;
+Vintagestory.Client.NoObf/ClientMain.cs-561-			if ((!mouseGrabbed & value) && DialogsOpened == 0)
+Vintagestory.Client.NoObf/ClientMain.cs-562-			{
+Vintagestory.Client.NoObf/ClientMain.cs-563-				player.inventoryMgr?.DropMouseSlotItems(fullStack: true);
+Vintagestory.Client.NoObf/ClientMain.cs-564-				OnMouseMove(new MouseEvent(Width / 2, Height / 2));
+Vintagestory.Client.NoObf/ClientMain.cs-565-			}
+Vintagestory.Client.NoObf/ClientMain.cs-566-		}
+Vintagestory.Client.NoObf/ClientMain.cs-567-	}
+Vintagestory.Client.NoObf/ClientMain.cs-568-
+Vintagestory.Client.NoObf/ClientMain.cs-569-	public int Width => Platform.WindowSize.Width;
+Vintagestory.Client.NoObf/ClientMain.cs-570-
+Vintagestory.Client.NoObf/ClientMain.cs-571-	public int Height => Platform.WindowSize.Height;
+Vintagestory.Client.NoObf/ClientMain.cs-572-
+Vintagestory.Client.NoObf/ClientMain.cs-573-	public IBlockAccessor BlockAccessor => WorldMap.RelaxedBlockAccess;
+Vintagestory.Client.NoObf/ClientMain.cs-574-
+Vintagestory.Client.NoObf/ClientMain.cs-575-	public IBulkBlockAccessor BulkBlockAccessor => WorldMap.BulkBlockAccess;
+Vintagestory.Client.NoObf/ClientMain.cs-576-
+Vintagestory.Client.NoObf/ClientMain.cs-577-	IClassRegistryAPI IWorldAccessor.ClassRegistry => api.instancerapi;
+Vintagestory.Client.NoObf/ClientMain.cs-578-
+Vintagestory.Client.NoObf/ClientMain.cs-579-	public Random Rand => rand.Value;
+Vintagestory.Client.NoObf/ClientMain.cs-580-
+Vintagestory.Client.NoObf/ClientMain.cs-581-	public long ElapsedMilliseconds => Platform.EllapsedMs;
+Vintagestory.Client.NoObf/ClientMain.cs-582-
+Vintagestory.Client.NoObf/ClientMain.cs-583-	public List<EntityProperties> EntityTypes => entityTypesCached ?? (entityTypesCached = EntityClassesByCode.Values.ToList());
+Vintagestory.Client.NoObf/ClientMain.cs-584-
+Vintagestory.Client.NoObf/ClientMain.cs-585-	public List<string> EntityTypeCodes => entityCodesCached ?? (entityCodesCached = makeEntityCodesCache());
+--
+Vintagestory.Client.NoObf/ClientMain.cs-840-			RuntimeSetting = new Packet_RuntimeSetting
+Vintagestory.Client.NoObf/ClientMain.cs-841-			{
+Vintagestory.Client.NoObf/ClientMain.cs-842-				ImmersiveFpMode = (ClientSettings.ImmersiveFpMode ? 1 : 0),
+Vintagestory.Client.NoObf/ClientMain.cs-843-				ItemCollectMode = ClientSettings.ItemCollectMode
+Vintagestory.Client.NoObf/ClientMain.cs-844-			}
+Vintagestory.Client.NoObf/ClientMain.cs-845-		});
+Vintagestory.Client.NoObf/ClientMain.cs-846-	}
+Vintagestory.Client.NoObf/ClientMain.cs-847-
+Vintagestory.Client.NoObf/ClientMain.cs-848-	private void freeMouseOnDefocus(float t1)
+Vintagestory.Client.NoObf/ClientMain.cs-849-	{
+Vintagestory.Client.NoObf/ClientMain.cs-850-		if (!Platform.IsFocused && Platform.MouseGrabbed)
+Vintagestory.Client.NoObf/ClientMain.cs-851-		{
+Vintagestory.Client.NoObf/ClientMain.cs:852:			MouseGrabbed = false;
+Vintagestory.Client.NoObf/ClientMain.cs-853-			ungrabbedFromDefocus = true;
+Vintagestory.Client.NoObf/ClientMain.cs-854-		}
+Vintagestory.Client.NoObf/ClientMain.cs-855-		if (!MouseGrabbed && ungrabbedFromDefocus && Platform.IsFocused)
+Vintagestory.Client.NoObf/ClientMain.cs-856-		{
+Vintagestory.Client.NoObf/ClientMain.cs:857:			MouseGrabbed = true;
+Vintagestory.Client.NoObf/ClientMain.cs-858-			ungrabbedFromDefocus = false;
+Vintagestory.Client.NoObf/ClientMain.cs-859-		}
+Vintagestory.Client.NoObf/ClientMain.cs-860-	}
+Vintagestory.Client.NoObf/ClientMain.cs-861-
+Vintagestory.Client.NoObf/ClientMain.cs-862-	private void OnFowChanged(int newValue)
+Vintagestory.Client.NoObf/ClientMain.cs-863-	{
+Vintagestory.Client.NoObf/ClientMain.cs-864-		MainCamera.Fov = (float)ClientSettings.FieldOfView * ((float)Math.PI / 180f);
+Vintagestory.Client.NoObf/ClientMain.cs-865-		MainCamera.ZNear = GameMath.Clamp(0.1f - (float)ClientSettings.FieldOfView / 90f / 25f, 0.025f, 0.1f);
+Vintagestory.Client.NoObf/ClientMain.cs-866-		Reset3DProjection();
+Vintagestory.Client.NoObf/ClientMain.cs-867-	}
+Vintagestory.Client.NoObf/ClientMain.cs-868-
+Vintagestory.Client.NoObf/ClientMain.cs-869-	public void Start()
+Vintagestory.Client.NoObf/ClientMain.cs-870-	{
+Vintagestory.Client.NoObf/ClientMain.cs-871-		Compression.Reset();
+Vintagestory.Client.NoObf/ClientMain.cs-872-		Platform.ResetGamePauseAndUptimeState();
+Vintagestory.Client.NoObf/ClientMain.cs-873-		disconnectAction = null;
+Vintagestory.Client.NoObf/ClientMain.cs-874-		disconnectMissingMods = null;
+Vintagestory.Client.NoObf/ClientMain.cs-875-		quadModel = Platform.UploadMesh(QuadMeshUtilExt.GetQuadModelData());
+Vintagestory.Client.NoObf/ClientMain.cs-876-		FrustumCulling frustumCulling = new FrustumCulling();
+Vintagestory.Client.NoObf/ClientMain.cs-877-		frustumCuller = frustumCulling;
+Vintagestory.Client.NoObf/ClientMain.cs-878-		frustumCuller.UpdateViewDistance(ClientSettings.ViewDistance);
+Vintagestory.Client.NoObf/ClientMain.cs-879-		ChunkTesselator terrainChunkTesselator = new ChunkTesselator(this);
+Vintagestory.Client.NoObf/ClientMain.cs-880-		TerrainChunkTesselator = terrainChunkTesselator;
+Vintagestory.Client.NoObf/ClientMain.cs-881-		Platform.AddOnCrash(OnCrashHandlerLeave.Create(this));
+Vintagestory.Client.NoObf/ClientMain.cs-882-		rand = new ThreadLocal<Random>(() => new Random(Environment.TickCount));
+--
+Vintagestory.Client.NoObf/ClientMain.cs-2119-				break;
+Vintagestory.Client.NoObf/ClientMain.cs-2120-			}
+Vintagestory.Client.NoObf/ClientMain.cs-2121-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2122-	}
+Vintagestory.Client.NoObf/ClientMain.cs-2123-
+Vintagestory.Client.NoObf/ClientMain.cs-2124-	public void UpdateFreeMouse()
+Vintagestory.Client.NoObf/ClientMain.cs-2125-	{
+Vintagestory.Client.NoObf/ClientMain.cs-2126-		int keyCode = ScreenManager.hotkeyManager.HotKeys["togglemousecontrol"].CurrentMapping.KeyCode;
+Vintagestory.Client.NoObf/ClientMain.cs-2127-		bool flag = KeyboardState[keyCode];
+Vintagestory.Client.NoObf/ClientMain.cs-2128-		bool flag2 = OpenedGuis.Where((GuiDialog gui) => gui.DialogType == EnumDialogType.Dialog).Any((GuiDialog dlg) => dlg.PrefersUngrabbedMouse);
+Vintagestory.Client.NoObf/ClientMain.cs-2129-		bool flag3 = OpenedGuis.Any((GuiDialog gui) => gui.DisableMouseGrab);
+Vintagestory.Client.NoObf/ClientMain.cs-2130-		bool mouseGrabbed = MouseGrabbed;
+Vintagestory.Client.NoObf/ClientMain.cs:2131:		MouseGrabbed = ScreenManager.Platform.IsFocused && !exitToDisconnectScreen && !exitToMainMenu && BlocksReceivedAndLoaded && !flag3 && ((DialogsOpened == 0 || (ClientSettings.ImmersiveMouseMode && !flag2)) ^ flag);
+Vintagestory.Client.NoObf/ClientMain.cs-2132-		mouseWorldInteractAnyway = !MouseGrabbed && !flag2;
+Vintagestory.Client.NoObf/ClientMain.cs-2133-		if (!mouseGrabbed && MouseGrabbed)
+Vintagestory.Client.NoObf/ClientMain.cs-2134-		{
+Vintagestory.Client.NoObf/ClientMain.cs-2135-			float num = GameMath.AngleRadDistance(EntityPlayer.Pos.Yaw, EntityPlayer.WalkYaw);
+Vintagestory.Client.NoObf/ClientMain.cs-2136-			EntityPlayer.Pos.Yaw += num;
+Vintagestory.Client.NoObf/ClientMain.cs-2137-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2138-	}
+Vintagestory.Client.NoObf/ClientMain.cs-2139-
+Vintagestory.Client.NoObf/ClientMain.cs-2140-	public void UpdateCameraYawPitch(float dt)
+Vintagestory.Client.NoObf/ClientMain.cs-2141-	{
+Vintagestory.Client.NoObf/ClientMain.cs-2142-		double num = GameMath.Clamp(dt / (1f / 75f), 0f, 3f);
+Vintagestory.Client.NoObf/ClientMain.cs-2143-		double num2 = GameMath.Clamp((double)((float)ClientSettings.MouseSmoothing / 100f) * num, 0.009999999776482582, 1.0);
+Vintagestory.Client.NoObf/ClientMain.cs-2144-		float num3 = 0.5f * (float)num;
+Vintagestory.Client.NoObf/ClientMain.cs-2145-		if (player.Entity.Swimming && player.CameraMode == EnumCameraMode.FirstPerson && swimmingMouseSmoothing > 0f)
+Vintagestory.Client.NoObf/ClientMain.cs-2146-		{
+Vintagestory.Client.NoObf/ClientMain.cs-2147-			num2 = GameMath.Clamp(1f - swimmingMouseSmoothing, 0f, 1f);
+Vintagestory.Client.NoObf/ClientMain.cs-2148-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2149-		double num4 = num2 * (MouseDeltaX - DelayedMouseDeltaX);
+Vintagestory.Client.NoObf/ClientMain.cs-2150-		double num5 = num2 * (MouseDeltaY - DelayedMouseDeltaY);
+Vintagestory.Client.NoObf/ClientMain.cs-2151-		DelayedMouseDeltaX += num4;
+Vintagestory.Client.NoObf/ClientMain.cs-2152-		DelayedMouseDeltaY += num5;
+Vintagestory.Client.NoObf/ClientMain.cs-2153-		EntityPlayer entityPlayer = EntityPlayer;
+Vintagestory.Client.NoObf/ClientMain.cs-2154-		if (entityPlayer != null && entityPlayer.MountedOn?.AngleMode == EnumMountAngleMode.FixateYaw && player.CameraMode != EnumCameraMode.FirstPerson)
+Vintagestory.Client.NoObf/ClientMain.cs-2155-		{
+Vintagestory.Client.NoObf/ClientMain.cs-2156-			float yaw = EntityPlayer.MountedOn.SeatPosition.Yaw;
+--
+Vintagestory.Client.NoObf/ClientMain.cs-2592-			}
+Vintagestory.Client.NoObf/ClientMain.cs-2593-			Thread.Sleep(100);
+Vintagestory.Client.NoObf/ClientMain.cs-2594-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2595-		_clientThreadsCts.Cancel();
+Vintagestory.Client.NoObf/ClientMain.cs-2596-		if (IsSingleplayer && ScreenManager.Platform.IsServerRunning)
+Vintagestory.Client.NoObf/ClientMain.cs-2597-		{
+Vintagestory.Client.NoObf/ClientMain.cs-2598-			Logger.Notification("Stopping single player server");
+Vintagestory.Client.NoObf/ClientMain.cs-2599-			Platform.ExitSinglePlayerServer(exitMode);
+Vintagestory.Client.NoObf/ClientMain.cs-2600-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2601-		RedirectTo = null;
+Vintagestory.Client.NoObf/ClientMain.cs-2602-		exitToMainMenu = !gotDisconnected;
+Vintagestory.Client.NoObf/ClientMain.cs-2603-		exitToDisconnectScreen = gotDisconnected;
+Vintagestory.Client.NoObf/ClientMain.cs:2604:		MouseGrabbed = false;
+Vintagestory.Client.NoObf/ClientMain.cs-2605-		api.eventapi.TriggerLeftWorld();
+Vintagestory.Client.NoObf/ClientMain.cs-2606-		Dispose();
+Vintagestory.Client.NoObf/ClientMain.cs-2607-	}
+Vintagestory.Client.NoObf/ClientMain.cs-2608-
+Vintagestory.Client.NoObf/ClientMain.cs-2609-	private void UpdateResize()
+Vintagestory.Client.NoObf/ClientMain.cs-2610-	{
+Vintagestory.Client.NoObf/ClientMain.cs-2611-		if (lastWidth != Platform.WindowSize.Width || lastHeight != Platform.WindowSize.Height)
+Vintagestory.Client.NoObf/ClientMain.cs-2612-		{
+Vintagestory.Client.NoObf/ClientMain.cs-2613-			lastWidth = Platform.WindowSize.Width;
+Vintagestory.Client.NoObf/ClientMain.cs-2614-			lastHeight = Platform.WindowSize.Height;
+Vintagestory.Client.NoObf/ClientMain.cs-2615-			OnResize();
+Vintagestory.Client.NoObf/ClientMain.cs-2616-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2617-	}
+Vintagestory.Client.NoObf/ClientMain.cs-2618-
+Vintagestory.Client.NoObf/ClientMain.cs-2619-	public void EnqueueMainThreadTask(Action action, string code)
+Vintagestory.Client.NoObf/ClientMain.cs-2620-	{
+Vintagestory.Client.NoObf/ClientMain.cs-2621-		lock (MainThreadTasksLock)
+Vintagestory.Client.NoObf/ClientMain.cs-2622-		{
+Vintagestory.Client.NoObf/ClientMain.cs-2623-			MainThreadTasks.Enqueue(new ClientTask
+Vintagestory.Client.NoObf/ClientMain.cs-2624-			{
+Vintagestory.Client.NoObf/ClientMain.cs-2625-				Action = action,
+Vintagestory.Client.NoObf/ClientMain.cs-2626-				Code = code
+Vintagestory.Client.NoObf/ClientMain.cs-2627-			});
+Vintagestory.Client.NoObf/ClientMain.cs-2628-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2629-	}
+--
+Vintagestory.Client.NoObf/InputAPI.cs-27-		}
+Vintagestory.Client.NoObf/InputAPI.cs-28-	}
+Vintagestory.Client.NoObf/InputAPI.cs-29-
+Vintagestory.Client.NoObf/InputAPI.cs-30-	public OrderedDictionary<string, HotKey> HotKeys => ScreenManager.hotkeyManager.HotKeys;
+Vintagestory.Client.NoObf/InputAPI.cs-31-
+Vintagestory.Client.NoObf/InputAPI.cs-32-	[Obsolete("This is the raw state of mouse button presses. It by-passes the hotkeys configuration system. In almost all situations InWorldMouseButton should be used instead")]
+Vintagestory.Client.NoObf/InputAPI.cs-33-	public MouseButtonState MouseButton => game.MouseStateRaw;
+Vintagestory.Client.NoObf/InputAPI.cs-34-
+Vintagestory.Client.NoObf/InputAPI.cs-35-	public MouseButtonState InWorldMouseButton => game.InWorldMouseState;
+Vintagestory.Client.NoObf/InputAPI.cs-36-
+Vintagestory.Client.NoObf/InputAPI.cs-37-	public bool[] KeyboardKeyStateRaw => game.KeyboardStateRaw;
+Vintagestory.Client.NoObf/InputAPI.cs-38-
+Vintagestory.Client.NoObf/InputAPI.cs:39:	public bool MouseGrabbed => game.MouseGrabbed;
+Vintagestory.Client.NoObf/InputAPI.cs-40-
+Vintagestory.Client.NoObf/InputAPI.cs-41-	public float MouseYaw
+Vintagestory.Client.NoObf/InputAPI.cs-42-	{
+Vintagestory.Client.NoObf/InputAPI.cs-43-		get
+Vintagestory.Client.NoObf/InputAPI.cs-44-		{
+Vintagestory.Client.NoObf/InputAPI.cs-45-			return game.mouseYaw;
+Vintagestory.Client.NoObf/InputAPI.cs-46-		}
+Vintagestory.Client.NoObf/InputAPI.cs-47-		set
+Vintagestory.Client.NoObf/InputAPI.cs-48-		{
+Vintagestory.Client.NoObf/InputAPI.cs-49-			game.mouseYaw = value;
+Vintagestory.Client.NoObf/InputAPI.cs-50-		}
+Vintagestory.Client.NoObf/InputAPI.cs-51-	}
+Vintagestory.Client.NoObf/InputAPI.cs-52-
+Vintagestory.Client.NoObf/InputAPI.cs-53-	public float MousePitch
+Vintagestory.Client.NoObf/InputAPI.cs-54-	{
+Vintagestory.Client.NoObf/InputAPI.cs-55-		get
+Vintagestory.Client.NoObf/InputAPI.cs-56-		{
+Vintagestory.Client.NoObf/InputAPI.cs-57-			return game.mousePitch;
+Vintagestory.Client.NoObf/InputAPI.cs-58-		}
+Vintagestory.Client.NoObf/InputAPI.cs-59-		set
+Vintagestory.Client.NoObf/InputAPI.cs-60-		{
+Vintagestory.Client.NoObf/InputAPI.cs-61-			game.mousePitch = value;
+Vintagestory.Client.NoObf/InputAPI.cs-62-		}
+Vintagestory.Client.NoObf/InputAPI.cs-63-	}
+Vintagestory.Client.NoObf/InputAPI.cs-64-
+--
+Vintagestory.Client/GuiScreenRunningGame.cs-56-				{
+Vintagestory.Client/GuiScreenRunningGame.cs-57-					Logtype = logType,
+Vintagestory.Client/GuiScreenRunningGame.cs-58-					Message = message,
+Vintagestory.Client/GuiScreenRunningGame.cs-59-					args = args,
+Vintagestory.Client/GuiScreenRunningGame.cs-60-					Side = side
+Vintagestory.Client/GuiScreenRunningGame.cs-61-				});
+Vintagestory.Client/GuiScreenRunningGame.cs-62-			}
+Vintagestory.Client/GuiScreenRunningGame.cs-63-		}
+Vintagestory.Client/GuiScreenRunningGame.cs-64-	}
+Vintagestory.Client/GuiScreenRunningGame.cs-65-
+Vintagestory.Client/GuiScreenRunningGame.cs-66-	private void handOverRenderingToRunningGame()
+Vintagestory.Client/GuiScreenRunningGame.cs-67-	{
+Vintagestory.Client/GuiScreenRunningGame.cs:68:		runningGame.MouseGrabbed = platform.IsFocused;
+Vintagestory.Client/GuiScreenRunningGame.cs-69-		ScreenManager.LoadScreen(this);
+Vintagestory.Client/GuiScreenRunningGame.cs-70-		ScreenManager.introMusicShouldStop = true;
+Vintagestory.Client/GuiScreenRunningGame.cs-71-		if (ScreenManager.IntroMusic != null && !ScreenManager.IntroMusic.HasStopped)
+Vintagestory.Client/GuiScreenRunningGame.cs-72-		{
+Vintagestory.Client/GuiScreenRunningGame.cs-73-			float volume = ScreenManager.IntroMusic.Params.Volume;
+Vintagestory.Client/GuiScreenRunningGame.cs-74-			TyronThreadPool.QueueTask(async () =>
+Vintagestory.Client/GuiScreenRunningGame.cs-75-			{
+Vintagestory.Client/GuiScreenRunningGame.cs-76-				while ((double)ScreenManager.IntroMusic.Params.Volume > 0.01)
+Vintagestory.Client/GuiScreenRunningGame.cs-77-				{
+Vintagestory.Client/GuiScreenRunningGame.cs-78-					await Task.Delay(40);
+Vintagestory.Client/GuiScreenRunningGame.cs-79-					ScreenManager.IntroMusic.SetVolume(volume *= 0.98f);
+Vintagestory.Client/GuiScreenRunningGame.cs-80-				}
+Vintagestory.Client/GuiScreenRunningGame.cs-81-				ScreenManager.IntroMusic.Stop();
+Vintagestory.Client/GuiScreenRunningGame.cs-82-			}, "handOverRenderingToRunningGame");
+Vintagestory.Client/GuiScreenRunningGame.cs-83-		}
+Vintagestory.Client/GuiScreenRunningGame.cs-84-		ScreenManager.EnqueueMainThreadTask(printWarningsAndEndCapture);
+Vintagestory.Client/GuiScreenRunningGame.cs-85-	}
+Vintagestory.Client/GuiScreenRunningGame.cs-86-
+Vintagestory.Client/GuiScreenRunningGame.cs-87-	public override bool OnEvent(string eventCode, object arg)
+Vintagestory.Client/GuiScreenRunningGame.cs-88-	{
+Vintagestory.Client/GuiScreenRunningGame.cs-89-		if (eventCode == "maploaded")
+Vintagestory.Client/GuiScreenRunningGame.cs-90-		{
+Vintagestory.Client/GuiScreenRunningGame.cs-91-			handOverRenderingToRunningGame();
+Vintagestory.Client/GuiScreenRunningGame.cs-92-			return true;
+Vintagestory.Client/GuiScreenRunningGame.cs-93-		}
+--
+Vintagestory.Client/GuiScreenRunningGame.cs-244-		captureWarnings = false;
+Vintagestory.Client/GuiScreenRunningGame.cs-245-		ExitOrRedirect(isDisconnect: false, reason);
+Vintagestory.Client/GuiScreenRunningGame.cs-246-		while (ScreenManager.Platform.IsServerRunning)
+Vintagestory.Client/GuiScreenRunningGame.cs-247-		{
+Vintagestory.Client/GuiScreenRunningGame.cs-248-			Thread.Sleep(5);
+Vintagestory.Client/GuiScreenRunningGame.cs-249-		}
+Vintagestory.Client/GuiScreenRunningGame.cs-250-		ScreenManager.StartGame(singleplayer, serverargs, connectData);
+Vintagestory.Client/GuiScreenRunningGame.cs-251-	}
+Vintagestory.Client/GuiScreenRunningGame.cs-252-
+Vintagestory.Client/GuiScreenRunningGame.cs-253-	public void ExitOrRedirect(bool isDisconnect = false, string reason = null, EnumExitMode exitMode = EnumExitMode.SoftExit)
+Vintagestory.Client/GuiScreenRunningGame.cs-254-	{
+Vintagestory.Client/GuiScreenRunningGame.cs-255-		captureWarnings = false;
+Vintagestory.Client/GuiScreenRunningGame.cs:256:		runningGame.MouseGrabbed = false;
+Vintagestory.Client/GuiScreenRunningGame.cs-257-		runningGame.DestroyGameSession(isDisconnect, exitMode);
+Vintagestory.Client/GuiScreenRunningGame.cs-258-		if (reason == null)
+Vintagestory.Client/GuiScreenRunningGame.cs-259-		{
+Vintagestory.Client/GuiScreenRunningGame.cs-260-			reason = runningGame.exitReason;
+Vintagestory.Client/GuiScreenRunningGame.cs-261-		}
+Vintagestory.Client/GuiScreenRunningGame.cs-262-		if (reason == null)
+Vintagestory.Client/GuiScreenRunningGame.cs-263-		{
+Vintagestory.Client/GuiScreenRunningGame.cs-264-			reason = "unknown";
+Vintagestory.Client/GuiScreenRunningGame.cs-265-		}
+Vintagestory.Client/GuiScreenRunningGame.cs-266-		if (isDisconnect)
+Vintagestory.Client/GuiScreenRunningGame.cs-267-		{
+Vintagestory.Client/GuiScreenRunningGame.cs-268-			string text = runningGame.disconnectReason ?? "unknown";
+Vintagestory.Client/GuiScreenRunningGame.cs-269-			ScreenManager.Platform.Logger.Notification("Exiting current game to disconnected screen, reason: {0}", text);
+Vintagestory.Client/GuiScreenRunningGame.cs-270-			ScreenManager.LoadScreen(new GuiScreenDisconnected(text, ScreenManager, ScreenManager.mainScreen));
+Vintagestory.Client/GuiScreenRunningGame.cs-271-		}
+Vintagestory.Client/GuiScreenRunningGame.cs-272-		else
+Vintagestory.Client/GuiScreenRunningGame.cs-273-		{
+Vintagestory.Client/GuiScreenRunningGame.cs-274-			ScreenManager.Platform.Logger.Notification("Exiting current game to main menu, reason: {0}", reason);
+Vintagestory.Client/GuiScreenRunningGame.cs-275-			if (runningGame.IsSingleplayer && ScreenManager.Platform.IsServerRunning)
+Vintagestory.Client/GuiScreenRunningGame.cs-276-			{
+Vintagestory.Client/GuiScreenRunningGame.cs-277-				ScreenManager.LoadAndCacheScreen(typeof(GuiScreenExitingServer));
+Vintagestory.Client/GuiScreenRunningGame.cs-278-			}
+Vintagestory.Client/GuiScreenRunningGame.cs-279-			else
+Vintagestory.Client/GuiScreenRunningGame.cs-280-			{
+Vintagestory.Client/GuiScreenRunningGame.cs-281-				ScreenManager.StartMainMenu();
+--
+Vintagestory.Client/ScreenManager.cs-924-		if (CurrentScreen != null && !CachedScreens.ContainsKey(CurrentScreen) && screen != CurrentScreen && screen != null && screen.ShouldDisposePreviousScreen)
+Vintagestory.Client/ScreenManager.cs-925-		{
+Vintagestory.Client/ScreenManager.cs-926-			CurrentScreen.Dispose();
+Vintagestory.Client/ScreenManager.cs-927-		}
+Vintagestory.Client/ScreenManager.cs-928-		CurrentScreen = screen;
+Vintagestory.Client/ScreenManager.cs-929-	}
+Vintagestory.Client/ScreenManager.cs-930-
+Vintagestory.Client/ScreenManager.cs-931-	internal void StartMainMenu()
+Vintagestory.Client/ScreenManager.cs-932-	{
+Vintagestory.Client/ScreenManager.cs-933-		initMainMenu();
+Vintagestory.Client/ScreenManager.cs-934-		CurrentScreen = mainScreen;
+Vintagestory.Client/ScreenManager.cs-935-		CurrentScreen.OnScreenLoaded();
+Vintagestory.Client/ScreenManager.cs:936:		Platform.MouseGrabbed = false;
+Vintagestory.Client/ScreenManager.cs-937-	}
+Vintagestory.Client/ScreenManager.cs-938-
+Vintagestory.Client/ScreenManager.cs-939-	private void initMainMenu()
+Vintagestory.Client/ScreenManager.cs-940-	{
+Vintagestory.Client/ScreenManager.cs-941-		GuiComposers.ClearCache();
+Vintagestory.Client/ScreenManager.cs-942-		foreach (KeyValuePair<GuiScreen, Type> cachedScreen in CachedScreens)
+Vintagestory.Client/ScreenManager.cs-943-		{
+Vintagestory.Client/ScreenManager.cs-944-			cachedScreen.Key.Dispose();
+Vintagestory.Client/ScreenManager.cs-945-		}
+Vintagestory.Client/ScreenManager.cs-946-		CachedScreens.Clear();
+Vintagestory.Client/ScreenManager.cs-947-		CurrentScreen?.Dispose();
+Vintagestory.Client/ScreenManager.cs-948-		mainScreen?.Dispose();
+Vintagestory.Client/ScreenManager.cs-949-		guiMainmenuLeft?.Dispose();
+Vintagestory.Client/ScreenManager.cs-950-		guiMainmenuLeft = new GuiCompositeMainMenuLeft(this);
+Vintagestory.Client/ScreenManager.cs-951-		mainScreen.Compose();
+Vintagestory.Client/ScreenManager.cs-952-		mainScreen.Refresh();
+Vintagestory.Client/ScreenManager.cs-953-	}
+Vintagestory.Client/ScreenManager.cs-954-
+Vintagestory.Client/ScreenManager.cs-955-	public void StartGame(bool singleplayer, StartServerArgs serverargs, ServerConnectData connectData)
+Vintagestory.Client/ScreenManager.cs-956-	{
+Vintagestory.Client/ScreenManager.cs-957-		GuiScreenRunningGame guiScreenRunningGame = new GuiScreenRunningGame(this, mainScreen);
+Vintagestory.Client/ScreenManager.cs-958-		guiScreenRunningGame.Start(singleplayer, serverargs, connectData);
+Vintagestory.Client/ScreenManager.cs-959-		CurrentScreen = new GuiScreenConnectingToServer(singleplayer, this, guiScreenRunningGame);
+Vintagestory.Client/ScreenManager.cs-960-	}
+Vintagestory.Client/ScreenManager.cs-961-
+--
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-22-	}
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-23-
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-24-	public MouseButtonState InWorldMouseButton
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-25-	{
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-26-		get
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-27-		{
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-28-			throw new NotImplementedException();
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-29-		}
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-30-	}
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-31-
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-32-	public bool MouseWorldInteractAnyway { get; set; }
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-33-
+Vintagestory.Client.Gui/MainMenuInputAPI.cs:34:	public bool MouseGrabbed => false;
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-35-
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-36-	public OrderedDictionary<string, HotKey> HotKeys => ScreenManager.hotkeyManager.HotKeys;
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-37-
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-38-	public int MouseX => screenManager.GetMouseCurrentX();
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-39-
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-40-	public int MouseY => screenManager.GetMouseCurrentY();
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-41-
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-42-	public float MouseYaw
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-43-	{
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-44-		get
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-45-		{
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-46-			throw new NotImplementedException();
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-47-		}
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-48-		set
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-49-		{
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-50-			throw new NotImplementedException();
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-51-		}
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-52-	}
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-53-
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-54-	public float MousePitch
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-55-	{
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-56-		get
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-57-		{
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-58-			throw new NotImplementedException();
+Vintagestory.Client.Gui/MainMenuInputAPI.cs-59-		}

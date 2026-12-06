@@ -1,0 +1,147 @@
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3382-		{
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3383-			KeyEvent keyEvent = new KeyEvent
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3384-			{
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3385-				KeyCode = keyCode
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3386-			};
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3387-			if (EllapsedMs - lastKeyUpMs <= 200)
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3388-			{
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3389-				keyEvent.KeyCode2 = lastKeyUpKey;
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3390-			}
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3391-			keyEvent.CommandPressed = e.Command;
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3392-			keyEvent.CtrlPressed = e.Control;
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3393-			keyEvent.ShiftPressed = e.Shift;
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs:3394:			keyEvent.AltPressed = e.Alt;
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3395-			keyEventHandler.OnKeyDown(keyEvent);
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3396-		}
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3397-	}
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3398-
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3399-	private void game_KeyUp(KeyboardKeyEventArgs e)
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3400-	{
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3401-		if (e.Key == Keys.Unknown)
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3402-		{
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3403-			return;
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3404-		}
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3405-		int keyCode = KeyConverter.NewKeysToGlKeys[(int)e.Key];
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3406-		lastKeyUpMs = EllapsedMs;
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3407-		lastKeyUpKey = keyCode;
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3408-		foreach (KeyEventHandler keyEventHandler in keyEventHandlers)
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3409-		{
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3410-			KeyEvent keyEvent = new KeyEvent
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3411-			{
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3412-				KeyCode = keyCode
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3413-			};
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3414-			keyEvent.CommandPressed = e.Command;
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3415-			keyEvent.CtrlPressed = e.Control;
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3416-			keyEvent.ShiftPressed = e.Shift;
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs:3417:			keyEvent.AltPressed = e.Alt;
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3418-			keyEventHandler.OnKeyUp(keyEvent);
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3419-		}
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3420-	}
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3421-
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3422-	public override MouseEvent CreateMouseEvent(EnumMouseButton button)
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3423-	{
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3424-		return new MouseEvent((int)mouseX, (int)mouseY, button, 0);
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3425-	}
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3426-
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3427-	public override int GetUniformLocation(ShaderProgram program, string name)
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3428-	{
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3429-		return GL.GetUniformLocation(program.ProgramId, name);
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3430-	}
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3431-
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3432-	public override bool CompileShader(Shader shader)
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3433-	{
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3434-		int shader2 = (shader.ShaderId = GL.CreateShader((ShaderType)shader.shaderType));
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3435-		string text = shader.Code;
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3436-		if (text != null)
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3437-		{
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3438-			if (text.IndexOfOrdinal("#version") == -1)
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3439-			{
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3440-				logger.Warning("Shader {0}: Is not defining a shader version via #version", shader.Filename);
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3441-			}
+Vintagestory.Client.NoObf/ClientPlatformWindows.cs-3442-			if (RuntimeEnv.OS == OS.Mac)
+--
+Vintagestory.Client/KeyModifiers.cs-1-namespace Vintagestory.Client;
+Vintagestory.Client/KeyModifiers.cs-2-
+Vintagestory.Client/KeyModifiers.cs-3-public class KeyModifiers
+Vintagestory.Client/KeyModifiers.cs-4-{
+Vintagestory.Client/KeyModifiers.cs-5-	public bool CtrlPressed;
+Vintagestory.Client/KeyModifiers.cs-6-
+Vintagestory.Client/KeyModifiers.cs:7:	public bool AltPressed;
+Vintagestory.Client/KeyModifiers.cs-8-
+Vintagestory.Client/KeyModifiers.cs-9-	public bool ShiftPressed;
+Vintagestory.Client/KeyModifiers.cs-10-}
+--
+Vintagestory.Client/ScreenManager.cs-817-			IntroMusic.SetVolume();
+Vintagestory.Client/ScreenManager.cs-818-		}
+Vintagestory.Client/ScreenManager.cs-819-	}
+Vintagestory.Client/ScreenManager.cs-820-
+Vintagestory.Client/ScreenManager.cs-821-	private bool onWindowClosed()
+Vintagestory.Client/ScreenManager.cs-822-	{
+Vintagestory.Client/ScreenManager.cs-823-		return CurrentScreen.OnWindowClosed();
+Vintagestory.Client/ScreenManager.cs-824-	}
+Vintagestory.Client/ScreenManager.cs-825-
+Vintagestory.Client/ScreenManager.cs-826-	public void OnKeyDown(KeyEvent e)
+Vintagestory.Client/ScreenManager.cs-827-	{
+Vintagestory.Client/ScreenManager.cs-828-		KeyboardKeyState[e.KeyCode] = true;
+Vintagestory.Client/ScreenManager.cs:829:		KeyboardModifiers.AltPressed = e.AltPressed;
+Vintagestory.Client/ScreenManager.cs-830-		KeyboardModifiers.CtrlPressed = e.CtrlPressed;
+Vintagestory.Client/ScreenManager.cs-831-		KeyboardModifiers.ShiftPressed = e.ShiftPressed;
+Vintagestory.Client/ScreenManager.cs-832-		if (CurrentScreen.GetType() != typeof(GuiScreenRunningGame))
+Vintagestory.Client/ScreenManager.cs-833-		{
+Vintagestory.Client/ScreenManager.cs-834-			bool handled = hotkeyManager.TriggerGlobalHotKey(e, null, null, keyUp: false);
+Vintagestory.Client/ScreenManager.cs-835-			e.Handled = handled;
+Vintagestory.Client/ScreenManager.cs-836-		}
+Vintagestory.Client/ScreenManager.cs-837-		CurrentScreen.OnKeyDown(e);
+Vintagestory.Client/ScreenManager.cs-838-	}
+Vintagestory.Client/ScreenManager.cs-839-
+Vintagestory.Client/ScreenManager.cs-840-	public void OnKeyUp(KeyEvent e)
+Vintagestory.Client/ScreenManager.cs-841-	{
+Vintagestory.Client/ScreenManager.cs-842-		KeyboardKeyState[e.KeyCode] = false;
+Vintagestory.Client/ScreenManager.cs:843:		KeyboardModifiers.AltPressed = e.AltPressed;
+Vintagestory.Client/ScreenManager.cs-844-		KeyboardModifiers.CtrlPressed = e.CtrlPressed;
+Vintagestory.Client/ScreenManager.cs-845-		KeyboardModifiers.ShiftPressed = e.ShiftPressed;
+Vintagestory.Client/ScreenManager.cs-846-		CurrentScreen.OnKeyUp(e);
+Vintagestory.Client/ScreenManager.cs-847-	}
+Vintagestory.Client/ScreenManager.cs-848-
+Vintagestory.Client/ScreenManager.cs-849-	public void OnKeyPress(KeyEvent e)
+Vintagestory.Client/ScreenManager.cs-850-	{
+Vintagestory.Client/ScreenManager.cs-851-		if (e.KeyCode == 50)
+Vintagestory.Client/ScreenManager.cs-852-		{
+Vintagestory.Client/ScreenManager.cs-853-			CurrentScreen.OnBackPressed();
+Vintagestory.Client/ScreenManager.cs-854-		}
+Vintagestory.Client/ScreenManager.cs-855-		CurrentScreen.OnKeyPress(e);
+Vintagestory.Client/ScreenManager.cs-856-	}
+Vintagestory.Client/ScreenManager.cs-857-
+Vintagestory.Client/ScreenManager.cs-858-	public void OnMouseDown(MouseEvent e)
+Vintagestory.Client/ScreenManager.cs-859-	{
+Vintagestory.Client/ScreenManager.cs-860-		MouseButtonState[(int)e.Button] = true;
+Vintagestory.Client/ScreenManager.cs-861-		mouseX = e.X;
+Vintagestory.Client/ScreenManager.cs-862-		mouseY = e.Y;
+Vintagestory.Client/ScreenManager.cs-863-		CurrentScreen.OnMouseDown(e);
+Vintagestory.Client/ScreenManager.cs-864-	}
+Vintagestory.Client/ScreenManager.cs-865-
+Vintagestory.Client/ScreenManager.cs-866-	public void OnMouseUp(MouseEvent e)
+Vintagestory.Client/ScreenManager.cs-867-	{
+Vintagestory.Client/ScreenManager.cs-868-		MouseButtonState[(int)e.Button] = false;
+--
+Vintagestory.Client/HotkeyManager.cs-273-	{
+Vintagestory.Client/HotkeyManager.cs-274-		listeners += handler;
+Vintagestory.Client/HotkeyManager.cs-275-	}
+Vintagestory.Client/HotkeyManager.cs-276-
+Vintagestory.Client/HotkeyManager.cs-277-	public bool OnMouseButton(ClientMain game, EnumMouseButton button, int modifiers, bool buttonDown)
+Vintagestory.Client/HotkeyManager.cs-278-	{
+Vintagestory.Client/HotkeyManager.cs-279-		KeyEvent keyEvent = new KeyEvent
+Vintagestory.Client/HotkeyManager.cs-280-		{
+Vintagestory.Client/HotkeyManager.cs-281-			KeyCode = (int)(button + 240)
+Vintagestory.Client/HotkeyManager.cs-282-		};
+Vintagestory.Client/HotkeyManager.cs-283-		keyEvent.CtrlPressed = (modifiers & 2) != 0;
+Vintagestory.Client/HotkeyManager.cs-284-		keyEvent.ShiftPressed = (modifiers & 1) != 0;
+Vintagestory.Client/HotkeyManager.cs:285:		keyEvent.AltPressed = (modifiers & 4) != 0;
+Vintagestory.Client/HotkeyManager.cs-286-		keyEvent.CommandPressed = (modifiers & 8) != 0;
+Vintagestory.Client/HotkeyManager.cs-287-		if (TriggerHotKey(keyEvent, game, game.player, game.AllowCharacterControl, !buttonDown))
+Vintagestory.Client/HotkeyManager.cs-288-		{
+Vintagestory.Client/HotkeyManager.cs-289-			return true;
+Vintagestory.Client/HotkeyManager.cs-290-		}
+Vintagestory.Client/HotkeyManager.cs-291-		return false;
+Vintagestory.Client/HotkeyManager.cs-292-	}
+Vintagestory.Client/HotkeyManager.cs-293-}

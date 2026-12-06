@@ -1,0 +1,77 @@
+Vintagestory.Client.NoObf/ClientMain.cs-547-			return tmpMatrixd;
+Vintagestory.Client.NoObf/ClientMain.cs-548-		}
+Vintagestory.Client.NoObf/ClientMain.cs-549-	}
+Vintagestory.Client.NoObf/ClientMain.cs-550-
+Vintagestory.Client.NoObf/ClientMain.cs-551-	public bool MouseGrabbed
+Vintagestory.Client.NoObf/ClientMain.cs-552-	{
+Vintagestory.Client.NoObf/ClientMain.cs-553-		get
+Vintagestory.Client.NoObf/ClientMain.cs-554-		{
+Vintagestory.Client.NoObf/ClientMain.cs-555-			return Platform.MouseGrabbed;
+Vintagestory.Client.NoObf/ClientMain.cs-556-		}
+Vintagestory.Client.NoObf/ClientMain.cs-557-		set
+Vintagestory.Client.NoObf/ClientMain.cs-558-		{
+Vintagestory.Client.NoObf/ClientMain.cs:559:			bool mouseGrabbed = Platform.MouseGrabbed;
+Vintagestory.Client.NoObf/ClientMain.cs-560-			Platform.MouseGrabbed = value;
+Vintagestory.Client.NoObf/ClientMain.cs-561-			if ((!mouseGrabbed & value) && DialogsOpened == 0)
+Vintagestory.Client.NoObf/ClientMain.cs-562-			{
+Vintagestory.Client.NoObf/ClientMain.cs-563-				player.inventoryMgr?.DropMouseSlotItems(fullStack: true);
+Vintagestory.Client.NoObf/ClientMain.cs-564-				OnMouseMove(new MouseEvent(Width / 2, Height / 2));
+Vintagestory.Client.NoObf/ClientMain.cs-565-			}
+Vintagestory.Client.NoObf/ClientMain.cs-566-		}
+Vintagestory.Client.NoObf/ClientMain.cs-567-	}
+Vintagestory.Client.NoObf/ClientMain.cs-568-
+Vintagestory.Client.NoObf/ClientMain.cs-569-	public int Width => Platform.WindowSize.Width;
+Vintagestory.Client.NoObf/ClientMain.cs-570-
+Vintagestory.Client.NoObf/ClientMain.cs-571-	public int Height => Platform.WindowSize.Height;
+Vintagestory.Client.NoObf/ClientMain.cs-572-
+Vintagestory.Client.NoObf/ClientMain.cs-573-	public IBlockAccessor BlockAccessor => WorldMap.RelaxedBlockAccess;
+Vintagestory.Client.NoObf/ClientMain.cs-574-
+Vintagestory.Client.NoObf/ClientMain.cs-575-	public IBulkBlockAccessor BulkBlockAccessor => WorldMap.BulkBlockAccess;
+Vintagestory.Client.NoObf/ClientMain.cs-576-
+Vintagestory.Client.NoObf/ClientMain.cs-577-	IClassRegistryAPI IWorldAccessor.ClassRegistry => api.instancerapi;
+Vintagestory.Client.NoObf/ClientMain.cs-578-
+Vintagestory.Client.NoObf/ClientMain.cs-579-	public Random Rand => rand.Value;
+Vintagestory.Client.NoObf/ClientMain.cs-580-
+Vintagestory.Client.NoObf/ClientMain.cs-581-	public long ElapsedMilliseconds => Platform.EllapsedMs;
+Vintagestory.Client.NoObf/ClientMain.cs-582-
+Vintagestory.Client.NoObf/ClientMain.cs-583-	public List<EntityProperties> EntityTypes => entityTypesCached ?? (entityTypesCached = EntityClassesByCode.Values.ToList());
+Vintagestory.Client.NoObf/ClientMain.cs-584-
+--
+Vintagestory.Client.NoObf/ClientMain.cs-2118-			{
+Vintagestory.Client.NoObf/ClientMain.cs-2119-				break;
+Vintagestory.Client.NoObf/ClientMain.cs-2120-			}
+Vintagestory.Client.NoObf/ClientMain.cs-2121-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2122-	}
+Vintagestory.Client.NoObf/ClientMain.cs-2123-
+Vintagestory.Client.NoObf/ClientMain.cs-2124-	public void UpdateFreeMouse()
+Vintagestory.Client.NoObf/ClientMain.cs-2125-	{
+Vintagestory.Client.NoObf/ClientMain.cs-2126-		int keyCode = ScreenManager.hotkeyManager.HotKeys["togglemousecontrol"].CurrentMapping.KeyCode;
+Vintagestory.Client.NoObf/ClientMain.cs-2127-		bool flag = KeyboardState[keyCode];
+Vintagestory.Client.NoObf/ClientMain.cs-2128-		bool flag2 = OpenedGuis.Where((GuiDialog gui) => gui.DialogType == EnumDialogType.Dialog).Any((GuiDialog dlg) => dlg.PrefersUngrabbedMouse);
+Vintagestory.Client.NoObf/ClientMain.cs-2129-		bool flag3 = OpenedGuis.Any((GuiDialog gui) => gui.DisableMouseGrab);
+Vintagestory.Client.NoObf/ClientMain.cs:2130:		bool mouseGrabbed = MouseGrabbed;
+Vintagestory.Client.NoObf/ClientMain.cs-2131-		MouseGrabbed = ScreenManager.Platform.IsFocused && !exitToDisconnectScreen && !exitToMainMenu && BlocksReceivedAndLoaded && !flag3 && ((DialogsOpened == 0 || (ClientSettings.ImmersiveMouseMode && !flag2)) ^ flag);
+Vintagestory.Client.NoObf/ClientMain.cs-2132-		mouseWorldInteractAnyway = !MouseGrabbed && !flag2;
+Vintagestory.Client.NoObf/ClientMain.cs-2133-		if (!mouseGrabbed && MouseGrabbed)
+Vintagestory.Client.NoObf/ClientMain.cs-2134-		{
+Vintagestory.Client.NoObf/ClientMain.cs-2135-			float num = GameMath.AngleRadDistance(EntityPlayer.Pos.Yaw, EntityPlayer.WalkYaw);
+Vintagestory.Client.NoObf/ClientMain.cs-2136-			EntityPlayer.Pos.Yaw += num;
+Vintagestory.Client.NoObf/ClientMain.cs-2137-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2138-	}
+Vintagestory.Client.NoObf/ClientMain.cs-2139-
+Vintagestory.Client.NoObf/ClientMain.cs-2140-	public void UpdateCameraYawPitch(float dt)
+Vintagestory.Client.NoObf/ClientMain.cs-2141-	{
+Vintagestory.Client.NoObf/ClientMain.cs-2142-		double num = GameMath.Clamp(dt / (1f / 75f), 0f, 3f);
+Vintagestory.Client.NoObf/ClientMain.cs-2143-		double num2 = GameMath.Clamp((double)((float)ClientSettings.MouseSmoothing / 100f) * num, 0.009999999776482582, 1.0);
+Vintagestory.Client.NoObf/ClientMain.cs-2144-		float num3 = 0.5f * (float)num;
+Vintagestory.Client.NoObf/ClientMain.cs-2145-		if (player.Entity.Swimming && player.CameraMode == EnumCameraMode.FirstPerson && swimmingMouseSmoothing > 0f)
+Vintagestory.Client.NoObf/ClientMain.cs-2146-		{
+Vintagestory.Client.NoObf/ClientMain.cs-2147-			num2 = GameMath.Clamp(1f - swimmingMouseSmoothing, 0f, 1f);
+Vintagestory.Client.NoObf/ClientMain.cs-2148-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2149-		double num4 = num2 * (MouseDeltaX - DelayedMouseDeltaX);
+Vintagestory.Client.NoObf/ClientMain.cs-2150-		double num5 = num2 * (MouseDeltaY - DelayedMouseDeltaY);
+Vintagestory.Client.NoObf/ClientMain.cs-2151-		DelayedMouseDeltaX += num4;
+Vintagestory.Client.NoObf/ClientMain.cs-2152-		DelayedMouseDeltaY += num5;
+Vintagestory.Client.NoObf/ClientMain.cs-2153-		EntityPlayer entityPlayer = EntityPlayer;
+Vintagestory.Client.NoObf/ClientMain.cs-2154-		if (entityPlayer != null && entityPlayer.MountedOn?.AngleMode == EnumMountAngleMode.FixateYaw && player.CameraMode != EnumCameraMode.FirstPerson)
+Vintagestory.Client.NoObf/ClientMain.cs-2155-		{
