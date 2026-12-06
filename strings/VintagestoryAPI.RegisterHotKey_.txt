@@ -1,0 +1,46 @@
+Vintagestory.API.Client/IInputAPI.cs-96-	void TriggerOnMouseClickSlot(ItemSlot itemSlot);
+Vintagestory.API.Client/IInputAPI.cs-97-
+Vintagestory.API.Client/IInputAPI.cs-98-	/// <summary>
+Vintagestory.API.Client/IInputAPI.cs-99-	/// Registers a hot key with given default key combination, the player will be able change these in the controls. Supplied hotkeyCode can than be used to register a hotkey handler.
+Vintagestory.API.Client/IInputAPI.cs-100-	/// </summary>
+Vintagestory.API.Client/IInputAPI.cs-101-	/// <param name="hotkeyCode"></param>
+Vintagestory.API.Client/IInputAPI.cs-102-	/// <param name="name"></param>
+Vintagestory.API.Client/IInputAPI.cs-103-	/// <param name="key"></param>
+Vintagestory.API.Client/IInputAPI.cs-104-	/// <param name="type"></param>
+Vintagestory.API.Client/IInputAPI.cs-105-	/// <param name="altPressed"></param>
+Vintagestory.API.Client/IInputAPI.cs-106-	/// <param name="ctrlPressed"></param>
+Vintagestory.API.Client/IInputAPI.cs-107-	/// <param name="shiftPressed"></param>
+Vintagestory.API.Client/IInputAPI.cs:108:	void RegisterHotKey(string hotkeyCode, string name, GlKeys key, HotkeyType type = HotkeyType.CharacterControls, bool altPressed = false, bool ctrlPressed = false, bool shiftPressed = false);
+Vintagestory.API.Client/IInputAPI.cs-109-
+Vintagestory.API.Client/IInputAPI.cs-110-	/// <summary>
+Vintagestory.API.Client/IInputAPI.cs:111:	/// Same as RegisterHotKey except it inserts it at the start of the list
+Vintagestory.API.Client/IInputAPI.cs-112-	/// </summary>
+Vintagestory.API.Client/IInputAPI.cs-113-	/// <param name="hotkeyCode"></param>
+Vintagestory.API.Client/IInputAPI.cs-114-	/// <param name="name"></param>
+Vintagestory.API.Client/IInputAPI.cs-115-	/// <param name="key"></param>
+Vintagestory.API.Client/IInputAPI.cs-116-	/// <param name="type"></param>
+Vintagestory.API.Client/IInputAPI.cs-117-	/// <param name="altPressed"></param>
+Vintagestory.API.Client/IInputAPI.cs-118-	/// <param name="ctrlPressed"></param>
+Vintagestory.API.Client/IInputAPI.cs-119-	/// <param name="shiftPressed"></param>
+Vintagestory.API.Client/IInputAPI.cs:120:	void RegisterHotKeyFirst(string hotkeyCode, string name, GlKeys key, HotkeyType type = HotkeyType.CharacterControls, bool altPressed = false, bool ctrlPressed = false, bool shiftPressed = false);
+Vintagestory.API.Client/IInputAPI.cs-121-
+Vintagestory.API.Client/IInputAPI.cs-122-	/// <summary>
+Vintagestory.API.Client/IInputAPI.cs-123-	/// Will call the handler if given hotkey has been pressed. Removes the previously assigned handler.
+Vintagestory.API.Client/IInputAPI.cs-124-	/// </summary>
+Vintagestory.API.Client/IInputAPI.cs-125-	/// <param name="hotkeyCode"></param>
+Vintagestory.API.Client/IInputAPI.cs-126-	/// <param name="handler"></param>
+Vintagestory.API.Client/IInputAPI.cs-127-	void SetHotKeyHandler(string hotkeyCode, ActionConsumable<KeyCombination> handler);
+Vintagestory.API.Client/IInputAPI.cs-128-
+Vintagestory.API.Client/IInputAPI.cs-129-	void AddHotkeyListener(OnHotKeyDelegate handler);
+Vintagestory.API.Client/IInputAPI.cs-130-
+Vintagestory.API.Client/IInputAPI.cs-131-	/// <summary>
+Vintagestory.API.Client/IInputAPI.cs-132-	/// Gets the hotkey by the given hotkey code.
+Vintagestory.API.Client/IInputAPI.cs-133-	/// </summary>
+Vintagestory.API.Client/IInputAPI.cs-134-	/// <param name="toggleKeyCombinationCode">the key combination code.</param>
+Vintagestory.API.Client/IInputAPI.cs-135-	/// <returns>The registered hotkey.</returns>
+Vintagestory.API.Client/IInputAPI.cs-136-	HotKey GetHotKeyByCode(string toggleKeyCombinationCode);
+Vintagestory.API.Client/IInputAPI.cs-137-
+Vintagestory.API.Client/IInputAPI.cs-138-	bool IsHotKeyPressed(string hotKeyCode);
+Vintagestory.API.Client/IInputAPI.cs-139-
+Vintagestory.API.Client/IInputAPI.cs-140-	bool IsHotKeyPressed(HotKey hotKey);
+Vintagestory.API.Client/IInputAPI.cs-141-}

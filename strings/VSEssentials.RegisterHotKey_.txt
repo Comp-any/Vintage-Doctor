@@ -1,0 +1,40 @@
+Vintagestory.GameContent/WorldMapManager.cs-138-	private void OnClientTick(float dt)
+Vintagestory.GameContent/WorldMapManager.cs-139-	{
+Vintagestory.GameContent/WorldMapManager.cs-140-		foreach (MapLayer mapLayer in MapLayers)
+Vintagestory.GameContent/WorldMapManager.cs-141-		{
+Vintagestory.GameContent/WorldMapManager.cs-142-			mapLayer.OnTick(dt);
+Vintagestory.GameContent/WorldMapManager.cs-143-		}
+Vintagestory.GameContent/WorldMapManager.cs-144-	}
+Vintagestory.GameContent/WorldMapManager.cs-145-
+Vintagestory.GameContent/WorldMapManager.cs-146-	private void OnLvlFinalize()
+Vintagestory.GameContent/WorldMapManager.cs-147-	{
+Vintagestory.GameContent/WorldMapManager.cs-148-		if (capi != null && mapAllowedClient())
+Vintagestory.GameContent/WorldMapManager.cs-149-		{
+Vintagestory.GameContent/WorldMapManager.cs:150:			capi.Input.RegisterHotKey("worldmaphud", Lang.Get("Show/Hide Minimap"), GlKeys.F6, HotkeyType.HelpAndOverlays);
+Vintagestory.GameContent/WorldMapManager.cs:151:			capi.Input.RegisterHotKey("minimapposition", Lang.Get("keycontrol-minimap-position"), GlKeys.F6, HotkeyType.HelpAndOverlays, altPressed: false, ctrlPressed: true);
+Vintagestory.GameContent/WorldMapManager.cs:152:			capi.Input.RegisterHotKey("worldmapdialog", Lang.Get("Show World Map"), GlKeys.M, HotkeyType.HelpAndOverlays);
+Vintagestory.GameContent/WorldMapManager.cs-153-			capi.Input.SetHotKeyHandler("worldmaphud", OnHotKeyWorldMapHud);
+Vintagestory.GameContent/WorldMapManager.cs-154-			capi.Input.SetHotKeyHandler("minimapposition", OnHotKeyMinimapPosition);
+Vintagestory.GameContent/WorldMapManager.cs-155-			capi.Input.SetHotKeyHandler("worldmapdialog", OnHotKeyWorldMapDlg);
+Vintagestory.GameContent/WorldMapManager.cs-156-			capi.RegisterLinkProtocol("worldmap", onWorldMapLinkClicked);
+Vintagestory.GameContent/WorldMapManager.cs-157-		}
+Vintagestory.GameContent/WorldMapManager.cs-158-		foreach (KeyValuePair<string, Type> item in MapLayerRegistry)
+Vintagestory.GameContent/WorldMapManager.cs-159-		{
+Vintagestory.GameContent/WorldMapManager.cs-160-			if (!(item.Key == "entities") || api.World.Config.GetAsBool("entityMapLayer"))
+Vintagestory.GameContent/WorldMapManager.cs-161-			{
+Vintagestory.GameContent/WorldMapManager.cs-162-				MapLayers.Add((MapLayer)Activator.CreateInstance(item.Value, api, this));
+Vintagestory.GameContent/WorldMapManager.cs-163-			}
+Vintagestory.GameContent/WorldMapManager.cs-164-		}
+Vintagestory.GameContent/WorldMapManager.cs-165-		foreach (MapLayer mapLayer in MapLayers)
+Vintagestory.GameContent/WorldMapManager.cs-166-		{
+Vintagestory.GameContent/WorldMapManager.cs-167-			mapLayer.OnLoaded();
+Vintagestory.GameContent/WorldMapManager.cs-168-		}
+Vintagestory.GameContent/WorldMapManager.cs-169-		mapLayerGenThread = new Thread(() =>
+Vintagestory.GameContent/WorldMapManager.cs-170-		{
+Vintagestory.GameContent/WorldMapManager.cs-171-			while (!IsShuttingDown)
+Vintagestory.GameContent/WorldMapManager.cs-172-			{
+Vintagestory.GameContent/WorldMapManager.cs-173-				foreach (MapLayer mapLayer2 in MapLayers)
+Vintagestory.GameContent/WorldMapManager.cs-174-				{
+Vintagestory.GameContent/WorldMapManager.cs-175-					mapLayer2.OnOffThreadTick(0.02f);
+Vintagestory.GameContent/WorldMapManager.cs-176-				}
+Vintagestory.GameContent/WorldMapManager.cs-177-				Thread.Sleep(20);

@@ -1,0 +1,13 @@
+Vintagestory.GameContent/Timeswitch.cs:72:			capi.Input.RegisterHotKey("timeswitch", Lang.Get("Time switch"), GlKeys.Y);
+Vintagestory.GameContent/Timeswitch.cs-73-			capi.Input.SetHotKeyHandler("timeswitch", OnHotkeyTimeswitch);
+Vintagestory.GameContent/Timeswitch.cs-74-			clientChannel = api.Network.RegisterChannel("timeswitch").RegisterMessageType(typeof(TimeSwitchState)).SetMessageHandler<TimeSwitchState>(OnStateReceived)
+--
+Vintagestory.GameContent/ModJournal.cs:46:		capi.Input.RegisterHotKey("journal", Lang.Get("Journal"), GlKeys.J);
+Vintagestory.GameContent/ModJournal.cs-47-		capi.Input.SetHotKeyHandler("journal", OnHotkeyJournal);
+Vintagestory.GameContent/ModJournal.cs-48-		clientChannel = api.Network.RegisterChannel("journal").RegisterMessageType(typeof(JournalEntry)).RegisterMessageType(typeof(Journal))
+--
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs:31:		api.Input.RegisterHotKeyFirst("selectionhandbook", Lang.Get("Show Handbook for current selection"), GlKeys.H, HotkeyType.HelpAndOverlays, altPressed: false, ctrlPressed: false, shiftPressed: true);
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-32-		api.Input.SetHotKeyHandler("selectionhandbook", OnSurvivalHandbookHotkey);
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs:33:		api.Input.RegisterHotKeyFirst("handbook", Lang.Get("Show Survival handbook"), GlKeys.H, HotkeyType.HelpAndOverlays);
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-34-		api.Input.SetHotKeyHandler("handbook", OnSurvivalHandbookHotkey);
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-35-		api.Event.LevelFinalize += Event_LevelFinalize;

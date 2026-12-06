@@ -1,0 +1,10 @@
+Vintagestory.API.Client/IInputAPI.cs:108:	void RegisterHotKey(string hotkeyCode, string name, GlKeys key, HotkeyType type = HotkeyType.CharacterControls, bool altPressed = false, bool ctrlPressed = false, bool shiftPressed = false);
+Vintagestory.API.Client/IInputAPI.cs-109-
+Vintagestory.API.Client/IInputAPI.cs-110-	/// <summary>
+Vintagestory.API.Client/IInputAPI.cs:111:	/// Same as RegisterHotKey except it inserts it at the start of the list
+Vintagestory.API.Client/IInputAPI.cs-112-	/// </summary>
+Vintagestory.API.Client/IInputAPI.cs-113-	/// <param name="hotkeyCode"></param>
+--
+Vintagestory.API.Client/IInputAPI.cs:120:	void RegisterHotKeyFirst(string hotkeyCode, string name, GlKeys key, HotkeyType type = HotkeyType.CharacterControls, bool altPressed = false, bool ctrlPressed = false, bool shiftPressed = false);
+Vintagestory.API.Client/IInputAPI.cs-121-
+Vintagestory.API.Client/IInputAPI.cs-122-	/// <summary>

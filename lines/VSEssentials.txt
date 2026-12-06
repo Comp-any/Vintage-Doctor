@@ -1,0 +1,5 @@
+Vintagestory.GameContent/WorldMapManager.cs:150:			capi.Input.RegisterHotKey("worldmaphud", Lang.Get("Show/Hide Minimap"), GlKeys.F6, HotkeyType.HelpAndOverlays);
+Vintagestory.GameContent/WorldMapManager.cs:151:			capi.Input.RegisterHotKey("minimapposition", Lang.Get("keycontrol-minimap-position"), GlKeys.F6, HotkeyType.HelpAndOverlays, altPressed: false, ctrlPressed: true);
+Vintagestory.GameContent/WorldMapManager.cs:152:			capi.Input.RegisterHotKey("worldmapdialog", Lang.Get("Show World Map"), GlKeys.M, HotkeyType.HelpAndOverlays);
+Vintagestory.GameContent/WorldMapManager.cs-153-			capi.Input.SetHotKeyHandler("worldmaphud", OnHotKeyWorldMapHud);
+Vintagestory.GameContent/WorldMapManager.cs-154-			capi.Input.SetHotKeyHandler("minimapposition", OnHotKeyMinimapPosition);

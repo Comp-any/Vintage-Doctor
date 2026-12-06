@@ -1,0 +1,118 @@
+Vintagestory.GameContent/Timeswitch.cs-60-	}
+Vintagestory.GameContent/Timeswitch.cs-61-
+Vintagestory.GameContent/Timeswitch.cs-62-	public override void Start(ICoreAPI api)
+Vintagestory.GameContent/Timeswitch.cs-63-	{
+Vintagestory.GameContent/Timeswitch.cs-64-		allowTimeswitch = api.World.Config.GetBool("loreContent", defaultValue: true) || api.World.Config.GetBool("allowTimeswitch");
+Vintagestory.GameContent/Timeswitch.cs-65-	}
+Vintagestory.GameContent/Timeswitch.cs-66-
+Vintagestory.GameContent/Timeswitch.cs-67-	public override void StartClientSide(ICoreClientAPI api)
+Vintagestory.GameContent/Timeswitch.cs-68-	{
+Vintagestory.GameContent/Timeswitch.cs-69-		capi = api;
+Vintagestory.GameContent/Timeswitch.cs-70-		if (allowTimeswitch)
+Vintagestory.GameContent/Timeswitch.cs-71-		{
+Vintagestory.GameContent/Timeswitch.cs:72:			capi.Input.RegisterHotKey("timeswitch", Lang.Get("Time switch"), GlKeys.Y);
+Vintagestory.GameContent/Timeswitch.cs-73-			capi.Input.SetHotKeyHandler("timeswitch", OnHotkeyTimeswitch);
+Vintagestory.GameContent/Timeswitch.cs-74-			clientChannel = api.Network.RegisterChannel("timeswitch").RegisterMessageType(typeof(TimeSwitchState)).SetMessageHandler<TimeSwitchState>(OnStateReceived)
+Vintagestory.GameContent/Timeswitch.cs-75-				.RegisterMessageType(typeof(DimensionSwitchForEntity))
+Vintagestory.GameContent/Timeswitch.cs-76-				.SetMessageHandler<DimensionSwitchForEntity>(OnEntityDimensionSwitchPacketReceived);
+Vintagestory.GameContent/Timeswitch.cs-77-		}
+Vintagestory.GameContent/Timeswitch.cs-78-	}
+Vintagestory.GameContent/Timeswitch.cs-79-
+Vintagestory.GameContent/Timeswitch.cs-80-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.GameContent/Timeswitch.cs-81-	{
+Vintagestory.GameContent/Timeswitch.cs-82-		new CmdTimeswitch(api);
+Vintagestory.GameContent/Timeswitch.cs-83-		sapi = api;
+Vintagestory.GameContent/Timeswitch.cs-84-		if (allowTimeswitch)
+Vintagestory.GameContent/Timeswitch.cs-85-		{
+Vintagestory.GameContent/Timeswitch.cs-86-			api.Event.PlayerJoin += OnPlayerJoin;
+Vintagestory.GameContent/Timeswitch.cs-87-			api.Event.SaveGameLoaded += OnSaveGameLoaded;
+Vintagestory.GameContent/Timeswitch.cs-88-			api.Event.GameWorldSave += OnGameGettingSaved;
+Vintagestory.GameContent/Timeswitch.cs-89-			serverChannel = api.Network.RegisterChannel("timeswitch").RegisterMessageType(typeof(TimeSwitchState)).RegisterMessageType(typeof(DimensionSwitchForEntity));
+Vintagestory.GameContent/Timeswitch.cs-90-			api.Event.RegisterGameTickListener(PlayerEntryCheck, 500);
+Vintagestory.GameContent/Timeswitch.cs-91-			collTester = new CollisionTester();
+Vintagestory.GameContent/Timeswitch.cs-92-		}
+Vintagestory.GameContent/Timeswitch.cs-93-	}
+Vintagestory.GameContent/Timeswitch.cs-94-
+Vintagestory.GameContent/Timeswitch.cs-95-	private void PlayerEntryCheck(float dt)
+Vintagestory.GameContent/Timeswitch.cs-96-	{
+Vintagestory.GameContent/Timeswitch.cs-97-		if (!posEnabled)
+--
+Vintagestory.GameContent/ModJournal.cs-34-	{
+Vintagestory.GameContent/ModJournal.cs-35-		return true;
+Vintagestory.GameContent/ModJournal.cs-36-	}
+Vintagestory.GameContent/ModJournal.cs-37-
+Vintagestory.GameContent/ModJournal.cs-38-	public override void Start(ICoreAPI api)
+Vintagestory.GameContent/ModJournal.cs-39-	{
+Vintagestory.GameContent/ModJournal.cs-40-		base.Start(api);
+Vintagestory.GameContent/ModJournal.cs-41-	}
+Vintagestory.GameContent/ModJournal.cs-42-
+Vintagestory.GameContent/ModJournal.cs-43-	public override void StartClientSide(ICoreClientAPI api)
+Vintagestory.GameContent/ModJournal.cs-44-	{
+Vintagestory.GameContent/ModJournal.cs-45-		capi = api;
+Vintagestory.GameContent/ModJournal.cs:46:		capi.Input.RegisterHotKey("journal", Lang.Get("Journal"), GlKeys.J);
+Vintagestory.GameContent/ModJournal.cs-47-		capi.Input.SetHotKeyHandler("journal", OnHotkeyJournal);
+Vintagestory.GameContent/ModJournal.cs-48-		clientChannel = api.Network.RegisterChannel("journal").RegisterMessageType(typeof(JournalEntry)).RegisterMessageType(typeof(Journal))
+Vintagestory.GameContent/ModJournal.cs-49-			.RegisterMessageType(typeof(JournalChapter))
+Vintagestory.GameContent/ModJournal.cs-50-			.SetMessageHandler<Journal>(OnJournalItemsReceived)
+Vintagestory.GameContent/ModJournal.cs-51-			.SetMessageHandler<JournalEntry>(OnJournalItemReceived)
+Vintagestory.GameContent/ModJournal.cs-52-			.SetMessageHandler<JournalChapter>(OnJournalPieceReceived);
+Vintagestory.GameContent/ModJournal.cs-53-	}
+Vintagestory.GameContent/ModJournal.cs-54-
+Vintagestory.GameContent/ModJournal.cs-55-	private bool OnHotkeyJournal(KeyCombination comb)
+Vintagestory.GameContent/ModJournal.cs-56-	{
+Vintagestory.GameContent/ModJournal.cs-57-		if (dialog != null)
+Vintagestory.GameContent/ModJournal.cs-58-		{
+Vintagestory.GameContent/ModJournal.cs-59-			dialog.TryClose();
+Vintagestory.GameContent/ModJournal.cs-60-			dialog = null;
+Vintagestory.GameContent/ModJournal.cs-61-			return true;
+Vintagestory.GameContent/ModJournal.cs-62-		}
+Vintagestory.GameContent/ModJournal.cs-63-		dialog = new GuiDialogJournal(ownJournal.Entries, capi);
+Vintagestory.GameContent/ModJournal.cs-64-		dialog.TryOpen();
+Vintagestory.GameContent/ModJournal.cs-65-		dialog.OnClosed += () =>
+Vintagestory.GameContent/ModJournal.cs-66-		{
+Vintagestory.GameContent/ModJournal.cs-67-			dialog = null;
+Vintagestory.GameContent/ModJournal.cs-68-		};
+Vintagestory.GameContent/ModJournal.cs-69-		return true;
+Vintagestory.GameContent/ModJournal.cs-70-	}
+Vintagestory.GameContent/ModJournal.cs-71-
+--
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-19-	{
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-20-		OnInitCustomPages?.Invoke(pages);
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-21-	}
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-22-
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-23-	public override bool ShouldLoad(EnumAppSide side)
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-24-	{
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-25-		return side == EnumAppSide.Client;
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-26-	}
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-27-
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-28-	public override void StartClientSide(ICoreClientAPI api)
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-29-	{
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-30-		capi = api;
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs:31:		api.Input.RegisterHotKeyFirst("selectionhandbook", Lang.Get("Show Handbook for current selection"), GlKeys.H, HotkeyType.HelpAndOverlays, altPressed: false, ctrlPressed: false, shiftPressed: true);
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-32-		api.Input.SetHotKeyHandler("selectionhandbook", OnSurvivalHandbookHotkey);
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs:33:		api.Input.RegisterHotKeyFirst("handbook", Lang.Get("Show Survival handbook"), GlKeys.H, HotkeyType.HelpAndOverlays);
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-34-		api.Input.SetHotKeyHandler("handbook", OnSurvivalHandbookHotkey);
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-35-		api.Event.LevelFinalize += Event_LevelFinalize;
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-36-		api.RegisterLinkProtocol("handbook", onHandBookLinkClicked);
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-37-		api.RegisterLinkProtocol("handbooksearch", onHandBookSearchLinkClicked);
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-38-	}
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-39-
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-40-	private void onHandBookSearchLinkClicked(LinkTextComponent comp)
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-41-	{
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-42-		string text = comp.Href.Substring("handbooksearch://".Length);
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-43-		if (!dialog.IsOpened())
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-44-		{
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-45-			dialog.TryOpen();
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-46-		}
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-47-		dialog.Search(text);
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-48-	}
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-49-
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-50-	private void onHandBookLinkClicked(LinkTextComponent comp)
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-51-	{
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-52-		string text = comp.Href.Substring("handbook://".Length);
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-53-		text = text.Replace("\\", "");
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-54-		if (text.StartsWithOrdinal("tab-"))
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-55-		{
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-56-			if (!dialog.IsOpened())
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-57-			{
+Vintagestory.GameContent/ModSystemSurvivalHandbook.cs-58-				dialog.TryOpen();
