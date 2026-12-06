@@ -1,0 +1,116 @@
+Vintagestory.Client.NoObf/RenderAPIGame.cs-273-	}
+Vintagestory.Client.NoObf/RenderAPIGame.cs-274-
+Vintagestory.Client.NoObf/RenderAPIGame.cs-275-	public override void RenderTextureIntoFrameBuffer(int atlasTextureId, LoadedTexture fromTexture, float sourceX, float sourceY, float sourceWidth, float sourceHeight, FrameBufferRef fb, float targetX, float targetY, float alphaTest = 0.005f)
+Vintagestory.Client.NoObf/RenderAPIGame.cs-276-	{
+Vintagestory.Client.NoObf/RenderAPIGame.cs-277-		game.RenderTextureIntoFrameBuffer(atlasTextureId, fromTexture, sourceX, sourceY, sourceWidth, sourceHeight, fb, targetX, targetY, alphaTest);
+Vintagestory.Client.NoObf/RenderAPIGame.cs-278-	}
+Vintagestory.Client.NoObf/RenderAPIGame.cs-279-
+Vintagestory.Client.NoObf/RenderAPIGame.cs-280-	public override void DestroyFrameBuffer(FrameBufferRef fb)
+Vintagestory.Client.NoObf/RenderAPIGame.cs-281-	{
+Vintagestory.Client.NoObf/RenderAPIGame.cs-282-		game.DestroyFrameBuffer(fb);
+Vintagestory.Client.NoObf/RenderAPIGame.cs-283-	}
+Vintagestory.Client.NoObf/RenderAPIGame.cs-284-
+Vintagestory.Client.NoObf/RenderAPIGame.cs:285:	public override void RenderRectangle(float posX, float posY, float posZ, float width, float height, int color)
+Vintagestory.Client.NoObf/RenderAPIGame.cs-286-	{
+Vintagestory.Client.NoObf/RenderAPIGame.cs-287-		MeshRef vao = whiteRectangleRef;
+Vintagestory.Client.NoObf/RenderAPIGame.cs-288-		Vec4f outVal = new Vec4f();
+Vintagestory.Client.NoObf/RenderAPIGame.cs-289-		game.guiShaderProg.RgbaIn = ColorUtil.ToRGBAVec4f(color, ref outVal);
+Vintagestory.Client.NoObf/RenderAPIGame.cs-290-		game.guiShaderProg.ExtraGlow = 0;
+Vintagestory.Client.NoObf/RenderAPIGame.cs-291-		game.guiShaderProg.ApplyColor = 0;
+Vintagestory.Client.NoObf/RenderAPIGame.cs-292-		game.guiShaderProg.Tex2d2D = 0;
+Vintagestory.Client.NoObf/RenderAPIGame.cs-293-		game.guiShaderProg.NoTexture = 1f;
+Vintagestory.Client.NoObf/RenderAPIGame.cs-294-		game.guiShaderProg.OverlayOpacity = 0f;
+Vintagestory.Client.NoObf/RenderAPIGame.cs-295-		game.GlPushMatrix();
+Vintagestory.Client.NoObf/RenderAPIGame.cs-296-		game.GlTranslate(posX, posY, posZ);
+Vintagestory.Client.NoObf/RenderAPIGame.cs-297-		game.GlScale(width, height, 0.0);
+Vintagestory.Client.NoObf/RenderAPIGame.cs-298-		game.GlScale(0.5, 0.5, 0.0);
+Vintagestory.Client.NoObf/RenderAPIGame.cs-299-		game.GlTranslate(1.0, 1.0, 0.0);
+Vintagestory.Client.NoObf/RenderAPIGame.cs-300-		plat.GLLineWidth(1f);
+Vintagestory.Client.NoObf/RenderAPIGame.cs-301-		plat.SmoothLines(on: false);
+Vintagestory.Client.NoObf/RenderAPIGame.cs-302-		plat.GlToggleBlend(on: true);
+Vintagestory.Client.NoObf/RenderAPIGame.cs-303-		game.guiShaderProg.ProjectionMatrix = game.CurrentProjectionMatrix;
+Vintagestory.Client.NoObf/RenderAPIGame.cs-304-		game.guiShaderProg.ModelViewMatrix = game.CurrentModelViewMatrix;
+Vintagestory.Client.NoObf/RenderAPIGame.cs-305-		plat.RenderMesh(vao);
+Vintagestory.Client.NoObf/RenderAPIGame.cs-306-		game.GlPopMatrix();
+Vintagestory.Client.NoObf/RenderAPIGame.cs-307-		game.guiShaderProg.NoTexture = 0f;
+Vintagestory.Client.NoObf/RenderAPIGame.cs-308-	}
+Vintagestory.Client.NoObf/RenderAPIGame.cs-309-
+Vintagestory.Client.NoObf/RenderAPIGame.cs-310-	public override void RenderLine(BlockPos origin, float posX1, float posY1, float posZ1, float posX2, float posY2, float posZ2, int color)
+--
+Vintagestory.Client/RenderAPIBase.cs-650-	}
+Vintagestory.Client/RenderAPIBase.cs-651-
+Vintagestory.Client/RenderAPIBase.cs-652-	public virtual void Render2DTexture(int textureid, ElementBounds bounds, float z = 50f, Vec4f color = null)
+Vintagestory.Client/RenderAPIBase.cs-653-	{
+Vintagestory.Client/RenderAPIBase.cs-654-		throw new NotImplementedException();
+Vintagestory.Client/RenderAPIBase.cs-655-	}
+Vintagestory.Client/RenderAPIBase.cs-656-
+Vintagestory.Client/RenderAPIBase.cs-657-	public virtual void Render2DLoadedTexture(LoadedTexture textTexture, float posX, float posY, float z = 50f)
+Vintagestory.Client/RenderAPIBase.cs-658-	{
+Vintagestory.Client/RenderAPIBase.cs-659-		throw new NotImplementedException();
+Vintagestory.Client/RenderAPIBase.cs-660-	}
+Vintagestory.Client/RenderAPIBase.cs-661-
+Vintagestory.Client/RenderAPIBase.cs:662:	public virtual void RenderRectangle(float posX, float posY, float posZ, float width, float height, int color)
+Vintagestory.Client/RenderAPIBase.cs-663-	{
+Vintagestory.Client/RenderAPIBase.cs-664-		throw new NotImplementedException();
+Vintagestory.Client/RenderAPIBase.cs-665-	}
+Vintagestory.Client/RenderAPIBase.cs-666-
+Vintagestory.Client/RenderAPIBase.cs-667-	public virtual void RenderEntityToGui(float dt, Entity entity, double posX, double posY, double posZ, float yawDelta, float size, int color)
+Vintagestory.Client/RenderAPIBase.cs-668-	{
+Vintagestory.Client/RenderAPIBase.cs-669-		throw new NotImplementedException();
+Vintagestory.Client/RenderAPIBase.cs-670-	}
+Vintagestory.Client/RenderAPIBase.cs-671-
+Vintagestory.Client/RenderAPIBase.cs-672-	public void GLDepthMask(bool on)
+Vintagestory.Client/RenderAPIBase.cs-673-	{
+Vintagestory.Client/RenderAPIBase.cs-674-		plat.GlDepthMask(on);
+Vintagestory.Client/RenderAPIBase.cs-675-	}
+Vintagestory.Client/RenderAPIBase.cs-676-
+Vintagestory.Client/RenderAPIBase.cs-677-	public virtual void GenTexture(RawTexture texture)
+Vintagestory.Client/RenderAPIBase.cs-678-	{
+Vintagestory.Client/RenderAPIBase.cs-679-		plat.GenTexture(texture);
+Vintagestory.Client/RenderAPIBase.cs-680-	}
+Vintagestory.Client/RenderAPIBase.cs-681-
+Vintagestory.Client/RenderAPIBase.cs-682-	public virtual void GetOrLoadTexture(AssetLocation name, ref LoadedTexture intoTexture)
+Vintagestory.Client/RenderAPIBase.cs-683-	{
+Vintagestory.Client/RenderAPIBase.cs-684-		throw new NotImplementedException();
+Vintagestory.Client/RenderAPIBase.cs-685-	}
+Vintagestory.Client/RenderAPIBase.cs-686-
+Vintagestory.Client/RenderAPIBase.cs-687-	public virtual void GetOrLoadTexture(AssetLocation name, BitmapRef bmp, ref LoadedTexture intoTexture)
+--
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-147-		Mat4f.Translate(mvMatrix, mvMatrix, Vec3Utilsf.FromValues(1f, 1f, z));
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-148-		gui.ProjectionMatrix = pMatrix;
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-149-		gui.ModelViewMatrix = mvMatrix;
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-150-		plat.RenderMesh(quadModel);
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-151-		gui.Stop();
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-152-	}
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-153-
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-154-	public override void Render2DLoadedTexture(LoadedTexture textTexture, float posX, float posY, float z = 50f)
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-155-	{
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-156-		Render2DTexture(textTexture.TextureId, posX, posY, textTexture.Width, textTexture.Height, z);
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-157-	}
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-158-
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs:159:	public override void RenderRectangle(float posX, float posY, float posZ, float width, float height, int color)
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-160-	{
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-161-		ShaderProgramGui gui = ShaderPrograms.Gui;
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-162-		gui.Use();
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-163-		if (whiteRectangleRef == null)
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-164-		{
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-165-			MeshData rectangle = LineMeshUtil.GetRectangle(-1);
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-166-			whiteRectangleRef = plat.UploadMesh(rectangle);
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-167-		}
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-168-		MeshRef vao = whiteRectangleRef;
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-169-		Vec4f outVal = new Vec4f();
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-170-		gui.RgbaIn = ColorUtil.ToRGBAVec4f(color, ref outVal);
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-171-		gui.ExtraGlow = 0;
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-172-		gui.ApplyColor = 0;
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-173-		gui.Tex2d2D = 0;
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-174-		gui.NoTexture = 1f;
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-175-		gui.OverlayOpacity = 0f;
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-176-		gui.DarkEdges = 0;
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-177-		gui.NormalShaded = 0;
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-178-		Mat4f.Identity(mvMatrix);
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-179-		Mat4f.Translate(mvMatrix, mvMatrix, Vec3Utilsf.FromValues(posX, posY, 0f));
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-180-		Mat4f.Scale(mvMatrix, mvMatrix, Vec3Utilsf.FromValues(width, height, 0f));
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-181-		Mat4f.Scale(mvMatrix, mvMatrix, Vec3Utilsf.FromValues(0.5f, 0.5f, 0f));
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-182-		Mat4f.Translate(mvMatrix, mvMatrix, Vec3Utilsf.FromValues(1f, 1f, posZ));
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-183-		gui.ProjectionMatrix = pMatrix;
+Vintagestory.Client.Gui/MainMenuRenderAPI.cs-184-		gui.ModelViewMatrix = mvMatrix;

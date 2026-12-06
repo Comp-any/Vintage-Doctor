@@ -1,0 +1,38 @@
+Vintagestory.API.Client/IRenderAPI.cs-770-	/// <param name="z"></param>
+Vintagestory.API.Client/IRenderAPI.cs-771-	void Render2DLoadedTexture(LoadedTexture textTexture, float posX, float posY, float z = 50f);
+Vintagestory.API.Client/IRenderAPI.cs-772-
+Vintagestory.API.Client/IRenderAPI.cs-773-	/// <summary>
+Vintagestory.API.Client/IRenderAPI.cs-774-	/// Renders a rectangle outline at given position
+Vintagestory.API.Client/IRenderAPI.cs-775-	/// </summary>
+Vintagestory.API.Client/IRenderAPI.cs-776-	/// <param name="posX"></param>
+Vintagestory.API.Client/IRenderAPI.cs-777-	/// <param name="posY"></param>
+Vintagestory.API.Client/IRenderAPI.cs-778-	/// <param name="posZ"></param>
+Vintagestory.API.Client/IRenderAPI.cs-779-	/// <param name="width"></param>
+Vintagestory.API.Client/IRenderAPI.cs-780-	/// <param name="height"></param>
+Vintagestory.API.Client/IRenderAPI.cs-781-	/// <param name="color"></param>
+Vintagestory.API.Client/IRenderAPI.cs:782:	void RenderRectangle(float posX, float posY, float posZ, float width, float height, int color);
+Vintagestory.API.Client/IRenderAPI.cs-783-
+Vintagestory.API.Client/IRenderAPI.cs-784-	/// <summary>
+Vintagestory.API.Client/IRenderAPI.cs-785-	/// Inefficiently renders a line between 2 points 
+Vintagestory.API.Client/IRenderAPI.cs-786-	/// </summary>
+Vintagestory.API.Client/IRenderAPI.cs-787-	/// <param name="origin"></param>
+Vintagestory.API.Client/IRenderAPI.cs-788-	/// <param name="posX1"></param>
+Vintagestory.API.Client/IRenderAPI.cs-789-	/// <param name="posY1"></param>
+Vintagestory.API.Client/IRenderAPI.cs-790-	/// <param name="posZ1"></param>
+Vintagestory.API.Client/IRenderAPI.cs-791-	/// <param name="posX2"></param>
+Vintagestory.API.Client/IRenderAPI.cs-792-	/// <param name="posY2"></param>
+Vintagestory.API.Client/IRenderAPI.cs-793-	/// <param name="posZ2"></param>
+Vintagestory.API.Client/IRenderAPI.cs-794-	/// <param name="color"></param>
+Vintagestory.API.Client/IRenderAPI.cs-795-	void RenderLine(BlockPos origin, float posX1, float posY1, float posZ1, float posX2, float posY2, float posZ2, int color);
+Vintagestory.API.Client/IRenderAPI.cs-796-
+Vintagestory.API.Client/IRenderAPI.cs-797-	FrameBufferRef CreateFrameBuffer(LoadedTexture intoTexture);
+Vintagestory.API.Client/IRenderAPI.cs-798-
+Vintagestory.API.Client/IRenderAPI.cs-799-	FrameBufferRef CreateFrameBuffer(FramebufferAttrs fbattributes);
+Vintagestory.API.Client/IRenderAPI.cs-800-
+Vintagestory.API.Client/IRenderAPI.cs-801-	void ClearFrameBuffer(FrameBufferRef framebuffer, float[] clearColor, bool clearDepthBuffer = true, bool clearColorBuffers = true);
+Vintagestory.API.Client/IRenderAPI.cs-802-
+Vintagestory.API.Client/IRenderAPI.cs-803-	void RenderTextureIntoFrameBuffer(int atlasTextureId, LoadedTexture fromTexture, float sourceX, float sourceY, float sourceWidth, float sourceHeight, FrameBufferRef fb, float targetX, float targetY, float alphaTest = 0.005f);
+Vintagestory.API.Client/IRenderAPI.cs-804-
+Vintagestory.API.Client/IRenderAPI.cs-805-	void DestroyFrameBuffer(FrameBufferRef fb);
+Vintagestory.API.Client/IRenderAPI.cs-806-
+Vintagestory.API.Client/IRenderAPI.cs-807-	/// <summary>

@@ -1,0 +1,116 @@
+Vintagestory.Client.NoObf/GuiManager.cs-88-			if ((inventory != null && !inventory.HasOpened(game.player)) || !flag)
+Vintagestory.Client.NoObf/GuiManager.cs-89-			{
+Vintagestory.Client.NoObf/GuiManager.cs-90-				inventoryMgr.currentHoveredSlot = null;
+Vintagestory.Client.NoObf/GuiManager.cs-91-			}
+Vintagestory.Client.NoObf/GuiManager.cs-92-		}
+Vintagestory.Client.NoObf/GuiManager.cs-93-		if (game.OpenedGuis.FirstOrDefault((GuiDialog dlg) => dlg.Focused) == null)
+Vintagestory.Client.NoObf/GuiManager.cs-94-		{
+Vintagestory.Client.NoObf/GuiManager.cs-95-			GuiDialog dialog2 = game.OpenedGuis.FirstOrDefault((GuiDialog dlg) => dlg.Focusable);
+Vintagestory.Client.NoObf/GuiManager.cs-96-			RequestFocus(dialog2);
+Vintagestory.Client.NoObf/GuiManager.cs-97-		}
+Vintagestory.Client.NoObf/GuiManager.cs-98-		if (!flag)
+Vintagestory.Client.NoObf/GuiManager.cs-99-		{
+Vintagestory.Client.NoObf/GuiManager.cs:100:			game.UpdateFreeMouse();
+Vintagestory.Client.NoObf/GuiManager.cs-101-		}
+Vintagestory.Client.NoObf/GuiManager.cs-102-	}
+Vintagestory.Client.NoObf/GuiManager.cs-103-
+Vintagestory.Client.NoObf/GuiManager.cs-104-	internal void OnGuiOpened(GuiDialog dialog)
+Vintagestory.Client.NoObf/GuiManager.cs-105-	{
+Vintagestory.Client.NoObf/GuiManager.cs-106-		if (game.OpenedGuis.Contains(dialog))
+Vintagestory.Client.NoObf/GuiManager.cs-107-		{
+Vintagestory.Client.NoObf/GuiManager.cs-108-			game.OpenedGuis.Remove(dialog);
+Vintagestory.Client.NoObf/GuiManager.cs-109-		}
+Vintagestory.Client.NoObf/GuiManager.cs-110-		int num = game.OpenedGuis.FindIndex((GuiDialog d) => dialog.DrawOrder >= d.DrawOrder);
+Vintagestory.Client.NoObf/GuiManager.cs-111-		if (num >= 0)
+Vintagestory.Client.NoObf/GuiManager.cs-112-		{
+Vintagestory.Client.NoObf/GuiManager.cs-113-			game.OpenedGuis.Insert(num, dialog);
+Vintagestory.Client.NoObf/GuiManager.cs-114-		}
+Vintagestory.Client.NoObf/GuiManager.cs-115-		else
+Vintagestory.Client.NoObf/GuiManager.cs-116-		{
+Vintagestory.Client.NoObf/GuiManager.cs-117-			game.OpenedGuis.Add(dialog);
+Vintagestory.Client.NoObf/GuiManager.cs-118-		}
+Vintagestory.Client.NoObf/GuiManager.cs-119-	}
+Vintagestory.Client.NoObf/GuiManager.cs-120-
+Vintagestory.Client.NoObf/GuiManager.cs-121-	internal void RequestFocus(GuiDialog dialog)
+Vintagestory.Client.NoObf/GuiManager.cs-122-	{
+Vintagestory.Client.NoObf/GuiManager.cs-123-		if (!game.LoadedGuis.Contains(dialog))
+Vintagestory.Client.NoObf/GuiManager.cs-124-		{
+Vintagestory.Client.NoObf/GuiManager.cs-125-			game.Logger.Error("The dialog {0} requested focus, but was not added yet. Missing call to api.Gui.RegisterDialog()", dialog.DebugName);
+--
+Vintagestory.Client.NoObf/ClientMain.cs-1096-	public void MainRenderLoop(float dt)
+Vintagestory.Client.NoObf/ClientMain.cs-1097-	{
+Vintagestory.Client.NoObf/ClientMain.cs-1098-		ScreenManager.FrameProfiler.Mark("mrl");
+Vintagestory.Client.NoObf/ClientMain.cs-1099-		if ((timelapsedCurrent += timelapse) > timelapseEnd)
+Vintagestory.Client.NoObf/ClientMain.cs-1100-		{
+Vintagestory.Client.NoObf/ClientMain.cs-1101-			timelapse = 0f;
+Vintagestory.Client.NoObf/ClientMain.cs-1102-			timelapsedCurrent = 0f;
+Vintagestory.Client.NoObf/ClientMain.cs-1103-			timelapseEnd = float.MaxValue;
+Vintagestory.Client.NoObf/ClientMain.cs-1104-			ShouldRender2DOverlays = true;
+Vintagestory.Client.NoObf/ClientMain.cs-1105-		}
+Vintagestory.Client.NoObf/ClientMain.cs-1106-		GameWorldCalendar.Timelapse = timelapsedCurrent;
+Vintagestory.Client.NoObf/ClientMain.cs-1107-		UpdateResize();
+Vintagestory.Client.NoObf/ClientMain.cs:1108:		UpdateFreeMouse();
+Vintagestory.Client.NoObf/ClientMain.cs-1109-		UpdateCameraYawPitch(dt);
+Vintagestory.Client.NoObf/ClientMain.cs-1110-		if (EntityPlayer?.Pos != null)
+Vintagestory.Client.NoObf/ClientMain.cs-1111-		{
+Vintagestory.Client.NoObf/ClientMain.cs-1112-			shUniforms.FlagFogDensity = AmbientManager.BlendedFlatFogDensity;
+Vintagestory.Client.NoObf/ClientMain.cs-1113-			shUniforms.FlatFogStartYPos = AmbientManager.BlendedFlatFogYPosForShader;
+Vintagestory.Client.NoObf/ClientMain.cs-1114-		}
+Vintagestory.Client.NoObf/ClientMain.cs-1115-		if (!IsPaused)
+Vintagestory.Client.NoObf/ClientMain.cs-1116-		{
+Vintagestory.Client.NoObf/ClientMain.cs-1117-			eventManager?.TriggerGameTick(InWorldEllapsedMs, this);
+Vintagestory.Client.NoObf/ClientMain.cs-1118-		}
+Vintagestory.Client.NoObf/ClientMain.cs-1119-		ScreenManager.FrameProfiler.Mark("gametick");
+Vintagestory.Client.NoObf/ClientMain.cs-1120-		if (LagSimulation)
+Vintagestory.Client.NoObf/ClientMain.cs-1121-		{
+Vintagestory.Client.NoObf/ClientMain.cs-1122-			Platform.ThreadSpinWait(10000000);
+Vintagestory.Client.NoObf/ClientMain.cs-1123-		}
+Vintagestory.Client.NoObf/ClientMain.cs-1124-		shUniforms.Update(dt, api);
+Vintagestory.Client.NoObf/ClientMain.cs-1125-		shUniforms.ZNear = MainCamera.ZNear;
+Vintagestory.Client.NoObf/ClientMain.cs-1126-		shUniforms.ZFar = MainCamera.ZFar;
+Vintagestory.Client.NoObf/ClientMain.cs-1127-		TriggerRenderStage(EnumRenderStage.Before, dt);
+Vintagestory.Client.NoObf/ClientMain.cs-1128-		Platform.GlEnableDepthTest();
+Vintagestory.Client.NoObf/ClientMain.cs-1129-		Platform.GlDepthMask(flag: true);
+Vintagestory.Client.NoObf/ClientMain.cs-1130-		ScreenManager.FrameProfiler.Mark("rendOpaque-12before");
+Vintagestory.Client.NoObf/ClientMain.cs-1131-		if (AmbientManager.ShadowQuality > 0 && (double)AmbientManager.DropShadowIntensity > 0.01)
+Vintagestory.Client.NoObf/ClientMain.cs-1132-		{
+Vintagestory.Client.NoObf/ClientMain.cs-1133-			TriggerRenderStage(EnumRenderStage.ShadowFar, dt);
+--
+Vintagestory.Client.NoObf/ClientMain.cs-2112-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2113-		array = clientSystems;
+Vintagestory.Client.NoObf/ClientMain.cs-2114-		for (int i = 0; i < array.Length; i++)
+Vintagestory.Client.NoObf/ClientMain.cs-2115-		{
+Vintagestory.Client.NoObf/ClientMain.cs-2116-			array[i].OnMouseMove(args);
+Vintagestory.Client.NoObf/ClientMain.cs-2117-			if (args.Handled)
+Vintagestory.Client.NoObf/ClientMain.cs-2118-			{
+Vintagestory.Client.NoObf/ClientMain.cs-2119-				break;
+Vintagestory.Client.NoObf/ClientMain.cs-2120-			}
+Vintagestory.Client.NoObf/ClientMain.cs-2121-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2122-	}
+Vintagestory.Client.NoObf/ClientMain.cs-2123-
+Vintagestory.Client.NoObf/ClientMain.cs:2124:	public void UpdateFreeMouse()
+Vintagestory.Client.NoObf/ClientMain.cs-2125-	{
+Vintagestory.Client.NoObf/ClientMain.cs-2126-		int keyCode = ScreenManager.hotkeyManager.HotKeys["togglemousecontrol"].CurrentMapping.KeyCode;
+Vintagestory.Client.NoObf/ClientMain.cs-2127-		bool flag = KeyboardState[keyCode];
+Vintagestory.Client.NoObf/ClientMain.cs-2128-		bool flag2 = OpenedGuis.Where((GuiDialog gui) => gui.DialogType == EnumDialogType.Dialog).Any((GuiDialog dlg) => dlg.PrefersUngrabbedMouse);
+Vintagestory.Client.NoObf/ClientMain.cs-2129-		bool flag3 = OpenedGuis.Any((GuiDialog gui) => gui.DisableMouseGrab);
+Vintagestory.Client.NoObf/ClientMain.cs-2130-		bool mouseGrabbed = MouseGrabbed;
+Vintagestory.Client.NoObf/ClientMain.cs-2131-		MouseGrabbed = ScreenManager.Platform.IsFocused && !exitToDisconnectScreen && !exitToMainMenu && BlocksReceivedAndLoaded && !flag3 && ((DialogsOpened == 0 || (ClientSettings.ImmersiveMouseMode && !flag2)) ^ flag);
+Vintagestory.Client.NoObf/ClientMain.cs-2132-		mouseWorldInteractAnyway = !MouseGrabbed && !flag2;
+Vintagestory.Client.NoObf/ClientMain.cs-2133-		if (!mouseGrabbed && MouseGrabbed)
+Vintagestory.Client.NoObf/ClientMain.cs-2134-		{
+Vintagestory.Client.NoObf/ClientMain.cs-2135-			float num = GameMath.AngleRadDistance(EntityPlayer.Pos.Yaw, EntityPlayer.WalkYaw);
+Vintagestory.Client.NoObf/ClientMain.cs-2136-			EntityPlayer.Pos.Yaw += num;
+Vintagestory.Client.NoObf/ClientMain.cs-2137-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2138-	}
+Vintagestory.Client.NoObf/ClientMain.cs-2139-
+Vintagestory.Client.NoObf/ClientMain.cs-2140-	public void UpdateCameraYawPitch(float dt)
+Vintagestory.Client.NoObf/ClientMain.cs-2141-	{
+Vintagestory.Client.NoObf/ClientMain.cs-2142-		double num = GameMath.Clamp(dt / (1f / 75f), 0f, 3f);
+Vintagestory.Client.NoObf/ClientMain.cs-2143-		double num2 = GameMath.Clamp((double)((float)ClientSettings.MouseSmoothing / 100f) * num, 0.009999999776482582, 1.0);
+Vintagestory.Client.NoObf/ClientMain.cs-2144-		float num3 = 0.5f * (float)num;
+Vintagestory.Client.NoObf/ClientMain.cs-2145-		if (player.Entity.Swimming && player.CameraMode == EnumCameraMode.FirstPerson && swimmingMouseSmoothing > 0f)
+Vintagestory.Client.NoObf/ClientMain.cs-2146-		{
+Vintagestory.Client.NoObf/ClientMain.cs-2147-			num2 = GameMath.Clamp(1f - swimmingMouseSmoothing, 0f, 1f);
+Vintagestory.Client.NoObf/ClientMain.cs-2148-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2149-		double num4 = num2 * (MouseDeltaX - DelayedMouseDeltaX);
