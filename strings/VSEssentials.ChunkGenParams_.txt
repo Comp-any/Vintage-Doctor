@@ -1,0 +1,110 @@
+Vintagestory.ServerMods/GenStructures.cs-212-	}
+Vintagestory.ServerMods/GenStructures.cs-213-
+Vintagestory.ServerMods/GenStructures.cs-214-	private void OnChunkColumnGenPostPass(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenStructures.cs-215-	{
+Vintagestory.ServerMods/GenStructures.cs-216-		if (TerraGenConfig.GenerateStructures)
+Vintagestory.ServerMods/GenStructures.cs-217-		{
+Vintagestory.ServerMods/GenStructures.cs-218-			IStructureLocation intersectingStructure = GetIntersectingStructure(request.ChunkX * 32 + 16, request.ChunkZ * 32 + 16, ModStdWorldGen.StructuresHashCode);
+Vintagestory.ServerMods/GenStructures.cs-219-			IServerChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenStructures.cs-220-			int chunkX = request.ChunkX;
+Vintagestory.ServerMods/GenStructures.cs-221-			int chunkZ = request.ChunkZ;
+Vintagestory.ServerMods/GenStructures.cs-222-			worldgenBlockAccessor.BeginColumn();
+Vintagestory.ServerMods/GenStructures.cs-223-			IMapRegion mapRegion = chunks[0].MapChunk.MapRegion;
+Vintagestory.ServerMods/GenStructures.cs:224:			DoGenStructures(mapRegion, chunkX, chunkZ, postPass: true, intersectingStructure?.Code, request.ChunkGenParams);
+Vintagestory.ServerMods/GenStructures.cs:225:			TryGenVillages(mapRegion, chunkX, chunkZ, postPass: true, request.ChunkGenParams);
+Vintagestory.ServerMods/GenStructures.cs-226-		}
+Vintagestory.ServerMods/GenStructures.cs-227-	}
+Vintagestory.ServerMods/GenStructures.cs-228-
+Vintagestory.ServerMods/GenStructures.cs-229-	private void OnChunkColumnGen(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenStructures.cs-230-	{
+Vintagestory.ServerMods/GenStructures.cs-231-		if (TerraGenConfig.GenerateStructures)
+Vintagestory.ServerMods/GenStructures.cs-232-		{
+Vintagestory.ServerMods/GenStructures.cs-233-			IStructureLocation intersectingStructure = GetIntersectingStructure(request.ChunkX * 32 + 16, request.ChunkZ * 32 + 16, ModStdWorldGen.StructuresHashCode);
+Vintagestory.ServerMods/GenStructures.cs-234-			IServerChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenStructures.cs-235-			int chunkX = request.ChunkX;
+Vintagestory.ServerMods/GenStructures.cs-236-			int chunkZ = request.ChunkZ;
+Vintagestory.ServerMods/GenStructures.cs-237-			worldgenBlockAccessor.BeginColumn();
+Vintagestory.ServerMods/GenStructures.cs-238-			IMapRegion mapRegion = chunks[0].MapChunk.MapRegion;
+Vintagestory.ServerMods/GenStructures.cs-239-			IntDataMap2D climateMap = mapRegion.ClimateMap;
+Vintagestory.ServerMods/GenStructures.cs-240-			IntDataMap2D forestMap = mapRegion.ForestMap;
+Vintagestory.ServerMods/GenStructures.cs-241-			int num = chunkX % regionChunkSize;
+Vintagestory.ServerMods/GenStructures.cs-242-			int num2 = chunkZ % regionChunkSize;
+Vintagestory.ServerMods/GenStructures.cs-243-			float num3 = (float)climateMap.InnerSize / (float)regionChunkSize;
+Vintagestory.ServerMods/GenStructures.cs-244-			climateUpLeft = climateMap.GetUnpaddedInt((int)((float)num * num3), (int)((float)num2 * num3));
+Vintagestory.ServerMods/GenStructures.cs-245-			climateUpRight = climateMap.GetUnpaddedInt((int)((float)num * num3 + num3), (int)((float)num2 * num3));
+Vintagestory.ServerMods/GenStructures.cs-246-			climateBotLeft = climateMap.GetUnpaddedInt((int)((float)num * num3), (int)((float)num2 * num3 + num3));
+Vintagestory.ServerMods/GenStructures.cs-247-			climateBotRight = climateMap.GetUnpaddedInt((int)((float)num * num3 + num3), (int)((float)num2 * num3 + num3));
+Vintagestory.ServerMods/GenStructures.cs-248-			_ = (float)forestMap.InnerSize / (float)regionChunkSize;
+Vintagestory.ServerMods/GenStructures.cs-249-			forestUpLeft = forestMap.GetUnpaddedInt((int)((float)num * num3), (int)((float)num2 * num3));
+Vintagestory.ServerMods/GenStructures.cs-250-			forestUpRight = forestMap.GetUnpaddedInt((int)((float)num * num3 + num3), (int)((float)num2 * num3));
+Vintagestory.ServerMods/GenStructures.cs-251-			forestBotLeft = forestMap.GetUnpaddedInt((int)((float)num * num3), (int)((float)num2 * num3 + num3));
+Vintagestory.ServerMods/GenStructures.cs-252-			forestBotRight = forestMap.GetUnpaddedInt((int)((float)num * num3 + num3), (int)((float)num2 * num3 + num3));
+Vintagestory.ServerMods/GenStructures.cs-253-			heightmap = chunks[0].MapChunk.WorldGenTerrainHeightMap;
+Vintagestory.ServerMods/GenStructures.cs:254:			DoGenStructures(mapRegion, chunkX, chunkZ, postPass: false, intersectingStructure?.Code, request.ChunkGenParams);
+Vintagestory.ServerMods/GenStructures.cs-255-			if (intersectingStructure == null)
+Vintagestory.ServerMods/GenStructures.cs-256-			{
+Vintagestory.ServerMods/GenStructures.cs:257:				TryGenVillages(mapRegion, chunkX, chunkZ, postPass: false, request.ChunkGenParams);
+Vintagestory.ServerMods/GenStructures.cs-258-			}
+Vintagestory.ServerMods/GenStructures.cs-259-		}
+Vintagestory.ServerMods/GenStructures.cs-260-	}
+Vintagestory.ServerMods/GenStructures.cs-261-
+Vintagestory.ServerMods/GenStructures.cs-262-	private void DoGenStructures(IMapRegion region, int chunkX, int chunkZ, bool postPass, string locationCode, ITreeAttribute chunkGenParams = null)
+Vintagestory.ServerMods/GenStructures.cs-263-	{
+Vintagestory.ServerMods/GenStructures.cs-264-		if (locationCode != null)
+Vintagestory.ServerMods/GenStructures.cs-265-		{
+Vintagestory.ServerMods/GenStructures.cs-266-			if (!StoryStructures.TryGetValue(locationCode, out var value))
+Vintagestory.ServerMods/GenStructures.cs-267-			{
+Vintagestory.ServerMods/GenStructures.cs-268-				return;
+Vintagestory.ServerMods/GenStructures.cs-269-			}
+Vintagestory.ServerMods/GenStructures.cs-270-			shuffledStructures = new WorldGenStructure[value.Length];
+Vintagestory.ServerMods/GenStructures.cs-271-			for (int i = 0; i < value.Length; i++)
+Vintagestory.ServerMods/GenStructures.cs-272-			{
+Vintagestory.ServerMods/GenStructures.cs-273-				shuffledStructures[i] = value[i];
+Vintagestory.ServerMods/GenStructures.cs-274-			}
+Vintagestory.ServerMods/GenStructures.cs-275-		}
+Vintagestory.ServerMods/GenStructures.cs-276-		else
+Vintagestory.ServerMods/GenStructures.cs-277-		{
+Vintagestory.ServerMods/GenStructures.cs-278-			shuffledStructures = new WorldGenStructure[scfg.Structures.Length];
+Vintagestory.ServerMods/GenStructures.cs-279-			for (int j = 0; j < shuffledStructures.Length; j++)
+Vintagestory.ServerMods/GenStructures.cs-280-			{
+Vintagestory.ServerMods/GenStructures.cs-281-				shuffledStructures[j] = scfg.Structures[j];
+Vintagestory.ServerMods/GenStructures.cs-282-			}
+--
+Vintagestory.ServerMods/WgenCommands.cs-1684-							{
+Vintagestory.ServerMods/WgenCommands.cs-1685-								for (int i = 0; i < api.WorldManager.MapSizeY / 32; i++)
+Vintagestory.ServerMods/WgenCommands.cs-1686-								{
+Vintagestory.ServerMods/WgenCommands.cs-1687-									api.WorldManager.BroadcastChunk(coord5.X, i, coord5.Y);
+Vintagestory.ServerMods/WgenCommands.cs-1688-								}
+Vintagestory.ServerMods/WgenCommands.cs-1689-							}
+Vintagestory.ServerMods/WgenCommands.cs-1690-							foreach (Vec2i regCoord2 in regCoords)
+Vintagestory.ServerMods/WgenCommands.cs-1691-							{
+Vintagestory.ServerMods/WgenCommands.cs-1692-								api.WorldManager.BroadcastMapRegion(regCoord2.X, regCoord2.Y);
+Vintagestory.ServerMods/WgenCommands.cs-1693-							}
+Vintagestory.ServerMods/WgenCommands.cs-1694-						}
+Vintagestory.ServerMods/WgenCommands.cs-1695-					},
+Vintagestory.ServerMods/WgenCommands.cs:1696:					ChunkGenParams = treeAttribute
+Vintagestory.ServerMods/WgenCommands.cs-1697-				});
+Vintagestory.ServerMods/WgenCommands.cs-1698-			}
+Vintagestory.ServerMods/WgenCommands.cs-1699-		}
+Vintagestory.ServerMods/WgenCommands.cs-1700-		else if (!deleteRegion)
+Vintagestory.ServerMods/WgenCommands.cs-1701-		{
+Vintagestory.ServerMods/WgenCommands.cs-1702-			foreach (Vec2i coord2 in coords)
+Vintagestory.ServerMods/WgenCommands.cs-1703-			{
+Vintagestory.ServerMods/WgenCommands.cs-1704-				long index2d = api.WorldManager.MapRegionIndex2D(coord2.X / num, coord2.Y / num);
+Vintagestory.ServerMods/WgenCommands.cs-1705-				IMapRegion mapRegion2 = api.WorldManager.GetMapRegion(index2d);
+Vintagestory.ServerMods/WgenCommands.cs-1706-				if (mapRegion2 != null && mapRegion2.GeneratedStructures.Count > 0)
+Vintagestory.ServerMods/WgenCommands.cs-1707-				{
+Vintagestory.ServerMods/WgenCommands.cs-1708-					List<GeneratedStructure> generatedStructures = mapRegion2.GeneratedStructures;
+Vintagestory.ServerMods/WgenCommands.cs-1709-					List<GeneratedStructure> structures2 = generatedStructures.Where((GeneratedStructure s) => coord2.X == s.Location.X1 / 32 && coord2.Y == s.Location.Z1 / 32).ToList();
+Vintagestory.ServerMods/WgenCommands.cs-1710-					modSys.TriggerStructuresDeleted(structures2);
+Vintagestory.ServerMods/WgenCommands.cs-1711-					generatedStructures.RemoveAll((GeneratedStructure s) => structures2.Contains(s));
+Vintagestory.ServerMods/WgenCommands.cs-1712-				}
+Vintagestory.ServerMods/WgenCommands.cs-1713-			}
+Vintagestory.ServerMods/WgenCommands.cs-1714-		}
+Vintagestory.ServerMods/WgenCommands.cs-1715-		int count = coords.Count;
+Vintagestory.ServerMods/WgenCommands.cs-1716-		if (onlydelete)
+Vintagestory.ServerMods/WgenCommands.cs-1717-		{
+Vintagestory.ServerMods/WgenCommands.cs-1718-			return TextCommandResult.Success("Deleted " + count + " chunk columns" + (deleteRegion ? " and regions" : ""));
+Vintagestory.ServerMods/WgenCommands.cs-1719-		}
+Vintagestory.ServerMods/WgenCommands.cs-1720-		return TextCommandResult.Success("Reloaded landforms and regenerating " + count + " chunk columns" + (deleteRegion ? " and regions" : ""));
+Vintagestory.ServerMods/WgenCommands.cs-1721-	}

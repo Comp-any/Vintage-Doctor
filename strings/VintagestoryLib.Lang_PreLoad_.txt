@@ -1,0 +1,116 @@
+Vintagestory.Server/ServerProgram.cs-89-		}
+Vintagestory.Server/ServerProgram.cs-90-	}
+Vintagestory.Server/ServerProgram.cs-91-
+Vintagestory.Server/ServerProgram.cs-92-	private void Main()
+Vintagestory.Server/ServerProgram.cs-93-	{
+Vintagestory.Server/ServerProgram.cs-94-		ServerMain.xPlatInterface = XPlatformInterfaces.GetInterface();
+Vintagestory.Server/ServerProgram.cs-95-		Signals[0] = PosixSignalRegistration.Create(PosixSignal.SIGTERM, OnExit);
+Vintagestory.Server/ServerProgram.cs-96-		Signals[1] = PosixSignalRegistration.Create(PosixSignal.SIGINT, OnExit);
+Vintagestory.Server/ServerProgram.cs-97-		Signals[2] = PosixSignalRegistration.Create(PosixSignal.SIGQUIT, OnExit);
+Vintagestory.Server/ServerProgram.cs-98-		ServerMain.Logger = new ServerLogger(progArgs);
+Vintagestory.Server/ServerProgram.cs-99-		TyronThreadPool.Inst.Logger = ServerMain.Logger;
+Vintagestory.Server/ServerProgram.cs-100-		AppDomain.CurrentDomain.UnhandledException += HandleUnhandledException;
+Vintagestory.Server/ServerProgram.cs:101:		Lang.PreLoad(ServerMain.Logger, GamePaths.AssetsPath, ServerSettings.Language);
+Vintagestory.Server/ServerProgram.cs-102-		if (!CleanInstallCheck.IsCleanInstall())
+Vintagestory.Server/ServerProgram.cs-103-		{
+Vintagestory.Server/ServerProgram.cs-104-			ServerMain.Logger.Error("Your Server installation still contains old files from a previous game version, which may break things. Please fully delete the /assets folder and then do a full reinstallation. Shutting down server.");
+Vintagestory.Server/ServerProgram.cs-105-			Environment.Exit(0);
+Vintagestory.Server/ServerProgram.cs-106-			return;
+Vintagestory.Server/ServerProgram.cs-107-		}
+Vintagestory.Server/ServerProgram.cs-108-		server = new ServerMain(null, args, progArgs);
+Vintagestory.Server/ServerProgram.cs-109-		if (progArgs.GenConfigAndExit || progArgs.SetConfigAndExit != null)
+Vintagestory.Server/ServerProgram.cs-110-		{
+Vintagestory.Server/ServerProgram.cs-111-			Environment.Exit(server.ExitCode);
+Vintagestory.Server/ServerProgram.cs-112-			return;
+Vintagestory.Server/ServerProgram.cs-113-		}
+Vintagestory.Server/ServerProgram.cs-114-		ServerMain.Logger.Notification("C# Framework: " + FrameworkInfos());
+Vintagestory.Server/ServerProgram.cs-115-		ServerMain.Logger.Notification("Zstd Version: " + ZstdNative.Version);
+Vintagestory.Server/ServerProgram.cs-116-		ServerMain.Logger.Notification("Operating System: " + RuntimeEnv.GetOsString());
+Vintagestory.Server/ServerProgram.cs-117-		ServerMain.Logger.Notification("CPU Cores: {0}", Environment.ProcessorCount);
+Vintagestory.Server/ServerProgram.cs-118-		ServerMain.Logger.Notification("CPU: {0}", ServerMain.xPlatInterface.GetCpuInfo());
+Vintagestory.Server/ServerProgram.cs-119-		ServerMain.Logger.Notification("Available RAM: {0} MB", ServerMain.xPlatInterface.GetRamCapacity() / 1024);
+Vintagestory.Server/ServerProgram.cs-120-		server.exitState = new GameExitState();
+Vintagestory.Server/ServerProgram.cs-121-		server.Standalone = true;
+Vintagestory.Server/ServerProgram.cs-122-		server.PreLaunch();
+Vintagestory.Server/ServerProgram.cs-123-		if (progArgs.Standby)
+Vintagestory.Server/ServerProgram.cs-124-		{
+Vintagestory.Server/ServerProgram.cs-125-			server.StandbyLaunch();
+Vintagestory.Server/ServerProgram.cs-126-		}
+--
+Vintagestory.Client/ClientProgram.cs-155-		clientPlatformWindows.ShaderUniforms.SepiaLevel = ClientSettings.SepiaLevel;
+Vintagestory.Client/ClientProgram.cs-156-		clientPlatformWindows.ShaderUniforms.ExtraContrastLevel = ClientSettings.ExtraContrastLevel;
+Vintagestory.Client/ClientProgram.cs-157-		CrashReporter.SetLogger((Logger)clientPlatformWindows.Logger);
+Vintagestory.Client/ClientProgram.cs-158-		clientPlatformWindows.LogAndTestHardwareInfosStage1();
+Vintagestory.Client/ClientProgram.cs-159-		screenManager = new ScreenManager(clientPlatformWindows);
+Vintagestory.Client/ClientProgram.cs-160-		GuiStyle.DecorativeFontName = ClientSettings.DecorativeFontName;
+Vintagestory.Client/ClientProgram.cs-161-		GuiStyle.StandardFontName = ClientSettings.DefaultFontName;
+Vintagestory.Client/ClientProgram.cs-162-		if (!Directory.Exists(GamePaths.AssetsPath))
+Vintagestory.Client/ClientProgram.cs-163-		{
+Vintagestory.Client/ClientProgram.cs-164-			clientPlatformWindows.XPlatInterface.ShowMessageBox("Vintagestory Warning", "Critical files are missing from your game installation. Please try re-installing.");
+Vintagestory.Client/ClientProgram.cs-165-			return;
+Vintagestory.Client/ClientProgram.cs-166-		}
+Vintagestory.Client/ClientProgram.cs:167:		Lang.PreLoad(ScreenManager.Platform.Logger, GamePaths.AssetsPath, ClientSettings.Language);
+Vintagestory.Client/ClientProgram.cs-168-		if (RuntimeEnv.OS == OS.Windows && !ClientSettings.SkipNvidiaProfileCheck && NvidiaGPUFix64.SOP_SetProfile("Vintagestory", GetExecutableName()) == 1)
+Vintagestory.Client/ClientProgram.cs-169-		{
+Vintagestory.Client/ClientProgram.cs-170-			clientPlatformWindows.XPlatInterface.ShowMessageBox("Vintagestory Nvidia Profile", Lang.Get("Your game is now configured to use your dedicated NVIDIA Graphics card. This requires a restart so please start the game again."));
+Vintagestory.Client/ClientProgram.cs-171-			return;
+Vintagestory.Client/ClientProgram.cs-172-		}
+Vintagestory.Client/ClientProgram.cs-173-		if (!CleanInstallCheck.IsCleanInstall())
+Vintagestory.Client/ClientProgram.cs-174-		{
+Vintagestory.Client/ClientProgram.cs-175-			clientPlatformWindows.XPlatInterface.ShowMessageBox("Vintagestory Warning", Lang.Get("launchfailure-notcleaninstall"));
+Vintagestory.Client/ClientProgram.cs-176-			return;
+Vintagestory.Client/ClientProgram.cs-177-		}
+Vintagestory.Client/ClientProgram.cs-178-		if (RuntimeEnv.OS == OS.Windows && !ClientSettings.MultipleInstances)
+Vintagestory.Client/ClientProgram.cs-179-		{
+Vintagestory.Client/ClientProgram.cs-180-			new Mutex(initiallyOwned: true, "Vintagestory", out var createdNew);
+Vintagestory.Client/ClientProgram.cs-181-			if (!createdNew)
+Vintagestory.Client/ClientProgram.cs-182-			{
+Vintagestory.Client/ClientProgram.cs-183-				clientPlatformWindows.XPlatInterface.ShowMessageBox(Lang.Get("Multiple Instances"), Lang.Get("game-alreadyrunning"));
+Vintagestory.Client/ClientProgram.cs-184-				return;
+Vintagestory.Client/ClientProgram.cs-185-			}
+Vintagestory.Client/ClientProgram.cs-186-		}
+Vintagestory.Client/ClientProgram.cs-187-		Signals[0] = PosixSignalRegistration.Create(PosixSignal.SIGTERM, OnExit);
+Vintagestory.Client/ClientProgram.cs-188-		Signals[1] = PosixSignalRegistration.Create(PosixSignal.SIGINT, OnExit);
+Vintagestory.Client/ClientProgram.cs-189-		clientPlatformWindows.SetServerExitInterface(clientPlatformWindows.ServerExitState);
+Vintagestory.Client/ClientProgram.cs-190-		clientPlatformWindows.crashreporter = crashreporter;
+Vintagestory.Client/ClientProgram.cs-191-		clientPlatformWindows.singlePlayerServerDummyNetwork = new DummyNetwork[2];
+Vintagestory.Client/ClientProgram.cs-192-		clientPlatformWindows.singlePlayerServerDummyNetwork[0] = dummyNetwork;
+--
+Vintagestory.Common/ModContainer.cs-370-					if (WorldConfig != null)
+Vintagestory.Common/ModContainer.cs-371-					{
+Vintagestory.Common/ModContainer.cs-372-						Unpack(Path.Combine(GamePaths.Cache, "unpack"));
+Vintagestory.Common/ModContainer.cs-373-					}
+Vintagestory.Common/ModContainer.cs-374-				}
+Vintagestory.Common/ModContainer.cs-375-				if (Info == null)
+Vintagestory.Common/ModContainer.cs-376-				{
+Vintagestory.Common/ModContainer.cs-377-					Logger.Error("Missing modinfo.json");
+Vintagestory.Common/ModContainer.cs-378-					SetError(ModError.Loading);
+Vintagestory.Common/ModContainer.cs-379-				}
+Vintagestory.Common/ModContainer.cs-380-				if (WorldConfig != null)
+Vintagestory.Common/ModContainer.cs-381-				{
+Vintagestory.Common/ModContainer.cs:382:					Lang.PreLoadModWorldConfig(FolderPath, Info?.ModID, Lang.CurrentLocale);
+Vintagestory.Common/ModContainer.cs-383-				}
+Vintagestory.Common/ModContainer.cs-384-			}
+Vintagestory.Common/ModContainer.cs-385-			else
+Vintagestory.Common/ModContainer.cs-386-			{
+Vintagestory.Common/ModContainer.cs-387-				Info = LoadModInfoFromCode(compilationContext, loader, out var modWorldConfig);
+Vintagestory.Common/ModContainer.cs-388-				Info?.Init();
+Vintagestory.Common/ModContainer.cs-389-				WorldConfig = modWorldConfig;
+Vintagestory.Common/ModContainer.cs-390-				if (Info == null)
+Vintagestory.Common/ModContainer.cs-391-				{
+Vintagestory.Common/ModContainer.cs-392-					Logger.Error("Missing ModInfoAttribute");
+Vintagestory.Common/ModContainer.cs-393-					SetError(ModError.Loading);
+Vintagestory.Common/ModContainer.cs-394-				}
+Vintagestory.Common/ModContainer.cs-395-				string text3 = null;
+Vintagestory.Common/ModContainer.cs-396-				if (!string.IsNullOrWhiteSpace(Info?.IconPath))
+Vintagestory.Common/ModContainer.cs-397-				{
+Vintagestory.Common/ModContainer.cs-398-					try
+Vintagestory.Common/ModContainer.cs-399-					{
+Vintagestory.Common/ModContainer.cs-400-						text3 = Path.GetFullPath(Path.Combine(GamePaths.AssetsPath, Info.IconPath));
+Vintagestory.Common/ModContainer.cs-401-					}
+Vintagestory.Common/ModContainer.cs-402-					catch (Exception ex2)
+Vintagestory.Common/ModContainer.cs-403-					{
+Vintagestory.Common/ModContainer.cs-404-						Logger.Warning("Failed create path from the IconPath '{0}' specified in the ModInfo, did you use characters that are not valid in a path?: {1}.", Info.IconPath, ex2);
+Vintagestory.Common/ModContainer.cs-405-						text3 = null;
+Vintagestory.Common/ModContainer.cs-406-					}
+Vintagestory.Common/ModContainer.cs-407-					if (!text3.StartsWithOrdinal(GamePaths.AssetsPath))

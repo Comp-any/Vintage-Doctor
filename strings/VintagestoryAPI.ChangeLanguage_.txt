@@ -1,0 +1,38 @@
+Vintagestory.API.Config/Lang.cs-45-		}
+Vintagestory.API.Config/Lang.cs-46-		if (!AvailableLanguages.ContainsKey(language))
+Vintagestory.API.Config/Lang.cs-47-		{
+Vintagestory.API.Config/Lang.cs-48-			logger.Error("Language '{0}' not found. Will default to english.", language);
+Vintagestory.API.Config/Lang.cs-49-			CurrentLocale = "en";
+Vintagestory.API.Config/Lang.cs-50-		}
+Vintagestory.API.Config/Lang.cs-51-	}
+Vintagestory.API.Config/Lang.cs-52-
+Vintagestory.API.Config/Lang.cs-53-	/// <summary>
+Vintagestory.API.Config/Lang.cs-54-	/// Changes the current language for the game.
+Vintagestory.API.Config/Lang.cs-55-	/// </summary>
+Vintagestory.API.Config/Lang.cs-56-	/// <param name="languageCode">The language code to set as the language for the game.</param>
+Vintagestory.API.Config/Lang.cs:57:	public static void ChangeLanguage(string languageCode)
+Vintagestory.API.Config/Lang.cs-58-	{
+Vintagestory.API.Config/Lang.cs-59-		CurrentLocale = languageCode;
+Vintagestory.API.Config/Lang.cs-60-	}
+Vintagestory.API.Config/Lang.cs-61-
+Vintagestory.API.Config/Lang.cs-62-	/// <summary>
+Vintagestory.API.Config/Lang.cs-63-	/// Loads translation key/value pairs from all relevant JSON files within the Asset Manager.
+Vintagestory.API.Config/Lang.cs-64-	/// </summary>
+Vintagestory.API.Config/Lang.cs-65-	/// <param name="logger">The <see cref="T:Vintagestory.API.Common.ILogger" /> instance used within the sided API.</param>
+Vintagestory.API.Config/Lang.cs-66-	/// <param name="assetManager">The <see cref="T:Vintagestory.API.Common.IAssetManager" /> instance used within the sided API.</param>
+Vintagestory.API.Config/Lang.cs-67-	/// <param name="languageCode">The language code to use as the default language.</param>
+Vintagestory.API.Config/Lang.cs-68-	/// <param name="lazyLoad"></param>
+Vintagestory.API.Config/Lang.cs-69-	/// <param name="lbBehavior"></param>
+Vintagestory.API.Config/Lang.cs-70-	public static void LoadLanguage(ILogger logger, IAssetManager assetManager, string languageCode = "en", bool lazyLoad = false, EnumLinebreakBehavior lbBehavior = EnumLinebreakBehavior.AfterWord)
+Vintagestory.API.Config/Lang.cs-71-	{
+Vintagestory.API.Config/Lang.cs-72-		if (AvailableLanguages.ContainsKey(languageCode))
+Vintagestory.API.Config/Lang.cs-73-		{
+Vintagestory.API.Config/Lang.cs-74-			AvailableLanguages[languageCode].UseAssetManager(assetManager);
+Vintagestory.API.Config/Lang.cs-75-			AvailableLanguages[languageCode].Load(lazyLoad);
+Vintagestory.API.Config/Lang.cs-76-		}
+Vintagestory.API.Config/Lang.cs-77-		else
+Vintagestory.API.Config/Lang.cs-78-		{
+Vintagestory.API.Config/Lang.cs-79-			TranslationService translationService = new TranslationService(languageCode, logger, assetManager, lbBehavior);
+Vintagestory.API.Config/Lang.cs-80-			translationService.Load(lazyLoad);
+Vintagestory.API.Config/Lang.cs-81-			AvailableLanguages.Add(languageCode, translationService);
+Vintagestory.API.Config/Lang.cs-82-		}

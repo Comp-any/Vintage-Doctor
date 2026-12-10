@@ -1,0 +1,76 @@
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-312-			if (!sapi.World.BlockAccessor.IsValidPos(Pos.X + num2, 1, Pos.Z + num3))
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-313-			{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-314-				findNextChunk = true;
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-315-				return;
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-316-			}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-317-			ChunkPeekOptions options = new ChunkPeekOptions
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-318-			{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-319-				OnGenerated = (Dictionary<Vec2i, IServerChunk[]> chunks) =>
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-320-				{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-321-					TestForExitPoint(chunks, chunkX, chunkZ);
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-322-				},
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-323-				UntilPass = EnumWorldGenPass.TerrainFeatures,
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs:324:				ChunkGenParams = chunkGenParams()
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-325-			};
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-326-			sapi.WorldManager.PeekChunkColumn(chunkX, chunkZ, options);
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-327-		}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-328-		if (canTeleport && Activated)
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-329-		{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-330-			try
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-331-			{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-332-				HandleTeleportingServer(dt);
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-333-			}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-334-			catch (Exception e)
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-335-			{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-336-				Api.Logger.Warning("Exception when ticking Static Translocator at {0}", Pos);
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-337-				Api.Logger.Error(e);
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-338-			}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-339-		}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-340-	}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-341-
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-342-	private ITreeAttribute chunkGenParams()
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-343-	{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-344-		TreeAttribute treeAttribute = new TreeAttribute();
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-345-		TreeAttribute treeAttribute2 = (TreeAttribute)(treeAttribute["structureChanceModifier"] = new TreeAttribute());
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-346-		treeAttribute2.SetFloat("gates", 10f);
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-347-		treeAttribute2 = (TreeAttribute)(treeAttribute["structureMaxCount"] = new TreeAttribute());
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-348-		treeAttribute2.SetInt("gates", 1);
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-349-		return treeAttribute;
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-350-	}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-351-
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-352-	private void TestForExitPoint(Dictionary<Vec2i, IServerChunk[]> columnsByChunkCoordinate, int centerCx, int centerCz)
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-353-	{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-354-		BlockPos pos = HasExitPoint(columnsByChunkCoordinate, centerCx, centerCz);
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-355-		if (pos == null)
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-356-		{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-357-			findNextChunk = true;
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-358-			return;
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-359-		}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-360-		sapi.WorldManager.LoadChunkColumnPriority(centerCx, centerCz, new ChunkLoadOptions
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-361-		{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs:362:			ChunkGenParams = chunkGenParams(),
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-363-			OnLoaded = () =>
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-364-			{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-365-				exitChunkLoaded(pos);
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-366-			}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-367-		});
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-368-	}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-369-
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-370-	private void exitChunkLoaded(BlockPos exitPos)
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-371-	{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-372-		BlockStaticTranslocator blockStaticTranslocator = Api.World.BlockAccessor.GetBlock(exitPos) as BlockStaticTranslocator;
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-373-		if (blockStaticTranslocator == null)
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-374-		{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-375-			exitPos = HasExitPoint(exitPos);
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-376-			if (exitPos != null)
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-377-			{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-378-				blockStaticTranslocator = Api.World.BlockAccessor.GetBlock(exitPos) as BlockStaticTranslocator;
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-379-			}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-380-		}
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-381-		if (blockStaticTranslocator != null && !blockStaticTranslocator.Repaired)
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-382-		{
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-383-			Api.World.BlockAccessor.SetBlock(ownBlock.Id, exitPos);
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-384-			BlockEntityStaticTranslocator blockEntityStaticTranslocator = Api.World.BlockAccessor.GetBlockEntity(exitPos) as BlockEntityStaticTranslocator;
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-385-			blockEntityStaticTranslocator.tpLocation = Pos.Copy();
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-386-			blockEntityStaticTranslocator.canTeleport = true;
+Vintagestory.GameContent/BlockEntityStaticTranslocator.cs-387-			blockEntityStaticTranslocator.findNextChunk = false;

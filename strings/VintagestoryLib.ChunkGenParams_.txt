@@ -1,0 +1,95 @@
+Vintagestory.Server/ServerSystemSupplyChunks.cs-76-
+Vintagestory.Server/ServerSystemSupplyChunks.cs-77-	public override void OnSeparateThreadTick()
+Vintagestory.Server/ServerSystemSupplyChunks.cs-78-	{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-79-		if (server.RunPhase != EnumServerRunPhase.RunGame)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-80-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-81-			return;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-82-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-83-		deleteChunkColumns();
+Vintagestory.Server/ServerSystemSupplyChunks.cs-84-		moveRequestsToGeneratingQueue();
+Vintagestory.Server/ServerSystemSupplyChunks.cs-85-		KeyValuePair<HorRectanglei, ChunkLoadOptions> result;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-86-		while (!server.fastChunkQueue.IsEmpty && server.fastChunkQueue.TryDequeue(out result))
+Vintagestory.Server/ServerSystemSupplyChunks.cs-87-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs:88:			loadChunkAreaBlocking(result.Key.X1, result.Key.Z1, result.Key.X2, result.Key.Z2, isStartupLoad: false, result.Value.ChunkGenParams);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-89-			if (result.Value.OnLoaded != null)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-90-			{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-91-				server.EnqueueMainThreadTask(result.Value.OnLoaded);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-92-			}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-93-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-94-		if (!server.simpleLoadRequests.IsEmpty && server.mapMiddleSpawnPos != null)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-95-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-96-			ChunkColumnLoadRequest result2;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-97-			while (server.simpleLoadRequests.TryDequeue(out result2))
+Vintagestory.Server/ServerSystemSupplyChunks.cs-98-			{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-99-				simplyLoadChunkColumn(result2);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-100-			}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-101-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-102-		if (!server.peekChunkColumnQueue.IsEmpty && server.peekChunkColumnQueue.TryDequeue(out var result3))
+Vintagestory.Server/ServerSystemSupplyChunks.cs-103-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-104-			if (PauseAllWorldgenThreads(3600))
+Vintagestory.Server/ServerSystemSupplyChunks.cs-105-			{
+Vintagestory.Server/ServerSystemSupplyChunks.cs:106:				PeekChunkAreaLocking(result3.Key, result3.Value.UntilPass, result3.Value.OnGenerated, result3.Value.ChunkGenParams);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-107-			}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-108-			ResumeAllWorldgenThreads();
+Vintagestory.Server/ServerSystemSupplyChunks.cs-109-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-110-		while (!server.testChunkExistsQueue.IsEmpty)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-111-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-112-			if (!server.testChunkExistsQueue.TryDequeue(out var val))
+Vintagestory.Server/ServerSystemSupplyChunks.cs-113-			{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-114-				break;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-115-			}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-116-			bool exists = false;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-117-			switch (val.Type)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-118-			{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-119-			case EnumChunkType.Chunk:
+Vintagestory.Server/ServerSystemSupplyChunks.cs-120-				exists = chunkthread.gameDatabase.ChunkExists(val.chunkX, val.chunkY, val.chunkZ);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-121-				break;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-122-			case EnumChunkType.MapChunk:
+Vintagestory.Server/ServerSystemSupplyChunks.cs-123-				exists = chunkthread.gameDatabase.MapChunkExists(val.chunkX, val.chunkZ);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-124-				break;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-125-			case EnumChunkType.MapRegion:
+Vintagestory.Server/ServerSystemSupplyChunks.cs-126-				exists = chunkthread.gameDatabase.MapRegionExists(val.chunkX, val.chunkZ);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-127-				break;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-128-			}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-129-			server.EnqueueMainThreadTask(() =>
+Vintagestory.Server/ServerSystemSupplyChunks.cs-130-			{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-131-				val.onTested(exists);
+--
+Vintagestory.Server/ChunkColumnLoadRequest.cs-69-				return MapChunk.currentpass;
+Vintagestory.Server/ChunkColumnLoadRequest.cs-70-			}
+Vintagestory.Server/ChunkColumnLoadRequest.cs-71-			return 0;
+Vintagestory.Server/ChunkColumnLoadRequest.cs-72-		}
+Vintagestory.Server/ChunkColumnLoadRequest.cs-73-	}
+Vintagestory.Server/ChunkColumnLoadRequest.cs-74-
+Vintagestory.Server/ChunkColumnLoadRequest.cs-75-	IServerChunk[] IChunkColumnGenerateRequest.Chunks => Chunks;
+Vintagestory.Server/ChunkColumnLoadRequest.cs-76-
+Vintagestory.Server/ChunkColumnLoadRequest.cs-77-	public int ChunkX => chunkX;
+Vintagestory.Server/ChunkColumnLoadRequest.cs-78-
+Vintagestory.Server/ChunkColumnLoadRequest.cs-79-	public int ChunkZ => chunkZ;
+Vintagestory.Server/ChunkColumnLoadRequest.cs-80-
+Vintagestory.Server/ChunkColumnLoadRequest.cs:81:	public ITreeAttribute ChunkGenParams => chunkGenParams;
+Vintagestory.Server/ChunkColumnLoadRequest.cs-82-
+Vintagestory.Server/ChunkColumnLoadRequest.cs-83-	public ushort[][] NeighbourTerrainHeight { get; set; }
+Vintagestory.Server/ChunkColumnLoadRequest.cs-84-
+Vintagestory.Server/ChunkColumnLoadRequest.cs-85-	public bool RequiresChunkBorderSmoothing { get; set; }
+Vintagestory.Server/ChunkColumnLoadRequest.cs-86-
+Vintagestory.Server/ChunkColumnLoadRequest.cs-87-	public ChunkColumnLoadRequest(long index2d, int chunkX, int chunkZ, int clientId, int untilPass, IShutDownMonitor server)
+Vintagestory.Server/ChunkColumnLoadRequest.cs-88-	{
+Vintagestory.Server/ChunkColumnLoadRequest.cs-89-		mapIndex2d = index2d;
+Vintagestory.Server/ChunkColumnLoadRequest.cs-90-		clientIds = new HashSet<int>();
+Vintagestory.Server/ChunkColumnLoadRequest.cs-91-		clientIds.Add(clientId);
+Vintagestory.Server/ChunkColumnLoadRequest.cs-92-		this.chunkX = chunkX;
+Vintagestory.Server/ChunkColumnLoadRequest.cs-93-		this.chunkZ = chunkZ;
+Vintagestory.Server/ChunkColumnLoadRequest.cs-94-		this.untilPass = untilPass;
+Vintagestory.Server/ChunkColumnLoadRequest.cs-95-		generatingLock = new FastRWLock(server);
+Vintagestory.Server/ChunkColumnLoadRequest.cs-96-		creationTime = counter++;
+Vintagestory.Server/ChunkColumnLoadRequest.cs-97-	}
+Vintagestory.Server/ChunkColumnLoadRequest.cs-98-
+Vintagestory.Server/ChunkColumnLoadRequest.cs-99-	public void FlagToDispose()
+Vintagestory.Server/ChunkColumnLoadRequest.cs-100-	{
+Vintagestory.Server/ChunkColumnLoadRequest.cs-101-		Interlocked.Or(ref disposeOrRequeueFlags, 1);
+Vintagestory.Server/ChunkColumnLoadRequest.cs-102-	}
+Vintagestory.Server/ChunkColumnLoadRequest.cs-103-
+Vintagestory.Server/ChunkColumnLoadRequest.cs-104-	public void FlagToRequeue()
+Vintagestory.Server/ChunkColumnLoadRequest.cs-105-	{
+Vintagestory.Server/ChunkColumnLoadRequest.cs-106-		Interlocked.Or(ref disposeOrRequeueFlags, 2);

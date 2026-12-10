@@ -1,0 +1,116 @@
+Vintagestory.Server/ServerSystemModHandler.cs-41-		{
+Vintagestory.Server/ServerSystemModHandler.cs-42-			SaveGame.SetNewWorldConfig(server.SaveGameData, server);
+Vintagestory.Server/ServerSystemModHandler.cs-43-			server.SaveGameData.WillSave(new FastMemoryStream());
+Vintagestory.Server/ServerSystemModHandler.cs-44-		}
+Vintagestory.Server/ServerSystemModHandler.cs-45-		loader.RunModPhase(ModRunPhase.Pre);
+Vintagestory.Server/ServerSystemModHandler.cs-46-		ServerMain.Logger.VerboseDebug("Searching file system (including mods) for asset files");
+Vintagestory.Server/ServerSystemModHandler.cs-47-		server.AssetManager.AddExternalAssets(ServerMain.Logger, loader);
+Vintagestory.Server/ServerSystemModHandler.cs-48-		ServerMain.Logger.VerboseDebug("Finished building index of asset files");
+Vintagestory.Server/ServerSystemModHandler.cs-49-		foreach (KeyValuePair<string, ITranslationService> availableLanguage in Lang.AvailableLanguages)
+Vintagestory.Server/ServerSystemModHandler.cs-50-		{
+Vintagestory.Server/ServerSystemModHandler.cs-51-			availableLanguage.Value.Invalidate();
+Vintagestory.Server/ServerSystemModHandler.cs-52-		}
+Vintagestory.Server/ServerSystemModHandler.cs:53:		Lang.Load(ServerMain.Logger, server.AssetManager, server.Config.ServerLanguage);
+Vintagestory.Server/ServerSystemModHandler.cs-54-		ServerMain.Logger.Notification("Reloaded lang file with mod assets");
+Vintagestory.Server/ServerSystemModHandler.cs-55-		ServerMain.Logger.VerboseDebug("Reloaded lang file with mod assets");
+Vintagestory.Server/ServerSystemModHandler.cs-56-		loader.RunModPhase(ModRunPhase.Start);
+Vintagestory.Server/ServerSystemModHandler.cs-57-		ServerMain.Logger.VerboseDebug("Started mods");
+Vintagestory.Server/ServerSystemModHandler.cs-58-		loader.RunModPhase(ModRunPhase.AssetsLoaded);
+Vintagestory.Server/ServerSystemModHandler.cs-59-	}
+Vintagestory.Server/ServerSystemModHandler.cs-60-
+Vintagestory.Server/ServerSystemModHandler.cs-61-	public override void OnFinalizeAssets()
+Vintagestory.Server/ServerSystemModHandler.cs-62-	{
+Vintagestory.Server/ServerSystemModHandler.cs-63-		loader.RunModPhase(ModRunPhase.AssetsFinalize);
+Vintagestory.Server/ServerSystemModHandler.cs-64-	}
+Vintagestory.Server/ServerSystemModHandler.cs-65-
+Vintagestory.Server/ServerSystemModHandler.cs-66-	public override void OnBeginConfiguration()
+Vintagestory.Server/ServerSystemModHandler.cs-67-	{
+Vintagestory.Server/ServerSystemModHandler.cs-68-		TyronThreadPool.QueueTask(async () =>
+Vintagestory.Server/ServerSystemModHandler.cs-69-		{
+Vintagestory.Server/ServerSystemModHandler.cs-70-			await ModDbUtil.LoadBlockedModsAsync(ServerMain.Logger, server.Config.DisableModSafetyCheck);
+Vintagestory.Server/ServerSystemModHandler.cs-71-		}, "LoadBlockedModsAsync");
+Vintagestory.Server/ServerSystemModHandler.cs-72-		server.api.eventapi.OnServerStage(EnumServerRunPhase.Configuration);
+Vintagestory.Server/ServerSystemModHandler.cs-73-	}
+Vintagestory.Server/ServerSystemModHandler.cs-74-
+Vintagestory.Server/ServerSystemModHandler.cs-75-	public override void OnBeginModsAndConfigReady()
+Vintagestory.Server/ServerSystemModHandler.cs-76-	{
+Vintagestory.Server/ServerSystemModHandler.cs-77-		loader.RunModPhase(ModRunPhase.Normal);
+Vintagestory.Server/ServerSystemModHandler.cs-78-		server.api.eventapi.OnServerStage(EnumServerRunPhase.LoadGamePre);
+--
+Vintagestory.Client/SystemClientCommands.cs-742-		}
+Vintagestory.Client/SystemClientCommands.cs-743-		if (value == AssetCategory.textures)
+Vintagestory.Client/SystemClientCommands.cs-744-		{
+Vintagestory.Client/SystemClientCommands.cs-745-			game.ReloadTextures();
+Vintagestory.Client/SystemClientCommands.cs-746-			return TextCommandResult.Success(num + " assets reloaded and atlasses re-generated");
+Vintagestory.Client/SystemClientCommands.cs-747-		}
+Vintagestory.Client/SystemClientCommands.cs-748-		if (value == AssetCategory.sounds)
+Vintagestory.Client/SystemClientCommands.cs-749-		{
+Vintagestory.Client/SystemClientCommands.cs-750-			ScreenManager.LoadSoundsInitial();
+Vintagestory.Client/SystemClientCommands.cs-751-		}
+Vintagestory.Client/SystemClientCommands.cs-752-		if (value == AssetCategory.lang)
+Vintagestory.Client/SystemClientCommands.cs-753-		{
+Vintagestory.Client/SystemClientCommands.cs:754:			Lang.Load(game.Logger, game.AssetManager, ClientSettings.Language);
+Vintagestory.Client/SystemClientCommands.cs-755-			return TextCommandResult.Success("language files reloaded");
+Vintagestory.Client/SystemClientCommands.cs-756-		}
+Vintagestory.Client/SystemClientCommands.cs-757-		return TextCommandResult.Success(num + " assets reloaded");
+Vintagestory.Client/SystemClientCommands.cs-758-	}
+Vintagestory.Client/SystemClientCommands.cs-759-
+Vintagestory.Client/SystemClientCommands.cs-760-	private TextCommandResult OnCmdViewDistance(TextCommandCallingArgs args)
+Vintagestory.Client/SystemClientCommands.cs-761-	{
+Vintagestory.Client/SystemClientCommands.cs-762-		if (args.Parsers[0].IsMissing)
+Vintagestory.Client/SystemClientCommands.cs-763-		{
+Vintagestory.Client/SystemClientCommands.cs-764-			return TextCommandResult.Success("Current view distance: " + ClientSettings.ViewDistance);
+Vintagestory.Client/SystemClientCommands.cs-765-		}
+Vintagestory.Client/SystemClientCommands.cs-766-		ClientSettings.ViewDistance = (int)args[0];
+Vintagestory.Client/SystemClientCommands.cs-767-		return TextCommandResult.Success("View distance set");
+Vintagestory.Client/SystemClientCommands.cs-768-	}
+Vintagestory.Client/SystemClientCommands.cs-769-
+Vintagestory.Client/SystemClientCommands.cs-770-	private TextCommandResult OnCmdListClients(TextCommandCallingArgs args)
+Vintagestory.Client/SystemClientCommands.cs-771-	{
+Vintagestory.Client/SystemClientCommands.cs-772-		bool flag = args[0] as string == "ping";
+Vintagestory.Client/SystemClientCommands.cs-773-		StringBuilder stringBuilder = new StringBuilder();
+Vintagestory.Client/SystemClientCommands.cs-774-		int num = 0;
+Vintagestory.Client/SystemClientCommands.cs-775-		foreach (KeyValuePair<string, ClientPlayer> item in game.PlayersByUid)
+Vintagestory.Client/SystemClientCommands.cs-776-		{
+Vintagestory.Client/SystemClientCommands.cs-777-			string playerName = item.Value.PlayerName;
+Vintagestory.Client/SystemClientCommands.cs-778-			if (playerName != null)
+Vintagestory.Client/SystemClientCommands.cs-779-			{
+--
+Vintagestory.Client.NoObf/SystemModHandler.cs-194-		game.Logger.Notification("Done loading and pre-starting client side mods.");
+Vintagestory.Client.NoObf/SystemModHandler.cs-195-	}
+Vintagestory.Client.NoObf/SystemModHandler.cs-196-
+Vintagestory.Client.NoObf/SystemModHandler.cs-197-	internal void ReloadExternalAssets()
+Vintagestory.Client.NoObf/SystemModHandler.cs-198-	{
+Vintagestory.Client.NoObf/SystemModHandler.cs-199-		game.Logger.VerboseDebug("Searching file system (including mods) for asset files");
+Vintagestory.Client.NoObf/SystemModHandler.cs-200-		game.Platform.AssetManager.AddExternalAssets(game.Logger, loader);
+Vintagestory.Client.NoObf/SystemModHandler.cs-201-		game.Logger.VerboseDebug("Finished the search for asset files");
+Vintagestory.Client.NoObf/SystemModHandler.cs-202-		foreach (KeyValuePair<string, ITranslationService> availableLanguage in Lang.AvailableLanguages)
+Vintagestory.Client.NoObf/SystemModHandler.cs-203-		{
+Vintagestory.Client.NoObf/SystemModHandler.cs-204-			availableLanguage.Value.Invalidate();
+Vintagestory.Client.NoObf/SystemModHandler.cs-205-		}
+Vintagestory.Client.NoObf/SystemModHandler.cs:206:		Lang.Load(game.Logger, game.AssetManager, ClientSettings.Language);
+Vintagestory.Client.NoObf/SystemModHandler.cs-207-		game.Logger.Notification("Reloaded lang file now with mod assets");
+Vintagestory.Client.NoObf/SystemModHandler.cs-208-		game.Logger.VerboseDebug("Loaded lang file: " + ClientSettings.Language);
+Vintagestory.Client.NoObf/SystemModHandler.cs-209-	}
+Vintagestory.Client.NoObf/SystemModHandler.cs-210-
+Vintagestory.Client.NoObf/SystemModHandler.cs-211-	internal void OnAssetsLoaded()
+Vintagestory.Client.NoObf/SystemModHandler.cs-212-	{
+Vintagestory.Client.NoObf/SystemModHandler.cs-213-		loader.RunModPhase(ModRunPhase.AssetsLoaded);
+Vintagestory.Client.NoObf/SystemModHandler.cs-214-	}
+Vintagestory.Client.NoObf/SystemModHandler.cs-215-
+Vintagestory.Client.NoObf/SystemModHandler.cs-216-	internal override void OnLevelFinalize()
+Vintagestory.Client.NoObf/SystemModHandler.cs-217-	{
+Vintagestory.Client.NoObf/SystemModHandler.cs-218-		loader.RunModPhase(ModRunPhase.AssetsFinalize);
+Vintagestory.Client.NoObf/SystemModHandler.cs-219-	}
+Vintagestory.Client.NoObf/SystemModHandler.cs-220-
+Vintagestory.Client.NoObf/SystemModHandler.cs-221-	internal void StartMods()
+Vintagestory.Client.NoObf/SystemModHandler.cs-222-	{
+Vintagestory.Client.NoObf/SystemModHandler.cs-223-		loader.RunModPhase(ModRunPhase.Start);
+Vintagestory.Client.NoObf/SystemModHandler.cs-224-	}
+Vintagestory.Client.NoObf/SystemModHandler.cs-225-
+Vintagestory.Client.NoObf/SystemModHandler.cs-226-	internal void StartModsFully()
+Vintagestory.Client.NoObf/SystemModHandler.cs-227-	{
+Vintagestory.Client.NoObf/SystemModHandler.cs-228-		loader.RunModPhase(ModRunPhase.Normal);
+Vintagestory.Client.NoObf/SystemModHandler.cs-229-	}
+Vintagestory.Client.NoObf/SystemModHandler.cs-230-
+Vintagestory.Client.NoObf/SystemModHandler.cs-231-	public override void OnBlockTexturesLoaded()

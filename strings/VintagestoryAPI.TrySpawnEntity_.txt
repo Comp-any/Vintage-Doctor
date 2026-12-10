@@ -1,0 +1,84 @@
+Vintagestory.API.Common/TrySpawnEntityDelegate.cs-1-using Vintagestory.API.Common.Entities;
+Vintagestory.API.Common/TrySpawnEntityDelegate.cs-2-using Vintagestory.API.MathTools;
+Vintagestory.API.Common/TrySpawnEntityDelegate.cs-3-
+Vintagestory.API.Common/TrySpawnEntityDelegate.cs-4-namespace Vintagestory.API.Common;
+Vintagestory.API.Common/TrySpawnEntityDelegate.cs-5-
+Vintagestory.API.Common/TrySpawnEntityDelegate.cs:6:public delegate bool TrySpawnEntityDelegate(IBlockAccessor blockAccessor, ref EntityProperties properties, Vec3d spawnPosition, long herdId);
+--
+Vintagestory.API.Server/IServerEventAPI.cs-25-	/// Called just before a chunk column is about to get unloaded. On shutdown this method is called for all loaded chunks, so this method can get called tens of thousands of times there, beware
+Vintagestory.API.Server/IServerEventAPI.cs-26-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-27-	event ChunkColumnUnloadDelegate ChunkColumnUnloaded;
+Vintagestory.API.Server/IServerEventAPI.cs-28-
+Vintagestory.API.Server/IServerEventAPI.cs-29-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-30-	/// Registers a handler to be called every time a player uses a block. The methods return value determines if the player may place/break this block.
+Vintagestory.API.Server/IServerEventAPI.cs-31-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-32-	event CanUseDelegate CanUseBlock;
+Vintagestory.API.Server/IServerEventAPI.cs-33-
+Vintagestory.API.Server/IServerEventAPI.cs-34-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-35-	/// Called when the server attempts to spawn given entity. Return false to deny spawning.
+Vintagestory.API.Server/IServerEventAPI.cs-36-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs:37:	event TrySpawnEntityDelegate OnTrySpawnEntity;
+Vintagestory.API.Server/IServerEventAPI.cs-38-
+Vintagestory.API.Server/IServerEventAPI.cs-39-	event TrySpawnGroupDelegate OnTrySpawnGroupNearOffthread;
+Vintagestory.API.Server/IServerEventAPI.cs-40-
+Vintagestory.API.Server/IServerEventAPI.cs-41-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-42-	/// Called when a player interacts with an entity
+Vintagestory.API.Server/IServerEventAPI.cs-43-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-44-	event OnInteractDelegate OnPlayerInteractEntity;
+Vintagestory.API.Server/IServerEventAPI.cs-45-
+Vintagestory.API.Server/IServerEventAPI.cs-46-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-47-	/// Called when a player joins for the very first time
+Vintagestory.API.Server/IServerEventAPI.cs-48-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-49-	event PlayerDelegate PlayerCreate;
+Vintagestory.API.Server/IServerEventAPI.cs-50-
+Vintagestory.API.Server/IServerEventAPI.cs-51-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-52-	/// Called when a player got respawned
+Vintagestory.API.Server/IServerEventAPI.cs-53-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-54-	event PlayerDelegate PlayerRespawn;
+Vintagestory.API.Server/IServerEventAPI.cs-55-
+Vintagestory.API.Server/IServerEventAPI.cs-56-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-57-	/// Called when a new or existing player join, their game client is still loading
+Vintagestory.API.Server/IServerEventAPI.cs-58-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-59-	event PlayerDelegate PlayerJoin;
+Vintagestory.API.Server/IServerEventAPI.cs-60-
+Vintagestory.API.Server/IServerEventAPI.cs-61-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-62-	/// Called after PlayerJoin. Called when a player joins and his client is now fully loaded and ready to play
+--
+Vintagestory.API.Server/IServerEventAPI.cs-182-	/// Registers a method to be called every time the server receives the gait from a client-authoritative mount entity
+Vintagestory.API.Server/IServerEventAPI.cs-183-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-184-	event MountGaitReceivedDelegate MountGaitReceived;
+Vintagestory.API.Server/IServerEventAPI.cs-185-
+Vintagestory.API.Server/IServerEventAPI.cs-186-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-187-	/// Returns the list of currently registered map chunk generator handlers for given world type. Returns an array of handler lists. Each element in the array represents all the handlers for one worldgenpass (see EnumWorldGenPass)
+Vintagestory.API.Server/IServerEventAPI.cs-188-	/// When world type is null, all handlers are returned
+Vintagestory.API.Server/IServerEventAPI.cs-189-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-190-	/// <param name="worldType">"standard" for the vanilla world generator</param>
+Vintagestory.API.Server/IServerEventAPI.cs-191-	/// <returns></returns>
+Vintagestory.API.Server/IServerEventAPI.cs-192-	IWorldGenHandler GetRegisteredWorldGenHandlers(string worldType);
+Vintagestory.API.Server/IServerEventAPI.cs-193-
+Vintagestory.API.Server/IServerEventAPI.cs:194:	bool TriggerTrySpawnEntity(IBlockAccessor blockAccessor, ref EntityProperties properties, Vec3d position, long herdId);
+Vintagestory.API.Server/IServerEventAPI.cs-195-
+Vintagestory.API.Server/IServerEventAPI.cs-196-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-197-	/// If you require neighbour chunk data during world generation, you have to register to this event to receive access to the chunk generator thread. This method is only called once during server startup.
+Vintagestory.API.Server/IServerEventAPI.cs-198-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-199-	/// <param name="handler"></param>
+Vintagestory.API.Server/IServerEventAPI.cs-200-	void GetWorldgenBlockAccessor(WorldGenThreadDelegate handler);
+Vintagestory.API.Server/IServerEventAPI.cs-201-
+Vintagestory.API.Server/IServerEventAPI.cs-202-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-203-	/// Triggered before the first chunk, map chunk or map region is generated, given that the passed on world type has been selected. Called right after the save game has been loaded.
+Vintagestory.API.Server/IServerEventAPI.cs-204-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-205-	/// <param name="handler"></param>
+Vintagestory.API.Server/IServerEventAPI.cs-206-	/// <param name="forWorldType"></param>
+Vintagestory.API.Server/IServerEventAPI.cs-207-	void InitWorldGenerator(Action handler, string forWorldType);
+Vintagestory.API.Server/IServerEventAPI.cs-208-
+Vintagestory.API.Server/IServerEventAPI.cs-209-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-210-	/// Event that is triggered whenever a new column of chunks is being generated. It is always called before the ChunkGenerator event
+Vintagestory.API.Server/IServerEventAPI.cs-211-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-212-	/// <param name="handler"></param>
+Vintagestory.API.Server/IServerEventAPI.cs-213-	/// <param name="forWorldType">For which world types to use this generator</param>
+Vintagestory.API.Server/IServerEventAPI.cs-214-	void MapChunkGeneration(MapChunkGeneratorDelegate handler, string forWorldType);
+Vintagestory.API.Server/IServerEventAPI.cs-215-
+Vintagestory.API.Server/IServerEventAPI.cs-216-	/// <summary>
+Vintagestory.API.Server/IServerEventAPI.cs-217-	/// Event that is triggered whenever a new 16x16 section of column of chunks is being generated. It is always called before the ChunkGenerator and before the MapChunkGeneration event
+Vintagestory.API.Server/IServerEventAPI.cs-218-	/// </summary>
+Vintagestory.API.Server/IServerEventAPI.cs-219-	/// <param name="handler"></param>

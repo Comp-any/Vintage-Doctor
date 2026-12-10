@@ -1,0 +1,116 @@
+Vintagestory.ServerMods/GenCreatures.cs-64-	}
+Vintagestory.ServerMods/GenCreatures.cs-65-
+Vintagestory.ServerMods/GenCreatures.cs-66-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.ServerMods/GenCreatures.cs-67-	{
+Vintagestory.ServerMods/GenCreatures.cs-68-		this.api = api;
+Vintagestory.ServerMods/GenCreatures.cs-69-		if (TerraGenConfig.DoDecorationPass)
+Vintagestory.ServerMods/GenCreatures.cs-70-		{
+Vintagestory.ServerMods/GenCreatures.cs-71-			api.Event.InitWorldGenerator(initWorldGen, "standard");
+Vintagestory.ServerMods/GenCreatures.cs-72-			api.Event.ChunkColumnGeneration(OnChunkColumnGen, EnumWorldGenPass.PreDone, "standard");
+Vintagestory.ServerMods/GenCreatures.cs-73-			api.Event.MapRegionGeneration(OnMapRegionGen, "standard");
+Vintagestory.ServerMods/GenCreatures.cs-74-			api.Event.MapRegionGeneration(OnMapRegionGen, "superflat");
+Vintagestory.ServerMods/GenCreatures.cs-75-			api.Event.GetWorldgenBlockAccessor(OnWorldGenBlockAccessor);
+Vintagestory.ServerMods/GenCreatures.cs:76:			api.Event.OnTrySpawnEntity += Event_OnTrySpawnEntity;
+Vintagestory.ServerMods/GenCreatures.cs-77-		}
+Vintagestory.ServerMods/GenCreatures.cs-78-	}
+Vintagestory.ServerMods/GenCreatures.cs-79-
+Vintagestory.ServerMods/GenCreatures.cs-80-	protected void OnWorldGenBlockAccessor(IChunkProviderThread chunkProvider)
+Vintagestory.ServerMods/GenCreatures.cs-81-	{
+Vintagestory.ServerMods/GenCreatures.cs-82-		wgenBlockAccessor = chunkProvider.GetBlockAccessor(updateHeightmap: true);
+Vintagestory.ServerMods/GenCreatures.cs-83-	}
+Vintagestory.ServerMods/GenCreatures.cs-84-
+Vintagestory.ServerMods/GenCreatures.cs-85-	protected void OnMapRegionGen(IMapRegion mapRegion, int regionX, int regionZ, ITreeAttribute chunkGenParams = null)
+Vintagestory.ServerMods/GenCreatures.cs-86-	{
+Vintagestory.ServerMods/GenCreatures.cs-87-		int num = api.WorldManager.RegionSize / TerraGenConfig.blockPatchesMapScale;
+Vintagestory.ServerMods/GenCreatures.cs-88-		foreach (KeyValuePair<string, MapLayerBase> animalMapGen in animalMapGens)
+Vintagestory.ServerMods/GenCreatures.cs-89-		{
+Vintagestory.ServerMods/GenCreatures.cs-90-			ByteDataMap2D byteDataMap2D = ByteDataMap2D.CreateEmpty();
+Vintagestory.ServerMods/GenCreatures.cs-91-			byteDataMap2D.Size = num + 1;
+Vintagestory.ServerMods/GenCreatures.cs-92-			byteDataMap2D.BottomRightPadding = 1;
+Vintagestory.ServerMods/GenCreatures.cs-93-			int[] array = animalMapGen.Value.GenLayer(regionX * num, regionZ * num, num + 1, num + 1);
+Vintagestory.ServerMods/GenCreatures.cs-94-			byte[] array2 = new byte[array.Length];
+Vintagestory.ServerMods/GenCreatures.cs-95-			for (int i = 0; i < array.Length; i++)
+Vintagestory.ServerMods/GenCreatures.cs-96-			{
+Vintagestory.ServerMods/GenCreatures.cs-97-				array2[i] = (byte)array[i];
+Vintagestory.ServerMods/GenCreatures.cs-98-			}
+Vintagestory.ServerMods/GenCreatures.cs-99-			byteDataMap2D.Data = array2;
+Vintagestory.ServerMods/GenCreatures.cs-100-			mapRegion.AnimalSpawnMaps[animalMapGen.Key] = byteDataMap2D;
+Vintagestory.ServerMods/GenCreatures.cs-101-		}
+--
+Vintagestory.ServerMods/GenCreatures.cs-311-		if (spawnPositions.Count < num2)
+Vintagestory.ServerMods/GenCreatures.cs-312-		{
+Vintagestory.ServerMods/GenCreatures.cs-313-			return;
+Vintagestory.ServerMods/GenCreatures.cs-314-		}
+Vintagestory.ServerMods/GenCreatures.cs-315-		long nextUniqueId = api.WorldManager.GetNextUniqueId();
+Vintagestory.ServerMods/GenCreatures.cs-316-		foreach (SpawnOppurtunity spawnPosition in spawnPositions)
+Vintagestory.ServerMods/GenCreatures.cs-317-		{
+Vintagestory.ServerMods/GenCreatures.cs-318-			Entity entity = CreateEntity(spawnPosition.ForType, spawnPosition.Pos);
+Vintagestory.ServerMods/GenCreatures.cs-319-			if (entity is EntityAgent)
+Vintagestory.ServerMods/GenCreatures.cs-320-			{
+Vintagestory.ServerMods/GenCreatures.cs-321-				(entity as EntityAgent).HerdId = nextUniqueId;
+Vintagestory.ServerMods/GenCreatures.cs-322-			}
+Vintagestory.ServerMods/GenCreatures.cs:323:			if (api.Event.TriggerTrySpawnEntity(wgenBlockAccessor, ref spawnPosition.ForType, spawnPosition.Pos, nextUniqueId))
+Vintagestory.ServerMods/GenCreatures.cs-324-			{
+Vintagestory.ServerMods/GenCreatures.cs-325-				if (wgenBlockAccessor.GetChunkAtBlockPos(blockPos) == null)
+Vintagestory.ServerMods/GenCreatures.cs-326-				{
+Vintagestory.ServerMods/GenCreatures.cs-327-					api.World.SpawnEntity(entity);
+Vintagestory.ServerMods/GenCreatures.cs-328-				}
+Vintagestory.ServerMods/GenCreatures.cs-329-				else
+Vintagestory.ServerMods/GenCreatures.cs-330-				{
+Vintagestory.ServerMods/GenCreatures.cs-331-					wgenBlockAccessor.AddEntity(entity);
+Vintagestory.ServerMods/GenCreatures.cs-332-				}
+Vintagestory.ServerMods/GenCreatures.cs-333-			}
+Vintagestory.ServerMods/GenCreatures.cs-334-		}
+Vintagestory.ServerMods/GenCreatures.cs-335-	}
+Vintagestory.ServerMods/GenCreatures.cs-336-
+Vintagestory.ServerMods/GenCreatures.cs-337-	protected Entity CreateEntity(EntityProperties entityType, Vec3d spawnPosition)
+Vintagestory.ServerMods/GenCreatures.cs-338-	{
+Vintagestory.ServerMods/GenCreatures.cs-339-		Entity entity = api.ClassRegistry.CreateEntity(entityType);
+Vintagestory.ServerMods/GenCreatures.cs-340-		entity.Pos.SetPosWithDimension(spawnPosition);
+Vintagestory.ServerMods/GenCreatures.cs-341-		entity.Pos.SetYaw((float)rnd.NextDouble() * ((float)Math.PI * 2f));
+Vintagestory.ServerMods/GenCreatures.cs-342-		entity.PositionBeforeFalling.Set(entity.Pos.X, entity.Pos.Y, entity.Pos.Z);
+Vintagestory.ServerMods/GenCreatures.cs-343-		entity.Attributes.SetString("origin", "worldgen");
+Vintagestory.ServerMods/GenCreatures.cs-344-		return entity;
+Vintagestory.ServerMods/GenCreatures.cs-345-	}
+Vintagestory.ServerMods/GenCreatures.cs-346-
+Vintagestory.ServerMods/GenCreatures.cs-347-	protected bool CanSpawnAtPosition(IBlockAccessor blockAccessor, EntityProperties type, BlockPos pos, BaseSpawnConditions sc)
+Vintagestory.ServerMods/GenCreatures.cs-348-	{
+--
+Vintagestory.ServerMods/GenCreatures.cs-396-		{
+Vintagestory.ServerMods/GenCreatures.cs-397-			return false;
+Vintagestory.ServerMods/GenCreatures.cs-398-		}
+Vintagestory.ServerMods/GenCreatures.cs-399-		double num2 = ((pos.Y > TerraGenConfig.seaLevel) ? (1.0 + ((double)pos.Y - (double)TerraGenConfig.seaLevel) / (double)(api.World.BlockAccessor.MapSizeY - TerraGenConfig.seaLevel)) : ((double)pos.Y / (double)TerraGenConfig.seaLevel));
+Vintagestory.ServerMods/GenCreatures.cs-400-		if ((double)sc.MinY > num2 || (double)sc.MaxY < num2)
+Vintagestory.ServerMods/GenCreatures.cs-401-		{
+Vintagestory.ServerMods/GenCreatures.cs-402-			return false;
+Vintagestory.ServerMods/GenCreatures.cs-403-		}
+Vintagestory.ServerMods/GenCreatures.cs-404-		Cuboidf entityBoxRel = type.SpawnCollisionBox.OmniNotDownGrowBy(0.1f);
+Vintagestory.ServerMods/GenCreatures.cs-405-		return !IsColliding(entityBoxRel, posAsVec);
+Vintagestory.ServerMods/GenCreatures.cs-406-	}
+Vintagestory.ServerMods/GenCreatures.cs-407-
+Vintagestory.ServerMods/GenCreatures.cs:408:	protected bool Event_OnTrySpawnEntity(IBlockAccessor ba, ref EntityProperties properties, Vec3d spawnPosition, long herdId)
+Vintagestory.ServerMods/GenCreatures.cs-409-	{
+Vintagestory.ServerMods/GenCreatures.cs-410-		SpawnConditions spawnConditions = properties.Server.SpawnConditions;
+Vintagestory.ServerMods/GenCreatures.cs-411-		if (spawnConditions == null)
+Vintagestory.ServerMods/GenCreatures.cs-412-		{
+Vintagestory.ServerMods/GenCreatures.cs-413-			return true;
+Vintagestory.ServerMods/GenCreatures.cs-414-		}
+Vintagestory.ServerMods/GenCreatures.cs-415-		string text = spawnConditions.Climate?.MapCode ?? spawnConditions.Runtime?.MapCode;
+Vintagestory.ServerMods/GenCreatures.cs-416-		if (text != null)
+Vintagestory.ServerMods/GenCreatures.cs-417-		{
+Vintagestory.ServerMods/GenCreatures.cs-418-			IMapRegion mapRegion = ba.GetMapRegion((int)spawnPosition.X / ba.RegionSize, (int)spawnPosition.Z / ba.RegionSize);
+Vintagestory.ServerMods/GenCreatures.cs-419-			if (GetAnimalMapDensity(text, (int)spawnPosition.X, (int)spawnPosition.Z, mapRegion) < 128f)
+Vintagestory.ServerMods/GenCreatures.cs-420-			{
+Vintagestory.ServerMods/GenCreatures.cs-421-				return false;
+Vintagestory.ServerMods/GenCreatures.cs-422-			}
+Vintagestory.ServerMods/GenCreatures.cs-423-		}
+Vintagestory.ServerMods/GenCreatures.cs-424-		return true;
+Vintagestory.ServerMods/GenCreatures.cs-425-	}
+Vintagestory.ServerMods/GenCreatures.cs-426-
+Vintagestory.ServerMods/GenCreatures.cs-427-	public float GetAnimalMapDensity(string code, int posX, int posZ, IMapRegion mapregion)
+Vintagestory.ServerMods/GenCreatures.cs-428-	{
+Vintagestory.ServerMods/GenCreatures.cs-429-		if (mapregion == null)
+Vintagestory.ServerMods/GenCreatures.cs-430-		{
+Vintagestory.ServerMods/GenCreatures.cs-431-			return 0f;
+Vintagestory.ServerMods/GenCreatures.cs-432-		}
+Vintagestory.ServerMods/GenCreatures.cs-433-		int num = posX % regionSize;

@@ -1,0 +1,48 @@
+Vintagestory.API.Server/ChunkLoadOptions.cs-9-	/// If true, the chunk will never get unloaded unless UnloadChunkColumn() is called
+Vintagestory.API.Server/ChunkLoadOptions.cs-10-	/// </summary>
+Vintagestory.API.Server/ChunkLoadOptions.cs-11-	public bool KeepLoaded;
+Vintagestory.API.Server/ChunkLoadOptions.cs-12-
+Vintagestory.API.Server/ChunkLoadOptions.cs-13-	/// <summary>
+Vintagestory.API.Server/ChunkLoadOptions.cs-14-	/// Callback for when the chunks are ready and loaded
+Vintagestory.API.Server/ChunkLoadOptions.cs-15-	/// </summary>
+Vintagestory.API.Server/ChunkLoadOptions.cs-16-	public Action OnLoaded;
+Vintagestory.API.Server/ChunkLoadOptions.cs-17-
+Vintagestory.API.Server/ChunkLoadOptions.cs-18-	/// <summary>
+Vintagestory.API.Server/ChunkLoadOptions.cs-19-	/// Additional config to pass onto the world generators
+Vintagestory.API.Server/ChunkLoadOptions.cs-20-	/// </summary>
+Vintagestory.API.Server/ChunkLoadOptions.cs:21:	public ITreeAttribute ChunkGenParams = new TreeAttribute();
+Vintagestory.API.Server/ChunkLoadOptions.cs-22-}
+--
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-1-using Vintagestory.API.Datastructures;
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-2-
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-3-namespace Vintagestory.API.Server;
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-4-
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-5-public interface IChunkColumnGenerateRequest
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-6-{
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-7-	IServerChunk[] Chunks { get; }
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-8-
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-9-	int ChunkX { get; }
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-10-
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-11-	int ChunkZ { get; }
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-12-
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs:13:	ITreeAttribute ChunkGenParams { get; }
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-14-
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-15-	ushort[][] NeighbourTerrainHeight { get; }
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-16-
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-17-	bool RequiresChunkBorderSmoothing { get; }
+Vintagestory.API.Server/IChunkColumnGenerateRequest.cs-18-}
+--
+Vintagestory.API.Server/ChunkPeekOptions.cs-8-	/// Until which world gen pass to generate the chunk (default: Done)
+Vintagestory.API.Server/ChunkPeekOptions.cs-9-	/// </summary>
+Vintagestory.API.Server/ChunkPeekOptions.cs-10-	public EnumWorldGenPass UntilPass = EnumWorldGenPass.Done;
+Vintagestory.API.Server/ChunkPeekOptions.cs-11-
+Vintagestory.API.Server/ChunkPeekOptions.cs-12-	/// <summary>
+Vintagestory.API.Server/ChunkPeekOptions.cs-13-	/// Callback for when the chunks are ready and loaded
+Vintagestory.API.Server/ChunkPeekOptions.cs-14-	/// </summary>
+Vintagestory.API.Server/ChunkPeekOptions.cs-15-	public OnChunkPeekedDelegate OnGenerated;
+Vintagestory.API.Server/ChunkPeekOptions.cs-16-
+Vintagestory.API.Server/ChunkPeekOptions.cs-17-	/// <summary>
+Vintagestory.API.Server/ChunkPeekOptions.cs-18-	/// Additional config to pass onto the world generators
+Vintagestory.API.Server/ChunkPeekOptions.cs-19-	/// </summary>
+Vintagestory.API.Server/ChunkPeekOptions.cs:20:	public ITreeAttribute ChunkGenParams = new TreeAttribute();
+Vintagestory.API.Server/ChunkPeekOptions.cs-21-}

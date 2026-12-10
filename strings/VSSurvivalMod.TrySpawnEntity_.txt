@@ -1,0 +1,288 @@
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-60-			if (generatedStructure.Group == "storystructure")
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-61-			{
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-62-				storyStructuresClient.Add(generatedStructure);
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-63-			}
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-64-		}
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-65-		structureLocations = storyStructuresClient.Select((GeneratedStructure val) => val.Location).ToArray();
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-66-	}
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-67-
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-68-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-69-	{
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-70-		base.StartServerSide(api);
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-71-		sapi = api;
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs:72:		sapi.Event.OnTrySpawnEntity += Event_OnTrySpawnEntity;
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-73-	}
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-74-
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-75-	private float ResoArchivesSpawnConditions_OnGetTemporalStability(float stability, double x, double y, double z)
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-76-	{
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-77-		if (isInStoryStructure(tmpPos.Set(x, y, z)))
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-78-		{
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-79-			return 1f;
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-80-		}
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-81-		return stability;
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-82-	}
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-83-
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs:84:	private bool Event_OnTrySpawnEntity(IBlockAccessor blockAccessor, ref EntityProperties properties, Vec3d spawnPosition, long herdId)
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-85-	{
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-86-		if (properties.Server.SpawnConditions?.Runtime == null)
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-87-		{
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-88-			return true;
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-89-		}
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-90-		if (properties.Server.SpawnConditions.Runtime.Group == "hostile" && isInStoryStructure(spawnPosition))
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-91-		{
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-92-			return false;
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-93-		}
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-94-		return true;
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-95-	}
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-96-
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-97-	private void loadLocations()
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-98-	{
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-99-		if (sapi == null)
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-100-		{
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-101-			return;
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-102-		}
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-103-		GenStoryStructures modSystem = sapi.ModLoader.GetModSystem<GenStoryStructures>();
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-104-		if (modSystem == null)
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-105-		{
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-106-			return;
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-107-		}
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-108-		List<Cuboidi> list = new List<Cuboidi>();
+Vintagestory.GameContent/StoryStructuresSpawnConditions.cs-109-		foreach (KeyValuePair<string, StoryStructureLocation> structure in modSystem.Structures)
+--
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-432-			towerAmbientPast.FogDensity.Value = 0.05f;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-433-			towerAmbientPast.FogDensity.Weight = (float)GameMath.Clamp(1.0 - (num4 - (double)(EffectRadius / 2)) / (double)EffectRadius, 0.0, 1.0);
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-434-		}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-435-	}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-436-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-437-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-438-	{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-439-		if (api.World.Config.GetAsString("loreContent", "true").ToBool(defaultValue: true))
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-440-		{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-441-			sapi = api;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-442-			api.Event.SaveGameLoaded += Event_SaveGameLoaded;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-443-			api.Event.GameWorldSave += Event_GameWorldSave;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs:444:			api.Event.OnTrySpawnEntity += Event_OnTrySpawnEntity;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-445-			api.Event.PlayerJoin += Event_PlayerJoin;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-446-			api.Event.RegisterGameTickListener(OnGameTickServer, 1000);
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-447-		}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-448-	}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-449-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-450-	private void Event_PlayerJoin(IServerPlayer byPlayer)
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-451-	{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-452-		sapi.Network.GetChannel("devastation").SendPacket(new ErelAnnoyedPacket
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-453-		{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-454-			Annoyed = ErelAnnoyed
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-455-		}, byPlayer);
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-456-	}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-457-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs:458:	private bool Event_OnTrySpawnEntity(IBlockAccessor blockAccessor, ref EntityProperties properties, Vec3d spawnPosition, long herdId)
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-459-	{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-460-		if (DevaLocationPresent == null)
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-461-		{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-462-			return true;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-463-		}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-464-		if ((double)spawnPosition.HorizontalSquareDistanceTo(DevaLocationPresent) < 640000.0 && !allowedInDevaAreaCodes.Contains(properties.Code))
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-465-		{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-466-			return false;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-467-		}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-468-		return true;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-469-	}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-470-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-471-	private void Event_SaveGameLoaded()
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-472-	{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-473-		foreach (EntityProperties entityType in sapi.World.EntityTypes)
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-474-		{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-475-			JsonObject attributes = entityType.Attributes;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-476-			if (attributes != null && attributes.IsTrue("allowInDevastationArea"))
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-477-			{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-478-				allowedInDevaAreaCodes.Add(entityType.Code);
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-479-			}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-480-		}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-481-		IAsset asset = sapi.Assets.TryGet("config/mobextraspawns.json");
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-482-		if (asset == null)
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-483-		{
+--
+Vintagestory.GameContent/SystemTemporalStability.cs-223-			}
+Vintagestory.GameContent/SystemTemporalStability.cs-224-			else
+Vintagestory.GameContent/SystemTemporalStability.cs-225-			{
+Vintagestory.GameContent/SystemTemporalStability.cs-226-				data = new TemporalStormRunTimeData();
+Vintagestory.GameContent/SystemTemporalStability.cs-227-				flag = true;
+Vintagestory.GameContent/SystemTemporalStability.cs-228-			}
+Vintagestory.GameContent/SystemTemporalStability.cs-229-			LoadNoise();
+Vintagestory.GameContent/SystemTemporalStability.cs-230-			if (flag)
+Vintagestory.GameContent/SystemTemporalStability.cs-231-			{
+Vintagestory.GameContent/SystemTemporalStability.cs-232-				prepareNextStorm();
+Vintagestory.GameContent/SystemTemporalStability.cs-233-			}
+Vintagestory.GameContent/SystemTemporalStability.cs-234-		};
+Vintagestory.GameContent/SystemTemporalStability.cs:235:		api.Event.OnTrySpawnEntity += Event_OnTrySpawnEntity;
+Vintagestory.GameContent/SystemTemporalStability.cs-236-		api.Event.GameWorldSave += Event_GameWorldSave;
+Vintagestory.GameContent/SystemTemporalStability.cs-237-		api.Event.PlayerJoin += Event_PlayerJoin;
+Vintagestory.GameContent/SystemTemporalStability.cs-238-		api.Event.PlayerNowPlaying += Event_PlayerNowPlaying;
+Vintagestory.GameContent/SystemTemporalStability.cs-239-		api.Event.RegisterGameTickListener(onTempStormTick, 2000);
+Vintagestory.GameContent/SystemTemporalStability.cs-240-	}
+Vintagestory.GameContent/SystemTemporalStability.cs-241-
+Vintagestory.GameContent/SystemTemporalStability.cs-242-	private TextCommandResult OnCmdNextStorm(TextCommandCallingArgs textCommandCallingArgs)
+Vintagestory.GameContent/SystemTemporalStability.cs-243-	{
+Vintagestory.GameContent/SystemTemporalStability.cs-244-		if (data.nowStormActive)
+Vintagestory.GameContent/SystemTemporalStability.cs-245-		{
+Vintagestory.GameContent/SystemTemporalStability.cs-246-			double num = data.stormActiveTotalDays - api.World.Calendar.TotalDays;
+Vintagestory.GameContent/SystemTemporalStability.cs-247-			return TextCommandResult.Success(Lang.Get(data.nextStormStrength.ToString() + " Storm still active for {0:0.##} days", num));
+Vintagestory.GameContent/SystemTemporalStability.cs-248-		}
+Vintagestory.GameContent/SystemTemporalStability.cs-249-		double num2 = data.nextStormTotalDays - api.World.Calendar.TotalDays;
+Vintagestory.GameContent/SystemTemporalStability.cs-250-		return TextCommandResult.Success(Lang.Get("temporalstorm-cmd-daysleft", num2));
+Vintagestory.GameContent/SystemTemporalStability.cs-251-	}
+Vintagestory.GameContent/SystemTemporalStability.cs-252-
+Vintagestory.GameContent/SystemTemporalStability.cs-253-	private void Event_PlayerNowPlaying(IServerPlayer byPlayer)
+Vintagestory.GameContent/SystemTemporalStability.cs-254-	{
+Vintagestory.GameContent/SystemTemporalStability.cs-255-		if (sapi.WorldManager.SaveGame.IsNew && stormsEnabled)
+Vintagestory.GameContent/SystemTemporalStability.cs-256-		{
+Vintagestory.GameContent/SystemTemporalStability.cs-257-			double num = data.nextStormTotalDays - api.World.Calendar.TotalDays;
+Vintagestory.GameContent/SystemTemporalStability.cs-258-			byPlayer.SendMessage(GlobalConstants.GeneralChatGroup, Lang.Get("{0} days until the first temporal storm.", (int)num), EnumChatType.Notification);
+Vintagestory.GameContent/SystemTemporalStability.cs-259-		}
+Vintagestory.GameContent/SystemTemporalStability.cs-260-	}
+--
+Vintagestory.GameContent/SystemTemporalStability.cs-536-		entity.Pos.SetYaw((float)api.World.Rand.NextDouble() * ((float)Math.PI * 2f));
+Vintagestory.GameContent/SystemTemporalStability.cs-537-		entity.PositionBeforeFalling.Set(entity.Pos.X, entity.Pos.Y, entity.Pos.Z);
+Vintagestory.GameContent/SystemTemporalStability.cs-538-		entity.Attributes.SetString("origin", "timedistortion");
+Vintagestory.GameContent/SystemTemporalStability.cs-539-		api.World.SpawnEntity(entity);
+Vintagestory.GameContent/SystemTemporalStability.cs-540-		entity.WatchedAttributes.SetDouble("temporalStability", GameMath.Clamp(1f - 1.5f * StormStrength, 0f, 1f));
+Vintagestory.GameContent/SystemTemporalStability.cs-541-		entity.Attributes.SetBool("ignoreDaylightFlee", value: true);
+Vintagestory.GameContent/SystemTemporalStability.cs-542-		if (entity.GetBehavior("timeddespawn") is ITimedDespawn timedDespawn)
+Vintagestory.GameContent/SystemTemporalStability.cs-543-		{
+Vintagestory.GameContent/SystemTemporalStability.cs-544-			timedDespawn.SetDespawnByCalendarDate(data.stormActiveTotalDays + 0.1 * (double)StormStrength * api.World.Rand.NextDouble());
+Vintagestory.GameContent/SystemTemporalStability.cs-545-		}
+Vintagestory.GameContent/SystemTemporalStability.cs-546-	}
+Vintagestory.GameContent/SystemTemporalStability.cs-547-
+Vintagestory.GameContent/SystemTemporalStability.cs:548:	private bool Event_OnTrySpawnEntity(IBlockAccessor blockAccessor, ref EntityProperties properties, Vec3d spawnPosition, long herdId)
+Vintagestory.GameContent/SystemTemporalStability.cs-549-	{
+Vintagestory.GameContent/SystemTemporalStability.cs-550-		if (mobConfig == null || !stormMobCache.Contains(properties.Code))
+Vintagestory.GameContent/SystemTemporalStability.cs-551-		{
+Vintagestory.GameContent/SystemTemporalStability.cs-552-			return true;
+Vintagestory.GameContent/SystemTemporalStability.cs-553-		}
+Vintagestory.GameContent/SystemTemporalStability.cs-554-		IPlayer player = api.World.NearestPlayer(spawnPosition.X, spawnPosition.Y, spawnPosition.Z);
+Vintagestory.GameContent/SystemTemporalStability.cs-555-		if (player == null)
+Vintagestory.GameContent/SystemTemporalStability.cs-556-		{
+Vintagestory.GameContent/SystemTemporalStability.cs-557-			return true;
+Vintagestory.GameContent/SystemTemporalStability.cs-558-		}
+Vintagestory.GameContent/SystemTemporalStability.cs-559-		double val = player.Entity.WatchedAttributes.GetDouble("temporalStability", 1.0);
+Vintagestory.GameContent/SystemTemporalStability.cs-560-		val = Math.Min(val, 1f - 1f * data.stormGlitchStrength);
+Vintagestory.GameContent/SystemTemporalStability.cs-561-		if (val < 0.25)
+Vintagestory.GameContent/SystemTemporalStability.cs-562-		{
+Vintagestory.GameContent/SystemTemporalStability.cs-563-			int num = -1;
+Vintagestory.GameContent/SystemTemporalStability.cs-564-			foreach (KeyValuePair<string, AssetLocation[]> variantGroup in mobConfig.spawnsByStormStrength.variantGroups)
+Vintagestory.GameContent/SystemTemporalStability.cs-565-			{
+Vintagestory.GameContent/SystemTemporalStability.cs-566-				for (int i = 0; i < variantGroup.Value.Length; i++)
+Vintagestory.GameContent/SystemTemporalStability.cs-567-				{
+Vintagestory.GameContent/SystemTemporalStability.cs-568-					if (variantGroup.Value[i].Equals(properties.Code))
+Vintagestory.GameContent/SystemTemporalStability.cs-569-					{
+Vintagestory.GameContent/SystemTemporalStability.cs-570-						num = i;
+Vintagestory.GameContent/SystemTemporalStability.cs-571-						_ = variantGroup.Key;
+Vintagestory.GameContent/SystemTemporalStability.cs-572-						break;
+Vintagestory.GameContent/SystemTemporalStability.cs-573-					}
+--
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-11-
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-12-	private BlockPos tmpPos = new BlockPos(0);
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-13-
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-14-	public override bool ShouldLoad(EnumAppSide forSide)
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-15-	{
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-16-		return forSide == EnumAppSide.Server;
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-17-	}
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-18-
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-19-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-20-	{
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-21-		base.StartServerSide(api);
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-22-		sapi = api;
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs:23:		sapi.Event.OnTrySpawnEntity += Event_OnTrySpawnEntity;
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-24-	}
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-25-
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs:26:	private bool Event_OnTrySpawnEntity(IBlockAccessor blockAccessor, ref EntityProperties properties, Vec3d spawnPosition, long herdId)
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-27-	{
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-28-		if (properties.Server.SpawnConditions?.Runtime?.MaxQuantityByGroup?.Code.Path == "butterfly-*")
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-29-		{
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-30-			tmpPos.Set((int)spawnPosition.X, (int)spawnPosition.Y, (int)spawnPosition.Z);
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-31-			if (blockAccessor.GetClimateAt(tmpPos, EnumGetClimateMode.ForSuppliedDate_TemperatureOnly, sapi.World.Calendar.TotalDays).Temperature < 0f)
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-32-			{
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-33-				return false;
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-34-			}
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-35-		}
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-36-		return true;
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-37-	}
+Vintagestory.GameContent/ModsystemButterflySpawnCondsExtra.cs-38-}
+--
+Vintagestory.GameContent/EntityBehaviorConversable.cs-126-		{
+Vintagestory.GameContent/EntityBehaviorConversable.cs-127-			DlgSpawnEntityConfig dlgSpawnEntityConfig = data.AsObject<DlgSpawnEntityConfig>();
+Vintagestory.GameContent/EntityBehaviorConversable.cs-128-			float num = 0f;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-129-			for (int i = 0; i < dlgSpawnEntityConfig.Codes.Length; i++)
+Vintagestory.GameContent/EntityBehaviorConversable.cs-130-			{
+Vintagestory.GameContent/EntityBehaviorConversable.cs-131-				num += dlgSpawnEntityConfig.Codes[i].Weight;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-132-			}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-133-			double num2 = entity.World.Rand.NextDouble() * (double)num;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-134-			for (int j = 0; j < dlgSpawnEntityConfig.Codes.Length; j++)
+Vintagestory.GameContent/EntityBehaviorConversable.cs-135-			{
+Vintagestory.GameContent/EntityBehaviorConversable.cs-136-				if ((num2 -= (double)dlgSpawnEntityConfig.Codes[j].Weight) <= 0.0)
+Vintagestory.GameContent/EntityBehaviorConversable.cs-137-				{
+Vintagestory.GameContent/EntityBehaviorConversable.cs:138:					TrySpawnEntity((triggeringEntity as EntityPlayer)?.Player, dlgSpawnEntityConfig.Codes[j].Code, dlgSpawnEntityConfig);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-139-					break;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-140-				}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-141-			}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-142-		}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-143-		if (value == "takefrominventory" && entity.World.Side == EnumAppSide.Server)
+Vintagestory.GameContent/EntityBehaviorConversable.cs-144-		{
+Vintagestory.GameContent/EntityBehaviorConversable.cs-145-			JsonItemStack jsonItemStack2 = data.AsObject<JsonItemStack>();
+Vintagestory.GameContent/EntityBehaviorConversable.cs-146-			jsonItemStack2.Resolve(entity.World, "conversable giveitem trigger");
+Vintagestory.GameContent/EntityBehaviorConversable.cs-147-			ItemStack resolvedItemstack2 = jsonItemStack2.ResolvedItemstack;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-148-			ItemSlot itemSlot = DialogueComponent.FindDesiredItem(triggeringEntity, resolvedItemstack2);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-149-			if (itemSlot != null)
+Vintagestory.GameContent/EntityBehaviorConversable.cs-150-			{
+Vintagestory.GameContent/EntityBehaviorConversable.cs-151-				itemSlot.TakeOut(jsonItemStack2.Quantity);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-152-				itemSlot.MarkDirty();
+Vintagestory.GameContent/EntityBehaviorConversable.cs-153-				entity.Api.World.Logger.Audit("{0} Gave to {1} {2}x{3} at {4}.", (triggeringEntity is EntityPlayer entityPlayer2) ? entityPlayer2.Player.PlayerName : entity.GetName(), entity.GetName(), jsonItemStack2.Quantity, jsonItemStack2.Code, entity.Pos.AsBlockPos);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-154-			}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-155-		}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-156-		if ((value == "repairheldtool" || value == "repairheldarmor") && entity.World.Side == EnumAppSide.Server)
+Vintagestory.GameContent/EntityBehaviorConversable.cs-157-		{
+Vintagestory.GameContent/EntityBehaviorConversable.cs-158-			ItemSlot rightHandItemSlot = triggeringEntity.RightHandItemSlot;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-159-			if (!rightHandItemSlot.Empty)
+Vintagestory.GameContent/EntityBehaviorConversable.cs-160-			{
+Vintagestory.GameContent/EntityBehaviorConversable.cs-161-				ItemRepairConfig itemRepairConfig = data.AsObject<ItemRepairConfig>();
+Vintagestory.GameContent/EntityBehaviorConversable.cs-162-				int remainingDurability = rightHandItemSlot.Itemstack.Collectible.GetRemainingDurability(rightHandItemSlot.Itemstack);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-163-				int maxDurability = rightHandItemSlot.Itemstack.Collectible.GetMaxDurability(rightHandItemSlot.Itemstack);
+--
+Vintagestory.GameContent/EntityBehaviorConversable.cs-225-					entity.GetBehavior<EntityBehaviorNameTag>().SetNameRevealedFor(player.PlayerUID);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-226-				}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-227-			}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-228-		}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-229-		if (value == "unlockdoor" && triggeringEntity is EntityPlayer player2)
+Vintagestory.GameContent/EntityBehaviorConversable.cs-230-		{
+Vintagestory.GameContent/EntityBehaviorConversable.cs-231-			string doorCode = data["doorcode"].AsString();
+Vintagestory.GameContent/EntityBehaviorConversable.cs-232-			world.Api.ModLoader.GetModSystem<StoryLockableDoor>().Add(doorCode, player2);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-233-		}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-234-		return -1;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-235-	}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-236-
+Vintagestory.GameContent/EntityBehaviorConversable.cs:237:	private void TrySpawnEntity(IPlayer forplayer, string entityCode, DlgSpawnEntityConfig cfg)
+Vintagestory.GameContent/EntityBehaviorConversable.cs-238-	{
+Vintagestory.GameContent/EntityBehaviorConversable.cs-239-		EntityProperties entityType = entity.World.GetEntityType(AssetLocation.Create(entityCode, entity.Code.Domain));
+Vintagestory.GameContent/EntityBehaviorConversable.cs-240-		if (entityType == null)
+Vintagestory.GameContent/EntityBehaviorConversable.cs-241-		{
+Vintagestory.GameContent/EntityBehaviorConversable.cs-242-			entity.World.Logger.Warning("Dialogue system, unable to spawn {0}, no such entity exists", entityCode);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-243-			return;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-244-		}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-245-		EntityPos pos = entity.Pos;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-246-		float range = cfg.Range;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-247-		BlockPos asBlockPos = pos.Copy().Add(0f - range, 0.0, 0f - range).AsBlockPos;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-248-		BlockPos asBlockPos2 = pos.Copy().Add(range, 0.0, range).AsBlockPos;
+Vintagestory.GameContent/EntityBehaviorConversable.cs-249-		Vec3d vec3d = findSpawnPos(forplayer, entityType, asBlockPos, asBlockPos2, rainheightmap: false, cfg.MinDistance);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-250-		if (vec3d == null)
+Vintagestory.GameContent/EntityBehaviorConversable.cs-251-		{
+Vintagestory.GameContent/EntityBehaviorConversable.cs-252-			vec3d = findSpawnPos(forplayer, entityType, asBlockPos, asBlockPos2, rainheightmap: true, cfg.MinDistance);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-253-		}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-254-		if (vec3d == null)
+Vintagestory.GameContent/EntityBehaviorConversable.cs-255-		{
+Vintagestory.GameContent/EntityBehaviorConversable.cs-256-			vec3d = findSpawnPos(forplayer, entityType, asBlockPos, asBlockPos2, rainheightmap: true, 1);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-257-		}
+Vintagestory.GameContent/EntityBehaviorConversable.cs-258-		if (vec3d != null)
+Vintagestory.GameContent/EntityBehaviorConversable.cs-259-		{
+Vintagestory.GameContent/EntityBehaviorConversable.cs-260-			Entity spawnentity = entity.Api.ClassRegistry.CreateEntity(entityType);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-261-			spawnentity.Pos.SetPos(vec3d);
+Vintagestory.GameContent/EntityBehaviorConversable.cs-262-			entity.World.SpawnEntity(spawnentity);

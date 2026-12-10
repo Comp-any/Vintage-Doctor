@@ -1,0 +1,307 @@
+Vintagestory.Server/CoreServerEventManager.cs-174-		modEventManager.TriggerPlayerCreate(player);
+Vintagestory.Server/CoreServerEventManager.cs-175-	}
+Vintagestory.Server/CoreServerEventManager.cs-176-
+Vintagestory.Server/CoreServerEventManager.cs-177-	public override bool TriggerTrySpawnGroupNearOffthread(IBlockAccessor blockaccessor, EntityProperties props, BlockPos spawnPosition)
+Vintagestory.Server/CoreServerEventManager.cs-178-	{
+Vintagestory.Server/CoreServerEventManager.cs-179-		if (base.TriggerTrySpawnGroupNearOffthread(blockaccessor, props, spawnPosition))
+Vintagestory.Server/CoreServerEventManager.cs-180-		{
+Vintagestory.Server/CoreServerEventManager.cs-181-			return modEventManager.TriggerTrySpawnGroupNearOffthread(blockaccessor, props, spawnPosition);
+Vintagestory.Server/CoreServerEventManager.cs-182-		}
+Vintagestory.Server/CoreServerEventManager.cs-183-		return false;
+Vintagestory.Server/CoreServerEventManager.cs-184-	}
+Vintagestory.Server/CoreServerEventManager.cs-185-
+Vintagestory.Server/CoreServerEventManager.cs:186:	public override bool TriggerTrySpawnEntity(IBlockAccessor blockaccessor, ref EntityProperties properties, Vec3d position, long herdId)
+Vintagestory.Server/CoreServerEventManager.cs-187-	{
+Vintagestory.Server/CoreServerEventManager.cs:188:		if (base.TriggerTrySpawnEntity(blockaccessor, ref properties, position, herdId))
+Vintagestory.Server/CoreServerEventManager.cs-189-		{
+Vintagestory.Server/CoreServerEventManager.cs:190:			return modEventManager.TriggerTrySpawnEntity(blockaccessor, ref properties, position, herdId);
+Vintagestory.Server/CoreServerEventManager.cs-191-		}
+Vintagestory.Server/CoreServerEventManager.cs-192-		return false;
+Vintagestory.Server/CoreServerEventManager.cs-193-	}
+Vintagestory.Server/CoreServerEventManager.cs-194-
+Vintagestory.Server/CoreServerEventManager.cs-195-	public override void TriggerGameWorldBeingSaved()
+Vintagestory.Server/CoreServerEventManager.cs-196-	{
+Vintagestory.Server/CoreServerEventManager.cs-197-		modEventManager.TriggerGameWorldBeingSaved();
+Vintagestory.Server/CoreServerEventManager.cs-198-		base.TriggerGameWorldBeingSaved();
+Vintagestory.Server/CoreServerEventManager.cs-199-	}
+Vintagestory.Server/CoreServerEventManager.cs-200-
+Vintagestory.Server/CoreServerEventManager.cs-201-	public override void TriggerSaveGameLoaded()
+Vintagestory.Server/CoreServerEventManager.cs-202-	{
+Vintagestory.Server/CoreServerEventManager.cs-203-		base.TriggerSaveGameLoaded();
+Vintagestory.Server/CoreServerEventManager.cs-204-		modEventManager.TriggerSaveGameLoaded();
+Vintagestory.Server/CoreServerEventManager.cs-205-	}
+Vintagestory.Server/CoreServerEventManager.cs-206-
+Vintagestory.Server/CoreServerEventManager.cs-207-	public override void TriggerEntitySpawned(Entity entity)
+Vintagestory.Server/CoreServerEventManager.cs-208-	{
+Vintagestory.Server/CoreServerEventManager.cs-209-		base.TriggerEntitySpawned(entity);
+Vintagestory.Server/CoreServerEventManager.cs-210-		modEventManager.TriggerEntitySpawned(entity);
+Vintagestory.Server/CoreServerEventManager.cs-211-	}
+Vintagestory.Server/CoreServerEventManager.cs-212-
+Vintagestory.Server/CoreServerEventManager.cs-213-	public override void TriggerEntityDespawned(Entity entity, EntityDespawnData reason)
+Vintagestory.Server/CoreServerEventManager.cs-214-	{
+Vintagestory.Server/CoreServerEventManager.cs-215-		base.TriggerEntityDespawned(entity, reason);
+--
+Vintagestory.Server/EntitySpawnerResult.cs-33-		RuntimeSpawnConditions runtime = spawnState.ForType.Server.SpawnConditions.Runtime;
+Vintagestory.Server/EntitySpawnerResult.cs-34-		int num = 0;
+Vintagestory.Server/EntitySpawnerResult.cs-35-		foreach (SpawnOppurtunity spawnPosition in spawnPositions)
+Vintagestory.Server/EntitySpawnerResult.cs-36-		{
+Vintagestory.Server/EntitySpawnerResult.cs-37-			if (quantityToSpawn-- <= 0)
+Vintagestory.Server/EntitySpawnerResult.cs-38-			{
+Vintagestory.Server/EntitySpawnerResult.cs-39-				break;
+Vintagestory.Server/EntitySpawnerResult.cs-40-			}
+Vintagestory.Server/EntitySpawnerResult.cs-41-			EntityProperties properties = spawnPosition.ForType;
+Vintagestory.Server/EntitySpawnerResult.cs-42-			if (entitySpawner.CheckCanSpawnAt(properties, runtime, blockPos.SetAndCorrectDimension(spawnPosition.Pos)))
+Vintagestory.Server/EntitySpawnerResult.cs-43-			{
+Vintagestory.Server/EntitySpawnerResult.cs-44-				AssetLocation code = properties.Code;
+Vintagestory.Server/EntitySpawnerResult.cs:45:				if (server.EventManager.TriggerTrySpawnEntity(server.blockAccessor, ref properties, spawnPosition.Pos, nextHerdId))
+Vintagestory.Server/EntitySpawnerResult.cs-46-				{
+Vintagestory.Server/EntitySpawnerResult.cs-47-					DoSpawn(server, properties, spawnPosition.Pos, nextHerdId, code);
+Vintagestory.Server/EntitySpawnerResult.cs-48-					num++;
+Vintagestory.Server/EntitySpawnerResult.cs-49-				}
+Vintagestory.Server/EntitySpawnerResult.cs-50-			}
+Vintagestory.Server/EntitySpawnerResult.cs-51-		}
+Vintagestory.Server/EntitySpawnerResult.cs-52-		ServerMain.FrameProfiler.Mark(spawnState.profilerName);
+Vintagestory.Server/EntitySpawnerResult.cs-53-		if (num < quantityToSpawn)
+Vintagestory.Server/EntitySpawnerResult.cs-54-		{
+Vintagestory.Server/EntitySpawnerResult.cs-55-			spawnState.SpawnableAmountGlobal += quantityToSpawn - num;
+Vintagestory.Server/EntitySpawnerResult.cs-56-		}
+Vintagestory.Server/EntitySpawnerResult.cs-57-	}
+Vintagestory.Server/EntitySpawnerResult.cs-58-
+Vintagestory.Server/EntitySpawnerResult.cs-59-	private static void DoSpawn(ServerMain server, EntityProperties entityType, Vec3d spawnPosition, long herdid, AssetLocation originalType)
+Vintagestory.Server/EntitySpawnerResult.cs-60-	{
+Vintagestory.Server/EntitySpawnerResult.cs-61-		Entity entity = server.Api.ClassRegistry.CreateEntity(entityType);
+Vintagestory.Server/EntitySpawnerResult.cs-62-		if (entity is EntityAgent entityAgent)
+Vintagestory.Server/EntitySpawnerResult.cs-63-		{
+Vintagestory.Server/EntitySpawnerResult.cs-64-			entityAgent.HerdId = herdid;
+Vintagestory.Server/EntitySpawnerResult.cs-65-		}
+Vintagestory.Server/EntitySpawnerResult.cs-66-		EntityPos pos = entity.Pos;
+Vintagestory.Server/EntitySpawnerResult.cs-67-		pos.SetPosWithDimension(spawnPosition);
+Vintagestory.Server/EntitySpawnerResult.cs-68-		pos.SetYaw((float)((IWorldAccessor)server).Rand.NextDouble() * ((float)Math.PI * 2f));
+Vintagestory.Server/EntitySpawnerResult.cs-69-		entity.Pos.SetFrom(pos);
+Vintagestory.Server/EntitySpawnerResult.cs-70-		entity.PositionBeforeFalling.Set(pos.X, pos.Y, pos.Z);
+--
+Vintagestory.Server/ServerEventAPI.cs-28-	public event MapRegionUnloadDelegate MapRegionUnloaded;
+Vintagestory.Server/ServerEventAPI.cs-29-
+Vintagestory.Server/ServerEventAPI.cs-30-	public event PreventTerrainHeightSmoothingDelegate TerrainHeightSmoothingPrevention;
+Vintagestory.Server/ServerEventAPI.cs-31-
+Vintagestory.Server/ServerEventAPI.cs-32-	public event EntityDeathDelegate OnEntityDeath;
+Vintagestory.Server/ServerEventAPI.cs-33-
+Vintagestory.Server/ServerEventAPI.cs-34-	public event EntityMountDelegate EntityMounted;
+Vintagestory.Server/ServerEventAPI.cs-35-
+Vintagestory.Server/ServerEventAPI.cs-36-	public event EntityMountDelegate EntityUnmounted;
+Vintagestory.Server/ServerEventAPI.cs-37-
+Vintagestory.Server/ServerEventAPI.cs-38-	public event MountGaitReceivedDelegate MountGaitReceived;
+Vintagestory.Server/ServerEventAPI.cs-39-
+Vintagestory.Server/ServerEventAPI.cs:40:	public event TrySpawnEntityDelegate OnTrySpawnEntity
+Vintagestory.Server/ServerEventAPI.cs-41-	{
+Vintagestory.Server/ServerEventAPI.cs-42-		add
+Vintagestory.Server/ServerEventAPI.cs-43-		{
+Vintagestory.Server/ServerEventAPI.cs:44:			server.ModEventManager.OnTrySpawnEntity += value;
+Vintagestory.Server/ServerEventAPI.cs-45-		}
+Vintagestory.Server/ServerEventAPI.cs-46-		remove
+Vintagestory.Server/ServerEventAPI.cs-47-		{
+Vintagestory.Server/ServerEventAPI.cs:48:			server.ModEventManager.OnTrySpawnEntity -= value;
+Vintagestory.Server/ServerEventAPI.cs-49-		}
+Vintagestory.Server/ServerEventAPI.cs-50-	}
+Vintagestory.Server/ServerEventAPI.cs-51-
+Vintagestory.Server/ServerEventAPI.cs-52-	public event TrySpawnGroupDelegate OnTrySpawnGroupNearOffthread
+Vintagestory.Server/ServerEventAPI.cs-53-	{
+Vintagestory.Server/ServerEventAPI.cs-54-		add
+Vintagestory.Server/ServerEventAPI.cs-55-		{
+Vintagestory.Server/ServerEventAPI.cs-56-			server.ModEventManager.OnTrySpawnGroupNearOffthread += value;
+Vintagestory.Server/ServerEventAPI.cs-57-		}
+Vintagestory.Server/ServerEventAPI.cs-58-		remove
+Vintagestory.Server/ServerEventAPI.cs-59-		{
+Vintagestory.Server/ServerEventAPI.cs-60-			server.ModEventManager.OnTrySpawnGroupNearOffthread -= value;
+Vintagestory.Server/ServerEventAPI.cs-61-		}
+Vintagestory.Server/ServerEventAPI.cs-62-	}
+Vintagestory.Server/ServerEventAPI.cs-63-
+Vintagestory.Server/ServerEventAPI.cs-64-	public event OnInteractDelegate OnPlayerInteractEntity
+Vintagestory.Server/ServerEventAPI.cs-65-	{
+Vintagestory.Server/ServerEventAPI.cs-66-		add
+Vintagestory.Server/ServerEventAPI.cs-67-		{
+Vintagestory.Server/ServerEventAPI.cs-68-			server.ModEventManager.OnPlayerInteractEntity += value;
+Vintagestory.Server/ServerEventAPI.cs-69-		}
+Vintagestory.Server/ServerEventAPI.cs-70-		remove
+Vintagestory.Server/ServerEventAPI.cs-71-		{
+Vintagestory.Server/ServerEventAPI.cs-72-			server.ModEventManager.OnPlayerInteractEntity -= value;
+Vintagestory.Server/ServerEventAPI.cs-73-		}
+--
+Vintagestory.Server/ServerEventAPI.cs-434-	event Action IServerEventAPI.GameWorldSave
+Vintagestory.Server/ServerEventAPI.cs-435-	{
+Vintagestory.Server/ServerEventAPI.cs-436-		add
+Vintagestory.Server/ServerEventAPI.cs-437-		{
+Vintagestory.Server/ServerEventAPI.cs-438-			server.ModEventManager.OnGameWorldBeingSaved += value;
+Vintagestory.Server/ServerEventAPI.cs-439-		}
+Vintagestory.Server/ServerEventAPI.cs-440-		remove
+Vintagestory.Server/ServerEventAPI.cs-441-		{
+Vintagestory.Server/ServerEventAPI.cs-442-			server.ModEventManager.OnGameWorldBeingSaved -= value;
+Vintagestory.Server/ServerEventAPI.cs-443-		}
+Vintagestory.Server/ServerEventAPI.cs-444-	}
+Vintagestory.Server/ServerEventAPI.cs-445-
+Vintagestory.Server/ServerEventAPI.cs:446:	public bool TriggerTrySpawnEntity(IBlockAccessor blockAccessor, ref EntityProperties properties, Vec3d position, long herdId)
+Vintagestory.Server/ServerEventAPI.cs-447-	{
+Vintagestory.Server/ServerEventAPI.cs:448:		return server.ModEventManager.TriggerTrySpawnEntity(blockAccessor, ref properties, position, herdId);
+Vintagestory.Server/ServerEventAPI.cs-449-	}
+Vintagestory.Server/ServerEventAPI.cs-450-
+Vintagestory.Server/ServerEventAPI.cs-451-	public ServerEventAPI(ServerMain server)
+Vintagestory.Server/ServerEventAPI.cs-452-		: base(server)
+Vintagestory.Server/ServerEventAPI.cs-453-	{
+Vintagestory.Server/ServerEventAPI.cs-454-	}
+Vintagestory.Server/ServerEventAPI.cs-455-
+Vintagestory.Server/ServerEventAPI.cs-456-	public void Trigger<T>(Delegate[] delegates, string eventName, Action<T> onDele, Action onException = null) where T : Delegate
+Vintagestory.Server/ServerEventAPI.cs-457-	{
+Vintagestory.Server/ServerEventAPI.cs-458-		if (delegates == null)
+Vintagestory.Server/ServerEventAPI.cs-459-		{
+Vintagestory.Server/ServerEventAPI.cs-460-			return;
+Vintagestory.Server/ServerEventAPI.cs-461-		}
+Vintagestory.Server/ServerEventAPI.cs-462-		for (int i = 0; i < delegates.Length; i++)
+Vintagestory.Server/ServerEventAPI.cs-463-		{
+Vintagestory.Server/ServerEventAPI.cs-464-			T obj = (T)delegates[i];
+Vintagestory.Server/ServerEventAPI.cs-465-			try
+Vintagestory.Server/ServerEventAPI.cs-466-			{
+Vintagestory.Server/ServerEventAPI.cs-467-				onDele(obj);
+Vintagestory.Server/ServerEventAPI.cs-468-			}
+Vintagestory.Server/ServerEventAPI.cs-469-			catch (Exception e)
+Vintagestory.Server/ServerEventAPI.cs-470-			{
+Vintagestory.Server/ServerEventAPI.cs-471-				ServerMain.Logger.Error("Mod exception during event " + eventName + ". Will skip to next event");
+Vintagestory.Server/ServerEventAPI.cs-472-				ServerMain.Logger.Error(e);
+Vintagestory.Server/ServerEventAPI.cs-473-				onException?.Invoke();
+--
+Vintagestory.Server/ServerEventManager.cs-82-	public event BlockBrokenDelegate DidBreakBlock;
+Vintagestory.Server/ServerEventManager.cs-83-
+Vintagestory.Server/ServerEventManager.cs-84-	public event BlockBreakDelegate BreakBlock;
+Vintagestory.Server/ServerEventManager.cs-85-
+Vintagestory.Server/ServerEventManager.cs-86-	public event OnInteractDelegate OnPlayerInteractEntity;
+Vintagestory.Server/ServerEventManager.cs-87-
+Vintagestory.Server/ServerEventManager.cs-88-	public event EntityDelegate OnEntitySpawn;
+Vintagestory.Server/ServerEventManager.cs-89-
+Vintagestory.Server/ServerEventManager.cs-90-	public event EntityDespawnDelegate OnEntityDespawn;
+Vintagestory.Server/ServerEventManager.cs-91-
+Vintagestory.Server/ServerEventManager.cs-92-	public event EntityDelegate OnEntityLoaded;
+Vintagestory.Server/ServerEventManager.cs-93-
+Vintagestory.Server/ServerEventManager.cs:94:	public event TrySpawnEntityDelegate OnTrySpawnEntity;
+Vintagestory.Server/ServerEventManager.cs-95-
+Vintagestory.Server/ServerEventManager.cs-96-	public event TrySpawnGroupDelegate OnTrySpawnGroupNearOffthread;
+Vintagestory.Server/ServerEventManager.cs-97-
+Vintagestory.Server/ServerEventManager.cs-98-	public ServerEventManager(ServerMain server)
+Vintagestory.Server/ServerEventManager.cs-99-	{
+Vintagestory.Server/ServerEventManager.cs-100-		this.server = server;
+Vintagestory.Server/ServerEventManager.cs-101-		Init();
+Vintagestory.Server/ServerEventManager.cs-102-	}
+Vintagestory.Server/ServerEventManager.cs-103-
+Vintagestory.Server/ServerEventManager.cs-104-	private void Init()
+Vintagestory.Server/ServerEventManager.cs-105-	{
+Vintagestory.Server/ServerEventManager.cs-106-		serverRunPhaseDelegates = new Dictionary<EnumServerRunPhase, List<Action>>();
+Vintagestory.Server/ServerEventManager.cs-107-		foreach (EnumServerRunPhase value in Enum.GetValues(typeof(EnumServerRunPhase)))
+Vintagestory.Server/ServerEventManager.cs-108-		{
+Vintagestory.Server/ServerEventManager.cs-109-			serverRunPhaseDelegates[value] = new List<Action>();
+Vintagestory.Server/ServerEventManager.cs-110-		}
+Vintagestory.Server/ServerEventManager.cs-111-	}
+Vintagestory.Server/ServerEventManager.cs-112-
+Vintagestory.Server/ServerEventManager.cs-113-	public override bool HasPrivilege(string playerUid, string privilegecode)
+Vintagestory.Server/ServerEventManager.cs-114-	{
+Vintagestory.Server/ServerEventManager.cs-115-		if (!server.GetServerPlayerData(playerUid).HasPrivilege(privilegecode, server.Config.RolesByCode))
+Vintagestory.Server/ServerEventManager.cs-116-		{
+Vintagestory.Server/ServerEventManager.cs-117-			return playerUid == "console";
+Vintagestory.Server/ServerEventManager.cs-118-		}
+Vintagestory.Server/ServerEventManager.cs-119-		return true;
+--
+Vintagestory.Server/ServerEventManager.cs-167-					return false;
+Vintagestory.Server/ServerEventManager.cs-168-				}
+Vintagestory.Server/ServerEventManager.cs-169-			}
+Vintagestory.Server/ServerEventManager.cs-170-			catch (Exception e)
+Vintagestory.Server/ServerEventManager.cs-171-			{
+Vintagestory.Server/ServerEventManager.cs-172-				ServerMain.Logger.Error("Exception thrown during handling event OnTrySpawnGroupNearOffthread. Will skip over.");
+Vintagestory.Server/ServerEventManager.cs-173-				ServerMain.Logger.Error(e);
+Vintagestory.Server/ServerEventManager.cs-174-			}
+Vintagestory.Server/ServerEventManager.cs-175-		}
+Vintagestory.Server/ServerEventManager.cs-176-		return flag;
+Vintagestory.Server/ServerEventManager.cs-177-	}
+Vintagestory.Server/ServerEventManager.cs-178-
+Vintagestory.Server/ServerEventManager.cs:179:	public virtual bool TriggerTrySpawnEntity(IBlockAccessor blockaccessor, ref EntityProperties properties, Vec3d position, long herdId)
+Vintagestory.Server/ServerEventManager.cs-180-	{
+Vintagestory.Server/ServerEventManager.cs:181:		if (OnTrySpawnEntity == null)
+Vintagestory.Server/ServerEventManager.cs-182-		{
+Vintagestory.Server/ServerEventManager.cs-183-			return true;
+Vintagestory.Server/ServerEventManager.cs-184-		}
+Vintagestory.Server/ServerEventManager.cs-185-		bool flag = true;
+Vintagestory.Server/ServerEventManager.cs:186:		Delegate[] invocationList = OnTrySpawnEntity.GetInvocationList();
+Vintagestory.Server/ServerEventManager.cs-187-		for (int i = 0; i < invocationList.Length; i++)
+Vintagestory.Server/ServerEventManager.cs-188-		{
+Vintagestory.Server/ServerEventManager.cs:189:			TrySpawnEntityDelegate trySpawnEntityDelegate = (TrySpawnEntityDelegate)invocationList[i];
+Vintagestory.Server/ServerEventManager.cs-190-			try
+Vintagestory.Server/ServerEventManager.cs-191-			{
+Vintagestory.Server/ServerEventManager.cs-192-				flag = trySpawnEntityDelegate(blockaccessor, ref properties, position, herdId);
+Vintagestory.Server/ServerEventManager.cs-193-				if (!flag)
+Vintagestory.Server/ServerEventManager.cs-194-				{
+Vintagestory.Server/ServerEventManager.cs-195-					return false;
+Vintagestory.Server/ServerEventManager.cs-196-				}
+Vintagestory.Server/ServerEventManager.cs-197-			}
+Vintagestory.Server/ServerEventManager.cs-198-			catch (Exception e)
+Vintagestory.Server/ServerEventManager.cs-199-			{
+Vintagestory.Server/ServerEventManager.cs:200:				ServerMain.Logger.Error("Exception thrown during handling event OnTrySpawnEntity. Will skip over.");
+Vintagestory.Server/ServerEventManager.cs-201-				ServerMain.Logger.Error(e);
+Vintagestory.Server/ServerEventManager.cs-202-			}
+Vintagestory.Server/ServerEventManager.cs-203-		}
+Vintagestory.Server/ServerEventManager.cs-204-		return flag;
+Vintagestory.Server/ServerEventManager.cs-205-	}
+Vintagestory.Server/ServerEventManager.cs-206-
+Vintagestory.Server/ServerEventManager.cs-207-	public virtual void TriggerEntityDespawned(Entity entity, EntityDespawnData reason)
+Vintagestory.Server/ServerEventManager.cs-208-	{
+Vintagestory.Server/ServerEventManager.cs-209-		Trigger(OnEntityDespawn?.GetInvocationList(), "OnEntityDespawned", (EntityDespawnDelegate dele) =>
+Vintagestory.Server/ServerEventManager.cs-210-		{
+Vintagestory.Server/ServerEventManager.cs-211-			dele?.Invoke(entity, reason);
+Vintagestory.Server/ServerEventManager.cs-212-		});
+Vintagestory.Server/ServerEventManager.cs-213-	}
+Vintagestory.Server/ServerEventManager.cs-214-
+Vintagestory.Server/ServerEventManager.cs-215-	public virtual void OnAssetsFirstLoaded()
+Vintagestory.Server/ServerEventManager.cs-216-	{
+Vintagestory.Server/ServerEventManager.cs-217-		Trigger(AssetsFirstLoaded?.GetInvocationList(), "AssetsFirstLoaded", (Action dele) =>
+Vintagestory.Server/ServerEventManager.cs-218-		{
+Vintagestory.Server/ServerEventManager.cs-219-			dele?.Invoke();
+Vintagestory.Server/ServerEventManager.cs-220-		});
+Vintagestory.Server/ServerEventManager.cs-221-	}
+Vintagestory.Server/ServerEventManager.cs-222-
+Vintagestory.Server/ServerEventManager.cs-223-	public virtual void TriggerFinalizeAssets()
+Vintagestory.Server/ServerEventManager.cs-224-	{
+Vintagestory.Server/ServerEventManager.cs-225-		Trigger(AssetsFinalizer?.GetInvocationList(), "FinalizeAssets", (Action dele) =>
+--
+Vintagestory.Server/ServerEventManager.cs-574-		DidBreakBlock = null;
+Vintagestory.Server/ServerEventManager.cs-575-		OnPlayerRespawn = null;
+Vintagestory.Server/ServerEventManager.cs-576-		OnPlayerCreate = null;
+Vintagestory.Server/ServerEventManager.cs-577-		OnPlayerJoin = null;
+Vintagestory.Server/ServerEventManager.cs-578-		OnPlayerNowPlaying = null;
+Vintagestory.Server/ServerEventManager.cs-579-		OnPlayerLeave = null;
+Vintagestory.Server/ServerEventManager.cs-580-		OnPlayerDisconnect = null;
+Vintagestory.Server/ServerEventManager.cs-581-		OnPlayerChat = null;
+Vintagestory.Server/ServerEventManager.cs-582-		OnPlayerDeath = null;
+Vintagestory.Server/ServerEventManager.cs-583-		OnEntityLoaded = null;
+Vintagestory.Server/ServerEventManager.cs-584-		OnEntityDespawn = null;
+Vintagestory.Server/ServerEventManager.cs-585-		OnEntitySpawn = null;
+Vintagestory.Server/ServerEventManager.cs:586:		OnTrySpawnEntity = null;
+Vintagestory.Server/ServerEventManager.cs-587-		OnPlayerInteractEntity = null;
+Vintagestory.Server/ServerEventManager.cs-588-		CanUseBlock = null;
+Vintagestory.Server/ServerEventManager.cs-589-		CanPlaceOrBreakBlock = null;
+Vintagestory.Server/ServerEventManager.cs-590-		GameTickListenersEntity.Clear();
+Vintagestory.Server/ServerEventManager.cs-591-		DelayedCallbacksEntity.Clear();
+Vintagestory.Server/ServerEventManager.cs-592-		GameTickListenersBlock.Clear();
+Vintagestory.Server/ServerEventManager.cs-593-		DelayedCallbacksBlock.Clear();
+Vintagestory.Server/ServerEventManager.cs-594-		Logger.ClearWatchers();
+Vintagestory.Server/ServerEventManager.cs-595-		OnPlayerChangeGamemode = null;
+Vintagestory.Server/ServerEventManager.cs-596-		BeforeActiveSlotChanged = null;
+Vintagestory.Server/ServerEventManager.cs-597-		AfterActiveSlotChanged = null;
+Vintagestory.Server/ServerEventManager.cs-598-		foreach (KeyValuePair<string, WorldGenHandler> worldgenHandler in WorldgenHandlers)
+Vintagestory.Server/ServerEventManager.cs-599-		{
+Vintagestory.Server/ServerEventManager.cs-600-			worldgenHandler.Value.WipeAllHandlers();
+Vintagestory.Server/ServerEventManager.cs-601-		}
+Vintagestory.Server/ServerEventManager.cs-602-		Init();
+Vintagestory.Server/ServerEventManager.cs-603-	}
+Vintagestory.Server/ServerEventManager.cs-604-
+Vintagestory.Server/ServerEventManager.cs-605-	public override long AddGameTickListener(Action<float> handler, int millisecondInterval, int initialDelayOffsetMs = 0)
+Vintagestory.Server/ServerEventManager.cs-606-	{
+Vintagestory.Server/ServerEventManager.cs-607-		if (Environment.CurrentManagedThreadId != RuntimeEnv.ServerMainThreadId)
+Vintagestory.Server/ServerEventManager.cs-608-		{
+Vintagestory.Server/ServerEventManager.cs-609-			string StackTrace = Environment.StackTrace;
+Vintagestory.Server/ServerEventManager.cs-610-			server.EnqueueMainThreadTask(() =>
+Vintagestory.Server/ServerEventManager.cs-611-			{

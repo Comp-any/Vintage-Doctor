@@ -1,0 +1,38 @@
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-16-	{
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-17-		setupReloadCommand(capi);
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-18-		capi.Event.HotkeysChanged += loadEntries;
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-19-		currentCatgoryCode = capi.Settings.String["currentSurvivalHandbookCategoryCode"];
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-20-	}
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-21-
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-22-	protected virtual void setupReloadCommand(ICoreClientAPI capi)
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-23-	{
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-24-		capi.ChatCommands.GetOrCreate("debug").BeginSub("reloadhandbook").WithDesc("Reload handbook pages")
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-25-			.HandleWith((TextCommandCallingArgs args) =>
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-26-			{
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-27-				capi.Assets.Reload(AssetCategory.config);
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs:28:				Lang.Load(capi.World.Logger, capi.Assets, capi.Settings.String["language"]);
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-29-				loadEntries();
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-30-				return TextCommandResult.Success("Lang file and handbook entries now reloaded");
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-31-			})
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-32-			.EndSub();
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-33-	}
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-34-
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-35-	protected override HashSet<string> initCustomPages()
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-36-	{
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-37-		List<GuiHandbookTextPage> list = (from pair in capi.Assets.GetMany<GuiHandbookTextPage>(capi.Logger, "config/handbook")
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-38-			orderby pair.Key.ToString()
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-39-			select pair.Value).ToList();
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-40-		HashSet<string> hashSet = new HashSet<string>();
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-41-		foreach (GuiHandbookTextPage item in list)
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-42-		{
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-43-			item.Init(capi);
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-44-			allHandbookPages.Add(item);
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-45-		}
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-46-		capi.ModLoader.GetModSystem<ModSystemSurvivalHandbook>().TriggerOnInitCustomPages(allHandbookPages);
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-47-		for (int num = 0; num < allHandbookPages.Count; num++)
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-48-		{
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-49-			GuiHandbookPage guiHandbookPage = allHandbookPages[num];
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-50-			hashSet.Add(guiHandbookPage.CategoryCode);
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-51-			pageNumberByPageCode[guiHandbookPage.PageCode] = num;
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-52-		}
+Vintagestory.GameContent/GuiDialogSurvivalHandbook.cs-53-		return hashSet;
