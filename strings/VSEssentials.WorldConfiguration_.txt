@@ -1,0 +1,248 @@
+Vintagestory.GameContent/WeatherSystemServer.cs-162-		{
+Vintagestory.GameContent/WeatherSystemServer.cs-163-			overrideprecip = SerializerUtil.Deserialize<float>(data);
+Vintagestory.GameContent/WeatherSystemServer.cs-164-		}
+Vintagestory.GameContent/WeatherSystemServer.cs-165-		data = sapi.WorldManager.SaveGame.GetData("precipitationdaysoffset");
+Vintagestory.GameContent/WeatherSystemServer.cs-166-		if (data != null)
+Vintagestory.GameContent/WeatherSystemServer.cs-167-		{
+Vintagestory.GameContent/WeatherSystemServer.cs-168-			daysoffset = SerializerUtil.Deserialize<double>(data);
+Vintagestory.GameContent/WeatherSystemServer.cs-169-		}
+Vintagestory.GameContent/WeatherSystemServer.cs-170-		Initialize();
+Vintagestory.GameContent/WeatherSystemServer.cs-171-		InitDummySim();
+Vintagestory.GameContent/WeatherSystemServer.cs-172-		WeatherDataSlowAccess = getWeatherDataReader();
+Vintagestory.GameContent/WeatherSystemServer.cs-173-		GeneralConfig.Init(api.World);
+Vintagestory.GameContent/WeatherSystemServer.cs:174:		if (sapi.WorldManager.SaveGame.WorldConfiguration != null)
+Vintagestory.GameContent/WeatherSystemServer.cs-175-		{
+Vintagestory.GameContent/WeatherSystemServer.cs:176:			CloudLevelRel = sapi.WorldManager.SaveGame.WorldConfiguration.GetString("cloudypos", "1").ToFloat(1f);
+Vintagestory.GameContent/WeatherSystemServer.cs-177-		}
+Vintagestory.GameContent/WeatherSystemServer.cs-178-	}
+Vintagestory.GameContent/WeatherSystemServer.cs-179-
+Vintagestory.GameContent/WeatherSystemServer.cs-180-	public void SendWeatherStateUpdate(WeatherState state)
+Vintagestory.GameContent/WeatherSystemServer.cs-181-	{
+Vintagestory.GameContent/WeatherSystemServer.cs-182-		int regionSize = sapi.WorldManager.RegionSize;
+Vintagestory.GameContent/WeatherSystemServer.cs-183-		byte[] data = SerializerUtil.Serialize(state);
+Vintagestory.GameContent/WeatherSystemServer.cs-184-		IPlayer[] allOnlinePlayers = sapi.World.AllOnlinePlayers;
+Vintagestory.GameContent/WeatherSystemServer.cs-185-		List<IServerPlayer> list = new List<IServerPlayer>(allOnlinePlayers.Length);
+Vintagestory.GameContent/WeatherSystemServer.cs-186-		IPlayer[] array = allOnlinePlayers;
+Vintagestory.GameContent/WeatherSystemServer.cs-187-		foreach (IPlayer player in array)
+Vintagestory.GameContent/WeatherSystemServer.cs-188-		{
+Vintagestory.GameContent/WeatherSystemServer.cs-189-			int num = (int)player.Entity.Pos.X / regionSize;
+Vintagestory.GameContent/WeatherSystemServer.cs-190-			int num2 = (int)player.Entity.Pos.Z / regionSize;
+Vintagestory.GameContent/WeatherSystemServer.cs-191-			if (Math.Abs(state.RegionX - num) <= 1 && Math.Abs(state.RegionZ - num2) <= 1)
+Vintagestory.GameContent/WeatherSystemServer.cs-192-			{
+Vintagestory.GameContent/WeatherSystemServer.cs-193-				list.Add(player as IServerPlayer);
+Vintagestory.GameContent/WeatherSystemServer.cs-194-			}
+Vintagestory.GameContent/WeatherSystemServer.cs-195-		}
+Vintagestory.GameContent/WeatherSystemServer.cs-196-		if (list.Count > 0)
+Vintagestory.GameContent/WeatherSystemServer.cs-197-		{
+Vintagestory.GameContent/WeatherSystemServer.cs-198-			serverChannel.SendPacket(state, data, list.ToArray());
+Vintagestory.GameContent/WeatherSystemServer.cs-199-		}
+Vintagestory.GameContent/WeatherSystemServer.cs-200-		sapi.WorldManager.GetMapRegion(state.RegionX, state.RegionZ)?.SetModdata("weatherState", data);
+Vintagestory.GameContent/WeatherSystemServer.cs-201-	}
+--
+Vintagestory.ServerMods/WgenCommands.cs-1229-
+Vintagestory.ServerMods/WgenCommands.cs-1230-	private TextCommandResult OnCmdClimate(TextCommandCallingArgs args)
+Vintagestory.ServerMods/WgenCommands.cs-1231-	{
+Vintagestory.ServerMods/WgenCommands.cs-1232-		NoiseBase.Debug = true;
+Vintagestory.ServerMods/WgenCommands.cs-1233-		NoiseClimatePatchy climateNoise = new NoiseClimatePatchy(_seed);
+Vintagestory.ServerMods/WgenCommands.cs-1234-		GenMaps.GetClimateMapGen(_seed, climateNoise);
+Vintagestory.ServerMods/WgenCommands.cs-1235-		NoiseBase.Debug = false;
+Vintagestory.ServerMods/WgenCommands.cs-1236-		return TextCommandResult.Success("Patchy climate map generated");
+Vintagestory.ServerMods/WgenCommands.cs-1237-	}
+Vintagestory.ServerMods/WgenCommands.cs-1238-
+Vintagestory.ServerMods/WgenCommands.cs-1239-	private TextCommandResult OnCmdGeoact(TextCommandCallingArgs args)
+Vintagestory.ServerMods/WgenCommands.cs-1240-	{
+Vintagestory.ServerMods/WgenCommands.cs:1241:		int polarEquatorDistance = api.WorldManager.SaveGame.WorldConfiguration.GetString("polarEquatorDistance", "50000").ToInt(50000);
+Vintagestory.ServerMods/WgenCommands.cs-1242-		int sizeZ = (int)args[0];
+Vintagestory.ServerMods/WgenCommands.cs-1243-		int spawnMinTemp = 6;
+Vintagestory.ServerMods/WgenCommands.cs-1244-		int spawnMaxTemp = 14;
+Vintagestory.ServerMods/WgenCommands.cs-1245-		NoiseBase.Debug = true;
+Vintagestory.ServerMods/WgenCommands.cs-1246-		NoiseClimateRealistic climateNoise = new NoiseClimateRealistic(_seed, api.World.BlockAccessor.MapSizeZ / TerraGenConfig.climateMapScale / TerraGenConfig.climateMapSubScale, polarEquatorDistance, spawnMinTemp, spawnMaxTemp);
+Vintagestory.ServerMods/WgenCommands.cs-1247-		MapLayerBase climateMapGen = GenMaps.GetClimateMapGen(_seed, climateNoise);
+Vintagestory.ServerMods/WgenCommands.cs-1248-		NoiseBase.DebugDrawBitmap(DebugDrawMode.FirstByteGrayscale, climateMapGen.GenLayer(0, 0, 128, 2048), 128, sizeZ, "geoactivity");
+Vintagestory.ServerMods/WgenCommands.cs-1249-		return TextCommandResult.Success("Geologic activity map generated");
+Vintagestory.ServerMods/WgenCommands.cs-1250-	}
+Vintagestory.ServerMods/WgenCommands.cs-1251-
+Vintagestory.ServerMods/WgenCommands.cs-1252-	private TextCommandResult OnCmdClimater(TextCommandCallingArgs args)
+Vintagestory.ServerMods/WgenCommands.cs-1253-	{
+Vintagestory.ServerMods/WgenCommands.cs:1254:		ITreeAttribute worldConfiguration = api.WorldManager.SaveGame.WorldConfiguration;
+Vintagestory.ServerMods/WgenCommands.cs-1255-		int polarEquatorDistance = worldConfiguration.GetString("polarEquatorDistance", "50000").ToInt(50000);
+Vintagestory.ServerMods/WgenCommands.cs-1256-		int spawnMinTemp = 6;
+Vintagestory.ServerMods/WgenCommands.cs-1257-		int spawnMaxTemp = 14;
+Vintagestory.ServerMods/WgenCommands.cs-1258-		switch (worldConfiguration.GetString("worldClimate", "realistic"))
+Vintagestory.ServerMods/WgenCommands.cs-1259-		{
+Vintagestory.ServerMods/WgenCommands.cs-1260-		case "hot":
+Vintagestory.ServerMods/WgenCommands.cs-1261-			spawnMinTemp = 28;
+Vintagestory.ServerMods/WgenCommands.cs-1262-			spawnMaxTemp = 32;
+Vintagestory.ServerMods/WgenCommands.cs-1263-			break;
+Vintagestory.ServerMods/WgenCommands.cs-1264-		case "warm":
+Vintagestory.ServerMods/WgenCommands.cs-1265-			spawnMinTemp = 19;
+Vintagestory.ServerMods/WgenCommands.cs-1266-			spawnMaxTemp = 23;
+Vintagestory.ServerMods/WgenCommands.cs-1267-			break;
+Vintagestory.ServerMods/WgenCommands.cs-1268-		case "cool":
+Vintagestory.ServerMods/WgenCommands.cs-1269-			spawnMinTemp = -5;
+Vintagestory.ServerMods/WgenCommands.cs-1270-			spawnMaxTemp = 1;
+Vintagestory.ServerMods/WgenCommands.cs-1271-			break;
+Vintagestory.ServerMods/WgenCommands.cs-1272-		case "icy":
+Vintagestory.ServerMods/WgenCommands.cs-1273-			spawnMinTemp = -15;
+Vintagestory.ServerMods/WgenCommands.cs-1274-			spawnMaxTemp = -10;
+Vintagestory.ServerMods/WgenCommands.cs-1275-			break;
+Vintagestory.ServerMods/WgenCommands.cs-1276-		}
+Vintagestory.ServerMods/WgenCommands.cs-1277-		NoiseBase.Debug = true;
+Vintagestory.ServerMods/WgenCommands.cs-1278-		NoiseClimateRealistic climateNoise = new NoiseClimateRealistic(_seed, api.World.BlockAccessor.MapSizeZ / TerraGenConfig.climateMapScale / TerraGenConfig.climateMapSubScale, polarEquatorDistance, spawnMinTemp, spawnMaxTemp);
+Vintagestory.ServerMods/WgenCommands.cs-1279-		MapLayerBase climateMapGen = GenMaps.GetClimateMapGen(_seed, climateNoise);
+--
+Vintagestory.ServerMods/WgenCommands.cs-1305-	private TextCommandResult OnCmdUpheavel(TextCommandCallingArgs args)
+Vintagestory.ServerMods/WgenCommands.cs-1306-	{
+Vintagestory.ServerMods/WgenCommands.cs-1307-		int size = (int)args[0];
+Vintagestory.ServerMods/WgenCommands.cs-1308-		MapLayerBase geoUpheavelMapGen = GenMaps.GetGeoUpheavelMapGen(_seed + 873, TerraGenConfig.geoUpheavelMapScale);
+Vintagestory.ServerMods/WgenCommands.cs-1309-		NoiseBase.Debug = true;
+Vintagestory.ServerMods/WgenCommands.cs-1310-		geoUpheavelMapGen.DebugDrawBitmap(DebugDrawMode.FirstByteGrayscale, 0, 0, size, "Geoupheavel 1");
+Vintagestory.ServerMods/WgenCommands.cs-1311-		NoiseBase.Debug = false;
+Vintagestory.ServerMods/WgenCommands.cs-1312-		return TextCommandResult.Success("Geo upheavel map generated");
+Vintagestory.ServerMods/WgenCommands.cs-1313-	}
+Vintagestory.ServerMods/WgenCommands.cs-1314-
+Vintagestory.ServerMods/WgenCommands.cs-1315-	private TextCommandResult OnCmdOcean(TextCommandCallingArgs args)
+Vintagestory.ServerMods/WgenCommands.cs-1316-	{
+Vintagestory.ServerMods/WgenCommands.cs:1317:		ITreeAttribute worldConfiguration = api.WorldManager.SaveGame.WorldConfiguration;
+Vintagestory.ServerMods/WgenCommands.cs-1318-		int size = (int)args[0];
+Vintagestory.ServerMods/WgenCommands.cs-1319-		float landcover = worldConfiguration.GetString("landcover", "1").ToFloat(1f);
+Vintagestory.ServerMods/WgenCommands.cs-1320-		float oceanScaleMul = worldConfiguration.GetString("oceanscale", "1").ToFloat(1f);
+Vintagestory.ServerMods/WgenCommands.cs-1321-		int num = 32;
+Vintagestory.ServerMods/WgenCommands.cs-1322-		List<XZ> requireLandAt = api.ModLoader.GetModSystem<GenMaps>().requireLandAt;
+Vintagestory.ServerMods/WgenCommands.cs-1323-		int x = 0;
+Vintagestory.ServerMods/WgenCommands.cs-1324-		int z = 0;
+Vintagestory.ServerMods/WgenCommands.cs-1325-		if (args.Caller.Player != null)
+Vintagestory.ServerMods/WgenCommands.cs-1326-		{
+Vintagestory.ServerMods/WgenCommands.cs-1327-			x = (int)args.Caller.Player.Entity.Pos.X / num;
+Vintagestory.ServerMods/WgenCommands.cs-1328-			z = (int)args.Caller.Player.Entity.Pos.Z / num;
+Vintagestory.ServerMods/WgenCommands.cs-1329-		}
+Vintagestory.ServerMods/WgenCommands.cs-1330-		bool requiresSpawnOffset = GameVersion.IsLowerVersionThan(api.WorldManager.SaveGame.CreatedGameVersion, "1.20.0-pre.14");
+Vintagestory.ServerMods/WgenCommands.cs-1331-		MapLayerBase oceanMapGen = GenMaps.GetOceanMapGen(_seed + 1873, landcover, TerraGenConfig.oceanMapScale, oceanScaleMul, requireLandAt, requiresSpawnOffset);
+Vintagestory.ServerMods/WgenCommands.cs-1332-		NoiseBase.Debug = true;
+Vintagestory.ServerMods/WgenCommands.cs-1333-		oceanMapGen.DebugDrawBitmap(DebugDrawMode.FirstByteGrayscale, x, z, size, "Ocean 1-" + x + "-" + z);
+Vintagestory.ServerMods/WgenCommands.cs-1334-		NoiseBase.Debug = false;
+Vintagestory.ServerMods/WgenCommands.cs-1335-		return TextCommandResult.Success("Ocean map generated");
+Vintagestory.ServerMods/WgenCommands.cs-1336-	}
+Vintagestory.ServerMods/WgenCommands.cs-1337-
+Vintagestory.ServerMods/WgenCommands.cs-1338-	private TextCommandResult OnCmdOre(TextCommandCallingArgs args)
+Vintagestory.ServerMods/WgenCommands.cs-1339-	{
+Vintagestory.ServerMods/WgenCommands.cs-1340-		NoiseBase.Debug = true;
+Vintagestory.ServerMods/WgenCommands.cs-1341-		NoiseOre oreNoise = new NoiseOre(_seed);
+Vintagestory.ServerMods/WgenCommands.cs-1342-		float scaleMul = (float)args[0];
+--
+Vintagestory.ServerMods/WgenCommands.cs-1364-	}
+Vintagestory.ServerMods/WgenCommands.cs-1365-
+Vintagestory.ServerMods/WgenCommands.cs-1366-	private TextCommandResult OnCmdGprov(TextCommandCallingArgs args)
+Vintagestory.ServerMods/WgenCommands.cs-1367-	{
+Vintagestory.ServerMods/WgenCommands.cs-1368-		NoiseBase.Debug = true;
+Vintagestory.ServerMods/WgenCommands.cs-1369-		GenMaps.GetGeologicProvinceMapGen(_seed, api);
+Vintagestory.ServerMods/WgenCommands.cs-1370-		NoiseBase.Debug = false;
+Vintagestory.ServerMods/WgenCommands.cs-1371-		return TextCommandResult.Success("Province map generated");
+Vintagestory.ServerMods/WgenCommands.cs-1372-	}
+Vintagestory.ServerMods/WgenCommands.cs-1373-
+Vintagestory.ServerMods/WgenCommands.cs-1374-	private TextCommandResult OnCmdLandform(TextCommandCallingArgs args)
+Vintagestory.ServerMods/WgenCommands.cs-1375-	{
+Vintagestory.ServerMods/WgenCommands.cs:1376:		ITreeAttribute worldConfiguration = api.WorldManager.SaveGame.WorldConfiguration;
+Vintagestory.ServerMods/WgenCommands.cs-1377-		NoiseBase.Debug = true;
+Vintagestory.ServerMods/WgenCommands.cs-1378-		NoiseClimatePatchy climateNoise = new NoiseClimatePatchy(_seed);
+Vintagestory.ServerMods/WgenCommands.cs-1379-		float landformScale = worldConfiguration.GetString("landformScale", "1").ToFloat(1f);
+Vintagestory.ServerMods/WgenCommands.cs-1380-		GenMaps.GetLandformMapGen(_seed + 1, climateNoise, api, landformScale);
+Vintagestory.ServerMods/WgenCommands.cs-1381-		NoiseBase.Debug = false;
+Vintagestory.ServerMods/WgenCommands.cs-1382-		return TextCommandResult.Success("Landforms map generated");
+Vintagestory.ServerMods/WgenCommands.cs-1383-	}
+Vintagestory.ServerMods/WgenCommands.cs-1384-
+Vintagestory.ServerMods/WgenCommands.cs-1385-	private TextCommandResult OnCmdRockstrata(TextCommandCallingArgs args)
+Vintagestory.ServerMods/WgenCommands.cs-1386-	{
+Vintagestory.ServerMods/WgenCommands.cs-1387-		NoiseBase.Debug = true;
+Vintagestory.ServerMods/WgenCommands.cs-1388-		GenRockStrataNew modSystem = api.ModLoader.GetModSystem<GenRockStrataNew>();
+Vintagestory.ServerMods/WgenCommands.cs-1389-		for (int i = 0; i < modSystem.strataNoises.Length; i++)
+Vintagestory.ServerMods/WgenCommands.cs-1390-		{
+Vintagestory.ServerMods/WgenCommands.cs-1391-			modSystem.strataNoises[i].DebugDrawBitmap(DebugDrawMode.FirstByteGrayscale, 0, 0, "Rockstrata-" + modSystem.strata.Variants[i].BlockCode.ToShortString().Replace(":", "-"));
+Vintagestory.ServerMods/WgenCommands.cs-1392-		}
+Vintagestory.ServerMods/WgenCommands.cs-1393-		NoiseBase.Debug = false;
+Vintagestory.ServerMods/WgenCommands.cs-1394-		return TextCommandResult.Success("Rockstrata maps generated");
+Vintagestory.ServerMods/WgenCommands.cs-1395-	}
+Vintagestory.ServerMods/WgenCommands.cs-1396-
+Vintagestory.ServerMods/WgenCommands.cs-1397-	private TextCommandResult OnCmdTreemap(TextCommandCallingArgs args)
+Vintagestory.ServerMods/WgenCommands.cs-1398-	{
+Vintagestory.ServerMods/WgenCommands.cs-1399-		int num = 3;
+Vintagestory.ServerMods/WgenCommands.cs-1400-		byte[] array = new byte[131072 * num];
+Vintagestory.ServerMods/WgenCommands.cs-1401-		int num2 = 256;
+--
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-145-		bpc = asset.ToObject<BlockPatchConfig>();
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-146-		IOrderedEnumerable<KeyValuePair<AssetLocation, BlockPatch[]>> orderedEnumerable = from b in sapi.Assets.GetMany<BlockPatch[]>(sapi.World.Logger, "worldgen/blockpatches/")
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-147-			orderby b.Key.ToString()
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-148-			select b;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-149-		List<BlockPatch> list = new List<BlockPatch>();
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-150-		foreach (KeyValuePair<AssetLocation, BlockPatch[]> item in orderedEnumerable)
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-151-		{
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-152-			list.AddRange(item.Value);
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-153-		}
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-154-		bpc.Patches = list.ToArray();
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-155-		bpc.ResolveBlockIds(sapi, rockStrataConfig, rnd);
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-156-		treeSupplier.treeGenerators.forestFloorSystem.SetBlockPatches(bpc);
+Vintagestory.ServerMods/GenVegetationAndPatches.cs:157:		ITreeAttribute worldConfiguration = sapi.WorldManager.SaveGame.WorldConfiguration;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-158-		forestMod = worldConfiguration.GetString("globalForestation").ToFloat();
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-159-		blockPatchMapGens.Clear();
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-160-		BlockPatch[] patches = bpc.Patches;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-161-		foreach (BlockPatch blockPatch in patches)
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-162-		{
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-163-			if (blockPatch.MapCode != null && !blockPatchMapGens.ContainsKey(blockPatch.MapCode))
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-164-			{
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-165-				int hashCode = blockPatch.MapCode.GetHashCode();
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-166-				int num2 = sapi.World.Seed + 112897 + hashCode;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-167-				blockPatchMapGens[blockPatch.MapCode] = new MapLayerWobbled(num2, 2, 0.9f, TerraGenConfig.forestMapScale, 4000f, -2500);
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-168-			}
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-169-		}
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-170-	}
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-171-
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-172-	private void OnChunkColumnGen(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-173-	{
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-174-		IServerChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-175-		int chunkX = request.ChunkX;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-176-		int chunkZ = request.ChunkZ;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-177-		blockAccessor.BeginColumn();
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-178-		rnd.InitPositionSeed(chunkX, chunkZ);
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-179-		IMapChunk mapChunk = chunks[0].MapChunk;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-180-		IntDataMap2D forestMap = mapChunk.MapRegion.ForestMap;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-181-		IntDataMap2D shrubMap = mapChunk.MapRegion.ShrubMap;
+Vintagestory.ServerMods/GenVegetationAndPatches.cs-182-		IntDataMap2D climateMap = mapChunk.MapRegion.ClimateMap;
+--
+Vintagestory.ServerMods/GenMaps.cs-176-	{
+Vintagestory.ServerMods/GenMaps.cs-177-		requireLandAt.Clear();
+Vintagestory.ServerMods/GenMaps.cs-178-		forceLandforms.Clear();
+Vintagestory.ServerMods/GenMaps.cs-179-		long num = sapi.WorldManager.Seed;
+Vintagestory.ServerMods/GenMaps.cs-180-		noiseSizeOcean = sapi.WorldManager.RegionSize / TerraGenConfig.oceanMapScale;
+Vintagestory.ServerMods/GenMaps.cs-181-		noiseSizeUpheavel = sapi.WorldManager.RegionSize / TerraGenConfig.climateMapScale;
+Vintagestory.ServerMods/GenMaps.cs-182-		noiseSizeClimate = sapi.WorldManager.RegionSize / TerraGenConfig.climateMapScale;
+Vintagestory.ServerMods/GenMaps.cs-183-		noiseSizeForest = sapi.WorldManager.RegionSize / TerraGenConfig.forestMapScale;
+Vintagestory.ServerMods/GenMaps.cs-184-		noiseSizeShrubs = sapi.WorldManager.RegionSize / TerraGenConfig.shrubMapScale;
+Vintagestory.ServerMods/GenMaps.cs-185-		noiseSizeGeoProv = sapi.WorldManager.RegionSize / TerraGenConfig.geoProvMapScale;
+Vintagestory.ServerMods/GenMaps.cs-186-		noiseSizeLandform = sapi.WorldManager.RegionSize / TerraGenConfig.landformMapScale;
+Vintagestory.ServerMods/GenMaps.cs-187-		noiseSizeBeach = sapi.WorldManager.RegionSize / TerraGenConfig.beachMapScale;
+Vintagestory.ServerMods/GenMaps.cs:188:		ITreeAttribute worldConfiguration = sapi.WorldManager.SaveGame.WorldConfiguration;
+Vintagestory.ServerMods/GenMaps.cs-189-		string text = worldConfiguration.GetString("worldClimate", "realistic");
+Vintagestory.ServerMods/GenMaps.cs-190-		float tempMul = worldConfiguration.GetString("globalTemperature", "1").ToFloat(1f);
+Vintagestory.ServerMods/GenMaps.cs-191-		float rainMul = worldConfiguration.GetString("globalPrecipitation", "1").ToFloat(1f);
+Vintagestory.ServerMods/GenMaps.cs-192-		latdata.polarEquatorDistance = worldConfiguration.GetString("polarEquatorDistance", "50000").ToInt(50000);
+Vintagestory.ServerMods/GenMaps.cs-193-		upheavelCommonness = worldConfiguration.GetString("upheavelCommonness", "0.3").ToFloat(0.3f);
+Vintagestory.ServerMods/GenMaps.cs-194-		float landcover = worldConfiguration.GetString("landcover", "1").ToFloat(1f);
+Vintagestory.ServerMods/GenMaps.cs-195-		float oceanScaleMul = worldConfiguration.GetString("oceanscale", "1").ToFloat(1f);
+Vintagestory.ServerMods/GenMaps.cs-196-		float landformScale = worldConfiguration.GetString("landformScale", "1.0").ToFloat(1f);
+Vintagestory.ServerMods/GenMaps.cs-197-		NoiseClimate noiseClimate;
+Vintagestory.ServerMods/GenMaps.cs-198-		if (text == "realistic")
+Vintagestory.ServerMods/GenMaps.cs-199-		{
+Vintagestory.ServerMods/GenMaps.cs-200-			int spawnMinTemp = 6;
+Vintagestory.ServerMods/GenMaps.cs-201-			int spawnMaxTemp = 14;
+Vintagestory.ServerMods/GenMaps.cs-202-			switch (worldConfiguration.GetString("startingClimate"))
+Vintagestory.ServerMods/GenMaps.cs-203-			{
+Vintagestory.ServerMods/GenMaps.cs-204-			case "hot":
+Vintagestory.ServerMods/GenMaps.cs-205-				spawnMinTemp = 28;
+Vintagestory.ServerMods/GenMaps.cs-206-				spawnMaxTemp = 32;
+Vintagestory.ServerMods/GenMaps.cs-207-				break;
+Vintagestory.ServerMods/GenMaps.cs-208-			case "warm":
+Vintagestory.ServerMods/GenMaps.cs-209-				spawnMinTemp = 19;
+Vintagestory.ServerMods/GenMaps.cs-210-				spawnMaxTemp = 23;
+Vintagestory.ServerMods/GenMaps.cs-211-				break;
+Vintagestory.ServerMods/GenMaps.cs-212-			case "cool":
+Vintagestory.ServerMods/GenMaps.cs-213-				spawnMinTemp = -5;

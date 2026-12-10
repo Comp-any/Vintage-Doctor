@@ -1,0 +1,127 @@
+Vintagestory.API.Client/IClientWorldAccessor.cs-27-
+Vintagestory.API.Client/IClientWorldAccessor.cs-28-	/// <summary>
+Vintagestory.API.Client/IClientWorldAccessor.cs-29-	/// Returns the player running this client instance
+Vintagestory.API.Client/IClientWorldAccessor.cs-30-	/// </summary>
+Vintagestory.API.Client/IClientWorldAccessor.cs-31-	IClientPlayer Player { get; }
+Vintagestory.API.Client/IClientWorldAccessor.cs-32-
+Vintagestory.API.Client/IClientWorldAccessor.cs-33-	/// <summary>
+Vintagestory.API.Client/IClientWorldAccessor.cs-34-	/// The internal cache of all currently loaded entities. Warning: You should not set or remove anything from this dic unless you *really* know what you're doing. Use SpawnEntity/DespawnEntity instead.
+Vintagestory.API.Client/IClientWorldAccessor.cs-35-	/// </summary>
+Vintagestory.API.Client/IClientWorldAccessor.cs-36-	Dictionary<long, Entity> LoadedEntities { get; }
+Vintagestory.API.Client/IClientWorldAccessor.cs-37-
+Vintagestory.API.Client/IClientWorldAccessor.cs-38-	/// <summary>
+Vintagestory.API.Client/IClientWorldAccessor.cs:39:	/// Gets the MapSizeY on the client, for chunk column enumeration, without this this is surprisingly hard to get...
+Vintagestory.API.Client/IClientWorldAccessor.cs-40-	/// </summary>
+Vintagestory.API.Client/IClientWorldAccessor.cs:41:	int MapSizeY { get; }
+Vintagestory.API.Client/IClientWorldAccessor.cs-42-
+Vintagestory.API.Client/IClientWorldAccessor.cs-43-	Dictionary<int, IMiniDimension> MiniDimensions { get; }
+Vintagestory.API.Client/IClientWorldAccessor.cs-44-
+Vintagestory.API.Client/IClientWorldAccessor.cs-45-	ColorMapData GetColorMapData(Block block, int posX, int posY, int posZ);
+Vintagestory.API.Client/IClientWorldAccessor.cs-46-
+Vintagestory.API.Client/IClientWorldAccessor.cs-47-	/// <summary>
+Vintagestory.API.Client/IClientWorldAccessor.cs-48-	/// Loads the rgb climate and season color map value at given position and multiplies it byte-wise with supplied color
+Vintagestory.API.Client/IClientWorldAccessor.cs-49-	/// </summary>
+Vintagestory.API.Client/IClientWorldAccessor.cs-50-	/// <param name="climateColorMap"></param>
+Vintagestory.API.Client/IClientWorldAccessor.cs-51-	/// <param name="seasonColorMap"></param>
+Vintagestory.API.Client/IClientWorldAccessor.cs-52-	/// <param name="color"></param>
+Vintagestory.API.Client/IClientWorldAccessor.cs-53-	/// <param name="posX"></param>
+Vintagestory.API.Client/IClientWorldAccessor.cs-54-	/// <param name="posY"></param>
+Vintagestory.API.Client/IClientWorldAccessor.cs-55-	/// <param name="posZ"></param>
+Vintagestory.API.Client/IClientWorldAccessor.cs-56-	/// <param name="flipRb"></param>
+Vintagestory.API.Client/IClientWorldAccessor.cs-57-	/// <returns></returns>
+Vintagestory.API.Client/IClientWorldAccessor.cs-58-	int ApplyColorMapOnRgba(string climateColorMap, string seasonColorMap, int color, int posX, int posY, int posZ, bool flipRb = true);
+Vintagestory.API.Client/IClientWorldAccessor.cs-59-
+Vintagestory.API.Client/IClientWorldAccessor.cs-60-	int ApplyColorMapOnRgba(ColorMap climateColorMap, ColorMap seasonColorMap, int color, int posX, int posY, int posZ, bool flipRb = true);
+Vintagestory.API.Client/IClientWorldAccessor.cs-61-
+Vintagestory.API.Client/IClientWorldAccessor.cs-62-	/// <summary>
+Vintagestory.API.Client/IClientWorldAccessor.cs-63-	/// Loads the rgb climate and season color map value for given rain and temp value and multiplies it byte-wise with supplied color
+Vintagestory.API.Client/IClientWorldAccessor.cs-64-	/// </summary>
+Vintagestory.API.Client/IClientWorldAccessor.cs-65-	/// <param name="climateColorMap"></param>
+Vintagestory.API.Client/IClientWorldAccessor.cs-66-	/// <param name="seasonColorMap"></param>
+--
+Vintagestory.API.Common/IBlockAccessor.cs-19-	/// Width and Length of a region in blocks
+Vintagestory.API.Common/IBlockAccessor.cs-20-	/// </summary>
+Vintagestory.API.Common/IBlockAccessor.cs-21-	int RegionSize { get; }
+Vintagestory.API.Common/IBlockAccessor.cs-22-
+Vintagestory.API.Common/IBlockAccessor.cs-23-	/// <summary>
+Vintagestory.API.Common/IBlockAccessor.cs-24-	/// X Size of the world in blocks
+Vintagestory.API.Common/IBlockAccessor.cs-25-	/// </summary>
+Vintagestory.API.Common/IBlockAccessor.cs-26-	int MapSizeX { get; }
+Vintagestory.API.Common/IBlockAccessor.cs-27-
+Vintagestory.API.Common/IBlockAccessor.cs-28-	/// <summary>
+Vintagestory.API.Common/IBlockAccessor.cs-29-	/// Y Size of the world in blocks
+Vintagestory.API.Common/IBlockAccessor.cs-30-	/// </summary>
+Vintagestory.API.Common/IBlockAccessor.cs:31:	int MapSizeY { get; }
+Vintagestory.API.Common/IBlockAccessor.cs-32-
+Vintagestory.API.Common/IBlockAccessor.cs-33-	/// <summary>
+Vintagestory.API.Common/IBlockAccessor.cs-34-	/// Z Size of the world in blocks
+Vintagestory.API.Common/IBlockAccessor.cs-35-	/// </summary>
+Vintagestory.API.Common/IBlockAccessor.cs-36-	int MapSizeZ { get; }
+Vintagestory.API.Common/IBlockAccessor.cs-37-
+Vintagestory.API.Common/IBlockAccessor.cs-38-	int RegionMapSizeX { get; }
+Vintagestory.API.Common/IBlockAccessor.cs-39-
+Vintagestory.API.Common/IBlockAccessor.cs:40:	int RegionMapSizeY { get; }
+Vintagestory.API.Common/IBlockAccessor.cs-41-
+Vintagestory.API.Common/IBlockAccessor.cs-42-	int RegionMapSizeZ { get; }
+Vintagestory.API.Common/IBlockAccessor.cs-43-
+Vintagestory.API.Common/IBlockAccessor.cs-44-	/// <summary>
+Vintagestory.API.Common/IBlockAccessor.cs-45-	/// Whether to update the snow accum map on a SetBlock()
+Vintagestory.API.Common/IBlockAccessor.cs-46-	/// </summary>
+Vintagestory.API.Common/IBlockAccessor.cs-47-	bool UpdateSnowAccumMap { get; set; }
+Vintagestory.API.Common/IBlockAccessor.cs-48-
+Vintagestory.API.Common/IBlockAccessor.cs-49-	/// <summary>
+Vintagestory.API.Common/IBlockAccessor.cs-50-	/// Size of the world in blocks
+Vintagestory.API.Common/IBlockAccessor.cs-51-	/// </summary>
+Vintagestory.API.Common/IBlockAccessor.cs-52-	Vec3i MapSize { get; }
+Vintagestory.API.Common/IBlockAccessor.cs-53-
+Vintagestory.API.Common/IBlockAccessor.cs-54-	/// <summary>
+Vintagestory.API.Common/IBlockAccessor.cs-55-	/// Retrieve chunk at given chunk position (= divide block position by chunk size)
+Vintagestory.API.Common/IBlockAccessor.cs-56-	/// <br />For dimension awareness, chunkY would need to be based on BlockPos.InternalY / chunksize or else explicitly include the dimensionId multiplied by GlobalConstants.DimensionSizeInChunks
+Vintagestory.API.Common/IBlockAccessor.cs-57-	/// </summary>
+Vintagestory.API.Common/IBlockAccessor.cs-58-	/// <param name="chunkX"></param>
+Vintagestory.API.Common/IBlockAccessor.cs-59-	/// <param name="chunkY"></param>
+Vintagestory.API.Common/IBlockAccessor.cs-60-	/// <param name="chunkZ"></param>
+Vintagestory.API.Common/IBlockAccessor.cs-61-	/// <returns></returns>
+Vintagestory.API.Common/IBlockAccessor.cs-62-	IWorldChunk GetChunk(int chunkX, int chunkY, int chunkZ);
+Vintagestory.API.Common/IBlockAccessor.cs-63-
+Vintagestory.API.Common/IBlockAccessor.cs-64-	/// <summary>
+Vintagestory.API.Common/IBlockAccessor.cs-65-	/// Retrieve chunk at given chunk position, returns null if chunk is not loaded
+--
+Vintagestory.API.Server/IWorldManagerAPI.cs-58-	bool SendChunks { get; set; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-59-
+Vintagestory.API.Server/IWorldManagerAPI.cs-60-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-61-	/// Width of the current world
+Vintagestory.API.Server/IWorldManagerAPI.cs-62-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-63-	/// <value></value>
+Vintagestory.API.Server/IWorldManagerAPI.cs-64-	int MapSizeX { get; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-65-
+Vintagestory.API.Server/IWorldManagerAPI.cs-66-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-67-	/// Height of the current world
+Vintagestory.API.Server/IWorldManagerAPI.cs-68-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-69-	/// <value></value>
+Vintagestory.API.Server/IWorldManagerAPI.cs:70:	int MapSizeY { get; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-71-
+Vintagestory.API.Server/IWorldManagerAPI.cs-72-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-73-	/// Length of the current world
+Vintagestory.API.Server/IWorldManagerAPI.cs-74-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-75-	/// <value></value>
+Vintagestory.API.Server/IWorldManagerAPI.cs-76-	int MapSizeZ { get; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-77-
+Vintagestory.API.Server/IWorldManagerAPI.cs-78-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-79-	/// Width/Length/Height in blocks of a region on the server
+Vintagestory.API.Server/IWorldManagerAPI.cs-80-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-81-	/// <value></value>
+Vintagestory.API.Server/IWorldManagerAPI.cs-82-	int RegionSize { get; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-83-
+Vintagestory.API.Server/IWorldManagerAPI.cs-84-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-85-	/// Width/Length/Height in blocks of a chunk on the server
+Vintagestory.API.Server/IWorldManagerAPI.cs-86-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-87-	/// <value></value>
+Vintagestory.API.Server/IWorldManagerAPI.cs-88-	int ChunkSize { get; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-89-
+Vintagestory.API.Server/IWorldManagerAPI.cs-90-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-91-	/// Get the seed used to generate the current world
+Vintagestory.API.Server/IWorldManagerAPI.cs-92-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-93-	/// <value>The map seed</value>
+Vintagestory.API.Server/IWorldManagerAPI.cs-94-	int Seed { get; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-95-

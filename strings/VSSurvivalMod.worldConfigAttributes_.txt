@@ -1,0 +1,15 @@
+Properties/AssemblyInfo.cs-9-
+Properties/AssemblyInfo.cs-10-[assembly: AssemblyTitle("Vintage Story Default Server Mods")]
+Properties/AssemblyInfo.cs-11-[assembly: AssemblyDescription("www.vintagestory.at")]
+Properties/AssemblyInfo.cs-12-[assembly: AssemblyConfiguration("")]
+Properties/AssemblyInfo.cs-13-[assembly: AssemblyCompany("Tyron Madlener (Anego Studios)")]
+Properties/AssemblyInfo.cs-14-[assembly: AssemblyProduct("Vintage Story")]
+Properties/AssemblyInfo.cs-15-[assembly: AssemblyCopyright("Copyright © 2016-2026 Anego Studios")]
+Properties/AssemblyInfo.cs-16-[assembly: AssemblyTrademark("")]
+Properties/AssemblyInfo.cs-17-[assembly: ComVisible(false)]
+Properties/AssemblyInfo.cs-18-[assembly: Guid("7d22278b-7ffc-403a-92d0-fd87c7609912")]
+Properties/AssemblyInfo.cs-19-[assembly: AssemblyFileVersion("1.22.7")]
+Properties/AssemblyInfo.cs-20-[assembly: InternalsVisibleTo("VSSurvivalModTests")]
+Properties/AssemblyInfo.cs:21:[assembly: ModInfo("Survival Mode", "survival", Version = "1.22.7", NetworkVersion = "1.22.6", CoreMod = true, IconPath = "game/textures/gui/modicon.png", Description = "Survival world blocks, items, crafting mechanics, creatures and pretty world generation", Authors = new string[] { "Tyron" }, WorldConfig = "{\r\n    \"playstyles\": [\r\n        {\r\n            \"co
+Properties/AssemblyInfo.cs-22-[assembly: ModDependency("game", "")]
+Properties/AssemblyInfo.cs-23-[assembly: AssemblyVersion("1.22.7.0")]

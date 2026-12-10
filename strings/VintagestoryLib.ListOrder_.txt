@@ -1,0 +1,92 @@
+Vintagestory.Client.NoObf/TabConfig.cs-1-namespace Vintagestory.Client.NoObf;
+Vintagestory.Client.NoObf/TabConfig.cs-2-
+Vintagestory.Client.NoObf/TabConfig.cs-3-public class TabConfig
+Vintagestory.Client.NoObf/TabConfig.cs-4-{
+Vintagestory.Client.NoObf/TabConfig.cs-5-	public string Code;
+Vintagestory.Client.NoObf/TabConfig.cs-6-
+Vintagestory.Client.NoObf/TabConfig.cs:7:	public double ListOrder;
+Vintagestory.Client.NoObf/TabConfig.cs-8-
+Vintagestory.Client.NoObf/TabConfig.cs-9-	public double PaddingTop;
+Vintagestory.Client.NoObf/TabConfig.cs-10-}
+--
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-121-		ElementBounds bounds4 = ElementBounds.Fixed(elementToDialogPadding, 45.0, 250.0, 30.0).WithAlignment(EnumDialogArea.RightFixed).WithFixedAlignmentOffset(-28.0 - elementToDialogPadding, 7.0);
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-122-		CreativeTabsConfig creativeTabsConfig = capi.Assets.TryGet("config/creativetabs.json").ToObject<CreativeTabsConfig>();
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-123-		IEnumerable<CreativeTab> tabs = creativeInv.CreativeTabs.Tabs;
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-124-		List<TabConfig> orderedTabs = new List<TabConfig>();
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-125-		foreach (CreativeTab tab in tabs)
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-126-		{
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-127-			TabConfig tabConfig = creativeTabsConfig.TabConfigs.FirstOrDefault((TabConfig cfg) => cfg.Code == tab.Code);
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-128-			if (tabConfig == null)
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-129-			{
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-130-				tabConfig = new TabConfig
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-131-				{
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-132-					Code = tab.Code,
+Vintagestory.Client.NoObf/GuiDialogInventory.cs:133:					ListOrder = 1.0
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-134-				};
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-135-			}
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-136-			int num = 0;
+Vintagestory.Client.NoObf/GuiDialogInventory.cs:137:			for (int num2 = 0; num2 < orderedTabs.Count && orderedTabs[num2].ListOrder < tabConfig.ListOrder; num2++)
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-138-			{
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-139-				num++;
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-140-			}
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-141-			orderedTabs.Insert(num, tabConfig);
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-142-		}
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-143-		int num3 = 0;
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-144-		GuiTab[] tabs2 = new GuiTab[orderedTabs.Count];
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-145-		double val = 0.0;
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-146-		double num4 = GuiElement.scaled(3.0);
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-147-		CairoFont cairoFont = CairoFont.WhiteDetailText().WithFontSize(17f);
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-148-		int i;
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-149-		for (i = 0; i < orderedTabs.Count; i++)
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-150-		{
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-151-			int index = tabs.FirstOrDefault((CreativeTab creativeTab) => creativeTab.Code == orderedTabs[i].Code).Index;
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-152-			if (index == currentTabIndex)
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-153-			{
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-154-				num3 = i;
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-155-			}
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-156-			tabs2[i] = new GuiTab
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-157-			{
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-158-				DataInt = index,
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-159-				Name = Lang.Get("tabname-" + orderedTabs[i].Code),
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-160-				PaddingTop = orderedTabs[i].PaddingTop
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-161-			};
+Vintagestory.Client.NoObf/GuiDialogInventory.cs-162-			val = Math.Max(cairoFont.GetTextExtents(tabs2[i].Name).Width + 1.0 + 2.0 * num4, val);
+--
+Vintagestory.Common/WorldConfig.cs-83-			{
+Vintagestory.Common/WorldConfig.cs-84-				continue;
+Vintagestory.Common/WorldConfig.cs-85-			}
+Vintagestory.Common/WorldConfig.cs-86-			PlayStyle[] playStyles = mod.WorldConfig.PlayStyles;
+Vintagestory.Common/WorldConfig.cs-87-			foreach (PlayStyle playstyle in playStyles)
+Vintagestory.Common/WorldConfig.cs-88-			{
+Vintagestory.Common/WorldConfig.cs-89-				if (playstyles.Find((PlayStyle sAttr) => sAttr.Code == playstyle.Code) == null)
+Vintagestory.Common/WorldConfig.cs-90-				{
+Vintagestory.Common/WorldConfig.cs-91-					playstyles.Add(playstyle);
+Vintagestory.Common/WorldConfig.cs-92-				}
+Vintagestory.Common/WorldConfig.cs-93-			}
+Vintagestory.Common/WorldConfig.cs-94-		}
+Vintagestory.Common/WorldConfig.cs:95:		playstyles = playstyles.OrderBy((PlayStyle p) => p.ListOrder).ToList();
+Vintagestory.Common/WorldConfig.cs-96-		if (playstyles.Count == 0)
+Vintagestory.Common/WorldConfig.cs-97-		{
+Vintagestory.Common/WorldConfig.cs-98-			playstyles.Add(new PlayStyle
+Vintagestory.Common/WorldConfig.cs-99-			{
+Vintagestory.Common/WorldConfig.cs-100-				Code = "default",
+Vintagestory.Common/WorldConfig.cs-101-				LangCode = "default",
+Vintagestory.Common/WorldConfig.cs-102-				WorldConfig = new JsonObject(JObject.Parse("{}"))
+Vintagestory.Common/WorldConfig.cs-103-			});
+Vintagestory.Common/WorldConfig.cs-104-		}
+Vintagestory.Common/WorldConfig.cs-105-	}
+Vintagestory.Common/WorldConfig.cs-106-
+Vintagestory.Common/WorldConfig.cs-107-	public void selectPlayStyle(int index)
+Vintagestory.Common/WorldConfig.cs-108-	{
+Vintagestory.Common/WorldConfig.cs-109-		playstylecode = playstyles[index].Code;
+Vintagestory.Common/WorldConfig.cs-110-		loadWorldConfigValuesFromPlaystyle();
+Vintagestory.Common/WorldConfig.cs-111-	}
+Vintagestory.Common/WorldConfig.cs-112-
+Vintagestory.Common/WorldConfig.cs-113-	public void selectPlayStyle(string playstylecode)
+Vintagestory.Common/WorldConfig.cs-114-	{
+Vintagestory.Common/WorldConfig.cs-115-		this.playstylecode = playstylecode;
+Vintagestory.Common/WorldConfig.cs-116-		loadWorldConfigValuesFromPlaystyle();
+Vintagestory.Common/WorldConfig.cs-117-	}
+Vintagestory.Common/WorldConfig.cs-118-
+Vintagestory.Common/WorldConfig.cs-119-	private void loadWorldConfigValuesFromPlaystyle()
+Vintagestory.Common/WorldConfig.cs-120-	{

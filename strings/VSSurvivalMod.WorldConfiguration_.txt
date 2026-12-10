@@ -1,0 +1,46 @@
+Vintagestory.GameContent/SystemTemporalStability.cs-187-				return TextCommandResult.Success();
+Vintagestory.GameContent/SystemTemporalStability.cs-188-			})
+Vintagestory.GameContent/SystemTemporalStability.cs-189-			.EndSubCommand();
+Vintagestory.GameContent/SystemTemporalStability.cs-190-		serverChannel = api.Network.RegisterChannel("temporalstability").RegisterMessageType(typeof(TemporalStormRunTimeData));
+Vintagestory.GameContent/SystemTemporalStability.cs-191-		api.Event.SaveGameLoaded += () =>
+Vintagestory.GameContent/SystemTemporalStability.cs-192-		{
+Vintagestory.GameContent/SystemTemporalStability.cs-193-			bool flag = sapi.WorldManager.SaveGame.IsNew;
+Vintagestory.GameContent/SystemTemporalStability.cs-194-			if (!sapi.World.Config.HasAttribute("temporalStability"))
+Vintagestory.GameContent/SystemTemporalStability.cs-195-			{
+Vintagestory.GameContent/SystemTemporalStability.cs-196-				string playStyle = sapi.WorldManager.SaveGame.PlayStyle;
+Vintagestory.GameContent/SystemTemporalStability.cs-197-				if (playStyle == "surviveandbuild" || playStyle == "wildernesssurvival")
+Vintagestory.GameContent/SystemTemporalStability.cs-198-				{
+Vintagestory.GameContent/SystemTemporalStability.cs:199:					sapi.WorldManager.SaveGame.WorldConfiguration.SetBool("temporalStability", value: true);
+Vintagestory.GameContent/SystemTemporalStability.cs-200-				}
+Vintagestory.GameContent/SystemTemporalStability.cs-201-			}
+Vintagestory.GameContent/SystemTemporalStability.cs-202-			if (!sapi.World.Config.HasAttribute("temporalStorms"))
+Vintagestory.GameContent/SystemTemporalStability.cs-203-			{
+Vintagestory.GameContent/SystemTemporalStability.cs-204-				string playStyle2 = sapi.WorldManager.SaveGame.PlayStyle;
+Vintagestory.GameContent/SystemTemporalStability.cs-205-				if (playStyle2 == "surviveandbuild" || playStyle2 == "wildernesssurvival")
+Vintagestory.GameContent/SystemTemporalStability.cs-206-				{
+Vintagestory.GameContent/SystemTemporalStability.cs:207:					sapi.WorldManager.SaveGame.WorldConfiguration.SetString("temporalStorms", (playStyle2 == "surviveandbuild") ? "sometimes" : "often");
+Vintagestory.GameContent/SystemTemporalStability.cs-208-				}
+Vintagestory.GameContent/SystemTemporalStability.cs-209-			}
+Vintagestory.GameContent/SystemTemporalStability.cs-210-			byte[] array = sapi.WorldManager.SaveGame.GetData("temporalStormData");
+Vintagestory.GameContent/SystemTemporalStability.cs-211-			if (array != null)
+Vintagestory.GameContent/SystemTemporalStability.cs-212-			{
+Vintagestory.GameContent/SystemTemporalStability.cs-213-				try
+Vintagestory.GameContent/SystemTemporalStability.cs-214-				{
+Vintagestory.GameContent/SystemTemporalStability.cs-215-					data = SerializerUtil.Deserialize<TemporalStormRunTimeData>(array);
+Vintagestory.GameContent/SystemTemporalStability.cs-216-				}
+Vintagestory.GameContent/SystemTemporalStability.cs-217-				catch (Exception)
+Vintagestory.GameContent/SystemTemporalStability.cs-218-				{
+Vintagestory.GameContent/SystemTemporalStability.cs-219-					api.World.Logger.Notification("Failed loading temporal storm data, will initialize new data set");
+Vintagestory.GameContent/SystemTemporalStability.cs-220-					data = new TemporalStormRunTimeData();
+Vintagestory.GameContent/SystemTemporalStability.cs-221-					flag = true;
+Vintagestory.GameContent/SystemTemporalStability.cs-222-				}
+Vintagestory.GameContent/SystemTemporalStability.cs-223-			}
+Vintagestory.GameContent/SystemTemporalStability.cs-224-			else
+Vintagestory.GameContent/SystemTemporalStability.cs-225-			{
+Vintagestory.GameContent/SystemTemporalStability.cs-226-				data = new TemporalStormRunTimeData();
+Vintagestory.GameContent/SystemTemporalStability.cs-227-				flag = true;
+Vintagestory.GameContent/SystemTemporalStability.cs-228-			}
+Vintagestory.GameContent/SystemTemporalStability.cs-229-			LoadNoise();
+Vintagestory.GameContent/SystemTemporalStability.cs-230-			if (flag)
+Vintagestory.GameContent/SystemTemporalStability.cs-231-			{
+Vintagestory.GameContent/SystemTemporalStability.cs-232-				prepareNextStorm();

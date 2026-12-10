@@ -1,0 +1,1178 @@
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-378-	}
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-379-
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-380-	public UpdateSnowLayerChunk UpdateSnowLayer(SnowAccumSnapshot sumsnapshot, bool ignoreOldAccum, IServerMapChunk mc, Vec2i chunkPos, IWorldChunk[] chunksCol)
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-381-	{
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-382-		UpdateSnowLayerChunk updateSnowLayerChunk = new UpdateSnowLayerChunk();
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-383-		Vintagestory.API.Datastructures.OrderedDictionary<Block, int> snowLayerBlocks = ws.GeneralConfig.SnowLayerBlocks;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-384-		int x = chunkPos.X;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-385-		int y = chunkPos.Y;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-386-		int num = x * 32 / regionsize;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-387-		int num2 = y * 32 / regionsize;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-388-		int num3 = num * regionsize;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-389-		int num4 = num2 * regionsize;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs:390:		int seaLevel = sapi.World.SeaLevel;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-391-		int count = ws.GeneralConfig.SnowLayerBlocks.Count;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-392-		BlockPos blockPos = new BlockPos(0);
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-393-		BlockPos blockPos2 = new BlockPos(0);
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs:394:		float num5 = sapi.World.BlockAccessor.MapSizeY - seaLevel;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-395-		ushort[] array = randomShuffles[sapi.World.Rand.Next(randomShuffles.Length)];
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-396-		int num6 = -99999;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-397-		IWorldChunk worldChunk = null;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-398-		int max = sapi.World.BlockAccessor.MapSizeY - 1;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-399-		foreach (int num7 in array)
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-400-		{
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-401-			int num8 = GameMath.Clamp(mc.RainHeightMap[num7], 0, max);
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-402-			int num9 = num8 / 32;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-403-			blockPos.Set(x * 32 + num7 % 32, num8, y * 32 + num7 / 32);
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-404-			if (num6 != num9)
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-405-			{
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-406-				worldChunk = ((chunksCol != null) ? chunksCol[num9] : null) ?? sapi.WorldManager.GetChunk(x, num9, y);
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-407-				num6 = num9;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-408-			}
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-409-			if (worldChunk == null)
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-410-			{
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-411-				return null;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-412-			}
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-413-			float x2 = (float)(blockPos.X - num3) / (float)regionsize;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs:414:			float y2 = GameMath.Clamp((float)(blockPos.Y - seaLevel) / num5, 0f, 1f);
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-415-			float z = (float)(blockPos.Z - num4) / (float)regionsize;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-416-			Block block = worldChunk.GetLocalBlockAtBlockPos(sapi.World, blockPos);
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-417-			Block localBlockAtBlockPos = worldChunk.GetLocalBlockAtBlockPos(sapi.World, blockPos.X, blockPos.Y, blockPos.Z, 2);
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-418-			if (localBlockAtBlockPos.Id != 0)
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-419-			{
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-420-				if (!localBlockAtBlockPos.IsLiquid())
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-421-				{
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-422-					block = localBlockAtBlockPos;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-423-				}
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-424-				else if (block.GetSnowLevel(blockPos) == 0f)
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-425-				{
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-426-					continue;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-427-				}
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-428-			}
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-429-			Vec2iStruct vec2iStruct = new Vec2iStruct(blockPos.X, blockPos.Z);
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-430-			float num10 = mc.SnowAccum[vec2iStruct.ToInChunkIndex];
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-431-			if (!ignoreOldAccum && num10 == 0f)
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-432-			{
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-433-				num10 = block.GetSnowLevel(blockPos);
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-434-			}
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-435-			float num11 = num10 + sumsnapshot.GetAvgSnowAccumByRegionCorner(x2, y2, z);
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-436-			mc.SnowAccum[vec2iStruct.ToInChunkIndex] = GameMath.Clamp(num11, -1f, (float)count + 0.6f);
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-437-			float num12 = num11 - (float)GameMath.MurmurHash3Mod(blockPos.X, 0, blockPos.Z, 150) / 300f;
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-438-			float num13 = GameMath.Clamp(num12 - 1.1f, -1f, count - 1);
+Vintagestory.GameContent/WeatherSimulationSnowAccum.cs-439-			int num14 = ((num13 < 0f) ? (-1) : ((int)num13));
+--
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-58-			return false;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-59-		}
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-60-		if (forestRel < patch.MinForest || forestRel > patch.MaxForest || shrubRel < patch.MinShrub || forestRel > patch.MaxShrub)
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-61-		{
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-62-			return false;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-63-		}
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-64-		int rainFall = Climate.GetRainFall((climate >> 8) & 0xFF, y);
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-65-		float num = (float)rainFall / 255f;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-66-		if (num < patch.MinRain || num > patch.MaxRain)
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-67-		{
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-68-			return false;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-69-		}
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs:70:		int scaledAdjustedTemperature = Climate.GetScaledAdjustedTemperature((climate >> 16) & 0xFF, y - TerraGenConfig.seaLevel);
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-71-		if (scaledAdjustedTemperature < patch.MinTemp || scaledAdjustedTemperature > patch.MaxTemp)
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-72-		{
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-73-			return false;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-74-		}
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs:75:		float num2 = ((float)y - (float)TerraGenConfig.seaLevel) / ((float)mapSizeY - (float)TerraGenConfig.seaLevel);
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-76-		if (num2 < patch.MinY || num2 > patch.MaxY)
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-77-		{
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-78-			return false;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-79-		}
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-80-		float num3 = (float)Climate.GetFertility(rainFall, scaledAdjustedTemperature, num2) / 255f;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-81-		if (num3 >= patch.MinFertility)
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-82-		{
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-83-			return num3 <= patch.MaxFertility;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-84-		}
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-85-		return false;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-86-	}
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-87-
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-88-	public bool IsPatchSuitableUnderTree(BlockPatch patch, int mapSizeY, ClimateCondition climate, int y)
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-89-	{
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-90-		float rainfall = climate.Rainfall;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-91-		if (rainfall < patch.MinRain || rainfall > patch.MaxRain)
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-92-		{
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-93-			return false;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-94-		}
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-95-		float temperature = climate.Temperature;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-96-		if (temperature < (float)patch.MinTemp || temperature > (float)patch.MaxTemp)
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-97-		{
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-98-			return false;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-99-		}
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-100-		float forestDensity = climate.ForestDensity;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-101-		if (forestDensity < patch.MinForest || forestDensity > patch.MaxForest)
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-102-		{
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-103-			return false;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-104-		}
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs:105:		float num = ((float)y - (float)TerraGenConfig.seaLevel) / ((float)mapSizeY - (float)TerraGenConfig.seaLevel);
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-106-		if (num < patch.MinY || num > patch.MaxY)
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-107-		{
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-108-			return false;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-109-		}
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-110-		float fertility = climate.Fertility;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-111-		if (fertility >= patch.MinFertility)
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-112-		{
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-113-			return fertility <= patch.MaxFertility;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-114-		}
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-115-		return false;
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-116-	}
+Vintagestory.ServerMods.NoObf/BlockPatchConfig.cs-117-}
+--
+Vintagestory.ServerMods/WgenTreeSupplier.cs-37-	{
+Vintagestory.ServerMods/WgenTreeSupplier.cs-38-		return GetRandomGenForClimate(rnd, treeGenProps.TreeGens, climate, forest, y, isUnderwater);
+Vintagestory.ServerMods/WgenTreeSupplier.cs-39-	}
+Vintagestory.ServerMods/WgenTreeSupplier.cs-40-
+Vintagestory.ServerMods/WgenTreeSupplier.cs-41-	public TreeGenInstance GetRandomShrubGenForClimate(LCGRandom rnd, int climate, int forest, int y)
+Vintagestory.ServerMods/WgenTreeSupplier.cs-42-	{
+Vintagestory.ServerMods/WgenTreeSupplier.cs-43-		return GetRandomGenForClimate(rnd, treeGenProps.ShrubGens, climate, forest, y, isUnderwater: false);
+Vintagestory.ServerMods/WgenTreeSupplier.cs-44-	}
+Vintagestory.ServerMods/WgenTreeSupplier.cs-45-
+Vintagestory.ServerMods/WgenTreeSupplier.cs-46-	public TreeGenInstance GetRandomGenForClimate(LCGRandom rnd, TreeVariant[] gens, int climate, int forest, int y, bool isUnderwater)
+Vintagestory.ServerMods/WgenTreeSupplier.cs-47-	{
+Vintagestory.ServerMods/WgenTreeSupplier.cs-48-		int rainFall = Climate.GetRainFall((climate >> 8) & 0xFF, y);
+Vintagestory.ServerMods/WgenTreeSupplier.cs:49:		int scaledAdjustedTemperature = Climate.GetScaledAdjustedTemperature((climate >> 16) & 0xFF, y - TerraGenConfig.seaLevel);
+Vintagestory.ServerMods/WgenTreeSupplier.cs:50:		float posYRel = ((float)y - (float)TerraGenConfig.seaLevel) / ((float)api.WorldManager.MapSizeY - (float)TerraGenConfig.seaLevel);
+Vintagestory.ServerMods/WgenTreeSupplier.cs-51-		int fertility = Climate.GetFertility(rainFall, scaledAdjustedTemperature, posYRel);
+Vintagestory.ServerMods/WgenTreeSupplier.cs-52-		float num = 0f;
+Vintagestory.ServerMods/WgenTreeSupplier.cs-53-		distances.Clear();
+Vintagestory.ServerMods/WgenTreeSupplier.cs-54-		foreach (TreeVariant treeVariant in gens)
+Vintagestory.ServerMods/WgenTreeSupplier.cs-55-		{
+Vintagestory.ServerMods/WgenTreeSupplier.cs-56-			if ((!isUnderwater || treeVariant.Habitat != EnumTreeHabitat.Land) && (isUnderwater || treeVariant.Habitat != EnumTreeHabitat.Water))
+Vintagestory.ServerMods/WgenTreeSupplier.cs-57-			{
+Vintagestory.ServerMods/WgenTreeSupplier.cs-58-				float num2 = (float)Math.Abs(fertility - treeVariant.FertMid) / treeVariant.FertRange;
+Vintagestory.ServerMods/WgenTreeSupplier.cs-59-				float num3 = (float)Math.Abs(rainFall - treeVariant.RainMid) / treeVariant.RainRange;
+Vintagestory.ServerMods/WgenTreeSupplier.cs-60-				float num4 = (float)Math.Abs(scaledAdjustedTemperature - treeVariant.TempMid) / treeVariant.TempRange;
+Vintagestory.ServerMods/WgenTreeSupplier.cs-61-				float num5 = (float)Math.Abs(forest - treeVariant.ForestMid) / treeVariant.ForestRange;
+Vintagestory.ServerMods/WgenTreeSupplier.cs-62-				float num6 = Math.Abs((float)y / worldheight - treeVariant.HeightMid) / treeVariant.HeightRange;
+Vintagestory.ServerMods/WgenTreeSupplier.cs-63-				double num7 = Math.Max(0f, 1.2f * num2 * num2 - 1f) + Math.Max(0f, 1.2f * num3 * num3 - 1f) + Math.Max(0f, 1.2f * num4 * num4 - 1f) + Math.Max(0f, 1.2f * num5 * num5 - 1f) + Math.Max(0f, 1.2f * num6 * num6 - 1f);
+Vintagestory.ServerMods/WgenTreeSupplier.cs-64-				if (!(rnd.NextDouble() < num7))
+Vintagestory.ServerMods/WgenTreeSupplier.cs-65-				{
+Vintagestory.ServerMods/WgenTreeSupplier.cs-66-					float num8 = GameMath.Clamp(1f - (num2 + num3 + num4 + num5 + num6) / 5f, 0f, 1f) * treeVariant.Weight / 100f;
+Vintagestory.ServerMods/WgenTreeSupplier.cs-67-					distances.Add(treeVariant, num8);
+Vintagestory.ServerMods/WgenTreeSupplier.cs-68-					num += num8;
+Vintagestory.ServerMods/WgenTreeSupplier.cs-69-				}
+Vintagestory.ServerMods/WgenTreeSupplier.cs-70-			}
+Vintagestory.ServerMods/WgenTreeSupplier.cs-71-		}
+Vintagestory.ServerMods/WgenTreeSupplier.cs-72-		distances = distances.Shuffle(rnd);
+Vintagestory.ServerMods/WgenTreeSupplier.cs-73-		double num9 = rnd.NextDouble() * (double)num;
+Vintagestory.ServerMods/WgenTreeSupplier.cs-74-		foreach (KeyValuePair<TreeVariant, float> distance in distances)
+Vintagestory.ServerMods/WgenTreeSupplier.cs-75-		{
+--
+Vintagestory.ServerMods/GenBlockLayers.cs-110-					biome = biomeMap.GetUnpaddedInt((int)((float)num2 * num7 + (float)i / 32f * num7), (int)((float)num3 * num7 + (float)j / 32f * num7));
+Vintagestory.ServerMods/GenBlockLayers.cs-111-				}
+Vintagestory.ServerMods/GenBlockLayers.cs-112-				blockPos.Set(chunkX * 32 + i, 1, chunkZ * 32 + j);
+Vintagestory.ServerMods/GenBlockLayers.cs-113-				int num8 = RandomlyAdjustPosition(blockPos, out var distx, out var distz);
+Vintagestory.ServerMods/GenBlockLayers.cs-114-				double posRand = ((double)GameMath.MurmurHash3(blockPos.X, 1, blockPos.Z) / 2147483647.0 + 1.0) * (double)blockLayerTransitionSize;
+Vintagestory.ServerMods/GenBlockLayers.cs-115-				int num9 = rainHeightMap[j * 32 + i];
+Vintagestory.ServerMods/GenBlockLayers.cs-116-				if (num9 >= mapheight)
+Vintagestory.ServerMods/GenBlockLayers.cs-117-				{
+Vintagestory.ServerMods/GenBlockLayers.cs-118-					continue;
+Vintagestory.ServerMods/GenBlockLayers.cs-119-				}
+Vintagestory.ServerMods/GenBlockLayers.cs-120-				int unpaddedColorLerped = climateMap.GetUnpaddedColorLerped((float)num2 * num4 + num4 * ((float)i + (float)distx) / 32f, (float)num3 * num4 + num4 * ((float)j + (float)distz) / 32f);
+Vintagestory.ServerMods/GenBlockLayers.cs-121-				int unscaledTemp = (unpaddedColorLerped >> 16) & 0xFF;
+Vintagestory.ServerMods/GenBlockLayers.cs:122:				float scaledAdjustedTemperatureFloat = Climate.GetScaledAdjustedTemperatureFloat(unscaledTemp, num9 - TerraGenConfig.seaLevel + num8);
+Vintagestory.ServerMods/GenBlockLayers.cs:123:				float tempRel = (float)Climate.GetAdjustedTemperature(unscaledTemp, num9 - TerraGenConfig.seaLevel + num8) / 255f;
+Vintagestory.ServerMods/GenBlockLayers.cs-124-				float num10 = (float)Climate.GetRainFall((unpaddedColorLerped >> 8) & 0xFF, num9 + num8) / 255f;
+Vintagestory.ServerMods/GenBlockLayers.cs-125-				float forestRel = GameMath.BiLerp(unpaddedInt, unpaddedInt2, unpaddedInt3, unpaddedInt4, (float)i / 32f, (float)j / 32f) / 255f;
+Vintagestory.ServerMods/GenBlockLayers.cs-126-				int num11 = num9;
+Vintagestory.ServerMods/GenBlockLayers.cs-127-				int num12 = chunks[0].MapChunk.WorldGenTerrainHeightMap[j * 32 + i];
+Vintagestory.ServerMods/GenBlockLayers.cs-128-				int num13 = num12 / 32;
+Vintagestory.ServerMods/GenBlockLayers.cs-129-				int num14 = num12 % 32;
+Vintagestory.ServerMods/GenBlockLayers.cs-130-				int index3d = (32 * num14 + j) * 32 + i;
+Vintagestory.ServerMods/GenBlockLayers.cs-131-				int blockIdUnsafe = chunks[num13].Data.GetBlockIdUnsafe(index3d);
+Vintagestory.ServerMods/GenBlockLayers.cs-132-				Block block = api.World.Blocks[blockIdUnsafe];
+Vintagestory.ServerMods/GenBlockLayers.cs-133-				if (block.BlockMaterial != EnumBlockMaterial.Stone && block.BlockMaterial != EnumBlockMaterial.Water)
+Vintagestory.ServerMods/GenBlockLayers.cs-134-				{
+Vintagestory.ServerMods/GenBlockLayers.cs-135-					continue;
+Vintagestory.ServerMods/GenBlockLayers.cs-136-				}
+Vintagestory.ServerMods/GenBlockLayers.cs:137:				if (num12 < TerraGenConfig.seaLevel)
+Vintagestory.ServerMods/GenBlockLayers.cs-138-				{
+Vintagestory.ServerMods/GenBlockLayers.cs:139:					int num15 = (int)Math.Min(Math.Max(0f, (0.5f - num10) * 40f), TerraGenConfig.seaLevel - num12);
+Vintagestory.ServerMods/GenBlockLayers.cs-140-					int val = chunks[0].MapChunk.WorldGenTerrainHeightMap[j * 32 + i];
+Vintagestory.ServerMods/GenBlockLayers.cs-141-					chunks[0].MapChunk.WorldGenTerrainHeightMap[j * 32 + i] = (ushort)Math.Max(num12 + num15 - 1, val);
+Vintagestory.ServerMods/GenBlockLayers.cs-142-					while (num15-- > 0)
+Vintagestory.ServerMods/GenBlockLayers.cs-143-					{
+Vintagestory.ServerMods/GenBlockLayers.cs-144-						num13 = num12 / 32;
+Vintagestory.ServerMods/GenBlockLayers.cs-145-						num14 = num12 % 32;
+Vintagestory.ServerMods/GenBlockLayers.cs-146-						index3d = (32 * num14 + j) * 32 + i;
+Vintagestory.ServerMods/GenBlockLayers.cs-147-						IChunkBlocks data = chunks[num13].Data;
+Vintagestory.ServerMods/GenBlockLayers.cs-148-						data.SetBlockUnsafe(index3d, blockIdUnsafe);
+Vintagestory.ServerMods/GenBlockLayers.cs-149-						data.SetFluid(index3d, 0);
+Vintagestory.ServerMods/GenBlockLayers.cs-150-						num12++;
+Vintagestory.ServerMods/GenBlockLayers.cs-151-					}
+Vintagestory.ServerMods/GenBlockLayers.cs-152-				}
+Vintagestory.ServerMods/GenBlockLayers.cs-153-				blockPos.Y = num9;
+Vintagestory.ServerMods/GenBlockLayers.cs-154-				int posyoffs = (int)(distort2dx.Noise(-blockPos.X, -blockPos.Z) / 4.0);
+Vintagestory.ServerMods/GenBlockLayers.cs-155-				num9 = PutLayers(posRand, i, j, posyoffs, blockPos, chunks, num10, scaledAdjustedTemperatureFloat, unscaledTemp, rainHeightMap, biome);
+Vintagestory.ServerMods/GenBlockLayers.cs:156:				if (num11 == TerraGenConfig.seaLevel - 1)
+Vintagestory.ServerMods/GenBlockLayers.cs-157-				{
+Vintagestory.ServerMods/GenBlockLayers.cs-158-					float beachRel = GameMath.BiLerp(unpaddedInt5, unpaddedInt6, unpaddedInt7, unpaddedInt8, (float)i / 32f, (float)j / 32f) / 255f;
+Vintagestory.ServerMods/GenBlockLayers.cs-159-					GenBeach(i, num11, j, chunks, num10, scaledAdjustedTemperatureFloat, beachRel, blockIdUnsafe);
+Vintagestory.ServerMods/GenBlockLayers.cs-160-				}
+Vintagestory.ServerMods/GenBlockLayers.cs-161-				PlaceTallGrass(i, num11, j, chunks, num10, tempRel, scaledAdjustedTemperatureFloat, forestRel, biome);
+Vintagestory.ServerMods/GenBlockLayers.cs-162-				int num16 = 0;
+Vintagestory.ServerMods/GenBlockLayers.cs:163:				while (num9 >= TerraGenConfig.seaLevel - 1)
+Vintagestory.ServerMods/GenBlockLayers.cs-164-				{
+Vintagestory.ServerMods/GenBlockLayers.cs-165-					num13 = num9 / 32;
+Vintagestory.ServerMods/GenBlockLayers.cs-166-					num14 = num9 % 32;
+Vintagestory.ServerMods/GenBlockLayers.cs-167-					index3d = (32 * num14 + j) * 32 + i;
+Vintagestory.ServerMods/GenBlockLayers.cs-168-					if (chunks[num13].Data.GetBlockIdUnsafe(index3d) == 0)
+Vintagestory.ServerMods/GenBlockLayers.cs-169-					{
+Vintagestory.ServerMods/GenBlockLayers.cs-170-						num16++;
+Vintagestory.ServerMods/GenBlockLayers.cs-171-					}
+Vintagestory.ServerMods/GenBlockLayers.cs-172-					else
+Vintagestory.ServerMods/GenBlockLayers.cs-173-					{
+Vintagestory.ServerMods/GenBlockLayers.cs-174-						if (num16 >= 8)
+Vintagestory.ServerMods/GenBlockLayers.cs-175-						{
+Vintagestory.ServerMods/GenBlockLayers.cs-176-							break;
+Vintagestory.ServerMods/GenBlockLayers.cs-177-						}
+Vintagestory.ServerMods/GenBlockLayers.cs-178-						num16 = 0;
+Vintagestory.ServerMods/GenBlockLayers.cs-179-					}
+Vintagestory.ServerMods/GenBlockLayers.cs-180-					num9--;
+Vintagestory.ServerMods/GenBlockLayers.cs-181-				}
+Vintagestory.ServerMods/GenBlockLayers.cs-182-			}
+Vintagestory.ServerMods/GenBlockLayers.cs-183-		}
+Vintagestory.ServerMods/GenBlockLayers.cs-184-	}
+Vintagestory.ServerMods/GenBlockLayers.cs-185-
+Vintagestory.ServerMods/GenBlockLayers.cs-186-	public int RandomlyAdjustPosition(BlockPos herePos, out double distx, out double distz)
+Vintagestory.ServerMods/GenBlockLayers.cs-187-	{
+Vintagestory.ServerMods/GenBlockLayers.cs-188-		distx = distort2dx.Noise(herePos.X, herePos.Z);
+--
+Vintagestory.ServerMods/GenBlockLayers.cs-321-		{
+Vintagestory.ServerMods/GenBlockLayers.cs-322-			TallGrassBlockCodeByMin tallGrassBlockCodeByMin = blockLayerConfig.Tallgrass.BlockCodeByMin[j];
+Vintagestory.ServerMods/GenBlockLayers.cs-323-			if (forestRel <= tallGrassBlockCodeByMin.MaxForest && rainRel >= tallGrassBlockCodeByMin.MinRain && temp >= (float)tallGrassBlockCodeByMin.MinTemp)
+Vintagestory.ServerMods/GenBlockLayers.cs-324-			{
+Vintagestory.ServerMods/GenBlockLayers.cs-325-				chunks[(posY + 1) / 32].Data[(32 * ((posY + 1) % 32) + z) * 32 + x] = tallGrassBlockCodeByMin.BlockId;
+Vintagestory.ServerMods/GenBlockLayers.cs-326-				break;
+Vintagestory.ServerMods/GenBlockLayers.cs-327-			}
+Vintagestory.ServerMods/GenBlockLayers.cs-328-		}
+Vintagestory.ServerMods/GenBlockLayers.cs-329-	}
+Vintagestory.ServerMods/GenBlockLayers.cs-330-
+Vintagestory.ServerMods/GenBlockLayers.cs-331-	private void LoadBlockLayers(double posRand, float rainRel, float temperature, int unscaledTemp, int posY, BlockPos pos, int firstBlockId, bool isOcean, int biome)
+Vintagestory.ServerMods/GenBlockLayers.cs-332-	{
+Vintagestory.ServerMods/GenBlockLayers.cs:333:		float posYRel = ((float)posY - (float)TerraGenConfig.seaLevel) / ((float)mapheight - (float)TerraGenConfig.seaLevel);
+Vintagestory.ServerMods/GenBlockLayers.cs-334-		float fertilityRel = (float)Climate.GetFertilityFromUnscaledTemp((int)(rainRel * 255f), unscaledTemp, posYRel) / 255f;
+Vintagestory.ServerMods/GenBlockLayers.cs:335:		float num = TerraGenConfig.SoilThickness(rainRel, temperature, posY - TerraGenConfig.seaLevel, 1f);
+Vintagestory.ServerMods/GenBlockLayers.cs-336-		int num2 = (int)num;
+Vintagestory.ServerMods/GenBlockLayers.cs-337-		if (num - (float)num2 > rnd.NextFloat())
+Vintagestory.ServerMods/GenBlockLayers.cs-338-		{
+Vintagestory.ServerMods/GenBlockLayers.cs-339-			num2++;
+Vintagestory.ServerMods/GenBlockLayers.cs-340-		}
+Vintagestory.ServerMods/GenBlockLayers.cs-341-		if (temperature < -16f)
+Vintagestory.ServerMods/GenBlockLayers.cs-342-		{
+Vintagestory.ServerMods/GenBlockLayers.cs-343-			num2 += 10;
+Vintagestory.ServerMods/GenBlockLayers.cs-344-		}
+Vintagestory.ServerMods/GenBlockLayers.cs-345-		BlockLayersIds.Clear();
+Vintagestory.ServerMods/GenBlockLayers.cs-346-		for (int i = 0; i < blockLayerConfig.Blocklayers.Length; i++)
+Vintagestory.ServerMods/GenBlockLayers.cs-347-		{
+Vintagestory.ServerMods/GenBlockLayers.cs-348-			BlockLayer blockLayer = blockLayerConfig.Blocklayers[i];
+Vintagestory.ServerMods/GenBlockLayers.cs-349-			float num3 = blockLayer.CalcYDistance(posY, mapheight);
+Vintagestory.ServerMods/GenBlockLayers.cs-350-			float num4 = blockLayer.CalcTrfDistance(temperature, rainRel, fertilityRel);
+Vintagestory.ServerMods/GenBlockLayers.cs-351-			if (blockLayer.Biome != -1)
+Vintagestory.ServerMods/GenBlockLayers.cs-352-			{
+Vintagestory.ServerMods/GenBlockLayers.cs-353-				if (blockLayer.Biome != biome)
+Vintagestory.ServerMods/GenBlockLayers.cs-354-				{
+Vintagestory.ServerMods/GenBlockLayers.cs-355-					continue;
+Vintagestory.ServerMods/GenBlockLayers.cs-356-				}
+Vintagestory.ServerMods/GenBlockLayers.cs-357-				num4 = 0f;
+Vintagestory.ServerMods/GenBlockLayers.cs-358-			}
+Vintagestory.ServerMods/GenBlockLayers.cs-359-			if ((double)(num4 + num3) <= posRand)
+Vintagestory.ServerMods/GenBlockLayers.cs-360-			{
+--
+Vintagestory.ServerMods/GenBlockLayers.cs-362-				if (blockId != 0)
+Vintagestory.ServerMods/GenBlockLayers.cs-363-				{
+Vintagestory.ServerMods/GenBlockLayers.cs-364-					BlockLayersIds.Add(blockId);
+Vintagestory.ServerMods/GenBlockLayers.cs-365-					if (blockLayer.Thickness > 1)
+Vintagestory.ServerMods/GenBlockLayers.cs-366-					{
+Vintagestory.ServerMods/GenBlockLayers.cs-367-						for (int j = 1; (float)j < (float)blockLayer.Thickness * (1f - num4 * num3); j++)
+Vintagestory.ServerMods/GenBlockLayers.cs-368-						{
+Vintagestory.ServerMods/GenBlockLayers.cs-369-							BlockLayersIds.Add(blockId);
+Vintagestory.ServerMods/GenBlockLayers.cs-370-							num3 = Math.Abs((float)posY-- / (float)mapheight - GameMath.Min((float)posY-- / (float)mapheight, blockLayer.MaxY));
+Vintagestory.ServerMods/GenBlockLayers.cs-371-						}
+Vintagestory.ServerMods/GenBlockLayers.cs-372-					}
+Vintagestory.ServerMods/GenBlockLayers.cs-373-					posY--;
+Vintagestory.ServerMods/GenBlockLayers.cs:374:					temperature = Climate.GetScaledAdjustedTemperatureFloat(unscaledTemp, posY - TerraGenConfig.seaLevel);
+Vintagestory.ServerMods/GenBlockLayers.cs:375:					posYRel = ((float)posY - (float)TerraGenConfig.seaLevel) / ((float)api.WorldManager.MapSizeY - (float)TerraGenConfig.seaLevel);
+Vintagestory.ServerMods/GenBlockLayers.cs-376-					fertilityRel = (float)Climate.GetFertilityFromUnscaledTemp((int)(rainRel * 255f), unscaledTemp, posYRel) / 255f;
+Vintagestory.ServerMods/GenBlockLayers.cs-377-				}
+Vintagestory.ServerMods/GenBlockLayers.cs-378-			}
+Vintagestory.ServerMods/GenBlockLayers.cs-379-			if (BlockLayersIds.Count >= num2)
+Vintagestory.ServerMods/GenBlockLayers.cs-380-			{
+Vintagestory.ServerMods/GenBlockLayers.cs-381-				break;
+Vintagestory.ServerMods/GenBlockLayers.cs-382-			}
+Vintagestory.ServerMods/GenBlockLayers.cs-383-		}
+Vintagestory.ServerMods/GenBlockLayers.cs-384-		int num5 = ((!isOcean) ? blockLayerConfig.LakeBedLayer.GetSuitable(temperature, rainRel, (float)pos.Y / (float)api.WorldManager.MapSizeY, rnd, firstBlockId) : blockLayerConfig.OceanBedLayer.GetSuitable(temperature, rainRel, (float)pos.Y / (float)api.WorldManager.MapSizeY, rnd, firstBlockId));
+Vintagestory.ServerMods/GenBlockLayers.cs-385-		if (num5 == 0)
+Vintagestory.ServerMods/GenBlockLayers.cs-386-		{
+Vintagestory.ServerMods/GenBlockLayers.cs-387-			layersUnderWater = Array.Empty<int>();
+Vintagestory.ServerMods/GenBlockLayers.cs-388-			return;
+Vintagestory.ServerMods/GenBlockLayers.cs-389-		}
+Vintagestory.ServerMods/GenBlockLayers.cs-390-		layersUnderWaterTmp[0] = num5;
+Vintagestory.ServerMods/GenBlockLayers.cs-391-		layersUnderWater = layersUnderWaterTmp;
+Vintagestory.ServerMods/GenBlockLayers.cs-392-	}
+Vintagestory.ServerMods/GenBlockLayers.cs-393-}
+--
+Vintagestory.ServerMods/TerraGenConfig.cs-59-	public static int geoProvMapPadding = 3;
+Vintagestory.ServerMods/TerraGenConfig.cs-60-
+Vintagestory.ServerMods/TerraGenConfig.cs-61-	public static int geoProvMapScale = 64;
+Vintagestory.ServerMods/TerraGenConfig.cs-62-
+Vintagestory.ServerMods/TerraGenConfig.cs-63-	public static int geoProvSmoothingRadius = 2;
+Vintagestory.ServerMods/TerraGenConfig.cs-64-
+Vintagestory.ServerMods/TerraGenConfig.cs-65-	public static int landformMapPadding = 4;
+Vintagestory.ServerMods/TerraGenConfig.cs-66-
+Vintagestory.ServerMods/TerraGenConfig.cs-67-	public static int landformMapScale = 16;
+Vintagestory.ServerMods/TerraGenConfig.cs-68-
+Vintagestory.ServerMods/TerraGenConfig.cs-69-	public static int landFormSmoothingRadius = 3;
+Vintagestory.ServerMods/TerraGenConfig.cs-70-
+Vintagestory.ServerMods/TerraGenConfig.cs:71:	public static int seaLevel = 110;
+Vintagestory.ServerMods/TerraGenConfig.cs-72-
+Vintagestory.ServerMods/TerraGenConfig.cs-73-	public static bool GenerateVegetation = true;
+Vintagestory.ServerMods/TerraGenConfig.cs-74-
+Vintagestory.ServerMods/TerraGenConfig.cs-75-	public static bool GenerateStructures = true;
+Vintagestory.ServerMods/TerraGenConfig.cs-76-
+Vintagestory.ServerMods/TerraGenConfig.cs-77-	public static bool DoDecorationPass = true;
+Vintagestory.ServerMods/TerraGenConfig.cs-78-
+Vintagestory.ServerMods/TerraGenConfig.cs-79-	public static int GetTerrainOctaveCount(int worldheight)
+Vintagestory.ServerMods/TerraGenConfig.cs-80-	{
+Vintagestory.ServerMods/TerraGenConfig.cs-81-		return terrainGenOctaves + (worldheight - 256) / 128;
+Vintagestory.ServerMods/TerraGenConfig.cs-82-	}
+Vintagestory.ServerMods/TerraGenConfig.cs-83-
+Vintagestory.ServerMods/TerraGenConfig.cs-84-	public static float SoilThickness(float rainRel, float temp, int distToSealevel, float thicknessVar)
+Vintagestory.ServerMods/TerraGenConfig.cs-85-	{
+Vintagestory.ServerMods/TerraGenConfig.cs-86-		float num = 8f * thicknessVar;
+Vintagestory.ServerMods/TerraGenConfig.cs-87-		float num2 = 1f - Math.Max(0f, (4f - num) / 4f);
+Vintagestory.ServerMods/TerraGenConfig.cs-88-		return num - (float)(distToSealevel / 35) * num2;
+Vintagestory.ServerMods/TerraGenConfig.cs-89-	}
+Vintagestory.ServerMods/TerraGenConfig.cs-90-}
+--
+Vintagestory.ServerMods/ModStdWorldGen.cs-154-		int mapSizeY = api.WorldManager.MapSizeY;
+Vintagestory.ServerMods/ModStdWorldGen.cs-155-		for (int i = 0; i < 32; i++)
+Vintagestory.ServerMods/ModStdWorldGen.cs-156-		{
+Vintagestory.ServerMods/ModStdWorldGen.cs-157-			for (int j = 0; j < 32; j++)
+Vintagestory.ServerMods/ModStdWorldGen.cs-158-			{
+Vintagestory.ServerMods/ModStdWorldGen.cs-159-				blockPos.Set(chunkX * 32 + i, 1, chunkZ * 32 + j);
+Vintagestory.ServerMods/ModStdWorldGen.cs-160-				int num6 = genBlockLayers.RandomlyAdjustPosition(blockPos, out var distx, out var distz);
+Vintagestory.ServerMods/ModStdWorldGen.cs-161-				int num7 = rainHeightMap[j * 32 + i];
+Vintagestory.ServerMods/ModStdWorldGen.cs-162-				if (num7 < mapSizeY)
+Vintagestory.ServerMods/ModStdWorldGen.cs-163-				{
+Vintagestory.ServerMods/ModStdWorldGen.cs-164-					int unpaddedColorLerped = climateMap.GetUnpaddedColorLerped((float)num2 * num4 + num4 * ((float)i + (float)distx) / 32f, (float)num3 * num4 + num4 * ((float)j + (float)distz) / 32f);
+Vintagestory.ServerMods/ModStdWorldGen.cs-165-					int unscaledTemp = (unpaddedColorLerped >> 16) & 0xFF;
+Vintagestory.ServerMods/ModStdWorldGen.cs:166:					float scaledAdjustedTemperatureFloat = Climate.GetScaledAdjustedTemperatureFloat(unscaledTemp, num7 - TerraGenConfig.seaLevel + num6);
+Vintagestory.ServerMods/ModStdWorldGen.cs:167:					float tempRel = (float)Climate.GetAdjustedTemperature(unscaledTemp, num7 - TerraGenConfig.seaLevel + num6) / 255f;
+Vintagestory.ServerMods/ModStdWorldGen.cs-168-					float rainRel = (float)Climate.GetRainFall((unpaddedColorLerped >> 8) & 0xFF, num7 + num6) / 255f;
+Vintagestory.ServerMods/ModStdWorldGen.cs-169-					float forestRel = GameMath.BiLerp(unpaddedInt, unpaddedInt2, unpaddedInt3, unpaddedInt4, (float)i / 32f, (float)j / 32f) / 255f;
+Vintagestory.ServerMods/ModStdWorldGen.cs-170-					ushort num8 = chunks[0].MapChunk.WorldGenTerrainHeightMap[j * 32 + i];
+Vintagestory.ServerMods/ModStdWorldGen.cs-171-					int num9 = num8 / 32;
+Vintagestory.ServerMods/ModStdWorldGen.cs-172-					int num10 = num8 % 32;
+Vintagestory.ServerMods/ModStdWorldGen.cs-173-					int index3d = (32 * num10 + j) * 32 + i;
+Vintagestory.ServerMods/ModStdWorldGen.cs-174-					int blockIdUnsafe = chunks[num9].Data.GetBlockIdUnsafe(index3d);
+Vintagestory.ServerMods/ModStdWorldGen.cs-175-					if (api.World.Blocks[blockIdUnsafe].BlockMaterial == EnumBlockMaterial.Soil)
+Vintagestory.ServerMods/ModStdWorldGen.cs-176-					{
+Vintagestory.ServerMods/ModStdWorldGen.cs-177-						genBlockLayers.PlaceTallGrass(i, num7, j, chunks, rainRel, tempRel, scaledAdjustedTemperatureFloat, forestRel, 0);
+Vintagestory.ServerMods/ModStdWorldGen.cs-178-					}
+Vintagestory.ServerMods/ModStdWorldGen.cs-179-				}
+Vintagestory.ServerMods/ModStdWorldGen.cs-180-			}
+Vintagestory.ServerMods/ModStdWorldGen.cs-181-		}
+Vintagestory.ServerMods/ModStdWorldGen.cs-182-	}
+Vintagestory.ServerMods/ModStdWorldGen.cs-183-}
+--
+Vintagestory.ServerMods/WgenCommands.cs-1107-				{
+Vintagestory.ServerMods/WgenCommands.cs-1108-					num16++;
+Vintagestory.ServerMods/WgenCommands.cs-1109-					if (num16 >= modSystem.strata.Variants.Length)
+Vintagestory.ServerMods/WgenCommands.cs-1110-					{
+Vintagestory.ServerMods/WgenCommands.cs-1111-						break;
+Vintagestory.ServerMods/WgenCommands.cs-1112-					}
+Vintagestory.ServerMods/WgenCommands.cs-1113-					rockStratum = modSystem.strata.Variants[num16];
+Vintagestory.ServerMods/WgenCommands.cs-1114-					IntDataMap2D intDataMap2D = mapChunk.MapRegion.RockStrata[num16];
+Vintagestory.ServerMods/WgenCommands.cs-1115-					num11 = (float)intDataMap2D.InnerSize / (float)num2;
+Vintagestory.ServerMods/WgenCommands.cs-1116-					int rockGroup = (int)rockStratum.RockGroup;
+Vintagestory.ServerMods/WgenCommands.cs-1117-					float num18 = 1f + GameMath.Clamp((num12 + num13) / 30f, 0.9f, 1.1f);
+Vintagestory.ServerMods/WgenCommands.cs-1118-					num17 = Math.Min(array4[rockGroup] * num18, intDataMap2D.GetIntLerpedCorrectly((float)num9 * num11 + num11 * ((float)num3 + num12) / (float)num, (float)num10 * num11 + num11 * ((float)num4 + num13) / (float)num));
+Vintagestory.ServerMods/WgenCommands.cs:1119:					num17 -= ((rockStratum.RockGroup == EnumRockGroup.Sedimentary) ? ((float)Math.Max(0, num15 - TerraGenConfig.seaLevel) * 0.5f) : 0f);
+Vintagestory.ServerMods/WgenCommands.cs-1120-					if (num17 < 2f)
+Vintagestory.ServerMods/WgenCommands.cs-1121-					{
+Vintagestory.ServerMods/WgenCommands.cs-1122-						num17 = -1f;
+Vintagestory.ServerMods/WgenCommands.cs-1123-						continue;
+Vintagestory.ServerMods/WgenCommands.cs-1124-					}
+Vintagestory.ServerMods/WgenCommands.cs-1125-				}
+Vintagestory.ServerMods/WgenCommands.cs-1126-				if (!orderedDictionary.ContainsKey(rockStratum.BlockId))
+Vintagestory.ServerMods/WgenCommands.cs-1127-				{
+Vintagestory.ServerMods/WgenCommands.cs-1128-					orderedDictionary[rockStratum.BlockId] = 0;
+Vintagestory.ServerMods/WgenCommands.cs-1129-				}
+Vintagestory.ServerMods/WgenCommands.cs-1130-				orderedDictionary[rockStratum.BlockId]++;
+Vintagestory.ServerMods/WgenCommands.cs-1131-				if (rockStratum.GenDir == EnumStratumGenDir.BottomUp)
+Vintagestory.ServerMods/WgenCommands.cs-1132-				{
+Vintagestory.ServerMods/WgenCommands.cs-1133-					num14++;
+Vintagestory.ServerMods/WgenCommands.cs-1134-				}
+Vintagestory.ServerMods/WgenCommands.cs-1135-				else
+Vintagestory.ServerMods/WgenCommands.cs-1136-				{
+Vintagestory.ServerMods/WgenCommands.cs-1137-					num15--;
+Vintagestory.ServerMods/WgenCommands.cs-1138-				}
+Vintagestory.ServerMods/WgenCommands.cs-1139-			}
+Vintagestory.ServerMods/WgenCommands.cs-1140-			foreach (KeyValuePair<int, int> item in orderedDictionary)
+Vintagestory.ServerMods/WgenCommands.cs-1141-			{
+Vintagestory.ServerMods/WgenCommands.cs-1142-				stringBuilder.AppendLine(api.World.Blocks[item.Key].Code.ToShortString() + " : " + item.Value + " blocks");
+Vintagestory.ServerMods/WgenCommands.cs-1143-			}
+Vintagestory.ServerMods/WgenCommands.cs-1144-			player.SendMessage(args.Caller.FromChatGroupId, stringBuilder.ToString(), EnumChatType.CommandSuccess);
+--
+Vintagestory.ServerMods/GenCreatures.cs-281-			{
+Vintagestory.ServerMods/GenCreatures.cs-282-				if (worldgen.TryOnlySurface)
+Vintagestory.ServerMods/GenCreatures.cs-283-				{
+Vintagestory.ServerMods/GenCreatures.cs-284-					ushort[] worldGenTerrainHeightMap = mapChunkAtBlockPos.WorldGenTerrainHeightMap;
+Vintagestory.ServerMods/GenCreatures.cs-285-					blockPos.Y = worldGenTerrainHeightMap[blockPos.Z % 32 * 32 + blockPos.X % 32] + 1;
+Vintagestory.ServerMods/GenCreatures.cs-286-				}
+Vintagestory.ServerMods/GenCreatures.cs-287-				if (CanSpawnAtPosition(blockAccessor3, entityProperties, blockPos, worldgen))
+Vintagestory.ServerMods/GenCreatures.cs-288-				{
+Vintagestory.ServerMods/GenCreatures.cs-289-					posAsVec.Set((double)blockPos.X + 0.5, (double)blockPos.Y + 0.005, (double)blockPos.Z + 0.5);
+Vintagestory.ServerMods/GenCreatures.cs-290-					float num6 = (float)(posAsVec.X % 32.0) / 32f;
+Vintagestory.ServerMods/GenCreatures.cs-291-					float num7 = (float)(posAsVec.Z % 32.0) / 32f;
+Vintagestory.ServerMods/GenCreatures.cs-292-					int num8 = GameMath.BiLerpRgbColor(num6, num7, climateUpLeft, climateUpRight, climateBotLeft, climateBotRight);
+Vintagestory.ServerMods/GenCreatures.cs:293:					float scaledAdjustedTemperatureFloat = Climate.GetScaledAdjustedTemperatureFloat((num8 >> 16) & 0xFF, (int)((double)TerraGenConfig.seaLevel * 0.09));
+Vintagestory.ServerMods/GenCreatures.cs-294-					float rain = (float)((num8 >> 8) & 0xFF) / 255f;
+Vintagestory.ServerMods/GenCreatures.cs-295-					float forestDensity = GameMath.BiLerp(forestUpLeft, forestUpRight, forestBotLeft, forestBotRight, num6, num7) / 255f;
+Vintagestory.ServerMods/GenCreatures.cs-296-					float shrubsDensity = GameMath.BiLerp(shrubsUpLeft, shrubsUpRight, shrubsBotLeft, shrubsBotRight, num6, num7) / 255f;
+Vintagestory.ServerMods/GenCreatures.cs-297-					if (CanSpawnAtConditions(blockAccessor3, entityProperties, blockPos, posAsVec, worldgen, rain, scaledAdjustedTemperatureFloat, forestDensity, shrubsDensity))
+Vintagestory.ServerMods/GenCreatures.cs-298-					{
+Vintagestory.ServerMods/GenCreatures.cs-299-						spawnPositions.Add(new SpawnOppurtunity
+Vintagestory.ServerMods/GenCreatures.cs-300-						{
+Vintagestory.ServerMods/GenCreatures.cs-301-							ForType = entityProperties,
+Vintagestory.ServerMods/GenCreatures.cs-302-							Pos = posAsVec.Clone()
+Vintagestory.ServerMods/GenCreatures.cs-303-						});
+Vintagestory.ServerMods/GenCreatures.cs-304-						num++;
+Vintagestory.ServerMods/GenCreatures.cs-305-					}
+Vintagestory.ServerMods/GenCreatures.cs-306-				}
+Vintagestory.ServerMods/GenCreatures.cs-307-			}
+Vintagestory.ServerMods/GenCreatures.cs-308-			blockPos.X = origin.X + (rnd.Next(11) - 5 + (rnd.Next(11) - 5)) / 2;
+Vintagestory.ServerMods/GenCreatures.cs-309-			blockPos.Z = origin.Z + (rnd.Next(11) - 5 + (rnd.Next(11) - 5)) / 2;
+Vintagestory.ServerMods/GenCreatures.cs-310-		}
+Vintagestory.ServerMods/GenCreatures.cs-311-		if (spawnPositions.Count < num2)
+Vintagestory.ServerMods/GenCreatures.cs-312-		{
+Vintagestory.ServerMods/GenCreatures.cs-313-			return;
+Vintagestory.ServerMods/GenCreatures.cs-314-		}
+Vintagestory.ServerMods/GenCreatures.cs-315-		long nextUniqueId = api.WorldManager.GetNextUniqueId();
+Vintagestory.ServerMods/GenCreatures.cs-316-		foreach (SpawnOppurtunity spawnPosition in spawnPositions)
+Vintagestory.ServerMods/GenCreatures.cs-317-		{
+Vintagestory.ServerMods/GenCreatures.cs-318-			Entity entity = CreateEntity(spawnPosition.ForType, spawnPosition.Pos);
+--
+Vintagestory.ServerMods/GenCreatures.cs-387-		if (sc.MinForest > forestDensity || sc.MaxForest < forestDensity)
+Vintagestory.ServerMods/GenCreatures.cs-388-		{
+Vintagestory.ServerMods/GenCreatures.cs-389-			return false;
+Vintagestory.ServerMods/GenCreatures.cs-390-		}
+Vintagestory.ServerMods/GenCreatures.cs-391-		if (sc.MinShrubs > shrubsDensity || sc.MaxShrubs < shrubsDensity)
+Vintagestory.ServerMods/GenCreatures.cs-392-		{
+Vintagestory.ServerMods/GenCreatures.cs-393-			return false;
+Vintagestory.ServerMods/GenCreatures.cs-394-		}
+Vintagestory.ServerMods/GenCreatures.cs-395-		if (sc.MinForestOrShrubs > Math.Max(forestDensity, shrubsDensity))
+Vintagestory.ServerMods/GenCreatures.cs-396-		{
+Vintagestory.ServerMods/GenCreatures.cs-397-			return false;
+Vintagestory.ServerMods/GenCreatures.cs-398-		}
+Vintagestory.ServerMods/GenCreatures.cs:399:		double num2 = ((pos.Y > TerraGenConfig.seaLevel) ? (1.0 + ((double)pos.Y - (double)TerraGenConfig.seaLevel) / (double)(api.World.BlockAccessor.MapSizeY - TerraGenConfig.seaLevel)) : ((double)pos.Y / (double)TerraGenConfig.seaLevel));
+Vintagestory.ServerMods/GenCreatures.cs-400-		if ((double)sc.MinY > num2 || (double)sc.MaxY < num2)
+Vintagestory.ServerMods/GenCreatures.cs-401-		{
+Vintagestory.ServerMods/GenCreatures.cs-402-			return false;
+Vintagestory.ServerMods/GenCreatures.cs-403-		}
+Vintagestory.ServerMods/GenCreatures.cs-404-		Cuboidf entityBoxRel = type.SpawnCollisionBox.OmniNotDownGrowBy(0.1f);
+Vintagestory.ServerMods/GenCreatures.cs-405-		return !IsColliding(entityBoxRel, posAsVec);
+Vintagestory.ServerMods/GenCreatures.cs-406-	}
+Vintagestory.ServerMods/GenCreatures.cs-407-
+Vintagestory.ServerMods/GenCreatures.cs-408-	protected bool Event_OnTrySpawnEntity(IBlockAccessor ba, ref EntityProperties properties, Vec3d spawnPosition, long herdId)
+Vintagestory.ServerMods/GenCreatures.cs-409-	{
+Vintagestory.ServerMods/GenCreatures.cs-410-		SpawnConditions spawnConditions = properties.Server.SpawnConditions;
+Vintagestory.ServerMods/GenCreatures.cs-411-		if (spawnConditions == null)
+Vintagestory.ServerMods/GenCreatures.cs-412-		{
+Vintagestory.ServerMods/GenCreatures.cs-413-			return true;
+Vintagestory.ServerMods/GenCreatures.cs-414-		}
+Vintagestory.ServerMods/GenCreatures.cs-415-		string text = spawnConditions.Climate?.MapCode ?? spawnConditions.Runtime?.MapCode;
+Vintagestory.ServerMods/GenCreatures.cs-416-		if (text != null)
+Vintagestory.ServerMods/GenCreatures.cs-417-		{
+Vintagestory.ServerMods/GenCreatures.cs-418-			IMapRegion mapRegion = ba.GetMapRegion((int)spawnPosition.X / ba.RegionSize, (int)spawnPosition.Z / ba.RegionSize);
+Vintagestory.ServerMods/GenCreatures.cs-419-			if (GetAnimalMapDensity(text, (int)spawnPosition.X, (int)spawnPosition.Z, mapRegion) < 128f)
+Vintagestory.ServerMods/GenCreatures.cs-420-			{
+Vintagestory.ServerMods/GenCreatures.cs-421-				return false;
+Vintagestory.ServerMods/GenCreatures.cs-422-			}
+Vintagestory.ServerMods/GenCreatures.cs-423-		}
+Vintagestory.ServerMods/GenCreatures.cs-424-		return true;
+--
+Vintagestory.ServerMods/GenPonds.cs-250-				climateBotLeft = climateMap.GetUnpaddedInt((int)((float)num26 * num25), (int)((float)num27 * num25 + num25));
+Vintagestory.ServerMods/GenPonds.cs-251-				climateBotRight = climateMap.GetUnpaddedInt((int)((float)num26 * num25 + num25), (int)((float)num27 * num25 + num25));
+Vintagestory.ServerMods/GenPonds.cs-252-				num14 = num21;
+Vintagestory.ServerMods/GenPonds.cs-253-				num15 = num22;
+Vintagestory.ServerMods/GenPonds.cs-254-				serverChunk2.MarkModified();
+Vintagestory.ServerMods/GenPonds.cs-255-				serverChunk.MarkModified();
+Vintagestory.ServerMods/GenPonds.cs-256-			}
+Vintagestory.ServerMods/GenPonds.cs-257-			if (mapChunk.RainHeightMap[num24 * 32 + num23] < pondYPos)
+Vintagestory.ServerMods/GenPonds.cs-258-			{
+Vintagestory.ServerMods/GenPonds.cs-259-				mapChunk.RainHeightMap[num24 * 32 + num23] = (ushort)pondYPos;
+Vintagestory.ServerMods/GenPonds.cs-260-			}
+Vintagestory.ServerMods/GenPonds.cs-261-			int num28 = GameMath.BiLerpRgbColor((float)num23 / 32f, (float)num24 / 32f, climateUpLeft, climateUpRight, climateBotLeft, climateBotRight);
+Vintagestory.ServerMods/GenPonds.cs:262:			float scaledAdjustedTemperatureFloat = Climate.GetScaledAdjustedTemperatureFloat((num28 >> 16) & 0xFF, pondYPos - TerraGenConfig.seaLevel);
+Vintagestory.ServerMods/GenPonds.cs-263-			int num29 = (num17 * 32 + num24) * 32 + num23;
+Vintagestory.ServerMods/GenPonds.cs-264-			Block block2 = api.World.GetBlock(serverChunk.Data.GetBlockId(num29, 1));
+Vintagestory.ServerMods/GenPonds.cs-265-			if (block2.BlockMaterial == EnumBlockMaterial.Plant)
+Vintagestory.ServerMods/GenPonds.cs-266-			{
+Vintagestory.ServerMods/GenPonds.cs-267-				serverChunk.Data.SetBlockAir(num29);
+Vintagestory.ServerMods/GenPonds.cs-268-				if (block2.EntityClass != null)
+Vintagestory.ServerMods/GenPonds.cs-269-				{
+Vintagestory.ServerMods/GenPonds.cs-270-					blockPos.Set(num21 * 32 + num23, pondYPos, num22 * 32 + num24);
+Vintagestory.ServerMods/GenPonds.cs-271-					serverChunk.RemoveBlockEntity(blockPos);
+Vintagestory.ServerMods/GenPonds.cs-272-				}
+Vintagestory.ServerMods/GenPonds.cs-273-			}
+Vintagestory.ServerMods/GenPonds.cs-274-			serverChunk.Data.SetFluid(num29, (scaledAdjustedTemperatureFloat < -5f) ? gcfg.lakeIceBlockId : waterBlockId);
+Vintagestory.ServerMods/GenPonds.cs-275-			if (!flag2)
+Vintagestory.ServerMods/GenPonds.cs-276-			{
+Vintagestory.ServerMods/GenPonds.cs-277-				continue;
+Vintagestory.ServerMods/GenPonds.cs-278-			}
+Vintagestory.ServerMods/GenPonds.cs-279-			int index3d = ((num17 == 0) ? ((992 + num24) * 32 + num23) : (((num17 - 1) * 32 + num24) * 32 + num23));
+Vintagestory.ServerMods/GenPonds.cs-280-			if (api.World.Blocks[serverChunk2.Data.GetFluid(index3d)].IsLiquid())
+Vintagestory.ServerMods/GenPonds.cs-281-			{
+Vintagestory.ServerMods/GenPonds.cs-282-				continue;
+Vintagestory.ServerMods/GenPonds.cs-283-			}
+Vintagestory.ServerMods/GenPonds.cs-284-			float rainRel = (float)Climate.GetRainFall((num28 >> 8) & 0xFF, pondYPos) / 255f;
+Vintagestory.ServerMods/GenPonds.cs-285-			int num30 = mapChunk.TopRockIdMap[num24 * 32 + num23];
+Vintagestory.ServerMods/GenPonds.cs-286-			if (num30 != 0)
+Vintagestory.ServerMods/GenPonds.cs-287-			{
+--
+Vintagestory.ServerMods/GenDeposits.cs-235-			if (intDataMap2D == null)
+Vintagestory.ServerMods/GenDeposits.cs-236-			{
+Vintagestory.ServerMods/GenDeposits.cs-237-				return;
+Vintagestory.ServerMods/GenDeposits.cs-238-			}
+Vintagestory.ServerMods/GenDeposits.cs-239-			float x = (float)((double)depoCenterPos.X / (double)regionSize % 1.0);
+Vintagestory.ServerMods/GenDeposits.cs-240-			float z = (float)((double)depoCenterPos.Z / (double)regionSize % 1.0);
+Vintagestory.ServerMods/GenDeposits.cs-241-			int unpaddedColorLerpedForNormalizedPos = intDataMap2D.GetUnpaddedColorLerpedForNormalizedPos(x, z);
+Vintagestory.ServerMods/GenDeposits.cs-242-			float num3 = (float)Climate.GetRainFall((unpaddedColorLerpedForNormalizedPos >> 8) & 0xFF, depoCenterPos.Y) / 255f;
+Vintagestory.ServerMods/GenDeposits.cs-243-			if (num3 < variant.Climate.MinRain || num3 > variant.Climate.MaxRain)
+Vintagestory.ServerMods/GenDeposits.cs-244-			{
+Vintagestory.ServerMods/GenDeposits.cs-245-				return;
+Vintagestory.ServerMods/GenDeposits.cs-246-			}
+Vintagestory.ServerMods/GenDeposits.cs:247:			float scaledAdjustedTemperatureFloat = Climate.GetScaledAdjustedTemperatureFloat((unpaddedColorLerpedForNormalizedPos >> 16) & 0xFF, depoCenterPos.Y - TerraGenConfig.seaLevel);
+Vintagestory.ServerMods/GenDeposits.cs-248-			if (scaledAdjustedTemperatureFloat < variant.Climate.MinTemp || scaledAdjustedTemperatureFloat > variant.Climate.MaxTemp)
+Vintagestory.ServerMods/GenDeposits.cs-249-			{
+Vintagestory.ServerMods/GenDeposits.cs-250-				return;
+Vintagestory.ServerMods/GenDeposits.cs-251-			}
+Vintagestory.ServerMods/GenDeposits.cs:252:			double num4 = TerraGenConfig.seaLevel;
+Vintagestory.ServerMods/GenDeposits.cs-253-			double num5 = (((double)depoCenterPos.Y > num4) ? (1.0 + ((double)depoCenterPos.Y - num4) / ((double)api.World.BlockAccessor.MapSizeY - num4)) : ((double)depoCenterPos.Y / num4));
+Vintagestory.ServerMods/GenDeposits.cs-254-			if (num5 < (double)variant.Climate.MinY || num5 > (double)variant.Climate.MaxY)
+Vintagestory.ServerMods/GenDeposits.cs-255-			{
+Vintagestory.ServerMods/GenDeposits.cs-256-				return;
+Vintagestory.ServerMods/GenDeposits.cs-257-			}
+Vintagestory.ServerMods/GenDeposits.cs-258-		}
+Vintagestory.ServerMods/GenDeposits.cs-259-		variant.GeneratorInst?.GenDeposit(blockAccessor, chunks, chunkX, chunkZ, depoCenterPos, ref subDepositsToPlace);
+Vintagestory.ServerMods/GenDeposits.cs-260-	}
+Vintagestory.ServerMods/GenDeposits.cs-261-}
+--
+Vintagestory.ServerMods/GenTerra.cs-105-	}
+Vintagestory.ServerMods/GenTerra.cs-106-
+Vintagestory.ServerMods/GenTerra.cs-107-	public override double ExecuteOrder()
+Vintagestory.ServerMods/GenTerra.cs-108-	{
+Vintagestory.ServerMods/GenTerra.cs-109-		return 0.0;
+Vintagestory.ServerMods/GenTerra.cs-110-	}
+Vintagestory.ServerMods/GenTerra.cs-111-
+Vintagestory.ServerMods/GenTerra.cs-112-	public override void AssetsFinalize(ICoreAPI coreApi)
+Vintagestory.ServerMods/GenTerra.cs-113-	{
+Vintagestory.ServerMods/GenTerra.cs-114-		api = (ICoreServerAPI)coreApi;
+Vintagestory.ServerMods/GenTerra.cs-115-		if (!(api.WorldManager.SaveGame.WorldType != "standard"))
+Vintagestory.ServerMods/GenTerra.cs-116-		{
+Vintagestory.ServerMods/GenTerra.cs:117:			TerraGenConfig.seaLevel = (int)(0.4313725490196078 * (double)api.WorldManager.MapSizeY);
+Vintagestory.ServerMods/GenTerra.cs:118:			api.WorldManager.SetSeaLevel(TerraGenConfig.seaLevel);
+Vintagestory.ServerMods/GenTerra.cs:119:			Climate.Sealevel = TerraGenConfig.seaLevel;
+Vintagestory.ServerMods/GenTerra.cs-120-		}
+Vintagestory.ServerMods/GenTerra.cs-121-	}
+Vintagestory.ServerMods/GenTerra.cs-122-
+Vintagestory.ServerMods/GenTerra.cs-123-	public override void StartServerSide(ICoreServerAPI api)
+Vintagestory.ServerMods/GenTerra.cs-124-	{
+Vintagestory.ServerMods/GenTerra.cs-125-		api.Event.InitWorldGenerator(initWorldGen, "standard");
+Vintagestory.ServerMods/GenTerra.cs-126-		api.Event.ChunkColumnGeneration(OnChunkColumnGen, EnumWorldGenPass.Terrain, "standard");
+Vintagestory.ServerMods/GenTerra.cs-127-	}
+Vintagestory.ServerMods/GenTerra.cs-128-
+Vintagestory.ServerMods/GenTerra.cs-129-	public void initWorldGen()
+Vintagestory.ServerMods/GenTerra.cs-130-	{
+Vintagestory.ServerMods/GenTerra.cs-131-		LoadGlobalConfig(api);
+Vintagestory.ServerMods/GenTerra.cs-132-		LandformMapByRegion.Clear();
+Vintagestory.ServerMods/GenTerra.cs-133-		maxThreads = Math.Clamp(Environment.ProcessorCount - (api.Server.IsDedicated ? 4 : 6), 1, api.Server.Config.HostedMode ? 4 : 10);
+Vintagestory.ServerMods/GenTerra.cs-134-		if (api.Server.ReducedServerThreads && maxThreads > 1)
+Vintagestory.ServerMods/GenTerra.cs-135-		{
+Vintagestory.ServerMods/GenTerra.cs-136-			maxThreads = 2;
+Vintagestory.ServerMods/GenTerra.cs-137-		}
+Vintagestory.ServerMods/GenTerra.cs-138-		regionMapSize = (int)Math.Ceiling((double)api.WorldManager.MapSizeX / (double)api.WorldManager.RegionSize);
+Vintagestory.ServerMods/GenTerra.cs-139-		noiseScale = Math.Max(1f, (float)api.WorldManager.MapSizeY / 256f);
+Vintagestory.ServerMods/GenTerra.cs-140-		terrainGenOctaves = TerraGenConfig.GetTerrainOctaveCount(api.WorldManager.MapSizeY);
+Vintagestory.ServerMods/GenTerra.cs-141-		terrainNoise = NewNormalizedSimplexFractalNoise.FromDefaultOctaves(terrainGenOctaves, 0.00030618621784789723 / (double)noiseScale, 0.9, api.WorldManager.Seed);
+Vintagestory.ServerMods/GenTerra.cs-142-		distort2dx = new SimplexNoise(new double[4] { 55.0, 40.0, 30.0, 10.0 }, scaleAdjustedFreqs(new double[4] { 0.2, 0.4, 0.8, 1.5384615384615383 }, noiseScale), api.World.Seed + 9876);
+Vintagestory.ServerMods/GenTerra.cs-143-		distort2dz = new SimplexNoise(new double[4] { 55.0, 40.0, 30.0, 10.0 }, scaleAdjustedFreqs(new double[4] { 0.2, 0.4, 0.8, 1.5384615384615383 }, noiseScale), api.World.Seed + 9876 + 2);
+Vintagestory.ServerMods/GenTerra.cs-144-		geoUpheavalNoise = new NormalizedSimplexNoise(new double[6] { 55.0, 40.0, 30.0, 15.0, 7.0, 4.0 }, scaleAdjustedFreqs(new double[6]
+--
+Vintagestory.ServerMods/GenTerra.cs-437-		});
+Vintagestory.ServerMods/GenTerra.cs-438-		IChunkBlocks data = chunks[0].Data;
+Vintagestory.ServerMods/GenTerra.cs-439-		data.SetBlockBulk(0, 32, 32, gcfg.mantleBlockId);
+Vintagestory.ServerMods/GenTerra.cs-440-		int num8;
+Vintagestory.ServerMods/GenTerra.cs-441-		for (num8 = 1; num8 < mapsizeY - 1 && layerFullySolid[num8]; num8++)
+Vintagestory.ServerMods/GenTerra.cs-442-		{
+Vintagestory.ServerMods/GenTerra.cs-443-			if (num8 % 32 == 0)
+Vintagestory.ServerMods/GenTerra.cs-444-			{
+Vintagestory.ServerMods/GenTerra.cs-445-				data = chunks[num8 / 32].Data;
+Vintagestory.ServerMods/GenTerra.cs-446-			}
+Vintagestory.ServerMods/GenTerra.cs-447-			data.SetBlockBulk(num8 % 32 * 32 * 32, 32, 32, defaultRockId);
+Vintagestory.ServerMods/GenTerra.cs-448-		}
+Vintagestory.ServerMods/GenTerra.cs:449:		int seaLevel = TerraGenConfig.seaLevel;
+Vintagestory.ServerMods/GenTerra.cs-450-		int num9 = 0;
+Vintagestory.ServerMods/GenTerra.cs-451-		int num10 = mapsizeY - 2;
+Vintagestory.ServerMods/GenTerra.cs-452-		while (num10 >= num8 && layerFullyEmpty[num10])
+Vintagestory.ServerMods/GenTerra.cs-453-		{
+Vintagestory.ServerMods/GenTerra.cs-454-			num10--;
+Vintagestory.ServerMods/GenTerra.cs-455-		}
+Vintagestory.ServerMods/GenTerra.cs:456:		if (num10 < seaLevel)
+Vintagestory.ServerMods/GenTerra.cs-457-		{
+Vintagestory.ServerMods/GenTerra.cs:458:			num10 = seaLevel;
+Vintagestory.ServerMods/GenTerra.cs-459-		}
+Vintagestory.ServerMods/GenTerra.cs-460-		num10++;
+Vintagestory.ServerMods/GenTerra.cs-461-		for (int num11 = 0; num11 < 32; num11++)
+Vintagestory.ServerMods/GenTerra.cs-462-		{
+Vintagestory.ServerMods/GenTerra.cs-463-			int num12 = chunkZ * 32 + num11;
+Vintagestory.ServerMods/GenTerra.cs-464-			int num13 = ChunkIndex2d(0, num11);
+Vintagestory.ServerMods/GenTerra.cs-465-			for (int num14 = 0; num14 < 32; num14++)
+Vintagestory.ServerMods/GenTerra.cs-466-			{
+Vintagestory.ServerMods/GenTerra.cs-467-				ColumnResult columnResult = columnResults[num13];
+Vintagestory.ServerMods/GenTerra.cs-468-				int waterBlockID = columnResult.WaterBlockID;
+Vintagestory.ServerMods/GenTerra.cs-469-				num9 = waterBlockID;
+Vintagestory.ServerMods/GenTerra.cs:470:				if (num8 < seaLevel && waterBlockID != gcfg.saltWaterBlockId && !columnResult.ColumnBlockSolidities[seaLevel - 1])
+Vintagestory.ServerMods/GenTerra.cs-471-				{
+Vintagestory.ServerMods/GenTerra.cs-472-					int unscaledTemp = (GameMath.BiLerpRgbColor((float)num14 * (1f / 32f), (float)num11 * (1f / 32f), unpaddedInt, unpaddedInt2, unpaddedInt3, unpaddedInt4) >> 16) & 0xFF;
+Vintagestory.ServerMods/GenTerra.cs-473-					float num15 = (float)distort2dx.Noise(chunkX * 32 + num14, num12) / 20f;
+Vintagestory.ServerMods/GenTerra.cs-474-					if (Climate.GetScaledAdjustedTemperatureFloat(unscaledTemp, 0) + num15 < (float)TerraGenConfig.WaterFreezingTempOnGen)
+Vintagestory.ServerMods/GenTerra.cs-475-					{
+Vintagestory.ServerMods/GenTerra.cs-476-						num9 = gcfg.lakeIceBlockId;
+Vintagestory.ServerMods/GenTerra.cs-477-					}
+Vintagestory.ServerMods/GenTerra.cs-478-				}
+Vintagestory.ServerMods/GenTerra.cs-479-				worldGenTerrainHeightMap[num13] = (ushort)(num8 - 1);
+Vintagestory.ServerMods/GenTerra.cs-480-				rainHeightMap[num13] = (ushort)(num8 - 1);
+Vintagestory.ServerMods/GenTerra.cs-481-				data = chunks[num8 / 32].Data;
+Vintagestory.ServerMods/GenTerra.cs-482-				for (int num16 = num8; num16 < num10; num16++)
+Vintagestory.ServerMods/GenTerra.cs-483-				{
+Vintagestory.ServerMods/GenTerra.cs-484-					int num17 = num16 % 32;
+Vintagestory.ServerMods/GenTerra.cs-485-					if (columnResult.ColumnBlockSolidities[num16])
+Vintagestory.ServerMods/GenTerra.cs-486-					{
+Vintagestory.ServerMods/GenTerra.cs-487-						worldGenTerrainHeightMap[num13] = (ushort)num16;
+Vintagestory.ServerMods/GenTerra.cs-488-						rainHeightMap[num13] = (ushort)num16;
+Vintagestory.ServerMods/GenTerra.cs-489-						data[ChunkIndex3d(num14, num17, num11)] = defaultRockId;
+Vintagestory.ServerMods/GenTerra.cs-490-					}
+Vintagestory.ServerMods/GenTerra.cs:491:					else if (num16 < seaLevel)
+Vintagestory.ServerMods/GenTerra.cs-492-					{
+Vintagestory.ServerMods/GenTerra.cs-493-						int value;
+Vintagestory.ServerMods/GenTerra.cs:494:						if (num16 == seaLevel - 1)
+Vintagestory.ServerMods/GenTerra.cs-495-						{
+Vintagestory.ServerMods/GenTerra.cs-496-							rainHeightMap[num13] = (ushort)num16;
+Vintagestory.ServerMods/GenTerra.cs-497-							value = num9;
+Vintagestory.ServerMods/GenTerra.cs-498-						}
+Vintagestory.ServerMods/GenTerra.cs-499-						else
+Vintagestory.ServerMods/GenTerra.cs-500-						{
+Vintagestory.ServerMods/GenTerra.cs-501-							value = waterBlockID;
+Vintagestory.ServerMods/GenTerra.cs-502-						}
+Vintagestory.ServerMods/GenTerra.cs-503-						data.SetFluid(ChunkIndex3d(num14, num17, num11), value);
+Vintagestory.ServerMods/GenTerra.cs-504-					}
+Vintagestory.ServerMods/GenTerra.cs-505-					if (num17 == 31)
+Vintagestory.ServerMods/GenTerra.cs-506-					{
+Vintagestory.ServerMods/GenTerra.cs-507-						data = chunks[(num16 + 1) / 32].Data;
+Vintagestory.ServerMods/GenTerra.cs-508-					}
+Vintagestory.ServerMods/GenTerra.cs-509-				}
+Vintagestory.ServerMods/GenTerra.cs-510-				num13++;
+Vintagestory.ServerMods/GenTerra.cs-511-			}
+Vintagestory.ServerMods/GenTerra.cs-512-		}
+Vintagestory.ServerMods/GenTerra.cs-513-		ushort num18 = 0;
+Vintagestory.ServerMods/GenTerra.cs-514-		for (int num19 = 0; num19 < rainHeightMap.Length; num19++)
+Vintagestory.ServerMods/GenTerra.cs-515-		{
+Vintagestory.ServerMods/GenTerra.cs-516-			num18 = Math.Max(num18, rainHeightMap[num19]);
+Vintagestory.ServerMods/GenTerra.cs-517-		}
+Vintagestory.ServerMods/GenTerra.cs-518-		chunks[0].MapChunk.YMax = num18;
+Vintagestory.ServerMods/GenTerra.cs-519-	}
+--
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-17-		: base(api, variant, depositRand, noiseGen)
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-18-	{
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-19-	}
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-20-
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-21-	public override void Init()
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-22-	{
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-23-		base.Init();
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-24-		if (YPosRel == null)
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-25-		{
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-26-			Api.World.Logger.Error("Deposit variant {0} in {1} does not have a YPosRel definition. Where shall I place the deposit?", variant.Code, variant.fromFile);
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-27-			YPosRel = NatFloat.Zero;
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-28-		}
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs:29:		YPosRel.avg *= TerraGenConfig.seaLevel;
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs:30:		YPosRel.var *= TerraGenConfig.seaLevel;
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-31-	}
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-32-
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-33-	public override void GetYMinMax(BlockPos pos, out double miny, out double maxy)
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-34-	{
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-35-		float num = 9999f;
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-36-		float num2 = -9999f;
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-37-		for (int i = 0; i < 100; i++)
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-38-		{
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-39-			float val = YPosRel.nextFloat(1f, DepositRand);
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-40-			num = Math.Min(num, val);
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-41-			num2 = Math.Max(num2, val);
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-42-		}
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-43-		miny = num;
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-44-		maxy = num2;
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-45-	}
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-46-
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-47-	protected override void beforeGenDeposit(IMapChunk mapChunk, BlockPos targetPos)
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-48-	{
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-49-		ypos = YPosRel.nextFloat(1f, DepositRand);
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-50-		posyi = (int)ypos;
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs:51:		currentRelativeDepth = ypos / (float)TerraGenConfig.seaLevel;
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-52-		targetPos.Y = posyi;
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-53-		step = (float)mapChunk.MapRegion.OreMapVerticalDistortTop.InnerSize / (float)regionChunkSize;
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-54-	}
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-55-
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-56-	protected override void loadYPosAndThickness(IMapChunk heremapchunk, int lx, int lz, BlockPos pos, double distanceToEdge)
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-57-	{
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-58-		double num = (double)depoitThickness * GameMath.Clamp(distanceToEdge * 2.0 - 0.2, 0.0, 1.0);
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-59-		hereThickness = (int)num + ((DepositRand.NextDouble() < num - (double)(int)num) ? 1 : 0);
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-60-		int num2 = (int)getDepositYDistort(targetPos, lx, lz, step, heremapchunk);
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-61-		pos.Y = posyi + num2;
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-62-	}
+Vintagestory.ServerMods/FollowSealevelDiscGenerator.cs-63-}
+--
+Vintagestory.ServerMods/GenTerraPostProcess.cs-47-
+Vintagestory.ServerMods/GenTerraPostProcess.cs-48-	private void OnWorldGenBlockAccessor(IChunkProviderThread chunkProvider)
+Vintagestory.ServerMods/GenTerraPostProcess.cs-49-	{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-50-		blockAccessor = chunkProvider.GetBlockAccessor(updateHeightmap: true);
+Vintagestory.ServerMods/GenTerraPostProcess.cs-51-	}
+Vintagestory.ServerMods/GenTerraPostProcess.cs-52-
+Vintagestory.ServerMods/GenTerraPostProcess.cs-53-	private void OnChunkColumnGen(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenTerraPostProcess.cs-54-	{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-55-		IServerChunk[] chunks = request.Chunks;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-56-		int chunkX = request.ChunkX;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-57-		int chunkZ = request.ChunkZ;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-58-		blockAccessor.BeginColumn();
+Vintagestory.ServerMods/GenTerraPostProcess.cs:59:		int num = TerraGenConfig.seaLevel - 1;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-60-		int num2 = num / 32;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-61-		int yMax = chunks[0].MapChunk.YMax;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-62-		int num3 = Math.Min(yMax / 32 + 1, api.World.BlockAccessor.MapSizeY / 32);
+Vintagestory.ServerMods/GenTerraPostProcess.cs-63-		chunkVisitedNodes.Clear();
+Vintagestory.ServerMods/GenTerraPostProcess.cs-64-		for (int i = num2; i < num3; i++)
+Vintagestory.ServerMods/GenTerraPostProcess.cs-65-		{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-66-			IChunkBlocks data = chunks[i].Data;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-67-			int num4 = ((i == 0) ? 1 : 0);
+Vintagestory.ServerMods/GenTerraPostProcess.cs-68-			int num5 = i * 32;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-69-			if (num5 < num)
+Vintagestory.ServerMods/GenTerraPostProcess.cs-70-			{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-71-				num4 = num - num5;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-72-			}
+Vintagestory.ServerMods/GenTerraPostProcess.cs-73-			int num6 = 31;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-74-			if (num5 + num6 > yMax)
+Vintagestory.ServerMods/GenTerraPostProcess.cs-75-			{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-76-				num6 = yMax - num5;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-77-			}
+Vintagestory.ServerMods/GenTerraPostProcess.cs-78-			for (int j = 0; j < 1024; j++)
+Vintagestory.ServerMods/GenTerraPostProcess.cs-79-			{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-80-				int num7 = j + (num4 - 1) * 1024;
+Vintagestory.ServerMods/GenTerraPostProcess.cs-81-				int num8 = ((num4 != 0) ? data.GetBlockIdUnsafe(num7) : chunks[i - 1].Data.GetBlockIdUnsafe(num7 + 32768));
+Vintagestory.ServerMods/GenTerraPostProcess.cs-82-				for (int k = num4; k <= num6; k++)
+Vintagestory.ServerMods/GenTerraPostProcess.cs-83-				{
+Vintagestory.ServerMods/GenTerraPostProcess.cs-84-					num7 += 1024;
+--
+Vintagestory.ServerMods/BlockSchematicStructure.cs-356-		}
+Vintagestory.ServerMods/BlockSchematicStructure.cs-357-		return num;
+Vintagestory.ServerMods/BlockSchematicStructure.cs-358-	}
+Vintagestory.ServerMods/BlockSchematicStructure.cs-359-
+Vintagestory.ServerMods/BlockSchematicStructure.cs-360-	internal Block GetBlockLayerBlock(int unscaledRain, int unscaledTemp, int posY, int rockBlockId, int forDepth, Block defaultBlock, IList<Block> blocks, BlockPos pos, int underWaterDepth)
+Vintagestory.ServerMods/BlockSchematicStructure.cs-361-	{
+Vintagestory.ServerMods/BlockSchematicStructure.cs-362-		if (blockLayerConfig == null)
+Vintagestory.ServerMods/BlockSchematicStructure.cs-363-		{
+Vintagestory.ServerMods/BlockSchematicStructure.cs-364-			return defaultBlock;
+Vintagestory.ServerMods/BlockSchematicStructure.cs-365-		}
+Vintagestory.ServerMods/BlockSchematicStructure.cs-366-		posY -= forDepth;
+Vintagestory.ServerMods/BlockSchematicStructure.cs-367-		float num = (float)genBlockLayers.distort2dx.Noise(pos.X, pos.Z);
+Vintagestory.ServerMods/BlockSchematicStructure.cs:368:		float scaledAdjustedTemperatureFloat = Climate.GetScaledAdjustedTemperatureFloat(unscaledTemp, posY - TerraGenConfig.seaLevel + (int)(num / 5f));
+Vintagestory.ServerMods/BlockSchematicStructure.cs-369-		float num2 = (float)Climate.GetRainFall(unscaledRain, posY) / 255f;
+Vintagestory.ServerMods/BlockSchematicStructure.cs:370:		float posYRel = ((float)posY - (float)TerraGenConfig.seaLevel) / ((float)mapheight - (float)TerraGenConfig.seaLevel);
+Vintagestory.ServerMods/BlockSchematicStructure.cs-371-		float fertilityRel = (float)Climate.GetFertilityFromUnscaledTemp((int)(num2 * 255f), unscaledTemp, posYRel) / 255f;
+Vintagestory.ServerMods/BlockSchematicStructure.cs-372-		double num3 = (double)GameMath.MurmurHash3(pos.X, 1, pos.Z) / 2147483647.0;
+Vintagestory.ServerMods/BlockSchematicStructure.cs-373-		num3 = (num3 + 1.0) * (double)blockLayerConfig.blockLayerTransitionSize;
+Vintagestory.ServerMods/BlockSchematicStructure.cs-374-		for (int i = 0; i < blockLayerConfig.Blocklayers.Length; i++)
+Vintagestory.ServerMods/BlockSchematicStructure.cs-375-		{
+Vintagestory.ServerMods/BlockSchematicStructure.cs-376-			if (underWaterDepth < 0)
+Vintagestory.ServerMods/BlockSchematicStructure.cs-377-			{
+Vintagestory.ServerMods/BlockSchematicStructure.cs-378-				BlockLayer blockLayer = blockLayerConfig.Blocklayers[i];
+Vintagestory.ServerMods/BlockSchematicStructure.cs-379-				float num4 = blockLayer.CalcYDistance(posY, mapheight);
+Vintagestory.ServerMods/BlockSchematicStructure.cs-380-				if (!((double)(blockLayer.CalcTrfDistance(scaledAdjustedTemperatureFloat, num2, fertilityRel) + num4) > num3))
+Vintagestory.ServerMods/BlockSchematicStructure.cs-381-				{
+Vintagestory.ServerMods/BlockSchematicStructure.cs-382-					int blockId = blockLayer.GetBlockId(num3, scaledAdjustedTemperatureFloat, num2, fertilityRel, rockBlockId, pos, mapheight);
+Vintagestory.ServerMods/BlockSchematicStructure.cs-383-					if (blockId != 0 && forDepth-- <= 0)
+Vintagestory.ServerMods/BlockSchematicStructure.cs-384-					{
+Vintagestory.ServerMods/BlockSchematicStructure.cs-385-						return blocks[blockId];
+Vintagestory.ServerMods/BlockSchematicStructure.cs-386-					}
+Vintagestory.ServerMods/BlockSchematicStructure.cs-387-				}
+Vintagestory.ServerMods/BlockSchematicStructure.cs-388-			}
+Vintagestory.ServerMods/BlockSchematicStructure.cs-389-			else if (i < blockLayerConfig.LakeBedLayer.BlockCodeByMin.Length)
+Vintagestory.ServerMods/BlockSchematicStructure.cs-390-			{
+Vintagestory.ServerMods/BlockSchematicStructure.cs-391-				LakeBedBlockCodeByMin lakeBedBlockCodeByMin = blockLayerConfig.LakeBedLayer.BlockCodeByMin[i];
+Vintagestory.ServerMods/BlockSchematicStructure.cs-392-				if (lakeBedBlockCodeByMin.Suitable(scaledAdjustedTemperatureFloat, num2, (float)posY / (float)mapheight, (float)num3))
+Vintagestory.ServerMods/BlockSchematicStructure.cs-393-				{
+Vintagestory.ServerMods/BlockSchematicStructure.cs-394-					return blocks[lakeBedBlockCodeByMin.GetBlockForMotherRock(rockBlockId)];
+Vintagestory.ServerMods/BlockSchematicStructure.cs-395-				}
+--
+Vintagestory.ServerMods/GenRivulets.cs-106-				tryGenMountainSideRivers(chunks, chunkX, chunkZ, liquidBlockID);
+Vintagestory.ServerMods/GenRivulets.cs-107-			}
+Vintagestory.ServerMods/GenRivulets.cs-108-		}
+Vintagestory.ServerMods/GenRivulets.cs-109-		while (num12-- > 0)
+Vintagestory.ServerMods/GenRivulets.cs-110-		{
+Vintagestory.ServerMods/GenRivulets.cs-111-			tryGenRivulet(chunks, chunkX, chunkZ, num9 + 10f, lava: true);
+Vintagestory.ServerMods/GenRivulets.cs-112-		}
+Vintagestory.ServerMods/GenRivulets.cs-113-	}
+Vintagestory.ServerMods/GenRivulets.cs-114-
+Vintagestory.ServerMods/GenRivulets.cs-115-	private void tryGenRivulet(IServerChunk[] chunks, int chunkX, int chunkZ, float geoActivityYThreshold, bool lava)
+Vintagestory.ServerMods/GenRivulets.cs-116-	{
+Vintagestory.ServerMods/GenRivulets.cs-117-		IMapChunk mapChunk = chunks[0].MapChunk;
+Vintagestory.ServerMods/GenRivulets.cs:118:		int num = (int)((float)TerraGenConfig.seaLevel * 1.1f);
+Vintagestory.ServerMods/GenRivulets.cs-119-		int max = api.WorldManager.MapSizeY - num;
+Vintagestory.ServerMods/GenRivulets.cs-120-		int num2 = 1 + rnd.NextInt(30);
+Vintagestory.ServerMods/GenRivulets.cs-121-		int num3 = Math.Min(1 + rnd.NextInt(num) + rnd.NextInt(max) * rnd.NextInt(max), api.WorldManager.MapSizeY - 2);
+Vintagestory.ServerMods/GenRivulets.cs-122-		int num4 = 1 + rnd.NextInt(30);
+Vintagestory.ServerMods/GenRivulets.cs-123-		ushort num5 = mapChunk.WorldGenTerrainHeightMap[num4 * 32 + num2];
+Vintagestory.ServerMods/GenRivulets.cs-124-		if ((num3 > num5 && rnd.NextInt(2) == 0) || ((float)num3 < geoActivityYThreshold && !lava) || (((float)num3 > geoActivityYThreshold) & lava))
+Vintagestory.ServerMods/GenRivulets.cs-125-		{
+Vintagestory.ServerMods/GenRivulets.cs-126-			return;
+Vintagestory.ServerMods/GenRivulets.cs-127-		}
+Vintagestory.ServerMods/GenRivulets.cs-128-		int num6 = 0;
+Vintagestory.ServerMods/GenRivulets.cs-129-		int num7 = 0;
+Vintagestory.ServerMods/GenRivulets.cs-130-		for (int i = 0; i < 6; i++)
+Vintagestory.ServerMods/GenRivulets.cs-131-		{
+Vintagestory.ServerMods/GenRivulets.cs-132-			BlockFacing blockFacing = BlockFacing.ALLFACES[i];
+Vintagestory.ServerMods/GenRivulets.cs-133-			int num8 = num2 + blockFacing.Normali.X;
+Vintagestory.ServerMods/GenRivulets.cs-134-			int num9 = num3 + blockFacing.Normali.Y;
+Vintagestory.ServerMods/GenRivulets.cs-135-			int num10 = num4 + blockFacing.Normali.Z;
+Vintagestory.ServerMods/GenRivulets.cs-136-			Block block = api.World.Blocks[chunks[num9 / 32].Data.GetBlockIdUnsafe((32 * (num9 % 32) + num10) * 32 + num8)];
+Vintagestory.ServerMods/GenRivulets.cs-137-			bool flag = block.BlockMaterial == EnumBlockMaterial.Stone;
+Vintagestory.ServerMods/GenRivulets.cs-138-			num6 += (flag ? 1 : 0);
+Vintagestory.ServerMods/GenRivulets.cs-139-			num7 += ((block.BlockMaterial == EnumBlockMaterial.Air) ? 1 : 0);
+Vintagestory.ServerMods/GenRivulets.cs-140-			if (flag)
+Vintagestory.ServerMods/GenRivulets.cs-141-			{
+Vintagestory.ServerMods/GenRivulets.cs-142-				continue;
+Vintagestory.ServerMods/GenRivulets.cs-143-			}
+--
+Vintagestory.ServerMods/GenRivulets.cs-175-			{
+Vintagestory.ServerMods/GenRivulets.cs-176-				serverChunk.RemoveBlockEntity(blockPos);
+Vintagestory.ServerMods/GenRivulets.cs-177-			}
+Vintagestory.ServerMods/GenRivulets.cs-178-			serverChunk.Data.SetBlockAir(num11);
+Vintagestory.ServerMods/GenRivulets.cs-179-			serverChunk.Data.SetFluid(num11, ((float)num3 < geoActivityYThreshold) ? gcfg.lavaBlockId : gcfg.waterBlockId);
+Vintagestory.ServerMods/GenRivulets.cs-180-			blockAccessor.ScheduleBlockUpdate(blockPos);
+Vintagestory.ServerMods/GenRivulets.cs-181-		}
+Vintagestory.ServerMods/GenRivulets.cs-182-	}
+Vintagestory.ServerMods/GenRivulets.cs-183-
+Vintagestory.ServerMods/GenRivulets.cs-184-	private void tryGenMountainSideRivers(IServerChunk[] chunks, int chunkX, int chunkZ, int liquidBlockID)
+Vintagestory.ServerMods/GenRivulets.cs-185-	{
+Vintagestory.ServerMods/GenRivulets.cs-186-		IMapChunk mapChunk = chunks[0].MapChunk;
+Vintagestory.ServerMods/GenRivulets.cs:187:		float num = (float)TerraGenConfig.seaLevel * 1.1f + 10f;
+Vintagestory.ServerMods/GenRivulets.cs-188-		int num2 = 4 + rnd.NextInt(24);
+Vintagestory.ServerMods/GenRivulets.cs-189-		int num3 = 4 + rnd.NextInt(24);
+Vintagestory.ServerMods/GenRivulets.cs-190-		int num4 = mapChunk.WorldGenTerrainHeightMap[num3 * 32 + num2] - 2;
+Vintagestory.ServerMods/GenRivulets.cs:191:		if ((float)num4 < num || (liquidBlockID == gcfg.rivuletWaterBlockId && num4 - TerraGenConfig.seaLevel > 20))
+Vintagestory.ServerMods/GenRivulets.cs-192-		{
+Vintagestory.ServerMods/GenRivulets.cs-193-			return;
+Vintagestory.ServerMods/GenRivulets.cs-194-		}
+Vintagestory.ServerMods/GenRivulets.cs-195-		Vec3i vec3i = null;
+Vintagestory.ServerMods/GenRivulets.cs-196-		int i = 0;
+Vintagestory.ServerMods/GenRivulets.cs-197-		for (int j = 0; j < BlockFacing.HORIZONTALS.Length; j++)
+Vintagestory.ServerMods/GenRivulets.cs-198-		{
+Vintagestory.ServerMods/GenRivulets.cs-199-			BlockFacing blockFacing = BlockFacing.HORIZONTALS[j];
+Vintagestory.ServerMods/GenRivulets.cs-200-			int num5 = num2 + blockFacing.Normali.X;
+Vintagestory.ServerMods/GenRivulets.cs-201-			int num6 = num4;
+Vintagestory.ServerMods/GenRivulets.cs-202-			int num7 = num3 + blockFacing.Normali.Z;
+Vintagestory.ServerMods/GenRivulets.cs-203-			Block block = api.World.Blocks[chunks[num6 / 32].Data.GetBlockIdUnsafe((32 * (num6 % 32) + num7) * 32 + num5)];
+Vintagestory.ServerMods/GenRivulets.cs-204-			if (!block.SideSolid.All)
+Vintagestory.ServerMods/GenRivulets.cs-205-			{
+Vintagestory.ServerMods/GenRivulets.cs-206-				return;
+Vintagestory.ServerMods/GenRivulets.cs-207-			}
+Vintagestory.ServerMods/GenRivulets.cs-208-			if (vec3i != null)
+Vintagestory.ServerMods/GenRivulets.cs-209-			{
+Vintagestory.ServerMods/GenRivulets.cs-210-				continue;
+Vintagestory.ServerMods/GenRivulets.cs-211-			}
+Vintagestory.ServerMods/GenRivulets.cs-212-			for (i = 1; i <= 4; i++)
+Vintagestory.ServerMods/GenRivulets.cs-213-			{
+Vintagestory.ServerMods/GenRivulets.cs-214-				num5 = num2 + blockFacing.Normali.X * i;
+Vintagestory.ServerMods/GenRivulets.cs-215-				num6 = num4;
+Vintagestory.ServerMods/GenRivulets.cs-216-				num7 = num3 + blockFacing.Normali.Z * i;
+--
+Vintagestory.ServerMods/DiscDepositGenerator.cs-290-								float num17 = DepositRand.NextFloat();
+Vintagestory.ServerMods/DiscDepositGenerator.cs-291-								float num18 = childDeposits[l].TriesPerChunk * num9;
+Vintagestory.ServerMods/DiscDepositGenerator.cs-292-								if (num18 > num17 && ShouldPlaceAdjustedForOreMap(childDeposits[l], i, j, num18, num17))
+Vintagestory.ServerMods/DiscDepositGenerator.cs-293-								{
+Vintagestory.ServerMods/DiscDepositGenerator.cs-294-									subDepositsToPlace[new BlockPos(i, y, j)] = childDeposits[l];
+Vintagestory.ServerMods/DiscDepositGenerator.cs-295-								}
+Vintagestory.ServerMods/DiscDepositGenerator.cs-296-							}
+Vintagestory.ServerMods/DiscDepositGenerator.cs-297-						}
+Vintagestory.ServerMods/DiscDepositGenerator.cs-298-						if (flag2)
+Vintagestory.ServerMods/DiscDepositGenerator.cs-299-						{
+Vintagestory.ServerMods/DiscDepositGenerator.cs-300-							int num19 = mapChunk.RainHeightMap[num13 * 32 + num10];
+Vintagestory.ServerMods/DiscDepositGenerator.cs-301-							int num20 = num19 - y;
+Vintagestory.ServerMods/DiscDepositGenerator.cs:302:							float num21 = 9f * ((float)TerraGenConfig.seaLevel / 110f);
+Vintagestory.ServerMods/DiscDepositGenerator.cs-303-							float num22 = SurfaceBlockChance * Math.Max(0f, 1.11f - (float)num20 / num21);
+Vintagestory.ServerMods/DiscDepositGenerator.cs-304-							if (num19 < worldheight - 1 && DepositRand.NextFloat() < num22 && Api.World.Blocks[chunks[num19 / 32].Data.GetBlockIdUnsafe((num19 % 32 * 32 + num13) * 32 + num10)].SideSolid[BlockFacing.UP.Index])
+Vintagestory.ServerMods/DiscDepositGenerator.cs-305-							{
+Vintagestory.ServerMods/DiscDepositGenerator.cs-306-								index3d = ((num19 + 1) % 32 * 32 + num13) * 32 + num10;
+Vintagestory.ServerMods/DiscDepositGenerator.cs-307-								IChunkBlocks data2 = chunks[(num19 + 1) / 32].Data;
+Vintagestory.ServerMods/DiscDepositGenerator.cs-308-								if (data2.GetBlockIdUnsafe(index3d) == 0)
+Vintagestory.ServerMods/DiscDepositGenerator.cs-309-								{
+Vintagestory.ServerMods/DiscDepositGenerator.cs-310-									data2[index3d] = surfaceBlockByInBlockId[blockIdUnsafe].Blocks[0].BlockId;
+Vintagestory.ServerMods/DiscDepositGenerator.cs-311-								}
+Vintagestory.ServerMods/DiscDepositGenerator.cs-312-							}
+Vintagestory.ServerMods/DiscDepositGenerator.cs-313-						}
+Vintagestory.ServerMods/DiscDepositGenerator.cs-314-					}
+Vintagestory.ServerMods/DiscDepositGenerator.cs-315-					y--;
+Vintagestory.ServerMods/DiscDepositGenerator.cs-316-				}
+Vintagestory.ServerMods/DiscDepositGenerator.cs-317-			}
+Vintagestory.ServerMods/DiscDepositGenerator.cs-318-		}
+Vintagestory.ServerMods/DiscDepositGenerator.cs-319-	}
+Vintagestory.ServerMods/DiscDepositGenerator.cs-320-
+Vintagestory.ServerMods/DiscDepositGenerator.cs-321-	protected virtual bool shouldGenDepositHere(BlockPos depoCenterPos)
+Vintagestory.ServerMods/DiscDepositGenerator.cs-322-	{
+Vintagestory.ServerMods/DiscDepositGenerator.cs-323-		return true;
+Vintagestory.ServerMods/DiscDepositGenerator.cs-324-	}
+Vintagestory.ServerMods/DiscDepositGenerator.cs-325-
+Vintagestory.ServerMods/DiscDepositGenerator.cs-326-	protected abstract void beforeGenDeposit(IMapChunk mapChunk, BlockPos pos);
+Vintagestory.ServerMods/DiscDepositGenerator.cs-327-
+--
+Vintagestory.ServerMods/GenSnowLayer.cs-75-		int num2 = chunkX % num;
+Vintagestory.ServerMods/GenSnowLayer.cs-76-		int num3 = chunkZ % num;
+Vintagestory.ServerMods/GenSnowLayer.cs-77-		float num4 = (float)climateMap.InnerSize / (float)num;
+Vintagestory.ServerMods/GenSnowLayer.cs-78-		int unpaddedInt = climateMap.GetUnpaddedInt((int)((float)num2 * num4), (int)((float)num3 * num4));
+Vintagestory.ServerMods/GenSnowLayer.cs-79-		int unpaddedInt2 = climateMap.GetUnpaddedInt((int)((float)num2 * num4 + num4), (int)((float)num3 * num4));
+Vintagestory.ServerMods/GenSnowLayer.cs-80-		int unpaddedInt3 = climateMap.GetUnpaddedInt((int)((float)num2 * num4), (int)((float)num3 * num4 + num4));
+Vintagestory.ServerMods/GenSnowLayer.cs-81-		int unpaddedInt4 = climateMap.GetUnpaddedInt((int)((float)num2 * num4 + num4), (int)((float)num3 * num4 + num4));
+Vintagestory.ServerMods/GenSnowLayer.cs-82-		for (int i = 0; i < 32; i++)
+Vintagestory.ServerMods/GenSnowLayer.cs-83-		{
+Vintagestory.ServerMods/GenSnowLayer.cs-84-			for (int j = 0; j < 32; j++)
+Vintagestory.ServerMods/GenSnowLayer.cs-85-			{
+Vintagestory.ServerMods/GenSnowLayer.cs-86-				int num5 = rainHeightMap[j * 32 + i];
+Vintagestory.ServerMods/GenSnowLayer.cs:87:				float scaledAdjustedTemperatureFloat = Climate.GetScaledAdjustedTemperatureFloat((GameMath.BiLerpRgbColor((float)i / 32f, (float)j / 32f, unpaddedInt, unpaddedInt2, unpaddedInt3, unpaddedInt4) >> 16) & 0xFF, num5 - TerraGenConfig.seaLevel);
+Vintagestory.ServerMods/GenSnowLayer.cs-88-				int posY = num5;
+Vintagestory.ServerMods/GenSnowLayer.cs-89-				if (PlaceSnowLayer(i, posY, j, chunks, scaledAdjustedTemperatureFloat))
+Vintagestory.ServerMods/GenSnowLayer.cs-90-				{
+Vintagestory.ServerMods/GenSnowLayer.cs-91-					rainHeightMap[j * 32 + i]++;
+Vintagestory.ServerMods/GenSnowLayer.cs-92-				}
+Vintagestory.ServerMods/GenSnowLayer.cs-93-			}
+Vintagestory.ServerMods/GenSnowLayer.cs-94-		}
+Vintagestory.ServerMods/GenSnowLayer.cs-95-	}
+Vintagestory.ServerMods/GenSnowLayer.cs-96-
+Vintagestory.ServerMods/GenSnowLayer.cs-97-	private bool PlaceSnowLayer(int lx, int posY, int lz, IServerChunk[] chunks, float temp)
+Vintagestory.ServerMods/GenSnowLayer.cs-98-	{
+Vintagestory.ServerMods/GenSnowLayer.cs-99-		float num = temp - (float)minTemp;
+Vintagestory.ServerMods/GenSnowLayer.cs-100-		if (temp > (float)maxTemp)
+Vintagestory.ServerMods/GenSnowLayer.cs-101-		{
+Vintagestory.ServerMods/GenSnowLayer.cs-102-			return false;
+Vintagestory.ServerMods/GenSnowLayer.cs-103-		}
+Vintagestory.ServerMods/GenSnowLayer.cs-104-		if ((double)num > rnd.NextDouble() * (double)transSize)
+Vintagestory.ServerMods/GenSnowLayer.cs-105-		{
+Vintagestory.ServerMods/GenSnowLayer.cs-106-			return false;
+Vintagestory.ServerMods/GenSnowLayer.cs-107-		}
+Vintagestory.ServerMods/GenSnowLayer.cs-108-		while (posY < worldheight - 1 && chunks[(posY + 1) / 32].Data.GetBlockIdUnsafe((32 * ((posY + 1) % 32) + lz) * 32 + lx) != 0)
+Vintagestory.ServerMods/GenSnowLayer.cs-109-		{
+Vintagestory.ServerMods/GenSnowLayer.cs-110-			posY++;
+Vintagestory.ServerMods/GenSnowLayer.cs-111-		}
+Vintagestory.ServerMods/GenSnowLayer.cs-112-		if (posY >= worldheight - 1)
+--
+Vintagestory.ServerMods/GenRockStrataNew.cs-202-				rockStratum = strata.Variants[num9];
+Vintagestory.ServerMods/GenRockStrataNew.cs-203-				IntDataMap2D intDataMap2D = mapChunk.MapRegion.RockStrata[num9];
+Vintagestory.ServerMods/GenRockStrataNew.cs-204-				float num12 = (float)intDataMap2D.InnerSize / (float)regionChunkSize;
+Vintagestory.ServerMods/GenRockStrataNew.cs-205-				num10 = (int)rockStratum.RockGroup;
+Vintagestory.ServerMods/GenRockStrataNew.cs-206-				float val = rockGroupMaxThickness[num10] * num8 - (float)rockGroupCurrentThickness[num10];
+Vintagestory.ServerMods/GenRockStrataNew.cs-207-				float val2 = (float)rdx * num12 + num12 * ((float)lx + num6) / 32f;
+Vintagestory.ServerMods/GenRockStrataNew.cs-208-				float val3 = (float)rdz * num12 + num12 * ((float)lz + num7) / 32f;
+Vintagestory.ServerMods/GenRockStrataNew.cs-209-				val2 = Math.Max(val2, -1.499f);
+Vintagestory.ServerMods/GenRockStrataNew.cs-210-				val3 = Math.Max(val3, -1.499f);
+Vintagestory.ServerMods/GenRockStrataNew.cs-211-				num11 = Math.Min(val, intDataMap2D.GetIntLerpedCorrectly(val2, val3));
+Vintagestory.ServerMods/GenRockStrataNew.cs-212-				if (rockStratum.RockGroup == EnumRockGroup.Sedimentary)
+Vintagestory.ServerMods/GenRockStrataNew.cs-213-				{
+Vintagestory.ServerMods/GenRockStrataNew.cs:214:					num11 -= (float)Math.Max(0, num3 - TerraGenConfig.seaLevel) * 0.5f;
+Vintagestory.ServerMods/GenRockStrataNew.cs-215-				}
+Vintagestory.ServerMods/GenRockStrataNew.cs-216-				if (num11 < 2f)
+Vintagestory.ServerMods/GenRockStrataNew.cs-217-				{
+Vintagestory.ServerMods/GenRockStrataNew.cs-218-					num11 = -1f;
+Vintagestory.ServerMods/GenRockStrataNew.cs-219-					continue;
+Vintagestory.ServerMods/GenRockStrataNew.cs-220-				}
+Vintagestory.ServerMods/GenRockStrataNew.cs-221-				if (rockStratum.BlockId == num4)
+Vintagestory.ServerMods/GenRockStrataNew.cs-222-				{
+Vintagestory.ServerMods/GenRockStrataNew.cs-223-					int num13 = (int)num11;
+Vintagestory.ServerMods/GenRockStrataNew.cs-224-					rockGroupCurrentThickness[num10] += num13;
+Vintagestory.ServerMods/GenRockStrataNew.cs-225-					if (rockStratum.GenDir == EnumStratumGenDir.BottomUp)
+Vintagestory.ServerMods/GenRockStrataNew.cs-226-					{
+Vintagestory.ServerMods/GenRockStrataNew.cs-227-						num2 += num13;
+Vintagestory.ServerMods/GenRockStrataNew.cs-228-					}
+Vintagestory.ServerMods/GenRockStrataNew.cs-229-					else
+Vintagestory.ServerMods/GenRockStrataNew.cs-230-					{
+Vintagestory.ServerMods/GenRockStrataNew.cs-231-						num3 -= num13;
+Vintagestory.ServerMods/GenRockStrataNew.cs-232-					}
+Vintagestory.ServerMods/GenRockStrataNew.cs-233-					continue;
+Vintagestory.ServerMods/GenRockStrataNew.cs-234-				}
+Vintagestory.ServerMods/GenRockStrataNew.cs-235-			}
+Vintagestory.ServerMods/GenRockStrataNew.cs-236-			rockGroupCurrentThickness[num10]++;
+Vintagestory.ServerMods/GenRockStrataNew.cs-237-			if (rockStratum.GenDir == EnumStratumGenDir.BottomUp)
+Vintagestory.ServerMods/GenRockStrataNew.cs-238-			{
+Vintagestory.ServerMods/GenRockStrataNew.cs-239-				int num14 = num2 / 32;
+--
+Vintagestory.ServerMods/WorldGenStructure.cs-164-			resolvedRockTypeRemaps = WorldGenStructuresConfigBase.ResolveRockTypeRemaps(RockTypeRemaps, rockstrata, api);
+Vintagestory.ServerMods/WorldGenStructure.cs-165-		}
+Vintagestory.ServerMods/WorldGenStructure.cs-166-	}
+Vintagestory.ServerMods/WorldGenStructure.cs-167-
+Vintagestory.ServerMods/WorldGenStructure.cs-168-	internal bool TryGenerate(IBlockAccessor blockAccessor, IWorldAccessor worldForCollectibleResolve, BlockPos startPos, int climateUpLeft, int climateUpRight, int climateBotLeft, int climateBotRight, int forest, string locationCode)
+Vintagestory.ServerMods/WorldGenStructure.cs-169-	{
+Vintagestory.ServerMods/WorldGenStructure.cs-170-		this.climateUpLeft = climateUpLeft;
+Vintagestory.ServerMods/WorldGenStructure.cs-171-		this.climateUpRight = climateUpRight;
+Vintagestory.ServerMods/WorldGenStructure.cs-172-		this.climateBotLeft = climateBotLeft;
+Vintagestory.ServerMods/WorldGenStructure.cs-173-		this.climateBotRight = climateBotRight;
+Vintagestory.ServerMods/WorldGenStructure.cs-174-		int num = GameMath.BiLerpRgbColor((float)(startPos.X % 32) / 32f, (float)(startPos.Z % 32) / 32f, climateUpLeft, climateUpRight, climateBotLeft, climateBotRight);
+Vintagestory.ServerMods/WorldGenStructure.cs-175-		int rainFall = Climate.GetRainFall((num >> 8) & 0xFF, startPos.Y);
+Vintagestory.ServerMods/WorldGenStructure.cs:176:		int num2 = Climate.DescaleTemperature(Climate.GetScaledAdjustedTemperature((num >> 16) & 0xFF, startPos.Y - TerraGenConfig.seaLevel));
+Vintagestory.ServerMods/WorldGenStructure.cs-177-		if (rainFall < unscaledMinRain || rainFall > unscaledMaxRain || num2 < unscaledMinTemp || num2 > unscaledMaxTemp || forest < unscaledMinForest || forest > unscaledMaxForest)
+Vintagestory.ServerMods/WorldGenStructure.cs-178-		{
+Vintagestory.ServerMods/WorldGenStructure.cs-179-			return false;
+Vintagestory.ServerMods/WorldGenStructure.cs-180-		}
+Vintagestory.ServerMods/WorldGenStructure.cs-181-		if (num2 < 20 && startPos.Y > worldForCollectibleResolve.SeaLevel + 15)
+Vintagestory.ServerMods/WorldGenStructure.cs-182-		{
+Vintagestory.ServerMods/WorldGenStructure.cs-183-			return false;
+Vintagestory.ServerMods/WorldGenStructure.cs-184-		}
+Vintagestory.ServerMods/WorldGenStructure.cs-185-		rand.InitPositionSeed(startPos.X, startPos.Z);
+Vintagestory.ServerMods/WorldGenStructure.cs-186-		bool flag = Generators[(int)Placement](blockAccessor, worldForCollectibleResolve, startPos, locationCode);
+Vintagestory.ServerMods/WorldGenStructure.cs-187-		if (flag && Placement == EnumStructurePlacement.SurfaceRuin)
+Vintagestory.ServerMods/WorldGenStructure.cs-188-		{
+Vintagestory.ServerMods/WorldGenStructure.cs-189-			float num3 = Math.Max(0f, (float)(rainFall - 50) / 255f);
+Vintagestory.ServerMods/WorldGenStructure.cs-190-			float num4 = Math.Max(0f, (float)(num2 - 50) / 255f);
+Vintagestory.ServerMods/WorldGenStructure.cs-191-			float num5 = 1.5f * num3 * num4 + 1f * num3 * GameMath.Clamp((num4 + 0.33f) / 1.33f, 0f, 1f);
+Vintagestory.ServerMods/WorldGenStructure.cs-192-			int num6 = (int)(10f * num5 * GameMath.Sqrt(LastPlacedSchematicLocation.SizeXYZ));
+Vintagestory.ServerMods/WorldGenStructure.cs-193-			int sizeX = LastPlacedSchematic.SizeX;
+Vintagestory.ServerMods/WorldGenStructure.cs-194-			int sizeY = LastPlacedSchematic.SizeY;
+Vintagestory.ServerMods/WorldGenStructure.cs-195-			int sizeZ = LastPlacedSchematic.SizeZ;
+Vintagestory.ServerMods/WorldGenStructure.cs-196-			BlockPos blockPos = new BlockPos(startPos.dimension);
+Vintagestory.ServerMods/WorldGenStructure.cs-197-			Block block = blockAccessor.GetBlock(new AssetLocation("attachingplant-spottymoss"));
+Vintagestory.ServerMods/WorldGenStructure.cs-198-			while (num6-- > 0)
+Vintagestory.ServerMods/WorldGenStructure.cs-199-			{
+Vintagestory.ServerMods/WorldGenStructure.cs-200-				int num7 = rand.NextInt(sizeX);
+Vintagestory.ServerMods/WorldGenStructure.cs-201-				int num8 = rand.NextInt(sizeY);
+--
+Vintagestory.ServerMods/GenCaves.cs-182-			num2 = lCGRandom.NextInt(500000000);
+Vintagestory.ServerMods/GenCaves.cs-183-			if (num2 % 100 < 4)
+Vintagestory.ServerMods/GenCaves.cs-184-			{
+Vintagestory.ServerMods/GenCaves.cs-185-				horizontalSize = lCGRandom.NextFloat() * 2f + lCGRandom.NextFloat() + lCGRandom.NextFloat();
+Vintagestory.ServerMods/GenCaves.cs-186-				verticalSize = 0.25f + lCGRandom.NextFloat() * 0.2f;
+Vintagestory.ServerMods/GenCaves.cs-187-			}
+Vintagestory.ServerMods/GenCaves.cs-188-			else if (num2 % 100 == 4)
+Vintagestory.ServerMods/GenCaves.cs-189-			{
+Vintagestory.ServerMods/GenCaves.cs-190-				horizontalSize = 0.75f + lCGRandom.NextFloat();
+Vintagestory.ServerMods/GenCaves.cs-191-				verticalSize = lCGRandom.NextFloat() * 2f + lCGRandom.NextFloat();
+Vintagestory.ServerMods/GenCaves.cs-192-			}
+Vintagestory.ServerMods/GenCaves.cs-193-			num2 /= 100;
+Vintagestory.ServerMods/GenCaves.cs:194:			bool extraBranchy = num5 < TerraGenConfig.seaLevel / 2 && num2 % 50 == 0;
+Vintagestory.ServerMods/GenCaves.cs-195-			num2 /= 50;
+Vintagestory.ServerMods/GenCaves.cs-196-			int num6 = num2 % 1000;
+Vintagestory.ServerMods/GenCaves.cs-197-			num2 /= 1000;
+Vintagestory.ServerMods/GenCaves.cs-198-			bool largeNearLavaLayer = num6 % 10 < 3;
+Vintagestory.ServerMods/GenCaves.cs-199-			float curviness;
+Vintagestory.ServerMods/GenCaves.cs-200-			if (num2 != 0)
+Vintagestory.ServerMods/GenCaves.cs-201-			{
+Vintagestory.ServerMods/GenCaves.cs-202-				curviness = ((num6 < 30) ? 0.5f : 0.1f);
+Vintagestory.ServerMods/GenCaves.cs-203-			}
+Vintagestory.ServerMods/GenCaves.cs-204-			else
+Vintagestory.ServerMods/GenCaves.cs-205-			{
+Vintagestory.ServerMods/GenCaves.cs-206-				curviness = 0.035f;
+Vintagestory.ServerMods/GenCaves.cs-207-			}
+Vintagestory.ServerMods/GenCaves.cs-208-			int num7 = chunkRange * 32 - 16;
+Vintagestory.ServerMods/GenCaves.cs-209-			num7 -= lCGRandom.NextInt(num7 / 4);
+Vintagestory.ServerMods/GenCaves.cs-210-			caveRand.SetWorldSeed(lCGRandom.NextInt(10000000));
+Vintagestory.ServerMods/GenCaves.cs-211-			caveRand.InitPositionSeed(chunkX + cdx, chunkZ + cdz);
+Vintagestory.ServerMods/GenCaves.cs-212-			CarveTunnel(chunks, chunkX, chunkZ, num3, num5, num4, horAngle, vertAngle, horizontalSize, verticalSize, 0, num7, 0, extraBranchy, curviness, largeNearLavaLayer);
+Vintagestory.ServerMods/GenCaves.cs-213-		}
+Vintagestory.ServerMods/GenCaves.cs-214-	}
+Vintagestory.ServerMods/GenCaves.cs-215-
+Vintagestory.ServerMods/GenCaves.cs-216-	private void CarveTunnel(IServerChunk[] chunks, int chunkX, int chunkZ, double posX, double posY, double posZ, float horAngle, float vertAngle, float horizontalSize, float verticalSize, int currentIteration, int maxIterations, int branchLevel, bool extraBranchy = false, float curviness = 0.1f, bool largeNearLavaLayer = false)
+Vintagestory.ServerMods/GenCaves.cs-217-	{
+Vintagestory.ServerMods/GenCaves.cs-218-		LCGRandom lCGRandom = caveRand;
+Vintagestory.ServerMods/GenCaves.cs-219-		ushort[] worldGenTerrainHeightMap = chunks[0].MapChunk.WorldGenTerrainHeightMap;
+--
+Vintagestory.ServerMods/GenCaves.cs-270-				horAngle += lCGRandom.NextFloat() * (float)Math.PI - (float)Math.PI / 2f;
+Vintagestory.ServerMods/GenCaves.cs-271-			}
+Vintagestory.ServerMods/GenCaves.cs-272-			else if ((num20 -= 60) <= 0)
+Vintagestory.ServerMods/GenCaves.cs-273-			{
+Vintagestory.ServerMods/GenCaves.cs-274-				num3 = lCGRandom.NextFloat() * lCGRandom.NextFloat() * 3.5f;
+Vintagestory.ServerMods/GenCaves.cs-275-			}
+Vintagestory.ServerMods/GenCaves.cs-276-			else if ((num20 -= 60) <= 0)
+Vintagestory.ServerMods/GenCaves.cs-277-			{
+Vintagestory.ServerMods/GenCaves.cs-278-				num4 = lCGRandom.NextFloat() * lCGRandom.NextFloat() * 10f;
+Vintagestory.ServerMods/GenCaves.cs-279-			}
+Vintagestory.ServerMods/GenCaves.cs-280-			else if ((num20 -= 50) <= 0)
+Vintagestory.ServerMods/GenCaves.cs-281-			{
+Vintagestory.ServerMods/GenCaves.cs:282:				if (posY < (double)(TerraGenConfig.seaLevel - 10))
+Vintagestory.ServerMods/GenCaves.cs-283-				{
+Vintagestory.ServerMods/GenCaves.cs-284-					num8 = lCGRandom.NextFloat() * lCGRandom.NextFloat() * 12f;
+Vintagestory.ServerMods/GenCaves.cs-285-					num3 = Math.Max(num3, lCGRandom.NextFloat() * lCGRandom.NextFloat() * 3f);
+Vintagestory.ServerMods/GenCaves.cs-286-				}
+Vintagestory.ServerMods/GenCaves.cs-287-			}
+Vintagestory.ServerMods/GenCaves.cs-288-			else if ((num20 -= 9) <= 0)
+Vintagestory.ServerMods/GenCaves.cs-289-			{
+Vintagestory.ServerMods/GenCaves.cs:290:				if (posY < (double)(TerraGenConfig.seaLevel - 20))
+Vintagestory.ServerMods/GenCaves.cs-291-				{
+Vintagestory.ServerMods/GenCaves.cs-292-					num3 = 1f + lCGRandom.NextFloat() * lCGRandom.NextFloat() * 5f;
+Vintagestory.ServerMods/GenCaves.cs-293-				}
+Vintagestory.ServerMods/GenCaves.cs-294-			}
+Vintagestory.ServerMods/GenCaves.cs-295-			else if ((num20 -= 9) <= 0)
+Vintagestory.ServerMods/GenCaves.cs-296-			{
+Vintagestory.ServerMods/GenCaves.cs-297-				num7 = 2f + lCGRandom.NextFloat() * lCGRandom.NextFloat() * 7f;
+Vintagestory.ServerMods/GenCaves.cs-298-			}
+Vintagestory.ServerMods/GenCaves.cs-299-			else if ((num20 -= 100) <= 0 && posY < 19.0)
+Vintagestory.ServerMods/GenCaves.cs-300-			{
+Vintagestory.ServerMods/GenCaves.cs-301-				num7 = 2f + lCGRandom.NextFloat() * lCGRandom.NextFloat() * 5f;
+Vintagestory.ServerMods/GenCaves.cs-302-				num3 = 4f + lCGRandom.NextFloat() * lCGRandom.NextFloat() * 9f;
+Vintagestory.ServerMods/GenCaves.cs-303-			}
+Vintagestory.ServerMods/GenCaves.cs-304-			if (posY > -5.0 && posY < 16.0 && num15 > 4f && num16 > 2f)
+Vintagestory.ServerMods/GenCaves.cs-305-			{
+Vintagestory.ServerMods/GenCaves.cs-306-				genHotSpring = true;
+Vintagestory.ServerMods/GenCaves.cs-307-			}
+Vintagestory.ServerMods/GenCaves.cs-308-			num11 = Math.Max(0.1f, num11 + num12 * 0.05f);
+Vintagestory.ServerMods/GenCaves.cs-309-			num12 -= 0.02f;
+Vintagestory.ServerMods/GenCaves.cs-310-			num5 = Math.Max(0f, num5 + num3 * num11);
+Vintagestory.ServerMods/GenCaves.cs-311-			num3 -= 0.45f;
+Vintagestory.ServerMods/GenCaves.cs-312-			num6 = Math.Max(0f, num6 + num4 * num11);
+Vintagestory.ServerMods/GenCaves.cs-313-			num4 -= 0.4f;
+Vintagestory.ServerMods/GenCaves.cs-314-			num9 = Math.Max(0f, num9 + num7 * num11);
+Vintagestory.ServerMods/GenCaves.cs-315-			num7 -= 0.45f;
+Vintagestory.ServerMods/GenCaves.cs-316-			num10 = Math.Max(0f, num10 + num8 * num11);
+Vintagestory.ServerMods/GenCaves.cs-317-			num8 -= 0.4f;
+Vintagestory.ServerMods/GenCaves.cs-318-			horAngle += curviness * num;
+Vintagestory.ServerMods/GenCaves.cs-319-			vertAngle += curviness * num2;
+Vintagestory.ServerMods/GenCaves.cs-320-			num2 = 0.9f * num2 + lCGRandom.NextFloatMinusToPlusOne() * lCGRandom.NextFloat() * 3f;
+Vintagestory.ServerMods/GenCaves.cs-321-			num = 0.9f * num + lCGRandom.NextFloatMinusToPlusOne() * lCGRandom.NextFloat();
+Vintagestory.ServerMods/GenCaves.cs-322-			if (num19 % 140 == 0)
+Vintagestory.ServerMods/GenCaves.cs-323-			{
+Vintagestory.ServerMods/GenCaves.cs-324-				num *= lCGRandom.NextFloat() * 6f;
+Vintagestory.ServerMods/GenCaves.cs-325-			}
+Vintagestory.ServerMods/GenCaves.cs:326:			int max = num13 + 2 * Math.Max(0, (int)posY - (TerraGenConfig.seaLevel - 20));
+Vintagestory.ServerMods/GenCaves.cs-327-			if (branchLevel < 3 && (num16 > 1f || num15 > 1f) && lCGRandom.NextInt(max) == 0)
+Vintagestory.ServerMods/GenCaves.cs-328-			{
+Vintagestory.ServerMods/GenCaves.cs-329-				CarveTunnel(chunks, chunkX, chunkZ, posX, posY + (double)(num9 / 2f), posZ, horAngle + (lCGRandom.NextFloat() + lCGRandom.NextFloat() - 1f) + (float)Math.PI, vertAngle + (lCGRandom.NextFloat() - 0.5f) * (lCGRandom.NextFloat() - 0.5f), horizontalSize, verticalSize + num9, currentIteration, maxIterations - (int)((double)lCGRandom.NextFloat() * 0.5 * (doubl
+Vintagestory.ServerMods/GenCaves.cs-330-			}
+Vintagestory.ServerMods/GenCaves.cs-331-			if (branchLevel < 1 && num15 > 3f && posY > 60.0 && lCGRandom.NextInt(60) == 0)
+Vintagestory.ServerMods/GenCaves.cs-332-			{
+Vintagestory.ServerMods/GenCaves.cs-333-				CarveShaft(chunks, chunkX, chunkZ, posX, posY + (double)(num9 / 2f), posZ, horAngle + (lCGRandom.NextFloat() + lCGRandom.NextFloat() - 1f) + (float)Math.PI, -1.6707964f + 0.2f * lCGRandom.NextFloat(), Math.Min(3.5f, num15 - 1f), verticalSize + num9, currentIteration, maxIterations - (int)((double)lCGRandom.NextFloat() * 0.5 * (double)maxIterations) + (in
+Vintagestory.ServerMods/GenCaves.cs-334-				branchLevel++;
+Vintagestory.ServerMods/GenCaves.cs-335-			}
+Vintagestory.ServerMods/GenCaves.cs-336-			if ((!(num15 >= 2f) || num19 % 5 != 0) && !(posX <= (double)((0f - num15) * 2f)) && !(posX >= (double)(32f + num15 * 2f)) && !(posZ <= (double)((0f - num15) * 2f)) && !(posZ >= (double)(32f + num15 * 2f)))
+Vintagestory.ServerMods/GenCaves.cs-337-			{
+Vintagestory.ServerMods/GenCaves.cs-338-				SetBlocks(chunks, num15, num16 + num9, posX, posY + (double)(num9 / 2f), posZ, worldGenTerrainHeightMap, rainHeightMap, chunkX, chunkZ, genHotSpring);
+Vintagestory.ServerMods/GenCaves.cs-339-			}
+Vintagestory.ServerMods/GenCaves.cs-340-		}
+Vintagestory.ServerMods/GenCaves.cs-341-	}
+Vintagestory.ServerMods/GenCaves.cs-342-
+Vintagestory.ServerMods/GenCaves.cs-343-	private void CarveShaft(IServerChunk[] chunks, int chunkX, int chunkZ, double posX, double posY, double posZ, float horAngle, float vertAngle, float horizontalSize, float verticalSize, int caveCurrentIteration, int maxIterations, int branchLevel)
+Vintagestory.ServerMods/GenCaves.cs-344-	{
+Vintagestory.ServerMods/GenCaves.cs-345-		float num = 0f;
+Vintagestory.ServerMods/GenCaves.cs-346-		ushort[] worldGenTerrainHeightMap = chunks[0].MapChunk.WorldGenTerrainHeightMap;
+Vintagestory.ServerMods/GenCaves.cs-347-		ushort[] rainHeightMap = chunks[0].MapChunk.RainHeightMap;
+Vintagestory.ServerMods/GenCaves.cs-348-		int num2 = 0;
+Vintagestory.ServerMods/GenCaves.cs-349-		while (num2++ < maxIterations)
+Vintagestory.ServerMods/GenCaves.cs-350-		{
+Vintagestory.ServerMods/GenCaves.cs-351-			float num3 = (float)num2 / (float)maxIterations;

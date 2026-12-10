@@ -1,0 +1,1004 @@
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-503-	public float SeasonRel
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-504-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-505-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-506-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-507-			Uniform("seasonRel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-508-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-509-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-510-
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-511-	public float SeaLevel
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-512-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-513-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-514-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs:515:			Uniform("seaLevel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-516-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-517-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-518-
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-519-	public float AtlasHeight
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-520-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-521-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-522-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-523-			Uniform("atlasHeight", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-524-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-525-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-526-
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-527-	public float SeasonTemperature
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-528-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-529-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-530-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-531-			Uniform("seasonTemperature", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-532-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-533-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-534-
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-535-	public void PointLightsArray(int count, float[] values)
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-536-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-537-		Uniforms3("pointLights", count, values);
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-538-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-539-
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-540-	public void PointLightColorsArray(int count, float[] values)
+--
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-423-	public float SeasonRel
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-424-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-425-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-426-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-427-			Uniform("seasonRel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-428-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-429-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-430-
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-431-	public float SeaLevel
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-432-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-433-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-434-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs:435:			Uniform("seaLevel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-436-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-437-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-438-
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-439-	public float AtlasHeight
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-440-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-441-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-442-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-443-			Uniform("atlasHeight", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-444-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-445-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-446-
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-447-	public float SeasonTemperature
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-448-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-449-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-450-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-451-			Uniform("seasonTemperature", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-452-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-453-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-454-
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-455-	public void PointLightsArray(int count, float[] values)
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-456-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-457-		Uniforms3("pointLights", count, values);
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-458-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-459-
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-460-	public void PointLightColorsArray(int count, float[] values)
+--
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-819-
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-820-	private TextCommandResult OnRedrawAll(TextCommandCallingArgs textCommandCallingArgs)
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-821-	{
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-822-		game.RedrawAllBlocks();
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-823-		return TextCommandResult.Success("Ok, will redraw all chunks, might take some time to take effect.");
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-824-	}
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-825-
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-826-	private TextCommandResult OnWgenCommand(TextCommandCallingArgs textCommandCallingArgs)
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-827-	{
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-828-		BlockPos asBlockPos = game.EntityPlayer.Pos.AsBlockPos;
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-829-		int climate = game.WorldMap.GetClimate(asBlockPos.X, asBlockPos.Z);
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-830-		int rainFall = Climate.GetRainFall((climate >> 8) & 0xFF, asBlockPos.Y);
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs:831:		int adjustedTemperature = Climate.GetAdjustedTemperature((climate >> 16) & 0xFF, asBlockPos.Y - ClientWorldMap.seaLevel);
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-832-		game.ShowChatMessage("Rain=" + rainFall + ", temp=" + adjustedTemperature);
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-833-		return TextCommandResult.Success();
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-834-	}
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-835-
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-836-	public override EnumClientSystemType GetSystemType()
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-837-	{
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-838-		return EnumClientSystemType.Misc;
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-839-	}
+Vintagestory.Client.NoObf/ClientSystemDebugCommands.cs-840-}
+--
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-337-			Uniform("fogWaveCounter", shaderUniforms.FogWaveCounter);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-338-			BindTexture2D("sky", shaderUniforms.SkyTextureId);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-339-			BindTexture2D("glow", shaderUniforms.GlowTextureId);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-340-			Uniform("sunsetMod", shaderUniforms.SunsetMod);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-341-			Uniform("ditherSeed", shaderUniforms.DitherSeed);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-342-			Uniform("horizontalResolution", shaderUniforms.FrameWidth);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-343-			Uniform("playerToSealevelOffset", shaderUniforms.PlayerToSealevelOffset);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-344-		}
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-345-		if (includes.Contains("colormap.vsh"))
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-346-		{
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-347-			Uniforms4("colorMapRects", 40, shaderUniforms.ColorMapRects4);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-348-			Uniform("seasonRel", shaderUniforms.SeasonRel);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs:349:			Uniform("seaLevel", shaderUniforms.SeaLevel);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-350-			Uniform("atlasHeight", shaderUniforms.BlockAtlasHeight);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-351-			Uniform("seasonTemperature", shaderUniforms.SeasonTemperature);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-352-		}
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-353-		if (includes.Contains("underwatereffects.fsh"))
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-354-		{
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-355-			FrameBufferRef frameBufferRef3 = ScreenManager.Platform.FrameBuffers[5];
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-356-			BindTexture2D("liquidDepth", frameBufferRef3.DepthTextureId);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-357-			Uniform("cameraUnderwater", shaderUniforms.CameraUnderwater);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-358-			Uniform("waterMurkColor", shaderUniforms.WaterMurkColor);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-359-			FrameBufferRef frameBufferRef4 = ScreenManager.Platform.FrameBuffers[0];
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-360-			Uniform("frameSize", frameBufferRef4.Width, frameBufferRef4.Height);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-361-		}
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-362-		if (this == ShaderPrograms.Gui)
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-363-		{
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-364-			ShaderPrograms.Gui.Uniform("lightPosition", 0.7071068f, -0.7071068f, 0f);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-365-		}
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-366-		foreach (KeyValuePair<string, UBORef> ubo in ubos)
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-367-		{
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-368-			ubo.Value.Bind();
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-369-		}
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-370-	}
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-371-
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-372-	public void Stop()
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-373-	{
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-374-		GL.UseProgram(0);
+--
+Vintagestory.Client.NoObf/ClientMain.cs-601-	IList<Item> IWorldAccessor.Items => Items;
+Vintagestory.Client.NoObf/ClientMain.cs-602-
+Vintagestory.Client.NoObf/ClientMain.cs-603-	List<EntityProperties> IWorldAccessor.EntityTypes => EntityTypes;
+Vintagestory.Client.NoObf/ClientMain.cs-604-
+Vintagestory.Client.NoObf/ClientMain.cs-605-	public IPlayer[] AllOnlinePlayers => PlayersByUid.Values.Select((ClientPlayer player) => player).ToArray();
+Vintagestory.Client.NoObf/ClientMain.cs-606-
+Vintagestory.Client.NoObf/ClientMain.cs-607-	public IPlayer[] AllPlayers => PlayersByUid.Values.Select((ClientPlayer player) => player).ToArray();
+Vintagestory.Client.NoObf/ClientMain.cs-608-
+Vintagestory.Client.NoObf/ClientMain.cs-609-	float[] IWorldAccessor.BlockLightLevels => WorldMap.BlockLightLevels;
+Vintagestory.Client.NoObf/ClientMain.cs-610-
+Vintagestory.Client.NoObf/ClientMain.cs-611-	float[] IWorldAccessor.SunLightLevels => WorldMap.SunLightLevels;
+Vintagestory.Client.NoObf/ClientMain.cs-612-
+Vintagestory.Client.NoObf/ClientMain.cs:613:	public int SeaLevel => ClientWorldMap.seaLevel;
+Vintagestory.Client.NoObf/ClientMain.cs-614-
+Vintagestory.Client.NoObf/ClientMain.cs-615-	public int MapSizeY => WorldMap.MapSizeY;
+Vintagestory.Client.NoObf/ClientMain.cs-616-
+Vintagestory.Client.NoObf/ClientMain.cs-617-	int IWorldAccessor.SunBrightness => WorldMap.SunBrightness;
+Vintagestory.Client.NoObf/ClientMain.cs-618-
+Vintagestory.Client.NoObf/ClientMain.cs-619-	public bool EntityDebugMode { get; set; }
+Vintagestory.Client.NoObf/ClientMain.cs-620-
+Vintagestory.Client.NoObf/ClientMain.cs-621-	bool IClientWorldAccessor.ForceLiquidSelectable
+Vintagestory.Client.NoObf/ClientMain.cs-622-	{
+Vintagestory.Client.NoObf/ClientMain.cs-623-		get
+Vintagestory.Client.NoObf/ClientMain.cs-624-		{
+Vintagestory.Client.NoObf/ClientMain.cs-625-			return forceLiquidSelectable;
+Vintagestory.Client.NoObf/ClientMain.cs-626-		}
+Vintagestory.Client.NoObf/ClientMain.cs-627-		set
+Vintagestory.Client.NoObf/ClientMain.cs-628-		{
+Vintagestory.Client.NoObf/ClientMain.cs-629-			forceLiquidSelectable = value;
+Vintagestory.Client.NoObf/ClientMain.cs-630-		}
+Vintagestory.Client.NoObf/ClientMain.cs-631-	}
+Vintagestory.Client.NoObf/ClientMain.cs-632-
+Vintagestory.Client.NoObf/ClientMain.cs-633-	public CollisionTester CollisionTester => collTester;
+Vintagestory.Client.NoObf/ClientMain.cs-634-
+Vintagestory.Client.NoObf/ClientMain.cs-635-	Dictionary<long, Entity> IClientWorldAccessor.LoadedEntities => LoadedEntities;
+Vintagestory.Client.NoObf/ClientMain.cs-636-
+Vintagestory.Client.NoObf/ClientMain.cs-637-	public Dictionary<int, IMiniDimension> MiniDimensions => ((ClientWorldMap)worldmap).dimensions;
+Vintagestory.Client.NoObf/ClientMain.cs-638-
+--
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-407-	public float SeasonRel
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-408-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-409-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-410-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-411-			Uniform("seasonRel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-412-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-413-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-414-
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-415-	public float SeaLevel
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-416-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-417-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-418-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs:419:			Uniform("seaLevel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-420-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-421-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-422-
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-423-	public float AtlasHeight
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-424-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-425-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-426-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-427-			Uniform("atlasHeight", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-428-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-429-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-430-
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-431-	public float SeasonTemperature
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-432-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-433-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-434-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-435-			Uniform("seasonTemperature", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-436-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-437-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-438-
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-439-	public void PointLightsArray(int count, float[] values)
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-440-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-441-		Uniforms3("pointLights", count, values);
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-442-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-443-
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-444-	public void PointLightColorsArray(int count, float[] values)
+--
+Vintagestory.Client.NoObf/ChunkTesselator.cs-67-	internal MeshData[][][] centerModeldataByRenderPassByLodLevel;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-68-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-69-	internal MeshData[][][] edgeModeldataByRenderPassByLodLevel;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-70-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-71-	private int[][] fastBlockTextureSubidsByBlockAndFace;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-72-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-73-	private TesselatedChunkPart[] ret;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-74-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-75-	private TesselatedChunkPart[] emptyParts = Array.Empty<TesselatedChunkPart>();
+Vintagestory.Client.NoObf/ChunkTesselator.cs-76-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-77-	internal static readonly float[] waterLevels = new float[9] { 0f, 0.125f, 0.25f, 0.375f, 0.5f, 0.625f, 0.75f, 0.875f, 1f };
+Vintagestory.Client.NoObf/ChunkTesselator.cs-78-
+Vintagestory.Client.NoObf/ChunkTesselator.cs:79:	private int seaLevel;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-80-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-81-	internal int regionSize;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-82-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-83-	internal const int extChunkSize = 34;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-84-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-85-	internal const int maxX = 31;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-86-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-87-	internal bool AoAndSmoothShadows;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-88-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-89-	internal Block[] blocksFast;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-90-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-91-	internal readonly TCTCache vars;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-92-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-93-	private ColorUtil.LightUtil lightConverter;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-94-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-95-	private readonly IBlockTesselator[] blockTesselators = new IBlockTesselator[40];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-96-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-97-	public JsonTesselator jsonTesselator;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-98-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-99-	public BleedingJsonTesselator bleedingJsonTesselator;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-100-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-101-	internal bool reloadTesselatorOnTesselationThread = true;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-102-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-103-	internal readonly ClientChunk[] chunksNearby;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-104-
+--
+Vintagestory.Client.NoObf/ChunkTesselator.cs-170-		blockTexturesGo = true;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-171-		Start();
+Vintagestory.Client.NoObf/ChunkTesselator.cs-172-	}
+Vintagestory.Client.NoObf/ChunkTesselator.cs-173-
+Vintagestory.Client.NoObf/ChunkTesselator.cs-174-	public void Start()
+Vintagestory.Client.NoObf/ChunkTesselator.cs-175-	{
+Vintagestory.Client.NoObf/ChunkTesselator.cs-176-		if (!lightsGo || !blockTexturesGo)
+Vintagestory.Client.NoObf/ChunkTesselator.cs-177-		{
+Vintagestory.Client.NoObf/ChunkTesselator.cs-178-			return;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-179-		}
+Vintagestory.Client.NoObf/ChunkTesselator.cs-180-		lightConverter = new ColorUtil.LightUtil(game.WorldMap.BlockLightLevels, game.WorldMap.SunLightLevels, game.WorldMap.hueLevels, game.WorldMap.satLevels);
+Vintagestory.Client.NoObf/ChunkTesselator.cs-181-		regionSize = game.WorldMap.RegionSize;
+Vintagestory.Client.NoObf/ChunkTesselator.cs:182:		seaLevel = ClientWorldMap.seaLevel;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-183-		vars.Start(game);
+Vintagestory.Client.NoObf/ChunkTesselator.cs-184-		blocksFast = (game.Blocks as BlockList).BlocksFast;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-185-		for (int i = 0; i < blocksFast.Length; i++)
+Vintagestory.Client.NoObf/ChunkTesselator.cs-186-		{
+Vintagestory.Client.NoObf/ChunkTesselator.cs-187-			if (blocksFast[i] == null)
+Vintagestory.Client.NoObf/ChunkTesselator.cs-188-			{
+Vintagestory.Client.NoObf/ChunkTesselator.cs-189-				game.Logger.Debug("BlockList null at position " + i);
+Vintagestory.Client.NoObf/ChunkTesselator.cs-190-				blocksFast[i] = blocksFast[0];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-191-			}
+Vintagestory.Client.NoObf/ChunkTesselator.cs-192-		}
+Vintagestory.Client.NoObf/ChunkTesselator.cs-193-		OnReloadShapes();
+Vintagestory.Client.NoObf/ChunkTesselator.cs-194-		TileSideEnum.MoveIndex[0] = -34;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-195-		TileSideEnum.MoveIndex[1] = 1;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-196-		TileSideEnum.MoveIndex[2] = 34;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-197-		TileSideEnum.MoveIndex[3] = -1;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-198-		TileSideEnum.MoveIndex[4] = 1156;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-199-		TileSideEnum.MoveIndex[5] = -1156;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-200-		currentChunkDraw32 = new byte[32768];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-201-		currentChunkDrawFluids = new byte[32768];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-202-		mapsizex = game.WorldMap.MapSizeX;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-203-		mapsizey = game.WorldMap.MapSizeY;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-204-		mapsizez = game.WorldMap.MapSizeZ;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-205-		mapsizeChunksx = mapsizex / 32;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-206-		mapsizeChunksy = mapsizey / 32;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-207-		mapsizeChunksz = mapsizez / 32;
+--
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1030-		}
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1031-		if (block.ShapeUsesColormap || block.LoadColorMapAnyway || block.Frostable)
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1032-		{
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1033-			int num2 = posX + GameMath.MurmurHash3Mod(posX, 0, posZ, 5) - 2;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1034-			int num3 = posZ + GameMath.MurmurHash3Mod(posX, 1, posZ, 5) - 2;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1035-			int num4 = posX / regionSize;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1036-			int num5 = posZ / regionSize;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1037-			int num6 = currentClimateRegionMap[GameMath.Clamp(num3 - num5 * regionSize, 0, regionSize - 1) * regionSize + GameMath.Clamp(num2 - num4 * regionSize, 0, regionSize - 1)];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1038-			TCTCache tCTCache = vars;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1039-			ColorMap seasonColorMapResolved = block.SeasonColorMapResolved;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1040-			int seasonMapIndex = ((seasonColorMapResolved != null) ? (seasonColorMapResolved.RectIndex + 1) : 0);
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1041-			ColorMap climateColorMapResolved = block.ClimateColorMapResolved;
+Vintagestory.Client.NoObf/ChunkTesselator.cs:1042:			tCTCache.ColorMapData = new ColorMapData(seasonMapIndex, (climateColorMapResolved != null) ? (climateColorMapResolved.RectIndex + 1) : 0, Climate.GetAdjustedTemperature((num6 >> 16) & 0xFF, vars.posY - seaLevel), Climate.GetRainFall((num6 >> 8) & 0xFF, vars.posY), block.Frostable);
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1043-		}
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1044-		else
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1045-		{
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1046-			vars.ColorMapData = defaultColorMapData;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1047-		}
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1048-		if (block.DrawType == EnumDrawType.Liquid)
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1049-		{
+Vintagestory.Client.NoObf/ChunkTesselator.cs:1050:			if (vars.posY == seaLevel - 1)
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1051-			{
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1052-				Block block2 = currentChunkFluidBlocksExt[vars.extIndex3d + TileSideEnum.MoveIndex[0]];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1053-				Block block3 = currentChunkFluidBlocksExt[vars.extIndex3d + TileSideEnum.MoveIndex[2]];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1054-				Block block4 = currentChunkFluidBlocksExt[vars.extIndex3d + TileSideEnum.MoveIndex[3]];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1055-				Block block5 = currentChunkFluidBlocksExt[vars.extIndex3d + TileSideEnum.MoveIndex[1]];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1056-				Block block6 = currentChunkFluidBlocksExt[vars.extIndex3d + TileSideEnum.MoveIndex[0] + TileSideEnum.MoveIndex[3]];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1057-				Block block7 = currentChunkFluidBlocksExt[vars.extIndex3d + TileSideEnum.MoveIndex[2] + TileSideEnum.MoveIndex[3]];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1058-				Block block8 = currentChunkFluidBlocksExt[vars.extIndex3d + TileSideEnum.MoveIndex[0] + TileSideEnum.MoveIndex[1]];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1059-				Block block9 = currentChunkFluidBlocksExt[vars.extIndex3d + TileSideEnum.MoveIndex[2] + TileSideEnum.MoveIndex[1]];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1060-				if (block6.Id == 0 && vars.lx == 0 && vars.lz == 0 && currentChunkBlocksExt[vars.extIndex3d + TileSideEnum.MoveIndex[0] + TileSideEnum.MoveIndex[3]].Id == 0)
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1061-				{
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1062-					block6 = block;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1063-				}
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1064-				if (block7.Id == 0 && vars.lx == 0 && vars.lz == 31 && currentChunkBlocksExt[vars.extIndex3d + TileSideEnum.MoveIndex[2] + TileSideEnum.MoveIndex[3]].Id == 0)
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1065-				{
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1066-					block7 = block;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1067-				}
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1068-				if (block8.Id == 0 && vars.lx == 31 && vars.lz == 0 && currentChunkBlocksExt[vars.extIndex3d + TileSideEnum.MoveIndex[0] + TileSideEnum.MoveIndex[1]].Id == 0)
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1069-				{
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1070-					block8 = block;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1071-				}
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1072-				if (block9.Id == 0 && vars.lx == 31 && vars.lz == 31 && currentChunkBlocksExt[vars.extIndex3d + TileSideEnum.MoveIndex[2] + TileSideEnum.MoveIndex[1]].Id == 0)
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1073-				{
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1074-					block9 = block;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-1075-				}
+--
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-495-	public float SeasonRel
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-496-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-497-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-498-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-499-			Uniform("seasonRel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-500-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-501-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-502-
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-503-	public float SeaLevel
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-504-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-505-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-506-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs:507:			Uniform("seaLevel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-508-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-509-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-510-
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-511-	public float AtlasHeight
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-512-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-513-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-514-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-515-			Uniform("atlasHeight", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-516-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-517-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-518-
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-519-	public float SeasonTemperature
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-520-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-521-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-522-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-523-			Uniform("seasonTemperature", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-524-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-525-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-526-
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-527-	public void PointLightsArray(int count, float[] values)
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-528-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-529-		Uniforms3("pointLights", count, values);
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-530-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-531-
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-532-	public void PointLightColorsArray(int count, float[] values)
+--
+Vintagestory.Client.NoObf/ClientWorldMap.cs-77-	private bool lightsGo;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-78-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-79-	private bool blockTexturesGo;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-80-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-81-	private int regionMapSizeX;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-82-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-83-	private int regionMapSizeY;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-84-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-85-	private int regionMapSizeZ;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-86-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-87-	private int[] placeHolderClimateMap;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-88-
+Vintagestory.Client.NoObf/ClientWorldMap.cs:89:	public static int seaLevel = 110;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-90-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-91-	public override Vec3i MapSize => mapsize;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-92-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-93-	ILogger IChunkProvider.Logger => ScreenManager.Platform.Logger;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-94-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-95-	public override ILogger Logger => ScreenManager.Platform.Logger;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-96-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-97-	public override int ChunkSize => ClientChunkSize;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-98-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-99-	public override int ChunkSizeMask => ClientChunkSize - 1;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-100-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-101-	public int MapRegionSizeInChunks => RegionSize / ServerChunkSize;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-102-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-103-	public override int MapSizeX => mapsize.X;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-104-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-105-	public override int MapSizeY => mapsize.Y;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-106-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-107-	public override int MapSizeZ => mapsize.Z;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-108-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-109-	internal int MapChunkMapSizeX => mapsize.X / ServerChunkSize;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-110-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-111-	internal int MapChunkMapSizeY => mapsize.Y / ServerChunkSize;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-112-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-113-	internal int MapChunkMapSizeZ => mapsize.Z / ServerChunkSize;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-114-
+--
+Vintagestory.Client.NoObf/ClientWorldMap.cs-341-				oceanMap.GetIntLerpedCorrectly(num, z),
+Vintagestory.Client.NoObf/ClientWorldMap.cs-342-				oceanMap.GetIntLerpedCorrectly(x, z)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-343-			};
+Vintagestory.Client.NoObf/ClientWorldMap.cs-344-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-345-		return null;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-346-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-347-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-348-	public ColorMapData getColorMapData(Block block, int posX, int posY, int posZ)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-349-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-350-		int num = GameMath.MurmurHash3Mod(posX, 0, posZ, 3);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-351-		int num2 = GameMath.MurmurHash3Mod(posX, 1, posZ, 3);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-352-		int climate = GetClimate(posX + num, posZ + num2);
+Vintagestory.Client.NoObf/ClientWorldMap.cs:353:		int adjustedTemperature = Climate.GetAdjustedTemperature((climate >> 16) & 0xFF, posY - seaLevel);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-354-		int rainFall = Climate.GetRainFall((climate >> 8) & 0xFF, posY);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-355-		int num3 = 0;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-356-		if (block.SeasonColorMap != null && game.ColorMaps.TryGetValue(block.SeasonColorMap, out var value))
+Vintagestory.Client.NoObf/ClientWorldMap.cs-357-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-358-			num3 = value.RectIndex + 1;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-359-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-360-		int num4 = 0;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-361-		if (block.ClimateColorMap != null && game.ColorMaps.TryGetValue(block.ClimateColorMap, out var value2))
+Vintagestory.Client.NoObf/ClientWorldMap.cs-362-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-363-			num4 = value2.RectIndex + 1;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-364-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-365-		return new ColorMapData((byte)num3, (byte)num4, (byte)adjustedTemperature, (byte)rainFall, block.Frostable);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-366-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-367-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-368-	public int ApplyColorMapOnRgba(string climateColorMap, string seasonColorMap, int color, int posX, int posY, int posZ, bool flipRb)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-369-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-370-		ColorMap climateMap = ((climateColorMap == null) ? null : game.ColorMaps[climateColorMap]);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-371-		ColorMap seasonMap = ((seasonColorMap == null) ? null : game.ColorMaps[seasonColorMap]);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-372-		return ApplyColorMapOnRgba(climateMap, seasonMap, color, posX, posY, posZ, flipRb);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-373-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-374-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-375-	public int ApplyColorMapOnRgba(ColorMap climateMap, ColorMap seasonMap, int color, int posX, int posY, int posZ, bool flipRb)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-376-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-377-		int num = GameMath.MurmurHash3Mod(posX, 0, posZ, 3);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-378-		int num2 = GameMath.MurmurHash3Mod(posX, 1, posZ, 3);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-379-		int climate = GetClimate(posX + num, posZ + num2);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-380-		int temp = (climate >> 16) & 0xFF;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-381-		int rainFall = Climate.GetRainFall((climate >> 8) & 0xFF, posY);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-382-		EnumHemisphere hemisphere = game.Calendar.GetHemisphere(new BlockPos(posX, posY, posZ));
+Vintagestory.Client.NoObf/ClientWorldMap.cs:383:		return ApplyColorMapOnRgba(climateMap, seasonMap, color, rainFall, temp, flipRb, (float)GameMath.MurmurHash3Mod(posX, posY, posZ, 100) / 100f, (hemisphere == EnumHemisphere.South) ? 0.5f : 0f, posY - seaLevel);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-384-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-385-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-386-	public int ApplyColorMapOnRgba(string climateColorMap, string seasonColorMap, int color, int rain, int temp, bool flipRb, float seasonYPixelRel = 0f, float seasonXOffset = 0f)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-387-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-388-		ColorMap climateMap = ((climateColorMap == null) ? null : game.ColorMaps[climateColorMap]);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-389-		ColorMap seasonMap = ((seasonColorMap == null) ? null : game.ColorMaps[seasonColorMap]);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-390-		return ApplyColorMapOnRgba(climateMap, seasonMap, color, rain, temp, flipRb, seasonYPixelRel, seasonXOffset, 0);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-391-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-392-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-393-	public int ApplyColorMapOnRgba(ColorMap climateMap, ColorMap seasonMap, int color, int rain, int temp, bool flipRb, float seasonYPixelRel, float seasonXOffset, int heightAboveSealevel)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-394-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-395-		int num = -1;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-396-		if (climateMap != null)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-397-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-398-			float num2 = climateMap.OuterSize.Width - 2 * climateMap.Padding;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-399-			float num3 = climateMap.OuterSize.Height - 2 * climateMap.Padding;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-400-			int num4 = (int)GameMath.Clamp((float)Climate.GetAdjustedTemperature(temp, heightAboveSealevel) / 255f * num2, -climateMap.Padding, climateMap.OuterSize.Width - 1);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-401-			int num5 = (int)GameMath.Clamp((float)rain / 255f * num3, -climateMap.Padding, climateMap.OuterSize.Height - 1);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-402-			num = climateMap.Pixels[(num5 + climateMap.Padding) * climateMap.OuterSize.Width + num4 + climateMap.Padding];
+Vintagestory.Client.NoObf/ClientWorldMap.cs-403-			if (flipRb)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-404-			{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-405-				int num6 = num & 0xFF;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-406-				int num7 = (num >> 8) & 0xFF;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-407-				int num8 = (num >> 16) & 0xFF;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-408-				num = (((num >> 24) & 0xFF) << 24) | (num6 << 16) | (num7 << 8) | num8;
+--
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1137-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1138-		long key = MapRegionIndex2D(regionX, regionZ);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1139-		if (MapRegions.TryGetValue(key, out var value))
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1140-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1141-			game.api.eventapi.TriggerMapregionUnloaded(new Vec2i(regionX, regionZ), value);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1142-			MapRegions.Remove(key);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1143-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1144-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1145-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1146-	public override ClimateCondition GetClimateAt(BlockPos pos, EnumGetClimateMode mode = EnumGetClimateMode.WorldGenValues, double totalDays = 0.0)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1147-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1148-		int climate = GetClimate(pos.X, pos.Z);
+Vintagestory.Client.NoObf/ClientWorldMap.cs:1149:		float posYRel = ((float)pos.Y - (float)seaLevel) / ((float)MapSizeY - (float)seaLevel);
+Vintagestory.Client.NoObf/ClientWorldMap.cs:1150:		float scaledAdjustedTemperatureFloatClient = Climate.GetScaledAdjustedTemperatureFloatClient((climate >> 16) & 0xFF, pos.Y - seaLevel);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1151-		float num = Climate.GetRainFall((climate >> 8) & 0xFF, pos.Y);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1152-		float fertility = (float)Climate.GetFertility((int)num, scaledAdjustedTemperatureFloatClient, posYRel) / 255f;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1153-		num /= 255f;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1154-		ClimateCondition climate2 = new ClimateCondition
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1155-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1156-			Temperature = scaledAdjustedTemperatureFloatClient,
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1157-			Rainfall = num,
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1158-			WorldgenRainfall = num,
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1159-			WorldGenTemperature = scaledAdjustedTemperatureFloatClient,
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1160-			Fertility = fertility,
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1161-			GeologicActivity = (float)(climate & 0xFF) / 255f
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1162-		};
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1163-		if (mode == EnumGetClimateMode.NowValues)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1164-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1165-			totalDays = game.Calendar.TotalDays;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1166-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1167-		game.eventManager?.TriggerOnGetClimate(ref climate2, pos, mode, totalDays);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1168-		return climate2;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1169-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1170-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1171-	public override ClimateCondition GetClimateAt(BlockPos pos, ClimateCondition baseClimate, EnumGetClimateMode mode, double totalDays)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1172-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1173-		baseClimate.Rainfall = baseClimate.WorldgenRainfall;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1174-		baseClimate.Temperature = baseClimate.WorldGenTemperature;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1175-		game.eventManager?.TriggerOnGetClimate(ref baseClimate, pos, mode, totalDays);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1176-		return baseClimate;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1177-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1178-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1179-	public override ClimateCondition GetClimateAt(BlockPos pos, int climate)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1180-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs:1181:		float scaledAdjustedTemperatureFloatClient = Climate.GetScaledAdjustedTemperatureFloatClient((climate >> 16) & 0xFF, pos.Y - seaLevel);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1182-		float num = Climate.GetRainFall((climate >> 8) & 0xFF, pos.Y);
+Vintagestory.Client.NoObf/ClientWorldMap.cs:1183:		float posYRel = ((float)pos.Y - (float)seaLevel) / ((float)MapSizeY - (float)seaLevel);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1184-		ClimateCondition climate2 = new ClimateCondition
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1185-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1186-			Temperature = scaledAdjustedTemperatureFloatClient,
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1187-			Rainfall = num / 255f,
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1188-			Fertility = (float)Climate.GetFertility((int)num, scaledAdjustedTemperatureFloatClient, posYRel) / 255f
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1189-		};
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1190-		game.eventManager?.TriggerOnGetClimate(ref climate2, pos, EnumGetClimateMode.NowValues, game.Calendar.TotalDays);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1191-		return climate2;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1192-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1193-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1194-	public override Vec3d GetWindSpeedAt(BlockPos pos)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1195-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1196-		return GetWindSpeedAt(new Vec3d(pos.X, pos.Y, pos.Z));
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1197-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1198-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1199-	public override Vec3d GetWindSpeedAt(Vec3d pos)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1200-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1201-		Vec3d windSpeed = new Vec3d();
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1202-		game.eventManager?.TriggerOnGetWindSpeed(pos, ref windSpeed);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1203-		return windSpeed;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1204-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1205-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1206-	public override void DamageBlock(BlockPos pos, BlockFacing facing, float damage, IPlayer dualCallByPlayer = null)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1207-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1208-		Block block = RelaxedBlockAccess.GetBlock(pos);
+--
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-217-			game.WorldMap.SunLightLevelsByte[i] = (byte)(255f * game.WorldMap.SunLightLevels[i]);
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-218-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-219-		game.WorldMap.hueLevels = new byte[ColorUtil.HueQuantities];
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-220-		for (int j = 0; j < ColorUtil.HueQuantities; j++)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-221-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-222-			game.WorldMap.hueLevels[j] = (byte)(4 * j);
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-223-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-224-		game.WorldMap.satLevels = new byte[ColorUtil.SatQuantities];
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-225-		for (int k = 0; k < ColorUtil.SatQuantities; k++)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-226-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-227-			game.WorldMap.satLevels[k] = (byte)(32 * k);
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-228-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs:229:		ClientWorldMap.seaLevel = packet.WorldMetaData.SeaLevel;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-230-		ScreenManager.Platform.Logger.VerboseDebug("Received world meta data");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-231-		game.TerrainChunkTesselator.LightlevelsReceived();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-232-		game.WorldMap.OnLightLevelsReceived();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-233-		if (lightLevelsReceived)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-234-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-235-			return;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-236-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-237-		lightLevelsReceived = true;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-238-		if (pkt_srvrassets != null)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-239-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-240-			game.EnqueueGameLaunchTask(() =>
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-241-			{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-242-				HandleServerAssets_Initial();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-243-			}, "lightlevelsreceived");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-244-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-245-	}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-246-
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-247-	private void HandleServerAssets_Initial()
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-248-	{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-249-		logger.Notification("Received server assets");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-250-		logger.VerboseDebug("Received server assets");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-251-		game.AssetsReceived = true;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-252-		if (game.IsSingleplayer)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-253-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-254-			game.modHandler.SinglePlayerStart();
+--
+Vintagestory.Server/ServerSystemEntitySpawner.cs-257-			{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-258-				array[j]?.ReleaseBlockReadLock();
+Vintagestory.Server/ServerSystemEntitySpawner.cs-259-			}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-260-		}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-261-	}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-262-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-263-	private void TrySpawnSomethingAt_offthrad(int baseX, int baseY, int baseZ, Dictionary<AssetLocation, int> spawnCounts, IWorldChunk[] chunkCol, List<SpawnState> spawnStates)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-264-	{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-265-		BlockPos blockPos = spawnPosition;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-266-		int mapSizeY = server.WorldMap.MapSizeY;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-267-		List<SpawnOppurtunity> list = new List<SpawnOppurtunity>();
+Vintagestory.Server/ServerSystemEntitySpawner.cs-268-		int num = surfaceMapTryID++;
+Vintagestory.Server/ServerSystemEntitySpawner.cs:269:		int seaLevel = SeaLevel;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-270-		int skyHeight = SkyHeight;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-271-		ushort[] array = heightMap;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-272-		Random random = rand;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-273-		int[] array2 = shuffledY;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-274-		array2.Shuffle(random);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-275-		for (int i = 0; i < array2.Length; i++)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-276-		{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-277-			int num2 = (baseY + array2[i]) * 32 + random.Next(32);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-278-			if (num2 <= -3 || num2 >= mapSizeY + 3)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-279-			{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-280-				continue;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-281-			}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-282-			int x;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-283-			int x2;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-284-			blockPos.Set(x = baseX * 32 + random.Next(32), num2, x2 = baseZ * 32 + random.Next(32));
+Vintagestory.Server/ServerSystemEntitySpawner.cs-285-			foreach (SpawnState spawnState in spawnStates)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-286-			{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-287-				RuntimeSpawnConditions runtime = spawnState.ForType.Server.SpawnConditions.Runtime;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-288-				if (spawnState.SpawnableAmountGlobal <= 0)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-289-				{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-290-					continue;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-291-				}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-292-				spawnCounts.TryGetValue(spawnState.ForType.Code, out var value);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-293-				if (value > spawnState.SpawnCapScaledPerPlayer)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-294-				{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-295-					continue;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-296-				}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-297-				if (!runtime.TryOnlySurface)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-298-				{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-299-					double num3 = num2 + 3;
+Vintagestory.Server/ServerSystemEntitySpawner.cs:300:					double num4 = ((num3 > (double)seaLevel) ? (1.0 + (num3 - (double)seaLevel) / (double)skyHeight) : (num3 / (double)seaLevel));
+Vintagestory.Server/ServerSystemEntitySpawner.cs-301-					if ((double)runtime.MinY > num4)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-302-					{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-303-						continue;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-304-					}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-305-					num3 -= 6.0;
+Vintagestory.Server/ServerSystemEntitySpawner.cs:306:					num4 = ((num3 > (double)seaLevel) ? (1.0 + (num3 - (double)seaLevel) / (double)skyHeight) : (num3 / (double)seaLevel));
+Vintagestory.Server/ServerSystemEntitySpawner.cs-307-					if ((double)runtime.MaxY < num4)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-308-					{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-309-						continue;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-310-					}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-311-				}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-312-				int num5 = 10;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-313-				while (spawnState.NextGroupSize <= 0 && num5-- > 0)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-314-				{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-315-					float num6 = runtime.HerdSize.nextFloat();
+Vintagestory.Server/ServerSystemEntitySpawner.cs-316-					spawnState.NextGroupSize = (int)num6 + (((double)(num6 - (float)(int)num6) > random.NextDouble()) ? 1 : 0);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-317-				}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-318-				if (spawnState.NextGroupSize <= 0)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-319-				{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-320-					spawnState.NextGroupSize = -1;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-321-					continue;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-322-				}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-323-				list.Clear();
+Vintagestory.Server/ServerSystemEntitySpawner.cs-324-				int num7 = spawnState.SelfAndCompanionProps.Length;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-325-				EntityProperties entityProperties = spawnState.SelfAndCompanionProps[0];
+Vintagestory.Server/ServerSystemEntitySpawner.cs-326-				if (!server.EventManager.TriggerTrySpawnGroupNearOffthread(server.blockAccessor, entityProperties, blockPos))
+Vintagestory.Server/ServerSystemEntitySpawner.cs-327-				{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-328-					continue;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-329-				}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-330-				num5 = spawnState.NextGroupSize * 4 + 5;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-331-				for (int j = 0; j < num5 && list.Count < spawnState.NextGroupSize; j++)
+--
+Vintagestory.Server/ServerSystemEntitySpawner.cs-346-						spawnState.surfaceMap[num8] = num;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-347-						blockPos.Y = array[num8] + 1;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-348-					}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-349-					else
+Vintagestory.Server/ServerSystemEntitySpawner.cs-350-					{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-351-						blockPos.Y = Math.Max(1, num2 + random.Next(7) - 3);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-352-					}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-353-					if (blockPos.Y < 1 || blockPos.Y >= mapSizeY)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-354-					{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-355-						j++;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-356-						continue;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-357-					}
+Vintagestory.Server/ServerSystemEntitySpawner.cs:358:					double num9 = ((blockPos.Y > seaLevel) ? (1.0 + (double)(blockPos.Y - seaLevel) / (double)skyHeight) : ((double)blockPos.Y / (double)seaLevel));
+Vintagestory.Server/ServerSystemEntitySpawner.cs-359-					if ((double)runtime.MinY > num9 || (double)runtime.MaxY < num9)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-360-					{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-361-						j++;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-362-						continue;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-363-					}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-364-					if (list.Count > 0 && num7 > 1)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-365-					{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-366-						int num10 = 1 + random.Next(num7 - 1);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-367-						entityProperties = spawnState.SelfAndCompanionProps[num10];
+Vintagestory.Server/ServerSystemEntitySpawner.cs-368-					}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-369-					Vec3d vec3d = CanSpawnAt_offthread(entityProperties, blockPos, runtime, chunkCol);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-370-					if (vec3d != null)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-371-					{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-372-						list.Add(new SpawnOppurtunity
+Vintagestory.Server/ServerSystemEntitySpawner.cs-373-						{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-374-							ForType = entityProperties,
+Vintagestory.Server/ServerSystemEntitySpawner.cs-375-							Pos = vec3d
+Vintagestory.Server/ServerSystemEntitySpawner.cs-376-						});
+Vintagestory.Server/ServerSystemEntitySpawner.cs-377-					}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-378-					if (list.Count == 0)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-379-					{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-380-						j++;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-381-					}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-382-				}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-383-				if (list.Count >= spawnState.NextGroupSize)
+--
+Vintagestory.Server/ServerSystemEntitySpawner.cs-539-		}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-540-		catch (Exception e)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-541-		{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-542-			server.World.Logger.Warning("Error when re-testing to spawn entity {0} at position {1}, can report to dev team but otherwise should do no harm.", type.Code.ToShortString(), spawnPosition);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-543-			server.World.Logger.Error(e);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-544-			return false;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-545-		}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-546-	}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-547-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-548-	private ClimateCondition GetSuitableClimateTemperatureRainfall(ServerWorldMap worldMap, RuntimeSpawnConditions sc)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-549-	{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-550-		int y = tmpPos.Y;
+Vintagestory.Server/ServerSystemEntitySpawner.cs:551:		tmpPos.Y = (int)((double)server.seaLevel * 1.09);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-552-		ClimateCondition worldGenClimateAt = worldMap.getWorldGenClimateAt(tmpPos, temperatureRainfallOnly: true);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-553-		if (worldGenClimateAt == null)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-554-		{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-555-			tmpPos.Y = y;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-556-			return null;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-557-		}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-558-		if (sc.ClimateValueMode != EnumGetClimateMode.WorldGenValues)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-559-		{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-560-			worldMap.GetClimateAt(tmpPos, worldGenClimateAt, sc.ClimateValueMode, server.Calendar.TotalDays);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-561-		}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-562-		tmpPos.Y = y;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-563-		if (!sc.MatchesClimate(worldGenClimateAt))
+Vintagestory.Server/ServerSystemEntitySpawner.cs-564-		{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-565-			return null;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-566-		}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-567-		return worldGenClimateAt;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-568-	}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-569-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-570-	private void LoadViableSpawnAreas()
+Vintagestory.Server/ServerSystemEntitySpawner.cs-571-	{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-572-		List<SpawnArea> list = new List<SpawnArea>();
+Vintagestory.Server/ServerSystemEntitySpawner.cs-573-		HashSet<long> hashSet = chunkColumnCoordsTmp;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-574-		ServerWorldMap worldMap = server.WorldMap;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-575-		foreach (ConnectedClient value2 in server.Clients.Values)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-576-		{
+--
+Vintagestory.Server/ServerWorldMap.cs-573-	}
+Vintagestory.Server/ServerWorldMap.cs-574-
+Vintagestory.Server/ServerWorldMap.cs-575-	public override ClimateCondition GetClimateAt(BlockPos pos, ClimateCondition baseClimate, EnumGetClimateMode mode, double totalDays)
+Vintagestory.Server/ServerWorldMap.cs-576-	{
+Vintagestory.Server/ServerWorldMap.cs-577-		baseClimate.Temperature = baseClimate.WorldGenTemperature;
+Vintagestory.Server/ServerWorldMap.cs-578-		baseClimate.Rainfall = baseClimate.WorldgenRainfall;
+Vintagestory.Server/ServerWorldMap.cs-579-		server.EventManager.TriggerOnGetClimate(ref baseClimate, pos, mode, totalDays);
+Vintagestory.Server/ServerWorldMap.cs-580-		return baseClimate;
+Vintagestory.Server/ServerWorldMap.cs-581-	}
+Vintagestory.Server/ServerWorldMap.cs-582-
+Vintagestory.Server/ServerWorldMap.cs-583-	public override ClimateCondition GetClimateAt(BlockPos pos, int climate)
+Vintagestory.Server/ServerWorldMap.cs-584-	{
+Vintagestory.Server/ServerWorldMap.cs:585:		float scaledAdjustedTemperatureFloat = Climate.GetScaledAdjustedTemperatureFloat((climate >> 16) & 0xFF, pos.Y - server.seaLevel);
+Vintagestory.Server/ServerWorldMap.cs-586-		float num = (float)Climate.GetRainFall((climate >> 8) & 0xFF, pos.Y) / 255f;
+Vintagestory.Server/ServerWorldMap.cs:587:		float posYRel = ((float)pos.Y - (float)server.seaLevel) / ((float)MapSizeY - (float)server.seaLevel);
+Vintagestory.Server/ServerWorldMap.cs-588-		ClimateCondition climate2 = new ClimateCondition
+Vintagestory.Server/ServerWorldMap.cs-589-		{
+Vintagestory.Server/ServerWorldMap.cs-590-			Temperature = scaledAdjustedTemperatureFloat,
+Vintagestory.Server/ServerWorldMap.cs-591-			Rainfall = num,
+Vintagestory.Server/ServerWorldMap.cs-592-			Fertility = (float)Climate.GetFertility((int)num, scaledAdjustedTemperatureFloat, posYRel) / 255f
+Vintagestory.Server/ServerWorldMap.cs-593-		};
+Vintagestory.Server/ServerWorldMap.cs-594-		server.EventManager.TriggerOnGetClimate(ref climate2, pos, EnumGetClimateMode.NowValues, server.Calendar.TotalDays);
+Vintagestory.Server/ServerWorldMap.cs-595-		return climate2;
+Vintagestory.Server/ServerWorldMap.cs-596-	}
+Vintagestory.Server/ServerWorldMap.cs-597-
+Vintagestory.Server/ServerWorldMap.cs-598-	public override Vec3d GetWindSpeedAt(BlockPos pos)
+Vintagestory.Server/ServerWorldMap.cs-599-	{
+Vintagestory.Server/ServerWorldMap.cs-600-		return GetWindSpeedAt(new Vec3d(pos.X, pos.Y, pos.Z));
+Vintagestory.Server/ServerWorldMap.cs-601-	}
+Vintagestory.Server/ServerWorldMap.cs-602-
+Vintagestory.Server/ServerWorldMap.cs-603-	public override Vec3d GetWindSpeedAt(Vec3d pos)
+Vintagestory.Server/ServerWorldMap.cs-604-	{
+Vintagestory.Server/ServerWorldMap.cs-605-		Vec3d windSpeed = new Vec3d();
+Vintagestory.Server/ServerWorldMap.cs-606-		server.EventManager.TriggerOnGetWindSpeed(pos, ref windSpeed);
+Vintagestory.Server/ServerWorldMap.cs-607-		return windSpeed;
+Vintagestory.Server/ServerWorldMap.cs-608-	}
+Vintagestory.Server/ServerWorldMap.cs-609-
+Vintagestory.Server/ServerWorldMap.cs-610-	public ClimateCondition getWorldGenClimateAt(BlockPos pos, bool temperatureRainfallOnly)
+Vintagestory.Server/ServerWorldMap.cs-611-	{
+Vintagestory.Server/ServerWorldMap.cs-612-		if (!IsValidPos(pos))
+Vintagestory.Server/ServerWorldMap.cs-613-		{
+Vintagestory.Server/ServerWorldMap.cs-614-			return null;
+Vintagestory.Server/ServerWorldMap.cs-615-		}
+Vintagestory.Server/ServerWorldMap.cs-616-		IMapRegion mapRegion = GetMapRegion(pos);
+Vintagestory.Server/ServerWorldMap.cs-617-		if (mapRegion?.ClimateMap?.Data == null || mapRegion.ClimateMap.Size == 0)
+Vintagestory.Server/ServerWorldMap.cs-618-		{
+Vintagestory.Server/ServerWorldMap.cs-619-			return null;
+Vintagestory.Server/ServerWorldMap.cs-620-		}
+Vintagestory.Server/ServerWorldMap.cs-621-		float x = (float)((double)pos.X / (double)RegionSize % 1.0);
+Vintagestory.Server/ServerWorldMap.cs-622-		float z = (float)((double)pos.Z / (double)RegionSize % 1.0);
+Vintagestory.Server/ServerWorldMap.cs-623-		int unpaddedColorLerpedForNormalizedPos = mapRegion.ClimateMap.GetUnpaddedColorLerpedForNormalizedPos(x, z);
+Vintagestory.Server/ServerWorldMap.cs:624:		float scaledAdjustedTemperatureFloat = Climate.GetScaledAdjustedTemperatureFloat((unpaddedColorLerpedForNormalizedPos >> 16) & 0xFF, pos.Y - server.seaLevel);
+Vintagestory.Server/ServerWorldMap.cs-625-		float num = Climate.GetRainFall((unpaddedColorLerpedForNormalizedPos >> 8) & 0xFF, pos.Y);
+Vintagestory.Server/ServerWorldMap.cs-626-		int rain = (int)num;
+Vintagestory.Server/ServerWorldMap.cs-627-		num /= 255f;
+Vintagestory.Server/ServerWorldMap.cs-628-		ClimateCondition climateCondition = new ClimateCondition
+Vintagestory.Server/ServerWorldMap.cs-629-		{
+Vintagestory.Server/ServerWorldMap.cs-630-			Temperature = scaledAdjustedTemperatureFloat,
+Vintagestory.Server/ServerWorldMap.cs-631-			Rainfall = num,
+Vintagestory.Server/ServerWorldMap.cs-632-			WorldgenRainfall = num,
+Vintagestory.Server/ServerWorldMap.cs-633-			WorldGenTemperature = scaledAdjustedTemperatureFloat
+Vintagestory.Server/ServerWorldMap.cs-634-		};
+Vintagestory.Server/ServerWorldMap.cs-635-		if (!temperatureRainfallOnly)
+Vintagestory.Server/ServerWorldMap.cs-636-		{
+Vintagestory.Server/ServerWorldMap.cs:637:			float posYRel = ((float)pos.Y - (float)server.seaLevel) / ((float)MapSizeY - (float)server.seaLevel);
+Vintagestory.Server/ServerWorldMap.cs-638-			climateCondition.Fertility = (float)Climate.GetFertilityFromUnscaledTemp(rain, (unpaddedColorLerpedForNormalizedPos >> 16) & 0xFF, posYRel) / 255f;
+Vintagestory.Server/ServerWorldMap.cs-639-			climateCondition.GeologicActivity = (float)(unpaddedColorLerpedForNormalizedPos & 0xFF) / 255f;
+Vintagestory.Server/ServerWorldMap.cs-640-			AddWorldGenForestShrub(climateCondition, mapRegion, pos);
+Vintagestory.Server/ServerWorldMap.cs-641-		}
+Vintagestory.Server/ServerWorldMap.cs-642-		return climateCondition;
+Vintagestory.Server/ServerWorldMap.cs-643-	}
+Vintagestory.Server/ServerWorldMap.cs-644-
+Vintagestory.Server/ServerWorldMap.cs-645-	public void AddWorldGenForestShrub(ClimateCondition conds, IMapRegion mapregion, BlockPos pos)
+Vintagestory.Server/ServerWorldMap.cs-646-	{
+Vintagestory.Server/ServerWorldMap.cs-647-		float x = (float)((double)pos.X / (double)RegionSize % 1.0);
+Vintagestory.Server/ServerWorldMap.cs-648-		float z = (float)((double)pos.Z / (double)RegionSize % 1.0);
+Vintagestory.Server/ServerWorldMap.cs-649-		int unpaddedColorLerpedForNormalizedPos = mapregion.ForestMap.GetUnpaddedColorLerpedForNormalizedPos(x, z);
+Vintagestory.Server/ServerWorldMap.cs-650-		conds.ForestDensity = (float)unpaddedColorLerpedForNormalizedPos / 255f;
+Vintagestory.Server/ServerWorldMap.cs-651-		int num = mapregion.ShrubMap.GetUnpaddedColorLerpedForNormalizedPos(x, z) & 0xFF;
+Vintagestory.Server/ServerWorldMap.cs-652-		conds.ShrubDensity = (float)num / 255f;
+Vintagestory.Server/ServerWorldMap.cs-653-	}
+Vintagestory.Server/ServerWorldMap.cs-654-
+Vintagestory.Server/ServerWorldMap.cs-655-	public long ChunkIndex3dToIndex2d(long index3d)
+Vintagestory.Server/ServerWorldMap.cs-656-	{
+Vintagestory.Server/ServerWorldMap.cs-657-		long num = index3d % index3dMulX;
+Vintagestory.Server/ServerWorldMap.cs-658-		return index3d / index3dMulX % index3dMulZ * ChunkMapSizeX + num;
+Vintagestory.Server/ServerWorldMap.cs-659-	}
+Vintagestory.Server/ServerWorldMap.cs-660-
+Vintagestory.Server/ServerWorldMap.cs-661-	public override void DamageBlock(BlockPos pos, BlockFacing facing, float damage, IPlayer dualCallByPlayer = null)
+Vintagestory.Server/ServerWorldMap.cs-662-	{
+--
+Vintagestory.Server/ServerMain.cs-212-	};
+Vintagestory.Server/ServerMain.cs-213-
+Vintagestory.Server/ServerMain.cs-214-	internal float[] sunLightLevels = new float[32]
+Vintagestory.Server/ServerMain.cs-215-	{
+Vintagestory.Server/ServerMain.cs-216-		0.062f, 0.102f, 0.142f, 0.182f, 0.222f, 0.262f, 0.302f, 0.342f, 0.382f, 0.422f,
+Vintagestory.Server/ServerMain.cs-217-		0.462f, 0.502f, 0.542f, 0.582f, 0.622f, 0.662f, 0.702f, 0.742f, 0.782f, 0.822f,
+Vintagestory.Server/ServerMain.cs-218-		0.862f, 0.902f, 0.943f, 0.985f, 1f, 1f, 1f, 1f, 1f, 1f,
+Vintagestory.Server/ServerMain.cs-219-		1f, 1f
+Vintagestory.Server/ServerMain.cs-220-	};
+Vintagestory.Server/ServerMain.cs-221-
+Vintagestory.Server/ServerMain.cs-222-	internal int sunBrightness = 24;
+Vintagestory.Server/ServerMain.cs-223-
+Vintagestory.Server/ServerMain.cs:224:	internal int seaLevel = 110;
+Vintagestory.Server/ServerMain.cs-225-
+Vintagestory.Server/ServerMain.cs-226-	private CollisionTester collTester = new CollisionTester();
+Vintagestory.Server/ServerMain.cs-227-
+Vintagestory.Server/ServerMain.cs-228-	internal ClientPacketHandler<Packet_Client, ConnectedClient>[] PacketHandlers = new ClientPacketHandler<Packet_Client, ConnectedClient>[255];
+Vintagestory.Server/ServerMain.cs-229-
+Vintagestory.Server/ServerMain.cs-230-	public HandleClientCustomUdpPacket HandleCustomUdpPackets;
+Vintagestory.Server/ServerMain.cs-231-
+Vintagestory.Server/ServerMain.cs-232-	internal bool[] PacketHandlingOnConnectingAllowed = new bool[255];
+Vintagestory.Server/ServerMain.cs-233-
+Vintagestory.Server/ServerMain.cs-234-	public List<QueuedClient> ConnectionQueue = new List<QueuedClient>();
+Vintagestory.Server/ServerMain.cs-235-
+Vintagestory.Server/ServerMain.cs-236-	internal ConcurrentQueue<ReceivedClientPacket> ClientPackets = new ConcurrentQueue<ReceivedClientPacket>();
+Vintagestory.Server/ServerMain.cs-237-
+Vintagestory.Server/ServerMain.cs-238-	internal List<int> DisconnectedClientsThisTick = new List<int>();
+Vintagestory.Server/ServerMain.cs-239-
+Vintagestory.Server/ServerMain.cs-240-	[ThreadStatic]
+Vintagestory.Server/ServerMain.cs-241-	private static BoxedPacket reusableBuffer;
+Vintagestory.Server/ServerMain.cs-242-
+Vintagestory.Server/ServerMain.cs-243-	private readonly List<BoxedArray> reusableBuffersDisposalList = new List<BoxedArray>();
+Vintagestory.Server/ServerMain.cs-244-
+Vintagestory.Server/ServerMain.cs-245-	internal bool doNetBenchmark;
+Vintagestory.Server/ServerMain.cs-246-
+Vintagestory.Server/ServerMain.cs-247-	internal SortedDictionary<int, int> packetBenchmark = new SortedDictionary<int, int>();
+Vintagestory.Server/ServerMain.cs-248-
+Vintagestory.Server/ServerMain.cs-249-	internal SortedDictionary<string, int> packetBenchmarkBlockEntitiesBytes = new SortedDictionary<string, int>();
+--
+Vintagestory.Server/ServerMain.cs-367-	public ICoreAPI Api => api;
+Vintagestory.Server/ServerMain.cs-368-
+Vintagestory.Server/ServerMain.cs-369-	public IChunkProvider ChunkProvider => WorldMap;
+Vintagestory.Server/ServerMain.cs-370-
+Vintagestory.Server/ServerMain.cs-371-	public ILandClaimAPI Claims => WorldMap;
+Vintagestory.Server/ServerMain.cs-372-
+Vintagestory.Server/ServerMain.cs-373-	public EntityPos DefaultSpawnPosition => EntityPosFromSpawnPos(SaveGameData.DefaultSpawn ?? mapMiddleSpawnPos);
+Vintagestory.Server/ServerMain.cs-374-
+Vintagestory.Server/ServerMain.cs-375-	public float[] BlockLightLevels => blockLightLevels;
+Vintagestory.Server/ServerMain.cs-376-
+Vintagestory.Server/ServerMain.cs-377-	public float[] SunLightLevels => sunLightLevels;
+Vintagestory.Server/ServerMain.cs-378-
+Vintagestory.Server/ServerMain.cs:379:	public int SeaLevel => seaLevel;
+Vintagestory.Server/ServerMain.cs-380-
+Vintagestory.Server/ServerMain.cs-381-	public int SunBrightness => sunBrightness;
+Vintagestory.Server/ServerMain.cs-382-
+Vintagestory.Server/ServerMain.cs-383-	public bool IsDedicatedServer { get; }
+Vintagestory.Server/ServerMain.cs-384-
+Vintagestory.Server/ServerMain.cs-385-	public IBlockAccessor BlockAccessor => WorldMap.RelaxedBlockAccess;
+Vintagestory.Server/ServerMain.cs-386-
+Vintagestory.Server/ServerMain.cs-387-	public IBulkBlockAccessor BulkBlockAccessor => WorldMap.BulkBlockAccess;
+Vintagestory.Server/ServerMain.cs-388-
+Vintagestory.Server/ServerMain.cs-389-	Random IWorldAccessor.Rand => rand.Value;
+Vintagestory.Server/ServerMain.cs-390-
+Vintagestory.Server/ServerMain.cs-391-	public long ElapsedMilliseconds => totalUnpausedTime.ElapsedMilliseconds;
+Vintagestory.Server/ServerMain.cs-392-
+Vintagestory.Server/ServerMain.cs-393-	public List<EntityProperties> EntityTypes => entityTypesCached ?? (entityTypesCached = EntityTypesByCode.Values.ToList());
+Vintagestory.Server/ServerMain.cs-394-
+Vintagestory.Server/ServerMain.cs-395-	public List<string> EntityTypeCodes => entityCodesCached ?? (entityCodesCached = makeEntityCodesCache());
+Vintagestory.Server/ServerMain.cs-396-
+Vintagestory.Server/ServerMain.cs-397-	public int DefaultEntityTrackingRange => MagicNum.DefaultEntityTrackingRange;
+Vintagestory.Server/ServerMain.cs-398-
+Vintagestory.Server/ServerMain.cs-399-	List<GridRecipe> IWorldAccessor.GridRecipes => GridRecipes;
+Vintagestory.Server/ServerMain.cs-400-
+Vintagestory.Server/ServerMain.cs-401-	List<CollectibleObject> IWorldAccessor.Collectibles => Collectibles;
+Vintagestory.Server/ServerMain.cs-402-
+Vintagestory.Server/ServerMain.cs-403-	IList<Block> IWorldAccessor.Blocks => Blocks;
+Vintagestory.Server/ServerMain.cs-404-
+--
+Vintagestory.Server/ServerMain.cs-2519-
+Vintagestory.Server/ServerMain.cs-2520-	public Block GetBlock(int blockId)
+Vintagestory.Server/ServerMain.cs-2521-	{
+Vintagestory.Server/ServerMain.cs-2522-		return Blocks[blockId];
+Vintagestory.Server/ServerMain.cs-2523-	}
+Vintagestory.Server/ServerMain.cs-2524-
+Vintagestory.Server/ServerMain.cs-2525-	public EntityProperties GetEntityType(AssetLocation entityCode)
+Vintagestory.Server/ServerMain.cs-2526-	{
+Vintagestory.Server/ServerMain.cs-2527-		EntityTypesByCode.TryGetValue(entityCode, out var value);
+Vintagestory.Server/ServerMain.cs-2528-		return value;
+Vintagestory.Server/ServerMain.cs-2529-	}
+Vintagestory.Server/ServerMain.cs-2530-
+Vintagestory.Server/ServerMain.cs:2531:	public void SetSeaLevel(int seaLevel)
+Vintagestory.Server/ServerMain.cs-2532-	{
+Vintagestory.Server/ServerMain.cs:2533:		this.seaLevel = seaLevel;
+Vintagestory.Server/ServerMain.cs-2534-	}
+Vintagestory.Server/ServerMain.cs-2535-
+Vintagestory.Server/ServerMain.cs-2536-	public void SetBlockLightLevels(float[] lightLevels)
+Vintagestory.Server/ServerMain.cs-2537-	{
+Vintagestory.Server/ServerMain.cs-2538-		blockLightLevels = lightLevels;
+Vintagestory.Server/ServerMain.cs-2539-	}
+Vintagestory.Server/ServerMain.cs-2540-
+Vintagestory.Server/ServerMain.cs-2541-	public void SetSunLightLevels(float[] lightLevels)
+Vintagestory.Server/ServerMain.cs-2542-	{
+Vintagestory.Server/ServerMain.cs-2543-		sunLightLevels = lightLevels;
+Vintagestory.Server/ServerMain.cs-2544-	}
+Vintagestory.Server/ServerMain.cs-2545-
+Vintagestory.Server/ServerMain.cs-2546-	internal void SetSunBrightness(int lightlevel)
+Vintagestory.Server/ServerMain.cs-2547-	{
+Vintagestory.Server/ServerMain.cs-2548-		sunBrightness = lightlevel;
+Vintagestory.Server/ServerMain.cs-2549-	}
+Vintagestory.Server/ServerMain.cs-2550-
+Vintagestory.Server/ServerMain.cs-2551-	private List<string> makeEntityCodesCache()
+Vintagestory.Server/ServerMain.cs-2552-	{
+Vintagestory.Server/ServerMain.cs-2553-		ICollection<AssetLocation> keys = EntityTypesByCode.Keys;
+Vintagestory.Server/ServerMain.cs-2554-		List<string> list = new List<string>(keys.Count);
+Vintagestory.Server/ServerMain.cs-2555-		foreach (AssetLocation item in keys)
+Vintagestory.Server/ServerMain.cs-2556-		{
+Vintagestory.Server/ServerMain.cs-2557-			list.Add(item.ToShortString());
+Vintagestory.Server/ServerMain.cs-2558-		}
+--
+Vintagestory.Server/ServerMain.cs-4712-		Packet_WorldMetaData packet_WorldMetaData = new Packet_WorldMetaData();
+Vintagestory.Server/ServerMain.cs-4713-		int[] array2 = new int[array.Length];
+Vintagestory.Server/ServerMain.cs-4714-		int[] array3 = new int[sunLightLevels.Length];
+Vintagestory.Server/ServerMain.cs-4715-		for (int i = 0; i < array.Length; i++)
+Vintagestory.Server/ServerMain.cs-4716-		{
+Vintagestory.Server/ServerMain.cs-4717-			array2[i] = CollectibleNet.SerializeFloat(array[i]);
+Vintagestory.Server/ServerMain.cs-4718-			array3[i] = CollectibleNet.SerializeFloat(sunLightLevels[i]);
+Vintagestory.Server/ServerMain.cs-4719-		}
+Vintagestory.Server/ServerMain.cs-4720-		packet_WorldMetaData.SetBlockLightlevels(array2);
+Vintagestory.Server/ServerMain.cs-4721-		packet_WorldMetaData.SetSunLightlevels(array3);
+Vintagestory.Server/ServerMain.cs-4722-		packet_WorldMetaData.SunBrightness = sunBrightness;
+Vintagestory.Server/ServerMain.cs-4723-		packet_WorldMetaData.SetWorldConfiguration((SaveGameData.WorldConfiguration as TreeAttribute).ToBytes());
+Vintagestory.Server/ServerMain.cs:4724:		packet_WorldMetaData.SeaLevel = seaLevel;
+Vintagestory.Server/ServerMain.cs-4725-		return new Packet_Server
+Vintagestory.Server/ServerMain.cs-4726-		{
+Vintagestory.Server/ServerMain.cs-4727-			Id = 21,
+Vintagestory.Server/ServerMain.cs-4728-			WorldMetaData = packet_WorldMetaData
+Vintagestory.Server/ServerMain.cs-4729-		};
+Vintagestory.Server/ServerMain.cs-4730-	}
+Vintagestory.Server/ServerMain.cs-4731-
+Vintagestory.Server/ServerMain.cs-4732-	private void SendLevelProgress(IServerPlayer player, int percentcomplete, string status)
+Vintagestory.Server/ServerMain.cs-4733-	{
+Vintagestory.Server/ServerMain.cs-4734-		Packet_ServerLevelProgress levelDataChunk = new Packet_ServerLevelProgress
+Vintagestory.Server/ServerMain.cs-4735-		{
+Vintagestory.Server/ServerMain.cs-4736-			PercentComplete = percentcomplete,
+Vintagestory.Server/ServerMain.cs-4737-			Status = status
+Vintagestory.Server/ServerMain.cs-4738-		};
+Vintagestory.Server/ServerMain.cs-4739-		Packet_Server packet = new Packet_Server
+Vintagestory.Server/ServerMain.cs-4740-		{
+Vintagestory.Server/ServerMain.cs-4741-			Id = 5,
+Vintagestory.Server/ServerMain.cs-4742-			LevelDataChunk = levelDataChunk
+Vintagestory.Server/ServerMain.cs-4743-		};
+Vintagestory.Server/ServerMain.cs-4744-		SendPacket(player, packet);
+Vintagestory.Server/ServerMain.cs-4745-	}
+Vintagestory.Server/ServerMain.cs-4746-
+Vintagestory.Server/ServerMain.cs-4747-	private void SendServerReady(IServerPlayer player)
+Vintagestory.Server/ServerMain.cs-4748-	{
+Vintagestory.Server/ServerMain.cs-4749-		Logger.Audit("{0} joined.", player.PlayerName);

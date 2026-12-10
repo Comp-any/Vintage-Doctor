@@ -1,0 +1,38 @@
+Vintagestory.API.Server/IWorldManagerAPI.cs-31-	int CurrentGeneratingChunkCount { get; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-32-
+Vintagestory.API.Server/IWorldManagerAPI.cs-33-	int ChunkDeletionsInQueue { get; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-34-
+Vintagestory.API.Server/IWorldManagerAPI.cs-35-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-36-	/// The worlds savegame object. If you change these values they will be permanently stored
+Vintagestory.API.Server/IWorldManagerAPI.cs-37-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-38-	ISaveGame SaveGame { get; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-39-
+Vintagestory.API.Server/IWorldManagerAPI.cs-40-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-41-	/// The currently selected playstyle
+Vintagestory.API.Server/IWorldManagerAPI.cs-42-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs:43:	PlayStyle CurrentPlayStyle { get; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-44-
+Vintagestory.API.Server/IWorldManagerAPI.cs-45-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-46-	/// All landclaims
+Vintagestory.API.Server/IWorldManagerAPI.cs-47-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-48-	List<LandClaim> LandClaims { get; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-49-
+Vintagestory.API.Server/IWorldManagerAPI.cs-50-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-51-	/// Completely disables automatic generation of chunks that normally builds up a radius of chunks around the player.
+Vintagestory.API.Server/IWorldManagerAPI.cs-52-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-53-	bool AutoGenerateChunks { get; set; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-54-
+Vintagestory.API.Server/IWorldManagerAPI.cs-55-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-56-	/// Disables sending of normal chunks to all players except for force loaded ones using ForceLoadChunkColumn
+Vintagestory.API.Server/IWorldManagerAPI.cs-57-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-58-	bool SendChunks { get; set; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-59-
+Vintagestory.API.Server/IWorldManagerAPI.cs-60-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-61-	/// Width of the current world
+Vintagestory.API.Server/IWorldManagerAPI.cs-62-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-63-	/// <value></value>
+Vintagestory.API.Server/IWorldManagerAPI.cs-64-	int MapSizeX { get; }
+Vintagestory.API.Server/IWorldManagerAPI.cs-65-
+Vintagestory.API.Server/IWorldManagerAPI.cs-66-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-67-	/// Height of the current world
+Vintagestory.API.Server/IWorldManagerAPI.cs-68-	/// </summary>

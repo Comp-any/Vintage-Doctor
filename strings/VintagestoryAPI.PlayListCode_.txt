@@ -1,0 +1,83 @@
+Vintagestory.API.Common.Entities/TrackedPlayerProperties.cs-30-	public float posY;
+Vintagestory.API.Common.Entities/TrackedPlayerProperties.cs-31-
+Vintagestory.API.Common.Entities/TrackedPlayerProperties.cs-32-	/// <summary>
+Vintagestory.API.Common.Entities/TrackedPlayerProperties.cs-33-	/// 0...32
+Vintagestory.API.Common.Entities/TrackedPlayerProperties.cs-34-	/// </summary>
+Vintagestory.API.Common.Entities/TrackedPlayerProperties.cs-35-	public float sunSlight = 21f;
+Vintagestory.API.Common.Entities/TrackedPlayerProperties.cs-36-
+Vintagestory.API.Common.Entities/TrackedPlayerProperties.cs-37-	/// <summary>
+Vintagestory.API.Common.Entities/TrackedPlayerProperties.cs-38-	/// The servers playstyle
+Vintagestory.API.Common.Entities/TrackedPlayerProperties.cs-39-	/// </summary>
+Vintagestory.API.Common.Entities/TrackedPlayerProperties.cs-40-	public string Playstyle;
+Vintagestory.API.Common.Entities/TrackedPlayerProperties.cs-41-
+Vintagestory.API.Common.Entities/TrackedPlayerProperties.cs:42:	public string PlayListCode;
+Vintagestory.API.Common.Entities/TrackedPlayerProperties.cs-43-}
+--
+Vintagestory.API.Client/SurfaceMusicTrack.cs-263-	}
+Vintagestory.API.Client/SurfaceMusicTrack.cs-264-
+Vintagestory.API.Client/SurfaceMusicTrack.cs-265-	public string GetPlayTestCode(TrackedPlayerProperties props, ClimateCondition conds, BlockPos pos)
+Vintagestory.API.Client/SurfaceMusicTrack.cs-266-	{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-267-		if (IsActive || !ShouldPlayMusic)
+Vintagestory.API.Client/SurfaceMusicTrack.cs-268-		{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-269-			return "notactive";
+Vintagestory.API.Client/SurfaceMusicTrack.cs-270-		}
+Vintagestory.API.Client/SurfaceMusicTrack.cs-271-		if (capi.World.ElapsedMilliseconds < globalCooldownUntilMs)
+Vintagestory.API.Client/SurfaceMusicTrack.cs-272-		{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-273-			return "onglobalcooldown";
+Vintagestory.API.Client/SurfaceMusicTrack.cs-274-		}
+Vintagestory.API.Client/SurfaceMusicTrack.cs:275:		if (OnPlayList != "*" && !OnPlayLists.Contains(props.PlayListCode))
+Vintagestory.API.Client/SurfaceMusicTrack.cs-276-		{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-277-			return "notonplaylist";
+Vintagestory.API.Client/SurfaceMusicTrack.cs-278-		}
+Vintagestory.API.Client/SurfaceMusicTrack.cs-279-		if (props.sunSlight < (float)MinSunlight)
+Vintagestory.API.Client/SurfaceMusicTrack.cs-280-		{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-281-			return "toodark";
+Vintagestory.API.Client/SurfaceMusicTrack.cs-282-		}
+Vintagestory.API.Client/SurfaceMusicTrack.cs-283-		if (musicEngine.LastPlayedTrack == this)
+Vintagestory.API.Client/SurfaceMusicTrack.cs-284-		{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-285-			return "recentlyplayed";
+Vintagestory.API.Client/SurfaceMusicTrack.cs-286-		}
+Vintagestory.API.Client/SurfaceMusicTrack.cs-287-		if (conds.Temperature > MaxTemperature)
+Vintagestory.API.Client/SurfaceMusicTrack.cs-288-		{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-289-			return "toohot";
+Vintagestory.API.Client/SurfaceMusicTrack.cs-290-		}
+Vintagestory.API.Client/SurfaceMusicTrack.cs-291-		if (conds.Rainfall < MinRainFall)
+Vintagestory.API.Client/SurfaceMusicTrack.cs-292-		{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-293-			return "toodry";
+Vintagestory.API.Client/SurfaceMusicTrack.cs-294-		}
+Vintagestory.API.Client/SurfaceMusicTrack.cs-295-		if (props.DistanceToSpawnPoint < DistanceToSpawnPoint)
+Vintagestory.API.Client/SurfaceMusicTrack.cs-296-		{
+Vintagestory.API.Client/SurfaceMusicTrack.cs-297-			return "tooclosetospawn";
+Vintagestory.API.Client/SurfaceMusicTrack.cs-298-		}
+Vintagestory.API.Client/SurfaceMusicTrack.cs-299-		float seasonRel = capi.World.Calendar.GetSeasonRel(pos);
+Vintagestory.API.Client/SurfaceMusicTrack.cs-300-		if (seasonRel < MinSeason || seasonRel > MaxSeason)
+--
+Vintagestory.API.Common/PlayStyle.cs-1-using Newtonsoft.Json;
+Vintagestory.API.Common/PlayStyle.cs-2-using Vintagestory.API.Datastructures;
+Vintagestory.API.Common/PlayStyle.cs-3-
+Vintagestory.API.Common/PlayStyle.cs-4-namespace Vintagestory.API.Common;
+Vintagestory.API.Common/PlayStyle.cs-5-
+Vintagestory.API.Common/PlayStyle.cs-6-public class PlayStyle
+Vintagestory.API.Common/PlayStyle.cs-7-{
+Vintagestory.API.Common/PlayStyle.cs-8-	[JsonProperty]
+Vintagestory.API.Common/PlayStyle.cs-9-	public string Code;
+Vintagestory.API.Common/PlayStyle.cs-10-
+Vintagestory.API.Common/PlayStyle.cs-11-	[JsonProperty]
+Vintagestory.API.Common/PlayStyle.cs:12:	public string PlayListCode;
+Vintagestory.API.Common/PlayStyle.cs-13-
+Vintagestory.API.Common/PlayStyle.cs-14-	[JsonProperty]
+Vintagestory.API.Common/PlayStyle.cs-15-	public string LangCode;
+Vintagestory.API.Common/PlayStyle.cs-16-
+Vintagestory.API.Common/PlayStyle.cs-17-	[JsonProperty]
+Vintagestory.API.Common/PlayStyle.cs-18-	public double ListOrder;
+Vintagestory.API.Common/PlayStyle.cs-19-
+Vintagestory.API.Common/PlayStyle.cs-20-	[JsonProperty]
+Vintagestory.API.Common/PlayStyle.cs-21-	public string[] Mods;
+Vintagestory.API.Common/PlayStyle.cs-22-
+Vintagestory.API.Common/PlayStyle.cs-23-	[JsonProperty]
+Vintagestory.API.Common/PlayStyle.cs-24-	public string WorldType;
+Vintagestory.API.Common/PlayStyle.cs-25-
+Vintagestory.API.Common/PlayStyle.cs-26-	[JsonProperty]
+Vintagestory.API.Common/PlayStyle.cs-27-	[JsonConverter(typeof(JsonAttributesConverter))]
+Vintagestory.API.Common/PlayStyle.cs-28-	public JsonObject WorldConfig;
+Vintagestory.API.Common/PlayStyle.cs-29-}

@@ -1,0 +1,132 @@
+Vintagestory.GameContent/SystemTemporalStability.cs-737-	private float NearestRiftDistance(Vec3d pos)
+Vintagestory.GameContent/SystemTemporalStability.cs-738-	{
+Vintagestory.GameContent/SystemTemporalStability.cs-739-		return riftSys.ServerRifts.Nearest((Rift rift) => rift.Position.SquareDistanceTo(pos))?.Position.DistanceTo(pos) ?? 9999f;
+Vintagestory.GameContent/SystemTemporalStability.cs-740-	}
+Vintagestory.GameContent/SystemTemporalStability.cs-741-
+Vintagestory.GameContent/SystemTemporalStability.cs-742-	public float GetTemporalStability(double x, double y, double z)
+Vintagestory.GameContent/SystemTemporalStability.cs-743-	{
+Vintagestory.GameContent/SystemTemporalStability.cs-744-		if (!temporalStabilityEnabled)
+Vintagestory.GameContent/SystemTemporalStability.cs-745-		{
+Vintagestory.GameContent/SystemTemporalStability.cs-746-			return 2f;
+Vintagestory.GameContent/SystemTemporalStability.cs-747-		}
+Vintagestory.GameContent/SystemTemporalStability.cs-748-		float num = (float)GameMath.Clamp(stabilityNoise.Noise(x / 80.0, y / 80.0, z / 80.0) * 1.2000000476837158 + 0.10000000149011612, -1.0, 2.0);
+Vintagestory.GameContent/SystemTemporalStability.cs:749:		float num2 = (float)((double)TerraGenConfig.seaLevel - y);
+Vintagestory.GameContent/SystemTemporalStability.cs-750-		float v = GameMath.Clamp(1.6f + num, 0.8f, 1.5f);
+Vintagestory.GameContent/SystemTemporalStability.cs:751:		float t = (float)GameMath.Clamp(Math.Pow(Math.Max(0f, (float)y) / (float)TerraGenConfig.seaLevel, 2.0), 0.0, 1.0);
+Vintagestory.GameContent/SystemTemporalStability.cs-752-		num = GameMath.Mix(num, v, t);
+Vintagestory.GameContent/SystemTemporalStability.cs-753-		num -= Math.Max(0f, num2 / (float)api.World.BlockAccessor.MapSizeY) / 3.5f;
+Vintagestory.GameContent/SystemTemporalStability.cs-754-		num = GameMath.Clamp(num, 0f, 1.5f);
+Vintagestory.GameContent/SystemTemporalStability.cs-755-		float num3 = 1.5f * GetGlitchEffectExtraStrength();
+Vintagestory.GameContent/SystemTemporalStability.cs-756-		float num4 = GameMath.Clamp(num - num3, 0f, 1.5f);
+Vintagestory.GameContent/SystemTemporalStability.cs-757-		if (OnGetTemporalStability != null)
+Vintagestory.GameContent/SystemTemporalStability.cs-758-		{
+Vintagestory.GameContent/SystemTemporalStability.cs-759-			num4 = OnGetTemporalStability(num4, x, y, z);
+Vintagestory.GameContent/SystemTemporalStability.cs-760-		}
+Vintagestory.GameContent/SystemTemporalStability.cs-761-		return num4;
+Vintagestory.GameContent/SystemTemporalStability.cs-762-	}
+Vintagestory.GameContent/SystemTemporalStability.cs-763-
+Vintagestory.GameContent/SystemTemporalStability.cs-764-	private void updateOldWorlds()
+Vintagestory.GameContent/SystemTemporalStability.cs-765-	{
+Vintagestory.GameContent/SystemTemporalStability.cs-766-		if (!api.World.Config.HasAttribute("temporalStorms"))
+Vintagestory.GameContent/SystemTemporalStability.cs-767-		{
+Vintagestory.GameContent/SystemTemporalStability.cs-768-			if (sapi.WorldManager.SaveGame.PlayStyle == "wildernesssurvival")
+Vintagestory.GameContent/SystemTemporalStability.cs-769-			{
+Vintagestory.GameContent/SystemTemporalStability.cs-770-				api.World.Config.SetString("temporalStorms", "often");
+Vintagestory.GameContent/SystemTemporalStability.cs-771-			}
+Vintagestory.GameContent/SystemTemporalStability.cs-772-			if (sapi.WorldManager.SaveGame.PlayStyle == "surviveandbuild")
+Vintagestory.GameContent/SystemTemporalStability.cs-773-			{
+Vintagestory.GameContent/SystemTemporalStability.cs-774-				api.World.Config.SetString("temporalStorms", "rare");
+Vintagestory.GameContent/SystemTemporalStability.cs-775-			}
+Vintagestory.GameContent/SystemTemporalStability.cs-776-		}
+--
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-596-			catch (Exception ex)
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-597-			{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-598-				sapi.Logger.Error("Failed loading erel entity (type " + text + "). Will create new one. Exception logged to verbose debug.");
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-599-				sapi.Logger.VerboseDebug("Failed loading erel entity. Will create new one. Exception: {0}", LoggerBase.CleanStackTrace(ex.ToString()));
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-600-			}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-601-		}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-602-		if (entityErel == null)
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-603-		{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-604-			sapi.Logger.VerboseDebug("Spawned erel");
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-605-			EntityProperties entityType = sapi.World.GetEntityType(new AssetLocation("erel-corrupted"));
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-606-			Entity entity2 = sapi.World.ClassRegistry.CreateEntity(entityType);
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-607-			entity2.Pos.SetPos(DevaLocationPresent);
+Vintagestory.GameContent/ModSystemDevastationEffects.cs:608:			entity2.Pos.Y = TerraGenConfig.seaLevel + 90;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-609-			entity2.Pos.SetPos(entity2.Pos);
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-610-			sapi.World.SpawnEntity(entity2);
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-611-			entityErel = (EntityErel)entity2;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-612-		}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-613-	}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-614-
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-615-	private void trySpawnMobsForPlayer(IPlayer player)
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-616-	{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-617-		if (mobConfig == null)
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-618-		{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-619-			return;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-620-		}
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-621-		EntityPartitioning modSystem = sapi.ModLoader.GetModSystem<EntityPartitioning>();
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-622-		Dictionary<string, int> spawnCountsByGroup = new Dictionary<string, int>();
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-623-		Vec3d vec3d = new Vec3d();
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-624-		BlockPos blockPos = new BlockPos(0);
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-625-		int num = 30;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-626-		Random rand = sapi.World.Rand;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-627-		Vec3d xYZ = player.Entity.Pos.XYZ;
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-628-		modSystem.WalkEntities(xYZ, num + 15, (Entity e) =>
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-629-		{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-630-			foreach (KeyValuePair<string, AssetLocation[]> variantGroup in mobConfig.VariantGroups)
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-631-			{
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-632-				if (variantGroup.Value.Contains(e.Code))
+Vintagestory.GameContent/ModSystemDevastationEffects.cs-633-				{
+--
+Vintagestory.ServerMods/GenDungeons.cs-137-		long key = MapRegionIndex2D(regionX, regionZ);
+Vintagestory.ServerMods/GenDungeons.cs-138-		if (dungeonPlaceTasksByRegion.ContainsKey(key))
+Vintagestory.ServerMods/GenDungeons.cs-139-		{
+Vintagestory.ServerMods/GenDungeons.cs-140-			Dungeons.RemoveAll((DungeonLocation d) => d.Position.X / regionSize == regionX && d.Position.Z / regionSize == regionZ);
+Vintagestory.ServerMods/GenDungeons.cs-141-		}
+Vintagestory.ServerMods/GenDungeons.cs-142-		dungeonPlaceTasksByRegion[key] = new List<DungeonPlaceTask>();
+Vintagestory.ServerMods/GenDungeons.cs-143-		List<TiledDungeon> list = tiledDungeonsSys.Tcfg.Dungeons.Where((TiledDungeon d) => d.Worldgen).ToList();
+Vintagestory.ServerMods/GenDungeons.cs-144-		int[] array = new int[list.Count];
+Vintagestory.ServerMods/GenDungeons.cs-145-		for (int num2 = 0; num2 < array.Length; num2++)
+Vintagestory.ServerMods/GenDungeons.cs-146-		{
+Vintagestory.ServerMods/GenDungeons.cs-147-			array[num2] = num2;
+Vintagestory.ServerMods/GenDungeons.cs-148-		}
+Vintagestory.ServerMods/GenDungeons.cs:149:		int seaLevel = sapi.World.SeaLevel;
+Vintagestory.ServerMods/GenDungeons.cs-150-		for (int num3 = 0; num3 < 12; num3++)
+Vintagestory.ServerMods/GenDungeons.cs-151-		{
+Vintagestory.ServerMods/GenDungeons.cs-152-			int posx = regionX * num + lCGRandom.NextInt(num);
+Vintagestory.ServerMods/GenDungeons.cs-153-			int posz = regionZ * num + lCGRandom.NextInt(num);
+Vintagestory.ServerMods/GenDungeons.cs:154:			if (!SatisfiesMinDistance(posx, seaLevel, posz) || storyStructSys.Structures.values.Values.Any((StoryStructureLocation storyLoc) => storyLoc.CenterPos.HorDistanceSqTo(posx, posz) < (float)tiledDungeonsSys.Tcfg.StoryStructMinDistanceSq))
+Vintagestory.ServerMods/GenDungeons.cs-155-			{
+Vintagestory.ServerMods/GenDungeons.cs-156-				continue;
+Vintagestory.ServerMods/GenDungeons.cs-157-			}
+Vintagestory.ServerMods/GenDungeons.cs-158-			TiledDungeon tiledDungeon = pickDungeon(array, lCGRandom, list);
+Vintagestory.ServerMods/GenDungeons.cs-159-			if (spawnPos.HorDistanceSqTo(posx, posz) < (float)(tiledDungeon.MinSpawnDistance * tiledDungeon.MinSpawnDistance) || IsInOcean(mapRegion, posx, posz) || !HasSuitableLandforms(tiledDungeon, mapRegion, posx, posz))
+Vintagestory.ServerMods/GenDungeons.cs-160-			{
+Vintagestory.ServerMods/GenDungeons.cs-161-				continue;
+Vintagestory.ServerMods/GenDungeons.cs-162-			}
+Vintagestory.ServerMods/GenDungeons.cs:163:			int num4 = seaLevel - tiledDungeon.MaxDepth + lCGRandom.NextInt(tiledDungeon.MaxDepth - tiledDungeon.MinDepth);
+Vintagestory.ServerMods/GenDungeons.cs-164-			BlockPos blockPos = new BlockPos(posx, num4, posz);
+Vintagestory.ServerMods/GenDungeons.cs-165-			bool flag = false;
+Vintagestory.ServerMods/GenDungeons.cs-166-			for (int num5 = 0; num5 < 5; num5++)
+Vintagestory.ServerMods/GenDungeons.cs-167-			{
+Vintagestory.ServerMods/GenDungeons.cs-168-				DungeonPlaceTask dungeonPlaceTask = tiledDungeonsSys.TryPregenerateTiledDungeon(lCGRandom, tiledDungeon, mapRegion.GeneratedStructures, blockPos, tiledDungeon.MinTiles, tiledDungeon.MaxTiles);
+Vintagestory.ServerMods/GenDungeons.cs-169-				if (dungeonPlaceTask != null)
+Vintagestory.ServerMods/GenDungeons.cs-170-				{
+Vintagestory.ServerMods/GenDungeons.cs-171-					sapi.Logger.Debug($"Dungeon {tiledDungeon.Code} @: /tp ={posx} {num4} ={posz}");
+Vintagestory.ServerMods/GenDungeons.cs-172-					dungeonPlaceTask.IsDirty = true;
+Vintagestory.ServerMods/GenDungeons.cs-173-					dungeonPlaceTasksByRegion[key].Add(dungeonPlaceTask);
+Vintagestory.ServerMods/GenDungeons.cs-174-					Dungeons.Add(new DungeonLocation(blockPos, dungeonPlaceTask.Code, dungeonPlaceTask.DungeonBoundaries));
+Vintagestory.ServerMods/GenDungeons.cs-175-					DungeonsDirty = true;
+Vintagestory.ServerMods/GenDungeons.cs-176-					mapRegion.AddGeneratedStructures(dungeonPlaceTask.GeneratedStructures);
+Vintagestory.ServerMods/GenDungeons.cs-177-					flag = true;
+Vintagestory.ServerMods/GenDungeons.cs-178-					break;
+Vintagestory.ServerMods/GenDungeons.cs-179-				}
+Vintagestory.ServerMods/GenDungeons.cs-180-			}
+Vintagestory.ServerMods/GenDungeons.cs-181-			if (flag)
+Vintagestory.ServerMods/GenDungeons.cs-182-			{
+Vintagestory.ServerMods/GenDungeons.cs-183-				break;
+Vintagestory.ServerMods/GenDungeons.cs-184-			}
+Vintagestory.ServerMods/GenDungeons.cs-185-		}
+Vintagestory.ServerMods/GenDungeons.cs-186-	}
+Vintagestory.ServerMods/GenDungeons.cs-187-
+Vintagestory.ServerMods/GenDungeons.cs-188-	private static TiledDungeon pickDungeon(int[] dungeIndices, LCGRandom mapRand, List<TiledDungeon> dungeons)

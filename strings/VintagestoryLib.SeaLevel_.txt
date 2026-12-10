@@ -1,0 +1,1142 @@
+Vintagestory.Client.NoObf/AmbientManager.cs-145-		{
+Vintagestory.Client.NoObf/AmbientManager.cs-146-			smoothedLightLevel = game.BlockAccessor.GetLightLevel(game.Player.Entity.Pos.AsBlockPos, EnumLightLevelType.OnlySunLight);
+Vintagestory.Client.NoObf/AmbientManager.cs-147-		}
+Vintagestory.Client.NoObf/AmbientManager.cs-148-		AmbientModifier ambientModifier = ambientModifiers["night"];
+Vintagestory.Client.NoObf/AmbientManager.cs-149-		float val = Math.Min(0.6f, 0f - game.Calendar.SunPositionNormalized.Y) - 0.75f * Math.Min(0.33f, game.Calendar.MoonLightStrength);
+Vintagestory.Client.NoObf/AmbientManager.cs-150-		ambientModifier.FogBrightness.Weight = GameMath.Clamp(1f - game.Calendar.DayLightStrength + GameMath.Clamp(val, 0f, 0.5f) * 0.85f, 0f, 0.88f);
+Vintagestory.Client.NoObf/AmbientManager.cs-151-		float num = GameMath.Clamp(1.5f * game.Calendar.DayLightStrength - 0.2f, 0.1f, 1f);
+Vintagestory.Client.NoObf/AmbientManager.cs-152-		ambientModifier.SceneBrightness.Weight = GameMath.Clamp(1f - num, 0f, 0.65f);
+Vintagestory.Client.NoObf/AmbientManager.cs-153-		BlockPos asBlockPos = game.player.Entity.Pos.AsBlockPos;
+Vintagestory.Client.NoObf/AmbientManager.cs-154-		int num2 = Math.Max(game.BlockAccessor.GetLightLevel(asBlockPos, EnumLightLevelType.OnlySunLight), game.BlockAccessor.GetLightLevel(asBlockPos.Up(), EnumLightLevelType.OnlySunLight));
+Vintagestory.Client.NoObf/AmbientManager.cs-155-		smoothedLightLevel += ((float)num2 - smoothedLightLevel) * dt;
+Vintagestory.Client.NoObf/AmbientManager.cs-156-		float num3 = GameMath.Clamp(3f * smoothedLightLevel / 20f, 0f, 1f);
+Vintagestory.Client.NoObf/AmbientManager.cs:157:		float num4 = (float)GameMath.Clamp(game.Player.Entity.Pos.Y / (double)game.SeaLevel, 0.0, 1.0);
+Vintagestory.Client.NoObf/AmbientManager.cs-158-		num4 *= num4;
+Vintagestory.Client.NoObf/AmbientManager.cs-159-		num3 *= num4;
+Vintagestory.Client.NoObf/AmbientManager.cs-160-		ambientModifiers["blackfogincaves"].FogColor.Weight = GameMath.Clamp(1f - num3, 0f, 1f);
+Vintagestory.Client.NoObf/AmbientManager.cs-161-	}
+Vintagestory.Client.NoObf/AmbientManager.cs-162-
+Vintagestory.Client.NoObf/AmbientManager.cs-163-	private void OnDayLightChanged(TrackedPlayerProperties oldValues, TrackedPlayerProperties newValues)
+Vintagestory.Client.NoObf/AmbientManager.cs-164-	{
+Vintagestory.Client.NoObf/AmbientManager.cs-165-		AmbientModifier ambientModifier = ambientModifiers["night"];
+Vintagestory.Client.NoObf/AmbientManager.cs-166-		ambientModifier.FogBrightness.Value = 0f;
+Vintagestory.Client.NoObf/AmbientManager.cs-167-		ambientModifier.SceneBrightness.Value = 0f;
+Vintagestory.Client.NoObf/AmbientManager.cs-168-		OnPlayerSightBeingChangedByWater(oldValues, newValues);
+Vintagestory.Client.NoObf/AmbientManager.cs-169-	}
+Vintagestory.Client.NoObf/AmbientManager.cs-170-
+Vintagestory.Client.NoObf/AmbientManager.cs-171-	private void OnPlayerSightBeingChangedByWater(TrackedPlayerProperties oldValues, TrackedPlayerProperties newValues)
+Vintagestory.Client.NoObf/AmbientManager.cs-172-	{
+Vintagestory.Client.NoObf/AmbientManager.cs-173-		AmbientModifier ambientModifier = ambientModifiers["water"];
+Vintagestory.Client.NoObf/AmbientManager.cs-174-		ambientModifier.FogColor.Weight = (float)(newValues.EyesInWaterColorShift * newValues.EyesInWaterColorShift) / 10000f;
+Vintagestory.Client.NoObf/AmbientManager.cs-175-		ambientModifier.AmbientColor.Weight = 0.75f * (float)newValues.EyesInWaterColorShift / 100f;
+Vintagestory.Client.NoObf/AmbientManager.cs-176-		ambientModifier.FogDensity.Weight = (float)newValues.EyesInWaterColorShift / 100f;
+Vintagestory.Client.NoObf/AmbientManager.cs-177-		ambientModifier.FogMin.Weight = (float)newValues.EyesInWaterColorShift / 100f;
+Vintagestory.Client.NoObf/AmbientManager.cs-178-		game.api.Render.ShaderUniforms.CameraUnderwater = (float)newValues.EyesInWaterColorShift / 100f;
+Vintagestory.Client.NoObf/AmbientManager.cs-179-		setWaterColors();
+Vintagestory.Client.NoObf/AmbientManager.cs-180-	}
+Vintagestory.Client.NoObf/AmbientManager.cs-181-
+Vintagestory.Client.NoObf/AmbientManager.cs-182-	private void setWaterColors()
+--
+Vintagestory.Client.NoObf/AmbientManager.cs-271-			BlendedSceneBrightness = num * value.SceneBrightness.Value + (1f - num) * BlendedSceneBrightness;
+Vintagestory.Client.NoObf/AmbientManager.cs-272-			num = value.FogBrightness.Weight;
+Vintagestory.Client.NoObf/AmbientManager.cs-273-			BlendedFogBrightness = num * value.FogBrightness.Value + (1f - num) * BlendedFogBrightness;
+Vintagestory.Client.NoObf/AmbientManager.cs-274-		}
+Vintagestory.Client.NoObf/AmbientManager.cs-275-		array[0] *= BlendedSceneBrightness * BlendedFogBrightness;
+Vintagestory.Client.NoObf/AmbientManager.cs-276-		array[1] *= BlendedSceneBrightness * BlendedFogBrightness;
+Vintagestory.Client.NoObf/AmbientManager.cs-277-		array[2] *= BlendedSceneBrightness * BlendedFogBrightness;
+Vintagestory.Client.NoObf/AmbientManager.cs-278-		BlendedFogColor.Set(array);
+Vintagestory.Client.NoObf/AmbientManager.cs-279-		array2[0] *= BlendedSceneBrightness;
+Vintagestory.Client.NoObf/AmbientManager.cs-280-		array2[1] *= BlendedSceneBrightness;
+Vintagestory.Client.NoObf/AmbientManager.cs-281-		array2[2] *= BlendedSceneBrightness;
+Vintagestory.Client.NoObf/AmbientManager.cs-282-		BlendedAmbientColor.Set(array2);
+Vintagestory.Client.NoObf/AmbientManager.cs:283:		BlendedFlatFogYPosForShader = BlendedFlatFogYOffset + (float)game.SeaLevel;
+Vintagestory.Client.NoObf/AmbientManager.cs:284:		double num2 = Math.Max(0.0, (game.Player.Entity.Pos.Y - (double)game.SeaLevel - 5000.0) / 10000.0);
+Vintagestory.Client.NoObf/AmbientManager.cs-285-		BlendedFogMin = Math.Max(0f, BlendedFogMin - (float)num2);
+Vintagestory.Client.NoObf/AmbientManager.cs-286-		BlendedFogDensity = Math.Max(0f, BlendedFogDensity - (float)num2);
+Vintagestory.Client.NoObf/AmbientManager.cs-287-		if (float.IsNaN(BlendedFlatFogDensity))
+Vintagestory.Client.NoObf/AmbientManager.cs-288-		{
+Vintagestory.Client.NoObf/AmbientManager.cs-289-			BlendedFlatFogDensity = 0f;
+Vintagestory.Client.NoObf/AmbientManager.cs-290-		}
+Vintagestory.Client.NoObf/AmbientManager.cs-291-		else
+Vintagestory.Client.NoObf/AmbientManager.cs-292-		{
+Vintagestory.Client.NoObf/AmbientManager.cs-293-			BlendedFlatFogDensity = (float)((double)Math.Sign(BlendedFlatFogDensity) * Math.Max(0.0, (double)Math.Abs(BlendedFlatFogDensity) - num2));
+Vintagestory.Client.NoObf/AmbientManager.cs-294-		}
+Vintagestory.Client.NoObf/AmbientManager.cs-295-	}
+Vintagestory.Client.NoObf/AmbientManager.cs-296-
+Vintagestory.Client.NoObf/AmbientManager.cs-297-	private void updateColorGradingValues(float dt)
+Vintagestory.Client.NoObf/AmbientManager.cs-298-	{
+Vintagestory.Client.NoObf/AmbientManager.cs-299-		DefaultShaderUniforms shaderUniforms = game.Platform.ShaderUniforms;
+Vintagestory.Client.NoObf/AmbientManager.cs-300-		if (ClientSettings.DynamicColorGrading)
+Vintagestory.Client.NoObf/AmbientManager.cs-301-		{
+Vintagestory.Client.NoObf/AmbientManager.cs-302-			if (!prevDynamicColourGrading)
+Vintagestory.Client.NoObf/AmbientManager.cs-303-			{
+Vintagestory.Client.NoObf/AmbientManager.cs-304-				prevDynamicColourGrading = true;
+Vintagestory.Client.NoObf/AmbientManager.cs-305-				shaderUniforms.ExtraContrastLevel = ClientSettings.ExtraContrastLevel;
+Vintagestory.Client.NoObf/AmbientManager.cs-306-				shaderUniforms.SepiaLevel = ClientSettings.SepiaLevel;
+Vintagestory.Client.NoObf/AmbientManager.cs-307-			}
+Vintagestory.Client.NoObf/AmbientManager.cs-308-			dt = Math.Min(0.2f, dt);
+Vintagestory.Client.NoObf/AmbientManager.cs-309-			BlockPos asBlockPos = game.player.Entity.Pos.XYZ.AsBlockPos;
+Vintagestory.Client.NoObf/AmbientManager.cs:310:			asBlockPos.Y = game.SeaLevel;
+Vintagestory.Client.NoObf/AmbientManager.cs-311-			ClimateCondition climateAt = game.World.BlockAccessor.GetClimateAt(asBlockPos);
+Vintagestory.Client.NoObf/AmbientManager.cs-312-			if (climateAt != null)
+Vintagestory.Client.NoObf/AmbientManager.cs-313-			{
+Vintagestory.Client.NoObf/AmbientManager.cs-314-				if (float.IsNaN(climateAt.Temperature) || float.IsNaN(climateAt.WorldgenRainfall))
+Vintagestory.Client.NoObf/AmbientManager.cs-315-				{
+Vintagestory.Client.NoObf/AmbientManager.cs-316-					game.Logger.Warning("Color grading: Temperature/Rainfall at {0} is {1}/{2}. Will ignore.", asBlockPos, climateAt.Temperature, climateAt.WorldgenRainfall);
+Vintagestory.Client.NoObf/AmbientManager.cs-317-					return;
+Vintagestory.Client.NoObf/AmbientManager.cs-318-				}
+Vintagestory.Client.NoObf/AmbientManager.cs-319-				float glitchStrength = game.api.renderapi.ShaderUniforms.GlitchStrength;
+Vintagestory.Client.NoObf/AmbientManager.cs-320-				targetExtraContrastLevel = GameMath.Clamp((Math.Abs(climateAt.Temperature) / 4f + climateAt.WorldgenRainfall * 20f) / 50f - glitchStrength, 0f, 0.4f);
+Vintagestory.Client.NoObf/AmbientManager.cs-321-				targetSepiaLevel = GameMath.Clamp((climateAt.Temperature - climateAt.WorldgenRainfall * 25f + 5f) / 35f, 0f, 1f) * 0.5f;
+Vintagestory.Client.NoObf/AmbientManager.cs-322-				float num = targetExtraContrastLevel - shaderUniforms.ExtraContrastLevel;
+Vintagestory.Client.NoObf/AmbientManager.cs-323-				shaderUniforms.ExtraContrastLevel += num * dt;
+Vintagestory.Client.NoObf/AmbientManager.cs-324-				float num2 = targetSepiaLevel - shaderUniforms.SepiaLevel;
+Vintagestory.Client.NoObf/AmbientManager.cs-325-				shaderUniforms.SepiaLevel += num2 * dt;
+Vintagestory.Client.NoObf/AmbientManager.cs-326-				float val = Math.Max(0f, climateAt.Temperature / 20f) * Math.Max(0f, climateAt.WorldgenRainfall - 0.4f);
+Vintagestory.Client.NoObf/AmbientManager.cs-327-				game.api.Render.ShaderUniforms.AmbientBloomLevelAdd[0] = GameMath.Clamp(val, 0f, 2f);
+Vintagestory.Client.NoObf/AmbientManager.cs-328-			}
+Vintagestory.Client.NoObf/AmbientManager.cs-329-		}
+Vintagestory.Client.NoObf/AmbientManager.cs-330-		else
+Vintagestory.Client.NoObf/AmbientManager.cs-331-		{
+Vintagestory.Client.NoObf/AmbientManager.cs-332-			prevDynamicColourGrading = false;
+Vintagestory.Client.NoObf/AmbientManager.cs-333-			shaderUniforms.ExtraContrastLevel = ClientSettings.ExtraContrastLevel;
+Vintagestory.Client.NoObf/AmbientManager.cs-334-			shaderUniforms.SepiaLevel = ClientSettings.SepiaLevel;
+Vintagestory.Client.NoObf/AmbientManager.cs-335-		}
+--
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-499-			Uniform("perceptionEffectIntensity", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-500-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-501-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-502-
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-503-	public float SeasonRel
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-504-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-505-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-506-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-507-			Uniform("seasonRel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-508-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-509-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-510-
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs:511:	public float SeaLevel
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-512-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-513-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-514-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-515-			Uniform("seaLevel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-516-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-517-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-518-
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-519-	public float AtlasHeight
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-520-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-521-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-522-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-523-			Uniform("atlasHeight", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-524-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-525-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-526-
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-527-	public float SeasonTemperature
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-528-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-529-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-530-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-531-			Uniform("seasonTemperature", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-532-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-533-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-534-
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-535-	public void PointLightsArray(int count, float[] values)
+Vintagestory.Client.NoObf/ShaderProgramChunkopaque.cs-536-	{
+--
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-419-			Uniform("perceptionEffectIntensity", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-420-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-421-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-422-
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-423-	public float SeasonRel
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-424-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-425-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-426-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-427-			Uniform("seasonRel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-428-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-429-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-430-
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs:431:	public float SeaLevel
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-432-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-433-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-434-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-435-			Uniform("seaLevel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-436-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-437-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-438-
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-439-	public float AtlasHeight
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-440-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-441-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-442-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-443-			Uniform("atlasHeight", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-444-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-445-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-446-
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-447-	public float SeasonTemperature
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-448-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-449-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-450-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-451-			Uniform("seasonTemperature", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-452-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-453-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-454-
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-455-	public void PointLightsArray(int count, float[] values)
+Vintagestory.Client.NoObf/ShaderProgramChunktopsoil.cs-456-	{
+--
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-45-		latestProperties.DayLight = game.GameWorldCalendar.DayLightStrength;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-46-		latestProperties.MoonLight = game.GameWorldCalendar.MoonLightStrength;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-47-		BlockPos asBlockPos = game.EntityPlayer.Pos.AsBlockPos;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-48-		latestProperties.PlayerChunkPos.X = asBlockPos.X / game.WorldMap.ClientChunkSize;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-49-		latestProperties.PlayerChunkPos.Y = asBlockPos.InternalY / game.WorldMap.ClientChunkSize;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-50-		latestProperties.PlayerChunkPos.Z = asBlockPos.Z / game.WorldMap.ClientChunkSize;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-51-		latestProperties.PlayerPosDiv8.X = asBlockPos.X / 8;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-52-		latestProperties.PlayerPosDiv8.Y = asBlockPos.InternalY / 8;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-53-		latestProperties.PlayerPosDiv8.Z = asBlockPos.Z / 8;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-54-		latestProperties.FallSpeed = game.EntityPlayer.Pos.Motion.Length();
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-55-		latestProperties.DistanceToSpawnPoint = (int)game.EntityPlayer.Pos.DistanceTo(game.player.SpawnPosition.ToVec3d());
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-56-		double y = game.EntityPlayer.Pos.Y;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs:57:		currentProperties.posY = (latestProperties.posY = (((double)game.SeaLevel < y) ? ((float)(y / (double)game.SeaLevel)) : ((float)((y - (double)game.SeaLevel) / (double)(game.WorldMap.MapSizeY - game.SeaLevel)))));
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-58-		currentProperties.sunSlight = (latestProperties.sunSlight = game.WorldMap.RelaxedBlockAccess.GetLightLevel(asBlockPos, EnumLightLevelType.OnlySunLight));
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-59-		currentProperties.Playstyle = (latestProperties.Playstyle = game.ServerInfo.Playstyle);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-60-		currentProperties.PlayListCode = (latestProperties.PlayListCode = game.ServerInfo.PlayListCode);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-61-		if (Math.Abs(latestProperties.FallSpeed - currentProperties.FallSpeed) > 0.005)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-62-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-63-			Trigger(EnumProperty.FallSpeed);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-64-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-65-		if (Math.Abs(latestProperties.EyesInWaterDepth - currentProperties.EyesInWaterDepth) > 0.005f || currentProperties.EyesInWaterDepth == 0f)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-66-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-67-			Trigger(EnumProperty.EyesInWaterDepth);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-68-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-69-		if (latestProperties.EyesInWaterColorShift != currentProperties.EyesInWaterColorShift)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-70-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-71-			Trigger(EnumProperty.EyesInWaterColorShift);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-72-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-73-		if (Math.Abs(latestProperties.EyesInLavaDepth - currentProperties.EyesInLavaDepth) > 0.005f)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-74-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-75-			Trigger(EnumProperty.EyesInLavaDepth);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-76-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-77-		if (latestProperties.EyesInLavaColorShift != currentProperties.EyesInLavaColorShift)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-78-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-79-			Trigger(EnumProperty.EyesInLavaColorShift);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-80-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-81-		if (latestProperties.DayLight != currentProperties.DayLight)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-82-		{
+--
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-337-			Uniform("fogWaveCounter", shaderUniforms.FogWaveCounter);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-338-			BindTexture2D("sky", shaderUniforms.SkyTextureId);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-339-			BindTexture2D("glow", shaderUniforms.GlowTextureId);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-340-			Uniform("sunsetMod", shaderUniforms.SunsetMod);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-341-			Uniform("ditherSeed", shaderUniforms.DitherSeed);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-342-			Uniform("horizontalResolution", shaderUniforms.FrameWidth);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-343-			Uniform("playerToSealevelOffset", shaderUniforms.PlayerToSealevelOffset);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-344-		}
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-345-		if (includes.Contains("colormap.vsh"))
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-346-		{
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-347-			Uniforms4("colorMapRects", 40, shaderUniforms.ColorMapRects4);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-348-			Uniform("seasonRel", shaderUniforms.SeasonRel);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs:349:			Uniform("seaLevel", shaderUniforms.SeaLevel);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-350-			Uniform("atlasHeight", shaderUniforms.BlockAtlasHeight);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-351-			Uniform("seasonTemperature", shaderUniforms.SeasonTemperature);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-352-		}
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-353-		if (includes.Contains("underwatereffects.fsh"))
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-354-		{
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-355-			FrameBufferRef frameBufferRef3 = ScreenManager.Platform.FrameBuffers[5];
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-356-			BindTexture2D("liquidDepth", frameBufferRef3.DepthTextureId);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-357-			Uniform("cameraUnderwater", shaderUniforms.CameraUnderwater);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-358-			Uniform("waterMurkColor", shaderUniforms.WaterMurkColor);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-359-			FrameBufferRef frameBufferRef4 = ScreenManager.Platform.FrameBuffers[0];
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-360-			Uniform("frameSize", frameBufferRef4.Width, frameBufferRef4.Height);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-361-		}
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-362-		if (this == ShaderPrograms.Gui)
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-363-		{
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-364-			ShaderPrograms.Gui.Uniform("lightPosition", 0.7071068f, -0.7071068f, 0f);
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-365-		}
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-366-		foreach (KeyValuePair<string, UBORef> ubo in ubos)
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-367-		{
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-368-			ubo.Value.Bind();
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-369-		}
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-370-	}
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-371-
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-372-	public void Stop()
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-373-	{
+Vintagestory.Client.NoObf/ShaderProgramBase.cs-374-		GL.UseProgram(0);
+--
+Vintagestory.Client.NoObf/ClientMain.cs-601-	IList<Item> IWorldAccessor.Items => Items;
+Vintagestory.Client.NoObf/ClientMain.cs-602-
+Vintagestory.Client.NoObf/ClientMain.cs-603-	List<EntityProperties> IWorldAccessor.EntityTypes => EntityTypes;
+Vintagestory.Client.NoObf/ClientMain.cs-604-
+Vintagestory.Client.NoObf/ClientMain.cs-605-	public IPlayer[] AllOnlinePlayers => PlayersByUid.Values.Select((ClientPlayer player) => player).ToArray();
+Vintagestory.Client.NoObf/ClientMain.cs-606-
+Vintagestory.Client.NoObf/ClientMain.cs-607-	public IPlayer[] AllPlayers => PlayersByUid.Values.Select((ClientPlayer player) => player).ToArray();
+Vintagestory.Client.NoObf/ClientMain.cs-608-
+Vintagestory.Client.NoObf/ClientMain.cs-609-	float[] IWorldAccessor.BlockLightLevels => WorldMap.BlockLightLevels;
+Vintagestory.Client.NoObf/ClientMain.cs-610-
+Vintagestory.Client.NoObf/ClientMain.cs-611-	float[] IWorldAccessor.SunLightLevels => WorldMap.SunLightLevels;
+Vintagestory.Client.NoObf/ClientMain.cs-612-
+Vintagestory.Client.NoObf/ClientMain.cs:613:	public int SeaLevel => ClientWorldMap.seaLevel;
+Vintagestory.Client.NoObf/ClientMain.cs-614-
+Vintagestory.Client.NoObf/ClientMain.cs-615-	public int MapSizeY => WorldMap.MapSizeY;
+Vintagestory.Client.NoObf/ClientMain.cs-616-
+Vintagestory.Client.NoObf/ClientMain.cs-617-	int IWorldAccessor.SunBrightness => WorldMap.SunBrightness;
+Vintagestory.Client.NoObf/ClientMain.cs-618-
+Vintagestory.Client.NoObf/ClientMain.cs-619-	public bool EntityDebugMode { get; set; }
+Vintagestory.Client.NoObf/ClientMain.cs-620-
+Vintagestory.Client.NoObf/ClientMain.cs-621-	bool IClientWorldAccessor.ForceLiquidSelectable
+Vintagestory.Client.NoObf/ClientMain.cs-622-	{
+Vintagestory.Client.NoObf/ClientMain.cs-623-		get
+Vintagestory.Client.NoObf/ClientMain.cs-624-		{
+Vintagestory.Client.NoObf/ClientMain.cs-625-			return forceLiquidSelectable;
+Vintagestory.Client.NoObf/ClientMain.cs-626-		}
+Vintagestory.Client.NoObf/ClientMain.cs-627-		set
+Vintagestory.Client.NoObf/ClientMain.cs-628-		{
+Vintagestory.Client.NoObf/ClientMain.cs-629-			forceLiquidSelectable = value;
+Vintagestory.Client.NoObf/ClientMain.cs-630-		}
+Vintagestory.Client.NoObf/ClientMain.cs-631-	}
+Vintagestory.Client.NoObf/ClientMain.cs-632-
+Vintagestory.Client.NoObf/ClientMain.cs-633-	public CollisionTester CollisionTester => collTester;
+Vintagestory.Client.NoObf/ClientMain.cs-634-
+Vintagestory.Client.NoObf/ClientMain.cs-635-	Dictionary<long, Entity> IClientWorldAccessor.LoadedEntities => LoadedEntities;
+Vintagestory.Client.NoObf/ClientMain.cs-636-
+Vintagestory.Client.NoObf/ClientMain.cs-637-	public Dictionary<int, IMiniDimension> MiniDimensions => ((ClientWorldMap)worldmap).dimensions;
+Vintagestory.Client.NoObf/ClientMain.cs-638-
+--
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-403-			Uniform("perceptionEffectIntensity", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-404-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-405-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-406-
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-407-	public float SeasonRel
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-408-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-409-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-410-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-411-			Uniform("seasonRel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-412-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-413-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-414-
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs:415:	public float SeaLevel
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-416-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-417-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-418-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-419-			Uniform("seaLevel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-420-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-421-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-422-
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-423-	public float AtlasHeight
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-424-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-425-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-426-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-427-			Uniform("atlasHeight", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-428-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-429-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-430-
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-431-	public float SeasonTemperature
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-432-	{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-433-		set
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-434-		{
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-435-			Uniform("seasonTemperature", value);
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-436-		}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-437-	}
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-438-
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-439-	public void PointLightsArray(int count, float[] values)
+Vintagestory.Client.NoObf/ShaderProgramChunktransparent.cs-440-	{
+--
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-1-using Vintagestory.API.MathTools;
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-2-
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-3-namespace Vintagestory.Client.NoObf;
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-4-
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-5-public interface IVertexShaderProgramColormap
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-6-{
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-7-	Vec4f ColorMapRects { set; }
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-8-
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-9-	float SeasonRel { set; }
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-10-
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs:11:	float SeaLevel { set; }
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-12-
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-13-	float AtlasHeight { set; }
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-14-
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-15-	float SeasonTemperature { set; }
+Vintagestory.Client.NoObf/IVertexShaderProgramColormap.cs-16-}
+--
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-31-		IAsset asset = ScreenManager.Platform.AssetManager.Get("textures/environment/sunlight.png");
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-32-		BitmapRef bitmapRef = game.Platform.CreateBitmapFromPng(asset);
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-33-		game.skyGlowTextureId = game.Platform.LoadTexture(bitmapRef, linearMag: true, 1);
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-34-		bitmapRef.Dispose();
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-35-	}
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-36-
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-37-	public void OnRenderFrame3D(float deltaTime)
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-38-	{
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-39-		WireframeModes wireframeDebugRender = game.api.renderapi.WireframeDebugRender;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-40-		if (game.Width != 0 && game.Height != 0 && !wireframeDebugRender.Vertex && skyTexture != null)
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-41-		{
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-42-			float num = 1.25f * GameMath.Max(game.GameWorldCalendar.DayLightStrength - game.GameWorldCalendar.MoonLightStrength / 2f, 0.05f);
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs:43:			float num2 = (float)GameMath.Clamp((game.Player.Entity.Pos.Y - (double)game.SeaLevel - 1000.0) / 30000.0, 0.0, 1.0);
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-44-			num = Math.Max(0f, num * (1f - num2));
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-45-			game.shUniforms.SkyDaylight = num;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-46-			game.shUniforms.DitherSeed = (game.frameSeed + 1) % Math.Max(1, game.Width * game.Height);
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-47-			game.shUniforms.SkyTextureId = game.skyTextureId;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-48-			game.shUniforms.GlowTextureId = game.skyGlowTextureId;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-49-			Vec3f sunPositionNormalized = game.GameWorldCalendar.SunPositionNormalized;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-50-			Vec3f viewVector = EntityPos.GetViewVector(game.mouseYaw, game.mousePitch);
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-51-			game.GlMatrixModeModelView();
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-52-			ShaderProgramSky sky = ShaderPrograms.Sky;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-53-			sky.Use();
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-54-			sky.Sky2D = game.skyTextureId;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-55-			sky.Glow2D = game.skyGlowTextureId;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-56-			sky.SunPosition = sunPositionNormalized;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-57-			sky.DayLight = game.shUniforms.SkyDaylight;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-58-			sky.PlayerPos = game.EntityPlayer.Pos.XYZ.ToVec3f();
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-59-			sky.DitherSeed = (game.frameSeed = (game.frameSeed + 1) % (game.Width * game.Height));
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-60-			sky.HorizontalResolution = game.Width;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs:61:			sky.PlayerToSealevelOffset = (float)game.EntityPlayer.Pos.Y - (float)game.SeaLevel;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-62-			sky.RgbaFogIn = game.AmbientManager.BlendedFogColor;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-63-			sky.RgbaAmbientIn = game.AmbientManager.BlendedAmbientColor;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-64-			sky.FogDensityIn = game.AmbientManager.BlendedFogDensity;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-65-			sky.FogMinIn = game.AmbientManager.BlendedFogMin;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-66-			sky.HorizonFog = game.AmbientManager.BlendedCloudDensity;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-67-			sky.ProjectionMatrix = game.CurrentProjectionMatrix;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-68-			sky.SunsetMod = (game.shUniforms.SunsetMod = game.Calendar.SunsetMod);
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-69-			sky.WindWaveCounter = game.shUniforms.WindWaveCounter * 5f;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-70-			calcSunColor(sunPositionNormalized, viewVector);
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-71-			game.Platform.GlDisableDepthTest();
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-72-			game.GlPushMatrix();
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-73-			MatrixToolsd.MatFollowPlayer(game.MvMatrix.Top);
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-74-			sky.ModelViewMatrix = game.CurrentModelViewMatrix;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-75-			game.Platform.RenderMesh(skyIcosahedron);
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-76-			game.GlPopMatrix();
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-77-			game.Reset3DProjection();
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-78-			sky.Stop();
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-79-			game.Platform.GlEnableDepthTest();
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-80-		}
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-81-	}
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-82-
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-83-	protected void calcSunColor(Vec3f Sn, Vec3f viewVector)
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-84-	{
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-85-		float num = (GameMath.Clamp(Sn.Y * 1.5f, -1f, 1f) + 1f) / 2f;
+Vintagestory.Client.NoObf/SystemRenderSkyColor.cs-86-		float num2 = GameMath.Max(0f, (GameMath.Clamp((0f - Sn.Y) * 1.5f, -1f, 1f) + 0.9f) / 13f);
+--
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-491-			Uniform("perceptionEffectIntensity", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-492-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-493-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-494-
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-495-	public float SeasonRel
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-496-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-497-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-498-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-499-			Uniform("seasonRel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-500-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-501-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-502-
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs:503:	public float SeaLevel
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-504-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-505-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-506-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-507-			Uniform("seaLevel", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-508-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-509-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-510-
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-511-	public float AtlasHeight
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-512-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-513-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-514-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-515-			Uniform("atlasHeight", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-516-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-517-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-518-
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-519-	public float SeasonTemperature
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-520-	{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-521-		set
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-522-		{
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-523-			Uniform("seasonTemperature", value);
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-524-		}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-525-	}
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-526-
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-527-	public void PointLightsArray(int count, float[] values)
+Vintagestory.Client.NoObf/ShaderProgramChunkliquid.cs-528-	{
+--
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-219-		float angleSunFromMoon = getAngleSunFromMoon(sunPositionNormalized.Clone().Sub(vec3f), vec3f);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-220-		ShaderProgramCelestialobject celestialobject = ShaderPrograms.Celestialobject;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-221-		celestialobject.Use();
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-222-		celestialobject.Sky2D = game.skyTextureId;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-223-		celestialobject.Glow2D = game.skyGlowTextureId;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-224-		celestialobject.SunPosition = sunPositionNormalized;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-225-		celestialobject.Uniform("moonPosition", vec3f);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-226-		celestialobject.Uniform("moonSunAngle", angleSunFromMoon);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-227-		celestialobject.DayLight = game.shUniforms.SkyDaylight;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-228-		celestialobject.WeirdMathToMakeMoonLookNicer = 1;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-229-		celestialobject.DitherSeed = (game.frameSeed + 1) % Math.Max(1, game.Width * game.Height);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-230-		celestialobject.HorizontalResolution = game.Width;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs:231:		celestialobject.PlayerToSealevelOffset = (float)game.EntityPlayer.Pos.Y - (float)game.SeaLevel;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-232-		celestialobject.RgbaFogIn = game.AmbientManager.BlendedFogColor;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-233-		celestialobject.FogMinIn = game.AmbientManager.BlendedFogMin;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-234-		celestialobject.FogDensityIn = game.AmbientManager.BlendedFogDensity;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-235-		celestialobject.HorizonFog = game.AmbientManager.BlendedCloudDensity;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-236-		celestialobject.ExtraGlow = 0;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-237-		celestialobject.ExtraGodray = 0.5f;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-238-		celestialobject.UniformMatrix("modelMatrix", ref moonmat);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-239-		celestialobject.ViewMatrix = game.api.renderapi.CameraMatrixOriginf;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-240-		celestialobject.ProjectionMatrix = game.api.renderapi.CurrentProjectionMatrix;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-241-		celestialobject.Tex2D = moontextureIds[4];
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-242-		platform.RenderMesh(quadModel);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-243-		celestialobject.WeirdMathToMakeMoonLookNicer = 0;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-244-		celestialobject.Stop();
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-245-		platform.GlToggleBlend(on: false);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-246-		platform.GlEnableDepthTest();
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-247-	}
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-248-
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-249-	public void prepareSunMat()
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-250-	{
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-251-		Vec3f sunPosition = game.Calendar.SunPosition;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs:252:		float y = sunPosition.Y + (float)game.EntityPlayer.LocalEyePos.Y - ((float)game.EntityPlayer.Pos.Y - (float)game.SeaLevel) / 10000f;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-253-		Quaternion q = CreateLookRotation(new Vector3(sunPosition.X, y, sunPosition.Z));
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-254-		sunmat = Matrix4.CreateTranslation(-ImageSize / 2, -ImageSize / 2, -ImageSize / 2) * Matrix4.CreateScale(sunScale) * Matrix4.CreateFromQuaternion(q) * Matrix4.CreateTranslation(new Vector3(sunPosition.X, y, sunPosition.Z));
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-255-	}
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-256-
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-257-	public void prepareMoonMat(Vec3f moonPos, Vec3f moonPosNormalised)
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-258-	{
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-259-		float num = GameMath.Clamp((game.Calendar.SunPositionNormalized.Dot(moonPosNormalised) - 0.99f) * 40f, 0f, 0.2f);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs:260:		float y = moonPos.Y + (float)game.EntityPlayer.LocalEyePos.Y - ((float)game.EntityPlayer.Pos.Y - (float)game.SeaLevel) / 10000f;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-261-		bool flip = (int)game.Calendar.MoonPhaseExact > 4;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-262-		Quaternion q = CreateLookRotationMoon(new Vector3(moonPos.X, y, moonPos.Z), game.Calendar.SunPositionNormalized.Clone().Sub(moonPosNormalised), moonPosNormalised, flip, num);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-263-		moonmat = Matrix4.CreateTranslation(-ImageSize / 2, -ImageSize / 2, -ImageSize / 2) * Matrix4.CreateScale(moonScale * (1.1f + num)) * Matrix4.CreateFromQuaternion(q) * Matrix4.CreateTranslation(new Vector3(moonPos.X, y, moonPos.Z));
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-264-	}
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-265-
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-266-	public static Quaternion CreateLookRotation(Vector3 direction)
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-267-	{
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-268-		Vector3 vector = new Vector3(direction.X, 0f, direction.Z).Normalized();
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-269-		double num = Math.Atan2(vector.X, vector.Z);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-270-		Quaternion quaternion = Quaternion.FromAxisAngle(Vector3.UnitY, (float)num);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-271-		Vector3 vector2 = new Vector3(z: new Vector2(direction.X, direction.Z).Length, x: 0f, y: direction.Y).Normalized();
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-272-		Quaternion quaternion2 = Quaternion.FromAxisAngle(angle: (float)Math.Atan2(vector2.Y, vector2.Z), axis: -Vector3.UnitX);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-273-		return quaternion * quaternion2;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-274-	}
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-275-
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-276-	public static Quaternion CreateLookRotationMoon(Vector3 direction, Vec3f sunVecRel, Vec3f moonVec, bool flip, float proximityFactor)
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-277-	{
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-278-		Vector3 vector = new Vector3(direction.X, 0f, direction.Z).Normalized();
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-279-		double num = Math.Atan2(vector.X, vector.Z);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-280-		Quaternion quaternion = Quaternion.FromAxisAngle(Vector3.UnitY, (float)num);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-281-		Vector3 vector2 = new Vector3(z: new Vector2(direction.X, direction.Z).Length, x: 0f, y: direction.Y).Normalized();
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-282-		Quaternion quaternion2 = Quaternion.FromAxisAngle(angle: (float)Math.Atan2(vector2.Y, vector2.Z), axis: -Vector3.UnitX);
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-283-		return quaternion * quaternion2;
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-284-	}
+Vintagestory.Client.NoObf/SystemRenderSunMoon.cs-285-
+--
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-217-			game.WorldMap.SunLightLevelsByte[i] = (byte)(255f * game.WorldMap.SunLightLevels[i]);
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-218-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-219-		game.WorldMap.hueLevels = new byte[ColorUtil.HueQuantities];
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-220-		for (int j = 0; j < ColorUtil.HueQuantities; j++)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-221-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-222-			game.WorldMap.hueLevels[j] = (byte)(4 * j);
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-223-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-224-		game.WorldMap.satLevels = new byte[ColorUtil.SatQuantities];
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-225-		for (int k = 0; k < ColorUtil.SatQuantities; k++)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-226-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-227-			game.WorldMap.satLevels[k] = (byte)(32 * k);
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-228-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs:229:		ClientWorldMap.seaLevel = packet.WorldMetaData.SeaLevel;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-230-		ScreenManager.Platform.Logger.VerboseDebug("Received world meta data");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-231-		game.TerrainChunkTesselator.LightlevelsReceived();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-232-		game.WorldMap.OnLightLevelsReceived();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-233-		if (lightLevelsReceived)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-234-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-235-			return;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-236-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-237-		lightLevelsReceived = true;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-238-		if (pkt_srvrassets != null)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-239-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-240-			game.EnqueueGameLaunchTask(() =>
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-241-			{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-242-				HandleServerAssets_Initial();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-243-			}, "lightlevelsreceived");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-244-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-245-	}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-246-
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-247-	private void HandleServerAssets_Initial()
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-248-	{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-249-		logger.Notification("Received server assets");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-250-		logger.VerboseDebug("Received server assets");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-251-		game.AssetsReceived = true;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-252-		if (game.IsSingleplayer)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-253-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-254-			game.modHandler.SinglePlayerStart();
+--
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-52-		textureId = game.Platform.Load3DTextureCube(bmps);
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-53-		BitmapRef[] array = bmps;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-54-		for (int i = 0; i < array.Length; i++)
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-55-		{
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-56-			array[i].Dispose();
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-57-		}
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-58-	}
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-59-
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-60-	public void OnRenderFrame3D(float deltaTime)
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-61-	{
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-62-		float num = 1.25f * GameMath.Max(game.GameWorldCalendar.DayLightStrength - game.GameWorldCalendar.MoonLightStrength / 2f, 0.05f);
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-63-		EntityPos pos = game.EntityPlayer.Pos;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs:64:		float num2 = (float)GameMath.Clamp((pos.Y - (double)game.SeaLevel - 1000.0) / 30000.0, 0.0, 1.0);
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-65-		num = Math.Max(0f, num * (1f - num2));
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-66-		if (game.Width != 0 && !((double)num > 0.99))
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-67-		{
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-68-			game.GlMatrixModeModelView();
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-69-			game.Platform.GlDisableCullFace();
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-70-			game.Platform.GlDisableDepthTest();
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-71-			ShaderProgramNightsky nightsky = ShaderPrograms.Nightsky;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-72-			nightsky.Use();
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-73-			nightsky.CtexCube = textureId;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-74-			nightsky.DayLight = num;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-75-			nightsky.RgbaFog = game.AmbientManager.BlendedFogColor;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-76-			nightsky.HorizonFog = game.AmbientManager.BlendedCloudDensity;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs:77:			nightsky.PlayerToSealevelOffset = (float)pos.Y - (float)game.SeaLevel;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-78-			nightsky.DitherSeed = (frameSeed = (frameSeed + 1) % (game.Width * game.Height));
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-79-			nightsky.HorizontalResolution = game.Width;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-80-			nightsky.ProjectionMatrix = game.CurrentProjectionMatrix;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-81-			nightsky.FogDensityIn = game.AmbientManager.BlendedFogDensity;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-82-			nightsky.FogMinIn = game.AmbientManager.BlendedFogMin;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-83-			double totalDays = game.GameWorldCalendar.TotalDays;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-84-			float yearRel = game.GameWorldCalendar.YearRel;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-85-			float rad = (float)GameMath.Mod(totalDays - (double)yearRel, 1.0) * ((float)Math.PI * 2f);
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-86-			float num3 = (float)game.GameWorldCalendar.OnGetLatitude(pos.Z);
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-87-			float value = (float)Math.Acos(GameMath.Sin(num3 * ((float)Math.PI / 2f)) * GameMath.Sin(0.40910518f) + GameMath.Cos(num3 * ((float)Math.PI / 2f)) * GameMath.Cos(0.40910518f));
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-88-			Mat4f.Identity(modelMatrix);
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-89-			Mat4f.Rotate(modelMatrix, modelMatrix, rad, new float[3]
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-90-			{
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-91-				0f,
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-92-				0f - GameMath.Sin(value),
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-93-				GameMath.Cos(value)
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-94-			});
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-95-			nightsky.ModelMatrix = modelMatrix;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-96-			game.GlPushMatrix();
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-97-			MatrixToolsd.MatFollowPlayer(game.MvMatrix.Top);
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-98-			nightsky.ViewMatrix = game.CurrentModelViewMatrix;
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-99-			game.Platform.RenderMesh(nightSkyBox);
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-100-			game.GlPopMatrix();
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-101-			nightsky.Stop();
+Vintagestory.Client.NoObf/SystemRenderNightSky.cs-102-			game.Platform.GlEnableDepthTest();
+--
+Vintagestory.Common/ClientGameCalendar.cs-78-		Vec3f moonPosition = GetMoonPosition(xYZ.Z);
+Vintagestory.Common/ClientGameCalendar.cs-79-		MoonPosition.Set(moonPosition).Mul(50f);
+Vintagestory.Common/ClientGameCalendar.cs-80-		float num = (GameMath.Clamp(SunPositionNormalized.Y * 1.4f + 0.2f, -1f, 1f) + 1f) / 2f;
+Vintagestory.Common/ClientGameCalendar.cs-81-		float y = moonPosition.Y;
+Vintagestory.Common/ClientGameCalendar.cs-82-		float moonPhaseBrightness = MoonPhaseBrightness;
+Vintagestory.Common/ClientGameCalendar.cs-83-		float v = GameMath.Clamp(moonPhaseBrightness * (0.66f + 0.66f * y), -0.2f, moonPhaseBrightness);
+Vintagestory.Common/ClientGameCalendar.cs-84-		float num2 = Math.Max(0f, (SunPositionNormalized.Y - 0.4f) / 7.5f);
+Vintagestory.Common/ClientGameCalendar.cs-85-		MoonLightStrength = GameMath.Lerp(0f, v, GameMath.Clamp(y * 20f, 0f, 1f));
+Vintagestory.Common/ClientGameCalendar.cs-86-		SunLightStrength = (sunColor.R + sunColor.G + sunColor.B) / 3f + num2;
+Vintagestory.Common/ClientGameCalendar.cs-87-		DayLightStrength = Math.Max(MoonLightStrength, SunLightStrength);
+Vintagestory.Common/ClientGameCalendar.cs-88-		float num3 = GameMath.Clamp((SunPositionNormalized.Dot(moonPosition) - 0.99955f) * 2500f, 0f, DayLightStrength * 0.6f);
+Vintagestory.Common/ClientGameCalendar.cs-89-		DayLightStrength = Math.Max(0f, DayLightStrength - num3);
+Vintagestory.Common/ClientGameCalendar.cs:90:		DayLightStrength = Math.Min(1.5f, DayLightStrength + (float)Math.Max(0.0, (xYZ.Y - (double)cworld.SeaLevel - 1000.0) / 30000.0));
+Vintagestory.Common/ClientGameCalendar.cs-91-		double num4 = TotalDays + 1.0 / 48.0;
+Vintagestory.Common/ClientGameCalendar.cs-92-		float num5 = GameMath.Clamp(((float)sunsetModNoise.Noise(0.0, (int)num4) - 0.65f) / 1.8f, -0.1f, 0.3f);
+Vintagestory.Common/ClientGameCalendar.cs-93-		float num6 = GameMath.Clamp((float)((num4 - transitionDaysLast) * 6.0), 4.1666666E-05f, 1f);
+Vintagestory.Common/ClientGameCalendar.cs-94-		transitionDaysLast = num4;
+Vintagestory.Common/ClientGameCalendar.cs-95-		SunsetMod += (num5 - SunsetMod) * num6;
+Vintagestory.Common/ClientGameCalendar.cs-96-		Color sunlightPixelRel = getSunlightPixelRel(GameMath.Clamp(num + SunsetMod, 0f, 1f), 0.01f);
+Vintagestory.Common/ClientGameCalendar.cs-97-		sunColor.Set((float)(int)sunlightPixelRel.R / 255f, (float)(int)sunlightPixelRel.G / 255f, (float)(int)sunlightPixelRel.B / 255f);
+Vintagestory.Common/ClientGameCalendar.cs-98-		Color sunlightPixelRel2 = getSunlightPixelRel(GameMath.Clamp(num - SunsetMod, 0f, 1f), 0.01f);
+Vintagestory.Common/ClientGameCalendar.cs-99-		reflectColor.Set((float)(int)sunlightPixelRel2.R / 255f, (float)(int)sunlightPixelRel2.G / 255f, (float)(int)sunlightPixelRel2.B / 255f);
+Vintagestory.Common/ClientGameCalendar.cs-100-		if (SunPosition.Y < -0.1f)
+Vintagestory.Common/ClientGameCalendar.cs-101-		{
+Vintagestory.Common/ClientGameCalendar.cs-102-			float num7 = (0f - SunPosition.Y) / 10f - 0.3f;
+Vintagestory.Common/ClientGameCalendar.cs-103-			reflectColor.R = Math.Max(reflectColor.R - num7, nightColor[0]);
+Vintagestory.Common/ClientGameCalendar.cs-104-			reflectColor.G = Math.Max(reflectColor.G - num7, nightColor[1]);
+Vintagestory.Common/ClientGameCalendar.cs-105-			reflectColor.B = Math.Max(reflectColor.B - num7, nightColor[2]);
+Vintagestory.Common/ClientGameCalendar.cs-106-		}
+Vintagestory.Common/ClientGameCalendar.cs-107-	}
+Vintagestory.Common/ClientGameCalendar.cs-108-}
+--
+Packet_WorldMetaDataSerializer.cs-40-				instance.SunBrightness = ProtocolParser.ReadUInt32(stream);
+Packet_WorldMetaDataSerializer.cs-41-				break;
+Packet_WorldMetaDataSerializer.cs-42-			case 16:
+Packet_WorldMetaDataSerializer.cs-43-				instance.BlockLightlevelsAdd(ProtocolParser.ReadUInt32(stream));
+Packet_WorldMetaDataSerializer.cs-44-				break;
+Packet_WorldMetaDataSerializer.cs-45-			case 24:
+Packet_WorldMetaDataSerializer.cs-46-				instance.SunLightlevelsAdd(ProtocolParser.ReadUInt32(stream));
+Packet_WorldMetaDataSerializer.cs-47-				break;
+Packet_WorldMetaDataSerializer.cs-48-			case 34:
+Packet_WorldMetaDataSerializer.cs-49-				instance.WorldConfiguration = ProtocolParser.ReadBytes(stream);
+Packet_WorldMetaDataSerializer.cs-50-				break;
+Packet_WorldMetaDataSerializer.cs-51-			case 40:
+Packet_WorldMetaDataSerializer.cs:52:				instance.SeaLevel = ProtocolParser.ReadUInt32(stream);
+Packet_WorldMetaDataSerializer.cs-53-				break;
+Packet_WorldMetaDataSerializer.cs-54-			default:
+Packet_WorldMetaDataSerializer.cs-55-				ProtocolParser.SkipKey(stream, Key.Create(num));
+Packet_WorldMetaDataSerializer.cs-56-				break;
+Packet_WorldMetaDataSerializer.cs-57-			}
+Packet_WorldMetaDataSerializer.cs-58-		}
+Packet_WorldMetaDataSerializer.cs-59-		if (num >= 0)
+Packet_WorldMetaDataSerializer.cs-60-		{
+Packet_WorldMetaDataSerializer.cs-61-			return null;
+Packet_WorldMetaDataSerializer.cs-62-		}
+Packet_WorldMetaDataSerializer.cs-63-		return instance;
+Packet_WorldMetaDataSerializer.cs-64-	}
+Packet_WorldMetaDataSerializer.cs-65-
+Packet_WorldMetaDataSerializer.cs-66-	public static Packet_WorldMetaData DeserializeLengthDelimited(CitoMemoryStream stream, Packet_WorldMetaData instance)
+Packet_WorldMetaDataSerializer.cs-67-	{
+Packet_WorldMetaDataSerializer.cs-68-		int num = ProtocolParser.ReadUInt32(stream);
+Packet_WorldMetaDataSerializer.cs-69-		int length = stream.GetLength();
+Packet_WorldMetaDataSerializer.cs-70-		stream.SetLength(stream.Position() + num);
+Packet_WorldMetaDataSerializer.cs-71-		Packet_WorldMetaData result = Deserialize(stream, instance);
+Packet_WorldMetaDataSerializer.cs-72-		stream.SetLength(length);
+Packet_WorldMetaDataSerializer.cs-73-		return result;
+Packet_WorldMetaDataSerializer.cs-74-	}
+Packet_WorldMetaDataSerializer.cs-75-
+Packet_WorldMetaDataSerializer.cs-76-	public static void Serialize(CitoStream stream, Packet_WorldMetaData instance)
+Packet_WorldMetaDataSerializer.cs-77-	{
+--
+Packet_WorldMetaDataSerializer.cs-96-			int sunLightlevelsCount = instance.SunLightlevelsCount;
+Packet_WorldMetaDataSerializer.cs-97-			for (int j = 0; j < sunLightlevels.Length && j < sunLightlevelsCount; j++)
+Packet_WorldMetaDataSerializer.cs-98-			{
+Packet_WorldMetaDataSerializer.cs-99-				stream.WriteByte(24);
+Packet_WorldMetaDataSerializer.cs-100-				ProtocolParser.WriteUInt32(stream, sunLightlevels[j]);
+Packet_WorldMetaDataSerializer.cs-101-			}
+Packet_WorldMetaDataSerializer.cs-102-		}
+Packet_WorldMetaDataSerializer.cs-103-		if (instance.WorldConfiguration != null)
+Packet_WorldMetaDataSerializer.cs-104-		{
+Packet_WorldMetaDataSerializer.cs-105-			stream.WriteByte(34);
+Packet_WorldMetaDataSerializer.cs-106-			ProtocolParser.WriteBytes(stream, instance.WorldConfiguration);
+Packet_WorldMetaDataSerializer.cs-107-		}
+Packet_WorldMetaDataSerializer.cs:108:		if (instance.SeaLevel != 0)
+Packet_WorldMetaDataSerializer.cs-109-		{
+Packet_WorldMetaDataSerializer.cs-110-			stream.WriteByte(40);
+Packet_WorldMetaDataSerializer.cs:111:			ProtocolParser.WriteUInt32(stream, instance.SeaLevel);
+Packet_WorldMetaDataSerializer.cs-112-		}
+Packet_WorldMetaDataSerializer.cs-113-	}
+Packet_WorldMetaDataSerializer.cs-114-
+Packet_WorldMetaDataSerializer.cs-115-	public static int GetSize(Packet_WorldMetaData instance)
+Packet_WorldMetaDataSerializer.cs-116-	{
+Packet_WorldMetaDataSerializer.cs-117-		int num = 0;
+Packet_WorldMetaDataSerializer.cs-118-		if (instance.SunBrightness != 0)
+Packet_WorldMetaDataSerializer.cs-119-		{
+Packet_WorldMetaDataSerializer.cs-120-			num += ProtocolParser.GetSize(instance.SunBrightness) + 1;
+Packet_WorldMetaDataSerializer.cs-121-		}
+Packet_WorldMetaDataSerializer.cs-122-		if (instance.BlockLightlevels != null)
+Packet_WorldMetaDataSerializer.cs-123-		{
+Packet_WorldMetaDataSerializer.cs-124-			for (int i = 0; i < instance.BlockLightlevelsCount; i++)
+Packet_WorldMetaDataSerializer.cs-125-			{
+Packet_WorldMetaDataSerializer.cs-126-				int v = instance.BlockLightlevels[i];
+Packet_WorldMetaDataSerializer.cs-127-				num += ProtocolParser.GetSize(v) + 1;
+Packet_WorldMetaDataSerializer.cs-128-			}
+Packet_WorldMetaDataSerializer.cs-129-		}
+Packet_WorldMetaDataSerializer.cs-130-		if (instance.SunLightlevels != null)
+Packet_WorldMetaDataSerializer.cs-131-		{
+Packet_WorldMetaDataSerializer.cs-132-			for (int j = 0; j < instance.SunLightlevelsCount; j++)
+Packet_WorldMetaDataSerializer.cs-133-			{
+Packet_WorldMetaDataSerializer.cs-134-				int v2 = instance.SunLightlevels[j];
+Packet_WorldMetaDataSerializer.cs-135-				num += ProtocolParser.GetSize(v2) + 1;
+Packet_WorldMetaDataSerializer.cs-136-			}
+Packet_WorldMetaDataSerializer.cs-137-		}
+Packet_WorldMetaDataSerializer.cs-138-		if (instance.WorldConfiguration != null)
+Packet_WorldMetaDataSerializer.cs-139-		{
+Packet_WorldMetaDataSerializer.cs-140-			num += ProtocolParser.GetSize(instance.WorldConfiguration) + 1;
+Packet_WorldMetaDataSerializer.cs-141-		}
+Packet_WorldMetaDataSerializer.cs:142:		if (instance.SeaLevel != 0)
+Packet_WorldMetaDataSerializer.cs-143-		{
+Packet_WorldMetaDataSerializer.cs:144:			num += ProtocolParser.GetSize(instance.SeaLevel) + 1;
+Packet_WorldMetaDataSerializer.cs-145-		}
+Packet_WorldMetaDataSerializer.cs-146-		instance.size = num;
+Packet_WorldMetaDataSerializer.cs-147-		return num;
+Packet_WorldMetaDataSerializer.cs-148-	}
+Packet_WorldMetaDataSerializer.cs-149-
+Packet_WorldMetaDataSerializer.cs-150-	public static void SerializeWithSize(CitoStream stream, Packet_WorldMetaData instance)
+Packet_WorldMetaDataSerializer.cs-151-	{
+Packet_WorldMetaDataSerializer.cs-152-		ProtocolParser.WriteUInt32_(stream, instance.size);
+Packet_WorldMetaDataSerializer.cs-153-		int num = stream.Position();
+Packet_WorldMetaDataSerializer.cs-154-		Serialize(stream, instance);
+Packet_WorldMetaDataSerializer.cs-155-		int num2 = stream.Position() - num;
+Packet_WorldMetaDataSerializer.cs-156-		if (num2 != instance.size)
+Packet_WorldMetaDataSerializer.cs-157-		{
+Packet_WorldMetaDataSerializer.cs-158-			throw new Exception("Sizing mismatch: " + instance.size + " != " + num2);
+Packet_WorldMetaDataSerializer.cs-159-		}
+Packet_WorldMetaDataSerializer.cs-160-	}
+Packet_WorldMetaDataSerializer.cs-161-
+Packet_WorldMetaDataSerializer.cs-162-	public static byte[] SerializeToBytes(Packet_WorldMetaData instance)
+Packet_WorldMetaDataSerializer.cs-163-	{
+Packet_WorldMetaDataSerializer.cs-164-		CitoMemoryStream citoMemoryStream = new CitoMemoryStream();
+Packet_WorldMetaDataSerializer.cs-165-		Serialize(citoMemoryStream, instance);
+Packet_WorldMetaDataSerializer.cs-166-		return citoMemoryStream.ToArray();
+Packet_WorldMetaDataSerializer.cs-167-	}
+Packet_WorldMetaDataSerializer.cs-168-
+Packet_WorldMetaDataSerializer.cs-169-	public static void SerializeLengthDelimited(CitoStream stream, Packet_WorldMetaData instance)
+--
+Packet_WorldMetaData.cs-7-	public int BlockLightlevelsCount;
+Packet_WorldMetaData.cs-8-
+Packet_WorldMetaData.cs-9-	public int BlockLightlevelsLength;
+Packet_WorldMetaData.cs-10-
+Packet_WorldMetaData.cs-11-	public int[] SunLightlevels;
+Packet_WorldMetaData.cs-12-
+Packet_WorldMetaData.cs-13-	public int SunLightlevelsCount;
+Packet_WorldMetaData.cs-14-
+Packet_WorldMetaData.cs-15-	public int SunLightlevelsLength;
+Packet_WorldMetaData.cs-16-
+Packet_WorldMetaData.cs-17-	public byte[] WorldConfiguration;
+Packet_WorldMetaData.cs-18-
+Packet_WorldMetaData.cs:19:	public int SeaLevel;
+Packet_WorldMetaData.cs-20-
+Packet_WorldMetaData.cs-21-	public const int SunBrightnessFieldID = 1;
+Packet_WorldMetaData.cs-22-
+Packet_WorldMetaData.cs-23-	public const int BlockLightlevelsFieldID = 2;
+Packet_WorldMetaData.cs-24-
+Packet_WorldMetaData.cs-25-	public const int SunLightlevelsFieldID = 3;
+Packet_WorldMetaData.cs-26-
+Packet_WorldMetaData.cs-27-	public const int WorldConfigurationFieldID = 4;
+Packet_WorldMetaData.cs-28-
+Packet_WorldMetaData.cs:29:	public const int SeaLevelFieldID = 5;
+Packet_WorldMetaData.cs-30-
+Packet_WorldMetaData.cs-31-	public int size;
+Packet_WorldMetaData.cs-32-
+Packet_WorldMetaData.cs-33-	public void SetSunBrightness(int value)
+Packet_WorldMetaData.cs-34-	{
+Packet_WorldMetaData.cs-35-		SunBrightness = value;
+Packet_WorldMetaData.cs-36-	}
+Packet_WorldMetaData.cs-37-
+Packet_WorldMetaData.cs-38-	public int[] GetBlockLightlevels()
+Packet_WorldMetaData.cs-39-	{
+Packet_WorldMetaData.cs-40-		return BlockLightlevels;
+Packet_WorldMetaData.cs-41-	}
+Packet_WorldMetaData.cs-42-
+Packet_WorldMetaData.cs-43-	public void SetBlockLightlevels(int[] value, int count, int length)
+Packet_WorldMetaData.cs-44-	{
+Packet_WorldMetaData.cs-45-		BlockLightlevels = value;
+Packet_WorldMetaData.cs-46-		BlockLightlevelsCount = count;
+Packet_WorldMetaData.cs-47-		BlockLightlevelsLength = length;
+Packet_WorldMetaData.cs-48-	}
+Packet_WorldMetaData.cs-49-
+Packet_WorldMetaData.cs-50-	public void SetBlockLightlevels(int[] value)
+Packet_WorldMetaData.cs-51-	{
+Packet_WorldMetaData.cs-52-		BlockLightlevels = value;
+Packet_WorldMetaData.cs-53-		BlockLightlevelsCount = value.Length;
+Packet_WorldMetaData.cs-54-		BlockLightlevelsLength = value.Length;
+--
+Packet_WorldMetaData.cs-115-				array[i] = SunLightlevels[i];
+Packet_WorldMetaData.cs-116-			}
+Packet_WorldMetaData.cs-117-			SunLightlevels = array;
+Packet_WorldMetaData.cs-118-		}
+Packet_WorldMetaData.cs-119-		SunLightlevels[SunLightlevelsCount++] = value;
+Packet_WorldMetaData.cs-120-	}
+Packet_WorldMetaData.cs-121-
+Packet_WorldMetaData.cs-122-	public void SetWorldConfiguration(byte[] value)
+Packet_WorldMetaData.cs-123-	{
+Packet_WorldMetaData.cs-124-		WorldConfiguration = value;
+Packet_WorldMetaData.cs-125-	}
+Packet_WorldMetaData.cs-126-
+Packet_WorldMetaData.cs:127:	public void SetSeaLevel(int value)
+Packet_WorldMetaData.cs-128-	{
+Packet_WorldMetaData.cs:129:		SeaLevel = value;
+Packet_WorldMetaData.cs-130-	}
+Packet_WorldMetaData.cs-131-
+Packet_WorldMetaData.cs-132-	internal void InitializeValues()
+Packet_WorldMetaData.cs-133-	{
+Packet_WorldMetaData.cs-134-	}
+Packet_WorldMetaData.cs-135-}
+--
+Vintagestory.Server/WorldgenWorldAccessor.cs-29-	public IChunkProvider ChunkProvider => waBase.ChunkProvider;
+Vintagestory.Server/WorldgenWorldAccessor.cs-30-
+Vintagestory.Server/WorldgenWorldAccessor.cs-31-	public ILandClaimAPI Claims => waBase.Claims;
+Vintagestory.Server/WorldgenWorldAccessor.cs-32-
+Vintagestory.Server/WorldgenWorldAccessor.cs-33-	public long[] LoadedChunkIndices => waBase.LoadedChunkIndices;
+Vintagestory.Server/WorldgenWorldAccessor.cs-34-
+Vintagestory.Server/WorldgenWorldAccessor.cs-35-	public long[] LoadedMapChunkIndices => waBase.LoadedMapChunkIndices;
+Vintagestory.Server/WorldgenWorldAccessor.cs-36-
+Vintagestory.Server/WorldgenWorldAccessor.cs-37-	public float[] BlockLightLevels => waBase.BlockLightLevels;
+Vintagestory.Server/WorldgenWorldAccessor.cs-38-
+Vintagestory.Server/WorldgenWorldAccessor.cs-39-	public float[] SunLightLevels => waBase.SunLightLevels;
+Vintagestory.Server/WorldgenWorldAccessor.cs-40-
+Vintagestory.Server/WorldgenWorldAccessor.cs:41:	public int SeaLevel => waBase.SeaLevel;
+Vintagestory.Server/WorldgenWorldAccessor.cs-42-
+Vintagestory.Server/WorldgenWorldAccessor.cs-43-	public int Seed => waBase.Seed;
+Vintagestory.Server/WorldgenWorldAccessor.cs-44-
+Vintagestory.Server/WorldgenWorldAccessor.cs-45-	public string SavegameIdentifier => waBase.SavegameIdentifier;
+Vintagestory.Server/WorldgenWorldAccessor.cs-46-
+Vintagestory.Server/WorldgenWorldAccessor.cs-47-	public int SunBrightness => waBase.SunBrightness;
+Vintagestory.Server/WorldgenWorldAccessor.cs-48-
+Vintagestory.Server/WorldgenWorldAccessor.cs-49-	public bool EntityDebugMode => waBase.EntityDebugMode;
+Vintagestory.Server/WorldgenWorldAccessor.cs-50-
+Vintagestory.Server/WorldgenWorldAccessor.cs-51-	public IAssetManager AssetManager => waBase.AssetManager;
+Vintagestory.Server/WorldgenWorldAccessor.cs-52-
+Vintagestory.Server/WorldgenWorldAccessor.cs-53-	public ILogger Logger => waBase.Logger;
+Vintagestory.Server/WorldgenWorldAccessor.cs-54-
+Vintagestory.Server/WorldgenWorldAccessor.cs-55-	public EnumAppSide Side => waBase.Side;
+Vintagestory.Server/WorldgenWorldAccessor.cs-56-
+Vintagestory.Server/WorldgenWorldAccessor.cs-57-	public IBulkBlockAccessor BulkBlockAccessor => waBase.BulkBlockAccessor;
+Vintagestory.Server/WorldgenWorldAccessor.cs-58-
+Vintagestory.Server/WorldgenWorldAccessor.cs-59-	public IClassRegistryAPI ClassRegistry => waBase.ClassRegistry;
+Vintagestory.Server/WorldgenWorldAccessor.cs-60-
+Vintagestory.Server/WorldgenWorldAccessor.cs-61-	public IGameCalendar Calendar => waBase.Calendar;
+Vintagestory.Server/WorldgenWorldAccessor.cs-62-
+Vintagestory.Server/WorldgenWorldAccessor.cs-63-	public CollisionTester CollisionTester => waBase.CollisionTester;
+Vintagestory.Server/WorldgenWorldAccessor.cs-64-
+Vintagestory.Server/WorldgenWorldAccessor.cs-65-	public Random Rand => waBase.Rand;
+Vintagestory.Server/WorldgenWorldAccessor.cs-66-
+--
+Vintagestory.Server/WorldAPI.cs-240-	}
+Vintagestory.Server/WorldAPI.cs-241-
+Vintagestory.Server/WorldAPI.cs-242-	public void SetSunLightLevels(float[] lightLevels)
+Vintagestory.Server/WorldAPI.cs-243-	{
+Vintagestory.Server/WorldAPI.cs-244-		server.SetSunLightLevels(lightLevels);
+Vintagestory.Server/WorldAPI.cs-245-	}
+Vintagestory.Server/WorldAPI.cs-246-
+Vintagestory.Server/WorldAPI.cs-247-	public void SetSunBrightness(int lightlevel)
+Vintagestory.Server/WorldAPI.cs-248-	{
+Vintagestory.Server/WorldAPI.cs-249-		server.SetSunBrightness(lightlevel);
+Vintagestory.Server/WorldAPI.cs-250-	}
+Vintagestory.Server/WorldAPI.cs-251-
+Vintagestory.Server/WorldAPI.cs:252:	public void SetSeaLevel(int sealevel)
+Vintagestory.Server/WorldAPI.cs-253-	{
+Vintagestory.Server/WorldAPI.cs:254:		server.SetSeaLevel(sealevel);
+Vintagestory.Server/WorldAPI.cs-255-	}
+Vintagestory.Server/WorldAPI.cs-256-
+Vintagestory.Server/WorldAPI.cs-257-	[Obsolete("Please use BlockPos version instead for dimension awareness")]
+Vintagestory.Server/WorldAPI.cs-258-	public bool IsValidPos(int x, int y, int z)
+Vintagestory.Server/WorldAPI.cs-259-	{
+Vintagestory.Server/WorldAPI.cs-260-		return server.WorldMap.IsValidPos(x, y, z);
+Vintagestory.Server/WorldAPI.cs-261-	}
+Vintagestory.Server/WorldAPI.cs-262-
+Vintagestory.Server/WorldAPI.cs-263-	public byte[] GetData(string name)
+Vintagestory.Server/WorldAPI.cs-264-	{
+Vintagestory.Server/WorldAPI.cs-265-		return server.SaveGameData.GetData(name);
+Vintagestory.Server/WorldAPI.cs-266-	}
+Vintagestory.Server/WorldAPI.cs-267-
+Vintagestory.Server/WorldAPI.cs-268-	public void StoreData(string name, byte[] value)
+Vintagestory.Server/WorldAPI.cs-269-	{
+Vintagestory.Server/WorldAPI.cs-270-		server.SaveGameData.StoreData(name, value);
+Vintagestory.Server/WorldAPI.cs-271-	}
+Vintagestory.Server/WorldAPI.cs-272-
+Vintagestory.Server/WorldAPI.cs-273-	public void SetDefaultSpawnPosition(int x, int y, int z)
+Vintagestory.Server/WorldAPI.cs-274-	{
+Vintagestory.Server/WorldAPI.cs-275-		if (IsValidPos(x, y, z))
+Vintagestory.Server/WorldAPI.cs-276-		{
+Vintagestory.Server/WorldAPI.cs-277-			server.SaveGameData.DefaultSpawn.x = x;
+Vintagestory.Server/WorldAPI.cs-278-			server.SaveGameData.DefaultSpawn.y = y;
+Vintagestory.Server/WorldAPI.cs-279-			server.SaveGameData.DefaultSpawn.z = z;
+--
+Vintagestory.Server/ServerSystemEntitySpawner.cs-40-	private Dictionary<AssetLocation, EntityProperties> entityTypesByCode = new Dictionary<AssetLocation, EntityProperties>();
+Vintagestory.Server/ServerSystemEntitySpawner.cs-41-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-42-	private Random rand = new Random();
+Vintagestory.Server/ServerSystemEntitySpawner.cs-43-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-44-	private ushort[] heightMap;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-45-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-46-	private ICachingBlockAccessor cachingBlockAccessor;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-47-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-48-	private float slowaccum;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-49-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-50-	private bool first = true;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-51-
+Vintagestory.Server/ServerSystemEntitySpawner.cs:52:	private int SeaLevel;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-53-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-54-	private int SkyHeight;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-55-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-56-	private BlockPos spawnPosition = new BlockPos();
+Vintagestory.Server/ServerSystemEntitySpawner.cs-57-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-58-	private int[] shuffledY = new int[7] { -3, -2, -1, 0, 1, 2, 3 };
+Vintagestory.Server/ServerSystemEntitySpawner.cs-59-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-60-	private int surfaceMapTryID;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-61-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-62-	private bool errorLoggedThisTick;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-63-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-64-	public volatile bool paused;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-65-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-66-	private ConcurrentQueue<EntitySpawnerResult> readyToSpawn = new ConcurrentQueue<EntitySpawnerResult>();
+Vintagestory.Server/ServerSystemEntitySpawner.cs-67-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-68-	private readonly BlockPos tmpPos = new BlockPos(0);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-69-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-70-	public ServerSystemEntitySpawner(ServerMain server)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-71-		: base(server)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-72-	{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-73-		multithreaded = !server.ReducedServerThreads;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-74-	}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-75-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-76-	public override void OnBeginModsAndConfigReady()
+Vintagestory.Server/ServerSystemEntitySpawner.cs-77-	{
+--
+Vintagestory.Server/ServerSystemEntitySpawner.cs-187-			FindMobSpawnPositions_offthread(dt);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-188-		}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-189-	}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-190-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-191-	internal void FindMobSpawnPositions_offthread(float dt)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-192-	{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-193-		if (server.Clients.IsEmpty)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-194-		{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-195-			return;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-196-		}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-197-		ReloadSpawnStates_offthread();
+Vintagestory.Server/ServerSystemEntitySpawner.cs-198-		cachingBlockAccessor.Begin();
+Vintagestory.Server/ServerSystemEntitySpawner.cs:199:		SeaLevel = server.SeaLevel;
+Vintagestory.Server/ServerSystemEntitySpawner.cs:200:		SkyHeight = server.WorldMap.MapSizeY - SeaLevel;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-201-		errorLoggedThisTick = false;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-202-		List<SpawnState> list = spawnStates;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-203-		List<SpawnArea> list2 = spawnAreas;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-204-		for (int i = 0; i < list2.Count; i++)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-205-		{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-206-			SpawnArea spawnArea = list2[i];
+Vintagestory.Server/ServerSystemEntitySpawner.cs-207-			for (int j = 0; j < spawnArea.ChunkColumnCoords.Length; j++)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-208-			{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-209-				long num = spawnArea.ChunkColumnCoords[j];
+Vintagestory.Server/ServerSystemEntitySpawner.cs-210-				int baseX = (int)num;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-211-				int baseZ = (int)(num >> 32);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-212-				TrySpawnSomethingAt_offthread(baseX, spawnArea.chunkY, baseZ, spawnArea.spawnCounts, list);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-213-			}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-214-		}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-215-	}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-216-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-217-	private void TrySpawnSomethingAt_offthread(int baseX, int baseY, int baseZ, Dictionary<AssetLocation, int> spawnCounts, List<SpawnState> spawnStates)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-218-	{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-219-		ServerWorldMap worldMap = server.WorldMap;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-220-		heightMap = worldMap.GetMapChunk(baseX, baseZ)?.WorldGenTerrainHeightMap;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-221-		if (heightMap == null)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-222-		{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-223-			return;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-224-		}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-225-		IWorldChunk[] array = new IWorldChunk[worldMap.ChunkMapSizeY];
+--
+Vintagestory.Server/ServerSystemEntitySpawner.cs-257-			{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-258-				array[j]?.ReleaseBlockReadLock();
+Vintagestory.Server/ServerSystemEntitySpawner.cs-259-			}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-260-		}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-261-	}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-262-
+Vintagestory.Server/ServerSystemEntitySpawner.cs-263-	private void TrySpawnSomethingAt_offthrad(int baseX, int baseY, int baseZ, Dictionary<AssetLocation, int> spawnCounts, IWorldChunk[] chunkCol, List<SpawnState> spawnStates)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-264-	{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-265-		BlockPos blockPos = spawnPosition;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-266-		int mapSizeY = server.WorldMap.MapSizeY;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-267-		List<SpawnOppurtunity> list = new List<SpawnOppurtunity>();
+Vintagestory.Server/ServerSystemEntitySpawner.cs-268-		int num = surfaceMapTryID++;
+Vintagestory.Server/ServerSystemEntitySpawner.cs:269:		int seaLevel = SeaLevel;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-270-		int skyHeight = SkyHeight;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-271-		ushort[] array = heightMap;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-272-		Random random = rand;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-273-		int[] array2 = shuffledY;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-274-		array2.Shuffle(random);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-275-		for (int i = 0; i < array2.Length; i++)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-276-		{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-277-			int num2 = (baseY + array2[i]) * 32 + random.Next(32);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-278-			if (num2 <= -3 || num2 >= mapSizeY + 3)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-279-			{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-280-				continue;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-281-			}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-282-			int x;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-283-			int x2;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-284-			blockPos.Set(x = baseX * 32 + random.Next(32), num2, x2 = baseZ * 32 + random.Next(32));
+Vintagestory.Server/ServerSystemEntitySpawner.cs-285-			foreach (SpawnState spawnState in spawnStates)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-286-			{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-287-				RuntimeSpawnConditions runtime = spawnState.ForType.Server.SpawnConditions.Runtime;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-288-				if (spawnState.SpawnableAmountGlobal <= 0)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-289-				{
+Vintagestory.Server/ServerSystemEntitySpawner.cs-290-					continue;
+Vintagestory.Server/ServerSystemEntitySpawner.cs-291-				}
+Vintagestory.Server/ServerSystemEntitySpawner.cs-292-				spawnCounts.TryGetValue(spawnState.ForType.Code, out var value);
+Vintagestory.Server/ServerSystemEntitySpawner.cs-293-				if (value > spawnState.SpawnCapScaledPerPlayer)
+Vintagestory.Server/ServerSystemEntitySpawner.cs-294-				{
+--
+Vintagestory.Server/ServerMain.cs-367-	public ICoreAPI Api => api;
+Vintagestory.Server/ServerMain.cs-368-
+Vintagestory.Server/ServerMain.cs-369-	public IChunkProvider ChunkProvider => WorldMap;
+Vintagestory.Server/ServerMain.cs-370-
+Vintagestory.Server/ServerMain.cs-371-	public ILandClaimAPI Claims => WorldMap;
+Vintagestory.Server/ServerMain.cs-372-
+Vintagestory.Server/ServerMain.cs-373-	public EntityPos DefaultSpawnPosition => EntityPosFromSpawnPos(SaveGameData.DefaultSpawn ?? mapMiddleSpawnPos);
+Vintagestory.Server/ServerMain.cs-374-
+Vintagestory.Server/ServerMain.cs-375-	public float[] BlockLightLevels => blockLightLevels;
+Vintagestory.Server/ServerMain.cs-376-
+Vintagestory.Server/ServerMain.cs-377-	public float[] SunLightLevels => sunLightLevels;
+Vintagestory.Server/ServerMain.cs-378-
+Vintagestory.Server/ServerMain.cs:379:	public int SeaLevel => seaLevel;
+Vintagestory.Server/ServerMain.cs-380-
+Vintagestory.Server/ServerMain.cs-381-	public int SunBrightness => sunBrightness;
+Vintagestory.Server/ServerMain.cs-382-
+Vintagestory.Server/ServerMain.cs-383-	public bool IsDedicatedServer { get; }
+Vintagestory.Server/ServerMain.cs-384-
+Vintagestory.Server/ServerMain.cs-385-	public IBlockAccessor BlockAccessor => WorldMap.RelaxedBlockAccess;
+Vintagestory.Server/ServerMain.cs-386-
+Vintagestory.Server/ServerMain.cs-387-	public IBulkBlockAccessor BulkBlockAccessor => WorldMap.BulkBlockAccess;
+Vintagestory.Server/ServerMain.cs-388-
+Vintagestory.Server/ServerMain.cs-389-	Random IWorldAccessor.Rand => rand.Value;
+Vintagestory.Server/ServerMain.cs-390-
+Vintagestory.Server/ServerMain.cs-391-	public long ElapsedMilliseconds => totalUnpausedTime.ElapsedMilliseconds;
+Vintagestory.Server/ServerMain.cs-392-
+Vintagestory.Server/ServerMain.cs-393-	public List<EntityProperties> EntityTypes => entityTypesCached ?? (entityTypesCached = EntityTypesByCode.Values.ToList());
+Vintagestory.Server/ServerMain.cs-394-
+Vintagestory.Server/ServerMain.cs-395-	public List<string> EntityTypeCodes => entityCodesCached ?? (entityCodesCached = makeEntityCodesCache());
+Vintagestory.Server/ServerMain.cs-396-
+Vintagestory.Server/ServerMain.cs-397-	public int DefaultEntityTrackingRange => MagicNum.DefaultEntityTrackingRange;
+Vintagestory.Server/ServerMain.cs-398-
+Vintagestory.Server/ServerMain.cs-399-	List<GridRecipe> IWorldAccessor.GridRecipes => GridRecipes;
+Vintagestory.Server/ServerMain.cs-400-
+Vintagestory.Server/ServerMain.cs-401-	List<CollectibleObject> IWorldAccessor.Collectibles => Collectibles;
+Vintagestory.Server/ServerMain.cs-402-
+Vintagestory.Server/ServerMain.cs-403-	IList<Block> IWorldAccessor.Blocks => Blocks;
+Vintagestory.Server/ServerMain.cs-404-
+--
+Vintagestory.Server/ServerMain.cs-2519-
+Vintagestory.Server/ServerMain.cs-2520-	public Block GetBlock(int blockId)
+Vintagestory.Server/ServerMain.cs-2521-	{
+Vintagestory.Server/ServerMain.cs-2522-		return Blocks[blockId];
+Vintagestory.Server/ServerMain.cs-2523-	}
+Vintagestory.Server/ServerMain.cs-2524-
+Vintagestory.Server/ServerMain.cs-2525-	public EntityProperties GetEntityType(AssetLocation entityCode)
+Vintagestory.Server/ServerMain.cs-2526-	{
+Vintagestory.Server/ServerMain.cs-2527-		EntityTypesByCode.TryGetValue(entityCode, out var value);
+Vintagestory.Server/ServerMain.cs-2528-		return value;
+Vintagestory.Server/ServerMain.cs-2529-	}
+Vintagestory.Server/ServerMain.cs-2530-
+Vintagestory.Server/ServerMain.cs:2531:	public void SetSeaLevel(int seaLevel)
+Vintagestory.Server/ServerMain.cs-2532-	{
+Vintagestory.Server/ServerMain.cs-2533-		this.seaLevel = seaLevel;
+Vintagestory.Server/ServerMain.cs-2534-	}
+Vintagestory.Server/ServerMain.cs-2535-
+Vintagestory.Server/ServerMain.cs-2536-	public void SetBlockLightLevels(float[] lightLevels)
+Vintagestory.Server/ServerMain.cs-2537-	{
+Vintagestory.Server/ServerMain.cs-2538-		blockLightLevels = lightLevels;
+Vintagestory.Server/ServerMain.cs-2539-	}
+Vintagestory.Server/ServerMain.cs-2540-
+Vintagestory.Server/ServerMain.cs-2541-	public void SetSunLightLevels(float[] lightLevels)
+Vintagestory.Server/ServerMain.cs-2542-	{
+Vintagestory.Server/ServerMain.cs-2543-		sunLightLevels = lightLevels;
+Vintagestory.Server/ServerMain.cs-2544-	}
+Vintagestory.Server/ServerMain.cs-2545-
+Vintagestory.Server/ServerMain.cs-2546-	internal void SetSunBrightness(int lightlevel)
+Vintagestory.Server/ServerMain.cs-2547-	{
+Vintagestory.Server/ServerMain.cs-2548-		sunBrightness = lightlevel;
+Vintagestory.Server/ServerMain.cs-2549-	}
+Vintagestory.Server/ServerMain.cs-2550-
+Vintagestory.Server/ServerMain.cs-2551-	private List<string> makeEntityCodesCache()
+Vintagestory.Server/ServerMain.cs-2552-	{
+Vintagestory.Server/ServerMain.cs-2553-		ICollection<AssetLocation> keys = EntityTypesByCode.Keys;
+Vintagestory.Server/ServerMain.cs-2554-		List<string> list = new List<string>(keys.Count);
+Vintagestory.Server/ServerMain.cs-2555-		foreach (AssetLocation item in keys)
+Vintagestory.Server/ServerMain.cs-2556-		{
+--
+Vintagestory.Server/ServerMain.cs-4712-		Packet_WorldMetaData packet_WorldMetaData = new Packet_WorldMetaData();
+Vintagestory.Server/ServerMain.cs-4713-		int[] array2 = new int[array.Length];
+Vintagestory.Server/ServerMain.cs-4714-		int[] array3 = new int[sunLightLevels.Length];
+Vintagestory.Server/ServerMain.cs-4715-		for (int i = 0; i < array.Length; i++)
+Vintagestory.Server/ServerMain.cs-4716-		{
+Vintagestory.Server/ServerMain.cs-4717-			array2[i] = CollectibleNet.SerializeFloat(array[i]);
+Vintagestory.Server/ServerMain.cs-4718-			array3[i] = CollectibleNet.SerializeFloat(sunLightLevels[i]);
+Vintagestory.Server/ServerMain.cs-4719-		}
+Vintagestory.Server/ServerMain.cs-4720-		packet_WorldMetaData.SetBlockLightlevels(array2);
+Vintagestory.Server/ServerMain.cs-4721-		packet_WorldMetaData.SetSunLightlevels(array3);
+Vintagestory.Server/ServerMain.cs-4722-		packet_WorldMetaData.SunBrightness = sunBrightness;
+Vintagestory.Server/ServerMain.cs-4723-		packet_WorldMetaData.SetWorldConfiguration((SaveGameData.WorldConfiguration as TreeAttribute).ToBytes());
+Vintagestory.Server/ServerMain.cs:4724:		packet_WorldMetaData.SeaLevel = seaLevel;
+Vintagestory.Server/ServerMain.cs-4725-		return new Packet_Server
+Vintagestory.Server/ServerMain.cs-4726-		{
+Vintagestory.Server/ServerMain.cs-4727-			Id = 21,
+Vintagestory.Server/ServerMain.cs-4728-			WorldMetaData = packet_WorldMetaData
+Vintagestory.Server/ServerMain.cs-4729-		};
+Vintagestory.Server/ServerMain.cs-4730-	}
+Vintagestory.Server/ServerMain.cs-4731-
+Vintagestory.Server/ServerMain.cs-4732-	private void SendLevelProgress(IServerPlayer player, int percentcomplete, string status)
+Vintagestory.Server/ServerMain.cs-4733-	{
+Vintagestory.Server/ServerMain.cs-4734-		Packet_ServerLevelProgress levelDataChunk = new Packet_ServerLevelProgress
+Vintagestory.Server/ServerMain.cs-4735-		{
+Vintagestory.Server/ServerMain.cs-4736-			PercentComplete = percentcomplete,
+Vintagestory.Server/ServerMain.cs-4737-			Status = status
+Vintagestory.Server/ServerMain.cs-4738-		};
+Vintagestory.Server/ServerMain.cs-4739-		Packet_Server packet = new Packet_Server
+Vintagestory.Server/ServerMain.cs-4740-		{
+Vintagestory.Server/ServerMain.cs-4741-			Id = 5,
+Vintagestory.Server/ServerMain.cs-4742-			LevelDataChunk = levelDataChunk
+Vintagestory.Server/ServerMain.cs-4743-		};
+Vintagestory.Server/ServerMain.cs-4744-		SendPacket(player, packet);
+Vintagestory.Server/ServerMain.cs-4745-	}
+Vintagestory.Server/ServerMain.cs-4746-
+Vintagestory.Server/ServerMain.cs-4747-	private void SendServerReady(IServerPlayer player)
+Vintagestory.Server/ServerMain.cs-4748-	{
+Vintagestory.Server/ServerMain.cs-4749-		Logger.Audit("{0} joined.", player.PlayerName);

@@ -1,0 +1,192 @@
+Vintagestory.Client/GuiScreenWorldCustomize.cs-132-		ElementBounds elementBounds = ElementBounds.FixedSize(60.0, 25.0).WithFixedPadding(10.0, 0.0);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-133-		ElementBounds bounds = ElementBounds.Fixed(EnumDialogArea.LeftTop, 0.0, 0.0, 690.0, 35.0);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-134-		ElementBounds elementBounds2 = ElementBounds.Fixed(0.0, 0.0, (int)GameMath.Clamp(num5 / 2.0, 300.0, num5), 30.0);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-135-		ElementBounds rightColumn = ElementBounds.Fixed(-52.0, 0.0, (int)GameMath.Clamp(num5 / 2.0, 125.0, num5 - 300.0), 30.0).WithAlignment(EnumDialogArea.RightFixed);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-136-		string[] values = cells.Select((PlaystyleListEntry c) => c.PlayStyle.Code).ToArray();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-137-		string[] names = cells.Select((PlaystyleListEntry c) => c.Title).ToArray();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-138-		int selectedIndex = cells.FindIndex((PlaystyleListEntry c) => c.PlayStyle.Code == wcu.CurrentPlayStyle.Code);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-139-		ElementBounds bounds2 = ElementBounds.Fixed(0.0, 185.0, num3, 20.0);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-140-		ElementBounds elementBounds3;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-141-		ElementComposer = dialogBase("mainmenu-singleplayercustomize").AddStaticText(Lang.Get("singleplayer-customize"), CairoFont.WhiteSmallishText(), bounds).AddStaticText(Lang.Get("singleplayer-playstyle"), CairoFont.WhiteSmallishText(), elementBounds2 = elementBounds2.BelowCopy(0.0, 12.0), "playstyleText").AddDropDown(values, names, selectedIndex, o
+Vintagestory.Client/GuiScreenWorldCustomize.cs-142-			.AddIconButton("paste", OnPasteWorldConfig, rightColumn.CopyOffsetedSibling(32.0).WithFixedSize(30.0, 31.0))
+Vintagestory.Client/GuiScreenWorldCustomize.cs-143-			.AddHoverText(Lang.Get("playstyle-pastefromclipboard"), CairoFont.WhiteDetailText(), 200, rightColumn.CopyOffsetedSibling(32.0).WithFixedSize(30.0, 31.0).WithFixedPadding(5.0))
+Vintagestory.Client/GuiScreenWorldCustomize.cs:144:			.AddStaticText(Lang.Get("singleplayer-worldheight"), CairoFont.WhiteSmallishText(), elementBounds2 = elementBounds2.BelowCopy(0.0, 12.0), "worldHeightText")
+Vintagestory.Client/GuiScreenWorldCustomize.cs:145:			.AddSlider(onNewWorldHeightValue, rightColumn = rightColumn.BelowCopy(31.0, 15.0).WithFixedSize(rightColumn.fixedWidth + 30.0, 20.0), "worldHeight")
+Vintagestory.Client/GuiScreenWorldCustomize.cs-146-			.AddStaticText(Lang.Get("singleplayer-seed"), CairoFont.WhiteSmallishText(), elementBounds2 = elementBounds2.BelowCopy(0.0, 11.0), "worldseedText")
+Vintagestory.Client/GuiScreenWorldCustomize.cs-147-			.AddTextInput(rightColumn = rightColumn.BelowCopy(0.0, 18.0).WithFixedHeight(30.0), null, null, "worldseed")
+Vintagestory.Client/GuiScreenWorldCustomize.cs-148-			.AddIf(!wcu.IsNewWorld)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-149-			.AddRichtext("<font opacity=\"0.6\">" + Lang.Get("singleplayer-disabledcustomizations") + "</font>", CairoFont.WhiteDetailText(), elementBounds2 = elementBounds2.BelowCopy(0.0, 8.0).WithFixedWidth(600.0))
+Vintagestory.Client/GuiScreenWorldCustomize.cs-150-			.Execute(() =>
+Vintagestory.Client/GuiScreenWorldCustomize.cs-151-			{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-152-				rightColumn = rightColumn.BelowCopy(0.0, 18.0);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-153-			})
+Vintagestory.Client/GuiScreenWorldCustomize.cs-154-			.EndIf()
+Vintagestory.Client/GuiScreenWorldCustomize.cs-155-			.AddHorizontalTabs(tabs, bounds2, onTabClicked, CairoFont.WhiteSmallText().WithWeight(FontWeight.Bold), CairoFont.WhiteSmallText().WithWeight(FontWeight.Bold).WithColor(GuiStyle.ActiveButtonTextColor), "tabs")
+Vintagestory.Client/GuiScreenWorldCustomize.cs-156-			.AddInset(elementBounds3 = elementBounds2.BelowCopy(0.0, 12.0).WithFixedSize(num3, num4 - elementBounds2.fixedY - elementBounds2.fixedHeight))
+Vintagestory.Client/GuiScreenWorldCustomize.cs-157-			.BeginClip(clippingBounds = elementBounds3.ForkContainingChild(3.0, 3.0, 3.0, 3.0));
+Vintagestory.Client/GuiScreenWorldCustomize.cs-158-		if (!wcu.IsNewWorld)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-159-		{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-160-			ElementComposer.GetStaticText("playstyleText").Font.Color[3] = 0.5;
+Vintagestory.Client/GuiScreenWorldCustomize.cs:161:			ElementComposer.GetStaticText("worldHeightText").Font.Color[3] = 0.5;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-162-			ElementComposer.GetStaticText("worldseedText").Font.Color[3] = 0.5;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-163-			ElementComposer.GetDropDown("playstyleDropDown").Enabled = false;
+Vintagestory.Client/GuiScreenWorldCustomize.cs:164:			ElementComposer.GetSlider("worldHeight").Enabled = false;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-165-			ElementComposer.GetTextInput("worldseed").Enabled = false;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-166-		}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-167-		container = new GuiElementContainer(ElementComposer.Api, listBounds = clippingBounds.ForkContainingChild(0.0, 0.0, 0.0, -3.0).WithFixedPadding(10.0));
+Vintagestory.Client/GuiScreenWorldCustomize.cs-168-		container.Tabbable = true;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-169-		int num6 = 0;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-170-		double num7 = 26.0;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-171-		ElementBounds elementBounds4 = ElementBounds.Fixed(0.0, 2.0, (int)GameMath.Clamp(num5 / 2.0, 300.0, num5), num7);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-172-		ElementBounds elementBounds5 = ElementBounds.Fixed(-20.0, 0.0, (int)GameMath.Clamp(num5 / 2.0, 125.0, num5 - 300.0), num7).WithAlignment(EnumDialogArea.RightFixed);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-173-		elementBounds4 = elementBounds4.FlatCopy();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-174-		elementBounds5 = elementBounds5.FlatCopy();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-175-		elementsByCategory.Clear();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-176-		allInputElements.Clear();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-177-		Dictionary<string, List<GuiElement>> dictionary = new Dictionary<string, List<GuiElement>>();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-178-		foreach (WorldConfigurationAttribute attribute in sortedAttributes)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-179-		{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-180-			if (!attribute.OnCustomizeScreen)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-181-			{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-182-				continue;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-183-			}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-184-			if (!elementsByCategory.TryGetValue(attribute.Category, out var value))
+Vintagestory.Client/GuiScreenWorldCustomize.cs-185-			{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-186-				value = (elementsByCategory[attribute.Category] = new List<GuiElement>());
+Vintagestory.Client/GuiScreenWorldCustomize.cs-187-				elementBounds4 = ElementBounds.Fixed(0.0, 2.0, (int)GameMath.Clamp(num5 / 2.0, 300.0, num5), num7);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-188-				elementBounds5 = ElementBounds.Fixed(-20.0, 0.0, (int)GameMath.Clamp(num5 / 2.0, 125.0, num5 - 300.0), num7).WithAlignment(EnumDialogArea.RightFixed);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-189-				elementBounds4 = elementBounds4.FlatCopy();
+--
+Vintagestory.Client/GuiScreenWorldCustomize.cs-652-	private void onPlayStyleChanged(string code, bool selected)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-653-	{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-654-		wcu.WorldConfigsCustom.Clear();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-655-		wcu.selectPlayStyle(code);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-656-		updateWorldHeightSlider();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-657-		setFieldValues();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-658-	}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-659-
+Vintagestory.Client/GuiScreenWorldCustomize.cs-660-	private void updateWorldHeightSlider()
+Vintagestory.Client/GuiScreenWorldCustomize.cs-661-	{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-662-		if (wcu.CurrentPlayStyle.Code != "creativebuilding")
+Vintagestory.Client/GuiScreenWorldCustomize.cs-663-		{
+Vintagestory.Client/GuiScreenWorldCustomize.cs:664:			ElementComposer.GetSlider("worldHeight").SetValues(wcu.MapsizeY, 128, 512, 64, " blocks");
+Vintagestory.Client/GuiScreenWorldCustomize.cs:665:			ElementComposer.GetSlider("worldHeight").SetAlarmValue(384);
+Vintagestory.Client/GuiScreenWorldCustomize.cs:666:			ElementComposer.GetSlider("worldHeight").OnSliderTooltip = (int value) => Lang.Get("createworld-worldheight", value) + ((value > 384) ? ("\n" + Lang.Get("createworld-worldheight-warning")) : "");
+Vintagestory.Client/GuiScreenWorldCustomize.cs-667-		}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-668-		else
+Vintagestory.Client/GuiScreenWorldCustomize.cs-669-		{
+Vintagestory.Client/GuiScreenWorldCustomize.cs:670:			ElementComposer.GetSlider("worldHeight").SetValues(wcu.MapsizeY, 128, 2048, 64, " blocks");
+Vintagestory.Client/GuiScreenWorldCustomize.cs:671:			ElementComposer.GetSlider("worldHeight").SetAlarmValue(1024);
+Vintagestory.Client/GuiScreenWorldCustomize.cs:672:			ElementComposer.GetSlider("worldHeight").OnSliderTooltip = (int value) => Lang.Get("createworld-worldheight", value) + ((value > 1024) ? ("\n" + Lang.Get("createworld-worldheight-warning")) : "");
+Vintagestory.Client/GuiScreenWorldCustomize.cs-673-		}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-674-	}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-675-
+Vintagestory.Client/GuiScreenWorldCustomize.cs-676-	private List<PlaystyleListEntry> loadPlaystyleCells()
+Vintagestory.Client/GuiScreenWorldCustomize.cs-677-	{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-678-		cells = new List<PlaystyleListEntry>();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-679-		wcu.LoadPlayStyles();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-680-		foreach (PlayStyle playStyle in wcu.PlayStyles)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-681-		{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-682-			cells.Add(new PlaystyleListEntry
+Vintagestory.Client/GuiScreenWorldCustomize.cs-683-			{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-684-				Title = Lang.Get("playstyle-" + playStyle.LangCode),
+Vintagestory.Client/GuiScreenWorldCustomize.cs-685-				PlayStyle = playStyle
+Vintagestory.Client/GuiScreenWorldCustomize.cs-686-			});
+Vintagestory.Client/GuiScreenWorldCustomize.cs-687-		}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-688-		if (cells.Count == 0)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-689-		{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-690-			cells.Add(new PlaystyleListEntry
+Vintagestory.Client/GuiScreenWorldCustomize.cs-691-			{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-692-				Title = Lang.Get("noplaystyles-title"),
+Vintagestory.Client/GuiScreenWorldCustomize.cs-693-				DetailText = Lang.Get("noplaystyles-desc"),
+Vintagestory.Client/GuiScreenWorldCustomize.cs-694-				PlayStyle = null,
+Vintagestory.Client/GuiScreenWorldCustomize.cs-695-				Enabled = false
+Vintagestory.Client/GuiScreenWorldCustomize.cs-696-			});
+Vintagestory.Client/GuiScreenWorldCustomize.cs-697-		}
+--
+Vintagestory.Client/GuiScreenWorldCustomize.cs-727-			}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-728-		}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-729-		catch (Exception e)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-730-		{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-731-			ScreenManager.GamePlatform.Logger.Warning("Unable to load pasted world config:");
+Vintagestory.Client/GuiScreenWorldCustomize.cs-732-			ScreenManager.GamePlatform.Logger.Warning(e);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-733-		}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-734-	}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-735-
+Vintagestory.Client/GuiScreenWorldCustomize.cs-736-	private bool OnApply()
+Vintagestory.Client/GuiScreenWorldCustomize.cs-737-	{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-738-		wcu.Seed = ElementComposer.GetTextInput("worldseed").GetText();
+Vintagestory.Client/GuiScreenWorldCustomize.cs:739:		wcu.MapsizeY = ElementComposer.GetSlider("worldHeight").GetValue();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-740-		int num = 0;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-741-		wcu.WorldConfigsCustom.Clear();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-742-		foreach (WorldConfigurationAttribute sortedAttribute in sortedAttributes)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-743-		{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-744-			if (sortedAttribute.OnCustomizeScreen)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-745-			{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-746-				GuiElement guiElement = allInputElements[num];
+Vintagestory.Client/GuiScreenWorldCustomize.cs-747-				WorldConfigurationValue worldConfigurationValue = new WorldConfigurationValue();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-748-				worldConfigurationValue.Attribute = sortedAttribute;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-749-				worldConfigurationValue.Code = sortedAttribute.Code;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-750-				switch (sortedAttribute.DataType)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-751-				{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-752-				case EnumDataType.Bool:
+Vintagestory.Client/GuiScreenWorldCustomize.cs-753-				{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-754-					GuiElementSwitch guiElementSwitch = guiElement as GuiElementSwitch;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-755-					worldConfigurationValue.Value = guiElementSwitch.On;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-756-					break;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-757-				}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-758-				case EnumDataType.DoubleInput:
+Vintagestory.Client/GuiScreenWorldCustomize.cs-759-				{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-760-					GuiElementNumberInput guiElementNumberInput2 = guiElement as GuiElementNumberInput;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-761-					worldConfigurationValue.Value = guiElementNumberInput2.GetText().ToDouble();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-762-					break;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-763-				}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-764-				case EnumDataType.DoubleRange:
+--
+Vintagestory.Common/WorldConfig.cs-391-				if (jsonObject2.Exists && jsonObject2.Token.ToString() != worldConfigurationAttribute.Default)
+Vintagestory.Common/WorldConfig.cs-392-				{
+Vintagestory.Common/WorldConfig.cs-393-					stringBuilder.AppendLine("<font opacity=\"0.6\">" + Lang.Get("worldattribute-" + worldConfigurationAttribute.Code) + ":</font> " + worldConfigurationAttribute.valueToHumanReadable(jsonObject2.Token.ToString()));
+Vintagestory.Common/WorldConfig.cs-394-				}
+Vintagestory.Common/WorldConfig.cs-395-			}
+Vintagestory.Common/WorldConfig.cs-396-		}
+Vintagestory.Common/WorldConfig.cs-397-		return stringBuilder.ToString();
+Vintagestory.Common/WorldConfig.cs-398-	}
+Vintagestory.Common/WorldConfig.cs-399-
+Vintagestory.Common/WorldConfig.cs-400-	public string ToJson()
+Vintagestory.Common/WorldConfig.cs-401-	{
+Vintagestory.Common/WorldConfig.cs-402-		jworldconfig.Token["playstyle"] = playstylecode;
+Vintagestory.Common/WorldConfig.cs:403:		jworldconfig.Token["worldHeight"] = MapsizeY;
+Vintagestory.Common/WorldConfig.cs-404-		return jworldconfig.ToString();
+Vintagestory.Common/WorldConfig.cs-405-	}
+Vintagestory.Common/WorldConfig.cs-406-
+Vintagestory.Common/WorldConfig.cs-407-	public void FromJson(string json)
+Vintagestory.Common/WorldConfig.cs-408-	{
+Vintagestory.Common/WorldConfig.cs-409-		JsonObject jsonObject = new JsonObject(JToken.Parse(json));
+Vintagestory.Common/WorldConfig.cs-410-		try
+Vintagestory.Common/WorldConfig.cs-411-		{
+Vintagestory.Common/WorldConfig.cs-412-			playstylecode = jsonObject?.Token["playstyle"]?.ToString();
+Vintagestory.Common/WorldConfig.cs:413:			MapsizeY = jsonObject?.Token["worldHeight"]?.ToString()?.ToInt() ?? MapsizeY;
+Vintagestory.Common/WorldConfig.cs-414-		}
+Vintagestory.Common/WorldConfig.cs-415-		catch (Exception)
+Vintagestory.Common/WorldConfig.cs-416-		{
+Vintagestory.Common/WorldConfig.cs-417-			return;
+Vintagestory.Common/WorldConfig.cs-418-		}
+Vintagestory.Common/WorldConfig.cs-419-		selectPlayStyle(playstylecode);
+Vintagestory.Common/WorldConfig.cs-420-		loadWorldConfigValues(jsonObject, WorldConfigsCustom);
+Vintagestory.Common/WorldConfig.cs-421-		updateJWorldConfig();
+Vintagestory.Common/WorldConfig.cs-422-	}
+Vintagestory.Common/WorldConfig.cs-423-
+Vintagestory.Common/WorldConfig.cs-424-	public WorldConfig Clone()
+Vintagestory.Common/WorldConfig.cs-425-	{
+Vintagestory.Common/WorldConfig.cs-426-		return new WorldConfig(mods)
+Vintagestory.Common/WorldConfig.cs-427-		{
+Vintagestory.Common/WorldConfig.cs-428-			playstylecode = playstylecode,
+Vintagestory.Common/WorldConfig.cs-429-			jworldconfig = jworldconfig.Clone(),
+Vintagestory.Common/WorldConfig.cs-430-			worldConfigsPlaystyle = new Dictionary<string, WorldConfigurationValue>(worldConfigsPlaystyle),
+Vintagestory.Common/WorldConfig.cs-431-			worldConfigsCustom = new Dictionary<string, WorldConfigurationValue>(worldConfigsCustom),
+Vintagestory.Common/WorldConfig.cs-432-			MapsizeY = MapsizeY,
+Vintagestory.Common/WorldConfig.cs-433-			Seed = Seed,
+Vintagestory.Common/WorldConfig.cs-434-			IsNewWorld = IsNewWorld
+Vintagestory.Common/WorldConfig.cs-435-		};
+Vintagestory.Common/WorldConfig.cs-436-	}
+Vintagestory.Common/WorldConfig.cs-437-}

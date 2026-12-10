@@ -1,0 +1,1500 @@
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-45-		latestProperties.DayLight = game.GameWorldCalendar.DayLightStrength;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-46-		latestProperties.MoonLight = game.GameWorldCalendar.MoonLightStrength;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-47-		BlockPos asBlockPos = game.EntityPlayer.Pos.AsBlockPos;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-48-		latestProperties.PlayerChunkPos.X = asBlockPos.X / game.WorldMap.ClientChunkSize;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-49-		latestProperties.PlayerChunkPos.Y = asBlockPos.InternalY / game.WorldMap.ClientChunkSize;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-50-		latestProperties.PlayerChunkPos.Z = asBlockPos.Z / game.WorldMap.ClientChunkSize;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-51-		latestProperties.PlayerPosDiv8.X = asBlockPos.X / 8;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-52-		latestProperties.PlayerPosDiv8.Y = asBlockPos.InternalY / 8;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-53-		latestProperties.PlayerPosDiv8.Z = asBlockPos.Z / 8;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-54-		latestProperties.FallSpeed = game.EntityPlayer.Pos.Motion.Length();
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-55-		latestProperties.DistanceToSpawnPoint = (int)game.EntityPlayer.Pos.DistanceTo(game.player.SpawnPosition.ToVec3d());
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-56-		double y = game.EntityPlayer.Pos.Y;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs:57:		currentProperties.posY = (latestProperties.posY = (((double)game.SeaLevel < y) ? ((float)(y / (double)game.SeaLevel)) : ((float)((y - (double)game.SeaLevel) / (double)(game.WorldMap.MapSizeY - game.SeaLevel)))));
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-58-		currentProperties.sunSlight = (latestProperties.sunSlight = game.WorldMap.RelaxedBlockAccess.GetLightLevel(asBlockPos, EnumLightLevelType.OnlySunLight));
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-59-		currentProperties.Playstyle = (latestProperties.Playstyle = game.ServerInfo.Playstyle);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-60-		currentProperties.PlayListCode = (latestProperties.PlayListCode = game.ServerInfo.PlayListCode);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-61-		if (Math.Abs(latestProperties.FallSpeed - currentProperties.FallSpeed) > 0.005)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-62-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-63-			Trigger(EnumProperty.FallSpeed);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-64-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-65-		if (Math.Abs(latestProperties.EyesInWaterDepth - currentProperties.EyesInWaterDepth) > 0.005f || currentProperties.EyesInWaterDepth == 0f)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-66-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-67-			Trigger(EnumProperty.EyesInWaterDepth);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-68-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-69-		if (latestProperties.EyesInWaterColorShift != currentProperties.EyesInWaterColorShift)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-70-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-71-			Trigger(EnumProperty.EyesInWaterColorShift);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-72-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-73-		if (Math.Abs(latestProperties.EyesInLavaDepth - currentProperties.EyesInLavaDepth) > 0.005f)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-74-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-75-			Trigger(EnumProperty.EyesInLavaDepth);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-76-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-77-		if (latestProperties.EyesInLavaColorShift != currentProperties.EyesInLavaColorShift)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-78-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-79-			Trigger(EnumProperty.EyesInLavaColorShift);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-80-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-81-		if (latestProperties.DayLight != currentProperties.DayLight)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-82-		{
+--
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-1-using System.Collections.Generic;
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-2-
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-3-namespace Vintagestory.Client.NoObf;
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-4-
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-5-public class DashboardWorldConfigObj
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-6-{
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-7-	public string Seed;
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-8-
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-9-	public string PlayStyle;
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-10-
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-11-	public string PlayStyleLangCode;
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-12-
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs:13:	public int MapSizeY = 256;
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-14-
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-15-	public bool RepairMode;
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-16-
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-17-	public Dictionary<string, string> WorldConfiguration;
+Vintagestory.Client.NoObf/DashboardWorldConfigObj.cs-18-}
+--
+Vintagestory.Client.NoObf/ChunkCuller.cs-33-	private const long ExtraDimensionsStart = 4503599627370496L;
+Vintagestory.Client.NoObf/ChunkCuller.cs-34-
+Vintagestory.Client.NoObf/ChunkCuller.cs-35-	public ChunkCuller(ClientMain game)
+Vintagestory.Client.NoObf/ChunkCuller.cs-36-	{
+Vintagestory.Client.NoObf/ChunkCuller.cs-37-		this.game = game;
+Vintagestory.Client.NoObf/ChunkCuller.cs-38-		ClientSettings.Inst.AddWatcher<int>("viewDistance", genShellVectors);
+Vintagestory.Client.NoObf/ChunkCuller.cs-39-		genShellVectors(ClientSettings.ViewDistance);
+Vintagestory.Client.NoObf/ChunkCuller.cs-40-	}
+Vintagestory.Client.NoObf/ChunkCuller.cs-41-
+Vintagestory.Client.NoObf/ChunkCuller.cs-42-	private void genShellVectors(int viewDistance)
+Vintagestory.Client.NoObf/ChunkCuller.cs-43-	{
+Vintagestory.Client.NoObf/ChunkCuller.cs-44-		Vec2i[] octagonPoints = ShapeUtil.GetOctagonPoints(0, 0, viewDistance / 32 + 1);
+Vintagestory.Client.NoObf/ChunkCuller.cs:45:		int chunkMapSizeY = game.WorldMap.ChunkMapSizeY;
+Vintagestory.Client.NoObf/ChunkCuller.cs-46-		HashSet<Vec3i> hashSet = new HashSet<Vec3i>();
+Vintagestory.Client.NoObf/ChunkCuller.cs-47-		foreach (Vec2i vec2i in octagonPoints)
+Vintagestory.Client.NoObf/ChunkCuller.cs-48-		{
+Vintagestory.Client.NoObf/ChunkCuller.cs:49:			for (int j = -chunkMapSizeY; j <= chunkMapSizeY; j++)
+Vintagestory.Client.NoObf/ChunkCuller.cs-50-			{
+Vintagestory.Client.NoObf/ChunkCuller.cs-51-				hashSet.Add(new Vec3i(vec2i.X, j, vec2i.Y));
+Vintagestory.Client.NoObf/ChunkCuller.cs-52-			}
+Vintagestory.Client.NoObf/ChunkCuller.cs-53-		}
+Vintagestory.Client.NoObf/ChunkCuller.cs-54-		for (int k = 0; k < viewDistance / 32 + 1; k++)
+Vintagestory.Client.NoObf/ChunkCuller.cs-55-		{
+Vintagestory.Client.NoObf/ChunkCuller.cs-56-			octagonPoints = ShapeUtil.GetOctagonPoints(0, 0, k);
+Vintagestory.Client.NoObf/ChunkCuller.cs-57-			foreach (Vec2i vec2i2 in octagonPoints)
+Vintagestory.Client.NoObf/ChunkCuller.cs-58-			{
+Vintagestory.Client.NoObf/ChunkCuller.cs:59:				hashSet.Add(new Vec3i(vec2i2.X, -chunkMapSizeY, vec2i2.Y));
+Vintagestory.Client.NoObf/ChunkCuller.cs:60:				hashSet.Add(new Vec3i(vec2i2.X, chunkMapSizeY, vec2i2.Y));
+Vintagestory.Client.NoObf/ChunkCuller.cs-61-			}
+Vintagestory.Client.NoObf/ChunkCuller.cs-62-		}
+Vintagestory.Client.NoObf/ChunkCuller.cs-63-		cubicShellPositions = hashSet.ToArray();
+Vintagestory.Client.NoObf/ChunkCuller.cs-64-	}
+Vintagestory.Client.NoObf/ChunkCuller.cs-65-
+Vintagestory.Client.NoObf/ChunkCuller.cs-66-	public void CullInvisibleChunks()
+Vintagestory.Client.NoObf/ChunkCuller.cs-67-	{
+Vintagestory.Client.NoObf/ChunkCuller.cs-68-		if (!ClientSettings.Occlusionculling || game.WorldMap.chunks.Count < 100)
+Vintagestory.Client.NoObf/ChunkCuller.cs-69-		{
+Vintagestory.Client.NoObf/ChunkCuller.cs-70-			if (nowOff)
+Vintagestory.Client.NoObf/ChunkCuller.cs-71-			{
+Vintagestory.Client.NoObf/ChunkCuller.cs-72-				return;
+Vintagestory.Client.NoObf/ChunkCuller.cs-73-			}
+Vintagestory.Client.NoObf/ChunkCuller.cs-74-			ClientChunk.bufIndex = 1;
+Vintagestory.Client.NoObf/ChunkCuller.cs-75-			lock (game.WorldMap.chunksLock)
+Vintagestory.Client.NoObf/ChunkCuller.cs-76-			{
+Vintagestory.Client.NoObf/ChunkCuller.cs-77-				foreach (KeyValuePair<long, ClientChunk> chunk in game.WorldMap.chunks)
+Vintagestory.Client.NoObf/ChunkCuller.cs-78-				{
+Vintagestory.Client.NoObf/ChunkCuller.cs-79-					if (chunk.Key / 4503599627370496L != 1)
+Vintagestory.Client.NoObf/ChunkCuller.cs-80-					{
+Vintagestory.Client.NoObf/ChunkCuller.cs-81-						chunk.Value.SetVisible(visible: true);
+Vintagestory.Client.NoObf/ChunkCuller.cs-82-					}
+Vintagestory.Client.NoObf/ChunkCuller.cs-83-				}
+Vintagestory.Client.NoObf/ChunkCuller.cs-84-			}
+Vintagestory.Client.NoObf/ChunkCuller.cs-85-			ClientChunk.bufIndex = 0;
+--
+Vintagestory.Client.NoObf/ChunkCuller.cs-95-			}
+Vintagestory.Client.NoObf/ChunkCuller.cs-96-			nowOff = true;
+Vintagestory.Client.NoObf/ChunkCuller.cs-97-			return;
+Vintagestory.Client.NoObf/ChunkCuller.cs-98-		}
+Vintagestory.Client.NoObf/ChunkCuller.cs-99-		nowOff = false;
+Vintagestory.Client.NoObf/ChunkCuller.cs-100-		Vec3d cameraPos = game.player.Entity.CameraPos;
+Vintagestory.Client.NoObf/ChunkCuller.cs-101-		if (centerpos.Equals((int)cameraPos.X / 32, (int)cameraPos.Y / 32, (int)cameraPos.Z / 32) && Math.Abs(game.chunkPositionsForRegenTrav.Count - qCount) < 10)
+Vintagestory.Client.NoObf/ChunkCuller.cs-102-		{
+Vintagestory.Client.NoObf/ChunkCuller.cs-103-			return;
+Vintagestory.Client.NoObf/ChunkCuller.cs-104-		}
+Vintagestory.Client.NoObf/ChunkCuller.cs-105-		qCount = game.chunkPositionsForRegenTrav.Count;
+Vintagestory.Client.NoObf/ChunkCuller.cs-106-		centerpos.Set((int)(cameraPos.X / 32.0), (int)(cameraPos.Y / 32.0), (int)(cameraPos.Z / 32.0));
+Vintagestory.Client.NoObf/ChunkCuller.cs:107:		isAboveHeightLimit = centerpos.Y >= game.WorldMap.ChunkMapSizeY;
+Vintagestory.Client.NoObf/ChunkCuller.cs-108-		lock (game.WorldMap.chunksLock)
+Vintagestory.Client.NoObf/ChunkCuller.cs-109-		{
+Vintagestory.Client.NoObf/ChunkCuller.cs-110-			Dictionary<long, ClientChunk> chunks = game.WorldMap.chunks;
+Vintagestory.Client.NoObf/ChunkCuller.cs-111-			foreach (KeyValuePair<long, ClientChunk> item in chunks)
+Vintagestory.Client.NoObf/ChunkCuller.cs-112-			{
+Vintagestory.Client.NoObf/ChunkCuller.cs-113-				item.Value.SetVisible(visible: false);
+Vintagestory.Client.NoObf/ChunkCuller.cs-114-			}
+Vintagestory.Client.NoObf/ChunkCuller.cs-115-			for (int i = -1; i <= 1; i++)
+Vintagestory.Client.NoObf/ChunkCuller.cs-116-			{
+Vintagestory.Client.NoObf/ChunkCuller.cs-117-				for (int j = -1; j <= 2; j++)
+Vintagestory.Client.NoObf/ChunkCuller.cs-118-				{
+Vintagestory.Client.NoObf/ChunkCuller.cs-119-					for (int k = -1; k <= 1; k++)
+Vintagestory.Client.NoObf/ChunkCuller.cs-120-					{
+Vintagestory.Client.NoObf/ChunkCuller.cs-121-						long key = game.WorldMap.ChunkIndex3D(new ChunkPos(i + centerpos.X, j + centerpos.Y, k + centerpos.Z));
+Vintagestory.Client.NoObf/ChunkCuller.cs-122-						if (chunks.TryGetValue(key, out var value))
+Vintagestory.Client.NoObf/ChunkCuller.cs-123-						{
+Vintagestory.Client.NoObf/ChunkCuller.cs-124-							value.SetVisible(visible: true);
+Vintagestory.Client.NoObf/ChunkCuller.cs-125-						}
+Vintagestory.Client.NoObf/ChunkCuller.cs-126-					}
+Vintagestory.Client.NoObf/ChunkCuller.cs-127-				}
+Vintagestory.Client.NoObf/ChunkCuller.cs-128-			}
+Vintagestory.Client.NoObf/ChunkCuller.cs-129-		}
+Vintagestory.Client.NoObf/ChunkCuller.cs-130-		for (int l = 0; l < cubicShellPositions.Length; l++)
+Vintagestory.Client.NoObf/ChunkCuller.cs-131-		{
+Vintagestory.Client.NoObf/ChunkCuller.cs-132-			Vec3i toPosRel = cubicShellPositions[l];
+--
+Vintagestory.Client.NoObf/ClientMain.cs-603-	List<EntityProperties> IWorldAccessor.EntityTypes => EntityTypes;
+Vintagestory.Client.NoObf/ClientMain.cs-604-
+Vintagestory.Client.NoObf/ClientMain.cs-605-	public IPlayer[] AllOnlinePlayers => PlayersByUid.Values.Select((ClientPlayer player) => player).ToArray();
+Vintagestory.Client.NoObf/ClientMain.cs-606-
+Vintagestory.Client.NoObf/ClientMain.cs-607-	public IPlayer[] AllPlayers => PlayersByUid.Values.Select((ClientPlayer player) => player).ToArray();
+Vintagestory.Client.NoObf/ClientMain.cs-608-
+Vintagestory.Client.NoObf/ClientMain.cs-609-	float[] IWorldAccessor.BlockLightLevels => WorldMap.BlockLightLevels;
+Vintagestory.Client.NoObf/ClientMain.cs-610-
+Vintagestory.Client.NoObf/ClientMain.cs-611-	float[] IWorldAccessor.SunLightLevels => WorldMap.SunLightLevels;
+Vintagestory.Client.NoObf/ClientMain.cs-612-
+Vintagestory.Client.NoObf/ClientMain.cs-613-	public int SeaLevel => ClientWorldMap.seaLevel;
+Vintagestory.Client.NoObf/ClientMain.cs-614-
+Vintagestory.Client.NoObf/ClientMain.cs:615:	public int MapSizeY => WorldMap.MapSizeY;
+Vintagestory.Client.NoObf/ClientMain.cs-616-
+Vintagestory.Client.NoObf/ClientMain.cs-617-	int IWorldAccessor.SunBrightness => WorldMap.SunBrightness;
+Vintagestory.Client.NoObf/ClientMain.cs-618-
+Vintagestory.Client.NoObf/ClientMain.cs-619-	public bool EntityDebugMode { get; set; }
+Vintagestory.Client.NoObf/ClientMain.cs-620-
+Vintagestory.Client.NoObf/ClientMain.cs-621-	bool IClientWorldAccessor.ForceLiquidSelectable
+Vintagestory.Client.NoObf/ClientMain.cs-622-	{
+Vintagestory.Client.NoObf/ClientMain.cs-623-		get
+Vintagestory.Client.NoObf/ClientMain.cs-624-		{
+Vintagestory.Client.NoObf/ClientMain.cs-625-			return forceLiquidSelectable;
+Vintagestory.Client.NoObf/ClientMain.cs-626-		}
+Vintagestory.Client.NoObf/ClientMain.cs-627-		set
+Vintagestory.Client.NoObf/ClientMain.cs-628-		{
+Vintagestory.Client.NoObf/ClientMain.cs-629-			forceLiquidSelectable = value;
+Vintagestory.Client.NoObf/ClientMain.cs-630-		}
+Vintagestory.Client.NoObf/ClientMain.cs-631-	}
+Vintagestory.Client.NoObf/ClientMain.cs-632-
+Vintagestory.Client.NoObf/ClientMain.cs-633-	public CollisionTester CollisionTester => collTester;
+Vintagestory.Client.NoObf/ClientMain.cs-634-
+Vintagestory.Client.NoObf/ClientMain.cs-635-	Dictionary<long, Entity> IClientWorldAccessor.LoadedEntities => LoadedEntities;
+Vintagestory.Client.NoObf/ClientMain.cs-636-
+Vintagestory.Client.NoObf/ClientMain.cs-637-	public Dictionary<int, IMiniDimension> MiniDimensions => ((ClientWorldMap)worldmap).dimensions;
+Vintagestory.Client.NoObf/ClientMain.cs-638-
+Vintagestory.Client.NoObf/ClientMain.cs-639-	public ICoreAPI Api => api;
+Vintagestory.Client.NoObf/ClientMain.cs-640-
+--
+Vintagestory.Client.NoObf/ClientMain.cs-2845-	public bool TryGetMiniDimension(Vec3i origin, out IMiniDimension dimension)
+Vintagestory.Client.NoObf/ClientMain.cs-2846-	{
+Vintagestory.Client.NoObf/ClientMain.cs-2847-		return MiniDimensions.TryGetValue(BlockAccessorMovable.CalcSubDimensionId(origin), out dimension);
+Vintagestory.Client.NoObf/ClientMain.cs-2848-	}
+Vintagestory.Client.NoObf/ClientMain.cs-2849-
+Vintagestory.Client.NoObf/ClientMain.cs-2850-	public void SetBlocksPreviewDimension(int dimId)
+Vintagestory.Client.NoObf/ClientMain.cs-2851-	{
+Vintagestory.Client.NoObf/ClientMain.cs-2852-		Dimensions.BlocksPreviewSubDimension_Client = dimId;
+Vintagestory.Client.NoObf/ClientMain.cs-2853-	}
+Vintagestory.Client.NoObf/ClientMain.cs-2854-
+Vintagestory.Client.NoObf/ClientMain.cs-2855-	public void SetChunkColumnVisible(int cx, int cz, int dimension)
+Vintagestory.Client.NoObf/ClientMain.cs-2856-	{
+Vintagestory.Client.NoObf/ClientMain.cs:2857:		for (int i = 0; i < worldmap.chunkMapSizeY; i++)
+Vintagestory.Client.NoObf/ClientMain.cs-2858-		{
+Vintagestory.Client.NoObf/ClientMain.cs-2859-			long key = worldmap.ChunkIndex3D(new ChunkPos(cx, i, cz, dimension));
+Vintagestory.Client.NoObf/ClientMain.cs-2860-			if (WorldMap.chunks.TryGetValue(key, out var value))
+Vintagestory.Client.NoObf/ClientMain.cs-2861-			{
+Vintagestory.Client.NoObf/ClientMain.cs-2862-				int bufIndex = ClientChunk.bufIndex;
+Vintagestory.Client.NoObf/ClientMain.cs-2863-				ClientChunk.bufIndex = 0;
+Vintagestory.Client.NoObf/ClientMain.cs-2864-				value.SetVisible(visible: true);
+Vintagestory.Client.NoObf/ClientMain.cs-2865-				ClientChunk.bufIndex = 1;
+Vintagestory.Client.NoObf/ClientMain.cs-2866-				value.SetVisible(visible: true);
+Vintagestory.Client.NoObf/ClientMain.cs-2867-				ClientChunk.bufIndex = bufIndex;
+Vintagestory.Client.NoObf/ClientMain.cs-2868-			}
+Vintagestory.Client.NoObf/ClientMain.cs-2869-		}
+Vintagestory.Client.NoObf/ClientMain.cs-2870-	}
+Vintagestory.Client.NoObf/ClientMain.cs-2871-
+Vintagestory.Client.NoObf/ClientMain.cs-2872-	public Entity SpawnItemEntity(ItemStack itemstack, Vec3d position, Vec3d velocity = null)
+Vintagestory.Client.NoObf/ClientMain.cs-2873-	{
+Vintagestory.Client.NoObf/ClientMain.cs-2874-		return null;
+Vintagestory.Client.NoObf/ClientMain.cs-2875-	}
+Vintagestory.Client.NoObf/ClientMain.cs-2876-
+Vintagestory.Client.NoObf/ClientMain.cs-2877-	public Entity SpawnItemEntity(ItemStack itemstack, BlockPos pos, Vec3d velocity = null)
+Vintagestory.Client.NoObf/ClientMain.cs-2878-	{
+Vintagestory.Client.NoObf/ClientMain.cs-2879-		return null;
+Vintagestory.Client.NoObf/ClientMain.cs-2880-	}
+Vintagestory.Client.NoObf/ClientMain.cs-2881-
+Vintagestory.Client.NoObf/ClientMain.cs-2882-	public void SpawnEntity(Entity entity)
+--
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-12-	internal ChunkIlluminator chunkIlluminator;
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-13-
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-14-	public override string Name => "relight";
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-15-
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-16-	public ClientSystemRelight(ClientMain game)
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-17-		: base(game)
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-18-	{
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-19-		chunkIlluminator = new ChunkIlluminator(game.WorldMap, new BlockAccessorRelaxed(game.WorldMap, game, synchronize: false, relight: false), game.WorldMap.ClientChunkSize);
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-20-	}
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-21-
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-22-	public override void OnBlockTexturesLoaded()
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-23-	{
+Vintagestory.Client.NoObf/ClientSystemRelight.cs:24:		chunkIlluminator.InitForWorld(game.Blocks, (ushort)game.WorldMap.SunBrightness, game.WorldMap.MapSizeX, game.WorldMap.MapSizeY, game.WorldMap.MapSizeZ);
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-25-	}
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-26-
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-27-	public override int SeperateThreadTickIntervalMs()
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-28-	{
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-29-		return 10;
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-30-	}
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-31-
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-32-	public override void OnSeperateThreadGameTick(float dt)
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-33-	{
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-34-		ProcessLightingQueue();
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-35-	}
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-36-
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-37-	public void ProcessLightingQueue()
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-38-	{
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-39-		EntityPos playerPos = game.player?.Entity?.Pos;
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-40-		while (game.WorldMap.LightingTasks.Count > 0)
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-41-		{
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-42-			UpdateLightingTask updateLightingTask = null;
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-43-			lock (game.WorldMap.LightingTasksLock)
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-44-			{
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-45-				updateLightingTask = game.WorldMap.LightingTasks.Dequeue();
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-46-			}
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-47-			if (updateLightingTask == null)
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-48-			{
+Vintagestory.Client.NoObf/ClientSystemRelight.cs-49-				break;
+--
+Vintagestory.Client.NoObf/DashboardWorldConfigPart.cs-1-namespace Vintagestory.Client.NoObf;
+Vintagestory.Client.NoObf/DashboardWorldConfigPart.cs-2-
+Vintagestory.Client.NoObf/DashboardWorldConfigPart.cs-3-public class DashboardWorldConfigPart
+Vintagestory.Client.NoObf/DashboardWorldConfigPart.cs-4-{
+Vintagestory.Client.NoObf/DashboardWorldConfigPart.cs:5:	public int MapSizeY;
+Vintagestory.Client.NoObf/DashboardWorldConfigPart.cs-6-
+Vintagestory.Client.NoObf/DashboardWorldConfigPart.cs-7-	public DashboardWorldConfigObj WorldConfig;
+Vintagestory.Client.NoObf/DashboardWorldConfigPart.cs-8-}
+--
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-51-				long key2 = MapUtil.Index3dL(packet.UnloadChunk.X[j], packet.UnloadChunk.Y[j], packet.UnloadChunk.Z[j], index3dMulX, index3dMulZ);
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-52-				game.WorldMap.chunks.TryGetValue(key2, out var value2);
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-53-				value2?.Dispose();
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-54-				game.WorldMap.chunks.Remove(key2);
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-55-			}
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-56-		}
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-57-		foreach (Vec2i item in hashSet)
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-58-		{
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-59-			int x2 = item.X;
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-60-			int y = item.Y;
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-61-			bool flag = false;
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-62-			int num3 = 0;
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs:63:			while (!flag && num3 < game.WorldMap.ChunkMapSizeY)
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-64-			{
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-65-				flag |= game.WorldMap.GetChunk(x2, num3, y) != null;
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-66-				num3++;
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-67-			}
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-68-			if (!flag)
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-69-			{
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-70-				game.WorldMap.MapChunks.Remove(game.WorldMap.MapChunkIndex2D(x2, y));
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-71-			}
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-72-		}
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-73-		ScreenManager.FrameProfiler.Mark("doneUnlCh");
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-74-	}
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-75-
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-76-	private void UnloadChunk(ClientChunk clientchunk)
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-77-	{
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-78-		if (clientchunk == null)
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-79-		{
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-80-			return;
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-81-		}
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-82-		clientchunk.RemoveDataPoolLocations(game.chunkRenderer);
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-83-		for (int i = 0; i < clientchunk.EntitiesCount; i++)
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-84-		{
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-85-			Entity entity = clientchunk.Entities[i];
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-86-			if (entity != null && (game.EntityPlayer == null || entity.EntityId != game.EntityPlayer.EntityId))
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-87-			{
+Vintagestory.Client.NoObf/SystemUnloadChunks.cs-88-				EntityDespawnData entityDespawnData = new EntityDespawnData
+--
+Vintagestory.Client.NoObf/ChunkTesselator.cs-191-			}
+Vintagestory.Client.NoObf/ChunkTesselator.cs-192-		}
+Vintagestory.Client.NoObf/ChunkTesselator.cs-193-		OnReloadShapes();
+Vintagestory.Client.NoObf/ChunkTesselator.cs-194-		TileSideEnum.MoveIndex[0] = -34;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-195-		TileSideEnum.MoveIndex[1] = 1;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-196-		TileSideEnum.MoveIndex[2] = 34;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-197-		TileSideEnum.MoveIndex[3] = -1;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-198-		TileSideEnum.MoveIndex[4] = 1156;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-199-		TileSideEnum.MoveIndex[5] = -1156;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-200-		currentChunkDraw32 = new byte[32768];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-201-		currentChunkDrawFluids = new byte[32768];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-202-		mapsizex = game.WorldMap.MapSizeX;
+Vintagestory.Client.NoObf/ChunkTesselator.cs:203:		mapsizey = game.WorldMap.MapSizeY;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-204-		mapsizez = game.WorldMap.MapSizeZ;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-205-		mapsizeChunksx = mapsizex / 32;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-206-		mapsizeChunksy = mapsizey / 32;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-207-		mapsizeChunksz = mapsizez / 32;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-208-		Array values = Enum.GetValues(typeof(EnumChunkRenderPass));
+Vintagestory.Client.NoObf/ChunkTesselator.cs-209-		centerModeldataByRenderPassByLodLevel = new MeshData[4][][];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-210-		edgeModeldataByRenderPassByLodLevel = new MeshData[4][][];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-211-		for (int j = 0; j < 4; j++)
+Vintagestory.Client.NoObf/ChunkTesselator.cs-212-		{
+Vintagestory.Client.NoObf/ChunkTesselator.cs-213-			centerModeldataByRenderPassByLodLevel[j] = new MeshData[values.Length][];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-214-			edgeModeldataByRenderPassByLodLevel[j] = new MeshData[values.Length][];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-215-		}
+Vintagestory.Client.NoObf/ChunkTesselator.cs-216-		ReloadTextures();
+Vintagestory.Client.NoObf/ChunkTesselator.cs-217-		int count = game.Blocks.Count;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-218-		isPartiallyTransparent = new bool[count];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-219-		isLiquidBlock = new bool[count];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-220-		for (int k = 0; k < count; k++)
+Vintagestory.Client.NoObf/ChunkTesselator.cs-221-		{
+Vintagestory.Client.NoObf/ChunkTesselator.cs-222-			Block block = game.Blocks[k];
+Vintagestory.Client.NoObf/ChunkTesselator.cs-223-			isPartiallyTransparent[k] = !block.AllSidesOpaque;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-224-			isLiquidBlock[k] = block.MatterState == EnumMatterState.Liquid;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-225-		}
+Vintagestory.Client.NoObf/ChunkTesselator.cs-226-		ClientEventManager eventManager = game.eventManager;
+Vintagestory.Client.NoObf/ChunkTesselator.cs-227-		if (eventManager != null)
+Vintagestory.Client.NoObf/ChunkTesselator.cs-228-		{
+--
+Vintagestory.Client.NoObf/ClientWorldMap.cs-71-	public IBlockAccessor BulkMinimalBlockAccess;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-72-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-73-	public object LightingTasksLock = new object();
+Vintagestory.Client.NoObf/ClientWorldMap.cs-74-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-75-	public Queue<UpdateLightingTask> LightingTasks = new Queue<UpdateLightingTask>();
+Vintagestory.Client.NoObf/ClientWorldMap.cs-76-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-77-	private bool lightsGo;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-78-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-79-	private bool blockTexturesGo;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-80-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-81-	private int regionMapSizeX;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-82-
+Vintagestory.Client.NoObf/ClientWorldMap.cs:83:	private int regionMapSizeY;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-84-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-85-	private int regionMapSizeZ;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-86-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-87-	private int[] placeHolderClimateMap;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-88-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-89-	public static int seaLevel = 110;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-90-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-91-	public override Vec3i MapSize => mapsize;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-92-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-93-	ILogger IChunkProvider.Logger => ScreenManager.Platform.Logger;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-94-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-95-	public override ILogger Logger => ScreenManager.Platform.Logger;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-96-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-97-	public override int ChunkSize => ClientChunkSize;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-98-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-99-	public override int ChunkSizeMask => ClientChunkSize - 1;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-100-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-101-	public int MapRegionSizeInChunks => RegionSize / ServerChunkSize;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-102-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-103-	public override int MapSizeX => mapsize.X;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-104-
+Vintagestory.Client.NoObf/ClientWorldMap.cs:105:	public override int MapSizeY => mapsize.Y;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-106-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-107-	public override int MapSizeZ => mapsize.Z;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-108-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-109-	internal int MapChunkMapSizeX => mapsize.X / ServerChunkSize;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-110-
+Vintagestory.Client.NoObf/ClientWorldMap.cs:111:	internal int MapChunkMapSizeY => mapsize.Y / ServerChunkSize;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-112-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-113-	internal int MapChunkMapSizeZ => mapsize.Z / ServerChunkSize;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-114-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-115-	public override int RegionMapSizeX => regionMapSizeX;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-116-
+Vintagestory.Client.NoObf/ClientWorldMap.cs:117:	public override int RegionMapSizeY => regionMapSizeY;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-118-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-119-	public override int RegionMapSizeZ => regionMapSizeZ;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-120-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-121-	public override IList<Block> Blocks => game.Blocks;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-122-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-123-	public override Dictionary<AssetLocation, Block> BlocksByCode => game.BlocksByCode;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-124-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-125-	public override IWorldAccessor World => game;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-126-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-127-	public override int RegionSize => regionSize;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-128-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-129-	public override List<LandClaim> All => LandClaims;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-130-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-131-	public override bool DebugClaimPrivileges => false;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-132-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-133-	public ClientWorldMap(ClientMain game)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-134-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-135-		this.game = game;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-136-		ClientChunkSize = 32;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-137-		chunkDataPool = new ClientChunkDataPool(ClientChunkSize, game);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-138-		game.RegisterGameTickListener((float dt) =>
+Vintagestory.Client.NoObf/ClientWorldMap.cs-139-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-140-			chunkDataPool.SlowDispose();
+Vintagestory.Client.NoObf/ClientWorldMap.cs-141-		}, 1033);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-142-		ClientSettings.Inst.AddWatcher<int>("optimizeRamMode", updateChunkDataPoolTresholds);
+--
+Vintagestory.Client.NoObf/ClientWorldMap.cs-187-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-188-		else
+Vintagestory.Client.NoObf/ClientWorldMap.cs-189-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-190-			lightsGo = true;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-191-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-192-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-193-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-194-	public void OnBlocksAndLightLevelsReceived()
+Vintagestory.Client.NoObf/ClientWorldMap.cs-195-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-196-		EmptyChunk = ClientChunk.CreateNew(chunkDataPool);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-197-		ushort num = (ushort)SunBrightness;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-198-		EmptyChunk.Lighting.FillWithSunlight(num);
+Vintagestory.Client.NoObf/ClientWorldMap.cs:199:		chunkIlluminator.InitForWorld(game.Blocks, num, MapSizeX, MapSizeY, MapSizeZ);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-200-		EmptyChunk.Empty = true;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-201-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-202-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-203-	public void BlockTexturesLoaded()
+Vintagestory.Client.NoObf/ClientWorldMap.cs-204-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-205-		PopulateColorMaps();
+Vintagestory.Client.NoObf/ClientWorldMap.cs-206-		if (lightsGo)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-207-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-208-			OnBlocksAndLightLevelsReceived();
+Vintagestory.Client.NoObf/ClientWorldMap.cs-209-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-210-		else
+Vintagestory.Client.NoObf/ClientWorldMap.cs-211-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-212-			blockTexturesGo = true;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-213-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-214-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-215-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-216-	public int LoadColorMaps()
+Vintagestory.Client.NoObf/ClientWorldMap.cs-217-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-218-		int num = 0;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-219-		foreach (KeyValuePair<string, ColorMap> colorMap in game.ColorMaps)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-220-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-221-			if (game.disposed)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-222-			{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-223-				return num;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-224-			}
+--
+Vintagestory.Client.NoObf/ClientWorldMap.cs-866-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-867-			MarkChunkDirty_OnNeighbourChunkLoad(cx, cy, cz + 1);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-868-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-869-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-870-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-871-	private void MarkChunkDirty_OnNeighbourChunkLoad(int cx, int cy, int cz)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-872-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-873-		MarkChunkDirty(cx, cy, cz, false, false, null, false, true);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-874-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-875-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-876-	public bool IsValidChunkPosFast(int chunkX, int chunkY, int chunkZ)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-877-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs:878:		if (chunkX >= 0 && chunkY >= 0 && chunkZ >= 0 && chunkX < ChunkMapSizeX && chunkY < chunkMapSizeY)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-879-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-880-			return chunkZ < ChunkMapSizeZ;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-881-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-882-		return false;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-883-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-884-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-885-	public bool IsChunkRendered(int cx, int cy, int cz)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-886-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-887-		if (GetChunk(cx, cy, cz) is ClientChunk clientChunk)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-888-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-889-			return clientChunk.quantityDrawn > 0;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-890-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-891-		return false;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-892-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-893-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-894-	public bool IsChunkRendered(EntityPos ePos)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-895-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-896-		ClientChunk chunkAtBlockPos = GetChunkAtBlockPos((int)ePos.X, (int)ePos.InternalY, (int)ePos.Z);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-897-		if (chunkAtBlockPos != null)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-898-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-899-			return chunkAtBlockPos.quantityDrawn > 0;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-900-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-901-		return false;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-902-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-903-
+--
+Vintagestory.Client.NoObf/ClientWorldMap.cs-946-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-947-	public override IWorldChunk GetChunkNonLocking(int chunkX, int chunkY, int chunkZ)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-948-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-949-		long key = MapUtil.Index3dL(chunkX, chunkY, chunkZ, index3dMulX, index3dMulZ);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-950-		chunks.TryGetValue(key, out var value);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-951-		return value;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-952-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-953-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-954-	public void OnMapSizeReceived(Vec3i mapSize, Vec3i regionMapSize)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-955-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-956-		mapsize = new Vec3i(mapSize.X, mapSize.Y, mapSize.Z);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-957-		chunks = new Dictionary<long, ClientChunk>();
+Vintagestory.Client.NoObf/ClientWorldMap.cs:958:		chunkMapSizeY = mapSize.Y / 32;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-959-		index3dMulX = 2097152;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-960-		index3dMulZ = 2097152;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-961-		regionMapSizeX = regionMapSize.X;
+Vintagestory.Client.NoObf/ClientWorldMap.cs:962:		regionMapSizeY = regionMapSize.Y;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-963-		regionMapSizeZ = regionMapSize.Z;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-964-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-965-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-966-	public override IWorldChunk GetChunkAtPos(int posX, int posY, int posZ)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-967-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-968-		return GetChunkAtBlockPos(posX, posY, posZ);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-969-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-970-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-971-	public override void SpawnBlockEntity(string classname, BlockPos position, ItemStack byItemStack = null)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-972-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-973-		ClientChunk clientChunk = (ClientChunk)GetChunk(position);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-974-		if (clientChunk != null)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-975-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-976-			Block localBlockAtBlockPos = clientChunk.GetLocalBlockAtBlockPos(game, position);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-977-			BlockEntity blockEntity = ClientMain.ClassRegistry.CreateBlockEntity(classname);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-978-			blockEntity.Pos = position.Copy();
+Vintagestory.Client.NoObf/ClientWorldMap.cs-979-			blockEntity.CreateBehaviors(localBlockAtBlockPos, game);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-980-			blockEntity.Initialize(game.api);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-981-			clientChunk.AddBlockEntity(blockEntity);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-982-			blockEntity.OnBlockPlaced(byItemStack);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-983-			clientChunk.MarkModified();
+Vintagestory.Client.NoObf/ClientWorldMap.cs-984-			MarkBlockEntityDirty(blockEntity.Pos);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-985-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-986-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-987-
+--
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1137-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1138-		long key = MapRegionIndex2D(regionX, regionZ);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1139-		if (MapRegions.TryGetValue(key, out var value))
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1140-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1141-			game.api.eventapi.TriggerMapregionUnloaded(new Vec2i(regionX, regionZ), value);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1142-			MapRegions.Remove(key);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1143-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1144-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1145-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1146-	public override ClimateCondition GetClimateAt(BlockPos pos, EnumGetClimateMode mode = EnumGetClimateMode.WorldGenValues, double totalDays = 0.0)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1147-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1148-		int climate = GetClimate(pos.X, pos.Z);
+Vintagestory.Client.NoObf/ClientWorldMap.cs:1149:		float posYRel = ((float)pos.Y - (float)seaLevel) / ((float)MapSizeY - (float)seaLevel);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1150-		float scaledAdjustedTemperatureFloatClient = Climate.GetScaledAdjustedTemperatureFloatClient((climate >> 16) & 0xFF, pos.Y - seaLevel);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1151-		float num = Climate.GetRainFall((climate >> 8) & 0xFF, pos.Y);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1152-		float fertility = (float)Climate.GetFertility((int)num, scaledAdjustedTemperatureFloatClient, posYRel) / 255f;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1153-		num /= 255f;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1154-		ClimateCondition climate2 = new ClimateCondition
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1155-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1156-			Temperature = scaledAdjustedTemperatureFloatClient,
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1157-			Rainfall = num,
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1158-			WorldgenRainfall = num,
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1159-			WorldGenTemperature = scaledAdjustedTemperatureFloatClient,
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1160-			Fertility = fertility,
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1161-			GeologicActivity = (float)(climate & 0xFF) / 255f
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1162-		};
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1163-		if (mode == EnumGetClimateMode.NowValues)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1164-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1165-			totalDays = game.Calendar.TotalDays;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1166-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1167-		game.eventManager?.TriggerOnGetClimate(ref climate2, pos, mode, totalDays);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1168-		return climate2;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1169-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1170-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1171-	public override ClimateCondition GetClimateAt(BlockPos pos, ClimateCondition baseClimate, EnumGetClimateMode mode, double totalDays)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1172-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1173-		baseClimate.Rainfall = baseClimate.WorldgenRainfall;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1174-		baseClimate.Temperature = baseClimate.WorldGenTemperature;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1175-		game.eventManager?.TriggerOnGetClimate(ref baseClimate, pos, mode, totalDays);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1176-		return baseClimate;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1177-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1178-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1179-	public override ClimateCondition GetClimateAt(BlockPos pos, int climate)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1180-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1181-		float scaledAdjustedTemperatureFloatClient = Climate.GetScaledAdjustedTemperatureFloatClient((climate >> 16) & 0xFF, pos.Y - seaLevel);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1182-		float num = Climate.GetRainFall((climate >> 8) & 0xFF, pos.Y);
+Vintagestory.Client.NoObf/ClientWorldMap.cs:1183:		float posYRel = ((float)pos.Y - (float)seaLevel) / ((float)MapSizeY - (float)seaLevel);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1184-		ClimateCondition climate2 = new ClimateCondition
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1185-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1186-			Temperature = scaledAdjustedTemperatureFloatClient,
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1187-			Rainfall = num / 255f,
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1188-			Fertility = (float)Climate.GetFertility((int)num, scaledAdjustedTemperatureFloatClient, posYRel) / 255f
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1189-		};
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1190-		game.eventManager?.TriggerOnGetClimate(ref climate2, pos, EnumGetClimateMode.NowValues, game.Calendar.TotalDays);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1191-		return climate2;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1192-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1193-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1194-	public override Vec3d GetWindSpeedAt(BlockPos pos)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1195-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1196-		return GetWindSpeedAt(new Vec3d(pos.X, pos.Y, pos.Z));
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1197-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1198-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1199-	public override Vec3d GetWindSpeedAt(Vec3d pos)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1200-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1201-		Vec3d windSpeed = new Vec3d();
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1202-		game.eventManager?.TriggerOnGetWindSpeed(pos, ref windSpeed);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1203-		return windSpeed;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1204-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1205-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1206-	public override void DamageBlock(BlockPos pos, BlockFacing facing, float damage, IPlayer dualCallByPlayer = null)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1207-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-1208-		Block block = RelaxedBlockAccess.GetBlock(pos);
+--
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-166-		game.ServerInfo.Playstyle = packet.Identification.PlayStyle;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-167-		game.ServerInfo.PlayListCode = packet.Identification.PlayListCode;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-168-		game.ServerInfo.RequiresRemappings = packet.Identification.RequireRemapping > 0;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-169-		for (int i = 0; i < game.clientSystems.Length; i++)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-170-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-171-			game.clientSystems[i].OnServerIdentificationReceived();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-172-			if (!game.IsSingleplayer && game.clientSystems[i] is SystemModHandler)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-173-			{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-174-				AfterAssetsLoaded();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-175-			}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-176-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-177-		game.Platform.Logger.Notification("Processed server identification");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs:178:		if (packet.Identification.MapSizeX != game.WorldMap.MapSizeX || packet.Identification.MapSizeY != game.WorldMap.MapSizeY || packet.Identification.MapSizeZ != game.WorldMap.MapSizeZ)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-179-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs:180:			game.WorldMap.OnMapSizeReceived(new Vec3i(packet.Identification.MapSizeX, packet.Identification.MapSizeY, packet.Identification.MapSizeZ), new Vec3i(packet.Identification.RegionMapSizeX, packet.Identification.RegionMapSizeY, packet.Identification.RegionMapSizeZ));
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-181-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-182-		game.Platform.Logger.Notification("Map initialized");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-183-	}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-184-
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-185-	private static List<ModId> parseMods(Packet_ModId[] mods, int modCount)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-186-	{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-187-		List<ModId> list = new List<ModId>();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-188-		for (int i = 0; i < modCount; i++)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-189-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-190-			Packet_ModId packet_ModId = mods[i];
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-191-			ModId item = new ModId
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-192-			{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-193-				Id = packet_ModId.Modid,
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-194-				Version = packet_ModId.Version,
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-195-				Name = packet_ModId.Name,
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-196-				NetworkVersion = packet_ModId.Networkversion,
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-197-				RequiredOnClient = packet_ModId.RequiredOnClient
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-198-			};
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-199-			list.Add(item);
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-200-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-201-		return list;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-202-	}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-203-
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-204-	private void HandleWorldMetaData(Packet_Server packet)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-205-	{
+--
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-14-	private ClientMain game;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-15-
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-16-	public ILogger Logger => game.Logger;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-17-
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-18-	public TerrainIlluminator(ClientMain game)
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-19-	{
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-20-		this.game = game;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-21-		chunkIlluminator = new ChunkIlluminator(this, new BlockAccessorRelaxed(game.WorldMap, game, synchronize: false, relight: false), game.WorldMap.ClientChunkSize);
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-22-	}
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-23-
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-24-	public void OnBlockTexturesLoaded()
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-25-	{
+Vintagestory.Client.NoObf/TerrainIlluminator.cs:26:		chunkIlluminator.InitForWorld(game.Blocks, (ushort)game.WorldMap.SunBrightness, game.WorldMap.MapSizeX, game.WorldMap.MapSizeY, game.WorldMap.MapSizeZ);
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-27-	}
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-28-
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-29-	internal void SunRelightChunk(ClientChunk chunk, long index3d)
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-30-	{
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-31-		ChunkPos pos = game.WorldMap.ChunkPosFromChunkIndex3D(index3d);
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-32-		SunRelightChunk(chunk, pos);
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-33-	}
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-34-
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-35-	public void SunRelightChunk(ClientChunk chunk, ChunkPos pos)
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-36-	{
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-37-		int x = pos.X;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-38-		int internalY = pos.InternalY;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-39-		int z = pos.Z;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs:40:		ClientChunk[] array = new ClientChunk[game.WorldMap.ChunkMapSizeY];
+Vintagestory.Client.NoObf/TerrainIlluminator.cs:41:		for (int i = 0; i < game.WorldMap.ChunkMapSizeY; i++)
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-42-		{
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-43-			array[i] = game.WorldMap.GetClientChunk(x, i + pos.Dimension * 1024, z);
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-44-			array[i].shouldSunRelight = false;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-45-			array[i].quantityRelit++;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-46-			array[i].Unpack();
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-47-		}
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-48-		chunk.Lighting.ClearAllSunlight();
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-49-		ChunkIlluminator chunkIlluminator = this.chunkIlluminator;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-50-		IWorldChunk[] chunks = array;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-51-		chunkIlluminator.Sunlight(chunks, x, internalY, z, 0);
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-52-		ChunkIlluminator chunkIlluminator2 = this.chunkIlluminator;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-53-		chunks = array;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-54-		chunkIlluminator2.SunlightFlood(chunks, x, internalY, z);
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-55-		ChunkIlluminator chunkIlluminator3 = this.chunkIlluminator;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-56-		chunks = array;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-57-		byte b = chunkIlluminator3.SunLightFloodNeighbourChunks(chunks, x, internalY, z, 0);
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-58-		BlockFacing[] aLLFACES = BlockFacing.ALLFACES;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-59-		foreach (BlockFacing blockFacing in aLLFACES)
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-60-		{
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-61-			if ((blockFacing.Flag & b) > 0)
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-62-			{
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-63-				int chunkX = x + blockFacing.Normali.X;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-64-				int chunkY = internalY + blockFacing.Normali.Y;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-65-				int chunkZ = z + blockFacing.Normali.Z;
+Vintagestory.Client.NoObf/TerrainIlluminator.cs-66-				game.WorldMap.MarkChunkDirty(chunkX, chunkY, chunkZ, priority: true);
+--
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-326-			lock (tessChunksQueueLock)
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-327-			{
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-328-				tessChunksQueue?.EnqueueOrMerge(tesselatedChunk);
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-329-			}
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-330-		}
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-331-		clientChunk.lastTesselationMs = 0L;
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-332-		return num;
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-333-	}
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-334-
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-335-	private ushort[] CreateDummyHeightMap()
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-336-	{
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-337-		ushort[] array = new ushort[game.WorldMap.MapChunkSize * game.WorldMap.MapChunkSize];
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs:338:		ushort num = (ushort)(game.WorldMap.MapSizeY - 1);
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-339-		int num2;
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-340-		for (num2 = 0; num2 < array.Length; num2++)
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-341-		{
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-342-			array[num2] = num;
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-343-			array[++num2] = num;
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-344-		}
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-345-		return array;
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-346-	}
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-347-
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-348-	public override EnumClientSystemType GetSystemType()
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-349-	{
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-350-		return EnumClientSystemType.Misc;
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-351-	}
+Vintagestory.Client.NoObf/ChunkTesselatorManager.cs-352-}
+--
+Packet_ServerIdentification.cs-1-public class Packet_ServerIdentification
+Packet_ServerIdentification.cs-2-{
+Packet_ServerIdentification.cs-3-	public string NetworkVersion;
+Packet_ServerIdentification.cs-4-
+Packet_ServerIdentification.cs-5-	public string GameVersion;
+Packet_ServerIdentification.cs-6-
+Packet_ServerIdentification.cs-7-	public string ServerName;
+Packet_ServerIdentification.cs-8-
+Packet_ServerIdentification.cs-9-	public int MapSizeX;
+Packet_ServerIdentification.cs-10-
+Packet_ServerIdentification.cs:11:	public int MapSizeY;
+Packet_ServerIdentification.cs-12-
+Packet_ServerIdentification.cs-13-	public int MapSizeZ;
+Packet_ServerIdentification.cs-14-
+Packet_ServerIdentification.cs-15-	public int RegionMapSizeX;
+Packet_ServerIdentification.cs-16-
+Packet_ServerIdentification.cs:17:	public int RegionMapSizeY;
+Packet_ServerIdentification.cs-18-
+Packet_ServerIdentification.cs-19-	public int RegionMapSizeZ;
+Packet_ServerIdentification.cs-20-
+Packet_ServerIdentification.cs-21-	public int DisableShadows;
+Packet_ServerIdentification.cs-22-
+Packet_ServerIdentification.cs-23-	public int PlayerAreaSize;
+Packet_ServerIdentification.cs-24-
+Packet_ServerIdentification.cs-25-	public int Seed;
+Packet_ServerIdentification.cs-26-
+Packet_ServerIdentification.cs-27-	public string PlayStyle;
+Packet_ServerIdentification.cs-28-
+Packet_ServerIdentification.cs-29-	public int RequireRemapping;
+Packet_ServerIdentification.cs-30-
+Packet_ServerIdentification.cs-31-	public Packet_ModId[] Mods;
+Packet_ServerIdentification.cs-32-
+Packet_ServerIdentification.cs-33-	public int ModsCount;
+Packet_ServerIdentification.cs-34-
+Packet_ServerIdentification.cs-35-	public int ModsLength;
+Packet_ServerIdentification.cs-36-
+Packet_ServerIdentification.cs-37-	public byte[] WorldConfiguration;
+Packet_ServerIdentification.cs-38-
+Packet_ServerIdentification.cs-39-	public string SavegameIdentifier;
+Packet_ServerIdentification.cs-40-
+Packet_ServerIdentification.cs-41-	public string PlayListCode;
+Packet_ServerIdentification.cs-42-
+--
+Packet_ServerIdentification.cs-51-	public int ServerModIdWhiteListCount;
+Packet_ServerIdentification.cs-52-
+Packet_ServerIdentification.cs-53-	public int ServerModIdWhiteListLength;
+Packet_ServerIdentification.cs-54-
+Packet_ServerIdentification.cs-55-	public const int NetworkVersionFieldID = 1;
+Packet_ServerIdentification.cs-56-
+Packet_ServerIdentification.cs-57-	public const int GameVersionFieldID = 17;
+Packet_ServerIdentification.cs-58-
+Packet_ServerIdentification.cs-59-	public const int ServerNameFieldID = 3;
+Packet_ServerIdentification.cs-60-
+Packet_ServerIdentification.cs-61-	public const int MapSizeXFieldID = 7;
+Packet_ServerIdentification.cs-62-
+Packet_ServerIdentification.cs:63:	public const int MapSizeYFieldID = 8;
+Packet_ServerIdentification.cs-64-
+Packet_ServerIdentification.cs-65-	public const int MapSizeZFieldID = 9;
+Packet_ServerIdentification.cs-66-
+Packet_ServerIdentification.cs-67-	public const int RegionMapSizeXFieldID = 21;
+Packet_ServerIdentification.cs-68-
+Packet_ServerIdentification.cs:69:	public const int RegionMapSizeYFieldID = 22;
+Packet_ServerIdentification.cs-70-
+Packet_ServerIdentification.cs-71-	public const int RegionMapSizeZFieldID = 23;
+Packet_ServerIdentification.cs-72-
+Packet_ServerIdentification.cs-73-	public const int DisableShadowsFieldID = 11;
+Packet_ServerIdentification.cs-74-
+Packet_ServerIdentification.cs-75-	public const int PlayerAreaSizeFieldID = 12;
+Packet_ServerIdentification.cs-76-
+Packet_ServerIdentification.cs-77-	public const int SeedFieldID = 13;
+Packet_ServerIdentification.cs-78-
+Packet_ServerIdentification.cs-79-	public const int PlayStyleFieldID = 16;
+Packet_ServerIdentification.cs-80-
+Packet_ServerIdentification.cs-81-	public const int RequireRemappingFieldID = 18;
+Packet_ServerIdentification.cs-82-
+Packet_ServerIdentification.cs-83-	public const int ModsFieldID = 19;
+Packet_ServerIdentification.cs-84-
+Packet_ServerIdentification.cs-85-	public const int WorldConfigurationFieldID = 20;
+Packet_ServerIdentification.cs-86-
+Packet_ServerIdentification.cs-87-	public const int SavegameIdentifierFieldID = 24;
+Packet_ServerIdentification.cs-88-
+Packet_ServerIdentification.cs-89-	public const int PlayListCodeFieldID = 25;
+Packet_ServerIdentification.cs-90-
+Packet_ServerIdentification.cs-91-	public const int ServerModIdBlackListFieldID = 26;
+Packet_ServerIdentification.cs-92-
+Packet_ServerIdentification.cs-93-	public const int ServerModIdWhiteListFieldID = 27;
+Packet_ServerIdentification.cs-94-
+--
+Packet_ServerIdentification.cs-105-	}
+Packet_ServerIdentification.cs-106-
+Packet_ServerIdentification.cs-107-	public void SetServerName(string value)
+Packet_ServerIdentification.cs-108-	{
+Packet_ServerIdentification.cs-109-		ServerName = value;
+Packet_ServerIdentification.cs-110-	}
+Packet_ServerIdentification.cs-111-
+Packet_ServerIdentification.cs-112-	public void SetMapSizeX(int value)
+Packet_ServerIdentification.cs-113-	{
+Packet_ServerIdentification.cs-114-		MapSizeX = value;
+Packet_ServerIdentification.cs-115-	}
+Packet_ServerIdentification.cs-116-
+Packet_ServerIdentification.cs:117:	public void SetMapSizeY(int value)
+Packet_ServerIdentification.cs-118-	{
+Packet_ServerIdentification.cs:119:		MapSizeY = value;
+Packet_ServerIdentification.cs-120-	}
+Packet_ServerIdentification.cs-121-
+Packet_ServerIdentification.cs-122-	public void SetMapSizeZ(int value)
+Packet_ServerIdentification.cs-123-	{
+Packet_ServerIdentification.cs-124-		MapSizeZ = value;
+Packet_ServerIdentification.cs-125-	}
+Packet_ServerIdentification.cs-126-
+Packet_ServerIdentification.cs-127-	public void SetRegionMapSizeX(int value)
+Packet_ServerIdentification.cs-128-	{
+Packet_ServerIdentification.cs-129-		RegionMapSizeX = value;
+Packet_ServerIdentification.cs-130-	}
+Packet_ServerIdentification.cs-131-
+Packet_ServerIdentification.cs:132:	public void SetRegionMapSizeY(int value)
+Packet_ServerIdentification.cs-133-	{
+Packet_ServerIdentification.cs:134:		RegionMapSizeY = value;
+Packet_ServerIdentification.cs-135-	}
+Packet_ServerIdentification.cs-136-
+Packet_ServerIdentification.cs-137-	public void SetRegionMapSizeZ(int value)
+Packet_ServerIdentification.cs-138-	{
+Packet_ServerIdentification.cs-139-		RegionMapSizeZ = value;
+Packet_ServerIdentification.cs-140-	}
+Packet_ServerIdentification.cs-141-
+Packet_ServerIdentification.cs-142-	public void SetDisableShadows(int value)
+Packet_ServerIdentification.cs-143-	{
+Packet_ServerIdentification.cs-144-		DisableShadows = value;
+Packet_ServerIdentification.cs-145-	}
+Packet_ServerIdentification.cs-146-
+Packet_ServerIdentification.cs-147-	public void SetPlayerAreaSize(int value)
+Packet_ServerIdentification.cs-148-	{
+Packet_ServerIdentification.cs-149-		PlayerAreaSize = value;
+Packet_ServerIdentification.cs-150-	}
+Packet_ServerIdentification.cs-151-
+Packet_ServerIdentification.cs-152-	public void SetSeed(int value)
+Packet_ServerIdentification.cs-153-	{
+Packet_ServerIdentification.cs-154-		Seed = value;
+Packet_ServerIdentification.cs-155-	}
+Packet_ServerIdentification.cs-156-
+Packet_ServerIdentification.cs-157-	public void SetPlayStyle(string value)
+Packet_ServerIdentification.cs-158-	{
+Packet_ServerIdentification.cs-159-		PlayStyle = value;
+--
+Vintagestory.Client/GuiScreenSingleplayer.cs-314-				string text = worldConfigurationAttribute.Default.ToLowerInvariant();
+Vintagestory.Client/GuiScreenSingleplayer.cs-315-				if (playStyle != null && playStyle.WorldConfig[worldConfigurationValue.Code].Exists)
+Vintagestory.Client/GuiScreenSingleplayer.cs-316-				{
+Vintagestory.Client/GuiScreenSingleplayer.cs-317-					text = playStyle.WorldConfig[worldConfigurationValue.Code].ToString();
+Vintagestory.Client/GuiScreenSingleplayer.cs-318-				}
+Vintagestory.Client/GuiScreenSingleplayer.cs-319-				IAttribute attribute = worldConfiguration[worldConfigurationValue.Code];
+Vintagestory.Client/GuiScreenSingleplayer.cs-320-				if (attribute != null && attribute.ToString().ToLowerInvariant() != text)
+Vintagestory.Client/GuiScreenSingleplayer.cs-321-				{
+Vintagestory.Client/GuiScreenSingleplayer.cs-322-					stringBuilder.AppendLine("<font opacity=\"0.6\">" + Lang.Get("worldattribute-" + worldConfigurationAttribute.Code) + ":</font> " + worldConfigurationAttribute.valueToHumanReadable(attribute.ToString()));
+Vintagestory.Client/GuiScreenSingleplayer.cs-323-				}
+Vintagestory.Client/GuiScreenSingleplayer.cs-324-			}
+Vintagestory.Client/GuiScreenSingleplayer.cs-325-		}
+Vintagestory.Client/GuiScreenSingleplayer.cs:326:		if (savegame.MapSizeY != 256)
+Vintagestory.Client/GuiScreenSingleplayer.cs-327-		{
+Vintagestory.Client/GuiScreenSingleplayer.cs:328:			stringBuilder.Append(Lang.Get("worldconfig-worldheight", savegame.MapSizeY));
+Vintagestory.Client/GuiScreenSingleplayer.cs-329-		}
+Vintagestory.Client/GuiScreenSingleplayer.cs-330-		if (stringBuilder.Length == 0)
+Vintagestory.Client/GuiScreenSingleplayer.cs-331-		{
+Vintagestory.Client/GuiScreenSingleplayer.cs-332-			stringBuilder.Append("<font opacity=\"0.6\"><i>" + Lang.Get("No custom configurations") + "</i></font>");
+Vintagestory.Client/GuiScreenSingleplayer.cs-333-		}
+Vintagestory.Client/GuiScreenSingleplayer.cs-334-		else
+Vintagestory.Client/GuiScreenSingleplayer.cs-335-		{
+Vintagestory.Client/GuiScreenSingleplayer.cs-336-			stringBuilder.AppendLine();
+Vintagestory.Client/GuiScreenSingleplayer.cs-337-			stringBuilder.Append("<font opacity=\"0.6\"><i>" + Lang.Get("All other configurations are default values") + "</i></font>");
+Vintagestory.Client/GuiScreenSingleplayer.cs-338-		}
+Vintagestory.Client/GuiScreenSingleplayer.cs-339-		return stringBuilder.ToString();
+Vintagestory.Client/GuiScreenSingleplayer.cs-340-	}
+Vintagestory.Client/GuiScreenSingleplayer.cs-341-
+Vintagestory.Client/GuiScreenSingleplayer.cs-342-	public static string PrettyTime(int seconds)
+Vintagestory.Client/GuiScreenSingleplayer.cs-343-	{
+Vintagestory.Client/GuiScreenSingleplayer.cs-344-		if (seconds < 60)
+Vintagestory.Client/GuiScreenSingleplayer.cs-345-		{
+Vintagestory.Client/GuiScreenSingleplayer.cs-346-			return Lang.Get("{0} seconds", seconds);
+Vintagestory.Client/GuiScreenSingleplayer.cs-347-		}
+Vintagestory.Client/GuiScreenSingleplayer.cs-348-		if (seconds < 3600)
+Vintagestory.Client/GuiScreenSingleplayer.cs-349-		{
+Vintagestory.Client/GuiScreenSingleplayer.cs-350-			return Lang.Get("{0} minutes, {1} seconds", seconds / 60, seconds - seconds / 60 * 60);
+Vintagestory.Client/GuiScreenSingleplayer.cs-351-		}
+Vintagestory.Client/GuiScreenSingleplayer.cs-352-		int num = seconds / 3600;
+Vintagestory.Client/GuiScreenSingleplayer.cs-353-		int num2 = seconds / 60 - num * 60;
+--
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-310-		}
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-311-		PlayStyle currentPlayStyle = wcu.CurrentPlayStyle;
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-312-		StartServerArgs serverargs = new StartServerArgs
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-313-		{
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-314-			AllowCreativeMode = allowCheats,
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-315-			PlayStyle = currentPlayStyle.Code,
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-316-			PlayStyleLangCode = currentPlayStyle.LangCode,
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-317-			WorldType = currentPlayStyle.WorldType,
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-318-			WorldName = text,
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-319-			WorldConfiguration = wcu.Jworldconfig,
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-320-			SaveFileLocation = Path.Combine(GamePaths.Saves, path) + ".vcdbs",
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-321-			Seed = wcu.Seed,
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs:322:			MapSizeY = wcu.MapsizeY,
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-323-			CreatedByPlayerName = ClientSettings.PlayerName,
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-324-			DisabledMods = ClientSettings.DisabledMods,
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-325-			Language = ClientSettings.Language,
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-326-			ClientModPaths = new List<string>(ClientSettings.ModPaths)
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-327-		};
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-328-		ScreenManager.ConnectToSingleplayer(serverargs);
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-329-	}
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-330-
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-331-	private bool OnBack()
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-332-	{
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-333-		ScreenManager.LoadAndCacheScreen(typeof(GuiScreenSingleplayer));
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-334-		return true;
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-335-	}
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-336-
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-337-	public string GenRandomSurvivalName()
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-338-	{
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-339-		string text = ClientSettings.PlayerName;
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-340-		if (text == null)
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-341-		{
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-342-			text = "Tyron";
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-343-		}
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-344-		text = (text.EndsWith('s') ? (text + "'") : (text + "s"));
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-345-		string[] array = new string[11]
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-346-		{
+Vintagestory.Client/GuiScreenSingleplayerNewWorld.cs-347-			text, text, "Vintage", "Awesome", "Dark", "Serene", "Creepy", "Gloomy", "Peaceful", "Foggy",
+--
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-84-				.AddStaticText(Lang.Get("Created with"), CairoFont.WhiteSmallishText(), elementBounds2 = elementBounds2.BelowCopy())
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-85-				.AddStaticText(Lang.Get("versionnumber", savegame.CreatedGameVersion), CairoFont.WhiteSmallishText(), EnumTextOrientation.Left, elementBounds2.FlatCopy().WithAlignment(EnumDialogArea.RightFixed).WithFixedSize(470.0, 30.0))
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-86-				.AddStaticText(Lang.GetWithFallback("singleplayer-world-creator", "Created by"), CairoFont.WhiteSmallishText(), elementBounds2 = elementBounds2.BelowCopy())
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-87-				.AddStaticText(savegame.CreatedByPlayerName, CairoFont.WhiteSmallishText(), EnumTextOrientation.Left, elementBounds2.FlatCopy().WithAlignment(EnumDialogArea.RightFixed).WithFixedSize(470.0, 30.0))
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-88-				.AddStaticText(Lang.Get("Playstyle"), CairoFont.WhiteSmallishText(), elementBounds2 = elementBounds2.BelowCopy())
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-89-				.AddStaticText(text2, CairoFont.WhiteSmallishText(), EnumTextOrientation.Left, elementBounds2.FlatCopy().WithAlignment(EnumDialogArea.RightFixed).WithFixedSize(470.0, 30.0))
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-90-				.AddIconButton("copy", OnCopyPlaystyle, elementBounds2.FlatCopy().WithAlignment(EnumDialogArea.RightFixed).WithFixedSize(30.0, 30.0))
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-91-				.AddHoverText(Lang.Get("Copies the playstyle to your clipboard"), CairoFont.WhiteDetailText(), 200, elementBounds2.FlatCopy().WithAlignment(EnumDialogArea.RightFixed).WithFixedSize(30.0, 30.0)
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-92-					.WithFixedPadding(5.0));
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-93-			string text3 = Lang.Get("World Size");
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-94-			CairoFont font = CairoFont.WhiteSmallishText();
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-95-			ElementBounds elementBounds3 = elementBounds2.BelowCopy();
+Vintagestory.Client/GuiScreenSingleplayerModify.cs:96:			ElementComposer = GuiComposerHelpers.AddStaticText(bounds: elementBounds3.FlatCopy().WithAlignment(EnumDialogArea.RightFixed).WithFixedSize(470.0, 30.0), composer: composer.AddStaticText(text3, font, elementBounds3), text: savegame.MapSizeX + "x" + savegame.MapSizeY + "x" + savegame.MapSizeZ, font: CairoFont.WhiteSmallishText(), orientation:
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-97-				.AddButton(Lang.Get("Customize"), OnCustomize, ElementStdBounds.Rowed(5.8f, 0.0, EnumDialogArea.RightFixed).WithFixedAlignmentOffset(0.0 - num, 0.0).WithFixedPadding(10.0, 2.0))
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-98-				.AddButton(Lang.Get("Save"), OnSave, ElementStdBounds.Rowed(5.8f, 0.0, EnumDialogArea.RightFixed).WithFixedPadding(10.0, 2.0))
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-99-				.AddSmallButton(Lang.Get("Create a backup"), OnCreateBackup, ElementStdBounds.Rowed(6.8f, 0.0, EnumDialogArea.RightFixed).WithFixedAlignmentOffset(0.0 - num3 - 20.0, 0.0).WithFixedPadding(10.0, 3.0))
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-100-				.AddSmallButton(text, OnNewWorldWithSeed, ElementStdBounds.Rowed(6.8f, 0.0, EnumDialogArea.RightFixed).WithFixedPadding(10.0, 3.0))
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-101-				.AddSmallButton(Lang.Get("Run in Repair mode"), OnRunInRepairMode, ElementStdBounds.Rowed(7.5f, 0.0, EnumDialogArea.RightFixed).WithFixedPadding(10.0, 3.0))
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-102-				.AddDynamicText("", CairoFont.WhiteSmallishText(), ElementStdBounds.Rowed(8.5f, 0.0).WithFixedSize(400.0, 30.0), "dyntextbottom")
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-103-				.EndChildElements()
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-104-				.Compose();
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-105-			ElementComposer.GetTextInput("worldname").SetValue(savegame.WorldName);
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-106-			FileInfo fileInfo = new FileInfo(worldfilename);
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-107-			ElementComposer.GetTextInput("filename").SetValue(fileInfo.Name);
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-108-		}
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-109-		else
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-110-		{
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-111-			ElementComposer = dialogBase("mainmenu-singleplayermodifyworld", -1.0, 550.0).AddStaticText(Lang.Get("singleplayer-modify"), CairoFont.WhiteSmallishText(), ElementStdBounds.Rowed(0f, 0.0, EnumDialogArea.LeftFixed).WithFixedWidth(300.0)).AddStaticText(Lang.Get("singleplayer-corrupt", worldfilename), CairoFont.WhiteSmallishText(), ElementStdB
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-112-				.AddButton(Lang.Get("general-delete"), OnDelete, ElementStdBounds.Rowed(5.2f, 0.0, EnumDialogArea.RightFixed).WithFixedPadding(10.0, 2.0))
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-113-				.Compose()
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-114-				.EndChildElements();
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-115-		}
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-116-	}
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-117-
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-118-	private void OnCopyPlaystyle(bool ok)
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-119-	{
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-120-		ScreenManager.Platform.XPlatInterface.SetClipboardText(wcu.ToJson());
+Vintagestory.Client/GuiScreenSingleplayerModify.cs-121-	}
+--
+Vintagestory.Client/GuiScreenServerDashboard.cs-578-			wcu.Seed = response.WorldConfig["Seed"].AsString();
+Vintagestory.Client/GuiScreenServerDashboard.cs-579-		}
+Vintagestory.Client/GuiScreenServerDashboard.cs-580-		customizeScreen = new GuiScreenWorldCustomize(OnReturnFromCustomizer, ScreenManager, this, wcu.Clone(), null);
+Vintagestory.Client/GuiScreenServerDashboard.cs-581-		ScreenManager.LoadScreen(customizeScreen);
+Vintagestory.Client/GuiScreenServerDashboard.cs-582-	}
+Vintagestory.Client/GuiScreenServerDashboard.cs-583-
+Vintagestory.Client/GuiScreenServerDashboard.cs-584-	private void OnReturnFromCustomizer(bool didApply)
+Vintagestory.Client/GuiScreenServerDashboard.cs-585-	{
+Vintagestory.Client/GuiScreenServerDashboard.cs-586-		if (didApply)
+Vintagestory.Client/GuiScreenServerDashboard.cs-587-		{
+Vintagestory.Client/GuiScreenServerDashboard.cs-588-			wcu = customizeScreen.wcu;
+Vintagestory.Client/GuiScreenServerDashboard.cs-589-			wcu.Jworldconfig.Token["Seed"] = wcu.Seed;
+Vintagestory.Client/GuiScreenServerDashboard.cs:590:			wcu.Jworldconfig.Token["MapSizeY"] = wcu.MapsizeY;
+Vintagestory.Client/GuiScreenServerDashboard.cs-591-			string worldconfig = wcu.Jworldconfig.ToString();
+Vintagestory.Client/GuiScreenServerDashboard.cs-592-			backend.SetConfig(onStatusReady, null, worldconfig);
+Vintagestory.Client/GuiScreenServerDashboard.cs-593-		}
+Vintagestory.Client/GuiScreenServerDashboard.cs-594-		ScreenManager.LoadScreen(this);
+Vintagestory.Client/GuiScreenServerDashboard.cs-595-	}
+Vintagestory.Client/GuiScreenServerDashboard.cs-596-
+Vintagestory.Client/GuiScreenServerDashboard.cs-597-	private void OnCopyConnectionString(bool ok)
+Vintagestory.Client/GuiScreenServerDashboard.cs-598-	{
+Vintagestory.Client/GuiScreenServerDashboard.cs-599-		ScreenManager.Platform.XPlatInterface.SetClipboardText(identifier);
+Vintagestory.Client/GuiScreenServerDashboard.cs-600-	}
+Vintagestory.Client/GuiScreenServerDashboard.cs-601-
+Vintagestory.Client/GuiScreenServerDashboard.cs-602-	private bool onJoinServer()
+Vintagestory.Client/GuiScreenServerDashboard.cs-603-	{
+Vintagestory.Client/GuiScreenServerDashboard.cs-604-		ScreenManager.ConnectToMultiplayer(connectionString, _password);
+Vintagestory.Client/GuiScreenServerDashboard.cs-605-		return true;
+Vintagestory.Client/GuiScreenServerDashboard.cs-606-	}
+Vintagestory.Client/GuiScreenServerDashboard.cs-607-
+Vintagestory.Client/GuiScreenServerDashboard.cs-608-	private void dashboardLoading()
+Vintagestory.Client/GuiScreenServerDashboard.cs-609-	{
+Vintagestory.Client/GuiScreenServerDashboard.cs-610-		foreach (KeyValuePair<string, GuiElement> interactiveElement in ElementComposer.interactiveElements)
+Vintagestory.Client/GuiScreenServerDashboard.cs-611-		{
+Vintagestory.Client/GuiScreenServerDashboard.cs-612-			if (interactiveElement.Value is GuiElementTextButton guiElementTextButton)
+Vintagestory.Client/GuiScreenServerDashboard.cs-613-			{
+Vintagestory.Client/GuiScreenServerDashboard.cs-614-				guiElementTextButton.Enabled = false;
+Vintagestory.Client/GuiScreenServerDashboard.cs-615-			}
+--
+Vintagestory.Common/BlockAccessorPrefetch.cs-43-		WalkBlocks(minPos, maxPos, (Block block, int x, int y, int z) =>
+Vintagestory.Common/BlockAccessorPrefetch.cs-44-		{
+Vintagestory.Common/BlockAccessorPrefetch.cs-45-			int num = x - basePos.X;
+Vintagestory.Common/BlockAccessorPrefetch.cs-46-			int num2 = y - basePos.Y;
+Vintagestory.Common/BlockAccessorPrefetch.cs-47-			int num3 = z - basePos.Z;
+Vintagestory.Common/BlockAccessorPrefetch.cs-48-			prefetchedBlocks[(num2 * sizeZ + num3) * sizeX + num] = block;
+Vintagestory.Common/BlockAccessorPrefetch.cs-49-		});
+Vintagestory.Common/BlockAccessorPrefetch.cs-50-	}
+Vintagestory.Common/BlockAccessorPrefetch.cs-51-
+Vintagestory.Common/BlockAccessorPrefetch.cs-52-	public void WalkBlocks(BlockPos minPos, BlockPos maxPos, Action<Block, int, int, int> onBlock)
+Vintagestory.Common/BlockAccessorPrefetch.cs-53-	{
+Vintagestory.Common/BlockAccessorPrefetch.cs-54-		int num = GameMath.Clamp(Math.Min(minPos.X, maxPos.X), 0, worldmap.MapSizeX);
+Vintagestory.Common/BlockAccessorPrefetch.cs:55:		int num2 = GameMath.Clamp(Math.Min(minPos.Y, maxPos.Y), 0, worldmap.MapSizeY);
+Vintagestory.Common/BlockAccessorPrefetch.cs-56-		int num3 = GameMath.Clamp(Math.Min(minPos.Z, maxPos.Z), 0, worldmap.MapSizeZ);
+Vintagestory.Common/BlockAccessorPrefetch.cs-57-		int num4 = GameMath.Clamp(Math.Max(minPos.X, maxPos.X), 0, worldmap.MapSizeX);
+Vintagestory.Common/BlockAccessorPrefetch.cs:58:		int num5 = GameMath.Clamp(Math.Max(minPos.Y, maxPos.Y), 0, worldmap.MapSizeY);
+Vintagestory.Common/BlockAccessorPrefetch.cs-59-		int num6 = GameMath.Clamp(Math.Max(minPos.Z, maxPos.Z), 0, worldmap.MapSizeZ);
+Vintagestory.Common/BlockAccessorPrefetch.cs-60-		int num7 = num / 32;
+Vintagestory.Common/BlockAccessorPrefetch.cs-61-		int num8 = num2 / 32;
+Vintagestory.Common/BlockAccessorPrefetch.cs-62-		int num9 = num3 / 32;
+Vintagestory.Common/BlockAccessorPrefetch.cs-63-		int num10 = num4 / 32;
+Vintagestory.Common/BlockAccessorPrefetch.cs-64-		int num11 = num5 / 32;
+Vintagestory.Common/BlockAccessorPrefetch.cs-65-		int num12 = num6 / 32;
+Vintagestory.Common/BlockAccessorPrefetch.cs-66-		int num13 = minPos.dimension * 1024;
+Vintagestory.Common/BlockAccessorPrefetch.cs-67-		ChunkData[] array = LoadChunksToCache(num7, num8 + num13, num9, num10, num11 + num13, num12, null);
+Vintagestory.Common/BlockAccessorPrefetch.cs-68-		int num14 = num10 - num7 + 1;
+Vintagestory.Common/BlockAccessorPrefetch.cs-69-		int num15 = num12 - num9 + 1;
+Vintagestory.Common/BlockAccessorPrefetch.cs-70-		for (int i = num2; i <= num5; i++)
+Vintagestory.Common/BlockAccessorPrefetch.cs-71-		{
+Vintagestory.Common/BlockAccessorPrefetch.cs-72-			int num16 = (i / 32 - num8) * num15 - num9;
+Vintagestory.Common/BlockAccessorPrefetch.cs-73-			for (int j = num3; j <= num6; j++)
+Vintagestory.Common/BlockAccessorPrefetch.cs-74-			{
+Vintagestory.Common/BlockAccessorPrefetch.cs-75-				int num17 = (num16 + j / 32) * num14 - num7;
+Vintagestory.Common/BlockAccessorPrefetch.cs-76-				int num18 = (i % 32 * 32 + j % 32) * 32;
+Vintagestory.Common/BlockAccessorPrefetch.cs-77-				for (int k = num; k <= num4; k++)
+Vintagestory.Common/BlockAccessorPrefetch.cs-78-				{
+Vintagestory.Common/BlockAccessorPrefetch.cs-79-					ChunkData chunkData = array[num17 + k / 32];
+Vintagestory.Common/BlockAccessorPrefetch.cs-80-					if (chunkData != null)
+Vintagestory.Common/BlockAccessorPrefetch.cs-81-					{
+Vintagestory.Common/BlockAccessorPrefetch.cs-82-						int index3d = num18 + k % 32;
+Vintagestory.Common/BlockAccessorPrefetch.cs-83-						int solidBlock = chunkData.GetSolidBlock(index3d);
+--
+Vintagestory.Common/BlockAccessorBase.cs-10-public abstract class BlockAccessorBase : IBlockAccessor
+Vintagestory.Common/BlockAccessorBase.cs-11-{
+Vintagestory.Common/BlockAccessorBase.cs-12-	protected const int chunksize = 32;
+Vintagestory.Common/BlockAccessorBase.cs-13-
+Vintagestory.Common/BlockAccessorBase.cs-14-	protected const int chunksizemask = 31;
+Vintagestory.Common/BlockAccessorBase.cs-15-
+Vintagestory.Common/BlockAccessorBase.cs-16-	internal readonly WorldMap worldmap;
+Vintagestory.Common/BlockAccessorBase.cs-17-
+Vintagestory.Common/BlockAccessorBase.cs-18-	internal IWorldAccessor worldAccessor;
+Vintagestory.Common/BlockAccessorBase.cs-19-
+Vintagestory.Common/BlockAccessorBase.cs-20-	public int MapSizeX => worldmap.MapSizeX;
+Vintagestory.Common/BlockAccessorBase.cs-21-
+Vintagestory.Common/BlockAccessorBase.cs:22:	public int MapSizeY => worldmap.MapSizeY;
+Vintagestory.Common/BlockAccessorBase.cs-23-
+Vintagestory.Common/BlockAccessorBase.cs-24-	public int MapSizeZ => worldmap.MapSizeZ;
+Vintagestory.Common/BlockAccessorBase.cs-25-
+Vintagestory.Common/BlockAccessorBase.cs-26-	public int ChunkSize => 32;
+Vintagestory.Common/BlockAccessorBase.cs-27-
+Vintagestory.Common/BlockAccessorBase.cs-28-	public int RegionSize => worldmap.RegionSize;
+Vintagestory.Common/BlockAccessorBase.cs-29-
+Vintagestory.Common/BlockAccessorBase.cs-30-	public Vec3i MapSize => worldmap.MapSize;
+Vintagestory.Common/BlockAccessorBase.cs-31-
+Vintagestory.Common/BlockAccessorBase.cs-32-	public int RegionMapSizeX => worldmap.RegionMapSizeX;
+Vintagestory.Common/BlockAccessorBase.cs-33-
+Vintagestory.Common/BlockAccessorBase.cs:34:	public int RegionMapSizeY => worldmap.RegionMapSizeY;
+Vintagestory.Common/BlockAccessorBase.cs-35-
+Vintagestory.Common/BlockAccessorBase.cs-36-	public int RegionMapSizeZ => worldmap.RegionMapSizeZ;
+Vintagestory.Common/BlockAccessorBase.cs-37-
+Vintagestory.Common/BlockAccessorBase.cs-38-	public bool UpdateSnowAccumMap { get; set; } = true;
+Vintagestory.Common/BlockAccessorBase.cs-39-
+Vintagestory.Common/BlockAccessorBase.cs-40-	public BlockAccessorBase(WorldMap worldmap, IWorldAccessor worldAccessor)
+Vintagestory.Common/BlockAccessorBase.cs-41-	{
+Vintagestory.Common/BlockAccessorBase.cs-42-		this.worldmap = worldmap;
+Vintagestory.Common/BlockAccessorBase.cs-43-		this.worldAccessor = worldAccessor;
+Vintagestory.Common/BlockAccessorBase.cs-44-	}
+Vintagestory.Common/BlockAccessorBase.cs-45-
+Vintagestory.Common/BlockAccessorBase.cs-46-	public virtual int GetBlockId(int posX, int posY, int posZ)
+Vintagestory.Common/BlockAccessorBase.cs-47-	{
+Vintagestory.Common/BlockAccessorBase.cs-48-		return GetBlockId(posX, posY, posZ, 0);
+Vintagestory.Common/BlockAccessorBase.cs-49-	}
+Vintagestory.Common/BlockAccessorBase.cs-50-
+Vintagestory.Common/BlockAccessorBase.cs-51-	public virtual int GetBlockId(BlockPos pos)
+Vintagestory.Common/BlockAccessorBase.cs-52-	{
+Vintagestory.Common/BlockAccessorBase.cs-53-		return GetBlockId(pos.X, pos.InternalY, pos.Z, 0);
+Vintagestory.Common/BlockAccessorBase.cs-54-	}
+Vintagestory.Common/BlockAccessorBase.cs-55-
+Vintagestory.Common/BlockAccessorBase.cs-56-	public virtual Block GetBlock(int posX, int posY, int posZ)
+Vintagestory.Common/BlockAccessorBase.cs-57-	{
+Vintagestory.Common/BlockAccessorBase.cs-58-		return GetBlockRaw(posX, posY, posZ);
+Vintagestory.Common/BlockAccessorBase.cs-59-	}
+--
+Vintagestory.Common/BlockAccessorBase.cs-268-						onStructure(generatedStructure);
+Vintagestory.Common/BlockAccessorBase.cs-269-					}
+Vintagestory.Common/BlockAccessorBase.cs-270-				}
+Vintagestory.Common/BlockAccessorBase.cs-271-			}
+Vintagestory.Common/BlockAccessorBase.cs-272-		}
+Vintagestory.Common/BlockAccessorBase.cs-273-	}
+Vintagestory.Common/BlockAccessorBase.cs-274-
+Vintagestory.Common/BlockAccessorBase.cs-275-	public void WalkBlocks(BlockPos minPos, BlockPos maxPos, Action<Block, int, int, int> onBlock, bool centerOrder = false)
+Vintagestory.Common/BlockAccessorBase.cs-276-	{
+Vintagestory.Common/BlockAccessorBase.cs-277-		int mapSizeX = worldmap.MapSizeX;
+Vintagestory.Common/BlockAccessorBase.cs-278-		int num = GameMath.Clamp(Math.Min(minPos.X, maxPos.X), 0, mapSizeX);
+Vintagestory.Common/BlockAccessorBase.cs-279-		int num2 = GameMath.Clamp(Math.Max(minPos.X, maxPos.X), 0, mapSizeX);
+Vintagestory.Common/BlockAccessorBase.cs:280:		mapSizeX = worldmap.MapSizeY;
+Vintagestory.Common/BlockAccessorBase.cs-281-		int num3 = GameMath.Clamp(Math.Min(minPos.Y, maxPos.Y), 0, mapSizeX);
+Vintagestory.Common/BlockAccessorBase.cs-282-		int num4 = GameMath.Clamp(Math.Max(minPos.Y, maxPos.Y), 0, mapSizeX);
+Vintagestory.Common/BlockAccessorBase.cs-283-		mapSizeX = worldmap.MapSizeZ;
+Vintagestory.Common/BlockAccessorBase.cs-284-		int num5 = GameMath.Clamp(Math.Min(minPos.Z, maxPos.Z), 0, mapSizeX);
+Vintagestory.Common/BlockAccessorBase.cs-285-		int num6 = GameMath.Clamp(Math.Max(minPos.Z, maxPos.Z), 0, mapSizeX);
+Vintagestory.Common/BlockAccessorBase.cs-286-		int num7 = num / 32;
+Vintagestory.Common/BlockAccessorBase.cs-287-		int num8 = num3 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-288-		int num9 = num5 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-289-		int num10 = num2 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-290-		int num11 = num4 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-291-		int num12 = num6 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-292-		int num13 = minPos.dimension * 1024;
+Vintagestory.Common/BlockAccessorBase.cs-293-		ChunkData[] array = LoadChunksToCache(num7, num8 + num13, num9, num10, num11 + num13, num12, null);
+Vintagestory.Common/BlockAccessorBase.cs-294-		int num14 = num10 - num7 + 1;
+Vintagestory.Common/BlockAccessorBase.cs-295-		int num15 = num12 - num9 + 1;
+Vintagestory.Common/BlockAccessorBase.cs-296-		if (centerOrder)
+Vintagestory.Common/BlockAccessorBase.cs-297-		{
+Vintagestory.Common/BlockAccessorBase.cs-298-			int num16 = num2 - num;
+Vintagestory.Common/BlockAccessorBase.cs-299-			int num17 = num4 - num3;
+Vintagestory.Common/BlockAccessorBase.cs-300-			int num18 = num6 - num5;
+Vintagestory.Common/BlockAccessorBase.cs-301-			int num19 = num16 / 2;
+Vintagestory.Common/BlockAccessorBase.cs-302-			int num20 = num17 / 2;
+Vintagestory.Common/BlockAccessorBase.cs-303-			int num21 = num18 / 2;
+Vintagestory.Common/BlockAccessorBase.cs-304-			for (int i = 0; i <= num16; i++)
+Vintagestory.Common/BlockAccessorBase.cs-305-			{
+--
+Vintagestory.Common/BlockAccessorBase.cs-388-						array[num5 + k] = chunk.Data as ChunkData;
+Vintagestory.Common/BlockAccessorBase.cs-389-					}
+Vintagestory.Common/BlockAccessorBase.cs-390-				}
+Vintagestory.Common/BlockAccessorBase.cs-391-			}
+Vintagestory.Common/BlockAccessorBase.cs-392-		}
+Vintagestory.Common/BlockAccessorBase.cs-393-		return array;
+Vintagestory.Common/BlockAccessorBase.cs-394-	}
+Vintagestory.Common/BlockAccessorBase.cs-395-
+Vintagestory.Common/BlockAccessorBase.cs-396-	public void SearchBlocks(BlockPos minPos, BlockPos maxPos, ActionConsumable<Block, BlockPos> onBlock, Action<int, int, int> onChunkMissing = null)
+Vintagestory.Common/BlockAccessorBase.cs-397-	{
+Vintagestory.Common/BlockAccessorBase.cs-398-		BlockPos blockPos = new BlockPos(minPos.dimension);
+Vintagestory.Common/BlockAccessorBase.cs-399-		int num = GameMath.Clamp(Math.Min(minPos.X, maxPos.X), 0, worldmap.MapSizeX);
+Vintagestory.Common/BlockAccessorBase.cs:400:		int num2 = GameMath.Clamp(Math.Min(minPos.Y, maxPos.Y), 0, worldmap.MapSizeY);
+Vintagestory.Common/BlockAccessorBase.cs-401-		int num3 = GameMath.Clamp(Math.Min(minPos.Z, maxPos.Z), 0, worldmap.MapSizeZ);
+Vintagestory.Common/BlockAccessorBase.cs-402-		int num4 = GameMath.Clamp(Math.Max(minPos.X, maxPos.X), 0, worldmap.MapSizeX);
+Vintagestory.Common/BlockAccessorBase.cs:403:		int num5 = GameMath.Clamp(Math.Max(minPos.Y, maxPos.Y), 0, worldmap.MapSizeY);
+Vintagestory.Common/BlockAccessorBase.cs-404-		int num6 = GameMath.Clamp(Math.Max(minPos.Z, maxPos.Z), 0, worldmap.MapSizeZ);
+Vintagestory.Common/BlockAccessorBase.cs-405-		int num7 = num / 32;
+Vintagestory.Common/BlockAccessorBase.cs-406-		int num8 = num2 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-407-		int num9 = num3 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-408-		int num10 = num4 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-409-		int num11 = num5 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-410-		int num12 = num6 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-411-		int num13 = minPos.dimension * 1024;
+Vintagestory.Common/BlockAccessorBase.cs-412-		ChunkData[] array = LoadChunksToCache(num7, num8 + num13, num9, num10, num11 + num13, num12, onChunkMissing);
+Vintagestory.Common/BlockAccessorBase.cs-413-		int num14 = num10 - num7 + 1;
+Vintagestory.Common/BlockAccessorBase.cs-414-		int num15 = num12 - num9 + 1;
+Vintagestory.Common/BlockAccessorBase.cs-415-		for (int i = num; i <= num4; i++)
+Vintagestory.Common/BlockAccessorBase.cs-416-		{
+Vintagestory.Common/BlockAccessorBase.cs-417-			for (int j = num2; j <= num5; j++)
+Vintagestory.Common/BlockAccessorBase.cs-418-			{
+Vintagestory.Common/BlockAccessorBase.cs-419-				for (int k = num3; k <= num6; k++)
+Vintagestory.Common/BlockAccessorBase.cs-420-				{
+Vintagestory.Common/BlockAccessorBase.cs-421-					blockPos.Set(i, j, k);
+Vintagestory.Common/BlockAccessorBase.cs-422-					int index3d = (j % 32 * 32 + k % 32) * 32 + i % 32;
+Vintagestory.Common/BlockAccessorBase.cs-423-					int num16 = i / 32 - num7;
+Vintagestory.Common/BlockAccessorBase.cs-424-					int num17 = j / 32 - num8;
+Vintagestory.Common/BlockAccessorBase.cs-425-					int num18 = k / 32 - num9;
+Vintagestory.Common/BlockAccessorBase.cs-426-					IChunkBlocks chunkBlocks = array[(num17 * num15 + num18) * num14 + num16];
+Vintagestory.Common/BlockAccessorBase.cs-427-					if (chunkBlocks != null)
+Vintagestory.Common/BlockAccessorBase.cs-428-					{
+--
+Vintagestory.Common/BlockAccessorBase.cs-432-							return;
+Vintagestory.Common/BlockAccessorBase.cs-433-						}
+Vintagestory.Common/BlockAccessorBase.cs-434-					}
+Vintagestory.Common/BlockAccessorBase.cs-435-				}
+Vintagestory.Common/BlockAccessorBase.cs-436-			}
+Vintagestory.Common/BlockAccessorBase.cs-437-		}
+Vintagestory.Common/BlockAccessorBase.cs-438-	}
+Vintagestory.Common/BlockAccessorBase.cs-439-
+Vintagestory.Common/BlockAccessorBase.cs-440-	public void SearchFluidBlocks(BlockPos minPos, BlockPos maxPos, ActionConsumable<Block, BlockPos> onBlock, Action<int, int, int> onChunkMissing = null)
+Vintagestory.Common/BlockAccessorBase.cs-441-	{
+Vintagestory.Common/BlockAccessorBase.cs-442-		BlockPos blockPos = new BlockPos(minPos.dimension);
+Vintagestory.Common/BlockAccessorBase.cs-443-		int num = GameMath.Clamp(Math.Min(minPos.X, maxPos.X), 0, worldmap.MapSizeX);
+Vintagestory.Common/BlockAccessorBase.cs:444:		int num2 = GameMath.Clamp(Math.Min(minPos.Y, maxPos.Y), 0, worldmap.MapSizeY);
+Vintagestory.Common/BlockAccessorBase.cs-445-		int num3 = GameMath.Clamp(Math.Min(minPos.Z, maxPos.Z), 0, worldmap.MapSizeZ);
+Vintagestory.Common/BlockAccessorBase.cs-446-		int num4 = GameMath.Clamp(Math.Max(minPos.X, maxPos.X), 0, worldmap.MapSizeX);
+Vintagestory.Common/BlockAccessorBase.cs:447:		int num5 = GameMath.Clamp(Math.Max(minPos.Y, maxPos.Y), 0, worldmap.MapSizeY);
+Vintagestory.Common/BlockAccessorBase.cs-448-		int num6 = GameMath.Clamp(Math.Max(minPos.Z, maxPos.Z), 0, worldmap.MapSizeZ);
+Vintagestory.Common/BlockAccessorBase.cs-449-		int num7 = num / 32;
+Vintagestory.Common/BlockAccessorBase.cs-450-		int num8 = num2 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-451-		int num9 = num3 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-452-		int num10 = num4 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-453-		int num11 = num5 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-454-		int num12 = num6 / 32;
+Vintagestory.Common/BlockAccessorBase.cs-455-		int num13 = minPos.dimension * 1024;
+Vintagestory.Common/BlockAccessorBase.cs-456-		ChunkData[] array = LoadChunksToCache(num7, num8 + num13, num9, num10, num11 + num13, num12, onChunkMissing);
+Vintagestory.Common/BlockAccessorBase.cs-457-		int num14 = num10 - num7 + 1;
+Vintagestory.Common/BlockAccessorBase.cs-458-		int num15 = num12 - num9 + 1;
+Vintagestory.Common/BlockAccessorBase.cs-459-		for (int i = num; i <= num4; i++)
+Vintagestory.Common/BlockAccessorBase.cs-460-		{
+Vintagestory.Common/BlockAccessorBase.cs-461-			for (int j = num2; j <= num5; j++)
+Vintagestory.Common/BlockAccessorBase.cs-462-			{
+Vintagestory.Common/BlockAccessorBase.cs-463-				for (int k = num3; k <= num6; k++)
+Vintagestory.Common/BlockAccessorBase.cs-464-				{
+Vintagestory.Common/BlockAccessorBase.cs-465-					blockPos.Set(i, j, k);
+Vintagestory.Common/BlockAccessorBase.cs-466-					int index3d = (j % 32 * 32 + k % 32) * 32 + i % 32;
+Vintagestory.Common/BlockAccessorBase.cs-467-					int num16 = i / 32 - num7;
+Vintagestory.Common/BlockAccessorBase.cs-468-					int num17 = j / 32 - num8;
+Vintagestory.Common/BlockAccessorBase.cs-469-					int num18 = k / 32 - num9;
+Vintagestory.Common/BlockAccessorBase.cs-470-					ChunkData chunkData = array[(num17 * num15 + num18) * num14 + num16];
+Vintagestory.Common/BlockAccessorBase.cs-471-					if (chunkData != null)
+Vintagestory.Common/BlockAccessorBase.cs-472-					{
+--
+Vintagestory.Common/WorldConfig.cs-52-				return value;
+Vintagestory.Common/WorldConfig.cs-53-			}
+Vintagestory.Common/WorldConfig.cs-54-			worldConfigsPlaystyle.TryGetValue(code, out value);
+Vintagestory.Common/WorldConfig.cs-55-			return value;
+Vintagestory.Common/WorldConfig.cs-56-		}
+Vintagestory.Common/WorldConfig.cs-57-	}
+Vintagestory.Common/WorldConfig.cs-58-
+Vintagestory.Common/WorldConfig.cs-59-	internal void loadFromSavegame(SaveGame savegame)
+Vintagestory.Common/WorldConfig.cs-60-	{
+Vintagestory.Common/WorldConfig.cs-61-		if (savegame != null)
+Vintagestory.Common/WorldConfig.cs-62-		{
+Vintagestory.Common/WorldConfig.cs-63-			Seed = savegame.Seed.ToString();
+Vintagestory.Common/WorldConfig.cs:64:			MapsizeY = savegame.MapSizeY;
+Vintagestory.Common/WorldConfig.cs-65-			selectPlayStyle(savegame.PlayStyle);
+Vintagestory.Common/WorldConfig.cs-66-			loadWorldConfigValues(new JsonObject(JToken.Parse(savegame.WorldConfiguration.ToJsonToken())), WorldConfigsCustom);
+Vintagestory.Common/WorldConfig.cs-67-			updateJWorldConfig();
+Vintagestory.Common/WorldConfig.cs-68-		}
+Vintagestory.Common/WorldConfig.cs-69-	}
+Vintagestory.Common/WorldConfig.cs-70-
+Vintagestory.Common/WorldConfig.cs-71-	public WorldConfig(List<ModContainer> mods)
+Vintagestory.Common/WorldConfig.cs-72-	{
+Vintagestory.Common/WorldConfig.cs-73-		this.mods = mods;
+Vintagestory.Common/WorldConfig.cs-74-		LoadPlayStyles();
+Vintagestory.Common/WorldConfig.cs-75-	}
+Vintagestory.Common/WorldConfig.cs-76-
+Vintagestory.Common/WorldConfig.cs-77-	public void LoadPlayStyles()
+Vintagestory.Common/WorldConfig.cs-78-	{
+Vintagestory.Common/WorldConfig.cs-79-		playstyles = new List<PlayStyle>();
+Vintagestory.Common/WorldConfig.cs-80-		foreach (ModContainer mod in mods)
+Vintagestory.Common/WorldConfig.cs-81-		{
+Vintagestory.Common/WorldConfig.cs-82-			if (mod.Error.HasValue || !mod.Enabled || mod.WorldConfig?.PlayStyles == null)
+Vintagestory.Common/WorldConfig.cs-83-			{
+Vintagestory.Common/WorldConfig.cs-84-				continue;
+Vintagestory.Common/WorldConfig.cs-85-			}
+Vintagestory.Common/WorldConfig.cs-86-			PlayStyle[] playStyles = mod.WorldConfig.PlayStyles;
+Vintagestory.Common/WorldConfig.cs-87-			foreach (PlayStyle playstyle in playStyles)
+Vintagestory.Common/WorldConfig.cs-88-			{
+Vintagestory.Common/WorldConfig.cs-89-				if (playstyles.Find((PlayStyle sAttr) => sAttr.Code == playstyle.Code) == null)
+--
+Vintagestory.Common/BlockAccessorStrict.cs-48-			return null;
+Vintagestory.Common/BlockAccessorStrict.cs-49-		}
+Vintagestory.Common/BlockAccessorStrict.cs-50-		IWorldChunk chunkAtPos = worldmap.GetChunkAtPos(posX, posY, posZ);
+Vintagestory.Common/BlockAccessorStrict.cs-51-		if (chunkAtPos != null)
+Vintagestory.Common/BlockAccessorStrict.cs-52-		{
+Vintagestory.Common/BlockAccessorStrict.cs-53-			return worldmap.Blocks[chunkAtPos.UnpackAndReadBlock(worldmap.ChunkSizedIndex3D(posX & 0x1F, posY & 0x1F, posZ & 0x1F), layer)];
+Vintagestory.Common/BlockAccessorStrict.cs-54-		}
+Vintagestory.Common/BlockAccessorStrict.cs-55-		return null;
+Vintagestory.Common/BlockAccessorStrict.cs-56-	}
+Vintagestory.Common/BlockAccessorStrict.cs-57-
+Vintagestory.Common/BlockAccessorStrict.cs-58-	public override void SetBlock(int newblockId, BlockPos pos, ItemStack byItemstack = null)
+Vintagestory.Common/BlockAccessorStrict.cs-59-	{
+Vintagestory.Common/BlockAccessorStrict.cs:60:		if ((pos.X | pos.Y | pos.Z) < 0 || (pos.dimension != 1 && (pos.X >= worldmap.MapSizeX || pos.Y >= worldmap.MapSizeY || pos.Z >= worldmap.MapSizeZ)))
+Vintagestory.Common/BlockAccessorStrict.cs-61-		{
+Vintagestory.Common/BlockAccessorStrict.cs-62-			worldmap.Logger.Notification("Tried to set block outside map! (at pos {0}, {1}, {2})", pos.X, pos.Y, pos.Z);
+Vintagestory.Common/BlockAccessorStrict.cs-63-			return;
+Vintagestory.Common/BlockAccessorStrict.cs-64-		}
+Vintagestory.Common/BlockAccessorStrict.cs-65-		IWorldChunk chunk = worldmap.GetChunk(pos);
+Vintagestory.Common/BlockAccessorStrict.cs-66-		if (chunk != null)
+Vintagestory.Common/BlockAccessorStrict.cs-67-		{
+Vintagestory.Common/BlockAccessorStrict.cs-68-			chunk.Unpack();
+Vintagestory.Common/BlockAccessorStrict.cs-69-			SetBlockInternal(newblockId, pos, chunk, synchronize, relight, 0, byItemstack);
+Vintagestory.Common/BlockAccessorStrict.cs-70-			return;
+Vintagestory.Common/BlockAccessorStrict.cs-71-		}
+Vintagestory.Common/BlockAccessorStrict.cs-72-		worldmap.Logger.VerboseDebug("Tried to set block outside loaded chunks! (at pos {0}, {1}, {2} = chunk {3}, {4}, {5})", pos.X, pos.Y, pos.Z, pos.X / 32, pos.Y / 32, pos.Z / 32);
+Vintagestory.Common/BlockAccessorStrict.cs-73-		if (!debug)
+Vintagestory.Common/BlockAccessorStrict.cs-74-		{
+Vintagestory.Common/BlockAccessorStrict.cs-75-			return;
+Vintagestory.Common/BlockAccessorStrict.cs-76-		}
+Vintagestory.Common/BlockAccessorStrict.cs-77-		worldmap.PrintChunkMap(new Vec2i(pos.X / 32, pos.Z / 32));
+Vintagestory.Common/BlockAccessorStrict.cs-78-		throw new AccessViolationException("Tried to set block outside loaded chunks. Current chunk map exported for debug");
+Vintagestory.Common/BlockAccessorStrict.cs-79-	}
+Vintagestory.Common/BlockAccessorStrict.cs-80-
+Vintagestory.Common/BlockAccessorStrict.cs-81-	public override void SetBlock(int fluidBlockid, BlockPos pos, int layer)
+Vintagestory.Common/BlockAccessorStrict.cs-82-	{
+Vintagestory.Common/BlockAccessorStrict.cs:83:		if ((pos.X | pos.Y | pos.Z) < 0 || (pos.dimension != 1 && (pos.X >= worldmap.MapSizeX || pos.Y >= worldmap.MapSizeY || pos.Z >= worldmap.MapSizeZ)))
+Vintagestory.Common/BlockAccessorStrict.cs-84-		{
+Vintagestory.Common/BlockAccessorStrict.cs-85-			worldmap.Logger.Notification("Tried to set liquid block outside map! (at pos {0}, {1}, {2})", pos.X, pos.Y, pos.Z);
+Vintagestory.Common/BlockAccessorStrict.cs-86-			return;
+Vintagestory.Common/BlockAccessorStrict.cs-87-		}
+Vintagestory.Common/BlockAccessorStrict.cs-88-		IWorldChunk chunk = worldmap.GetChunk(pos);
+Vintagestory.Common/BlockAccessorStrict.cs-89-		if (chunk != null)
+Vintagestory.Common/BlockAccessorStrict.cs-90-		{
+Vintagestory.Common/BlockAccessorStrict.cs-91-			chunk.Unpack();
+Vintagestory.Common/BlockAccessorStrict.cs-92-			SetBlockInternal(fluidBlockid, pos, chunk, synchronize, relight, layer);
+Vintagestory.Common/BlockAccessorStrict.cs-93-		}
+Vintagestory.Common/BlockAccessorStrict.cs-94-	}
+Vintagestory.Common/BlockAccessorStrict.cs-95-
+Vintagestory.Common/BlockAccessorStrict.cs-96-	public override void ExchangeBlock(int blockId, BlockPos pos)
+Vintagestory.Common/BlockAccessorStrict.cs-97-	{
+Vintagestory.Common/BlockAccessorStrict.cs:98:		if ((pos.X | pos.Y | pos.Z) < 0 || (pos.dimension != 1 && (pos.X >= worldmap.MapSizeX || pos.Y >= worldmap.MapSizeY || pos.Z >= worldmap.MapSizeZ)))
+Vintagestory.Common/BlockAccessorStrict.cs-99-		{
+Vintagestory.Common/BlockAccessorStrict.cs-100-			return;
+Vintagestory.Common/BlockAccessorStrict.cs-101-		}
+Vintagestory.Common/BlockAccessorStrict.cs-102-		IWorldChunk chunkAtPos = worldmap.GetChunkAtPos(pos.X, pos.InternalY, pos.Z);
+Vintagestory.Common/BlockAccessorStrict.cs-103-		if (chunkAtPos != null)
+Vintagestory.Common/BlockAccessorStrict.cs-104-		{
+Vintagestory.Common/BlockAccessorStrict.cs-105-			chunkAtPos.Unpack();
+Vintagestory.Common/BlockAccessorStrict.cs-106-			int index3d = worldmap.ChunkSizedIndex3D(pos.X & 0x1F, pos.InternalY & 0x1F, pos.Z & 0x1F);
+Vintagestory.Common/BlockAccessorStrict.cs-107-			int oldblockid = chunkAtPos.Data[index3d];
+Vintagestory.Common/BlockAccessorStrict.cs-108-			chunkAtPos.Data[index3d] = blockId;
+Vintagestory.Common/BlockAccessorStrict.cs-109-			chunkAtPos.MarkModified();
+Vintagestory.Common/BlockAccessorStrict.cs-110-			Block block = worldmap.Blocks[blockId];
+Vintagestory.Common/BlockAccessorStrict.cs-111-			if (!block.ForFluidsLayer)
+Vintagestory.Common/BlockAccessorStrict.cs-112-			{
+Vintagestory.Common/BlockAccessorStrict.cs-113-				chunkAtPos.GetLocalBlockEntityAtBlockPos(pos)?.OnExchanged(block);
+Vintagestory.Common/BlockAccessorStrict.cs-114-			}
+Vintagestory.Common/BlockAccessorStrict.cs-115-			if (synchronize)
+Vintagestory.Common/BlockAccessorStrict.cs-116-			{
+Vintagestory.Common/BlockAccessorStrict.cs-117-				worldmap.SendExchangeBlock(blockId, pos.X, pos.InternalY, pos.Z);
+Vintagestory.Common/BlockAccessorStrict.cs-118-			}
+Vintagestory.Common/BlockAccessorStrict.cs-119-			if (relight)
+Vintagestory.Common/BlockAccessorStrict.cs-120-			{
+Vintagestory.Common/BlockAccessorStrict.cs-121-				worldmap.UpdateLighting(oldblockid, blockId, new BlockPos(pos.X, pos.InternalY, pos.Z));
+Vintagestory.Common/BlockAccessorStrict.cs-122-			}
+Vintagestory.Common/BlockAccessorStrict.cs-123-		}
+--
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-136-		{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-137-			return worldmap.Blocks[chunkAtPos.UnpackAndReadBlock(worldmap.ChunkSizedIndex3D(posX & 0x1F, posY & 0x1F, posZ & 0x1F), layer)];
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-138-		}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-139-		return null;
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-140-	}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-141-
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-142-	public override void SetBlock(int newBlockId, BlockPos pos, ItemStack byItemstack = null)
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-143-	{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-144-		if (worldmap.Blocks[newBlockId].ForFluidsLayer)
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-145-		{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-146-			SetFluidBlock(newBlockId, pos);
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-147-		}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs:148:		else if ((pos.X | pos.Y | pos.Z) >= 0 && (pos.dimension != 0 || (pos.X < worldmap.MapSizeX && pos.Y < worldmap.MapSizeY && pos.Z < worldmap.MapSizeZ)))
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-149-		{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-150-			if (StagedBlocks.TryGetValue(pos, out var value))
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-151-			{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-152-				value.NewSolidBlockId = newBlockId;
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-153-				value.ByStack = byItemstack;
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-154-				return;
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-155-			}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-156-			BlockPos blockPos = pos.Copy();
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-157-			StagedBlocks[blockPos] = new BlockUpdate
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-158-			{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-159-				NewSolidBlockId = newBlockId,
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-160-				ByStack = byItemstack,
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-161-				Pos = blockPos
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-162-			};
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-163-		}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-164-	}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-165-
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-166-	public override void SetBlock(int blockId, BlockPos pos, int layer)
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-167-	{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-168-		switch (layer)
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-169-		{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-170-		case 2:
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-171-			SetFluidBlock(blockId, pos);
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-172-			break;
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-173-		case 1:
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-174-			SetBlock(blockId, pos);
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-175-			break;
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-176-		default:
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-177-			throw new ArgumentException("Layer must be solid or fluid");
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-178-		}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-179-	}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-180-
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-181-	public void SetFluidBlock(int blockId, BlockPos pos)
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-182-	{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs:183:		if ((pos.X | pos.Y | pos.Z) >= 0 && (pos.dimension != 0 || (pos.X < worldmap.MapSizeX && pos.Y < worldmap.MapSizeY && pos.Z < worldmap.MapSizeZ)))
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-184-		{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-185-			if (StagedBlocks.TryGetValue(pos, out var value))
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-186-			{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-187-				value.NewFluidBlockId = blockId;
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-188-				return;
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-189-			}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-190-			BlockPos blockPos = pos.Copy();
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-191-			StagedBlocks[blockPos] = new BlockUpdate
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-192-			{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-193-				NewFluidBlockId = blockId,
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-194-				Pos = blockPos
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-195-			};
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-196-		}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-197-	}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-198-
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-199-	public override bool SetDecor(Block block, BlockPos pos, BlockFacing onFace)
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-200-	{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-201-		return SetDecor(block, pos, new DecorBits(onFace));
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-202-	}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-203-
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-204-	public override bool SetDecor(Block block, BlockPos pos, int decorIndex)
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-205-	{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs:206:		if ((pos.X | pos.Y | pos.Z) < 0 || (pos.dimension == 0 && (pos.X >= worldmap.MapSizeX || pos.Y >= worldmap.MapSizeY || pos.Z >= worldmap.MapSizeZ)))
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-207-		{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-208-			return false;
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-209-		}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-210-		DecorUpdate item = new DecorUpdate
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-211-		{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-212-			faceAndSubposition = decorIndex,
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-213-			decorId = block.Id
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-214-		};
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-215-		if (StagedBlocks.TryGetValue(pos, out var value))
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-216-		{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-217-			BlockUpdate blockUpdate = value;
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-218-			if (blockUpdate.Decors == null)
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-219-			{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-220-				blockUpdate.Decors = new List<DecorUpdate>();
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-221-			}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-222-			value.Decors.Add(new DecorUpdate
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-223-			{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-224-				faceAndSubposition = decorIndex,
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-225-				decorId = block.Id
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-226-			});
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-227-		}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-228-		else
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-229-		{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-230-			BlockPos blockPos = pos.Copy();
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-231-			List<DecorUpdate> list = new List<DecorUpdate>();
+--
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-461-		return list;
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-462-	}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-463-
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-464-	public override void Rollback()
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-465-	{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-466-		StagedBlocks.Clear();
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-467-		LightSources.Clear();
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-468-		_blockBreakTasks.Clear();
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-469-	}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-470-
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-471-	public override void ExchangeBlock(int blockId, BlockPos pos)
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-472-	{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs:473:		if ((pos.X | pos.Y | pos.Z) >= 0 && (pos.dimension != 0 || (pos.X < worldmap.MapSizeX && pos.Y < worldmap.MapSizeY && pos.Z < worldmap.MapSizeZ)))
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-474-		{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-475-			BlockPos blockPos = pos.Copy();
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-476-			StagedBlocks[blockPos] = new BlockUpdate
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-477-			{
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-478-				NewSolidBlockId = blockId,
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-479-				Pos = blockPos,
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-480-				ExchangeOnly = true
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-481-			};
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-482-		}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-483-	}
+Vintagestory.Common/BlockAccessorRelaxedBulkUpdate.cs-484-

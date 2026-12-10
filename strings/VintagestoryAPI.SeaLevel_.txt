@@ -1,0 +1,180 @@
+Vintagestory.API.Client/DefaultShaderUniforms.cs-106-	public float GlitchWaviness;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-107-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-108-	public float WindSpeed;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-109-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-110-	public float WindWaveIntensity = 1f;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-111-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-112-	public float WaterWaveIntensity = 1f;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-113-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-114-	public float FogWaveCounter;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-115-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-116-	public float GlobalWorldWarp;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-117-
+Vintagestory.API.Client/DefaultShaderUniforms.cs:118:	public float SeaLevel;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-119-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-120-	public float SunsetMod;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-121-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-122-	public int SunLightTextureId;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-123-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-124-	public int GlowTextureId;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-125-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-126-	public int SkyTextureId;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-127-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-128-	public int DitherSeed;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-129-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-130-	public int FrameWidth;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-131-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-132-	public float PlayerToSealevelOffset;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-133-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-134-	public float[] ColorMapRects4;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-135-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-136-	public float SeasonRel;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-137-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-138-	public float BlockAtlasHeight;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-139-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-140-	public float SeasonTemperature;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-141-
+Vintagestory.API.Client/DefaultShaderUniforms.cs-142-	public float SunSpecularIntensity = 1f;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-143-
+--
+Vintagestory.API.Client/DefaultShaderUniforms.cs-196-		WaterFlowCounter = (WaterFlowCounter + dt / 1.5f) % 6000f;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-197-		WaterWaveCounter = (WaterWaveCounter + dt * 0.75f) % 6000f;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-198-		WindWaveCounter = (WindWaveCounter + (0.5f + 2f * GlobalConstants.CurrentSurfaceWindSpeedClient.X * (1f - GlitchStrength)) * dt) % 6000f;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-199-		WindSpeed = GlobalConstants.CurrentSurfaceWindSpeedClient.X;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-200-		WaterWaveIntensity = 0.75f + GlobalConstants.CurrentSurfaceWindSpeedClient.X * 0.9f;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-201-		float num = 0.4f + WindSpeed / 10f;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-202-		WindWaveCounterHighFreq = (WindWaveCounterHighFreq + num * (0.5f + 5f * GlobalConstants.CurrentSurfaceWindSpeedClient.X * (1f - GlitchStrength)) * dt) % 6000f;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-203-		TimeCounter += dt;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-204-		FogWaveCounter += 0.1f * dt;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-205-		plrPos.Set(capi.World.Player.Entity.Pos.XInt, capi.World.Player.Entity.Pos.YInt, capi.World.Player.Entity.Pos.ZInt);
+Vintagestory.API.Client/DefaultShaderUniforms.cs-206-		PlayerViewVector = EntityPos.GetViewVector(capi.Input.MousePitch, capi.Input.MouseYaw);
+Vintagestory.API.Client/DefaultShaderUniforms.cs-207-		Dusk = (capi.World.Calendar.Dusk ? 1 : 0);
+Vintagestory.API.Client/DefaultShaderUniforms.cs:208:		PlayerToSealevelOffset = (float)capi.World.Player.Entity.Pos.Y - (float)capi.World.SeaLevel;
+Vintagestory.API.Client/DefaultShaderUniforms.cs:209:		SeaLevel = capi.World.SeaLevel;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-210-		FrameWidth = capi.Render.FrameWidth;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-211-		BlockAtlasHeight = capi.BlockTextureAtlas.Size.Height;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-212-		int y = plrPos.Y;
+Vintagestory.API.Client/DefaultShaderUniforms.cs:213:		plrPos.Y = capi.World.SeaLevel;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-214-		ClimateCondition climateAt = capi.World.BlockAccessor.GetClimateAt(plrPos);
+Vintagestory.API.Client/DefaultShaderUniforms.cs-215-		plrPos.Y = y;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-216-		SeasonTemperature = (float)(DescaleTemperature(climateAt.Temperature) - DescaleTemperature(climateAt.WorldGenTemperature)) / 255f;
+Vintagestory.API.Client/DefaultShaderUniforms.cs-217-		SeasonRel = capi.World.Calendar.GetSeasonRel(plrPos);
+Vintagestory.API.Client/DefaultShaderUniforms.cs-218-	}
+Vintagestory.API.Client/DefaultShaderUniforms.cs-219-}
+--
+Vintagestory.API.Common/IWorldAccessor.cs-60-	/// The currently configured block light brightness levels
+Vintagestory.API.Common/IWorldAccessor.cs-61-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-62-	float[] BlockLightLevels { get; }
+Vintagestory.API.Common/IWorldAccessor.cs-63-
+Vintagestory.API.Common/IWorldAccessor.cs-64-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-65-	/// The currently configured sun light brightness levels
+Vintagestory.API.Common/IWorldAccessor.cs-66-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-67-	float[] SunLightLevels { get; }
+Vintagestory.API.Common/IWorldAccessor.cs-68-
+Vintagestory.API.Common/IWorldAccessor.cs-69-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-70-	/// The currently configured sea level (y-coordinate)
+Vintagestory.API.Common/IWorldAccessor.cs-71-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs:72:	int SeaLevel { get; }
+Vintagestory.API.Common/IWorldAccessor.cs-73-
+Vintagestory.API.Common/IWorldAccessor.cs-74-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-75-	/// The world seed. Accessible on the server and the client
+Vintagestory.API.Common/IWorldAccessor.cs-76-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-77-	int Seed { get; }
+Vintagestory.API.Common/IWorldAccessor.cs-78-
+Vintagestory.API.Common/IWorldAccessor.cs-79-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-80-	/// A globally unique identifier for this savegame
+Vintagestory.API.Common/IWorldAccessor.cs-81-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-82-	string SavegameIdentifier { get; }
+Vintagestory.API.Common/IWorldAccessor.cs-83-
+Vintagestory.API.Common/IWorldAccessor.cs-84-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-85-	/// The currently configured max sun light level
+Vintagestory.API.Common/IWorldAccessor.cs-86-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-87-	int SunBrightness { get; }
+Vintagestory.API.Common/IWorldAccessor.cs-88-
+Vintagestory.API.Common/IWorldAccessor.cs-89-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-90-	/// Whether the current side (client/server) is in entity debug mode
+Vintagestory.API.Common/IWorldAccessor.cs-91-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-92-	bool EntityDebugMode { get; }
+Vintagestory.API.Common/IWorldAccessor.cs-93-
+Vintagestory.API.Common/IWorldAccessor.cs-94-	/// <summary>
+Vintagestory.API.Common/IWorldAccessor.cs-95-	/// Loaded game assets
+Vintagestory.API.Common/IWorldAccessor.cs-96-	/// </summary>
+Vintagestory.API.Common/IWorldAccessor.cs-97-	IAssetManager AssetManager { get; }
+--
+Vintagestory.API.Common/IAmbientManager.cs-41-
+Vintagestory.API.Common/IAmbientManager.cs-42-	/// <summary>
+Vintagestory.API.Common/IAmbientManager.cs-43-	/// The blended flat fog density, calculated every frame from the list of modifiers
+Vintagestory.API.Common/IAmbientManager.cs-44-	/// </summary>
+Vintagestory.API.Common/IAmbientManager.cs-45-	float BlendedFlatFogDensity { get; set; }
+Vintagestory.API.Common/IAmbientManager.cs-46-
+Vintagestory.API.Common/IAmbientManager.cs-47-	/// <summary>
+Vintagestory.API.Common/IAmbientManager.cs-48-	/// The blended flat fog y-offset, calculated every frame from the list of modifiers
+Vintagestory.API.Common/IAmbientManager.cs-49-	/// </summary>
+Vintagestory.API.Common/IAmbientManager.cs-50-	float BlendedFlatFogYOffset { get; set; }
+Vintagestory.API.Common/IAmbientManager.cs-51-
+Vintagestory.API.Common/IAmbientManager.cs-52-	/// <summary>
+Vintagestory.API.Common/IAmbientManager.cs:53:	/// BlendedFlatFogYPos + SeaLevel - MainCamera.TargetPosition.Y
+Vintagestory.API.Common/IAmbientManager.cs-54-	/// </summary>
+Vintagestory.API.Common/IAmbientManager.cs-55-	float BlendedFlatFogYPosForShader { get; set; }
+Vintagestory.API.Common/IAmbientManager.cs-56-
+Vintagestory.API.Common/IAmbientManager.cs-57-	/// <summary>
+Vintagestory.API.Common/IAmbientManager.cs-58-	/// The blended fog min, calculated every frame from the list of modifiers
+Vintagestory.API.Common/IAmbientManager.cs-59-	/// </summary>
+Vintagestory.API.Common/IAmbientManager.cs-60-	float BlendedFogMin { get; }
+Vintagestory.API.Common/IAmbientManager.cs-61-
+Vintagestory.API.Common/IAmbientManager.cs-62-	/// <summary>
+Vintagestory.API.Common/IAmbientManager.cs-63-	/// The blended cloud brightness, calculated every frame from the list of modifiers
+Vintagestory.API.Common/IAmbientManager.cs-64-	/// </summary>
+Vintagestory.API.Common/IAmbientManager.cs-65-	float BlendedCloudBrightness { get; }
+Vintagestory.API.Common/IAmbientManager.cs-66-
+Vintagestory.API.Common/IAmbientManager.cs-67-	/// <summary>
+Vintagestory.API.Common/IAmbientManager.cs-68-	/// The blended cloud density, calculated every frame from the list of modifiers
+Vintagestory.API.Common/IAmbientManager.cs-69-	/// </summary>
+Vintagestory.API.Common/IAmbientManager.cs-70-	float BlendedCloudDensity { get; }
+Vintagestory.API.Common/IAmbientManager.cs-71-
+Vintagestory.API.Common/IAmbientManager.cs-72-	float BlendedSceneBrightness { get; }
+Vintagestory.API.Common/IAmbientManager.cs-73-
+Vintagestory.API.Common/IAmbientManager.cs-74-	/// <summary>
+Vintagestory.API.Common/IAmbientManager.cs-75-	/// The update loop for this manager. Runs every frame.
+Vintagestory.API.Common/IAmbientManager.cs-76-	/// </summary>
+Vintagestory.API.Common/IAmbientManager.cs-77-	/// <param name="dt">the Delta or change in Time</param>
+Vintagestory.API.Common/IAmbientManager.cs-78-	void UpdateAmbient(float dt);
+--
+Vintagestory.API.Server/IWorldManagerAPI.cs-120-	void SetSunLightLevels(float[] lightLevels);
+Vintagestory.API.Server/IWorldManagerAPI.cs-121-
+Vintagestory.API.Server/IWorldManagerAPI.cs-122-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-123-	/// Sets the default light range of sunlight. Default is 24. Has to be set before any players join or any chunks are generated.
+Vintagestory.API.Server/IWorldManagerAPI.cs-124-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-125-	/// <param name="lightlevel"></param>
+Vintagestory.API.Server/IWorldManagerAPI.cs-126-	void SetSunBrightness(int lightlevel);
+Vintagestory.API.Server/IWorldManagerAPI.cs-127-
+Vintagestory.API.Server/IWorldManagerAPI.cs-128-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-129-	/// Sets the default sea level for the world to be generated. Currently used by the client to calculate the correct temperature/rainfall values for climate tinting.
+Vintagestory.API.Server/IWorldManagerAPI.cs-130-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-131-	/// <param name="sealevel"></param>
+Vintagestory.API.Server/IWorldManagerAPI.cs:132:	void SetSeaLevel(int sealevel);
+Vintagestory.API.Server/IWorldManagerAPI.cs-133-
+Vintagestory.API.Server/IWorldManagerAPI.cs-134-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-135-	/// Gets the Server map region at given coordinate. Returns null if it's not loaded or does not exist yet
+Vintagestory.API.Server/IWorldManagerAPI.cs-136-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-137-	/// <param name="regionX"></param>
+Vintagestory.API.Server/IWorldManagerAPI.cs-138-	/// <param name="regionZ"></param>
+Vintagestory.API.Server/IWorldManagerAPI.cs-139-	/// <returns></returns>
+Vintagestory.API.Server/IWorldManagerAPI.cs-140-	IMapRegion GetMapRegion(int regionX, int regionZ);
+Vintagestory.API.Server/IWorldManagerAPI.cs-141-
+Vintagestory.API.Server/IWorldManagerAPI.cs-142-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-143-	/// Gets the Server map region at given coordinate. Returns null if it's not loaded or does not exist yet
+Vintagestory.API.Server/IWorldManagerAPI.cs-144-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-145-	/// <param name="index2d"></param>
+Vintagestory.API.Server/IWorldManagerAPI.cs-146-	/// <returns></returns>
+Vintagestory.API.Server/IWorldManagerAPI.cs-147-	IMapRegion GetMapRegion(long index2d);
+Vintagestory.API.Server/IWorldManagerAPI.cs-148-
+Vintagestory.API.Server/IWorldManagerAPI.cs-149-	/// <summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-150-	/// Gets the Server map chunk at given coordinate. Returns null if it's not loaded or does not exist yet
+Vintagestory.API.Server/IWorldManagerAPI.cs-151-	/// </summary>
+Vintagestory.API.Server/IWorldManagerAPI.cs-152-	/// <param name="chunkX"></param>
+Vintagestory.API.Server/IWorldManagerAPI.cs-153-	/// <param name="chunkZ"></param>
+Vintagestory.API.Server/IWorldManagerAPI.cs-154-	/// <returns></returns>
+Vintagestory.API.Server/IWorldManagerAPI.cs-155-	IServerMapChunk GetMapChunk(int chunkX, int chunkZ);
+Vintagestory.API.Server/IWorldManagerAPI.cs-156-
+Vintagestory.API.Server/IWorldManagerAPI.cs-157-	/// <summary>

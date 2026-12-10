@@ -1,0 +1,8 @@
+Vintagestory.API.Common/ModWorldConfiguration.cs-1-namespace Vintagestory.API.Common;
+Vintagestory.API.Common/ModWorldConfiguration.cs-2-
+Vintagestory.API.Common/ModWorldConfiguration.cs-3-public class ModWorldConfiguration
+Vintagestory.API.Common/ModWorldConfiguration.cs-4-{
+Vintagestory.API.Common/ModWorldConfiguration.cs-5-	public PlayStyle[] PlayStyles;
+Vintagestory.API.Common/ModWorldConfiguration.cs-6-
+Vintagestory.API.Common/ModWorldConfiguration.cs:7:	public WorldConfigurationAttribute[] WorldConfigAttributes;
+Vintagestory.API.Common/ModWorldConfiguration.cs-8-}

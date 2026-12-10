@@ -1,0 +1,385 @@
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-48-		latestProperties.PlayerChunkPos.X = asBlockPos.X / game.WorldMap.ClientChunkSize;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-49-		latestProperties.PlayerChunkPos.Y = asBlockPos.InternalY / game.WorldMap.ClientChunkSize;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-50-		latestProperties.PlayerChunkPos.Z = asBlockPos.Z / game.WorldMap.ClientChunkSize;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-51-		latestProperties.PlayerPosDiv8.X = asBlockPos.X / 8;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-52-		latestProperties.PlayerPosDiv8.Y = asBlockPos.InternalY / 8;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-53-		latestProperties.PlayerPosDiv8.Z = asBlockPos.Z / 8;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-54-		latestProperties.FallSpeed = game.EntityPlayer.Pos.Motion.Length();
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-55-		latestProperties.DistanceToSpawnPoint = (int)game.EntityPlayer.Pos.DistanceTo(game.player.SpawnPosition.ToVec3d());
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-56-		double y = game.EntityPlayer.Pos.Y;
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-57-		currentProperties.posY = (latestProperties.posY = (((double)game.SeaLevel < y) ? ((float)(y / (double)game.SeaLevel)) : ((float)((y - (double)game.SeaLevel) / (double)(game.WorldMap.MapSizeY - game.SeaLevel)))));
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-58-		currentProperties.sunSlight = (latestProperties.sunSlight = game.WorldMap.RelaxedBlockAccess.GetLightLevel(asBlockPos, EnumLightLevelType.OnlySunLight));
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-59-		currentProperties.Playstyle = (latestProperties.Playstyle = game.ServerInfo.Playstyle);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs:60:		currentProperties.PlayListCode = (latestProperties.PlayListCode = game.ServerInfo.PlayListCode);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-61-		if (Math.Abs(latestProperties.FallSpeed - currentProperties.FallSpeed) > 0.005)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-62-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-63-			Trigger(EnumProperty.FallSpeed);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-64-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-65-		if (Math.Abs(latestProperties.EyesInWaterDepth - currentProperties.EyesInWaterDepth) > 0.005f || currentProperties.EyesInWaterDepth == 0f)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-66-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-67-			Trigger(EnumProperty.EyesInWaterDepth);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-68-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-69-		if (latestProperties.EyesInWaterColorShift != currentProperties.EyesInWaterColorShift)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-70-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-71-			Trigger(EnumProperty.EyesInWaterColorShift);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-72-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-73-		if (Math.Abs(latestProperties.EyesInLavaDepth - currentProperties.EyesInLavaDepth) > 0.005f)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-74-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-75-			Trigger(EnumProperty.EyesInLavaDepth);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-76-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-77-		if (latestProperties.EyesInLavaColorShift != currentProperties.EyesInLavaColorShift)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-78-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-79-			Trigger(EnumProperty.EyesInLavaColorShift);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-80-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-81-		if (latestProperties.DayLight != currentProperties.DayLight)
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-82-		{
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-83-			Trigger(EnumProperty.DayLight);
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-84-		}
+Vintagestory.Client.NoObf/SystemPlayerEnvAwarenessTracker.cs-85-		if (latestProperties.MoonLight != currentProperties.MoonLight)
+--
+Vintagestory.Client.NoObf/ServerInformation.cs-3-namespace Vintagestory.Client.NoObf;
+Vintagestory.Client.NoObf/ServerInformation.cs-4-
+Vintagestory.Client.NoObf/ServerInformation.cs-5-public class ServerInformation
+Vintagestory.Client.NoObf/ServerInformation.cs-6-{
+Vintagestory.Client.NoObf/ServerInformation.cs-7-	internal string ServerName;
+Vintagestory.Client.NoObf/ServerInformation.cs-8-
+Vintagestory.Client.NoObf/ServerInformation.cs-9-	internal ServerConnectData connectdata;
+Vintagestory.Client.NoObf/ServerInformation.cs-10-
+Vintagestory.Client.NoObf/ServerInformation.cs-11-	internal Ping ServerPing;
+Vintagestory.Client.NoObf/ServerInformation.cs-12-
+Vintagestory.Client.NoObf/ServerInformation.cs-13-	internal string Playstyle;
+Vintagestory.Client.NoObf/ServerInformation.cs-14-
+Vintagestory.Client.NoObf/ServerInformation.cs:15:	internal string PlayListCode;
+Vintagestory.Client.NoObf/ServerInformation.cs-16-
+Vintagestory.Client.NoObf/ServerInformation.cs-17-	internal int Seed;
+Vintagestory.Client.NoObf/ServerInformation.cs-18-
+Vintagestory.Client.NoObf/ServerInformation.cs-19-	internal string SavegameIdentifier;
+Vintagestory.Client.NoObf/ServerInformation.cs-20-
+Vintagestory.Client.NoObf/ServerInformation.cs-21-	internal bool RequiresRemappings;
+Vintagestory.Client.NoObf/ServerInformation.cs-22-
+Vintagestory.Client.NoObf/ServerInformation.cs-23-	public ServerInformation()
+Vintagestory.Client.NoObf/ServerInformation.cs-24-	{
+Vintagestory.Client.NoObf/ServerInformation.cs-25-		ServerName = "";
+Vintagestory.Client.NoObf/ServerInformation.cs-26-		connectdata = new ServerConnectData();
+Vintagestory.Client.NoObf/ServerInformation.cs-27-		ServerPing = new Ping();
+Vintagestory.Client.NoObf/ServerInformation.cs-28-	}
+Vintagestory.Client.NoObf/ServerInformation.cs-29-}
+--
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-155-		if (serverModIdBlackListCount > 0)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-156-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-157-			string[] array2 = new string[serverModIdBlackListCount];
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-158-			Array.Copy(packet.Identification.ServerModIdWhiteList, array2, serverModIdBlackListCount);
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-159-			game.ServerModIdWhitelist = new List<string>(array2);
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-160-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-161-		logger.VerboseDebug("Handling ServerIdentification packet; requires remapping is " + (packet.Identification.RequireRemapping > 0));
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-162-		game.ServerInfo.connectdata = game.Connectdata;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-163-		game.ServerInfo.Seed = packet.Identification.Seed;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-164-		game.ServerInfo.SavegameIdentifier = packet.Identification.SavegameIdentifier;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-165-		game.ServerInfo.ServerName = packet.Identification.ServerName;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-166-		game.ServerInfo.Playstyle = packet.Identification.PlayStyle;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs:167:		game.ServerInfo.PlayListCode = packet.Identification.PlayListCode;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-168-		game.ServerInfo.RequiresRemappings = packet.Identification.RequireRemapping > 0;
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-169-		for (int i = 0; i < game.clientSystems.Length; i++)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-170-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-171-			game.clientSystems[i].OnServerIdentificationReceived();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-172-			if (!game.IsSingleplayer && game.clientSystems[i] is SystemModHandler)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-173-			{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-174-				AfterAssetsLoaded();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-175-			}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-176-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-177-		game.Platform.Logger.Notification("Processed server identification");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-178-		if (packet.Identification.MapSizeX != game.WorldMap.MapSizeX || packet.Identification.MapSizeY != game.WorldMap.MapSizeY || packet.Identification.MapSizeZ != game.WorldMap.MapSizeZ)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-179-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-180-			game.WorldMap.OnMapSizeReceived(new Vec3i(packet.Identification.MapSizeX, packet.Identification.MapSizeY, packet.Identification.MapSizeZ), new Vec3i(packet.Identification.RegionMapSizeX, packet.Identification.RegionMapSizeY, packet.Identification.RegionMapSizeZ));
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-181-		}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-182-		game.Platform.Logger.Notification("Map initialized");
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-183-	}
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-184-
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-185-	private static List<ModId> parseMods(Packet_ModId[] mods, int modCount)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-186-	{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-187-		List<ModId> list = new List<ModId>();
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-188-		for (int i = 0; i < modCount; i++)
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-189-		{
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-190-			Packet_ModId packet_ModId = mods[i];
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-191-			ModId item = new ModId
+Vintagestory.Client.NoObf/ClientSystemStartup.cs-192-			{
+--
+Packet_ServerIdentification.cs-29-	public int RequireRemapping;
+Packet_ServerIdentification.cs-30-
+Packet_ServerIdentification.cs-31-	public Packet_ModId[] Mods;
+Packet_ServerIdentification.cs-32-
+Packet_ServerIdentification.cs-33-	public int ModsCount;
+Packet_ServerIdentification.cs-34-
+Packet_ServerIdentification.cs-35-	public int ModsLength;
+Packet_ServerIdentification.cs-36-
+Packet_ServerIdentification.cs-37-	public byte[] WorldConfiguration;
+Packet_ServerIdentification.cs-38-
+Packet_ServerIdentification.cs-39-	public string SavegameIdentifier;
+Packet_ServerIdentification.cs-40-
+Packet_ServerIdentification.cs:41:	public string PlayListCode;
+Packet_ServerIdentification.cs-42-
+Packet_ServerIdentification.cs-43-	public string[] ServerModIdBlackList;
+Packet_ServerIdentification.cs-44-
+Packet_ServerIdentification.cs-45-	public int ServerModIdBlackListCount;
+Packet_ServerIdentification.cs-46-
+Packet_ServerIdentification.cs-47-	public int ServerModIdBlackListLength;
+Packet_ServerIdentification.cs-48-
+Packet_ServerIdentification.cs-49-	public string[] ServerModIdWhiteList;
+Packet_ServerIdentification.cs-50-
+Packet_ServerIdentification.cs-51-	public int ServerModIdWhiteListCount;
+Packet_ServerIdentification.cs-52-
+Packet_ServerIdentification.cs-53-	public int ServerModIdWhiteListLength;
+Packet_ServerIdentification.cs-54-
+Packet_ServerIdentification.cs-55-	public const int NetworkVersionFieldID = 1;
+Packet_ServerIdentification.cs-56-
+Packet_ServerIdentification.cs-57-	public const int GameVersionFieldID = 17;
+Packet_ServerIdentification.cs-58-
+Packet_ServerIdentification.cs-59-	public const int ServerNameFieldID = 3;
+Packet_ServerIdentification.cs-60-
+Packet_ServerIdentification.cs-61-	public const int MapSizeXFieldID = 7;
+Packet_ServerIdentification.cs-62-
+Packet_ServerIdentification.cs-63-	public const int MapSizeYFieldID = 8;
+Packet_ServerIdentification.cs-64-
+Packet_ServerIdentification.cs-65-	public const int MapSizeZFieldID = 9;
+Packet_ServerIdentification.cs-66-
+--
+Packet_ServerIdentification.cs-77-	public const int SeedFieldID = 13;
+Packet_ServerIdentification.cs-78-
+Packet_ServerIdentification.cs-79-	public const int PlayStyleFieldID = 16;
+Packet_ServerIdentification.cs-80-
+Packet_ServerIdentification.cs-81-	public const int RequireRemappingFieldID = 18;
+Packet_ServerIdentification.cs-82-
+Packet_ServerIdentification.cs-83-	public const int ModsFieldID = 19;
+Packet_ServerIdentification.cs-84-
+Packet_ServerIdentification.cs-85-	public const int WorldConfigurationFieldID = 20;
+Packet_ServerIdentification.cs-86-
+Packet_ServerIdentification.cs-87-	public const int SavegameIdentifierFieldID = 24;
+Packet_ServerIdentification.cs-88-
+Packet_ServerIdentification.cs:89:	public const int PlayListCodeFieldID = 25;
+Packet_ServerIdentification.cs-90-
+Packet_ServerIdentification.cs-91-	public const int ServerModIdBlackListFieldID = 26;
+Packet_ServerIdentification.cs-92-
+Packet_ServerIdentification.cs-93-	public const int ServerModIdWhiteListFieldID = 27;
+Packet_ServerIdentification.cs-94-
+Packet_ServerIdentification.cs-95-	public int size;
+Packet_ServerIdentification.cs-96-
+Packet_ServerIdentification.cs-97-	public void SetNetworkVersion(string value)
+Packet_ServerIdentification.cs-98-	{
+Packet_ServerIdentification.cs-99-		NetworkVersion = value;
+Packet_ServerIdentification.cs-100-	}
+Packet_ServerIdentification.cs-101-
+Packet_ServerIdentification.cs-102-	public void SetGameVersion(string value)
+Packet_ServerIdentification.cs-103-	{
+Packet_ServerIdentification.cs-104-		GameVersion = value;
+Packet_ServerIdentification.cs-105-	}
+Packet_ServerIdentification.cs-106-
+Packet_ServerIdentification.cs-107-	public void SetServerName(string value)
+Packet_ServerIdentification.cs-108-	{
+Packet_ServerIdentification.cs-109-		ServerName = value;
+Packet_ServerIdentification.cs-110-	}
+Packet_ServerIdentification.cs-111-
+Packet_ServerIdentification.cs-112-	public void SetMapSizeX(int value)
+Packet_ServerIdentification.cs-113-	{
+Packet_ServerIdentification.cs-114-		MapSizeX = value;
+--
+Packet_ServerIdentification.cs-207-	}
+Packet_ServerIdentification.cs-208-
+Packet_ServerIdentification.cs-209-	public void SetWorldConfiguration(byte[] value)
+Packet_ServerIdentification.cs-210-	{
+Packet_ServerIdentification.cs-211-		WorldConfiguration = value;
+Packet_ServerIdentification.cs-212-	}
+Packet_ServerIdentification.cs-213-
+Packet_ServerIdentification.cs-214-	public void SetSavegameIdentifier(string value)
+Packet_ServerIdentification.cs-215-	{
+Packet_ServerIdentification.cs-216-		SavegameIdentifier = value;
+Packet_ServerIdentification.cs-217-	}
+Packet_ServerIdentification.cs-218-
+Packet_ServerIdentification.cs:219:	public void SetPlayListCode(string value)
+Packet_ServerIdentification.cs-220-	{
+Packet_ServerIdentification.cs:221:		PlayListCode = value;
+Packet_ServerIdentification.cs-222-	}
+Packet_ServerIdentification.cs-223-
+Packet_ServerIdentification.cs-224-	public string[] GetServerModIdBlackList()
+Packet_ServerIdentification.cs-225-	{
+Packet_ServerIdentification.cs-226-		return ServerModIdBlackList;
+Packet_ServerIdentification.cs-227-	}
+Packet_ServerIdentification.cs-228-
+Packet_ServerIdentification.cs-229-	public void SetServerModIdBlackList(string[] value, int count, int length)
+Packet_ServerIdentification.cs-230-	{
+Packet_ServerIdentification.cs-231-		ServerModIdBlackList = value;
+Packet_ServerIdentification.cs-232-		ServerModIdBlackListCount = count;
+Packet_ServerIdentification.cs-233-		ServerModIdBlackListLength = length;
+Packet_ServerIdentification.cs-234-	}
+Packet_ServerIdentification.cs-235-
+Packet_ServerIdentification.cs-236-	public void SetServerModIdBlackList(string[] value)
+Packet_ServerIdentification.cs-237-	{
+Packet_ServerIdentification.cs-238-		ServerModIdBlackList = value;
+Packet_ServerIdentification.cs-239-		ServerModIdBlackListCount = value.Length;
+Packet_ServerIdentification.cs-240-		ServerModIdBlackListLength = value.Length;
+Packet_ServerIdentification.cs-241-	}
+Packet_ServerIdentification.cs-242-
+Packet_ServerIdentification.cs-243-	public int GetServerModIdBlackListCount()
+Packet_ServerIdentification.cs-244-	{
+Packet_ServerIdentification.cs-245-		return ServerModIdBlackListCount;
+Packet_ServerIdentification.cs-246-	}
+--
+Packet_ServerIdentificationSerializer.cs-79-				instance.RequireRemapping = ProtocolParser.ReadUInt32(stream);
+Packet_ServerIdentificationSerializer.cs-80-				break;
+Packet_ServerIdentificationSerializer.cs-81-			case 154:
+Packet_ServerIdentificationSerializer.cs-82-				instance.ModsAdd(Packet_ModIdSerializer.DeserializeLengthDelimitedNew(stream));
+Packet_ServerIdentificationSerializer.cs-83-				break;
+Packet_ServerIdentificationSerializer.cs-84-			case 162:
+Packet_ServerIdentificationSerializer.cs-85-				instance.WorldConfiguration = ProtocolParser.ReadBytes(stream);
+Packet_ServerIdentificationSerializer.cs-86-				break;
+Packet_ServerIdentificationSerializer.cs-87-			case 194:
+Packet_ServerIdentificationSerializer.cs-88-				instance.SavegameIdentifier = ProtocolParser.ReadString(stream);
+Packet_ServerIdentificationSerializer.cs-89-				break;
+Packet_ServerIdentificationSerializer.cs-90-			case 202:
+Packet_ServerIdentificationSerializer.cs:91:				instance.PlayListCode = ProtocolParser.ReadString(stream);
+Packet_ServerIdentificationSerializer.cs-92-				break;
+Packet_ServerIdentificationSerializer.cs-93-			case 210:
+Packet_ServerIdentificationSerializer.cs-94-				instance.ServerModIdBlackListAdd(ProtocolParser.ReadString(stream));
+Packet_ServerIdentificationSerializer.cs-95-				break;
+Packet_ServerIdentificationSerializer.cs-96-			case 218:
+Packet_ServerIdentificationSerializer.cs-97-				instance.ServerModIdWhiteListAdd(ProtocolParser.ReadString(stream));
+Packet_ServerIdentificationSerializer.cs-98-				break;
+Packet_ServerIdentificationSerializer.cs-99-			default:
+Packet_ServerIdentificationSerializer.cs-100-				ProtocolParser.SkipKey(stream, Key.Create(num));
+Packet_ServerIdentificationSerializer.cs-101-				break;
+Packet_ServerIdentificationSerializer.cs-102-			}
+Packet_ServerIdentificationSerializer.cs-103-		}
+Packet_ServerIdentificationSerializer.cs-104-		if (num >= 0)
+Packet_ServerIdentificationSerializer.cs-105-		{
+Packet_ServerIdentificationSerializer.cs-106-			return null;
+Packet_ServerIdentificationSerializer.cs-107-		}
+Packet_ServerIdentificationSerializer.cs-108-		return instance;
+Packet_ServerIdentificationSerializer.cs-109-	}
+Packet_ServerIdentificationSerializer.cs-110-
+Packet_ServerIdentificationSerializer.cs-111-	public static Packet_ServerIdentification DeserializeLengthDelimited(CitoMemoryStream stream, Packet_ServerIdentification instance)
+Packet_ServerIdentificationSerializer.cs-112-	{
+Packet_ServerIdentificationSerializer.cs-113-		int num = ProtocolParser.ReadUInt32(stream);
+Packet_ServerIdentificationSerializer.cs-114-		int length = stream.GetLength();
+Packet_ServerIdentificationSerializer.cs-115-		stream.SetLength(stream.Position() + num);
+Packet_ServerIdentificationSerializer.cs-116-		Packet_ServerIdentification result = Deserialize(stream, instance);
+--
+Packet_ServerIdentificationSerializer.cs-201-			}
+Packet_ServerIdentificationSerializer.cs-202-		}
+Packet_ServerIdentificationSerializer.cs-203-		if (instance.WorldConfiguration != null)
+Packet_ServerIdentificationSerializer.cs-204-		{
+Packet_ServerIdentificationSerializer.cs-205-			stream.WriteKey(20, 2);
+Packet_ServerIdentificationSerializer.cs-206-			ProtocolParser.WriteBytes(stream, instance.WorldConfiguration);
+Packet_ServerIdentificationSerializer.cs-207-		}
+Packet_ServerIdentificationSerializer.cs-208-		if (instance.SavegameIdentifier != null)
+Packet_ServerIdentificationSerializer.cs-209-		{
+Packet_ServerIdentificationSerializer.cs-210-			stream.WriteKey(24, 2);
+Packet_ServerIdentificationSerializer.cs-211-			ProtocolParser.WriteString(stream, instance.SavegameIdentifier);
+Packet_ServerIdentificationSerializer.cs-212-		}
+Packet_ServerIdentificationSerializer.cs:213:		if (instance.PlayListCode != null)
+Packet_ServerIdentificationSerializer.cs-214-		{
+Packet_ServerIdentificationSerializer.cs-215-			stream.WriteKey(25, 2);
+Packet_ServerIdentificationSerializer.cs:216:			ProtocolParser.WriteString(stream, instance.PlayListCode);
+Packet_ServerIdentificationSerializer.cs-217-		}
+Packet_ServerIdentificationSerializer.cs-218-		if (instance.ServerModIdBlackList != null)
+Packet_ServerIdentificationSerializer.cs-219-		{
+Packet_ServerIdentificationSerializer.cs-220-			string[] serverModIdBlackList = instance.ServerModIdBlackList;
+Packet_ServerIdentificationSerializer.cs-221-			int serverModIdBlackListCount = instance.ServerModIdBlackListCount;
+Packet_ServerIdentificationSerializer.cs-222-			for (int j = 0; j < serverModIdBlackList.Length && j < serverModIdBlackListCount; j++)
+Packet_ServerIdentificationSerializer.cs-223-			{
+Packet_ServerIdentificationSerializer.cs-224-				stream.WriteKey(26, 2);
+Packet_ServerIdentificationSerializer.cs-225-				ProtocolParser.WriteString(stream, serverModIdBlackList[j]);
+Packet_ServerIdentificationSerializer.cs-226-			}
+Packet_ServerIdentificationSerializer.cs-227-		}
+Packet_ServerIdentificationSerializer.cs-228-		if (instance.ServerModIdWhiteList != null)
+Packet_ServerIdentificationSerializer.cs-229-		{
+Packet_ServerIdentificationSerializer.cs-230-			string[] serverModIdWhiteList = instance.ServerModIdWhiteList;
+Packet_ServerIdentificationSerializer.cs-231-			int serverModIdWhiteListCount = instance.ServerModIdWhiteListCount;
+Packet_ServerIdentificationSerializer.cs-232-			for (int k = 0; k < serverModIdWhiteList.Length && k < serverModIdWhiteListCount; k++)
+Packet_ServerIdentificationSerializer.cs-233-			{
+Packet_ServerIdentificationSerializer.cs-234-				stream.WriteKey(27, 2);
+Packet_ServerIdentificationSerializer.cs-235-				ProtocolParser.WriteString(stream, serverModIdWhiteList[k]);
+Packet_ServerIdentificationSerializer.cs-236-			}
+Packet_ServerIdentificationSerializer.cs-237-		}
+Packet_ServerIdentificationSerializer.cs-238-	}
+Packet_ServerIdentificationSerializer.cs-239-
+Packet_ServerIdentificationSerializer.cs-240-	public static int GetSize(Packet_ServerIdentification instance)
+Packet_ServerIdentificationSerializer.cs-241-	{
+--
+Packet_ServerIdentificationSerializer.cs-303-				int size = Packet_ModIdSerializer.GetSize(instance.Mods[i]);
+Packet_ServerIdentificationSerializer.cs-304-				num += size + ProtocolParser.GetSize(size) + 2;
+Packet_ServerIdentificationSerializer.cs-305-			}
+Packet_ServerIdentificationSerializer.cs-306-		}
+Packet_ServerIdentificationSerializer.cs-307-		if (instance.WorldConfiguration != null)
+Packet_ServerIdentificationSerializer.cs-308-		{
+Packet_ServerIdentificationSerializer.cs-309-			num += ProtocolParser.GetSize(instance.WorldConfiguration) + 2;
+Packet_ServerIdentificationSerializer.cs-310-		}
+Packet_ServerIdentificationSerializer.cs-311-		if (instance.SavegameIdentifier != null)
+Packet_ServerIdentificationSerializer.cs-312-		{
+Packet_ServerIdentificationSerializer.cs-313-			num += ProtocolParser.GetSize(instance.SavegameIdentifier) + 2;
+Packet_ServerIdentificationSerializer.cs-314-		}
+Packet_ServerIdentificationSerializer.cs:315:		if (instance.PlayListCode != null)
+Packet_ServerIdentificationSerializer.cs-316-		{
+Packet_ServerIdentificationSerializer.cs:317:			num += ProtocolParser.GetSize(instance.PlayListCode) + 2;
+Packet_ServerIdentificationSerializer.cs-318-		}
+Packet_ServerIdentificationSerializer.cs-319-		if (instance.ServerModIdBlackList != null)
+Packet_ServerIdentificationSerializer.cs-320-		{
+Packet_ServerIdentificationSerializer.cs-321-			for (int j = 0; j < instance.ServerModIdBlackListCount; j++)
+Packet_ServerIdentificationSerializer.cs-322-			{
+Packet_ServerIdentificationSerializer.cs-323-				string s = instance.ServerModIdBlackList[j];
+Packet_ServerIdentificationSerializer.cs-324-				num += ProtocolParser.GetSize(s) + 2;
+Packet_ServerIdentificationSerializer.cs-325-			}
+Packet_ServerIdentificationSerializer.cs-326-		}
+Packet_ServerIdentificationSerializer.cs-327-		if (instance.ServerModIdWhiteList != null)
+Packet_ServerIdentificationSerializer.cs-328-		{
+Packet_ServerIdentificationSerializer.cs-329-			for (int k = 0; k < instance.ServerModIdWhiteListCount; k++)
+Packet_ServerIdentificationSerializer.cs-330-			{
+Packet_ServerIdentificationSerializer.cs-331-				string s2 = instance.ServerModIdWhiteList[k];
+Packet_ServerIdentificationSerializer.cs-332-				num += ProtocolParser.GetSize(s2) + 2;
+Packet_ServerIdentificationSerializer.cs-333-			}
+Packet_ServerIdentificationSerializer.cs-334-		}
+Packet_ServerIdentificationSerializer.cs-335-		instance.size = num;
+Packet_ServerIdentificationSerializer.cs-336-		return num;
+Packet_ServerIdentificationSerializer.cs-337-	}
+Packet_ServerIdentificationSerializer.cs-338-
+Packet_ServerIdentificationSerializer.cs-339-	public static void SerializeWithSize(CitoStream stream, Packet_ServerIdentification instance)
+Packet_ServerIdentificationSerializer.cs-340-	{
+Packet_ServerIdentificationSerializer.cs-341-		ProtocolParser.WriteUInt32_(stream, instance.size);
+Packet_ServerIdentificationSerializer.cs-342-		int num = stream.Position();
+--
+Vintagestory.Server/ServerMain.cs-4783-			GameVersion = "1.22.7",
+Vintagestory.Server/ServerMain.cs-4784-			NetworkVersion = "1.22.6",
+Vintagestory.Server/ServerMain.cs-4785-			ServerName = Config.ServerName,
+Vintagestory.Server/ServerMain.cs-4786-			Seed = SaveGameData.Seed,
+Vintagestory.Server/ServerMain.cs-4787-			SavegameIdentifier = SaveGameData.SavegameIdentifier,
+Vintagestory.Server/ServerMain.cs-4788-			MapSizeX = WorldMap.MapSizeX,
+Vintagestory.Server/ServerMain.cs-4789-			MapSizeY = WorldMap.MapSizeY,
+Vintagestory.Server/ServerMain.cs-4790-			MapSizeZ = WorldMap.MapSizeZ,
+Vintagestory.Server/ServerMain.cs-4791-			RegionMapSizeX = WorldMap.RegionMapSizeX,
+Vintagestory.Server/ServerMain.cs-4792-			RegionMapSizeY = WorldMap.RegionMapSizeY,
+Vintagestory.Server/ServerMain.cs-4793-			RegionMapSizeZ = WorldMap.RegionMapSizeZ,
+Vintagestory.Server/ServerMain.cs-4794-			PlayStyle = SaveGameData.PlayStyle,
+Vintagestory.Server/ServerMain.cs:4795:			PlayListCode = api.WorldManager.CurrentPlayStyle?.PlayListCode,
+Vintagestory.Server/ServerMain.cs-4796-			RequireRemapping = ((controlServerPrivilege && requiresRemaps) ? 1 : 0)
+Vintagestory.Server/ServerMain.cs-4797-		};
+Vintagestory.Server/ServerMain.cs-4798-		Logger.Notification((Config.DisableAutoRemap ? ("Sending server identification with remap " + requiresRemaps) : "Sending server identification") + ". Server control privilege is " + controlServerPrivilege);
+Vintagestory.Server/ServerMain.cs-4799-		packet_ServerIdentification.SetMods(list.ToArray());
+Vintagestory.Server/ServerMain.cs-4800-		packet_ServerIdentification.SetWorldConfiguration((SaveGameData.WorldConfiguration as TreeAttribute).ToBytes());
+Vintagestory.Server/ServerMain.cs-4801-		if (Config.ModIdBlackList != null && Config.ModIdWhiteList == null)
+Vintagestory.Server/ServerMain.cs-4802-		{
+Vintagestory.Server/ServerMain.cs-4803-			packet_ServerIdentification.SetServerModIdBlackList(Config.ModIdBlackList);
+Vintagestory.Server/ServerMain.cs-4804-		}
+Vintagestory.Server/ServerMain.cs-4805-		if (Config.ModIdWhiteList != null)
+Vintagestory.Server/ServerMain.cs-4806-		{
+Vintagestory.Server/ServerMain.cs-4807-			packet_ServerIdentification.SetServerModIdWhiteList(Config.ModIdWhiteList);
+Vintagestory.Server/ServerMain.cs-4808-		}
+Vintagestory.Server/ServerMain.cs-4809-		return new Packet_Server
+Vintagestory.Server/ServerMain.cs-4810-		{
+Vintagestory.Server/ServerMain.cs-4811-			Id = 1,
+Vintagestory.Server/ServerMain.cs-4812-			Identification = packet_ServerIdentification
+Vintagestory.Server/ServerMain.cs-4813-		};
+Vintagestory.Server/ServerMain.cs-4814-	}
+Vintagestory.Server/ServerMain.cs-4815-
+Vintagestory.Server/ServerMain.cs-4816-	public void BroadcastPlayerData(IServerPlayer owningPlayer, bool sendInventory = true, bool sendPrivileges = false)
+Vintagestory.Server/ServerMain.cs-4817-	{
+Vintagestory.Server/ServerMain.cs-4818-		Packet_Server packet = ((ServerWorldPlayerData)owningPlayer.WorldData).ToPacket(owningPlayer, sendInventory, sendPrivileges);
+Vintagestory.Server/ServerMain.cs-4819-		Packet_Server packet2 = ((ServerWorldPlayerData)owningPlayer.WorldData).ToPacketForOtherPlayers(owningPlayer);
+Vintagestory.Server/ServerMain.cs-4820-		SendPacket(owningPlayer, packet);

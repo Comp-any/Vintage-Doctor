@@ -1,0 +1,768 @@
+Vintagestory.GameContent/SystemTemporalStability.cs-741-
+Vintagestory.GameContent/SystemTemporalStability.cs-742-	public float GetTemporalStability(double x, double y, double z)
+Vintagestory.GameContent/SystemTemporalStability.cs-743-	{
+Vintagestory.GameContent/SystemTemporalStability.cs-744-		if (!temporalStabilityEnabled)
+Vintagestory.GameContent/SystemTemporalStability.cs-745-		{
+Vintagestory.GameContent/SystemTemporalStability.cs-746-			return 2f;
+Vintagestory.GameContent/SystemTemporalStability.cs-747-		}
+Vintagestory.GameContent/SystemTemporalStability.cs-748-		float num = (float)GameMath.Clamp(stabilityNoise.Noise(x / 80.0, y / 80.0, z / 80.0) * 1.2000000476837158 + 0.10000000149011612, -1.0, 2.0);
+Vintagestory.GameContent/SystemTemporalStability.cs-749-		float num2 = (float)((double)TerraGenConfig.seaLevel - y);
+Vintagestory.GameContent/SystemTemporalStability.cs-750-		float v = GameMath.Clamp(1.6f + num, 0.8f, 1.5f);
+Vintagestory.GameContent/SystemTemporalStability.cs-751-		float t = (float)GameMath.Clamp(Math.Pow(Math.Max(0f, (float)y) / (float)TerraGenConfig.seaLevel, 2.0), 0.0, 1.0);
+Vintagestory.GameContent/SystemTemporalStability.cs-752-		num = GameMath.Mix(num, v, t);
+Vintagestory.GameContent/SystemTemporalStability.cs:753:		num -= Math.Max(0f, num2 / (float)api.World.BlockAccessor.MapSizeY) / 3.5f;
+Vintagestory.GameContent/SystemTemporalStability.cs-754-		num = GameMath.Clamp(num, 0f, 1.5f);
+Vintagestory.GameContent/SystemTemporalStability.cs-755-		float num3 = 1.5f * GetGlitchEffectExtraStrength();
+Vintagestory.GameContent/SystemTemporalStability.cs-756-		float num4 = GameMath.Clamp(num - num3, 0f, 1.5f);
+Vintagestory.GameContent/SystemTemporalStability.cs-757-		if (OnGetTemporalStability != null)
+Vintagestory.GameContent/SystemTemporalStability.cs-758-		{
+Vintagestory.GameContent/SystemTemporalStability.cs-759-			num4 = OnGetTemporalStability(num4, x, y, z);
+Vintagestory.GameContent/SystemTemporalStability.cs-760-		}
+Vintagestory.GameContent/SystemTemporalStability.cs-761-		return num4;
+Vintagestory.GameContent/SystemTemporalStability.cs-762-	}
+Vintagestory.GameContent/SystemTemporalStability.cs-763-
+Vintagestory.GameContent/SystemTemporalStability.cs-764-	private void updateOldWorlds()
+Vintagestory.GameContent/SystemTemporalStability.cs-765-	{
+Vintagestory.GameContent/SystemTemporalStability.cs-766-		if (!api.World.Config.HasAttribute("temporalStorms"))
+Vintagestory.GameContent/SystemTemporalStability.cs-767-		{
+Vintagestory.GameContent/SystemTemporalStability.cs-768-			if (sapi.WorldManager.SaveGame.PlayStyle == "wildernesssurvival")
+Vintagestory.GameContent/SystemTemporalStability.cs-769-			{
+Vintagestory.GameContent/SystemTemporalStability.cs-770-				api.World.Config.SetString("temporalStorms", "often");
+Vintagestory.GameContent/SystemTemporalStability.cs-771-			}
+Vintagestory.GameContent/SystemTemporalStability.cs-772-			if (sapi.WorldManager.SaveGame.PlayStyle == "surviveandbuild")
+Vintagestory.GameContent/SystemTemporalStability.cs-773-			{
+Vintagestory.GameContent/SystemTemporalStability.cs-774-				api.World.Config.SetString("temporalStorms", "rare");
+Vintagestory.GameContent/SystemTemporalStability.cs-775-			}
+Vintagestory.GameContent/SystemTemporalStability.cs-776-		}
+Vintagestory.GameContent/SystemTemporalStability.cs-777-		if (!api.World.Config.HasAttribute("temporalStability") && (sapi.WorldManager.SaveGame.PlayStyle == "wildernesssurvival" || sapi.WorldManager.SaveGame.PlayStyle == "surviveandbuild"))
+Vintagestory.GameContent/SystemTemporalStability.cs-778-		{
+--
+Vintagestory.GameContent/BlockEntityPitKiln.cs-104-		behavior.FuelPos = Pos.Copy();
+Vintagestory.GameContent/BlockEntityPitKiln.cs-105-		behavior.FirePos = Pos.UpCopy();
+Vintagestory.GameContent/BlockEntityPitKiln.cs-106-	}
+Vintagestory.GameContent/BlockEntityPitKiln.cs-107-
+Vintagestory.GameContent/BlockEntityPitKiln.cs-108-	public bool IsAreaLoaded()
+Vintagestory.GameContent/BlockEntityPitKiln.cs-109-	{
+Vintagestory.GameContent/BlockEntityPitKiln.cs-110-		if (Api == null || Api.Side == EnumAppSide.Client)
+Vintagestory.GameContent/BlockEntityPitKiln.cs-111-		{
+Vintagestory.GameContent/BlockEntityPitKiln.cs-112-			return true;
+Vintagestory.GameContent/BlockEntityPitKiln.cs-113-		}
+Vintagestory.GameContent/BlockEntityPitKiln.cs-114-		ICoreServerAPI coreServerAPI = Api as ICoreServerAPI;
+Vintagestory.GameContent/BlockEntityPitKiln.cs-115-		int num = coreServerAPI.WorldManager.MapSizeX / 32;
+Vintagestory.GameContent/BlockEntityPitKiln.cs:116:		int num2 = coreServerAPI.WorldManager.MapSizeY / 32;
+Vintagestory.GameContent/BlockEntityPitKiln.cs-117-		int num3 = coreServerAPI.WorldManager.MapSizeZ / 32;
+Vintagestory.GameContent/BlockEntityPitKiln.cs-118-		int num4 = GameMath.Clamp((Pos.X - 1) / 32, 0, num - 1);
+Vintagestory.GameContent/BlockEntityPitKiln.cs-119-		int num5 = GameMath.Clamp((Pos.X + 1) / 32, 0, num - 1);
+Vintagestory.GameContent/BlockEntityPitKiln.cs-120-		int num6 = GameMath.Clamp((Pos.Y - 1) / 32, 0, num2 - 1);
+Vintagestory.GameContent/BlockEntityPitKiln.cs-121-		int num7 = GameMath.Clamp((Pos.Y + 1) / 32, 0, num2 - 1);
+Vintagestory.GameContent/BlockEntityPitKiln.cs-122-		int num8 = GameMath.Clamp((Pos.Z - 1) / 32, 0, num3 - 1);
+Vintagestory.GameContent/BlockEntityPitKiln.cs-123-		int num9 = GameMath.Clamp((Pos.Z + 1) / 32, 0, num3 - 1);
+Vintagestory.GameContent/BlockEntityPitKiln.cs-124-		for (int i = num4; i <= num5; i++)
+Vintagestory.GameContent/BlockEntityPitKiln.cs-125-		{
+Vintagestory.GameContent/BlockEntityPitKiln.cs-126-			for (int j = num6; j <= num7; j++)
+Vintagestory.GameContent/BlockEntityPitKiln.cs-127-			{
+Vintagestory.GameContent/BlockEntityPitKiln.cs-128-				for (int k = num8; k <= num9; k++)
+Vintagestory.GameContent/BlockEntityPitKiln.cs-129-				{
+Vintagestory.GameContent/BlockEntityPitKiln.cs-130-					if (coreServerAPI.WorldManager.GetChunk(i, j, k) == null)
+Vintagestory.GameContent/BlockEntityPitKiln.cs-131-					{
+Vintagestory.GameContent/BlockEntityPitKiln.cs-132-						return false;
+Vintagestory.GameContent/BlockEntityPitKiln.cs-133-					}
+Vintagestory.GameContent/BlockEntityPitKiln.cs-134-				}
+Vintagestory.GameContent/BlockEntityPitKiln.cs-135-			}
+Vintagestory.GameContent/BlockEntityPitKiln.cs-136-		}
+Vintagestory.GameContent/BlockEntityPitKiln.cs-137-		return true;
+Vintagestory.GameContent/BlockEntityPitKiln.cs-138-	}
+Vintagestory.GameContent/BlockEntityPitKiln.cs-139-
+Vintagestory.GameContent/BlockEntityPitKiln.cs-140-	public override bool OnPlayerInteractStart(IPlayer player, BlockSelection bs)
+Vintagestory.GameContent/BlockEntityPitKiln.cs-141-	{
+--
+Vintagestory.GameContent/BlockEntitySpawner.cs-274-		}
+Vintagestory.GameContent/BlockEntitySpawner.cs-275-		entity.Pos.SetPosWithDimension(spawnPosition);
+Vintagestory.GameContent/BlockEntitySpawner.cs-276-		entity.Pos.SetYaw((float)Api.World.Rand.NextDouble() * ((float)Math.PI * 2f));
+Vintagestory.GameContent/BlockEntitySpawner.cs-277-		entity.Attributes.SetString("origin", "entityspawner");
+Vintagestory.GameContent/BlockEntitySpawner.cs-278-		Api.World.SpawnEntity(entity);
+Vintagestory.GameContent/BlockEntitySpawner.cs-279-		spawnedEntities.Add(entity.EntityId);
+Vintagestory.GameContent/BlockEntitySpawner.cs-280-	}
+Vintagestory.GameContent/BlockEntitySpawner.cs-281-
+Vintagestory.GameContent/BlockEntitySpawner.cs-282-	public bool IsAreaLoaded()
+Vintagestory.GameContent/BlockEntitySpawner.cs-283-	{
+Vintagestory.GameContent/BlockEntitySpawner.cs-284-		ICoreServerAPI coreServerAPI = Api as ICoreServerAPI;
+Vintagestory.GameContent/BlockEntitySpawner.cs-285-		int num = coreServerAPI.WorldManager.MapSizeX / 32;
+Vintagestory.GameContent/BlockEntitySpawner.cs:286:		int num2 = coreServerAPI.WorldManager.MapSizeY / 32;
+Vintagestory.GameContent/BlockEntitySpawner.cs-287-		int num3 = coreServerAPI.WorldManager.MapSizeZ / 32;
+Vintagestory.GameContent/BlockEntitySpawner.cs-288-		int num4 = GameMath.Clamp((Pos.X + Data.SpawnArea.MinX) / 32, 0, num - 1);
+Vintagestory.GameContent/BlockEntitySpawner.cs-289-		int num5 = GameMath.Clamp((Pos.X + Data.SpawnArea.MaxX) / 32, 0, num - 1);
+Vintagestory.GameContent/BlockEntitySpawner.cs-290-		int num6 = GameMath.Clamp((Pos.Y + Data.SpawnArea.MinY) / 32, 0, num2 - 1);
+Vintagestory.GameContent/BlockEntitySpawner.cs-291-		int num7 = GameMath.Clamp((Pos.Y + Data.SpawnArea.MaxY) / 32, 0, num2 - 1);
+Vintagestory.GameContent/BlockEntitySpawner.cs-292-		int num8 = GameMath.Clamp((Pos.Z + Data.SpawnArea.MinZ) / 32, 0, num3 - 1);
+Vintagestory.GameContent/BlockEntitySpawner.cs-293-		int num9 = GameMath.Clamp((Pos.Z + Data.SpawnArea.MaxZ) / 32, 0, num3 - 1);
+Vintagestory.GameContent/BlockEntitySpawner.cs-294-		for (int i = num4; i <= num5; i++)
+Vintagestory.GameContent/BlockEntitySpawner.cs-295-		{
+Vintagestory.GameContent/BlockEntitySpawner.cs-296-			for (int j = num6; j <= num7; j++)
+Vintagestory.GameContent/BlockEntitySpawner.cs-297-			{
+Vintagestory.GameContent/BlockEntitySpawner.cs-298-				for (int k = num8; k <= num9; k++)
+Vintagestory.GameContent/BlockEntitySpawner.cs-299-				{
+Vintagestory.GameContent/BlockEntitySpawner.cs-300-					if (coreServerAPI.WorldManager.GetChunk(i, j, k) == null)
+Vintagestory.GameContent/BlockEntitySpawner.cs-301-					{
+Vintagestory.GameContent/BlockEntitySpawner.cs-302-						return false;
+Vintagestory.GameContent/BlockEntitySpawner.cs-303-					}
+Vintagestory.GameContent/BlockEntitySpawner.cs-304-				}
+Vintagestory.GameContent/BlockEntitySpawner.cs-305-			}
+Vintagestory.GameContent/BlockEntitySpawner.cs-306-		}
+Vintagestory.GameContent/BlockEntitySpawner.cs-307-		return true;
+Vintagestory.GameContent/BlockEntitySpawner.cs-308-	}
+Vintagestory.GameContent/BlockEntitySpawner.cs-309-
+Vintagestory.GameContent/BlockEntitySpawner.cs-310-	internal void OnInteract(IPlayer byPlayer)
+Vintagestory.GameContent/BlockEntitySpawner.cs-311-	{
+--
+Vintagestory.GameContent/Timeswitch.cs-389-		centerpos.Set(baseChunkX * 32 + 16, 0.0, baseChunkZ * 32 + 16);
+Vintagestory.GameContent/Timeswitch.cs-390-		deactivateRadius = (size - 1) * 32 + 1;
+Vintagestory.GameContent/Timeswitch.cs-391-		posEnabled = true;
+Vintagestory.GameContent/Timeswitch.cs-392-	}
+Vintagestory.GameContent/Timeswitch.cs-393-
+Vintagestory.GameContent/Timeswitch.cs-394-	public void CopyBlocksToAltDimension(IBlockAccessor sourceblockAccess, IServerPlayer player)
+Vintagestory.GameContent/Timeswitch.cs-395-	{
+Vintagestory.GameContent/Timeswitch.cs-396-		if (allowTimeswitch && posEnabled)
+Vintagestory.GameContent/Timeswitch.cs-397-		{
+Vintagestory.GameContent/Timeswitch.cs-398-			BlockPos blockPos = new BlockPos((baseChunkX - size + 1) * 32, 0, (baseChunkZ - size + 1) * 32);
+Vintagestory.GameContent/Timeswitch.cs-399-			BlockPos blockPos2 = blockPos.AddCopy(32 * (size * 2 - 1), 0, 32 * (size * 2 - 1));
+Vintagestory.GameContent/Timeswitch.cs-400-			blockPos.Y = Math.Max(0, (sapi.World.SeaLevel - 8) / 32 * 32);
+Vintagestory.GameContent/Timeswitch.cs:401:			blockPos2.Y = sapi.WorldManager.MapSizeY;
+Vintagestory.GameContent/Timeswitch.cs-402-			BlockSchematic blockSchematic = new BlockSchematic(sapi.World, sourceblockAccess, blockPos, blockPos2, notLiquids: false);
+Vintagestory.GameContent/Timeswitch.cs-403-			CreateChunkColumns();
+Vintagestory.GameContent/Timeswitch.cs-404-			BlockPos startPos = blockPos.AddCopy(0, 65536, 0);
+Vintagestory.GameContent/Timeswitch.cs-405-			IBlockAccessor blockAccessor = sapi.World.BlockAccessor;
+Vintagestory.GameContent/Timeswitch.cs-406-			blockSchematic.Init(blockAccessor);
+Vintagestory.GameContent/Timeswitch.cs-407-			blockSchematic.Place(blockAccessor, sapi.World, startPos, EnumReplaceMode.ReplaceAll);
+Vintagestory.GameContent/Timeswitch.cs-408-			blockSchematic.PlaceDecors(blockAccessor, startPos);
+Vintagestory.GameContent/Timeswitch.cs-409-			if (player != null)
+Vintagestory.GameContent/Timeswitch.cs-410-			{
+Vintagestory.GameContent/Timeswitch.cs-411-				blockPos.dimension = 2;
+Vintagestory.GameContent/Timeswitch.cs-412-				blockPos2.dimension = 2;
+Vintagestory.GameContent/Timeswitch.cs-413-				sapi.WorldManager.FullRelight(blockPos, blockPos2, sendToClients: false);
+Vintagestory.GameContent/Timeswitch.cs-414-				ForceSendChunkColumns(player);
+Vintagestory.GameContent/Timeswitch.cs-415-			}
+Vintagestory.GameContent/Timeswitch.cs-416-		}
+Vintagestory.GameContent/Timeswitch.cs-417-	}
+Vintagestory.GameContent/Timeswitch.cs-418-
+Vintagestory.GameContent/Timeswitch.cs-419-	public void RelightCommand(IBlockAccessor sourceblockAccess, IServerPlayer player)
+Vintagestory.GameContent/Timeswitch.cs-420-	{
+Vintagestory.GameContent/Timeswitch.cs-421-		RelightAltDimension();
+Vintagestory.GameContent/Timeswitch.cs-422-		ForceSendChunkColumns(player);
+Vintagestory.GameContent/Timeswitch.cs-423-	}
+Vintagestory.GameContent/Timeswitch.cs-424-
+Vintagestory.GameContent/Timeswitch.cs-425-	private void CreateChunkColumns()
+Vintagestory.GameContent/Timeswitch.cs-426-	{
+--
+Vintagestory.GameContent/Timeswitch.cs-517-			{
+Vintagestory.GameContent/Timeswitch.cs-518-				ForceSendChunkColumns(serverPlayer);
+Vintagestory.GameContent/Timeswitch.cs-519-			}
+Vintagestory.GameContent/Timeswitch.cs-520-		}
+Vintagestory.GameContent/Timeswitch.cs-521-		sapi.Logger.VerboseDebug("Timeswitch dim 2 generation: finished stage 4");
+Vintagestory.GameContent/Timeswitch.cs-522-	}
+Vintagestory.GameContent/Timeswitch.cs-523-
+Vintagestory.GameContent/Timeswitch.cs-524-	private void RelightAltDimension()
+Vintagestory.GameContent/Timeswitch.cs-525-	{
+Vintagestory.GameContent/Timeswitch.cs-526-		if (size > 0)
+Vintagestory.GameContent/Timeswitch.cs-527-		{
+Vintagestory.GameContent/Timeswitch.cs-528-			BlockPos blockPos = new BlockPos((baseChunkX - size) * 32, 0, (baseChunkZ - size) * 32, 2);
+Vintagestory.GameContent/Timeswitch.cs:529:			BlockPos maxPos = blockPos.AddCopy(32 * (size * 2 + 1) - 1, sapi.WorldManager.MapSizeY - 1, 32 * (size * 2 + 1) - 1);
+Vintagestory.GameContent/Timeswitch.cs-530-			blockPos.Y = (sapi.World.SeaLevel - 8) / 32 * 32;
+Vintagestory.GameContent/Timeswitch.cs-531-			sapi.WorldManager.FullRelight(blockPos, maxPos, sendToClients: false);
+Vintagestory.GameContent/Timeswitch.cs-532-		}
+Vintagestory.GameContent/Timeswitch.cs-533-	}
+Vintagestory.GameContent/Timeswitch.cs-534-
+Vintagestory.GameContent/Timeswitch.cs-535-	private void AddClaimForDim(int dim)
+Vintagestory.GameContent/Timeswitch.cs-536-	{
+Vintagestory.GameContent/Timeswitch.cs-537-		int num = baseChunkX * 32 + 16;
+Vintagestory.GameContent/Timeswitch.cs-538-		int num2 = baseChunkZ * 32 + 16;
+Vintagestory.GameContent/Timeswitch.cs-539-		int num3 = size * 32 + 16;
+Vintagestory.GameContent/Timeswitch.cs-540-		int num4 = dim * 32768;
+Vintagestory.GameContent/Timeswitch.cs:541:		Cuboidi cuboidi = new Cuboidi(num - num3, num4, num2 - num3, num + num3, num4 + sapi.WorldManager.MapSizeY, num2 + num3);
+Vintagestory.GameContent/Timeswitch.cs-542-		LandClaim[] array = sapi.World.Claims.Get(cuboidi.Center.AsBlockPos);
+Vintagestory.GameContent/Timeswitch.cs-543-		if (array == null || array.Length == 0)
+Vintagestory.GameContent/Timeswitch.cs-544-		{
+Vintagestory.GameContent/Timeswitch.cs-545-			WorldGenStoryStructure worldGenStoryStructure = genGenStoryStructures.scfg.Structures.First((WorldGenStoryStructure s) => s.Code == genStoryStructLoc.Code);
+Vintagestory.GameContent/Timeswitch.cs-546-			sapi.World.Claims.Add(new LandClaim
+Vintagestory.GameContent/Timeswitch.cs-547-			{
+Vintagestory.GameContent/Timeswitch.cs-548-				Areas = new List<Cuboidi> { cuboidi },
+Vintagestory.GameContent/Timeswitch.cs-549-				Description = "Past Dimension",
+Vintagestory.GameContent/Timeswitch.cs-550-				ProtectionLevel = worldGenStoryStructure.ProtectionLevel,
+Vintagestory.GameContent/Timeswitch.cs-551-				LastKnownOwnerName = "custommessage-thepast",
+Vintagestory.GameContent/Timeswitch.cs-552-				AllowUseEveryone = worldGenStoryStructure.AllowUseEveryone,
+Vintagestory.GameContent/Timeswitch.cs-553-				AllowTraverseEveryone = worldGenStoryStructure.AllowTraverseEveryone
+Vintagestory.GameContent/Timeswitch.cs-554-			});
+Vintagestory.GameContent/Timeswitch.cs-555-		}
+Vintagestory.GameContent/Timeswitch.cs-556-	}
+Vintagestory.GameContent/Timeswitch.cs-557-
+Vintagestory.GameContent/Timeswitch.cs-558-	private void PlaceSchematic(IBlockAccessor blockAccessor, string genSchematicName, BlockPos start)
+Vintagestory.GameContent/Timeswitch.cs-559-	{
+Vintagestory.GameContent/Timeswitch.cs-560-		BlockSchematicPartial blockSchematicPartial = LoadSchematic(sapi, genSchematicName);
+Vintagestory.GameContent/Timeswitch.cs-561-		if (blockSchematicPartial != null)
+Vintagestory.GameContent/Timeswitch.cs-562-		{
+Vintagestory.GameContent/Timeswitch.cs-563-			blockSchematicPartial.Init(blockAccessor);
+Vintagestory.GameContent/Timeswitch.cs-564-			blockSchematicPartial.blockLayerConfig = genGenStoryStructures.blockLayerConfig;
+Vintagestory.GameContent/Timeswitch.cs-565-			blockSchematicPartial.Place(blockAccessor, sapi.World, start, EnumReplaceMode.ReplaceAllNoAir);
+Vintagestory.GameContent/Timeswitch.cs-566-			blockSchematicPartial.PlaceDecors(blockAccessor, start);
+--
+Vintagestory.GameContent/Timeswitch.cs-652-					num5 = num6;
+Vintagestory.GameContent/Timeswitch.cs-653-				}
+Vintagestory.GameContent/Timeswitch.cs-654-			}
+Vintagestory.GameContent/Timeswitch.cs-655-		}
+Vintagestory.GameContent/Timeswitch.cs-656-		if (num5 > 0)
+Vintagestory.GameContent/Timeswitch.cs-657-		{
+Vintagestory.GameContent/Timeswitch.cs-658-			tss.forcedY = num5 + 1;
+Vintagestory.GameContent/Timeswitch.cs-659-		}
+Vintagestory.GameContent/Timeswitch.cs-660-	}
+Vintagestory.GameContent/Timeswitch.cs-661-
+Vintagestory.GameContent/Timeswitch.cs-662-	private int getWorldSurfaceHeight(IBlockAccessor blockAccessor, BlockPos bp)
+Vintagestory.GameContent/Timeswitch.cs-663-	{
+Vintagestory.GameContent/Timeswitch.cs:664:		while (bp.Y < blockAccessor.MapSizeY)
+Vintagestory.GameContent/Timeswitch.cs-665-		{
+Vintagestory.GameContent/Timeswitch.cs-666-			if (!blockAccessor.GetBlock(bp, 1).SideIsSolid(bp, BlockFacing.UP.Index))
+Vintagestory.GameContent/Timeswitch.cs-667-			{
+Vintagestory.GameContent/Timeswitch.cs-668-				return bp.Y - 1;
+Vintagestory.GameContent/Timeswitch.cs-669-			}
+Vintagestory.GameContent/Timeswitch.cs-670-			bp.Up();
+Vintagestory.GameContent/Timeswitch.cs-671-		}
+Vintagestory.GameContent/Timeswitch.cs-672-		return 0;
+Vintagestory.GameContent/Timeswitch.cs-673-	}
+Vintagestory.GameContent/Timeswitch.cs-674-}
+--
+Vintagestory.GameContent/BlockGroundStorage.cs-191-	public bool CreateStorage(IWorldAccessor world, BlockSelection blockSel, IPlayer player)
+Vintagestory.GameContent/BlockGroundStorage.cs-192-	{
+Vintagestory.GameContent/BlockGroundStorage.cs-193-		if (!world.Claims.TryAccess(player, blockSel.Position, EnumBlockAccessFlags.BuildOrBreak))
+Vintagestory.GameContent/BlockGroundStorage.cs-194-		{
+Vintagestory.GameContent/BlockGroundStorage.cs-195-			player.InventoryManager.ActiveHotbarSlot.MarkDirty();
+Vintagestory.GameContent/BlockGroundStorage.cs-196-			return false;
+Vintagestory.GameContent/BlockGroundStorage.cs-197-		}
+Vintagestory.GameContent/BlockGroundStorage.cs-198-		BlockPos blockPos = blockSel.Position;
+Vintagestory.GameContent/BlockGroundStorage.cs-199-		if (blockSel.Face != null)
+Vintagestory.GameContent/BlockGroundStorage.cs-200-		{
+Vintagestory.GameContent/BlockGroundStorage.cs-201-			blockPos = blockPos.AddCopy(blockSel.Face);
+Vintagestory.GameContent/BlockGroundStorage.cs-202-		}
+Vintagestory.GameContent/BlockGroundStorage.cs:203:		if (blockPos.Y >= api.World.BlockAccessor.MapSizeY)
+Vintagestory.GameContent/BlockGroundStorage.cs-204-		{
+Vintagestory.GameContent/BlockGroundStorage.cs-205-			return false;
+Vintagestory.GameContent/BlockGroundStorage.cs-206-		}
+Vintagestory.GameContent/BlockGroundStorage.cs-207-		BlockPos pos = blockPos.DownCopy();
+Vintagestory.GameContent/BlockGroundStorage.cs-208-		if (!world.BlockAccessor.GetBlock(pos).CanAttachBlockAt(world.BlockAccessor, this, pos, BlockFacing.UP))
+Vintagestory.GameContent/BlockGroundStorage.cs-209-		{
+Vintagestory.GameContent/BlockGroundStorage.cs-210-			return false;
+Vintagestory.GameContent/BlockGroundStorage.cs-211-		}
+Vintagestory.GameContent/BlockGroundStorage.cs-212-		GroundStorageProperties groundStorageProperties = player.InventoryManager.ActiveHotbarSlot.Itemstack.Collectible.GetBehavior<CollectibleBehaviorGroundStorable>()?.StorageProps;
+Vintagestory.GameContent/BlockGroundStorage.cs-213-		if (groundStorageProperties != null && groundStorageProperties.CtrlKey && !player.Entity.Controls.CtrlKey)
+Vintagestory.GameContent/BlockGroundStorage.cs-214-		{
+Vintagestory.GameContent/BlockGroundStorage.cs-215-			return false;
+Vintagestory.GameContent/BlockGroundStorage.cs-216-		}
+Vintagestory.GameContent/BlockGroundStorage.cs-217-		BlockPos blockPos2 = (blockSel.DidOffset ? blockSel.Position.AddCopy(blockSel.Face.Opposite) : blockSel.Position);
+Vintagestory.GameContent/BlockGroundStorage.cs-218-		double y = player.Entity.Pos.X - ((double)blockPos2.X + blockSel.HitPosition.X);
+Vintagestory.GameContent/BlockGroundStorage.cs-219-		double x = (double)(float)player.Entity.Pos.Z - ((double)blockPos2.Z + blockSel.HitPosition.Z);
+Vintagestory.GameContent/BlockGroundStorage.cs-220-		float num = (float)Math.Atan2(y, x);
+Vintagestory.GameContent/BlockGroundStorage.cs-221-		float num2 = (float)Math.PI / 2f;
+Vintagestory.GameContent/BlockGroundStorage.cs-222-		float meshAngle = (float)(int)Math.Round(num / num2) * num2;
+Vintagestory.GameContent/BlockGroundStorage.cs-223-		BlockFacing blockFacing = null;
+Vintagestory.GameContent/BlockGroundStorage.cs-224-		if (groundStorageProperties.Layout == EnumGroundStorageLayout.WallHalves)
+Vintagestory.GameContent/BlockGroundStorage.cs-225-		{
+Vintagestory.GameContent/BlockGroundStorage.cs-226-			blockFacing = Block.SuggestedHVOrientation(player, blockSel)[0];
+Vintagestory.GameContent/BlockGroundStorage.cs-227-			BlockPos pos2 = blockPos.AddCopy(blockFacing).Up(groundStorageProperties.WallOffY - 1);
+Vintagestory.GameContent/BlockGroundStorage.cs-228-			if (!world.BlockAccessor.GetBlock(pos2).CanAttachBlockAt(world.BlockAccessor, this, pos2, blockFacing.Opposite))
+--
+Vintagestory.GameContent/BlockBehaviorLadder.cs-109-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-110-			return false;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-111-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-112-		Block block = world.BlockAccessor.GetBlock(pos);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-113-		string text = block.GetBehavior<BlockBehaviorLadder>()?.LadderType;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-114-		block = world.BlockAccessor.GetBlock(itemstack.Block?.CodeWithVariant("side", block.Variant["side"]) ?? ((AssetLocation)"")) ?? block;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-115-		if (text != LadderType)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-116-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-117-			return false;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-118-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-119-		BlockPos blockPos = pos.UpCopy();
+Vintagestory.GameContent/BlockBehaviorLadder.cs-120-		Block block2 = null;
+Vintagestory.GameContent/BlockBehaviorLadder.cs:121:		while (blockPos.Y < world.BlockAccessor.MapSizeY)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-122-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-123-			block2 = world.BlockAccessor.GetBlock(blockPos);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-124-			if (block2.GetBehavior<BlockBehaviorLadder>()?.LadderType != LadderType)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-125-			{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-126-				break;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-127-			}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-128-			blockPos.Up();
+Vintagestory.GameContent/BlockBehaviorLadder.cs-129-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-130-		string failureCode = "";
+Vintagestory.GameContent/BlockBehaviorLadder.cs-131-		if (block2 == null)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-132-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-133-			return false;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-134-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-135-		if (!block.CanPlaceBlock(world, byPlayer, new BlockSelection
+Vintagestory.GameContent/BlockBehaviorLadder.cs-136-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-137-			Position = blockPos,
+Vintagestory.GameContent/BlockBehaviorLadder.cs-138-			Face = face
+Vintagestory.GameContent/BlockBehaviorLadder.cs-139-		}, ref failureCode))
+Vintagestory.GameContent/BlockBehaviorLadder.cs-140-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-141-			return false;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-142-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-143-		block.DoPlaceBlock(world, byPlayer, new BlockSelection
+Vintagestory.GameContent/BlockBehaviorLadder.cs-144-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-145-			Position = blockPos,
+Vintagestory.GameContent/BlockBehaviorLadder.cs-146-			Face = face
+--
+Vintagestory.GameContent/BlockBehaviorLadder.cs-244-			world.BlockAccessor.TriggerNeighbourBlockUpdate(pos.Copy());
+Vintagestory.GameContent/BlockBehaviorLadder.cs-245-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-246-		else
+Vintagestory.GameContent/BlockBehaviorLadder.cs-247-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-248-			base.OnNeighbourBlockChange(world, pos, neibpos, ref handling);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-249-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-250-	}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-251-
+Vintagestory.GameContent/BlockBehaviorLadder.cs-252-	public bool HasSupportUp(Block forBlock, IBlockAccessor blockAccess, BlockPos pos)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-253-	{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-254-		BlockFacing facing = BlockFacing.FromCode(forBlock.LastCodePart());
+Vintagestory.GameContent/BlockBehaviorLadder.cs-255-		BlockPos pos2 = pos.UpCopy();
+Vintagestory.GameContent/BlockBehaviorLadder.cs:256:		Block block = ((pos.Y < blockAccess.MapSizeY - 1) ? blockAccess.GetBlock(pos2) : null);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-257-		string text = block?.GetBehavior<BlockBehaviorLadder>()?.LadderType;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-258-		if (!SideSolid(blockAccess, pos, facing) && (isCrude || !SideSolid(blockAccess, pos, BlockFacing.UP)))
+Vintagestory.GameContent/BlockBehaviorLadder.cs-259-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-260-			if (text != null && text == forBlock.GetBehavior<BlockBehaviorLadder>()?.LadderType)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-261-			{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-262-				return HasSupportUp(block, blockAccess, pos2);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-263-			}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-264-			return false;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-265-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-266-		return true;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-267-	}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-268-
+Vintagestory.GameContent/BlockBehaviorLadder.cs-269-	public bool HasSupportDown(Block forBlock, IBlockAccessor blockAccess, BlockPos pos)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-270-	{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-271-		BlockFacing facing = BlockFacing.FromCode(forBlock.LastCodePart());
+Vintagestory.GameContent/BlockBehaviorLadder.cs-272-		BlockPos pos2 = pos.DownCopy();
+Vintagestory.GameContent/BlockBehaviorLadder.cs-273-		Block block = ((pos.Y > 0) ? blockAccess.GetBlock(pos2) : null);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-274-		string text = block?.GetBehavior<BlockBehaviorLadder>()?.LadderType;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-275-		if (!SideSolid(blockAccess, pos, facing) && (isCrude || !SideSolid(blockAccess, pos, BlockFacing.DOWN)))
+Vintagestory.GameContent/BlockBehaviorLadder.cs-276-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-277-			if (text != null && text == forBlock.GetBehavior<BlockBehaviorLadder>()?.LadderType)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-278-			{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-279-				return HasSupportDown(block, blockAccess, pos2);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-280-			}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-281-			return false;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-282-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-283-		return true;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-284-	}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-285-
+Vintagestory.GameContent/BlockBehaviorLadder.cs-286-	public bool HasSupport(Block forBlock, IBlockAccessor blockAccess, BlockPos pos)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-287-	{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-288-		BlockFacing facing = BlockFacing.FromCode(forBlock.LastCodePart());
+Vintagestory.GameContent/BlockBehaviorLadder.cs-289-		string text = forBlock.GetBehavior<BlockBehaviorLadder>()?.LadderType;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-290-		BlockPos pos2 = pos.DownCopy();
+Vintagestory.GameContent/BlockBehaviorLadder.cs-291-		Block block = ((pos.Y > 0) ? blockAccess.GetBlock(pos2) : null);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-292-		string text2 = block?.GetBehavior<BlockBehaviorLadder>()?.LadderType;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-293-		BlockPos pos3 = pos.UpCopy();
+Vintagestory.GameContent/BlockBehaviorLadder.cs:294:		string text3 = ((pos.Y < blockAccess.MapSizeY - 1) ? blockAccess.GetBlock(pos3) : null)?.GetBehavior<BlockBehaviorLadder>()?.LadderType;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-295-		if (!SideSolid(blockAccess, pos, facing) && (isFlexible || isCrude || !SideSolid(blockAccess, pos, BlockFacing.DOWN)) && (isCrude || !SideSolid(blockAccess, pos, BlockFacing.UP)) && (text3 == null || !(text3 == text) || !HasSupportUp(forBlock, blockAccess, pos3)))
+Vintagestory.GameContent/BlockBehaviorLadder.cs-296-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-297-			if (!isFlexible && text2 != null && text2 == text)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-298-			{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-299-				return HasSupportDown(block, blockAccess, pos2);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-300-			}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-301-			return false;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-302-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-303-		return true;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-304-	}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-305-
+Vintagestory.GameContent/BlockBehaviorLadder.cs-306-	public bool SideSolid(IBlockAccessor blockAccess, BlockPos pos, BlockFacing facing)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-307-	{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-308-		BlockPos pos2 = pos.AddCopy(facing);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-309-		Block block = blockAccess.GetBlock(pos2);
+Vintagestory.GameContent/BlockBehaviorLadder.cs-310-		if (block.Id == 0)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-311-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-312-			return false;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-313-		}
+Vintagestory.GameContent/BlockBehaviorLadder.cs-314-		if (facing.IsVertical)
+Vintagestory.GameContent/BlockBehaviorLadder.cs-315-		{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-316-			if (block.CanAttachBlockAt(blockAccess, block, pos2, facing.Opposite))
+Vintagestory.GameContent/BlockBehaviorLadder.cs-317-			{
+Vintagestory.GameContent/BlockBehaviorLadder.cs-318-				return true;
+Vintagestory.GameContent/BlockBehaviorLadder.cs-319-			}
+--
+Vintagestory.GameContent/BlockCharcoalPile.cs-62-	public override void OnNeighbourBlockChange(IWorldAccessor world, BlockPos pos, BlockPos neibpos)
+Vintagestory.GameContent/BlockCharcoalPile.cs-63-	{
+Vintagestory.GameContent/BlockCharcoalPile.cs-64-		BlockPos pos2 = pos.UpCopy();
+Vintagestory.GameContent/BlockCharcoalPile.cs-65-		world.BlockAccessor.GetBlock(pos2).OnNeighbourBlockChange(world, pos2, pos.Copy());
+Vintagestory.GameContent/BlockCharcoalPile.cs-66-		base.OnNeighbourBlockChange(world, pos, neibpos);
+Vintagestory.GameContent/BlockCharcoalPile.cs-67-	}
+Vintagestory.GameContent/BlockCharcoalPile.cs-68-
+Vintagestory.GameContent/BlockCharcoalPile.cs-69-	public override void OnBlockBroken(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, float dropQuantityMultiplier = 1f)
+Vintagestory.GameContent/BlockCharcoalPile.cs-70-	{
+Vintagestory.GameContent/BlockCharcoalPile.cs-71-		Block block = world.BlockAccessor.GetBlock(pos);
+Vintagestory.GameContent/BlockCharcoalPile.cs-72-		BlockPos blockPos = pos.UpCopy();
+Vintagestory.GameContent/BlockCharcoalPile.cs-73-		Block block2 = null;
+Vintagestory.GameContent/BlockCharcoalPile.cs:74:		while (blockPos.Y < world.BlockAccessor.MapSizeY)
+Vintagestory.GameContent/BlockCharcoalPile.cs-75-		{
+Vintagestory.GameContent/BlockCharcoalPile.cs-76-			block2 = world.BlockAccessor.GetBlock(blockPos);
+Vintagestory.GameContent/BlockCharcoalPile.cs-77-			if (block2.FirstCodePart() != block.FirstCodePart())
+Vintagestory.GameContent/BlockCharcoalPile.cs-78-			{
+Vintagestory.GameContent/BlockCharcoalPile.cs-79-				break;
+Vintagestory.GameContent/BlockCharcoalPile.cs-80-			}
+Vintagestory.GameContent/BlockCharcoalPile.cs-81-			blockPos.Up();
+Vintagestory.GameContent/BlockCharcoalPile.cs-82-		}
+Vintagestory.GameContent/BlockCharcoalPile.cs-83-		if (blockPos == pos.UpCopy() || block2 == null || (byPlayer != null && byPlayer.WorldData.CurrentGameMode == EnumGameMode.Creative))
+Vintagestory.GameContent/BlockCharcoalPile.cs-84-		{
+Vintagestory.GameContent/BlockCharcoalPile.cs-85-			base.OnBlockBroken(world, pos, byPlayer);
+Vintagestory.GameContent/BlockCharcoalPile.cs-86-			world.BlockAccessor.TriggerNeighbourBlockUpdate(pos);
+Vintagestory.GameContent/BlockCharcoalPile.cs-87-		}
+Vintagestory.GameContent/BlockCharcoalPile.cs-88-		else if (block2.FirstCodePart() == block.FirstCodePart())
+Vintagestory.GameContent/BlockCharcoalPile.cs-89-		{
+Vintagestory.GameContent/BlockCharcoalPile.cs-90-			block2.OnBlockBroken(world, blockPos, byPlayer);
+Vintagestory.GameContent/BlockCharcoalPile.cs-91-		}
+Vintagestory.GameContent/BlockCharcoalPile.cs-92-		else
+Vintagestory.GameContent/BlockCharcoalPile.cs-93-		{
+Vintagestory.GameContent/BlockCharcoalPile.cs-94-			BlockPos pos2 = blockPos.DownCopy();
+Vintagestory.GameContent/BlockCharcoalPile.cs-95-			world.BlockAccessor.GetBlock(pos2).OnBlockBroken(world, pos2, byPlayer);
+Vintagestory.GameContent/BlockCharcoalPile.cs-96-		}
+Vintagestory.GameContent/BlockCharcoalPile.cs-97-	}
+Vintagestory.GameContent/BlockCharcoalPile.cs-98-}
+--
+Vintagestory.GameContent/ProPickWorkSpace.cs-548-			pageCodes = null;
+Vintagestory.GameContent/ProPickWorkSpace.cs-549-			depositsByCode = null;
+Vintagestory.GameContent/ProPickWorkSpace.cs-550-			rockStrataGen?.Dispose();
+Vintagestory.GameContent/ProPickWorkSpace.cs-551-			rockStrataGen = null;
+Vintagestory.GameContent/ProPickWorkSpace.cs-552-			depositGen?.Dispose();
+Vintagestory.GameContent/ProPickWorkSpace.cs-553-			depositGen = null;
+Vintagestory.GameContent/ProPickWorkSpace.cs-554-			sapi = null;
+Vintagestory.GameContent/ProPickWorkSpace.cs-555-		}
+Vintagestory.GameContent/ProPickWorkSpace.cs-556-	}
+Vintagestory.GameContent/ProPickWorkSpace.cs-557-
+Vintagestory.GameContent/ProPickWorkSpace.cs-558-	public virtual int[] GetRockColumn(int posX, int posZ)
+Vintagestory.GameContent/ProPickWorkSpace.cs-559-	{
+Vintagestory.GameContent/ProPickWorkSpace.cs:560:		DummyChunk[] array = new DummyChunk[sapi.World.BlockAccessor.MapSizeY / 32];
+Vintagestory.GameContent/ProPickWorkSpace.cs-561-		int num = posX / 32;
+Vintagestory.GameContent/ProPickWorkSpace.cs-562-		int num2 = posZ / 32;
+Vintagestory.GameContent/ProPickWorkSpace.cs-563-		int num3 = posX % 32;
+Vintagestory.GameContent/ProPickWorkSpace.cs-564-		int num4 = posZ % 32;
+Vintagestory.GameContent/ProPickWorkSpace.cs-565-		IMapChunk mapChunk = sapi.World.BlockAccessor.GetMapChunk(new Vec2i(num, num2));
+Vintagestory.GameContent/ProPickWorkSpace.cs-566-		for (int i = 0; i < array.Length; i++)
+Vintagestory.GameContent/ProPickWorkSpace.cs-567-		{
+Vintagestory.GameContent/ProPickWorkSpace.cs-568-			array[i] = new DummyChunk(32);
+Vintagestory.GameContent/ProPickWorkSpace.cs-569-			array[i].MapChunk = mapChunk;
+Vintagestory.GameContent/ProPickWorkSpace.cs-570-			array[i].chunkY = i;
+Vintagestory.GameContent/ProPickWorkSpace.cs-571-		}
+Vintagestory.GameContent/ProPickWorkSpace.cs-572-		int num5 = mapChunk.WorldGenTerrainHeightMap[num4 * 32 + num3];
+Vintagestory.GameContent/ProPickWorkSpace.cs-573-		for (int j = 0; j < num5; j++)
+Vintagestory.GameContent/ProPickWorkSpace.cs-574-		{
+Vintagestory.GameContent/ProPickWorkSpace.cs-575-			int num6 = j / 32;
+Vintagestory.GameContent/ProPickWorkSpace.cs-576-			int num7 = j - num6 * 32;
+Vintagestory.GameContent/ProPickWorkSpace.cs-577-			int index3d = (32 * num7 + num4) * 32 + num3;
+Vintagestory.GameContent/ProPickWorkSpace.cs-578-			array[num6].Blocks[index3d] = rockStrataGen.rockBlockId;
+Vintagestory.GameContent/ProPickWorkSpace.cs-579-		}
+Vintagestory.GameContent/ProPickWorkSpace.cs-580-		GenRockStrataNew genRockStrataNew = rockStrataGen;
+Vintagestory.GameContent/ProPickWorkSpace.cs-581-		IServerChunk[] chunks = array;
+Vintagestory.GameContent/ProPickWorkSpace.cs-582-		genRockStrataNew.preLoad(chunks, num, num2);
+Vintagestory.GameContent/ProPickWorkSpace.cs-583-		GenRockStrataNew genRockStrataNew2 = rockStrataGen;
+Vintagestory.GameContent/ProPickWorkSpace.cs-584-		chunks = array;
+Vintagestory.GameContent/ProPickWorkSpace.cs-585-		genRockStrataNew2.genBlockColumn(chunks, num, num2, num3, num4);
+--
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-748-		if (shiftKey && activeHotbarSlot.Empty)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-749-		{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-750-			return false;
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-751-		}
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-752-		if (StorageProps == null)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-753-		{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-754-			return false;
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-755-		}
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-756-		if (shiftKey && TotalStackSize >= Capacity)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-757-		{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-758-			Block block = Api.World.BlockAccessor.GetBlock(Pos);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-759-			Block block2 = Api.World.BlockAccessor.GetBlock(blockPos);
+Vintagestory.GameContent/BlockEntityGroundStorage.cs:760:			if (blockPos.Y >= Api.World.BlockAccessor.MapSizeY)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-761-			{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-762-				return false;
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-763-			}
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-764-			if (block2.IsReplacableBy(block))
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-765-			{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-766-				if (!flag && bs.Face != BlockFacing.UP)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-767-				{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-768-					return false;
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-769-				}
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-770-				int num = 1;
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-771-				if (StorageProps.MaxStackingHeight > 0)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-772-				{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-773-					BlockPos blockPos2 = Pos.Copy();
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-774-					while (true)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-775-					{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-776-						BlockEntityGroundStorage blockEntity2 = Block.GetBlockEntity<BlockEntityGroundStorage>(blockPos2.Down());
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-777-						if (blockEntity2 == null || blockEntity2.inventory[0].Itemstack?.Equals(Api.World, inventory[0].Itemstack, GlobalConstants.IgnoredStackAttributes) != true)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-778-						{
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-779-							break;
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-780-						}
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-781-						num++;
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-782-					}
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-783-				}
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-784-				if (StorageProps.MaxStackingHeight < 0 || num < StorageProps.MaxStackingHeight || !flag)
+Vintagestory.GameContent/BlockEntityGroundStorage.cs-785-				{
+--
+Vintagestory.GameContent/BlockSoil.cs-207-
+Vintagestory.GameContent/BlockSoil.cs-208-	protected int getClimateSuitedGrowthStage(IWorldAccessor world, BlockPos pos, ClimateCondition climate)
+Vintagestory.GameContent/BlockSoil.cs-209-	{
+Vintagestory.GameContent/BlockSoil.cs-210-		if (climate == null)
+Vintagestory.GameContent/BlockSoil.cs-211-		{
+Vintagestory.GameContent/BlockSoil.cs-212-			return currentStage;
+Vintagestory.GameContent/BlockSoil.cs-213-		}
+Vintagestory.GameContent/BlockSoil.cs-214-		IMapChunk mapChunkAtBlockPos = world.BlockAccessor.GetMapChunkAtBlockPos(pos);
+Vintagestory.GameContent/BlockSoil.cs-215-		if (mapChunkAtBlockPos == null)
+Vintagestory.GameContent/BlockSoil.cs-216-		{
+Vintagestory.GameContent/BlockSoil.cs-217-			return 0;
+Vintagestory.GameContent/BlockSoil.cs-218-		}
+Vintagestory.GameContent/BlockSoil.cs:219:		int mapSizeY = ((ICoreServerAPI)world.Api).WorldManager.MapSizeY;
+Vintagestory.GameContent/BlockSoil.cs-220-		float blockLayerTransitionSize = blocklayerconfig.blockLayerTransitionSize;
+Vintagestory.GameContent/BlockSoil.cs-221-		int firstBlockId = mapChunkAtBlockPos.TopRockIdMap[pos.Z % 32 * 32 + pos.X % 32];
+Vintagestory.GameContent/BlockSoil.cs-222-		double num = (double)GameMath.MurmurHash3(pos.X, 1, pos.Z) / 2147483647.0;
+Vintagestory.GameContent/BlockSoil.cs-223-		num = (num + 1.0) * (double)blockLayerTransitionSize;
+Vintagestory.GameContent/BlockSoil.cs-224-		int posY = pos.Y + (int)(genBlockLayers.distort2dx.Noise(-pos.X, -pos.Z) / 4.0);
+Vintagestory.GameContent/BlockSoil.cs-225-		for (int i = 0; i < blocklayerconfig.Blocklayers.Length; i++)
+Vintagestory.GameContent/BlockSoil.cs-226-		{
+Vintagestory.GameContent/BlockSoil.cs-227-			BlockLayer blockLayer = blocklayerconfig.Blocklayers[i];
+Vintagestory.GameContent/BlockSoil.cs-228-			float num2 = blockLayer.CalcTrfDistance(climate.Temperature, climate.WorldgenRainfall, climate.Fertility);
+Vintagestory.GameContent/BlockSoil.cs-229-			float num3 = blockLayer.CalcYDistance(posY, mapSizeY);
+Vintagestory.GameContent/BlockSoil.cs-230-			if ((double)(num2 + num3) <= num)
+Vintagestory.GameContent/BlockSoil.cs-231-			{
+Vintagestory.GameContent/BlockSoil.cs-232-				int blockId = blockLayer.GetBlockId(num, climate.Temperature, climate.WorldgenRainfall, climate.Fertility, firstBlockId, pos, mapSizeY, climate.Biome);
+Vintagestory.GameContent/BlockSoil.cs-233-				if (world.Blocks[blockId] is BlockSoil blockSoil)
+Vintagestory.GameContent/BlockSoil.cs-234-				{
+Vintagestory.GameContent/BlockSoil.cs-235-					return blockSoil.currentStage;
+Vintagestory.GameContent/BlockSoil.cs-236-				}
+Vintagestory.GameContent/BlockSoil.cs-237-			}
+Vintagestory.GameContent/BlockSoil.cs-238-		}
+Vintagestory.GameContent/BlockSoil.cs-239-		return 0;
+Vintagestory.GameContent/BlockSoil.cs-240-	}
+Vintagestory.GameContent/BlockSoil.cs-241-
+Vintagestory.GameContent/BlockSoil.cs-242-	public override int GetColor(ICoreClientAPI capi, BlockPos pos)
+Vintagestory.GameContent/BlockSoil.cs-243-	{
+Vintagestory.GameContent/BlockSoil.cs-244-		return base.GetColor(capi, pos);
+--
+Vintagestory.GameContent/BlockFullCoating.cs-128-		}
+Vintagestory.GameContent/BlockFullCoating.cs-129-		BlockFacing.FinishIteratingAllFaces(pos);
+Vintagestory.GameContent/BlockFullCoating.cs-130-		return text;
+Vintagestory.GameContent/BlockFullCoating.cs-131-	}
+Vintagestory.GameContent/BlockFullCoating.cs-132-
+Vintagestory.GameContent/BlockFullCoating.cs-133-	public override bool TryPlaceBlockForWorldGen(IBlockAccessor blockAccessor, BlockPos pos, BlockFacing onBlockFace, IRandom worldGenRand, BlockPatchAttributes attributes = null)
+Vintagestory.GameContent/BlockFullCoating.cs-134-	{
+Vintagestory.GameContent/BlockFullCoating.cs-135-		return TryPlaceBlockForWorldGen(blockAccessor, pos, onBlockFace);
+Vintagestory.GameContent/BlockFullCoating.cs-136-	}
+Vintagestory.GameContent/BlockFullCoating.cs-137-
+Vintagestory.GameContent/BlockFullCoating.cs-138-	public bool TryPlaceBlockForWorldGen(IBlockAccessor blockAccessor, BlockPos pos, BlockFacing onBlockFace)
+Vintagestory.GameContent/BlockFullCoating.cs-139-	{
+Vintagestory.GameContent/BlockFullCoating.cs:140:		float num = 70f / 255f * (float)api.World.BlockAccessor.MapSizeY;
+Vintagestory.GameContent/BlockFullCoating.cs:141:		float num2 = 16f / 255f * (float)api.World.BlockAccessor.MapSizeY;
+Vintagestory.GameContent/BlockFullCoating.cs-142-		if ((float)pos.Y < num2 || (float)pos.Y > num || blockAccessor.GetLightLevel(pos, EnumLightLevelType.OnlySunLight) > 15)
+Vintagestory.GameContent/BlockFullCoating.cs-143-		{
+Vintagestory.GameContent/BlockFullCoating.cs-144-			return false;
+Vintagestory.GameContent/BlockFullCoating.cs-145-		}
+Vintagestory.GameContent/BlockFullCoating.cs-146-		Block block = blockAccessor.GetBlock(pos);
+Vintagestory.GameContent/BlockFullCoating.cs-147-		if (block.Replaceable < 6000 || block.IsLiquid())
+Vintagestory.GameContent/BlockFullCoating.cs-148-		{
+Vintagestory.GameContent/BlockFullCoating.cs-149-			return false;
+Vintagestory.GameContent/BlockFullCoating.cs-150-		}
+Vintagestory.GameContent/BlockFullCoating.cs-151-		string solidFacesAtPos = getSolidFacesAtPos(blockAccessor, pos);
+Vintagestory.GameContent/BlockFullCoating.cs-152-		if (solidFacesAtPos.Length > 0)
+Vintagestory.GameContent/BlockFullCoating.cs-153-		{
+Vintagestory.GameContent/BlockFullCoating.cs-154-			Block block2 = blockAccessor.GetBlock(CodeWithVariant("coating", solidFacesAtPos));
+Vintagestory.GameContent/BlockFullCoating.cs-155-			blockAccessor.SetBlock(block2.BlockId, pos);
+Vintagestory.GameContent/BlockFullCoating.cs-156-		}
+Vintagestory.GameContent/BlockFullCoating.cs-157-		return true;
+Vintagestory.GameContent/BlockFullCoating.cs-158-	}
+Vintagestory.GameContent/BlockFullCoating.cs-159-}
+--
+Vintagestory.GameContent/GenStoryStructures.cs-675-					{
+Vintagestory.GameContent/GenStoryStructures.cs-676-						Areas = new List<Cuboidi> { location },
+Vintagestory.GameContent/GenStoryStructures.cs-677-						Description = worldGenStoryStructure.BuildProtectionDesc,
+Vintagestory.GameContent/GenStoryStructures.cs-678-						ProtectionLevel = worldGenStoryStructure.ProtectionLevel,
+Vintagestory.GameContent/GenStoryStructures.cs-679-						LastKnownOwnerName = worldGenStoryStructure.BuildProtectionName,
+Vintagestory.GameContent/GenStoryStructures.cs-680-						AllowUseEveryone = worldGenStoryStructure.AllowUseEveryone,
+Vintagestory.GameContent/GenStoryStructures.cs-681-						AllowTraverseEveryone = worldGenStoryStructure.AllowTraverseEveryone
+Vintagestory.GameContent/GenStoryStructures.cs-682-					});
+Vintagestory.GameContent/GenStoryStructures.cs-683-				}
+Vintagestory.GameContent/GenStoryStructures.cs-684-			}
+Vintagestory.GameContent/GenStoryStructures.cs-685-			if (worldGenStoryStructure.ExtraLandClaimX > 0 && worldGenStoryStructure.ExtraLandClaimZ > 0)
+Vintagestory.GameContent/GenStoryStructures.cs-686-			{
+Vintagestory.GameContent/GenStoryStructures.cs:687:				Cuboidi cuboidi = new Cuboidi(location.Center.X - worldGenStoryStructure.ExtraLandClaimX, 0, location.Center.Z - worldGenStoryStructure.ExtraLandClaimZ, location.Center.X + worldGenStoryStructure.ExtraLandClaimX, api.WorldManager.MapSizeY, location.Center.Z + worldGenStoryStructure.ExtraLandClaimZ);
+Vintagestory.GameContent/GenStoryStructures.cs-688-				LandClaim[] array2 = api.World.Claims.Get(cuboidi.Center.AsBlockPos);
+Vintagestory.GameContent/GenStoryStructures.cs-689-				if (array2 == null || array2.Length == 0)
+Vintagestory.GameContent/GenStoryStructures.cs-690-				{
+Vintagestory.GameContent/GenStoryStructures.cs-691-					api.World.Claims.Add(new LandClaim
+Vintagestory.GameContent/GenStoryStructures.cs-692-					{
+Vintagestory.GameContent/GenStoryStructures.cs-693-						Areas = new List<Cuboidi> { cuboidi },
+Vintagestory.GameContent/GenStoryStructures.cs-694-						Description = worldGenStoryStructure.BuildProtectionDesc,
+Vintagestory.GameContent/GenStoryStructures.cs-695-						ProtectionLevel = worldGenStoryStructure.ProtectionLevel,
+Vintagestory.GameContent/GenStoryStructures.cs-696-						LastKnownOwnerName = worldGenStoryStructure.BuildProtectionName,
+Vintagestory.GameContent/GenStoryStructures.cs-697-						AllowUseEveryone = worldGenStoryStructure.AllowUseEveryone,
+Vintagestory.GameContent/GenStoryStructures.cs-698-						AllowTraverseEveryone = worldGenStoryStructure.AllowTraverseEveryone
+Vintagestory.GameContent/GenStoryStructures.cs-699-					});
+Vintagestory.GameContent/GenStoryStructures.cs-700-				}
+Vintagestory.GameContent/GenStoryStructures.cs-701-			}
+Vintagestory.GameContent/GenStoryStructures.cs-702-			if (worldGenStoryStructure.CustomLandClaims == null)
+Vintagestory.GameContent/GenStoryStructures.cs-703-			{
+Vintagestory.GameContent/GenStoryStructures.cs-704-				continue;
+Vintagestory.GameContent/GenStoryStructures.cs-705-			}
+Vintagestory.GameContent/GenStoryStructures.cs-706-			Cuboidi[] customLandClaims = worldGenStoryStructure.CustomLandClaims;
+Vintagestory.GameContent/GenStoryStructures.cs-707-			for (int num8 = 0; num8 < customLandClaims.Length; num8++)
+Vintagestory.GameContent/GenStoryStructures.cs-708-			{
+Vintagestory.GameContent/GenStoryStructures.cs-709-				Cuboidi cuboidi2 = customLandClaims[num8].Clone();
+Vintagestory.GameContent/GenStoryStructures.cs-710-				cuboidi2.X1 += location.X1;
+Vintagestory.GameContent/GenStoryStructures.cs-711-				cuboidi2.X2 += location.X1;
+Vintagestory.GameContent/GenStoryStructures.cs-712-				cuboidi2.Y1 += location.Y1;
+--
+Vintagestory.GameContent/GenStoryStructures.cs-835-			{
+Vintagestory.GameContent/GenStoryStructures.cs-836-				num19 += list[l];
+Vintagestory.GameContent/GenStoryStructures.cs-837-			}
+Vintagestory.GameContent/GenStoryStructures.cs-838-			num19 = num19 / num18 + hookGeneratedStructure.endOffsetY;
+Vintagestory.GameContent/GenStoryStructures.cs-839-			if (num5 - num6 < 5 && num19 - num6 < 2)
+Vintagestory.GameContent/GenStoryStructures.cs-840-			{
+Vintagestory.GameContent/GenStoryStructures.cs-841-				num19++;
+Vintagestory.GameContent/GenStoryStructures.cs-842-			}
+Vintagestory.GameContent/GenStoryStructures.cs-843-			if (num19 < api.World.SeaLevel)
+Vintagestory.GameContent/GenStoryStructures.cs-844-			{
+Vintagestory.GameContent/GenStoryStructures.cs-845-				num19 = api.World.SeaLevel;
+Vintagestory.GameContent/GenStoryStructures.cs-846-			}
+Vintagestory.GameContent/GenStoryStructures.cs:847:			num19 = Math.Min(num19, api.World.BlockAccessor.MapSizeY - 11);
+Vintagestory.GameContent/GenStoryStructures.cs-848-			for (int m = 0; m < 25; m++)
+Vintagestory.GameContent/GenStoryStructures.cs-849-			{
+Vintagestory.GameContent/GenStoryStructures.cs-850-				list2.Clear();
+Vintagestory.GameContent/GenStoryStructures.cs-851-				for (int n = 0; n < array3.Length; n++)
+Vintagestory.GameContent/GenStoryStructures.cs-852-				{
+Vintagestory.GameContent/GenStoryStructures.cs-853-					array3[n] = 0;
+Vintagestory.GameContent/GenStoryStructures.cs-854-				}
+Vintagestory.GameContent/GenStoryStructures.cs-855-				int num20 = pos.Y;
+Vintagestory.GameContent/GenStoryStructures.cs-856-				while (num20 < num19)
+Vintagestory.GameContent/GenStoryStructures.cs-857-				{
+Vintagestory.GameContent/GenStoryStructures.cs-858-					int num21 = rand.Next(num16);
+Vintagestory.GameContent/GenStoryStructures.cs-859-					if (array3[num21] >= array4[num21])
+Vintagestory.GameContent/GenStoryStructures.cs-860-					{
+Vintagestory.GameContent/GenStoryStructures.cs-861-						continue;
+Vintagestory.GameContent/GenStoryStructures.cs-862-					}
+Vintagestory.GameContent/GenStoryStructures.cs-863-					int num22 = array2[num21].SizeY;
+Vintagestory.GameContent/GenStoryStructures.cs-864-					if (num20 + num22 > num19)
+Vintagestory.GameContent/GenStoryStructures.cs-865-					{
+Vintagestory.GameContent/GenStoryStructures.cs-866-						if (num20 + num22 - num19 > num19 - num20)
+Vintagestory.GameContent/GenStoryStructures.cs-867-						{
+Vintagestory.GameContent/GenStoryStructures.cs-868-							num22 = (num19 - num20) * 2;
+Vintagestory.GameContent/GenStoryStructures.cs-869-						}
+Vintagestory.GameContent/GenStoryStructures.cs-870-						else
+Vintagestory.GameContent/GenStoryStructures.cs-871-						{
+Vintagestory.GameContent/GenStoryStructures.cs-872-							list2.Add(num21);
+--
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-534-		{
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-535-			api.Logger.Notification("no connector at " + exitPos?.ToString() + " " + propagatePath.OutFacing.Opposite);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-536-		}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-537-		return true;
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-538-	}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-539-
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-540-	private bool OutsideMap(IBlockAccessor blockAccessor, BlockPos exitPos)
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-541-	{
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-542-		if (exitPos.X < 0 || exitPos.X >= blockAccessor.MapSizeX)
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-543-		{
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-544-			return true;
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-545-		}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs:546:		if (exitPos.Y < 0 || exitPos.Y >= blockAccessor.MapSizeY)
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-547-		{
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-548-			return true;
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-549-		}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-550-		if (exitPos.Z < 0 || exitPos.Z >= blockAccessor.MapSizeZ)
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-551-		{
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-552-			return true;
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-553-		}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-554-		return false;
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-555-	}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-556-
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-557-	public virtual MechPowerPath[] GetMechPowerExits(MechPowerPath entryDir)
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-558-	{
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-559-		return new MechPowerPath[2]
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-560-		{
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-561-			entryDir,
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-562-			new MechPowerPath(entryDir.OutFacing.Opposite, entryDir.gearingRatio, Position, !entryDir.invert)
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-563-		};
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-564-	}
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-565-
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-566-	public override void OnPlacementBySchematic(ICoreServerAPI api, IBlockAccessor blockAccessor, BlockPos pos, Dictionary<int, Dictionary<int, int>> replaceBlocks, int centerrockblockid, Block layerBlock, bool resolveImports)
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-567-	{
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-568-		base.OnPlacementBySchematic(api, blockAccessor, pos, replaceBlocks, centerrockblockid, layerBlock, resolveImports);
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-569-		BlockFacing[] aLLFACES = BlockFacing.ALLFACES;
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-570-		foreach (BlockFacing toFacing in aLLFACES)
+Vintagestory.GameContent.Mechanics/BEBehaviorMPBase.cs-571-		{
+--
+Vintagestory.ServerMods/GenDevastationLayer.cs-329-			return num5 <= num;
+Vintagestory.ServerMods/GenDevastationLayer.cs-330-		}
+Vintagestory.ServerMods/GenDevastationLayer.cs-331-		return false;
+Vintagestory.ServerMods/GenDevastationLayer.cs-332-	}
+Vintagestory.ServerMods/GenDevastationLayer.cs-333-
+Vintagestory.ServerMods/GenDevastationLayer.cs-334-	private void GenerateDim2ChunkColumn(int cx, int cz, ushort[] heightmap)
+Vintagestory.ServerMods/GenDevastationLayer.cs-335-	{
+Vintagestory.ServerMods/GenDevastationLayer.cs-336-		int defaultRockId = gcfg.defaultRockId;
+Vintagestory.ServerMods/GenDevastationLayer.cs-337-		int blockId = GetBlockId("soil-medium-none");
+Vintagestory.ServerMods/GenDevastationLayer.cs-338-		int blockId2 = GetBlockId("soil-medium-normal");
+Vintagestory.ServerMods/GenDevastationLayer.cs-339-		int blockId3 = GetBlockId("tallgrass-medium-free");
+Vintagestory.ServerMods/GenDevastationLayer.cs-340-		int blockId4 = GetBlockId("tallgrass-tall-free");
+Vintagestory.ServerMods/GenDevastationLayer.cs:341:		int num = api.World.BlockAccessor.MapSizeY - 1;
+Vintagestory.ServerMods/GenDevastationLayer.cs-342-		int num2 = 0;
+Vintagestory.ServerMods/GenDevastationLayer.cs-343-		for (int i = 0; i < heightmap.Length; i++)
+Vintagestory.ServerMods/GenDevastationLayer.cs-344-		{
+Vintagestory.ServerMods/GenDevastationLayer.cs-345-			int num3 = heightmap[i] + 9;
+Vintagestory.ServerMods/GenDevastationLayer.cs-346-			if (num3 < num)
+Vintagestory.ServerMods/GenDevastationLayer.cs-347-			{
+Vintagestory.ServerMods/GenDevastationLayer.cs-348-				num = num3;
+Vintagestory.ServerMods/GenDevastationLayer.cs-349-			}
+Vintagestory.ServerMods/GenDevastationLayer.cs-350-			if (num3 > num2)
+Vintagestory.ServerMods/GenDevastationLayer.cs-351-			{
+Vintagestory.ServerMods/GenDevastationLayer.cs-352-				num2 = num3;
+Vintagestory.ServerMods/GenDevastationLayer.cs-353-			}
+Vintagestory.ServerMods/GenDevastationLayer.cs-354-		}
+Vintagestory.ServerMods/GenDevastationLayer.cs-355-		int num4 = 2048;
+Vintagestory.ServerMods/GenDevastationLayer.cs-356-		IWorldChunk chunk = api.World.BlockAccessor.GetChunk(cx, num4, cz);
+Vintagestory.ServerMods/GenDevastationLayer.cs-357-		if (chunk == null)
+Vintagestory.ServerMods/GenDevastationLayer.cs-358-		{
+Vintagestory.ServerMods/GenDevastationLayer.cs-359-			return;
+Vintagestory.ServerMods/GenDevastationLayer.cs-360-		}
+Vintagestory.ServerMods/GenDevastationLayer.cs-361-		chunk.Unpack();
+Vintagestory.ServerMods/GenDevastationLayer.cs-362-		IChunkBlocks data = chunk.Data;
+Vintagestory.ServerMods/GenDevastationLayer.cs-363-		data.SetBlockBulk(0, 32, 32, gcfg.mantleBlockId);
+Vintagestory.ServerMods/GenDevastationLayer.cs-364-		int j;
+Vintagestory.ServerMods/GenDevastationLayer.cs-365-		for (j = 1; j < num - 3; j++)
+Vintagestory.ServerMods/GenDevastationLayer.cs-366-		{
+--
+Vintagestory.ServerMods/GenDungeons.cs-293-
+Vintagestory.ServerMods/GenDungeons.cs-294-	public long MapRegionIndex2D(int regionX, int regionZ)
+Vintagestory.ServerMods/GenDungeons.cs-295-	{
+Vintagestory.ServerMods/GenDungeons.cs-296-		return (long)regionZ * (long)(sapi.WorldManager.MapSizeX / sapi.WorldManager.RegionSize) + regionX;
+Vintagestory.ServerMods/GenDungeons.cs-297-	}
+Vintagestory.ServerMods/GenDungeons.cs-298-
+Vintagestory.ServerMods/GenDungeons.cs-299-	private void onChunkColumnGen(IChunkColumnGenerateRequest request)
+Vintagestory.ServerMods/GenDungeons.cs-300-	{
+Vintagestory.ServerMods/GenDungeons.cs-301-		int num = request.ChunkX * 32 / regionSize;
+Vintagestory.ServerMods/GenDungeons.cs-302-		int num2 = request.ChunkZ * 32 / regionSize;
+Vintagestory.ServerMods/GenDungeons.cs-303-		int num3 = request.ChunkX * 32;
+Vintagestory.ServerMods/GenDungeons.cs-304-		int num4 = request.ChunkZ * 32;
+Vintagestory.ServerMods/GenDungeons.cs:305:		Cuboidi cuboidi = new Cuboidi(num3, 0, num4, num3 + 32, sapi.World.BlockAccessor.MapSizeY, num4 + 32);
+Vintagestory.ServerMods/GenDungeons.cs-306-		IMapRegion mapRegion = request.Chunks[0].MapChunk.MapRegion;
+Vintagestory.ServerMods/GenDungeons.cs-307-		for (int i = -1; i <= 1; i++)
+Vintagestory.ServerMods/GenDungeons.cs-308-		{
+Vintagestory.ServerMods/GenDungeons.cs-309-			for (int j = -1; j <= 1; j++)
+Vintagestory.ServerMods/GenDungeons.cs-310-			{
+Vintagestory.ServerMods/GenDungeons.cs-311-				long key = MapRegionIndex2D(num + i, num2 + j);
+Vintagestory.ServerMods/GenDungeons.cs-312-				if (!dungeonPlaceTasksByRegion.TryGetValue(key, out List<DungeonPlaceTask> value))
+Vintagestory.ServerMods/GenDungeons.cs-313-				{
+Vintagestory.ServerMods/GenDungeons.cs-314-					continue;
+Vintagestory.ServerMods/GenDungeons.cs-315-				}
+Vintagestory.ServerMods/GenDungeons.cs-316-				foreach (DungeonPlaceTask item in value)
+Vintagestory.ServerMods/GenDungeons.cs-317-				{
+Vintagestory.ServerMods/GenDungeons.cs-318-					if (!item.DungeonBoundaries.Intersects(cuboidi))
+Vintagestory.ServerMods/GenDungeons.cs-319-					{
+Vintagestory.ServerMods/GenDungeons.cs-320-						continue;
+Vintagestory.ServerMods/GenDungeons.cs-321-					}
+Vintagestory.ServerMods/GenDungeons.cs-322-					if (!tiledDungeonsSys.Tcfg.DungeonsByCode.TryGetValue(item.Code, out TiledDungeon value2))
+Vintagestory.ServerMods/GenDungeons.cs-323-					{
+Vintagestory.ServerMods/GenDungeons.cs-324-						return;
+Vintagestory.ServerMods/GenDungeons.cs-325-					}
+Vintagestory.ServerMods/GenDungeons.cs-326-					Block block = null;
+Vintagestory.ServerMods/GenDungeons.cs-327-					if (item.RockBlockCode == null)
+Vintagestory.ServerMods/GenDungeons.cs-328-					{
+Vintagestory.ServerMods/GenDungeons.cs-329-						int num5 = item.TilePlaceTasks[0].Pos.Y;
+Vintagestory.ServerMods/GenDungeons.cs-330-						int num6 = 0;

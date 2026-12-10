@@ -1,0 +1,128 @@
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-1-using System.Globalization;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-2-using Newtonsoft.Json;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-3-using Vintagestory.API.Config;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-4-using Vintagestory.API.Util;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-5-
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-6-namespace Vintagestory.API.Common;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-7-
+Vintagestory.API.Common/WorldConfigurationAttribute.cs:8:public class WorldConfigurationAttribute
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-9-{
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-10-	public EnumDataType DataType;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-11-
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-12-	public string Category;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-13-
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-14-	public string Code;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-15-
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-16-	public double Min;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-17-
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-18-	public double Max;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-19-
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-20-	public double Step;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-21-
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-22-	public double Alarm = 2147483647.0;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-23-
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-24-	public decimal Multiplier = 1m;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-25-
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-26-	public decimal DisplayUnit = 1m;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-27-
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-28-	public bool OnCustomizeScreen = true;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-29-
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-30-	public string Default;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-31-
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-32-	public string[] Values;
+Vintagestory.API.Common/WorldConfigurationAttribute.cs-33-
+--
+Vintagestory.API.Common/ModWorldConfiguration.cs-1-namespace Vintagestory.API.Common;
+Vintagestory.API.Common/ModWorldConfiguration.cs-2-
+Vintagestory.API.Common/ModWorldConfiguration.cs:3:public class ModWorldConfiguration
+Vintagestory.API.Common/ModWorldConfiguration.cs-4-{
+Vintagestory.API.Common/ModWorldConfiguration.cs-5-	public PlayStyle[] PlayStyles;
+Vintagestory.API.Common/ModWorldConfiguration.cs-6-
+Vintagestory.API.Common/ModWorldConfiguration.cs:7:	public WorldConfigurationAttribute[] WorldConfigAttributes;
+Vintagestory.API.Common/ModWorldConfiguration.cs-8-}
+--
+Vintagestory.API.Common/Mod.cs-16-
+Vintagestory.API.Common/Mod.cs-17-	/// <summary> Gets the file name of this mod. </summary>
+Vintagestory.API.Common/Mod.cs-18-	public string FileName { get; internal set; }
+Vintagestory.API.Common/Mod.cs-19-
+Vintagestory.API.Common/Mod.cs-20-	/// <summary>
+Vintagestory.API.Common/Mod.cs-21-	/// Gets the info of this mod. Found either as "modinfo.json" in the
+Vintagestory.API.Common/Mod.cs-22-	/// of the mod's folder or archive, or in the case of raw .cs and .dll
+Vintagestory.API.Common/Mod.cs-23-	/// files, using the <see cref="T:Vintagestory.API.Common.ModInfoAttribute" />
+Vintagestory.API.Common/Mod.cs-24-	/// on the assembly.
+Vintagestory.API.Common/Mod.cs-25-	/// </summary>
+Vintagestory.API.Common/Mod.cs-26-	public ModInfo Info { get; internal set; }
+Vintagestory.API.Common/Mod.cs-27-
+Vintagestory.API.Common/Mod.cs:28:	public ModWorldConfiguration WorldConfig { get; internal set; }
+Vintagestory.API.Common/Mod.cs-29-
+Vintagestory.API.Common/Mod.cs-30-	/// <summary>
+Vintagestory.API.Common/Mod.cs-31-	/// Holds the icon of this mod. Found as "modicon.png" in the root of
+Vintagestory.API.Common/Mod.cs-32-	/// the mod's folder or archive. May be null.
+Vintagestory.API.Common/Mod.cs-33-	/// </summary>
+Vintagestory.API.Common/Mod.cs-34-	public BitmapExternal Icon { get; internal set; }
+Vintagestory.API.Common/Mod.cs-35-
+Vintagestory.API.Common/Mod.cs-36-	/// <summary> Gets the logger associated with this mod. </summary>
+Vintagestory.API.Common/Mod.cs-37-	public ILogger Logger { get; internal set; }
+Vintagestory.API.Common/Mod.cs-38-
+Vintagestory.API.Common/Mod.cs-39-	/// <summary> Gets a collection of systems belonging to this mod. </summary>
+Vintagestory.API.Common/Mod.cs-40-	public IReadOnlyCollection<ModSystem> Systems { get; internal set; } = new List<ModSystem>(0).AsReadOnly();
+Vintagestory.API.Common/Mod.cs-41-
+Vintagestory.API.Common/Mod.cs-42-	public override string ToString()
+Vintagestory.API.Common/Mod.cs-43-	{
+Vintagestory.API.Common/Mod.cs-44-		if (string.IsNullOrEmpty(Info?.ModID))
+Vintagestory.API.Common/Mod.cs-45-		{
+Vintagestory.API.Common/Mod.cs-46-			return "'" + FileName + "'";
+Vintagestory.API.Common/Mod.cs-47-		}
+Vintagestory.API.Common/Mod.cs-48-		return $"'{FileName}' ({Info.ModID})";
+Vintagestory.API.Common/Mod.cs-49-	}
+Vintagestory.API.Common/Mod.cs-50-}
+--
+Vintagestory.API.Common/WorldConfigurationValue.cs-1-namespace Vintagestory.API.Common;
+Vintagestory.API.Common/WorldConfigurationValue.cs-2-
+Vintagestory.API.Common/WorldConfigurationValue.cs:3:public class WorldConfigurationValue
+Vintagestory.API.Common/WorldConfigurationValue.cs-4-{
+Vintagestory.API.Common/WorldConfigurationValue.cs:5:	public WorldConfigurationAttribute Attribute;
+Vintagestory.API.Common/WorldConfigurationValue.cs-6-
+Vintagestory.API.Common/WorldConfigurationValue.cs-7-	public string Code;
+Vintagestory.API.Common/WorldConfigurationValue.cs-8-
+Vintagestory.API.Common/WorldConfigurationValue.cs-9-	public object Value;
+Vintagestory.API.Common/WorldConfigurationValue.cs-10-}
+--
+Vintagestory.API.Server/ISaveGame.cs-33-
+Vintagestory.API.Server/ISaveGame.cs-34-	string WorldName { get; set; }
+Vintagestory.API.Server/ISaveGame.cs-35-
+Vintagestory.API.Server/ISaveGame.cs-36-	string PlayStyle { get; set; }
+Vintagestory.API.Server/ISaveGame.cs-37-
+Vintagestory.API.Server/ISaveGame.cs-38-	string WorldType { get; set; }
+Vintagestory.API.Server/ISaveGame.cs-39-
+Vintagestory.API.Server/ISaveGame.cs-40-	bool EntitySpawning { get; set; }
+Vintagestory.API.Server/ISaveGame.cs-41-
+Vintagestory.API.Server/ISaveGame.cs-42-	[Obsolete("Use sapi.WorldManager.LandClaims instead.  ISaveGame.LandClaims will be removed in 1.22")]
+Vintagestory.API.Server/ISaveGame.cs-43-	List<LandClaim> LandClaims { get; }
+Vintagestory.API.Server/ISaveGame.cs-44-
+Vintagestory.API.Server/ISaveGame.cs:45:	ITreeAttribute WorldConfiguration { get; }
+Vintagestory.API.Server/ISaveGame.cs-46-
+Vintagestory.API.Server/ISaveGame.cs-47-	PlayerSpawnPos DefaultSpawn { get; set; }
+Vintagestory.API.Server/ISaveGame.cs-48-
+Vintagestory.API.Server/ISaveGame.cs-49-	/// <summary>
+Vintagestory.API.Server/ISaveGame.cs-50-	/// Gets a previously saved object from the savegame. Returns null if no such data under this key was previously set.
+Vintagestory.API.Server/ISaveGame.cs-51-	/// </summary>
+Vintagestory.API.Server/ISaveGame.cs-52-	/// <param name="key">The key to look for</param>
+Vintagestory.API.Server/ISaveGame.cs-53-	/// <returns></returns>
+Vintagestory.API.Server/ISaveGame.cs-54-	byte[] GetData(string key);
+Vintagestory.API.Server/ISaveGame.cs-55-
+Vintagestory.API.Server/ISaveGame.cs-56-	/// <summary>
+Vintagestory.API.Server/ISaveGame.cs-57-	/// Store the given data persistently to the savegame. Size limit is around 1 gigabyte for *all* data stored along with the savegame datastructure. If you need more space, you have to store it somewhere else.
+Vintagestory.API.Server/ISaveGame.cs-58-	/// </summary>
+Vintagestory.API.Server/ISaveGame.cs-59-	/// <param name="key">Key value</param>
+Vintagestory.API.Server/ISaveGame.cs-60-	/// <param name="data">Data to save</param>
+Vintagestory.API.Server/ISaveGame.cs-61-	void StoreData(string key, byte[] data);
+Vintagestory.API.Server/ISaveGame.cs-62-
+Vintagestory.API.Server/ISaveGame.cs-63-	/// <summary>
+Vintagestory.API.Server/ISaveGame.cs-64-	/// Gets a previously saved object from the savegame. Returns null if no such data under this key was previously set.
+Vintagestory.API.Server/ISaveGame.cs-65-	/// </summary>
+Vintagestory.API.Server/ISaveGame.cs-66-	/// <typeparam name="T"></typeparam>
+Vintagestory.API.Server/ISaveGame.cs-67-	/// <param name="key"></param>
+Vintagestory.API.Server/ISaveGame.cs-68-	/// <param name="defaultValue"></param>
+Vintagestory.API.Server/ISaveGame.cs-69-	/// <returns></returns>
+Vintagestory.API.Server/ISaveGame.cs-70-	T GetData<T>(string key, T defaultValue = default(T));

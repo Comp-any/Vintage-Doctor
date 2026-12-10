@@ -1,0 +1,305 @@
+Vintagestory.Client/GuiScreenWorldCustomize.cs-55-			{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-56-				return -1;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-57-			}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-58-			return (y?.Info?.CoreMod == true) ? 1 : (x?.Info?.Name.CompareTo(y?.Info?.Name)).GetValueOrDefault();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-59-		});
+Vintagestory.Client/GuiScreenWorldCustomize.cs-60-		foreach (ModContainer item in list)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-61-		{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-62-			ModWorldConfiguration worldConfig = item.WorldConfig;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-63-			if (worldConfig == null)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-64-			{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-65-				continue;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-66-			}
+Vintagestory.Client/GuiScreenWorldCustomize.cs:67:			WorldConfigurationAttribute[] worldConfigAttributes = worldConfig.WorldConfigAttributes;
+Vintagestory.Client/GuiScreenWorldCustomize.cs:68:			foreach (WorldConfigurationAttribute attribute in worldConfigAttributes)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-69-			{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-70-				if (attribute.OnCustomizeScreen && sortedAttributes.Find((WorldConfigurationAttribute sAttr) => sAttr.Code == attribute.Code) == null)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-71-				{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-72-					attribute.ModInfo = item.Info;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-73-					int num2 = sortedAttributes.FindLastIndex((WorldConfigurationAttribute nAttribute) => nAttribute.Category == attribute.Category);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-74-					if (sortedAttributes.Count == 0 || num2 == -1 || num2 + 1 >= sortedAttributes.Count)
+Vintagestory.Client/GuiScreenWorldCustomize.cs-75-					{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-76-						sortedAttributes.Add(attribute);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-77-					}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-78-					else
+Vintagestory.Client/GuiScreenWorldCustomize.cs-79-					{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-80-						sortedAttributes.Insert(num2 + 1, attribute);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-81-					}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-82-				}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-83-			}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-84-		}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-85-		this.didApply = didApply;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-86-		ShowMainMenu = true;
+Vintagestory.Client/GuiScreenWorldCustomize.cs-87-		ClientSettings.Inst.AddWatcher<float>("guiScale", OnGuiScaleChange);
+Vintagestory.Client/GuiScreenWorldCustomize.cs-88-	}
+Vintagestory.Client/GuiScreenWorldCustomize.cs-89-
+Vintagestory.Client/GuiScreenWorldCustomize.cs-90-	public override void OnScreenLoaded()
+Vintagestory.Client/GuiScreenWorldCustomize.cs-91-	{
+Vintagestory.Client/GuiScreenWorldCustomize.cs-92-		base.OnScreenLoaded();
+Vintagestory.Client/GuiScreenWorldCustomize.cs-93-		InitGui();
+--
+Vintagestory.Client/GuiScreenSingleplayer.cs-286-
+Vintagestory.Client/GuiScreenSingleplayer.cs-287-	private string getHoverText(SaveGame savegame)
+Vintagestory.Client/GuiScreenSingleplayer.cs-288-	{
+Vintagestory.Client/GuiScreenSingleplayer.cs-289-		ITreeAttribute worldConfiguration = savegame.WorldConfiguration;
+Vintagestory.Client/GuiScreenSingleplayer.cs-290-		StringBuilder stringBuilder = new StringBuilder();
+Vintagestory.Client/GuiScreenSingleplayer.cs-291-		foreach (ModContainer verifiedMod in ScreenManager.verifiedMods)
+Vintagestory.Client/GuiScreenSingleplayer.cs-292-		{
+Vintagestory.Client/GuiScreenSingleplayer.cs-293-			ModWorldConfiguration worldConfig = verifiedMod.WorldConfig;
+Vintagestory.Client/GuiScreenSingleplayer.cs-294-			if (worldConfig == null)
+Vintagestory.Client/GuiScreenSingleplayer.cs-295-			{
+Vintagestory.Client/GuiScreenSingleplayer.cs-296-				continue;
+Vintagestory.Client/GuiScreenSingleplayer.cs-297-			}
+Vintagestory.Client/GuiScreenSingleplayer.cs:298:			WorldConfigurationAttribute[] worldConfigAttributes = worldConfig.WorldConfigAttributes;
+Vintagestory.Client/GuiScreenSingleplayer.cs:299:			foreach (WorldConfigurationAttribute worldConfigurationAttribute in worldConfigAttributes)
+Vintagestory.Client/GuiScreenSingleplayer.cs-300-			{
+Vintagestory.Client/GuiScreenSingleplayer.cs-301-				WorldConfigurationValue worldConfigurationValue = new WorldConfigurationValue();
+Vintagestory.Client/GuiScreenSingleplayer.cs-302-				worldConfigurationValue.Attribute = worldConfigurationAttribute;
+Vintagestory.Client/GuiScreenSingleplayer.cs-303-				worldConfigurationValue.Code = worldConfigurationAttribute.Code;
+Vintagestory.Client/GuiScreenSingleplayer.cs-304-				PlayStyle playStyle = null;
+Vintagestory.Client/GuiScreenSingleplayer.cs-305-				PlayStyle[] playStyles = verifiedMod.WorldConfig.PlayStyles;
+Vintagestory.Client/GuiScreenSingleplayer.cs-306-				foreach (PlayStyle playStyle2 in playStyles)
+Vintagestory.Client/GuiScreenSingleplayer.cs-307-				{
+Vintagestory.Client/GuiScreenSingleplayer.cs-308-					if (playStyle2.Code == savegame.PlayStyle)
+Vintagestory.Client/GuiScreenSingleplayer.cs-309-					{
+Vintagestory.Client/GuiScreenSingleplayer.cs-310-						playStyle = playStyle2;
+Vintagestory.Client/GuiScreenSingleplayer.cs-311-						break;
+Vintagestory.Client/GuiScreenSingleplayer.cs-312-					}
+Vintagestory.Client/GuiScreenSingleplayer.cs-313-				}
+Vintagestory.Client/GuiScreenSingleplayer.cs-314-				string text = worldConfigurationAttribute.Default.ToLowerInvariant();
+Vintagestory.Client/GuiScreenSingleplayer.cs-315-				if (playStyle != null && playStyle.WorldConfig[worldConfigurationValue.Code].Exists)
+Vintagestory.Client/GuiScreenSingleplayer.cs-316-				{
+Vintagestory.Client/GuiScreenSingleplayer.cs-317-					text = playStyle.WorldConfig[worldConfigurationValue.Code].ToString();
+Vintagestory.Client/GuiScreenSingleplayer.cs-318-				}
+Vintagestory.Client/GuiScreenSingleplayer.cs-319-				IAttribute attribute = worldConfiguration[worldConfigurationValue.Code];
+Vintagestory.Client/GuiScreenSingleplayer.cs-320-				if (attribute != null && attribute.ToString().ToLowerInvariant() != text)
+Vintagestory.Client/GuiScreenSingleplayer.cs-321-				{
+Vintagestory.Client/GuiScreenSingleplayer.cs-322-					stringBuilder.AppendLine("<font opacity=\"0.6\">" + Lang.Get("worldattribute-" + worldConfigurationAttribute.Code) + ":</font> " + worldConfigurationAttribute.valueToHumanReadable(attribute.ToString()));
+Vintagestory.Client/GuiScreenSingleplayer.cs-323-				}
+Vintagestory.Client/GuiScreenSingleplayer.cs-324-			}
+--
+Vintagestory.Common/WorldConfig.cs-128-	}
+Vintagestory.Common/WorldConfig.cs-129-
+Vintagestory.Common/WorldConfig.cs-130-	public void loadWorldConfigValues(JsonObject jworldconfig, Dictionary<string, WorldConfigurationValue> intoDict)
+Vintagestory.Common/WorldConfig.cs-131-	{
+Vintagestory.Common/WorldConfig.cs-132-		intoDict.Clear();
+Vintagestory.Common/WorldConfig.cs-133-		foreach (ModContainer mod in mods)
+Vintagestory.Common/WorldConfig.cs-134-		{
+Vintagestory.Common/WorldConfig.cs-135-			ModWorldConfiguration worldConfig = mod.WorldConfig;
+Vintagestory.Common/WorldConfig.cs-136-			if (worldConfig == null)
+Vintagestory.Common/WorldConfig.cs-137-			{
+Vintagestory.Common/WorldConfig.cs-138-				continue;
+Vintagestory.Common/WorldConfig.cs-139-			}
+Vintagestory.Common/WorldConfig.cs:140:			WorldConfigurationAttribute[] worldConfigAttributes = worldConfig.WorldConfigAttributes;
+Vintagestory.Common/WorldConfig.cs:141:			foreach (WorldConfigurationAttribute worldConfigurationAttribute in worldConfigAttributes)
+Vintagestory.Common/WorldConfig.cs-142-			{
+Vintagestory.Common/WorldConfig.cs-143-				WorldConfigurationValue worldConfigurationValue = new WorldConfigurationValue();
+Vintagestory.Common/WorldConfig.cs-144-				worldConfigurationValue.Attribute = worldConfigurationAttribute;
+Vintagestory.Common/WorldConfig.cs-145-				worldConfigurationValue.Code = worldConfigurationAttribute.Code;
+Vintagestory.Common/WorldConfig.cs-146-				JsonObject jsonObject = jworldconfig[worldConfigurationValue.Code];
+Vintagestory.Common/WorldConfig.cs-147-				if (jsonObject.Exists)
+Vintagestory.Common/WorldConfig.cs-148-				{
+Vintagestory.Common/WorldConfig.cs-149-					switch (worldConfigurationValue.Attribute.DataType)
+Vintagestory.Common/WorldConfig.cs-150-					{
+Vintagestory.Common/WorldConfig.cs-151-					case EnumDataType.Bool:
+Vintagestory.Common/WorldConfig.cs-152-						worldConfigurationValue.Value = jsonObject.AsBool((bool)worldConfigurationValue.Attribute.TypedDefault);
+Vintagestory.Common/WorldConfig.cs-153-						break;
+Vintagestory.Common/WorldConfig.cs-154-					case EnumDataType.DoubleInput:
+Vintagestory.Common/WorldConfig.cs-155-					case EnumDataType.DoubleRange:
+Vintagestory.Common/WorldConfig.cs-156-						worldConfigurationValue.Value = jsonObject.AsDouble((double)worldConfigurationValue.Attribute.TypedDefault);
+Vintagestory.Common/WorldConfig.cs-157-						break;
+Vintagestory.Common/WorldConfig.cs-158-					case EnumDataType.String:
+Vintagestory.Common/WorldConfig.cs-159-					case EnumDataType.DropDown:
+Vintagestory.Common/WorldConfig.cs-160-					case EnumDataType.StringRange:
+Vintagestory.Common/WorldConfig.cs-161-						worldConfigurationValue.Value = jsonObject.AsString((string)worldConfigurationValue.Attribute.TypedDefault);
+Vintagestory.Common/WorldConfig.cs-162-						break;
+Vintagestory.Common/WorldConfig.cs-163-					case EnumDataType.IntInput:
+Vintagestory.Common/WorldConfig.cs-164-					case EnumDataType.IntRange:
+Vintagestory.Common/WorldConfig.cs-165-						worldConfigurationValue.Value = jsonObject.AsInt((int)worldConfigurationValue.Attribute.TypedDefault);
+Vintagestory.Common/WorldConfig.cs-166-						break;
+--
+Vintagestory.Common/WorldConfig.cs-183-
+Vintagestory.Common/WorldConfig.cs-184-	public static JsonObject allDefaultValues(List<ModContainer> mods)
+Vintagestory.Common/WorldConfig.cs-185-	{
+Vintagestory.Common/WorldConfig.cs-186-		JToken jToken = JToken.Parse("{}");
+Vintagestory.Common/WorldConfig.cs-187-		JObject jObject = jToken as JObject;
+Vintagestory.Common/WorldConfig.cs-188-		foreach (ModContainer mod in mods)
+Vintagestory.Common/WorldConfig.cs-189-		{
+Vintagestory.Common/WorldConfig.cs-190-			ModWorldConfiguration worldConfig = mod.WorldConfig;
+Vintagestory.Common/WorldConfig.cs-191-			if (worldConfig == null)
+Vintagestory.Common/WorldConfig.cs-192-			{
+Vintagestory.Common/WorldConfig.cs-193-				continue;
+Vintagestory.Common/WorldConfig.cs-194-			}
+Vintagestory.Common/WorldConfig.cs:195:			WorldConfigurationAttribute[] worldConfigAttributes = worldConfig.WorldConfigAttributes;
+Vintagestory.Common/WorldConfig.cs:196:			foreach (WorldConfigurationAttribute worldConfigurationAttribute in worldConfigAttributes)
+Vintagestory.Common/WorldConfig.cs-197-			{
+Vintagestory.Common/WorldConfig.cs-198-				switch (worldConfigurationAttribute.DataType)
+Vintagestory.Common/WorldConfig.cs-199-				{
+Vintagestory.Common/WorldConfig.cs-200-				case EnumDataType.Bool:
+Vintagestory.Common/WorldConfig.cs-201-					jObject[worldConfigurationAttribute.Code] = (bool)worldConfigurationAttribute.TypedDefault;
+Vintagestory.Common/WorldConfig.cs-202-					break;
+Vintagestory.Common/WorldConfig.cs-203-				case EnumDataType.DoubleInput:
+Vintagestory.Common/WorldConfig.cs-204-				case EnumDataType.DoubleRange:
+Vintagestory.Common/WorldConfig.cs-205-					jObject[worldConfigurationAttribute.Code] = (double)worldConfigurationAttribute.TypedDefault;
+Vintagestory.Common/WorldConfig.cs-206-					break;
+Vintagestory.Common/WorldConfig.cs-207-				case EnumDataType.IntInput:
+Vintagestory.Common/WorldConfig.cs-208-				case EnumDataType.IntRange:
+Vintagestory.Common/WorldConfig.cs-209-					jObject[worldConfigurationAttribute.Code] = (int)worldConfigurationAttribute.TypedDefault;
+Vintagestory.Common/WorldConfig.cs-210-					break;
+Vintagestory.Common/WorldConfig.cs-211-				case EnumDataType.String:
+Vintagestory.Common/WorldConfig.cs-212-				case EnumDataType.DropDown:
+Vintagestory.Common/WorldConfig.cs-213-				case EnumDataType.StringRange:
+Vintagestory.Common/WorldConfig.cs-214-					jObject[worldConfigurationAttribute.Code] = (string)worldConfigurationAttribute.TypedDefault;
+Vintagestory.Common/WorldConfig.cs-215-					break;
+Vintagestory.Common/WorldConfig.cs-216-				}
+Vintagestory.Common/WorldConfig.cs-217-			}
+Vintagestory.Common/WorldConfig.cs-218-		}
+Vintagestory.Common/WorldConfig.cs-219-		return new JsonObject(jToken);
+Vintagestory.Common/WorldConfig.cs-220-	}
+Vintagestory.Common/WorldConfig.cs-221-
+--
+Vintagestory.Common/WorldConfig.cs-249-
+Vintagestory.Common/WorldConfig.cs-250-	public void ApplyConfigs(List<GuiElement> inputElements)
+Vintagestory.Common/WorldConfig.cs-251-	{
+Vintagestory.Common/WorldConfig.cs-252-		int num = 0;
+Vintagestory.Common/WorldConfig.cs-253-		worldConfigsCustom = new Dictionary<string, WorldConfigurationValue>();
+Vintagestory.Common/WorldConfig.cs-254-		foreach (ModContainer mod in mods)
+Vintagestory.Common/WorldConfig.cs-255-		{
+Vintagestory.Common/WorldConfig.cs-256-			ModWorldConfiguration worldConfig = mod.WorldConfig;
+Vintagestory.Common/WorldConfig.cs-257-			if (worldConfig == null)
+Vintagestory.Common/WorldConfig.cs-258-			{
+Vintagestory.Common/WorldConfig.cs-259-				continue;
+Vintagestory.Common/WorldConfig.cs-260-			}
+Vintagestory.Common/WorldConfig.cs:261:			WorldConfigurationAttribute[] worldConfigAttributes = worldConfig.WorldConfigAttributes;
+Vintagestory.Common/WorldConfig.cs:262:			foreach (WorldConfigurationAttribute worldConfigurationAttribute in worldConfigAttributes)
+Vintagestory.Common/WorldConfig.cs-263-			{
+Vintagestory.Common/WorldConfig.cs-264-				if (worldConfigurationAttribute.OnCustomizeScreen)
+Vintagestory.Common/WorldConfig.cs-265-				{
+Vintagestory.Common/WorldConfig.cs-266-					GuiElement guiElement = inputElements[num];
+Vintagestory.Common/WorldConfig.cs-267-					WorldConfigurationValue worldConfigurationValue = new WorldConfigurationValue();
+Vintagestory.Common/WorldConfig.cs-268-					worldConfigurationValue.Attribute = worldConfigurationAttribute;
+Vintagestory.Common/WorldConfig.cs-269-					worldConfigurationValue.Code = worldConfigurationAttribute.Code;
+Vintagestory.Common/WorldConfig.cs-270-					switch (worldConfigurationAttribute.DataType)
+Vintagestory.Common/WorldConfig.cs-271-					{
+Vintagestory.Common/WorldConfig.cs-272-					case EnumDataType.Bool:
+Vintagestory.Common/WorldConfig.cs-273-					{
+Vintagestory.Common/WorldConfig.cs-274-						GuiElementSwitch guiElementSwitch = guiElement as GuiElementSwitch;
+Vintagestory.Common/WorldConfig.cs-275-						worldConfigurationValue.Value = guiElementSwitch.On;
+Vintagestory.Common/WorldConfig.cs-276-						break;
+Vintagestory.Common/WorldConfig.cs-277-					}
+Vintagestory.Common/WorldConfig.cs-278-					case EnumDataType.DoubleInput:
+Vintagestory.Common/WorldConfig.cs-279-					{
+Vintagestory.Common/WorldConfig.cs-280-						GuiElementNumberInput guiElementNumberInput2 = guiElement as GuiElementNumberInput;
+Vintagestory.Common/WorldConfig.cs-281-						worldConfigurationValue.Value = guiElementNumberInput2.GetText().ToDouble();
+Vintagestory.Common/WorldConfig.cs-282-						break;
+Vintagestory.Common/WorldConfig.cs-283-					}
+Vintagestory.Common/WorldConfig.cs-284-					case EnumDataType.DoubleRange:
+Vintagestory.Common/WorldConfig.cs-285-					{
+Vintagestory.Common/WorldConfig.cs-286-						GuiElementSlider guiElementSlider3 = guiElement as GuiElementSlider;
+Vintagestory.Common/WorldConfig.cs-287-						worldConfigurationValue.Value = (double)((decimal)guiElementSlider3.GetValue() / worldConfigurationAttribute.Multiplier);
+--
+Vintagestory.Common/WorldConfig.cs-372-		}
+Vintagestory.Common/WorldConfig.cs-373-		else
+Vintagestory.Common/WorldConfig.cs-374-		{
+Vintagestory.Common/WorldConfig.cs-375-			stringBuilder.AppendLine("<font opacity=\"0.6\">" + Lang.Get("Seed: ", Seed) + "</font> " + Seed);
+Vintagestory.Common/WorldConfig.cs-376-		}
+Vintagestory.Common/WorldConfig.cs-377-		foreach (ModContainer mod in mods)
+Vintagestory.Common/WorldConfig.cs-378-		{
+Vintagestory.Common/WorldConfig.cs-379-			ModWorldConfiguration worldConfig = mod.WorldConfig;
+Vintagestory.Common/WorldConfig.cs-380-			if (worldConfig == null)
+Vintagestory.Common/WorldConfig.cs-381-			{
+Vintagestory.Common/WorldConfig.cs-382-				continue;
+Vintagestory.Common/WorldConfig.cs-383-			}
+Vintagestory.Common/WorldConfig.cs:384:			WorldConfigurationAttribute[] worldConfigAttributes = worldConfig.WorldConfigAttributes;
+Vintagestory.Common/WorldConfig.cs:385:			foreach (WorldConfigurationAttribute worldConfigurationAttribute in worldConfigAttributes)
+Vintagestory.Common/WorldConfig.cs-386-			{
+Vintagestory.Common/WorldConfig.cs-387-				WorldConfigurationValue worldConfigurationValue = new WorldConfigurationValue();
+Vintagestory.Common/WorldConfig.cs-388-				worldConfigurationValue.Attribute = worldConfigurationAttribute;
+Vintagestory.Common/WorldConfig.cs-389-				worldConfigurationValue.Code = worldConfigurationAttribute.Code;
+Vintagestory.Common/WorldConfig.cs-390-				JsonObject jsonObject2 = jsonObject[worldConfigurationValue.Code];
+Vintagestory.Common/WorldConfig.cs-391-				if (jsonObject2.Exists && jsonObject2.Token.ToString() != worldConfigurationAttribute.Default)
+Vintagestory.Common/WorldConfig.cs-392-				{
+Vintagestory.Common/WorldConfig.cs-393-					stringBuilder.AppendLine("<font opacity=\"0.6\">" + Lang.Get("worldattribute-" + worldConfigurationAttribute.Code) + ":</font> " + worldConfigurationAttribute.valueToHumanReadable(jsonObject2.Token.ToString()));
+Vintagestory.Common/WorldConfig.cs-394-				}
+Vintagestory.Common/WorldConfig.cs-395-			}
+Vintagestory.Common/WorldConfig.cs-396-		}
+Vintagestory.Common/WorldConfig.cs-397-		return stringBuilder.ToString();
+Vintagestory.Common/WorldConfig.cs-398-	}
+Vintagestory.Common/WorldConfig.cs-399-
+Vintagestory.Common/WorldConfig.cs-400-	public string ToJson()
+Vintagestory.Common/WorldConfig.cs-401-	{
+Vintagestory.Common/WorldConfig.cs-402-		jworldconfig.Token["playstyle"] = playstylecode;
+Vintagestory.Common/WorldConfig.cs-403-		jworldconfig.Token["worldHeight"] = MapsizeY;
+Vintagestory.Common/WorldConfig.cs-404-		return jworldconfig.ToString();
+Vintagestory.Common/WorldConfig.cs-405-	}
+Vintagestory.Common/WorldConfig.cs-406-
+Vintagestory.Common/WorldConfig.cs-407-	public void FromJson(string json)
+Vintagestory.Common/WorldConfig.cs-408-	{
+Vintagestory.Common/WorldConfig.cs-409-		JsonObject jsonObject = new JsonObject(JToken.Parse(json));
+Vintagestory.Common/WorldConfig.cs-410-		try
+--
+Vintagestory.Server/CmdWorldConfig.cs-38-		double result;
+Vintagestory.Server/CmdWorldConfig.cs-39-		foreach (Mod mod in server.api.modLoader.Mods)
+Vintagestory.Server/CmdWorldConfig.cs-40-		{
+Vintagestory.Server/CmdWorldConfig.cs-41-			ModWorldConfiguration worldConfig = mod.WorldConfig;
+Vintagestory.Server/CmdWorldConfig.cs-42-			if (worldConfig == null)
+Vintagestory.Server/CmdWorldConfig.cs-43-			{
+Vintagestory.Server/CmdWorldConfig.cs-44-				continue;
+Vintagestory.Server/CmdWorldConfig.cs-45-			}
+Vintagestory.Server/CmdWorldConfig.cs-46-			if (flag)
+Vintagestory.Server/CmdWorldConfig.cs-47-			{
+Vintagestory.Server/CmdWorldConfig.cs-48-				break;
+Vintagestory.Server/CmdWorldConfig.cs-49-			}
+Vintagestory.Server/CmdWorldConfig.cs:50:			WorldConfigurationAttribute[] worldConfigAttributes = worldConfig.WorldConfigAttributes;
+Vintagestory.Server/CmdWorldConfig.cs:51:			foreach (WorldConfigurationAttribute worldConfigurationAttribute2 in worldConfigAttributes)
+Vintagestory.Server/CmdWorldConfig.cs-52-			{
+Vintagestory.Server/CmdWorldConfig.cs-53-				if (!worldConfigurationAttribute2.Code.Equals(text, StringComparison.InvariantCultureIgnoreCase))
+Vintagestory.Server/CmdWorldConfig.cs-54-				{
+Vintagestory.Server/CmdWorldConfig.cs-55-					continue;
+Vintagestory.Server/CmdWorldConfig.cs-56-				}
+Vintagestory.Server/CmdWorldConfig.cs-57-				text = worldConfigurationAttribute2.Code;
+Vintagestory.Server/CmdWorldConfig.cs-58-				worldConfigurationAttribute = worldConfigurationAttribute2;
+Vintagestory.Server/CmdWorldConfig.cs-59-				arg = "(default:) " + worldConfigurationAttribute2.TypedDefault.ToString();
+Vintagestory.Server/CmdWorldConfig.cs-60-				if (server.SaveGameData.WorldConfiguration.HasAttribute(text))
+Vintagestory.Server/CmdWorldConfig.cs-61-				{
+Vintagestory.Server/CmdWorldConfig.cs-62-					switch (worldConfigurationAttribute.DataType)
+Vintagestory.Server/CmdWorldConfig.cs-63-					{
+Vintagestory.Server/CmdWorldConfig.cs-64-					case EnumDataType.Bool:
+Vintagestory.Server/CmdWorldConfig.cs-65-						arg = server.SaveGameData.WorldConfiguration.GetBool(text).ToString() ?? "";
+Vintagestory.Server/CmdWorldConfig.cs-66-						break;
+Vintagestory.Server/CmdWorldConfig.cs-67-					case EnumDataType.DoubleInput:
+Vintagestory.Server/CmdWorldConfig.cs-68-					case EnumDataType.DoubleRange:
+Vintagestory.Server/CmdWorldConfig.cs-69-						result = server.SaveGameData.WorldConfiguration.GetDecimal(text);
+Vintagestory.Server/CmdWorldConfig.cs-70-						arg = result.ToString() ?? "";
+Vintagestory.Server/CmdWorldConfig.cs-71-						break;
+Vintagestory.Server/CmdWorldConfig.cs-72-					case EnumDataType.String:
+Vintagestory.Server/CmdWorldConfig.cs-73-					case EnumDataType.DropDown:
+Vintagestory.Server/CmdWorldConfig.cs-74-					case EnumDataType.StringRange:
+Vintagestory.Server/CmdWorldConfig.cs-75-						arg = server.SaveGameData.WorldConfiguration.GetAsString(text) ?? "";
+Vintagestory.Server/CmdWorldConfig.cs-76-						break;
+--
+Vintagestory.Server/CmdWorldConfig.cs-140-	}
+Vintagestory.Server/CmdWorldConfig.cs-141-
+Vintagestory.Server/CmdWorldConfig.cs-142-	private string ListConfigs()
+Vintagestory.Server/CmdWorldConfig.cs-143-	{
+Vintagestory.Server/CmdWorldConfig.cs-144-		StringBuilder stringBuilder = new StringBuilder();
+Vintagestory.Server/CmdWorldConfig.cs-145-		foreach (Mod mod in server.api.modLoader.Mods)
+Vintagestory.Server/CmdWorldConfig.cs-146-		{
+Vintagestory.Server/CmdWorldConfig.cs-147-			ModWorldConfiguration worldConfig = mod.WorldConfig;
+Vintagestory.Server/CmdWorldConfig.cs-148-			if (worldConfig == null)
+Vintagestory.Server/CmdWorldConfig.cs-149-			{
+Vintagestory.Server/CmdWorldConfig.cs-150-				continue;
+Vintagestory.Server/CmdWorldConfig.cs-151-			}
+Vintagestory.Server/CmdWorldConfig.cs:152:			WorldConfigurationAttribute[] worldConfigAttributes = worldConfig.WorldConfigAttributes;
+Vintagestory.Server/CmdWorldConfig.cs:153:			foreach (WorldConfigurationAttribute worldConfigurationAttribute in worldConfigAttributes)
+Vintagestory.Server/CmdWorldConfig.cs-154-			{
+Vintagestory.Server/CmdWorldConfig.cs-155-				if (stringBuilder.Length != 0)
+Vintagestory.Server/CmdWorldConfig.cs-156-				{
+Vintagestory.Server/CmdWorldConfig.cs-157-					stringBuilder.Append(", ");
+Vintagestory.Server/CmdWorldConfig.cs-158-				}
+Vintagestory.Server/CmdWorldConfig.cs-159-				stringBuilder.Append(worldConfigurationAttribute.Code);
+Vintagestory.Server/CmdWorldConfig.cs-160-			}
+Vintagestory.Server/CmdWorldConfig.cs-161-		}
+Vintagestory.Server/CmdWorldConfig.cs-162-		return stringBuilder.ToString();
+Vintagestory.Server/CmdWorldConfig.cs-163-	}
+Vintagestory.Server/CmdWorldConfig.cs-164-}
