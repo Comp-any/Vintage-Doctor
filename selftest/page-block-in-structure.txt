@@ -1,0 +1,7 @@
+== The block you're looking at ==
+• Medium fertility soil (Grassy) (game:soil-medium-normal) comes from the game itself
+  A block with the code game:soil-medium-normal; class BlockSoil; run by Vintagestory.GameContent.BlockSoil
+  Behaviours: BlockBehaviorMyceliumHost, BlockBehaviorReinforcable
+✓ The log has no error or warning that mentions it.
+• It is part of a structure the game placed: doctorexample:testhut.json, of the group 'doctor-test-group', from Doctor Example
+  Doctor Example's page (/doctor mod doctorexample)
