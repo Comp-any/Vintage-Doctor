@@ -1,0 +1,77 @@
+Vintagestory.Client.NoObf/ClientWorldMap.cs-594-		Vec3d vec3d = game.player?.Entity?.Pos?.XYZ;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-595-		bool priority = vec3d != null && vec3d.HorizontalSquareDistanceTo(x * 32, z * 32) < 4096f;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-596-		MarkChunkDirty(x, y, z, priority, false, null, false);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-597-		if (y / 1024 == 1)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-598-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-599-			GetOrCreateDimension(x, y, z).ReceiveClientChunk(num, chunk, World);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-600-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-601-		else
+Vintagestory.Client.NoObf/ClientWorldMap.cs-602-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-603-			SetChunksAroundDirty(x, y, z);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-604-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-605-		Vec3i vec3i = new Vec3i(x, y, z);
+Vintagestory.Client.NoObf/ClientWorldMap.cs:606:		game.api.eventapi.TriggerChunkDirty(vec3i, chunk, EnumChunkDirtyReason.NewlyLoaded);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-607-		game.eventManager?.TriggerChunkLoaded(vec3i);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-608-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-609-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-610-	public IMiniDimension GetOrCreateDimension(int subDimensionId, Vec3d pos)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-611-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-612-		if (!dimensions.TryGetValue(subDimensionId, out var value))
+Vintagestory.Client.NoObf/ClientWorldMap.cs-613-		{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-614-			value = new BlockAccessorMovable((BlockAccessorBase)World.BlockAccessor, pos);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-615-			dimensions[subDimensionId] = value;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-616-			value.SetSubDimensionId(subDimensionId);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-617-		}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-618-		return value;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-619-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-620-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-621-	public IMiniDimension GetOrCreateDimension(int cx, int cy, int cz)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-622-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-623-		int subDimensionId = BlockAccessorMovable.CalcSubDimensionId(cx, cz);
+Vintagestory.Client.NoObf/ClientWorldMap.cs-624-		return GetOrCreateDimension(subDimensionId, new Vec3d(cx * 32 % 16384, cy % 1024 * 32, cz * 32 % 16384));
+Vintagestory.Client.NoObf/ClientWorldMap.cs-625-	}
+Vintagestory.Client.NoObf/ClientWorldMap.cs-626-
+Vintagestory.Client.NoObf/ClientWorldMap.cs-627-	private void OverloadChunkMT(Packet_ServerChunk p, ClientChunk newchunk)
+Vintagestory.Client.NoObf/ClientWorldMap.cs-628-	{
+Vintagestory.Client.NoObf/ClientWorldMap.cs-629-		int x = p.X;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-630-		int y = p.Y;
+Vintagestory.Client.NoObf/ClientWorldMap.cs-631-		int z = p.Z;
+--
+Vintagestory.Server/ServerSystemSupplyChunks.cs-587-						serverChunk.serverMapChunk.NewBlockEntities.Remove(value.Pos);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-588-						value.OnBlockPlaced();
+Vintagestory.Server/ServerSystemSupplyChunks.cs-589-					}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-590-					ServerMain.FrameProfiler.Leave();
+Vintagestory.Server/ServerSystemSupplyChunks.cs-591-				}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-592-				catch (Exception ex3)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-593-				{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-594-					ServerMain.Logger.Notification("Exception thrown when trying to initialize a block entity @{0}: {1}", value.Pos, ex3);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-595-					value.UnregisterAllTickListeners();
+Vintagestory.Server/ServerSystemSupplyChunks.cs-596-				}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-597-			}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-598-			ServerMain.FrameProfiler.Leave();
+Vintagestory.Server/ServerSystemSupplyChunks.cs:599:			server.api.eventapi.TriggerChunkDirty(new Vec3i(chunkRequest.chunkX, num, chunkRequest.chunkZ), serverChunk, EnumChunkDirtyReason.NewlyLoaded);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-600-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-601-		ServerMain.FrameProfiler.Mark("MTT-ChunkLoaded-MarkDirtyEvent");
+Vintagestory.Server/ServerSystemSupplyChunks.cs-602-		updateNeighboursLoadedFlags(chunkRequest.MapChunk, chunkRequest.chunkX, chunkRequest.chunkZ);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-603-		ServerMain.FrameProfiler.Mark("MTT-ChunkLoaded-UpdateNeighboursFlags");
+Vintagestory.Server/ServerSystemSupplyChunks.cs-604-		for (int k = 0; k < chunkRequest.Chunks.Length; k++)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-605-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-606-			chunkRequest.Chunks[k].TryPackAndCommit();
+Vintagestory.Server/ServerSystemSupplyChunks.cs-607-		}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-608-		ServerMain.FrameProfiler.Mark("MTT-ChunkLoaded-Pack");
+Vintagestory.Server/ServerSystemSupplyChunks.cs-609-		ServerMain.FrameProfiler.Leave();
+Vintagestory.Server/ServerSystemSupplyChunks.cs-610-	}
+Vintagestory.Server/ServerSystemSupplyChunks.cs-611-
+Vintagestory.Server/ServerSystemSupplyChunks.cs-612-	private void updateNeighboursLoadedFlags(ServerMapChunk mapChunk, int chunkX, int chunkZ)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-613-	{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-614-		mapChunk.NeighboursLoaded = default;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-615-		mapChunk.SelfLoaded = true;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-616-		for (int i = 0; i < Cardinal.ALL.Length; i++)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-617-		{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-618-			Cardinal cardinal = Cardinal.ALL[i];
+Vintagestory.Server/ServerSystemSupplyChunks.cs-619-			ServerMapChunk serverMapChunk = (ServerMapChunk)server.WorldMap.GetMapChunk(chunkX + cardinal.Normali.X, chunkZ + cardinal.Normali.Z);
+Vintagestory.Server/ServerSystemSupplyChunks.cs-620-			if (serverMapChunk != null)
+Vintagestory.Server/ServerSystemSupplyChunks.cs-621-			{
+Vintagestory.Server/ServerSystemSupplyChunks.cs-622-				mapChunk.NeighboursLoaded[i] = serverMapChunk.SelfLoaded;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-623-				serverMapChunk.NeighboursLoaded[cardinal.Opposite.Index] = true;
+Vintagestory.Server/ServerSystemSupplyChunks.cs-624-			}

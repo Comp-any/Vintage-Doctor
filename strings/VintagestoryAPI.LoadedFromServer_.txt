@@ -1,0 +1,15 @@
+Vintagestory.API.Common/IClientChunk.cs-1-namespace Vintagestory.API.Common;
+Vintagestory.API.Common/IClientChunk.cs-2-
+Vintagestory.API.Common/IClientChunk.cs-3-public interface IClientChunk : IWorldChunk
+Vintagestory.API.Common/IClientChunk.cs-4-{
+Vintagestory.API.Common/IClientChunk.cs-5-	/// <summary>
+Vintagestory.API.Common/IClientChunk.cs-6-	/// True if fully initialized
+Vintagestory.API.Common/IClientChunk.cs-7-	/// </summary>
+Vintagestory.API.Common/IClientChunk.cs:8:	bool LoadedFromServer { get; }
+Vintagestory.API.Common/IClientChunk.cs-9-
+Vintagestory.API.Common/IClientChunk.cs-10-	/// <summary>
+Vintagestory.API.Common/IClientChunk.cs-11-	/// Can be used to set a chunk as invisible, probably temporarily (e.g. for the Timeswitch system)
+Vintagestory.API.Common/IClientChunk.cs-12-	/// </summary>
+Vintagestory.API.Common/IClientChunk.cs-13-	/// <param name="visible"></param>
+Vintagestory.API.Common/IClientChunk.cs-14-	void SetVisibility(bool visible);
+Vintagestory.API.Common/IClientChunk.cs-15-}

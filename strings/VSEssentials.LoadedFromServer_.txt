@@ -1,0 +1,38 @@
+Vintagestory.GameContent/ChunkMapLayer.cs-534-			return false;
+Vintagestory.GameContent/ChunkMapLayer.cs-535-		}
+Vintagestory.GameContent/ChunkMapLayer.cs-536-		return true;
+Vintagestory.GameContent/ChunkMapLayer.cs-537-	}
+Vintagestory.GameContent/ChunkMapLayer.cs-538-
+Vintagestory.GameContent/ChunkMapLayer.cs-539-	public int[] GenerateChunkImage(FastVec2i chunkPos, IMapChunk mc, bool colorAccurate = false)
+Vintagestory.GameContent/ChunkMapLayer.cs-540-	{
+Vintagestory.GameContent/ChunkMapLayer.cs-541-		BlockPos blockPos = new BlockPos(0);
+Vintagestory.GameContent/ChunkMapLayer.cs-542-		Vec2i vec2i = new Vec2i();
+Vintagestory.GameContent/ChunkMapLayer.cs-543-		for (int i = 0; i < chunksTmp.Length; i++)
+Vintagestory.GameContent/ChunkMapLayer.cs-544-		{
+Vintagestory.GameContent/ChunkMapLayer.cs-545-			chunksTmp[i] = capi.World.BlockAccessor.GetChunk(chunkPos.X, i, chunkPos.Y);
+Vintagestory.GameContent/ChunkMapLayer.cs:546:			if (chunksTmp[i] == null || !(chunksTmp[i] as IClientChunk).LoadedFromServer)
+Vintagestory.GameContent/ChunkMapLayer.cs-547-			{
+Vintagestory.GameContent/ChunkMapLayer.cs-548-				return null;
+Vintagestory.GameContent/ChunkMapLayer.cs-549-			}
+Vintagestory.GameContent/ChunkMapLayer.cs-550-		}
+Vintagestory.GameContent/ChunkMapLayer.cs-551-		int[] array = new int[1024];
+Vintagestory.GameContent/ChunkMapLayer.cs-552-		IMapChunk mapChunk = capi.World.BlockAccessor.GetMapChunk(chunkPos.X - 1, chunkPos.Y - 1);
+Vintagestory.GameContent/ChunkMapLayer.cs-553-		IMapChunk mapChunk2 = capi.World.BlockAccessor.GetMapChunk(chunkPos.X - 1, chunkPos.Y);
+Vintagestory.GameContent/ChunkMapLayer.cs-554-		IMapChunk mapChunk3 = capi.World.BlockAccessor.GetMapChunk(chunkPos.X, chunkPos.Y - 1);
+Vintagestory.GameContent/ChunkMapLayer.cs-555-		if (shadowMapReusable == null)
+Vintagestory.GameContent/ChunkMapLayer.cs-556-		{
+Vintagestory.GameContent/ChunkMapLayer.cs-557-			shadowMapReusable = new byte[array.Length];
+Vintagestory.GameContent/ChunkMapLayer.cs-558-		}
+Vintagestory.GameContent/ChunkMapLayer.cs-559-		byte[] array2 = shadowMapReusable;
+Vintagestory.GameContent/ChunkMapLayer.cs-560-		for (int j = 0; j < array2.Length; j += 4)
+Vintagestory.GameContent/ChunkMapLayer.cs-561-		{
+Vintagestory.GameContent/ChunkMapLayer.cs-562-			array2[j] = 128;
+Vintagestory.GameContent/ChunkMapLayer.cs-563-			array2[j + 1] = 128;
+Vintagestory.GameContent/ChunkMapLayer.cs-564-			array2[j + 2] = 128;
+Vintagestory.GameContent/ChunkMapLayer.cs-565-			array2[j + 3] = 128;
+Vintagestory.GameContent/ChunkMapLayer.cs-566-		}
+Vintagestory.GameContent/ChunkMapLayer.cs-567-		for (int k = 0; k < array.Length; k++)
+Vintagestory.GameContent/ChunkMapLayer.cs-568-		{
+Vintagestory.GameContent/ChunkMapLayer.cs-569-			int num = mc.RainHeightMap[k];
+Vintagestory.GameContent/ChunkMapLayer.cs-570-			int num2 = num / 32;
+Vintagestory.GameContent/ChunkMapLayer.cs-571-			if (num2 >= chunksTmp.Length)

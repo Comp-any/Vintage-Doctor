@@ -1,0 +1,38 @@
+Vintagestory.Client.NoObf/ClientChunk.cs-74-		get
+Vintagestory.Client.NoObf/ClientChunk.cs-75-		{
+Vintagestory.Client.NoObf/ClientChunk.cs-76-			return lightPositions;
+Vintagestory.Client.NoObf/ClientChunk.cs-77-		}
+Vintagestory.Client.NoObf/ClientChunk.cs-78-		set
+Vintagestory.Client.NoObf/ClientChunk.cs-79-		{
+Vintagestory.Client.NoObf/ClientChunk.cs-80-			lightPositions = value;
+Vintagestory.Client.NoObf/ClientChunk.cs-81-		}
+Vintagestory.Client.NoObf/ClientChunk.cs-82-	}
+Vintagestory.Client.NoObf/ClientChunk.cs-83-
+Vintagestory.Client.NoObf/ClientChunk.cs-84-	public override IMapChunk MapChunk => clientmapchunk;
+Vintagestory.Client.NoObf/ClientChunk.cs-85-
+Vintagestory.Client.NoObf/ClientChunk.cs:86:	public bool LoadedFromServer => loadedFromServer;
+Vintagestory.Client.NoObf/ClientChunk.cs-87-
+Vintagestory.Client.NoObf/ClientChunk.cs-88-	internal void RemoveDataPoolLocations(ChunkRenderer chunkRenderer)
+Vintagestory.Client.NoObf/ClientChunk.cs-89-	{
+Vintagestory.Client.NoObf/ClientChunk.cs-90-		RemoveCenterDataPoolLocations(chunkRenderer);
+Vintagestory.Client.NoObf/ClientChunk.cs-91-		RemoveEdgeDataPoolLocations(chunkRenderer);
+Vintagestory.Client.NoObf/ClientChunk.cs-92-	}
+Vintagestory.Client.NoObf/ClientChunk.cs-93-
+Vintagestory.Client.NoObf/ClientChunk.cs-94-	internal int RemoveEdgeDataPoolLocations(ChunkRenderer chunkRenderer)
+Vintagestory.Client.NoObf/ClientChunk.cs-95-	{
+Vintagestory.Client.NoObf/ClientChunk.cs-96-		if (edgeModelPoolLocations != null)
+Vintagestory.Client.NoObf/ClientChunk.cs-97-		{
+Vintagestory.Client.NoObf/ClientChunk.cs-98-			chunkRenderer.RemoveDataPoolLocations(edgeModelPoolLocations);
+Vintagestory.Client.NoObf/ClientChunk.cs-99-			edgeModelPoolLocations = null;
+Vintagestory.Client.NoObf/ClientChunk.cs-100-			return 1;
+Vintagestory.Client.NoObf/ClientChunk.cs-101-		}
+Vintagestory.Client.NoObf/ClientChunk.cs-102-		return 0;
+Vintagestory.Client.NoObf/ClientChunk.cs-103-	}
+Vintagestory.Client.NoObf/ClientChunk.cs-104-
+Vintagestory.Client.NoObf/ClientChunk.cs-105-	internal int RemoveCenterDataPoolLocations(ChunkRenderer chunkRenderer)
+Vintagestory.Client.NoObf/ClientChunk.cs-106-	{
+Vintagestory.Client.NoObf/ClientChunk.cs-107-		if (centerModelPoolLocations != null)
+Vintagestory.Client.NoObf/ClientChunk.cs-108-		{
+Vintagestory.Client.NoObf/ClientChunk.cs-109-			chunkRenderer.RemoveDataPoolLocations(centerModelPoolLocations);
+Vintagestory.Client.NoObf/ClientChunk.cs-110-			centerModelPoolLocations = null;
+Vintagestory.Client.NoObf/ClientChunk.cs-111-			return 1;
