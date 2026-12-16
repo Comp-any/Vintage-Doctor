@@ -111,7 +111,7 @@ namespace VintageDoctor
             foreach (var (who, parg, inv, player) in chosen)
             {
                 if (!(inv is InventoryBase basic)) { said.Add(x.T("fix-bags-unreachable", who, inv?.GetType().FullName ?? "?")); failed = true; continue; }
-                Func<ItemStack, ItemStack> give;
+                System.Func<ItemStack, ItemStack> give;
                 Action<ItemStack> drop;
                 if (player != null)
                 {

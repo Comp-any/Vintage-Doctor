@@ -163,7 +163,7 @@ namespace VintageDoctor
         /// Gen trims them too, and with Vintage WoW installed the player's game is told of all of them).
         /// <paramref name="keepMarked"/>: the mod that made the sacks is installed, so they are real bags and go back too.
         /// </summary>
-        public static Trimmed Trim(InventoryBase inv, IWorldAccessor world, Func<ItemStack, ItemStack> give, Action<ItemStack> drop, bool keepMarked = false)
+        public static Trimmed Trim(InventoryBase inv, IWorldAccessor world, System.Func<ItemStack, ItemStack> give, Action<ItemStack> drop, bool keepMarked = false)
         {
             var r = new Trimmed();
             if (!Reach(inv, out FieldInfo slotsField, out ItemSlot[] slots, out BagInventory bags, out string error)) { r.Error = error; return r; }
