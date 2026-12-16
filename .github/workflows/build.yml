@@ -100,6 +100,7 @@ jobs:
           dotnet build VintageDoctor.csproj -c Release 2>&1 | tee results/build.log
           dotnet build example/DoctorExample/DoctorExample.csproj -c Release 2>&1 | tee results/build-example.log
           dotnet build tests/mods/DoctorCrashy/DoctorCrashy.csproj -c Release 2>&1 | tee results/build-crashy.log
+          dotnet build tests/mods/DoctorBags/DoctorBags.csproj -c Release 2>&1 | tee results/build-bags.log
           ls -la bin/Release/Mods/vintagedoctor
 
       - name: Zip the mod
@@ -163,6 +164,8 @@ jobs:
           mkdir -p "$data/Mods"
           cp "results/vintagedoctor_${VERSION}.zip" "$data/Mods/"
           cp -r tests/mods/DoctorCrashy/bin/Release/doctorcrashy "$data/Mods/"
+          # A backpack with six bag slots, as a save keeps it after the mod that added two is gone (the doctor's bag-slot check).
+          cp -r tests/mods/DoctorBags/bin/Release/doctorbags "$data/Mods/"
           cp -r tests/mods/doctorsick "$data/Mods/"
           python3 tools/ci_sick_server.py "$data" "$VSDIR"
           ls -la "$data/Mods" | tee results/sick-mods.txt

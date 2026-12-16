@@ -176,6 +176,7 @@ namespace VintageDoctor
                 foreach (string id in culprits.Take(3)) ModButtons(x, id, x.Ev.Mods?.Get(id) != null);
             }
             else x.Advice(x.T("crash-advice-nomod"));
+            BagSlotCrashButton(x, c.Message);
             // The latest crash's card has the buttons for the file all of them are in: open it, or delete it.
             if (latest) x.Buttons(DoctorReport.Open("bugreport", "", x.T("btn-bugreport")), x.LogToken(x.CrashLogName),
                 x.FixToken("doctor:delete-crashes", "", scan.Entries.Count > 1 ? x.T("btn-delete-crashes", scan.Entries.Count) : x.T("btn-delete-crash")));
@@ -492,6 +493,7 @@ namespace VintageDoctor
             if (mods.Count > 0 && owner.Length == 0) x.Detail(x.T("log-from", string.Join(", ", mods.Select(x.ModName))));
             if (!string.IsNullOrEmpty(k.Explain)) x.Explain(x.Words(k.Explain));
             if (!string.IsNullOrEmpty(k.Advice)) x.Advice(x.Words(k.Advice));
+            BagSlotCrashButton(x, issues[0].Message);
             if (!string.IsNullOrEmpty(k.FixId))
             {
                 JsonFix jf = x.Doctor.JsonFixFor(k.FixId);

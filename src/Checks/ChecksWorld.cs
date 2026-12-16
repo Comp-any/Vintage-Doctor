@@ -85,6 +85,9 @@ namespace VintageDoctor
             }
             catch { }
 
+            // Bag slots in players' backpacks that their games don't know of, left by a mod that is gone (ChecksBags.cs).
+            Guarded(x, "bag slots", () => BagSlotsCheck(x, full));
+
             // Which mod keeps which dimension, and whether new land is being made as it should be (ChecksWorldGen.cs).
             if (full) x.Section(x.T("sec-dimensions"));
             Guarded(x, "dimensions", () => DimensionNumbers(x, full));

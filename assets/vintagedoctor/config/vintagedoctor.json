@@ -327,6 +327,14 @@
       "explain": "A container or an inventory held things of a mod that is gone, or of a block that was renamed. The game couldn't tell what they were and removed them."
     },
     {
+      "id": "bag-slots-crash",
+      "level": "problem",
+      "side": "client",
+      "match": "Client received server InventoryUpdate for",
+      "title": "The server told your game of an inventory slot it doesn't have",
+      "explain": "Your game stops when the server changes a slot your game has never heard of. In a backpack ('backpack-' and a player's id) it is almost always bag slots a mod added and that are still in the save after the mod was taken away."
+    },
+    {
       "id": "chisel-material",
       "level": "info",
       "match": [

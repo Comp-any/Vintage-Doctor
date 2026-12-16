@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.14.0
+
+- **Bag slots your game doesn't know of.** A mod can give players more bag slots than the game's four (Vintage WoW gives six). Take that mod away and the save still has the extra slots, with the bags in them: the server keeps them, your game knows of four, and the first time the server puts something into a bag (a shift-click from the creative inventory, `/clearinv`) your game is told of a slot it doesn't have and crashes ("Client received server InventoryUpdate for backpack-..., slot 6 but max is 3").
+  - The check-up looks at the backpack of every player online and says whose has more bag slots than their game knows of, which bags are in them and how many things are inside, and which mod most likely left them (Vintage WoW's own sacks are marked; otherwise "a mod that is no longer installed").
+  - **Fix the bag slots** cuts the backpack back to the slots the game knows of and gives the player the extra bags and everything in them; what doesn't fit is dropped at their feet. The sacks Vintage WoW made for its own slots aren't given back, only what was in them. With the extra slots already gone (Vintage WoW Gen cuts them back too), the button has nothing to do.
+  - The crash itself, in your game's crash reports or its log, is explained, with a button for the server's fix.
+- The doctor's test run has the real thing: the game's own backpack read from what the game writes for one with six bag slots, found, cut back, and everything in it counted back.
+
 ## 1.13.1
 
 - **A server no longer says the game's own sounds are missing.** A server has none of the game's sound files, so the doctor leaves the names of the game's sounds alone there and says so. But a mod can bring a sound of its own under the game's name, and one such file was taken for the game's sounds being there: every sound of the game's that a mod's block, item or creature names was then looked for, not found, and told to that mod as "names N sound(s) that aren't there". On a server with 50 mods, 16 of them got that warning for sounds of the game's, `game:sounds/block/planks` with 23,000 blocks behind it.

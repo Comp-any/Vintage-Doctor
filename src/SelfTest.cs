@@ -154,6 +154,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("new land and dimensions", () => WorldGenAndDimensions(t, doctor, sapi, folder));
             t.Guard("the log deep scan", () => DeepScanTests(t, doctor, sapi, folder));
             t.Guard("sounds", () => SoundTests(t, doctor, sapi, folder));
+            t.Guard("bag slots the player's game doesn't know of", () => BagSlotTests(t, doctor, sapi, folder));
             if (ci) t.Guard("fixes on the real server", () => RealFixes(t, doctor, sapi));
             else t.Skip("fixes on the real server", "only with SelfTestOnStart");
 
@@ -1295,6 +1296,26 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             var counted = new DoctorReport();
             foreach (string line in overview.Split('\n')) if (line.StartsWith(DoctorReport.ProblemMark) || line.StartsWith(DoctorReport.WarnMark)) counted.Add(line, DoctorLineStyle.Check);
             t.Check("sick: the check-up counts the problems", counted.Problems >= 6 && counted.Warnings >= 5, counted.Problems + " problems, " + counted.Warnings + " warnings");
+
+            // Bag slots the player's game doesn't know of (tests/mods/DoctorBags: the game's own backpack read from what the
+            // game writes for one with six, as a save keeps it after the mod that added two is gone; no player can join here).
+            {
+                string bagCard = "sickplayer's backpack has 6 bag slots on the server, but sickplayer's game only knows of 4";
+                var pack = BagSlots.Others(sapi).FirstOrDefault(bp => bp.name == "sickplayer");
+                BagSlots.Finding bagBefore = pack.inv == null ? null : BagSlots.Read(pack.inv, sapi.World);
+                t.Check("sick bags: the test mod's backpack is the game's own, with six bag slots where the player's game knows of four", bagBefore != null && bagBefore.Affected && bagBefore.Slots == 6 && bagBefore.Known == 4 && bagBefore.Bags.Count == 2,
+                    bagBefore == null ? "no backpack in the object cache (the test mod's line in sick-server-main.log says why)" : bagBefore.Error ?? bagBefore.Slots + "/" + bagBefore.Known);
+                t.Check("sick bags: the check-up has its card, with the bags, the mod they are most likely from and the fix", checkup.Contains(bagCard) && checkup.Contains("game:linensack (vwowBackpack")
+                    && checkup.Contains("Most likely left by Vintage WoW") && checkup.Contains("/doctor fix " + Checks.FixBagSlots + " cache:sickplayer"), First(checkup, "bag slots") + " / " + First(checkup, "Most likely"));
+                string bagsFixed = doctor.RunFix(Checks.FixBagSlots, "cache:sickplayer", null, "en", ev);
+                var bagsGiven = sapi.ObjectCache.TryGetValue("doctorbags-given", out object gobj) ? gobj as List<ItemStack> : null;
+                BagSlots.Finding afterFix = pack.inv == null ? null : BagSlots.Read(pack.inv, sapi.World);
+                t.Check("sick bags: after the fix the backpack has 4 bag slots, and all 17 things and the plain sack came back (not Vintage WoW's sack)", bagsFixed.Contains("cut back from 6 to 4")
+                    && afterFix != null && afterFix.Slots == 4 && !afterFix.Affected && bagsGiven != null && Items(bagsGiven) == 18 && !bagsGiven.Any(gs => gs.Attributes?.HasAttribute("vwowBackpack") == true),
+                    bagsFixed + " / " + (afterFix?.Slots.ToString() ?? "-") + " slots / " + (bagsGiven == null ? "nothing given" : string.Join(", ", bagsGiven.Select(gs => gs.StackSize + " " + gs.Collectible?.Code))));
+                string worldAfter = SickPage(doctor, sapi, doctor.EvidenceNow(false), folder, Checks.TopicWorld, "", "sick-world-after-bag-fix");
+                t.Check("sick bags: the card is gone after the fix", !worldAfter.Contains(bagCard) && worldAfter.Contains("bag slots"), First(worldAfter, "bag slots"));
+            }
 
             // The fixes, on the real Mods folder.
             string Arg(string name) { ModFile f = ev.Folder.Files.FirstOrDefault(x => x.Name == name); return f == null ? "?/" + name : Checks.FileArg(ev.Folder, f); }
@@ -2721,6 +2742,149 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             string api = doctor.BuildPage(ev, null, "en", Pages.Api, "").PlainText(sapi.World);
             File.WriteAllText(Path.Combine(folder, "page-api-with-examples.txt"), api);
             t.Check("example: the page for mod authors lists what was handed over", api.Contains("doctorexample:pumps") && api.Contains("doctorexamplejson:config/vintagedoctor.json"));
+        }
+
+        // ---------------------------------------------------------------- bag slots the player's game doesn't know of (1.14.0)
+
+        static ItemStack BagTestStack(IWorldAccessor world, string code, int size)
+        {
+            var loc = new AssetLocation(code);
+            Item item = world.GetItem(loc);
+            if (item != null) return new ItemStack(item, size);
+            Block block = world.GetBlock(loc);
+            return block == null ? null : new ItemStack(block, size);
+        }
+
+        /// <summary>A linen sack holding things, saved the way the game's bags save them (CollectibleBehaviorHeldBag.Store).</summary>
+        static ItemStack BagTestSack(IWorldAccessor world, params ItemStack[] inside)
+        {
+            ItemStack sack = BagTestStack(world, "game:linensack", 1);
+            var slots = new TreeAttribute();
+            for (int i = 0; i < inside.Length; i++) slots["slot-" + i] = new ItemstackAttribute(inside[i]);
+            var backpack = new TreeAttribute();
+            backpack["slots"] = slots;
+            sack.Attributes["backpack"] = backpack;
+            return sack;
+        }
+
+        static Type BackpackType() => AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("Vintagestory.Common.InventoryPlayerBackpacks", false)).FirstOrDefault(x => x != null);
+
+        /// <summary>
+        /// The game's own backpack (its (className, playerUID, api) constructor), loaded from the tree the game itself
+        /// writes for one with six bag slots, as a save keeps it after Vintage WoW's WowBags is gone: in slot 5 a sack
+        /// marked as Vintage WoW's own (vwowBackpack), in slot 6 a plain one, both with things in them.
+        /// </summary>
+        static InventoryBase SixBagSlots(ICoreServerAPI sapi, string uid, out ITreeAttribute saved)
+        {
+            Type type = BackpackType() ?? throw new Exception("the game has no Vintagestory.Common.InventoryPlayerBackpacks");
+            IWorldAccessor world = sapi.World;
+            var writer = (InventoryBase)Activator.CreateInstance(type, GlobalConstants.backpackInvClassName, uid, sapi);
+            var six = new ItemSlot[6];
+            for (int i = 0; i < 6; i++) six[i] = new ItemSlotBackpack(writer);
+            ItemStack wow = BagTestSack(world, BagTestStack(world, "game:flint", 5), BagTestStack(world, "game:stick", 3));
+            wow.Attributes.SetBool("vwowBackpack", true);
+            six[4].Itemstack = wow;
+            six[5].Itemstack = BagTestSack(world, BagTestStack(world, "game:rot", 7), BagTestStack(world, "game:flint", 2));
+            type.GetField("bagSlots").SetValue(writer, six);
+            saved = new TreeAttribute();
+            writer.ToTreeAttributes(saved);
+            var inv = (InventoryBase)Activator.CreateInstance(type, GlobalConstants.backpackInvClassName, uid, sapi);
+            inv.FromTreeAttributes(saved);
+            inv.AfterBlocksLoaded(world);
+            return inv;
+        }
+
+        static int Items(IEnumerable<ItemStack> stacks) => stacks.Where(s => s != null).Sum(s => s.StackSize);
+
+        static void BagSlotTests(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi, string folder)
+        {
+            IWorldAccessor world = sapi.World;
+            InventoryBase inv = SixBagSlots(sapi, "doctor-selftest-bags", out ITreeAttribute saved);
+            t.Check("bags: the game writes a backpack with six bag slots as six, and reads it back as six", saved.GetInt("qslots") == 6 && inv.CountForNetworkPacket == 4
+                && BagSlots.Reach(inv, out _, out ItemSlot[] read, out BagInventory bagsRead, out _) && read.Length == 6 && bagsRead.Count > 0,
+                "qslots " + saved.GetInt("qslots") + ", told of " + inv.CountForNetworkPacket + ", " + inv.Count + " slots in all");
+            t.Check("bags: the bags' own slots then begin at 6, where the player's game has only 4 bag slots", inv[6] is ItemSlotBagContent && !(inv[4] is ItemSlotBagContent) && inv[6].Itemstack != null,
+                inv[6]?.GetType().Name + " at 6, " + inv[4]?.GetType().Name + " at 4");
+
+            BagSlots.Finding f = BagSlots.Read(inv, world);
+            t.Check("bags: the check finds the extra bags, names them and what is in them, and Vintage WoW from its mark", f.Affected && f.Slots == 6 && f.Known == 4 && f.Bags.Count == 2
+                && f.Bags[0].Slot == 4 && f.Bags[0].Code == "game:linensack" && f.Bags[0].Marks.Any(m => m.StartsWith("vwowBackpack")) && f.Bags[0].Items == 8 && f.Bags[0].Throwaway
+                && f.Bags[1].Marks.Count == 0 && f.Bags[1].Items == 9 && !f.Bags[1].Throwaway && f.Mod == "vintagewow",
+                f.Error ?? string.Join(" | ", f.Bags.Select(b => b.Slot + " " + b.Code + " [" + string.Join(",", b.Marks) + "] " + b.Items + " " + b.Mod)));
+
+            // The fix, watched: every slot marked as changed while it runs (the game's event and its list of slots to send).
+            var marked = new List<int>();
+            inv.SlotModified += id => marked.Add(id);
+            System.Reflection.FieldInfo dirtyField = typeof(InventoryBase).GetField("dirtySlots", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+            var dirty = dirtyField?.GetValue(inv) as ICollection<int>;
+            dirty?.Clear();
+            List<int> markedWhileTrimming = null, dirtyWhileTrimming = null;
+            var given = new List<ItemStack>();
+            var dropped = new List<ItemStack>();
+            int before = f.Items + f.Bags.Count(b => !b.Throwaway);
+            BagSlots.Trimmed r = BagSlots.Trim(inv, world, s =>
+            {
+                // What the fix did before it gives anything back is all it did to the slots.
+                markedWhileTrimming ??= marked.ToList();
+                dirtyWhileTrimming ??= dirty?.ToList() ?? new List<int>();
+                // A bag goes into the first bag slot, the way the game gives one back; four stacks fit elsewhere, the rest is dropped.
+                if (s.Collectible?.GetCollectibleInterface<IHeldBag>() != null && inv[0].Empty) { inv[0].Itemstack = s; inv[0].MarkDirty(); return null; }
+                if (given.Count < 2) { given.Add(s); return null; }
+                return s;
+            }, s => dropped.Add(s));
+            t.Check("bags: the fix leaves the 4 bag slots the player's game knows of", r.Error == null && !r.AlreadyTrimmed && r.Before == 6 && r.After == 4
+                && BagSlots.Reach(inv, out _, out ItemSlot[] now, out _, out _) && now.Length == 4 && BagSlots.Read(inv, world).Affected == false,
+                r.Error ?? r.Before + " -> " + r.After);
+            ItemStack backBag = inv[0].Itemstack;
+            int back = Items(given) + Items(dropped) + (backBag != null ? backBag.StackSize : 0);
+            t.Check("bags: nothing is lost: what was in the extra slots is given back or dropped", r.Taken == before && back == before && r.Given + r.Dropped == before && r.Dropped == Items(dropped) && dropped.Count > 0,
+                "before " + before + ", taken " + r.Taken + ", given " + r.Given + ", dropped " + r.Dropped + ", counted back " + back);
+            var all = given.Concat(dropped).Concat(backBag != null ? new[] { backBag } : new ItemStack[0]).ToList();
+            t.Check("bags: Vintage WoW's sack isn't given back, the plain one is, and empty (what it held came back on its own)", r.SacksLeft == 1 && r.BagsBack == 1
+                && !all.Any(s => s.Attributes?.HasAttribute("vwowBackpack") == true) && all.Count(s => s.Collectible?.Code?.Path == "linensack") == 1
+                && backBag?.Collectible?.Code?.Path == "linensack" && Items(given.Concat(dropped).Where(s => s.Collectible?.Code?.Path == "flint")) == 7,
+                string.Join(", ", all.Select(s => s.StackSize + " " + s.Collectible?.Code)));
+            t.Check("bags: no slot from 4 up was marked as changed while the extra slots were there (nor sent to the player's game)", markedWhileTrimming != null && !markedWhileTrimming.Any(id => id >= 4)
+                && !dirtyWhileTrimming.Any(id => id >= 4) && marked.Contains(0),
+                "while trimming: " + string.Join(",", markedWhileTrimming ?? new List<int>()) + " / dirty " + (dirty == null ? "(the list wasn't found)" : string.Join(",", dirtyWhileTrimming ?? new List<int>())) + "; after: " + string.Join(",", marked));
+            t.Check("bags: the bag given back has its slots right after the four bag slots", inv[4] is ItemSlotBagContent, inv[4]?.GetType().Name);
+            BagSlots.Trimmed again = BagSlots.Trim(inv, world, s => null, s => { });
+            t.Check("bags: a backpack already cut back (by Vintage WoW Gen, say) is left as it is", again.AlreadyTrimmed && again.Taken == 0 && again.Before == 4, again.Before + " slots");
+            t.Check("bags: a backpack the game didn't make is said to be out of reach, not passed over", BagSlots.Read(new InventoryGeneric(2, "doctor-selftest-generic", sapi), world).Error != null);
+
+            // On the page and through the button, as a backpack another mod hands over.
+            InventoryBase second = SixBagSlots(sapi, "doctor-selftest-bags-2", out _);
+            var givenBack = new List<ItemStack>();
+            var cache = new Dictionary<string, Tuple<InventoryBase, Action<ItemStack>>> { ["selftester"] = Tuple.Create(second, (Action<ItemStack>)(s => givenBack.Add(s))) };
+            object old = sapi.ObjectCache.TryGetValue(BagSlots.CacheKey, out object o) ? o : null;
+            sapi.ObjectCache[BagSlots.CacheKey] = cache;
+            try
+            {
+                Evidence ev = doctor.EvidenceNow(false);
+                string page = doctor.BuildPage(ev, null, "en", Checks.TopicWorld, "").PlainText(world);
+                File.WriteAllText(Path.Combine(folder, "page-world-bags.txt"), page);
+                t.Check("bags: the world's page has the card, the bags, the mod they are from and the fix", page.Contains("selftester's backpack has 6 bag slots on the server, but selftester's game only knows of 4")
+                    && page.Contains("Bag slot 5: game:linensack (vwowBackpack") && page.Contains("Bag slot 6: game:linensack, 9 item(s)") && page.Contains("Vintage WoW")
+                    && page.Contains("/doctor fix " + Checks.FixBagSlots + " cache:selftester"), First(page, "bag slots") + " / " + First(page, "Bag slot 5") + " / " + First(page, "fix-bag"));
+                string outcome = doctor.RunFix(Checks.FixBagSlots, "cache:selftester", null, "en", ev);
+                t.Check("bags: the button cuts it back and gives everything back", !outcome.StartsWith(DoctorReport.WarnMark) && outcome.Contains("cut back from 6 to 4") && BagSlots.Read(second, world).Slots == 4
+                    && Items(givenBack) == 18, outcome + " / " + Items(givenBack) + " back");
+                string twice = doctor.RunFix(Checks.FixBagSlots, "cache:selftester", null, "en", ev);
+                t.Check("bags: pressed again, it has nothing to do", twice.Contains("nothing to fix") && Items(givenBack) == 18, twice);
+                t.Check("bags: nobody online by that name is said so", doctor.RunFix(Checks.FixBagSlots, "nobody-here", null, "en", ev).StartsWith(DoctorReport.WarnMark));
+                string after = doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicWorld, "").PlainText(world);
+                t.Check("bags: after the fix the card is gone", !after.Contains("selftester's backpack"), First(after, "selftester"));
+            }
+            finally
+            {
+                if (old != null) sapi.ObjectCache[BagSlots.CacheKey] = old; else sapi.ObjectCache.Remove(BagSlots.CacheKey);
+            }
+
+            // The player's game's side: the crash line itself, from its log or its crash reports.
+            const string line = "Client received server InventoryUpdate for backpack-0aBcD, slot 6 but max is 3. For backpack at ";
+            t.Check("bags: the player's game's crash on such a slot is a known problem, and is told apart from other inventories",
+                doctor.Known.Match(new LogIssue { Level = "Fatal", Message = "System.Exception: " + line }, EnumAppSide.Client)?.Id == DoctorApi.ModId + ":bag-slots-crash"
+                && Checks.IsBagSlotCrash(line) && !Checks.IsBagSlotCrash("Client received server InventoryUpdate for chest-1/2/3, slot 30 but max is 15."));
         }
 
         static void RealFixes(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi)

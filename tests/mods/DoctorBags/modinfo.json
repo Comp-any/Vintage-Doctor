@@ -1,0 +1,11 @@
+{
+  "type": "code",
+  "modid": "doctorbags",
+  "name": "Doctor Bags",
+  "authors": [ "demonic69" ],
+  "description": "For Vintage Doctor's test: a backpack with six bag slots, as a save keeps it after the mod that added the extra two is gone.",
+  "version": "1.0.0",
+  "side": "Server",
+  "requiredOnClient": false,
+  "dependencies": { "game": "1.22.0" }
+}
