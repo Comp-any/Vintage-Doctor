@@ -18,8 +18,8 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
 - **Texts** live in `assets/vintagedoctor/lang/en.json`; `python3 tools/check_lang.py` checks every text the code
   uses is there with the right number of `{n}` places. The workflow runs it first.
 - **Game internals** the doctor relies on (the crash report's format, the mod loader's messages, the profiler's
-  marks, the settings' names) were read from decompiled code with `.github/workflows/decompile.yml`. Run it again
-  before trusting them on a new game version. The content loader's messages (missing classes and behaviours, files it
+  marks, the settings' names) were checked against the game itself for 1.22.7. Check them again before trusting
+  them on a new game version (where to look them up is in the "vintage story mods" project's instructions). The content loader's messages (missing classes and behaviours, files it
   can't read, patches without a file, things registered twice) come from the public VSEssentials source and from what
   the sick server really logged: every one has a case in `tests/mods/doctorsick` or `tools/ci_sick_server.py`, so a
   game version that words them differently fails the sick-server test instead of going unnoticed.
@@ -33,7 +33,7 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   lang file and every string in the code to it (`// font-ok: why` on a line lets it be). A report keeps its marks
   (`DoctorReport.OkMark`...): they are what the window, the other side and other mods read. Whatever is handed to the
   game to draw goes through `GameFont.Drawable` (the window's texts, button labels, chat), and the window draws its
-  own triangle and arrows (`DrawCheckCard`). `decompile.yml` also lists what the game's own font files have.
+  own triangle and arrows (`DrawCheckCard`). `tools/font_chars.py` lists what the game's own font files have.
 - **The check-up is by mod** (1.3.0). Each side builds its cards flat, `Pages.BySection` tags every card with the mods
   it is about (`DoctorLine.Section`: tagged with `x.About`, named by a button, or named in its words), and
   `Pages.Arrange` puts the halves together: the game's section, a section per mod with its cards and its own buttons,
@@ -77,8 +77,7 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
 - **Known problems** (`assets/vintagedoctor/config/vintagedoctor.json`): `match` may be a list. **Every text must be one the game can
   write**: `tools/check_known.py <game folder>` looks each up in the game's DLLs (string literals are stored whole as UTF-16) and CI
   fails otherwise. So: no `{0}`/`{name}` places inside a text (a log line never reads like that), and no text that spans a place the
-  game fills in. The catalogue of every message the game writes comes from `decompile.yml` with its `lines` input (all assemblies,
-  one file each on the results branch); it was last gone through for 1.22.7.
+  game fills in. The catalogue of every message the game writes was last gone through for 1.22.7.
 - **Sounds** (1.12.0, `src/Core/SoundScan.cs`, `Checks.Sounds`): `SoundSource.Of` takes the names from the loaded blocks (`Block.Sounds`,
   by tool too), items (`HeldSounds`) and creatures (`EntityProperties.Sounds`), the files from the game's asset list plus each loaded
   mod's own zip or folder (`SoundFiles.Of`: the first 64 bytes of every sound file say what it is, `SoundHeader`). `SoundScan.Read`
@@ -90,7 +89,7 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   the server for its console and for players without the doctor. The game's own sounds count as here only when
   there are sounds under the game's name that no mod brought (1.13.1): a mod's `assets/game/sounds/...` file made a
   50-mod server call every game sound missing. Sick case: `doctor-sick-sounds.zip`
-  (`tools/ci_sick_server.py`); the decompiled sound code was on the branch `ci-decompile-sounds`.
+  (`tools/ci_sick_server.py`).
 - **Errors while the game runs** (1.13.0, `src/Core/LiveLog.cs`). The check-up only reads the log when it is opened, so an
   error a mod threw and caught during play went unsaid (Vintage Doors' StabilityTick, 2026-12-05). `LiveLog` follows the
   main log every five seconds, off the main thread: it reads what the file gained, takes an entry once it is whole (another

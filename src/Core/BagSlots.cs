@@ -17,7 +17,7 @@ namespace VintageDoctor
     /// are numbered after all six, while the player's game has four: the first item the server puts into a bag's slot
     /// (a shift-click from the creative inventory, /clearinv) is a slot the game has never heard of, and it crashes
     /// ("Client received server InventoryUpdate for backpack-..., slot 6 but max is 3").
-    /// The game's own code (1.22.7, ci-decompile-paperdoll): InventoryPlayerBackpacks has the public fields
+    /// In the game (1.22.7), InventoryPlayerBackpacks has the public fields
     /// <c>bagSlots</c> and <c>bagInv</c> and <c>CountForNetworkPacket =&gt; 4</c>; it is in VintagestoryLib, which the
     /// doctor doesn't compile against, so they are reached by reflection.
     /// </summary>
