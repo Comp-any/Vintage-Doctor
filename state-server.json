@@ -1,0 +1,17 @@
+{
+  "Sessions": [
+    {
+      "Time": "2026-12-25 04:17",
+      "GameVersion": "1.22.8",
+      "Mods": {
+        "doctorexample": "1.0.0",
+        "doctorexamplejson": "1.0.0",
+        "vintagedoctor": "1.14.0"
+      },
+      "CleanExit": false,
+      "ClosedBy": null,
+      "ClosedWhy": null
+    }
+  ],
+  "CrashLogBytes": 0
+}

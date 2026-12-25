@@ -1,0 +1,8 @@
+== Every mod at a glance ==
+3 mod(s) loaded; 2 have something against them. A mod's page shows everything the doctor knows about it.
+• Vintage Doctor 1.14.0: 2 kind(s) of warnings
+  Vintage Doctor's page (/doctor mod vintagedoctor)
+• Doctor Example 1.0.0: 1 kind(s) of warnings
+  Doctor Example's page (/doctor mod doctorexample)
+✓ 1 mod(s) have nothing against them
+  Doctor Example (JSON) 1.0.0 (/doctor mod doctorexamplejson)

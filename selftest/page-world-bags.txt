@@ -1,0 +1,22 @@
+== The world and its save ==
+✓ 88.9 GB free where the world is saved.
+  The save file is 4 KB.
+✓ Nothing in this world comes from a mod that isn't installed.
+✓ Time runs at the normal pace.
+✖ selftester's backpack has 6 bag slots on the server, but selftester's game only knows of 4
+  Bag slot 5: game:linensack (vwowBackpack=True), 8 item(s) in 2 stack(s) inside
+  Bag slot 6: game:linensack, 9 item(s) in 2 stack(s) inside
+  Most likely left by Vintage WoW, which gives players more bag slots and is no longer installed.
+  The save still has the extra slots, and the server keeps them, but the player's game has only 4. The bags' own slots are numbered after all 6, so the first time the server puts something into a bag (a shift-click from the creative inventory, /clearinv) it tells the player's game of a slot it doesn't have, and the game crashes ("slot 6 but max is 3").
+  → The fix takes the extra bags and everything in them out, cuts the backpack back to 4 bag slots and gives it all back to selftester. What doesn't fit is dropped at their feet. Sacks the missing mod made for its own slots aren't given back, only what was in them.
+  Fix selftester's bag slots (/doctor fix doctor:fix-bag-slots cache:selftester)
+
+== Dimensions that mods keep ==
+• Dimension 9 is in use (8 chunk(s) and 0 creature(s) loaded), and no mod has said it is theirs
+  The doctor can only tell that two mods share a number when both say which they use, and the mod that uses this one doesn't. For mod authors: the doctor's API has ClaimDimension, and a public int[] DimensionsInUse on a ModSystem does the same.
+
+== Making new land ==
+✓ Nothing wrong found with how new land is made (0 group(s) of structures from mods, 0 structure file(s) of theirs).
+• How long making new land takes hasn't been measured this session.
+  A measured run has the game make a few pieces of land far from anyone, times every step the game and the mods take in it, and throws the land away again: nothing is saved and nothing in the world changes. It takes a few seconds, during which new land for players has to wait.
+  Measure making land (/doctor fix doctor:landmeasure)

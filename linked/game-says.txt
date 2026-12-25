@@ -1,0 +1,12 @@
+37:25.12.2026 04:19:21 [Notification] Will search the following paths for mods:
+38-25.12.2026 04:19:21 [Notification]     ~/work/Vintage-Doctor/Vintage-Doctor/vs/Mods
+39-25.12.2026 04:19:21 [Notification]     ~/work/Vintage-Doctor/Vintage-Doctor/data-linked/Mods
+40-25.12.2026 04:19:21 [Notification] Found 14 mods (0 disabled)
+41-25.12.2026 04:19:21 [Warning] Multiple mods share the mod ID 'linkone' ('linkone_1.0.0.zip', 'linkone_1.0.0.zip'). Will only load the highest version one - v1.0.0.
+40:25.12.2026 04:19:21 [Notification] Found 14 mods (0 disabled)
+41:25.12.2026 04:19:21 [Warning] Multiple mods share the mod ID 'linkone' ('linkone_1.0.0.zip', 'linkone_1.0.0.zip'). Will only load the highest version one - v1.0.0.
+42:25.12.2026 04:19:21 [Warning] Multiple mods share the mod ID 'linkpair' ('linkpair_1.0.0.zip', 'linkpair_1.0.0.zip', 'linkpair_1.1.0.zip', 'linkpair_1.1.0.zip'). Will only load the highest version one - v1.1.0.
+43:25.12.2026 04:19:21 [Warning] Multiple mods share the mod ID 'vintagedoctor' ('vintagedoctor_1.14.0.zip', 'vintagedoctor_1.14.0.zip'). Will only load the highest version one - v1.14.0.
+44:25.12.2026 04:19:21 [Warning] Multiple mods share the mod ID 'creative' ('VSCreativeMod.dll', 'VSCreativeMod.dll'). Will only load the highest version one - v1.22.8.
+45:25.12.2026 04:19:21 [Warning] Multiple mods share the mod ID 'game' ('VSEssentials.dll', 'VSEssentials.dll'). Will only load the highest version one - v1.22.8.
+46:25.12.2026 04:19:21 [Warning] Multiple mods share the mod ID 'survival' ('VSSurvivalMod.dll', 'VSSurvivalMod.dll'). Will only load the highest version one - v1.22.8.

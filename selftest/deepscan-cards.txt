@@ -1,0 +1,20 @@
+== Log deep scan ==
+The game marks some lines of its log as errors and warnings; the doctor's other pages are about those. Mods often say that something went wrong in an ordinary line instead. The deep scan went through 18 ordinary line(s) of this session, left out the ones that mean nothing, and shows the rest that sound like trouble.
+• The game left some recipes out
+  9 barrel recipes loaded from 2 files, failed to resolve 2 recipes
+  A recipe names an ingredient or a result that isn't in the game, so the game leaves that recipe out and the thing can't be made that way. The warnings in the log name each one, and the doctor lists them under the mod they belong to. Often it is a recipe written for another mod that isn't installed, and then nothing is wrong.
+  → If something you expect to be able to make is missing, update the mod the recipe belongs to, or install the mod it was written for.
+⚠ A creature names a behaviour no mod has
+  Entity behavior tameable for entity quietmod:dog not found, will not load it.
+  The creature exists but lacks that part of itself: it may not take damage, breed, be tamed or be harvested, whatever the behaviour was for. Usually the mod that has the behaviour's code isn't installed.
+• Log deep scan: quietmod wrote 1 kind(s) of ordinary line(s) that sound like trouble (2 line(s))
+  ×2 [quietmod] Could not read quietmod.json, using the defaults
+  The mod didn't mark these as errors, so they may be nothing: a setting it filled in by itself, something it skipped on purpose. They are worth a look when the mod misbehaves.
+  quietmod's page (/doctor mod quietmod)
+• Log deep scan: othermod wrote 1 kind(s) of ordinary line(s) that sound like trouble (1 line(s))
+  [othermod] Fallback texture used for pipe-7
+  The mod didn't mark these as errors, so they may be nothing: a setting it filled in by itself, something it skipped on purpose. They are worth a look when the mod misbehaves.
+  othermod's page (/doctor mod othermod)
+• Log deep scan: 1 kind(s) of ordinary line(s) that sound like trouble and no mod could be named for (1 line(s))
+  Connection to the list of servers timed out, trying again later
+  These come from the game itself or from a mod that doesn't sign its lines. Most are nothing; they are listed so that nothing is hidden.

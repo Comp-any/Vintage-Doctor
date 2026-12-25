@@ -1,0 +1,55 @@
+41:25.12.2026 04:17:30 [Notification] Mods, sorted by dependency: game, doctorexample, doctorexamplejson, vintagedoctor, creative, survival
+43:25.12.2026 04:17:31 [Notification] External Origins in load order: modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vs/assets/creative/, modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vs/assets/survival/, mod@doctorexamplejson, mod@vintagedoctor_1.14.0.zip
+86:25.12.2026 04:17:39 [Warning] [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+216:25.12.2026 04:17:40 [Notification]     Mod 'vintagedoctor_1.14.0.zip' (vintagedoctor):
+218:25.12.2026 04:17:40 [Notification]     Mod 'doctorexample' (doctorexample):
+248:25.12.2026 04:17:58 [Notification] [vintagedoctor] Check-up after start-up: 0 problem(s), 2 warning(s). Type /doctor to see them.
+252:25.12.2026 04:17:58 [Notification] [vintagedoctor] Fix 'doctorselftest:reconnect' (all) asked for by the console: Reconnected 3 pipes
+253:25.12.2026 04:17:58 [Notification] [vintagedoctor] Fix 'doctorselftest:reconnect' () asked for by the console: ⚠ which?
+257:25.12.2026 04:17:58 [Warning] [vintagedoctor] A mod offered a page with the id 'crash', which is taken by the doctor itself or has characters other than a-z, 0-9 and '-'. It was left out.
+258:25.12.2026 04:17:58 [Warning] [vintagedoctor] guestmod said it would deliver 'guest-notes' later and didn't in time.
+259:25.12.2026 04:17:58 [Notification] [vintagedoctor] Fix 'bus:guestmod:read' (7) asked for by the console: Read note 7
+260:25.12.2026 04:17:58 [Notification] [vintagedoctor] Fix 'bus:guestmod:slowread' (8) asked for by the console: its mod is working on it.
+261:25.12.2026 04:17:58 [Notification] [vintagedoctor] Fix 'bus:guestmod:slowread' (9) asked for by the console: its mod is working on it.
+262:25.12.2026 04:17:58 [Warning] [vintagedoctor] guestmod said it would deliver 'guestmod:slowread' later and didn't in time.
+263:25.12.2026 04:17:58 [Notification] [vintagedoctor] vintageautoupdate says it is closing the game: restarting to install 3 mod update(s)
+264:25.12.2026 04:17:58 [Notification] [vintagedoctor] Fix 'doctorexample:unjam' (all) asked for by the console: Restarted 3 example pumps
+265:25.12.2026 04:17:58 [Notification] [vintagedoctor] Fix 'doctorexamplejson:pump-jammed/fix' () asked for by the console: Moved doctorexample.json to ModData/vintagedoctor/backups/2026-12-25_04-17-58/doctorexample.json. A fresh one is written the next time its mod starts (restart the game or the server).
+266:25.12.2026 04:17:59 [Notification] [vintagedoctor] Bag slots of selftester: 6 -> 4; 18 item(s) taken out, 18 given back, 0 dropped, 1 throwaway sack(s) not given back
+267:25.12.2026 04:17:59 [Notification] [vintagedoctor] Fix 'doctor:fix-bag-slots' (cache:selftester) asked for by the console: selftester's backpack cut back from 6 to 4 bag slots: 18 item(s) taken out of the extra slots, 18 given back. 1 sack(s) the missing mod made for its own slots weren't given back.
+268:25.12.2026 04:17:59 [Notification] [vintagedoctor] Fix 'doctor:fix-bag-slots' (cache:selftester) asked for by the console: selftester's backpack has nothing to fix: 4 bag slots, all of which the player's game knows of.
+269:25.12.2026 04:17:59 [Notification] [vintagedoctor] Fix 'doctor:fix-bag-slots' (nobody-here) asked for by the console: ⚠ There is no backpack of nobody-here to fix: the player must be online.
+270:25.12.2026 04:17:59 [Notification] [vintagedoctor] Fix 'doctor:reset-config' (doctor-selftest-broken.json) asked for by the console: Moved doctor-selftest-broken.json to ModData/vintagedoctor/backups/2026-12-25_04-17-59/doctor-selftest-broken.json. A fresh one is written the next time its mod starts (restart the game or the server).
+271:25.12.2026 04:17:59 [Notification] [vintagedoctor] Fix 'doctor:reset-config' (../serverconfig.json) asked for by the console: ⚠ '../serverconfig.json' isn't a file the doctor may touch (it only moves files in ModConfig and the Mods folders it listed).
+272:25.12.2026 04:17:59 [Notification] [vintagedoctor] Fix 'doctor:reset-config' (vintagedoctor.json) asked for by the console: ⚠ The doctor leaves its own config file alone.
+273:25.12.2026 04:17:59 [Notification] [vintagedoctor] Fix 'doctor:remove-items' () asked for by the console: Removed 0 items from the ground.
+274:25.12.2026 04:17:59 [Notification] [vintagedoctor] Fix 'doctor:move-file' (9/whatever.zip) asked for by the console: ⚠ '9/whatever.zip' isn't a file the doctor may touch (it only moves files in ModConfig and the Mods folders it listed).
+275:25.12.2026 04:17:59 [Notification] [vintagedoctor] Fix 'doctor:disable-mod' (doctorexamplejson) asked for by the console: Doctor Example (JSON) is switched off from the next server start (the world's list of disabled mods in serverconfig.json; take it out there to bring it back).
+276:25.12.2026 04:17:59 [Notification] [vintagedoctor] Fix 'doctor:disable-mod' (vintagedoctor) asked for by the console: ⚠ Vintage Doctor isn't something the doctor switches off.
+277:25.12.2026 04:17:59 [Notification] [vintagedoctor] Fix 'bus:doctorexample:slowfill' () asked for by the console: its mod is working on it.
+280:25.12.2026 04:17:59 [Notification] [vintagedoctor] Fix 'doctor:landmeasure' () asked for by the console: A measured run is already going.
+283:25.12.2026 04:17:59 [Notification] [vintagedoctor] /doctor example-tanks slow
+288:  Fill the example tanks (/doctor fix bus:doctorexample:fill) Fill them slowly (/doctor fix bus:doctorexample:slowfill) The same page, slowly (/doctor example-tanks slow)
+290:Saved to ModData/vintagedoctor/last-report-server.txt
+293:25.12.2026 04:18:07 [Notification] [vintagedoctor self-test] Self-test: 430 passed, 0 failed
+374:  [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+377:  Start the example's config afresh (/doctor fix doctorexamplejson:pump-jammed/fix)
+380:  Doctor Example (JSON) says so itself (in its vintagedoctor.json).
+381:  Doctor Example (JSON)'s page (/doctor mod doctorexamplejson) Doctor Example's page (/doctor mod doctorexample)
+382:Everything about Doctor Example (JSON) (/doctor mod doctorexamplejson)
+386:  [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+389:  Start the example's config afresh (/doctor fix doctorexamplejson:pump-jammed/fix)
+391:  0.03 ms  1%  Vintage Doctor its page (/doctor mod vintagedoctor)
+392:  0.01 ms  0%  Doctor Example its page (/doctor mod doctorexample)
+397:  Doctor Example (JSON) says so itself (in its vintagedoctor.json).
+398:  Doctor Example (JSON)'s page (/doctor mod doctorexamplejson) Doctor Example's page (/doctor mod doctorexample)
+411:  Fill the example tanks (/doctor fix bus:doctorexample:fill)
+418:Everything about Doctor Example (/doctor mod doctorexample)
+427:  0.03 ms  1%  Vintage Doctor its page (/doctor mod vintagedoctor)
+428:  0.01 ms  0%  Doctor Example its page (/doctor mod doctorexample)
+439:Everything about Vintage Doctor (/doctor mod vintagedoctor)
+441:Saved to ModData/vintagedoctor/last-report-server.txt
+446:  Vintage Doctor's page (/doctor mod vintagedoctor)
+448:  Doctor Example's page (/doctor mod doctorexample)
+450:  Doctor Example (JSON) 1.0.0 (/doctor mod doctorexamplejson)
+451:Saved to ModData/vintagedoctor/last-report-server.txt

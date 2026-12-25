@@ -1,0 +1,329 @@
+25.12.2026 04:19:20 [Server Notification] Server logger started.
+25.12.2026 04:19:20 [Server Notification] Game Version: v1.22.8 (Stable)
+25.12.2026 04:19:20 [Server Notification] C# Framework: .net 10.0.16
+25.12.2026 04:19:20 [Server Notification] Zstd Version: 1.5.7
+25.12.2026 04:19:20 [Server Notification] Operating System: Linux (Ubuntu 26.04.1 LTS) [Kernel 7.0.0.1021]
+25.12.2026 04:19:20 [Server Notification] CPU Cores: 4
+25.12.2026 04:19:20 [Server Notification] CPU: Intel(R) Xeon(R) 6975P-C
+25.12.2026 04:19:20 [Server Notification] Available RAM: 15700 MB
+25.12.2026 04:19:21 [Server Event] Launching server...
+25.12.2026 04:19:21 [Server Event] Server v1.22.8, network v1.22.6, api v1.22.0
+25.12.2026 04:19:21 [Server Notification] Entering runphase Initialization
+25.12.2026 04:19:21 [Server Event] Loading configuration...
+25.12.2026 04:19:21 [Server Notification] Entering runphase Configuration
+25.12.2026 04:19:21 [Server Notification] serverconfig.json not found, creating new one
+25.12.2026 04:19:21 [Server Notification] Loading savegame
+25.12.2026 04:19:21 [Server Notification] Create new save game data. Playstyle: surviveandbuild
+25.12.2026 04:19:21 [Server Notification] Savegame ~/work/Vintage-Doctor/Vintage-Doctor/data-linked/Saves/default.vcdbs loaded
+25.12.2026 04:19:21 [Server Notification] World size = 1024000 256 1024000
+25.12.2026 04:19:21 [Server Notification] Start discovering assets
+25.12.2026 04:19:21 [Server Notification] Found 2 base assets in category blocktypes
+25.12.2026 04:19:21 [Server Notification] Found 0 base assets in category itemtypes
+25.12.2026 04:19:21 [Server Notification] Found 35 base assets in category lang
+25.12.2026 04:19:21 [Server Notification] Found 0 base assets in category patches
+25.12.2026 04:19:21 [Server Notification] Found 24 base assets in category config
+25.12.2026 04:19:21 [Server Notification] Found 0 base assets in category worldproperties
+25.12.2026 04:19:21 [Server Notification] Found 1 base assets in category sounds
+25.12.2026 04:19:21 [Server Notification] Found 230 base assets in category shapes
+25.12.2026 04:19:21 [Server Notification] Found 21 base assets in category textures
+25.12.2026 04:19:21 [Server Notification] Found 0 base assets in category recipes
+25.12.2026 04:19:21 [Server Notification] Found 0 base assets in category worldgen
+25.12.2026 04:19:21 [Server Notification] Found 3 base assets in category entities
+25.12.2026 04:19:21 [Server Notification] Found 316 base assets in total
+25.12.2026 04:19:21 [Server Event] Building assets...
+25.12.2026 04:19:21 [Server Notification] Entering runphase LoadAssets
+25.12.2026 04:19:21 [Server Notification] Will search the following paths for mods:
+25.12.2026 04:19:21 [Server Notification]     ~/work/Vintage-Doctor/Vintage-Doctor/vs/Mods
+25.12.2026 04:19:21 [Server Notification]     ~/work/Vintage-Doctor/Vintage-Doctor/data-linked/Mods
+25.12.2026 04:19:21 [Server Notification] Found 14 mods (0 disabled)
+25.12.2026 04:19:21 [Server Warning] Multiple mods share the mod ID 'linkone' ('linkone_1.0.0.zip', 'linkone_1.0.0.zip'). Will only load the highest version one - v1.0.0.
+25.12.2026 04:19:21 [Server Warning] Multiple mods share the mod ID 'linkpair' ('linkpair_1.0.0.zip', 'linkpair_1.0.0.zip', 'linkpair_1.1.0.zip', 'linkpair_1.1.0.zip'). Will only load the highest version one - v1.1.0.
+25.12.2026 04:19:21 [Server Warning] Multiple mods share the mod ID 'vintagedoctor' ('vintagedoctor_1.14.0.zip', 'vintagedoctor_1.14.0.zip'). Will only load the highest version one - v1.14.0.
+25.12.2026 04:19:21 [Server Warning] Multiple mods share the mod ID 'creative' ('VSCreativeMod.dll', 'VSCreativeMod.dll'). Will only load the highest version one - v1.22.8.
+25.12.2026 04:19:21 [Server Warning] Multiple mods share the mod ID 'game' ('VSEssentials.dll', 'VSEssentials.dll'). Will only load the highest version one - v1.22.8.
+25.12.2026 04:19:21 [Server Warning] Multiple mods share the mod ID 'survival' ('VSSurvivalMod.dll', 'VSSurvivalMod.dll'). Will only load the highest version one - v1.22.8.
+25.12.2026 04:19:21 [Server Notification] Mods, sorted by dependency: game, linkone, linkpair, vintagedoctor, creative, survival
+25.12.2026 04:19:21 [Server Notification] Instantiated 149 mod systems from 6 enabled mods
+25.12.2026 04:19:21 [Server Notification] External Origins in load order: modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vs/assets/creative/, modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vs/assets/survival/, mod@vintagedoctor_1.14.0.zip
+25.12.2026 04:19:21 [Server Notification] Found 541 external assets in category blocktypes
+25.12.2026 04:19:21 [Server Notification] Found 315 external assets in category itemtypes
+25.12.2026 04:19:21 [Server Notification] Found 1 external assets in category lang
+25.12.2026 04:19:21 [Server Notification] Found 10 external assets in category patches
+25.12.2026 04:19:21 [Server Notification] Found 129 external assets in category config
+25.12.2026 04:19:21 [Server Notification] Found 25 external assets in category worldproperties
+25.12.2026 04:19:21 [Server Notification] Found 1 external assets in category sounds
+25.12.2026 04:19:21 [Server Notification] Found 6123 external assets in category shapes
+25.12.2026 04:19:21 [Server Notification] Found 25 external assets in category textures
+25.12.2026 04:19:21 [Server Notification] Found 419 external assets in category recipes
+25.12.2026 04:19:21 [Server Notification] Found 1455 external assets in category worldgen
+25.12.2026 04:19:21 [Server Notification] Found 74 external assets in category entities
+25.12.2026 04:19:21 [Server Notification] Found 0 external assets in category compatibility
+25.12.2026 04:19:21 [Server Notification] Reloaded lang file with mod assets
+25.12.2026 04:19:21 [Server Notification] Compatibility lib: 0 assets added, 0 assets replaced.
+25.12.2026 04:19:21 [Server Notification] JsonPatch Loader: 14 patches total, successfully applied 14 patches, unmet conditions on 23 patches, no errors
+25.12.2026 04:19:24 [Server Notification] Loaded 4468 unique items
+25.12.2026 04:19:26 [Server Notification] Loaded 14089 unique blocks
+25.12.2026 04:19:27 [Server Notification] Loaded 820 unique entitiess
+25.12.2026 04:19:27 [Server Notification] BlockLoader: Entities, Blocks and Items loaded
+25.12.2026 04:19:27 [Server Event] Remapping blocks and items...
+25.12.2026 04:19:27 [Server Debug] Block IDs not found in savegame.
+25.12.2026 04:19:27 [Server Debug] Found 0 missing blocks
+25.12.2026 04:19:27 [Server Debug] Added 14091 new blocks to the mapping
+25.12.2026 04:19:27 [Server Debug] Block IDs have been written to savegame. Saved max BlockID was 14090
+25.12.2026 04:19:27 [Server Debug] ItemID Remapper: Begin
+25.12.2026 04:19:27 [Server Debug] Item IDs not found in savegame.
+25.12.2026 04:19:27 [Server Debug] Found 0 Item requiring remapping
+25.12.2026 04:19:27 [Server Debug] Found 0 missing Items
+25.12.2026 04:19:27 [Server Debug] Added 4468 new Items to the mapping
+25.12.2026 04:19:27 [Server Debug] Item IDs have been written to savegame
+25.12.2026 04:19:27 [Server Event] 15 cooking recipes loaded
+25.12.2026 04:19:27 [Server Event] 9 metal alloys loaded
+25.12.2026 04:19:28 [Server Event] 1152 grid recipes loaded from 268 files
+25.12.2026 04:19:28 [Server Event] 44 smithing recipes loaded from 43 files
+25.12.2026 04:19:28 [Server Event] 31 clay forming recipes loaded from 31 files
+25.12.2026 04:19:28 [Server Event] 12 knapping recipes loaded from 12 files
+25.12.2026 04:19:28 [Server Event] 90 barrel recipe recipes loaded from 41 files
+25.12.2026 04:19:28 [Server Notification] Tags registry was locked.
+25.12.2026 04:19:28 [Server Notification] Entering runphase AssetsFinalize
+25.12.2026 04:19:29 [Server Event] Server assets loaded, parsed, registered and finalized
+25.12.2026 04:19:29 [Server Event] Initialising systems...
+25.12.2026 04:19:29 [Server Notification] Entering runphase LoadGamePre
+25.12.2026 04:19:29 [Server Notification] Reloaded 19 weather patterns, 5 wind patterns and 5 weather events
+25.12.2026 04:19:29 [Server Notification] Started 126 systems on Server:
+25.12.2026 04:19:29 [Server Notification]     Mod 'VSEssentials.dll' (game):
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.Core
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenTerra
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenSnowLayer
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.EntityPartitioning
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ErrorReporter
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenTerraPostProcess
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.ModCompatiblityUtil
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.NoObf.ModJsonPatchLoader
+25.12.2026 04:19:29 [Server Notification]         FluffyClouds.FluffyCloudsModSystem
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.Systems.ModSystemTfEditFromAttributes
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.Essentials.PathfindSystem
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.Essentials.PathFindDebug
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.Essentials.PathfindingAsync
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.JsonExport
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.ModBasicBlocksLoader
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenMaps
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenRockStrataNew
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenHotSprings
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenCreatures
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.ModSystemWorldGenStructures
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemItemRendererOptimizer
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.AiRuntimeConfig
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemSyncHarvestableDropsToClient
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemEmotes
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.LeafBlockDecay
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.POIRegistry
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.RoomRegistry
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.WeatherSystemCommands
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.WeatherSystemServer
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.SystemRemotePlayerTracking
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.WorldMapManager
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenDeposits
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.NoObf.ModRegistryObjectTypeLoader
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.LoadColorMaps
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenCaves
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenStructures
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.WgenCommands
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenBlockLayers
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenPonds
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ClothManager
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenStructuresPosPass
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenVegetationAndPatches
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenRivulets
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenLightSurvival
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.CollectibleBuffDebug
+25.12.2026 04:19:29 [Server Notification]     Mod 'VSSurvivalMod.dll' (survival):
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemControlPoints
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.SurvivalCoreSystem
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.Systems.StoryLockableDoor
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.Client.NoObf.StoryGenFailedSystem
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.UpgradeTasks
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.ChiselBlockBulkSetMaterial
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.ModSystemDetailModeSync
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.NpcControl
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.ModSystemTiledDungeons
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemExplosionAffectedStability
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.MyceliumSystem
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModsystemButterflySpawnCondsExtra
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemFishInstaFlee
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemCatchCreature
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.FishingSupportModSystem
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemGliding
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemSnowShoveling
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemSubTongsDurability
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemSwoopDev
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.Timeswitch
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ClutterBookshelfUtil
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ScreenshakeToClientModSystem
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemResoArchiveCommands
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.StoryStructuresSpawnConditions
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemNPCHairStyling
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemSkinnableAdditions
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemVillagerDebug
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemAuction
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemBlockReinforcement
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.Core
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemBoatingSoundAndRatlineStamina
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.CharacterSystem
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.CustomSpawnConditions
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.VariablesModSystem
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModsystemElevator
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ActivityModSystem
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ActivityEditorSystem
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemFarming
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemCommandHandbook
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemTutorial
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.HeldItemMouseInputHandler
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemCorpseReturnTeleporter
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemNightVision
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.TobiasTeleporter
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModJournal
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.LiquidItemStackRenderer
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemStructureLocator
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModLootRandomizer
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemEntityOwnership
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemRifts
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemRiftWeather
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSleeping
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemSupportBeamPlacer
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.TeleporterManager
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModTemperature
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.SystemTemporalStability
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.TemporalStabilityEffects
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemClimateSpecificTraderTypes
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemWearableStats
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemEditableBook
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.Mechanics.ModSystemWindTurbulence
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.Mechanics.MechanicalPowerMod
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenDungeons
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.GenStoryStructures
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.WgenCommandsExt
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenDevastationLayer
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.RecipeRegistrySystem
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.RecipeLoader
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemFishDepletion
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemWormGrunting
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemFireFromLightning
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemOreMap
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemSnowballs
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.HumanoidOutfits
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.ModSystemDevastationEffects
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.GameContent.DisableRecipeRegisteringSystem
+25.12.2026 04:19:29 [Server Notification]     Mod 'VSCreativeMod.dll' (creative):
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.Core
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.WorldEdit.WorldEdit
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenBlockLayersFlat
+25.12.2026 04:19:29 [Server Notification]         Vintagestory.ServerMods.GenLightCreative
+25.12.2026 04:19:29 [Server Notification]     Mod 'vintagedoctor_1.14.0.zip' (vintagedoctor):
+25.12.2026 04:19:29 [Server Notification]         VintageDoctor.VintageDoctorSystem
+25.12.2026 04:19:29 [Server Event] 26 traits loaded from 1 files
+25.12.2026 04:19:29 [Server Event] 6 classes loaded from 1 files
+25.12.2026 04:19:30 [Server Debug] Loading leaf block decay system
+25.12.2026 04:19:30 [Server Debug] Finished loading leaf block decay system
+25.12.2026 04:19:31 [Server Debug] Block simulation loaded blocks
+25.12.2026 04:19:31 [Server Debug] Block simulation loaded items
+25.12.2026 04:19:31 [Server Notification] Server map set
+25.12.2026 04:19:31 [Server Debug] Unique crafting ingredients count: 1887
+25.12.2026 04:19:31 [Server Notification] Entering runphase GameReady
+25.12.2026 04:19:31 [Server Notification] Entering runphase WorldReady
+25.12.2026 04:19:31 [Server Event] Starting world generators...
+25.12.2026 04:19:31 [Server Debug] Dungeon TileGenerator-big66-blastfurnace-main Setting RequireClosed to c-ur-smy,m-smy,s-lr-wop,c-ul-gec,m-ene,s-ud-ste,66gm,s-lr-smy,c-ul-ste,c-ul-wop,s-lr-ste,inc-dl-smy,inc-dr-ste,c-ul-smy,inc-dr-smy,c-dl-smy,m-wop,s-ud-smy,m-ste,inc-dl-wop,inc-ur-ste,s-ud-wop,,epstr-ud-ene,66gc-lp-lw,epstd-lr-ene,66gc-rp-lw,66gs-rp-lw,66gs-lp-lw,66gs-lp-rw,66gs-rp-rw,66gc-rp-rw,66gc-lp-rw,lpstr-ud-ene,lpctr-ul-ene,lpctd-ul-ene,lpstd-lr-ene,rpctd-ul-ene,rpctr-ul-ene,rpstd-lr-ene,rpstr-ud-ene
+25.12.2026 04:19:33 [Server Debug] Dungeon TileGenerator-big66-blastfurnace-main Setting RequireClosed to c-ur-smy,m-smy,c-ul-gec,m-ene,66gm,s-lr-smy,c-ul-ste,s-lr-wop,c-ul-wop,s-lr-ste,inc-dl-smy,c-ul-smy,inc-dr-smy,s-ud-smy,m-wop,m-ste,inc-dl-wop,s-ud-ste,s-ud-wop,,epstr-ud-ene,66gc-lp-lw,epstd-lr-ene,66gc-rp-lw,66gs-lp-lw,66gc-rp-rw,66gs-rp-lw,lpstr-ud-ene,lpctr-ul-ene,lpctd-ul-ene,lpstd-lr-ene,rpctd-ul-ene,rpctr-ul-ene,rpstd-lr-ene,rpstr-ud-ene
+25.12.2026 04:19:34 [Server Notification] Reloaded 35 tree generators
+25.12.2026 04:19:34 [Server Event] Loading 7x7x8 spawn chunks...
+25.12.2026 04:19:34 [Server Event] 0% (49 in queue)
+25.12.2026 04:19:35 [Server Notification] Dungeon with 120 schematics generated
+25.12.2026 04:19:35 [Server Debug] Dungeon refinerynew @: /tp =512375 89 =510981
+25.12.2026 04:19:37 [Server Event] 0% (49 in queue)
+25.12.2026 04:19:39 [Server Event] 0% (113 in queue)
+25.12.2026 04:19:41 [Server Event] 0% (159 in queue)
+25.12.2026 04:19:42 [Server Event] 0% (177 in queue)
+25.12.2026 04:19:42 [Server Event] Begin game ticking...
+25.12.2026 04:19:42 [Server Notification] Entering runphase RunGame
+25.12.2026 04:19:42 [Server Notification] Starting server threads
+25.12.2026 04:19:42 [Server Event] Dedicated Server now running on Port 42420 and all ips!
+25.12.2026 04:19:42 [Server Notification] Please be aware that as of 1.20, servers default configurations have changed - servers no longer register themselves to the public servers list and are invite-only (whitelisted) out of the box. If you desire so, you can enable server advertising with '/serverconfig advertise on' and disable the whitelist mode with '/serverconfig whitelistmode off'
+25.12.2026 04:19:47 [Server Notification] [vintagedoctor] Check-up after start-up: 0 problem(s), 2 warning(s). Type /doctor to see them.
+25.12.2026 04:19:49 [Server Notification] Handling Console Command /doctor files
+25.12.2026 04:19:49 [Server Notification] == The Mods folder ==
+⚠ linkpair is installed 2 times (1.1.0, 1.0.0)
+  linkpair_1.1.0.zip (1.1.0, loaded)
+  linkpair_1.0.0.zip (1.0.0)
+  The game loads only the newest. The game's own 1-click install leaves the old file next to the new one.
+  Move the 1 older one(s) out of the Mods folder (/doctor fix doctor:move-duplicates linkpair)
+• The game reaches one Mods folder under two names
+  ~/work/Vintage-Doctor/Vintage-Doctor/vs/Mods is the same folder as ~/work/Vintage-Doctor/Vintage-Doctor/data-linked/Mods
+  One of the two is a link to the other, or both lead to the same place. The game doesn't notice: it finds every mod in that folder twice, says each is there more than once, and loads it once. Nothing is wrong with the mods, and each is counted once here.
+  → Nothing needs doing. But a program or a mod that tidies the Mods folder can take the two names for two copies and remove one, and that removes the mod. If mods go missing, take the link away and keep one folder.
+• 4 mod(s) sit in the game's own install folder
+  linkpair_1.1.0.zip
+  linkone_1.0.0.zip
+  linkpair_1.0.0.zip
+  vintagedoctor_1.14.0.zip
+  They work, but updating or reinstalling the game can wipe that folder. The Mods folder in the game's data folder is the safe place.
+
+== Config files ==
+✓ 3 config file(s) read without a problem.
+Saved to ModData/vintagedoctor/last-report-server.txt
+25.12.2026 04:19:50 [Server Notification] Handling Console Command /doctor startup
+25.12.2026 04:19:50 [Server Notification] == Start-up ==
+• The game counted 5 mod(s) twice, because it reaches their folder under two names
+  One of the two is a link to the other, or both lead to the same place. The game doesn't notice: it finds every mod in that folder twice, says each is there more than once, and loads it once. Nothing is wrong with the mods, and each is counted once here.
+  The Mods folder and config files (/doctor files)
+⚠ 1 mod(s) are in the Mods folder more than once
+  linkpair: 'linkpair_1.0.0.zip', 'linkpair_1.0.0.zip', 'linkpair_1.1.0.zip', 'linkpair_1.1.0.zip', loaded: v1.1.0
+  The game loads only the newest copy. The spare copies are harmless but confusing, and a spare copy of a mod with code can stop it loading at all.
+  The Mods folder and config files (/doctor files)
+Saved to ModData/vintagedoctor/last-report-server.txt
+25.12.2026 04:19:51 [Server Notification] Handling Console Command /doctor fix doctor:move-duplicates linkpair
+25.12.2026 04:19:51 [Server Notification] [vintagedoctor] Fix 'doctor:move-duplicates' (linkpair) asked for by the console: Kept linkpair_1.1.0.zip; moved linkpair_1.0.0.zip to ModData/vintagedoctor/backups/2026-12-25_04-19-51.
+25.12.2026 04:19:51 [Server Notification] Kept linkpair_1.1.0.zip; moved linkpair_1.0.0.zip to ModData/vintagedoctor/backups/2026-12-25_04-19-51.
+25.12.2026 04:19:52 [Server Warning] Server overloaded. A tick took 640ms to complete.
+25.12.2026 04:19:52 [Server Notification] Handling Console Command /doctor fix doctor:move-duplicates linkone
+25.12.2026 04:19:52 [Server Notification] [vintagedoctor] Fix 'doctor:move-duplicates' (linkone) asked for by the console: ⚠ 'linkone' isn't installed more than once.
+25.12.2026 04:19:52 [Server Notification] [!] 'linkone' isn't installed more than once.
+25.12.2026 04:19:52 [Server Notification] Handling Console Command /doctor fix doctor:move-duplicates vintagedoctor
+25.12.2026 04:19:52 [Server Notification] [vintagedoctor] Fix 'doctor:move-duplicates' (vintagedoctor) asked for by the console: ⚠ 'vintagedoctor' isn't installed more than once.
+25.12.2026 04:19:52 [Server Notification] [!] 'vintagedoctor' isn't installed more than once.
+25.12.2026 04:19:57 [Server Notification] Handling Console Command /doctor files
+25.12.2026 04:19:57 [Server Notification] == The Mods folder ==
+• The game reaches one Mods folder under two names
+  ~/work/Vintage-Doctor/Vintage-Doctor/vs/Mods is the same folder as ~/work/Vintage-Doctor/Vintage-Doctor/data-linked/Mods
+  One of the two is a link to the other, or both lead to the same place. The game doesn't notice: it finds every mod in that folder twice, says each is there more than once, and loads it once. Nothing is wrong with the mods, and each is counted once here.
+  → Nothing needs doing. But a program or a mod that tidies the Mods folder can take the two names for two copies and remove one, and that removes the mod. If mods go missing, take the link away and keep one folder.
+• 3 mod(s) sit in the game's own install folder
+  linkpair_1.1.0.zip
+  linkone_1.0.0.zip
+  vintagedoctor_1.14.0.zip
+  They work, but updating or reinstalling the game can wipe that folder. The Mods folder in the game's data folder is the safe place.
+✓ 3 mod file(s) in 1 folder(s), nothing wrong with them.
+  Every file in 3 zip(s) was read to the end.
+  ~/work/Vintage-Doctor/Vintage-Doctor/data-linked/Mods
+
+== Config files ==
+✓ 3 config file(s) read without a problem.
+Saved to ModData/vintagedoctor/last-report-server.txt
+25.12.2026 04:19:58 [Server Notification] Handling Console Command /stop 
+25.12.2026 04:19:58 [Server Notification] Message to all in group 0: Console Admin commenced a server shutdown
+25.12.2026 04:19:58 [Server Event] Console Admin shuts down server.
+25.12.2026 04:19:58 [Server Notification] Server stop requested, begin shutdown sequence. Stop reason: Shutdown via server command
+25.12.2026 04:19:58 [Server Notification] Server ticking has been suspended
+25.12.2026 04:19:58 [Server Notification] Entering runphase Shutdown
+25.12.2026 04:19:58 [Server Event] Mods and systems notified, now saving everything...
+25.12.2026 04:19:58 [Server Event] Saved player world data...
+25.12.2026 04:19:59 [Server Event] Saved map regions...
+25.12.2026 04:19:59 [Server Event] Saved map chunks...
+25.12.2026 04:19:59 [Server Event] Saved loaded chunks...
+25.12.2026 04:19:59 [Server Event] Saved generating chunks...
+25.12.2026 04:19:59 [Server Event] Saved savegamedata...2
+25.12.2026 04:19:59 [Server Event] World saved! Saved 16 chunks, 2 mapchunks, 16 mapregions.
+25.12.2026 04:19:59 [Server Event] Shutting down 10 server threads... 
+25.12.2026 04:19:59 [Server Event] Killed console thread
+25.12.2026 04:19:59 [Server Event] All threads gracefully shut down
+25.12.2026 04:19:59 [Server Event] Doing last tick...
+25.12.2026 04:19:59 [Server Event] Stopped the server!
+25.12.2026 04:19:59 [Server Notification] Shut down command executed

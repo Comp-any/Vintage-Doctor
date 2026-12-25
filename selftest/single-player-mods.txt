@@ -1,0 +1,8 @@
+Every mod at a glance
+3 mod(s) loaded; 2 have something against them. A mod's page shows everything the doctor knows about it.
+• Vintage Doctor 1.14.0: 2 kind(s) of warnings
+  {{open|mod|vintagedoctor|Vintage Doctor's page}}
+• Doctor Example 1.0.0: 1 kind(s) of warnings
+  {{open|mod|doctorexample|Doctor Example's page}}
+✓ 1 mod(s) have nothing against them
+  {{open|mod|doctorexamplejson|Doctor Example (JSON) 1.0.0}}

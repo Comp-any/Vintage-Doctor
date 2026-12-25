@@ -1,0 +1,5 @@
+Start-up
+{{folder|logs|server-main.log|Open server-main.log}}
+✓ All 3 mod(s) loaded and started without the game reporting a problem.
+  Read from this session's log: mods the game left out, mods that threw an error while starting, patches that didn't fit.
+  {{folder|logs|server-main.log|Open server-main.log}}

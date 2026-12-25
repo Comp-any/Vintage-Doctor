@@ -1,0 +1,10 @@
+== Log deep scan ==
+The game marks some lines of its log as errors and warnings; the doctor's other pages are about those. Mods often say that something went wrong in an ordinary line instead. The deep scan went through 255 ordinary line(s) of this session, left out the ones that mean nothing, and shows the rest that sound like trouble.
+• The game left some recipes out
+  1155 grid recipes loaded from 271 files, failed to resolve 1 recipes
+  A recipe names an ingredient or a result that isn't in the game, so the game leaves that recipe out and the thing can't be made that way. The warnings in the log name each one, and the doctor lists them under the mod they belong to. Often it is a recipe written for another mod that isn't installed, and then nothing is wrong.
+  → If something you expect to be able to make is missing, update the mod the recipe belongs to, or install the mod it was written for.
+• Log deep scan: Doctor Crashy wrote 1 kind(s) of ordinary line(s) that sound like trouble (1 line(s))
+  [doctorcrashy] Could not read its settings, carrying on with what it had
+  The mod didn't mark these as errors, so they may be nothing: a setting it filled in by itself, something it skipped on purpose. They are worth a look when the mod misbehaves.
+  Doctor Crashy's page (/doctor mod doctorcrashy)

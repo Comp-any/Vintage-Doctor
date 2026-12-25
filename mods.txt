@@ -1,0 +1,6 @@
+total 428
+drwxr-xr-x 4 runner runner   4096 Dec 25 04:17 .
+drwxr-xr-x 4 runner runner   4096 Dec 25 04:17 ..
+drwxr-xr-x 2 runner runner   4096 Dec 25 04:17 doctorexample
+drwxr-xr-x 3 runner runner   4096 Dec 25 04:17 doctorexamplejson
+-rw-r--r-- 1 runner runner 421580 Dec 25 04:17 vintagedoctor_1.14.0.zip

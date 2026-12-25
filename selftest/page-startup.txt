@@ -1,0 +1,3 @@
+== Start-up ==
+✓ All 3 mod(s) loaded and started without the game reporting a problem.
+  Read from this session's log: mods the game left out, mods that threw an error while starting, patches that didn't fit.
