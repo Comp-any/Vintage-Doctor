@@ -98,6 +98,11 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   log, `TellOfErrorsHere` (Client.cs) the player of their own game's; a line of chat goes through `ChatSafe` (a trace has
   `<` and `>` in it). Not announced: errors without an exception, ones explained at `info`, the owner's ignore list.
   The sick server has the real thing: `DoctorCrashy` throws in a tick of its own and writes it down.
+- **Recipes marked as off** (1.15.0, `src/Checks/ChecksRecipes.cs`). The game leaves a recipe that is marked as off in its file out
+  while loading, and after that only the crafting grid goes by the mark. So a recipe that is in the anvil's, the barrel's, the clay
+  forming, knapping, cooking or alloy list and marked as off was switched off by a mod's code, and is still used there: one card for
+  each mod whose recipes they are. The lists are read by name from the game's recipe system, so the doctor still builds against the
+  API alone. Sick case: doctorsick's anvil recipe (`recipes/smithing/sickring.json`), marked by DoctorCrashy on its first tick.
 - **Fixes move, they don't delete**, with one exception the user asked for (1.10.1): `doctor:delete-crashes` deletes this side's
   crash log (`client-crash.log` / `server-crash.log`). After it `CrashReportsDeleted` resets the remembered size, so the next crash
   counts as new.

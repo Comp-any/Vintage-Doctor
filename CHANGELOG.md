@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.15.0
+
+- **Recipes a mod switched off that still work.** Some mods have a setting that turns some of their recipes off, and do it by marking those recipes as off once the game has loaded them. The crafting grid goes by that mark. The anvil, the barrel, clay forming, knapping, the cooking pot and alloying don't: they go on using every recipe the game has loaded, so the things can still be made there.
+  - The check-up on a server now finds such recipes and says whose they are, where each can still be made and what to tell the mod's author. As on every card that isn't a pass, **Copy this for a report** copies it all.
+  - A server where nothing is switched off this way says so in the full check-up.
+
 ## 1.14.1
 
 - **For Vintage Story 1.22.8.** Nothing in the mod has changed since 1.14.0: this version is there so the Mod DB can list it for 1.22.8. It still works on 1.22.0 and later.

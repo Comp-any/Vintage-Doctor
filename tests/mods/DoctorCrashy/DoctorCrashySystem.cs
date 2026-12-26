@@ -23,6 +23,10 @@ namespace DoctorCrashy
             // joining, 2026-12-05): once, a moment after the world starts, long after the mod "started".
             bool tied = false;
             api.Event.RegisterGameTickListener(_ => { if (tied) return; tied = true; Guard(Tie); }, 100);
+            // A recipe of the doctorsick mod marked as off once the world runs, the way a mod's setting for turning
+            // recipes off often does it: the anvil doesn't go by that mark and goes on offering it.
+            bool marked = false;
+            api.Event.RegisterGameTickListener(_ => { if (marked) return; marked = true; Guard(() => SwitchOff(api)); }, 100);
             // A step in making new land that takes far too long, for the doctor's measured run to find whose it is.
             api.Event.ChunkColumnGeneration(SlowLand, EnumWorldGenPass.Vegetation, "standard");
             // Two texts of the doctorsick mod with formatting tags out of place, read by the game's own parser the
@@ -51,6 +55,18 @@ namespace DoctorCrashy
             catch { }
             // (Should a game version answer instead of throwing, the error is the same kind from here.)
             throw new NullReferenceException("Object reference not set to an instance of an object.");
+        }
+
+        /// <summary>Marks doctorsick's anvil recipe as off, and says in the log whether it found it.</summary>
+        static void SwitchOff(ICoreServerAPI api)
+        {
+            int off = 0;
+            object recipes = api.ModLoader.GetModSystem("Vintagestory.GameContent.RecipeRegistrySystem");
+            object list = recipes?.GetType().GetField("SmithingRecipes")?.GetValue(recipes);
+            if (list is System.Collections.IEnumerable many)
+                foreach (object recipe in many)
+                    if (recipe is IRecipeBase known && known.Name?.Domain == "doctorsick" && known.Enabled) { known.Enabled = false; off++; }
+            api.Logger.Notification("[doctorcrashy] marked " + off + " anvil recipe(s) of doctorsick as off");
         }
 
         static void SlowLand(IChunkColumnGenerateRequest request)

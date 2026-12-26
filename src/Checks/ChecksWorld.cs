@@ -88,6 +88,9 @@ namespace VintageDoctor
             // Bag slots in players' backpacks that their games don't know of, left by a mod that is gone (ChecksBags.cs).
             Guarded(x, "bag slots", () => BagSlotsCheck(x, full));
 
+            // Recipes a mod marked as off, in places where the game doesn't go by that mark (ChecksRecipes.cs).
+            Guarded(x, "switched-off recipes", () => SwitchedOffRecipesCheck(x, full));
+
             // Which mod keeps which dimension, and whether new land is being made as it should be (ChecksWorldGen.cs).
             if (full) x.Section(x.T("sec-dimensions"));
             Guarded(x, "dimensions", () => DimensionNumbers(x, full));

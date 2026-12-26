@@ -155,6 +155,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("the log deep scan", () => DeepScanTests(t, doctor, sapi, folder));
             t.Guard("sounds", () => SoundTests(t, doctor, sapi, folder));
             t.Guard("bag slots the player's game doesn't know of", () => BagSlotTests(t, doctor, sapi, folder));
+            t.Guard("recipes marked as off that the game still uses", () => SwitchedOffRecipeTests(t, doctor, sapi));
             if (ci) t.Guard("fixes on the real server", () => RealFixes(t, doctor, sapi));
             else t.Skip("fixes on the real server", "only with SelfTestOnStart");
 
@@ -1296,6 +1297,16 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             var counted = new DoctorReport();
             foreach (string line in overview.Split('\n')) if (line.StartsWith(DoctorReport.ProblemMark) || line.StartsWith(DoctorReport.WarnMark)) counted.Add(line, DoctorLineStyle.Check);
             t.Check("sick: the check-up counts the problems", counted.Problems >= 6 && counted.Warnings >= 5, counted.Problems + " problems, " + counted.Warnings + " warnings");
+
+            // A recipe marked as off that the anvil still uses: doctorsick's anvil recipe, marked by DoctorCrashy once the
+            // world runs (tests/mods/doctorsick/assets/doctorsick/recipes/smithing).
+            {
+                List<Checks.SwitchedOffRecipe> offNow = Checks.SwitchedOffRecipes(sapi, out _);
+                t.Check("sick recipes: the broken mod's anvil recipe is marked as off and still in the anvil's list", offNow.Any(r => r.List == "SmithingRecipes" && (r.Name ?? "").StartsWith("doctorsick:") && r.Owner == "doctorsick"),
+                    offNow.Count == 0 ? "none is marked as off (the test mod's line in sick-server-main.log says whether it found its recipe)" : string.Join(", ", offNow.Select(r => r.List + " " + r.Name + " of " + r.Owner)));
+                t.Check("sick recipes: the check-up says whose recipe it is and where it is still used", checkup.Contains(" switched off 1 of its recipes, but the game still uses them") && checkup.Contains("On the anvil: game:ingot-iron (the recipe doctorsick:"),
+                    First(checkup, "switched off") + " / " + First(checkup, "On the anvil"));
+            }
 
             // Bag slots the player's game doesn't know of (tests/mods/DoctorBags: the game's own backpack read from what the
             // game writes for one with six, as a save keeps it after the mod that added two is gone; no player can join here).
@@ -2795,6 +2806,32 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
         }
 
         static int Items(IEnumerable<ItemStack> stacks) => stacks.Where(s => s != null).Sum(s => s.StackSize);
+
+        /// <summary>
+        /// Recipes marked as off where the game doesn't go by the mark (ChecksRecipes.cs): one of the game's own anvil
+        /// recipes is marked for a moment, the way a mod's setting would, and put back.
+        /// </summary>
+        static void SwitchedOffRecipeTests(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi)
+        {
+            var lists = Checks.StationRecipeLists(sapi);
+            int In(string list) => lists.Where(l => l.list == list).Select(l => l.recipes.Count).FirstOrDefault();
+            t.Check("recipes: the game's lists of anvil, barrel, clay forming and knapping recipes are found", In("SmithingRecipes") > 0 && In("BarrelRecipes") > 0 && In("ClayFormingRecipes") > 0 && In("KnappingRecipes") > 0,
+                string.Join(", ", lists.Select(l => l.list + " " + l.recipes.Count)));
+            List<Checks.SwitchedOffRecipe> before = Checks.SwitchedOffRecipes(sapi, out int looked);
+            t.Check("recipes: every anvil, barrel, clay forming and knapping recipe's mark can be read", looked >= In("SmithingRecipes") + In("BarrelRecipes") + In("ClayFormingRecipes") + In("KnappingRecipes"),
+                looked + " looked at, " + before.Count + " marked as off before the test: " + string.Join(", ", before.Take(5).Select(r => r.List + " " + (r.Name ?? r.Makes))));
+            object recipe = lists.Where(l => l.list == "SmithingRecipes").SelectMany(l => l.recipes).FirstOrDefault(r => Checks.RecipeMember(r, "Enabled") as bool? == true);
+            string name = (Checks.RecipeMember(recipe, "Name") as AssetLocation)?.ToString();
+            bool marked = Checks.SetRecipeMark(recipe, false);
+            List<Checks.SwitchedOffRecipe> found = Checks.SwitchedOffRecipes(sapi, out _);
+            string page = "";
+            try { page = doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicWorld, "").PlainText(sapi.World); }
+            finally { Checks.SetRecipeMark(recipe, true); }
+            t.Check("recipes: an anvil recipe marked as off after the game loaded it is found, in the anvil's list, by its name", marked && found.Count == before.Count + 1 && found.Any(f => f.List == "SmithingRecipes" && f.Name == name),
+                (marked ? "" : "the mark couldn't be set; ") + found.Count + " found against " + before.Count + " before, looking for " + name);
+            t.Check("recipes: the world page says it is marked as off but still used, and where", page.Contains("marked as off, but the game still uses them") && page.Contains("On the anvil: "), First(page, "still uses") + " / " + First(page, "On the anvil"));
+            t.Check("recipes: put back, it is no longer listed", Checks.SwitchedOffRecipes(sapi, out _).Count == before.Count, null);
+        }
 
         static void BagSlotTests(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi, string folder)
         {
