@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.1
+
+- **For Vintage Story 1.22.8.** Nothing in the mod has changed since 1.14.0: this version is there so the Mod DB can list it for 1.22.8. It still works on 1.22.0 and later.
+
 ## 1.14.0
 
 - **Bag slots your game doesn't know of.** A mod can give players more bag slots than the game's four (Vintage WoW gives six). Take that mod away and the save still has the extra slots, with the bags in them: the server keeps them, your game knows of four, and the first time the server puts something into a bag (a shift-click from the creative inventory, `/clearinv`) your game is told of a slot it doesn't have and crashes ("Client received server InventoryUpdate for backpack-..., slot 6 but max is 3").
