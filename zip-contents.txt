@@ -1,0 +1,16 @@
+Archive:  results/vintagedoctor_1.16.0.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      670  2026-12-26 16:24   modinfo.json
+    16657  2026-12-26 16:24   modicon.png
+   951296  2026-12-26 16:25   VintageDoctor.dll
+   231352  2026-12-26 16:25   VintageDoctor.xml
+        0  2026-12-26 16:25   assets/
+        0  2026-12-26 16:25   assets/vintagedoctor/
+        0  2026-12-26 16:25   assets/vintagedoctor/config/
+    44102  2026-12-26 16:24   assets/vintagedoctor/config/vintagedoctor.json
+        0  2026-12-26 16:25   assets/vintagedoctor/lang/
+    87512  2026-12-26 16:24   assets/vintagedoctor/lang/en.json
+       18  2026-12-26 16:24   moddb.json
+---------                     -------
+  1331607                     11 files
