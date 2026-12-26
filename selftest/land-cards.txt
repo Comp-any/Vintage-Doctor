@@ -1,0 +1,20 @@
+⚠ slowmod makes new land slow: its code takes 30 ms of the 67.5 ms a piece of land takes (44%)
+  30.00 ms  SlowThing.Grow (plants and creatures)
+  New land is made on the server as players move into it. The longer a piece takes, the longer players wait at the edge of the land they have seen, and the further the server falls behind when several explore at once.
+  → If exploring feels slow, try without it. For the mod's author: the steps above are where the time goes.
+• Making a piece of new land takes 67.5 ms here: 37 ms in the game's own steps, 30.5 ms in mods'
+  By mod:
+    30.00 ms  44%  slowmod
+    0.50 ms  1%  quickmod
+  The slowest steps:
+    30.00 ms  SlowThing.Grow (plants and creatures)  slowmod
+    20.00 ms  GenTerra.OnChunkColumnGen (the ground)
+    10.00 ms  GenVegetationAndPatches.OnChunkColumnGen (plants and creatures)
+    6.00 ms  GenStructures.OnChunkColumnGen (structures and caves)  (3 error(s))
+    1.00 ms  GenMaps.OnMapChunkGen (the map)
+    0.50 ms  Tidy.Finish (finishing)  quickmod
+  A new region (16 by 16 pieces of land) takes another 400 ms, once.
+  3 time(s) a step threw an error while it was measured.
+  Measured at 10:30 on 1 piece(s) of test land and the land around them, in 4.2 s.
+  A measured run has the game make a few pieces of land far from anyone, times every step the game and the mods take in it, and throws the land away again: nothing is saved and nothing in the world changes. It takes a few seconds, during which new land for players has to wait.
+  Measure making land again (/doctor fix doctor:landmeasure)
