@@ -1,0 +1,3 @@
+== Log deep scan ==
+The game marks some lines of its log as errors and warnings; the doctor's other pages are about those. Mods often say that something went wrong in an ordinary line instead. The deep scan went through 262 ordinary line(s) of this session, left out the ones that mean nothing, and shows the rest that sound like trouble.
+✓ Log deep scan: no ordinary line of the log sounds like trouble.

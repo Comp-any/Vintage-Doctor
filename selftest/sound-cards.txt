@@ -1,0 +1,119 @@
+== Sounds ==
+A mod's blocks, items and creatures name the sounds they make, and the mod brings the sound files. The doctor went through 15 sound name(s) in use and 8 sound file(s) the mods bring: whether every name leads to a file, and whether every file is one the game can play.
+⚠ mymod names 7 sound(s) that aren't there
+  game:sounds/walk/broken: named by item mymod:stick (equip)
+    It is a set of sounds, and game:sounds/walk/gone of the set isn't there.
+  mymod:sounds/a/gone: named by block game:planks (hit)
+  mymod:sounds/a/nosuch: named by block mymod:crate (break)
+  mymod:sounds/a/thump: named by block mymod:crate (hit)
+    There is a file of that name ending in .wav. The game only looks for .ogg.
+  mymod:sounds/block/planks: named by block mymod:crate (place), mymod:crate-oak (place), mymod:crate-pine (place), mymod:crate-fir (place) and 3 more
+    The game has a sound of that name. In a mod's own files it has to be written game:block/planks.
+  mymod:sounds/zzz*: named by block mymod:crate (walk)
+    No sound file begins with that.
+  othermod:sounds/creature/howl: named by creature mymod:dog (hurt)
+    It would be a sound of othermod, which isn't installed.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  mymod's page (/doctor mod mymod)
+⚠ mymod has 4 sound file(s) the game can't play
+  mymod:sounds/a/thump.wav: the game only looks for sound files ending in .ogg
+  mymod:sounds/a/hum.ogg: Opus sound in an Ogg file
+  mymod:sounds/a/song.ogg: MP3 sound under a name ending in .ogg
+  mymod:music/track.ogg: Opus sound in an Ogg file
+  The game plays one kind of sound file: Ogg Vorbis, with a name ending in .ogg. Given another kind it says nothing at all: the sound is simply never heard.
+  → The mod's author can save these again as Ogg Vorbis. Most sound editors can; Ogg Opus is a different thing with the same ending.
+  mymod's page (/doctor mod mymod)
+• mymod uses 1 stereo sound(s) for things that have a place in the world
+  mymod:sounds/a/wide.ogg: named by block mymod:crate (ambient), mymod:bell (hit)
+  A stereo sound can't come from a place: it doesn't get quieter with distance and is heard the same from everywhere in range. The game makes a note of it every time one plays.
+  → The mod's author can save them again as mono.
+  mymod's page (/doctor mod mymod)
+• mymod has 1 long sound(s), 3 MB together
+  mymod:sounds/a/big.ogg  3 MB
+  The first time a sound plays the game unpacks it whole and keeps it until the game closes, which takes roughly ten times the file's size in memory. Nothing is wrong; it is worth knowing when memory is short.
+
+---- on the check-up
+⚠ mymod names 7 sound(s) that aren't there
+  game:sounds/walk/broken: named by item mymod:stick (equip)
+    It is a set of sounds, and game:sounds/walk/gone of the set isn't there.
+  mymod:sounds/a/gone: named by block game:planks (hit)
+  mymod:sounds/a/nosuch: named by block mymod:crate (break)
+  ... and 4 more
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  mymod's sounds (/doctor sounds mymod)
+⚠ mymod has 4 sound file(s) the game can't play
+  mymod:sounds/a/thump.wav: the game only looks for sound files ending in .ogg
+  mymod:sounds/a/hum.ogg: Opus sound in an Ogg file
+  mymod:sounds/a/song.ogg: MP3 sound under a name ending in .ogg
+  ... and 1 more
+  The game plays one kind of sound file: Ogg Vorbis, with a name ending in .ogg. Given another kind it says nothing at all: the sound is simply never heard.
+  → The mod's author can save these again as Ogg Vorbis. Most sound editors can; Ogg Opus is a different thing with the same ending.
+  mymod's sounds (/doctor sounds mymod)
+• mymod uses 1 stereo sound(s) for things that have a place in the world
+  mymod:sounds/a/wide.ogg: named by block mymod:crate (ambient), mymod:bell (hit)
+  A stereo sound can't come from a place: it doesn't get quieter with distance and is heard the same from everywhere in range. The game makes a note of it every time one plays.
+  → The mod's author can save them again as mono.
+  mymod's sounds (/doctor sounds mymod)
+
+---- on the mod's own page
+⚠ It names 7 sound(s) that aren't there
+  game:sounds/walk/broken: named by item mymod:stick (equip)
+    It is a set of sounds, and game:sounds/walk/gone of the set isn't there.
+  mymod:sounds/a/gone: named by block game:planks (hit)
+  mymod:sounds/a/nosuch: named by block mymod:crate (break)
+  ... and 4 more
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  mymod's sounds (/doctor sounds mymod)
+⚠ It has 4 sound file(s) the game can't play
+  mymod:sounds/a/thump.wav: the game only looks for sound files ending in .ogg
+  mymod:sounds/a/hum.ogg: Opus sound in an Ogg file
+  mymod:sounds/a/song.ogg: MP3 sound under a name ending in .ogg
+  ... and 1 more
+  The game plays one kind of sound file: Ogg Vorbis, with a name ending in .ogg. Given another kind it says nothing at all: the sound is simply never heard.
+  → The mod's author can save these again as Ogg Vorbis. Most sound editors can; Ogg Opus is a different thing with the same ending.
+  mymod's sounds (/doctor sounds mymod)
+• It uses 1 stereo sound(s) for things that have a place in the world
+  mymod:sounds/a/wide.ogg: named by block mymod:crate (ambient), mymod:bell (hit)
+  A stereo sound can't come from a place: it doesn't get quieter with distance and is heard the same from everywhere in range. The game makes a note of it every time one plays.
+  → The mod's author can save them again as mono.
+  mymod's sounds (/doctor sounds mymod)
+• It has 1 long sound(s), 3 MB together
+  mymod:sounds/a/big.ogg  3 MB
+  The first time a sound plays the game unpacks it whole and keeps it until the game closes, which takes roughly ten times the file's size in memory. Nothing is wrong; it is worth knowing when memory is short.
+
+---- a server without the game's sounds
+== Sounds ==
+A mod's blocks, items and creatures name the sounds they make, and the mod brings the sound files. The doctor went through 15 sound name(s) in use and 8 sound file(s) the mods bring: whether every name leads to a file, and whether every file is one the game can play.
+The game's own sound files aren't on this server (a server plays nothing), so names of the game's sounds were left alone here. Asked from a game that has Vintage Doctor, this page looks at those too.
+⚠ mymod names 6 sound(s) that aren't there
+  mymod:sounds/a/gone: named by block game:planks (hit)
+  mymod:sounds/a/nosuch: named by block mymod:crate (break)
+  mymod:sounds/a/thump: named by block mymod:crate (hit)
+    There is a file of that name ending in .wav. The game only looks for .ogg.
+  mymod:sounds/block/planks: named by block mymod:crate (place), mymod:crate-oak (place), mymod:crate-pine (place), mymod:crate-fir (place) and 3 more
+  mymod:sounds/zzz*: named by block mymod:crate (walk)
+    No sound file begins with that.
+  othermod:sounds/creature/howl: named by creature mymod:dog (hurt)
+    It would be a sound of othermod, which isn't installed.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  mymod's page (/doctor mod mymod)
+⚠ mymod has 4 sound file(s) the game can't play
+  mymod:sounds/a/thump.wav: the game only looks for sound files ending in .ogg
+  mymod:sounds/a/hum.ogg: Opus sound in an Ogg file
+  mymod:sounds/a/song.ogg: MP3 sound under a name ending in .ogg
+  mymod:music/track.ogg: Opus sound in an Ogg file
+  The game plays one kind of sound file: Ogg Vorbis, with a name ending in .ogg. Given another kind it says nothing at all: the sound is simply never heard.
+  → The mod's author can save these again as Ogg Vorbis. Most sound editors can; Ogg Opus is a different thing with the same ending.
+  mymod's page (/doctor mod mymod)
+• mymod uses 1 stereo sound(s) for things that have a place in the world
+  mymod:sounds/a/wide.ogg: named by block mymod:crate (ambient), mymod:bell (hit)
+  A stereo sound can't come from a place: it doesn't get quieter with distance and is heard the same from everywhere in range. The game makes a note of it every time one plays.
+  → The mod's author can save them again as mono.
+  mymod's page (/doctor mod mymod)
+• mymod has 1 long sound(s), 3 MB together
+  mymod:sounds/a/big.ogg  3 MB
+  The first time a sound plays the game unpacks it whole and keeps it until the game closes, which takes roughly ten times the file's size in memory. Nothing is wrong; it is worth knowing when memory is short.
