@@ -67,6 +67,25 @@ namespace VintageDoctor
             return null;
         }
 
+        /// <summary>Sets a public property or field of a recipe by its name; false when it has none that takes the value.</summary>
+        public static bool SetRecipeMember(object recipe, string name, object value)
+        {
+            if (recipe == null) return false;
+            const BindingFlags own = BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly;
+            for (Type type = recipe.GetType(); type != null; type = type.BaseType)
+            {
+                try
+                {
+                    PropertyInfo property = type.GetProperty(name, own);
+                    if (property != null && property.CanWrite && property.GetIndexParameters().Length == 0) { property.SetValue(recipe, value); return true; }
+                    FieldInfo field = type.GetField(name, own);
+                    if (field != null) { field.SetValue(recipe, value); return true; }
+                }
+                catch { return false; }
+            }
+            return false;
+        }
+
         /// <summary>Sets a recipe's mark for being on or off; false when the recipe has no such mark.</summary>
         public static bool SetRecipeMark(object recipe, bool on)
         {

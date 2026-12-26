@@ -103,6 +103,12 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   forming, knapping, cooking or alloy list and marked as off was switched off by a mod's code, and is still used there: one card for
   each mod whose recipes they are. The lists are read by name from the game's recipe system, so the doctor still builds against the
   API alone. Sick case: doctorsick's anvil recipe (`recipes/smithing/sickring.json`), marked by DoctorCrashy on its first tick.
+- **World settings the game only half keeps to** (1.16.0, `src/Checks/ChecksSettings.cs`, `Checks.HalfKeptSettings`): said only while the
+  world is in the state where it shows. Coordinates hidden with the map allowed (the map's text under the mouse and `/waypoint list`
+  still give positions; on the check-up too), recipes for one class outside the crafting grid (only the player's own game checks the
+  class at the anvil, clay forming and knapping; world page), fire spread off (lava still sets things alight; world page). They are
+  notes, not faults of a mod, and have no fix button. No sick-server case: the self-test puts the healthy server's world in each
+  state for a moment (`HalfKeptSettingsTests`).
 - **Fixes move, they don't delete**, with one exception the user asked for (1.10.1): `doctor:delete-crashes` deletes this side's
   crash log (`client-crash.log` / `server-crash.log`). After it `CrashReportsDeleted` resets the remembered size, so the next crash
   counts as new.

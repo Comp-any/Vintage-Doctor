@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.16.0
+
+- **World settings the game only half keeps to.** Some settings say one thing while a part of the game doesn't go by them. The doctor now says so while the world is in the state where it shows:
+  - **Coordinates hidden, but the map still shows them.** With coordinates off and the map on, the map's text under the mouse gives the position of any spot, and the list of waypoints gives theirs. The check-up says how to close the gap (turn the map off too) or that nothing needs doing if that is fine with you.
+  - **Recipes for one class outside the crafting grid** (on the world page). At the anvil, clay forming and knapping only the player's own game checks the class, and the barrel only when it knows who is using it. The page lists such recipes.
+  - **Fire spread off, but lava still sets things alight** (on the world page).
+
 ## 1.15.0
 
 - **Recipes a mod switched off that still work.** Some mods have a setting that turns some of their recipes off, and do it by marking those recipes as off once the game has loaded them. The crafting grid goes by that mark. The anvil, the barrel, clay forming, knapping, the cooking pot and alloying don't: they go on using every recipe the game has loaded, so the things can still be made there.

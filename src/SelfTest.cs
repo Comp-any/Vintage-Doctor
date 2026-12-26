@@ -156,6 +156,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("sounds", () => SoundTests(t, doctor, sapi, folder));
             t.Guard("bag slots the player's game doesn't know of", () => BagSlotTests(t, doctor, sapi, folder));
             t.Guard("recipes marked as off that the game still uses", () => SwitchedOffRecipeTests(t, doctor, sapi));
+            t.Guard("world settings the game only half keeps to", () => HalfKeptSettingsTests(t, doctor, sapi));
             if (ci) t.Guard("fixes on the real server", () => RealFixes(t, doctor, sapi));
             else t.Skip("fixes on the real server", "only with SelfTestOnStart");
 
@@ -2831,6 +2832,53 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
                 (marked ? "" : "the mark couldn't be set; ") + found.Count + " found against " + before.Count + " before, looking for " + name);
             t.Check("recipes: the world page says it is marked as off but still used, and where", page.Contains("marked as off, but the game still uses them") && page.Contains("On the anvil: "), First(page, "still uses") + " / " + First(page, "On the anvil"));
             t.Check("recipes: put back, it is no longer listed", Checks.SwitchedOffRecipes(sapi, out _).Count == before.Count, null);
+        }
+
+        /// <summary>
+        /// World settings the game only half keeps to (ChecksSettings.cs): the world is put in each state for a moment,
+        /// and an anvil recipe is given a class, then everything is put back as it was.
+        /// </summary>
+        static void HalfKeptSettingsTests(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi)
+        {
+            ITreeAttribute config = sapi.World.Config;
+            string Said(bool full)
+            {
+                var c = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en" };
+                Checks.HalfKeptSettings(c, full);
+                return c.R.PlainText(sapi.World);
+            }
+            string[] keys = { "allowCoordinateHud", "allowMap", "allowFireSpread" };
+            var was = keys.ToDictionary(k => k, k => config.HasAttribute(k) ? (bool?)config.GetBool(k) : null);
+            object recipe = Checks.StationRecipeLists(sapi).Where(l => l.list == "SmithingRecipes").SelectMany(l => l.recipes).FirstOrDefault(r => string.IsNullOrEmpty(Checks.RecipeMember(r, "RequiresTrait") as string));
+            int classesBefore = Checks.ClassRecipesOutsideGrid(sapi).Count;
+            string hidden = "", hiddenCheckup = "", mapOff = "", classes = "", classesCheckup = "", fireOn = "", fireOff = "";
+            bool classSet = false;
+            try
+            {
+                config.SetBool("allowCoordinateHud", false); config.SetBool("allowMap", true); config.SetBool("allowFireSpread", true);
+                hidden = Said(true); hiddenCheckup = Said(false);
+                config.SetBool("allowMap", false);
+                mapOff = Said(true);
+                config.SetBool("allowCoordinateHud", true); config.SetBool("allowMap", true);
+                classSet = Checks.SetRecipeMember(recipe, "RequiresTrait", "doctortesttrait");
+                classes = Said(true); classesCheckup = Said(false);
+                Checks.SetRecipeMember(recipe, "RequiresTrait", null);
+                fireOn = Said(true);
+                config.SetBool("allowFireSpread", false);
+                fireOff = Said(true);
+            }
+            finally
+            {
+                Checks.SetRecipeMember(recipe, "RequiresTrait", null);
+                foreach (var pair in was) { if (pair.Value == null) config.RemoveAttribute(pair.Key); else config.SetBool(pair.Key, pair.Value.Value); }
+            }
+            const string coords = "Coordinates are hidden, but the map still shows them";
+            t.Check("settings: coordinates hidden with the map on is said, on the check-up too, with the command that closes the gap", hidden.Contains(coords) && hiddenCheckup.Contains(coords) && hidden.Contains("/worldconfig allowMap false"), First(hidden, "Coordinates are hidden"));
+            t.Check("settings: with the map off as well, or coordinates shown, nothing is said about them", !mapOff.Contains(coords) && !classes.Contains(coords), null);
+            t.Check("settings: a recipe for one class at the anvil is said on the world page, with what it makes and the class", classSet && classes.Contains("for one class are made where the server doesn't check the class") && classes.Contains("(needs doctortesttrait)") && !classesCheckup.Contains("doctortesttrait"),
+                (classSet ? "" : "the recipe's class couldn't be set; ") + First(classes, "for one class") + " / " + First(classes, "doctortesttrait") + " / " + classesBefore + " such recipe(s) on this server before the test");
+            t.Check("settings: fire spread off is said on the world page, and not while it is on", fireOff.Contains("Fire spread is off, but lava still sets things alight") && !fireOn.Contains("Fire spread is off"), First(fireOff, "Fire spread is off"));
+            t.Check("settings: everything is back as it was", keys.All(k => (config.HasAttribute(k) ? (bool?)config.GetBool(k) : null) == was[k]) && Checks.ClassRecipesOutsideGrid(sapi).Count == classesBefore, null);
         }
 
         static void BagSlotTests(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi, string folder)
