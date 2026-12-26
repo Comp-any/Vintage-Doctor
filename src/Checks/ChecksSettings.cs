@@ -47,7 +47,7 @@ namespace VintageDoctor
         ///    still give positions. On the check-up too.
         ///  - Recipes for one class outside the crafting grid: only the player's own game checks the class at the
         ///    anvil, clay forming and knapping, and the barrel only when it knows who uses it. On the world page.
-        ///  - Fire spread off: lava still sets what is next to it alight. On the world page.
+        ///  - Fire spread off: lava still sets what is next to it alight. A note, on the check-up too.
         /// </summary>
         public static void HalfKeptSettings(DoctorContext x, bool full)
         {
@@ -81,17 +81,18 @@ namespace VintageDoctor
                     x.Explain(x.T("halfkept-class-why"));
                     x.Advice(x.T("halfkept-class-advice"));
                 }
-
-                // The game itself reads this one with "off" for a world that doesn't say.
-                if (!config.GetBool("allowFireSpread"))
-                {
-                    said++;
-                    x.Info(x.T("halfkept-fire-title"));
-                    x.Explain(x.T("halfkept-fire-why"));
-                }
-
-                if (said == 0) x.Ok(x.T("halfkept-ok"));
             }
+
+            // A note on the check-up too (the user asked, 2026-12-27): it is nobody's fault, so it is never more than a note.
+            // The game itself reads this one with "off" for a world that doesn't say.
+            if (!config.GetBool("allowFireSpread"))
+            {
+                said++;
+                x.Info(x.T("halfkept-fire-title"));
+                x.Explain(x.T("halfkept-fire-why"));
+            }
+
+            if (said == 0 && Listed(x, full)) x.Ok(x.T("halfkept-ok"));
         }
     }
 }

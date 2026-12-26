@@ -2851,7 +2851,7 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             var was = keys.ToDictionary(k => k, k => config.HasAttribute(k) ? (bool?)config.GetBool(k) : null);
             object recipe = Checks.StationRecipeLists(sapi).Where(l => l.list == "SmithingRecipes").SelectMany(l => l.recipes).FirstOrDefault(r => string.IsNullOrEmpty(Checks.RecipeMember(r, "RequiresTrait") as string));
             int classesBefore = Checks.ClassRecipesOutsideGrid(sapi).Count;
-            string hidden = "", hiddenCheckup = "", mapOff = "", classes = "", classesCheckup = "", fireOn = "", fireOff = "";
+            string hidden = "", hiddenCheckup = "", mapOff = "", classes = "", classesCheckup = "", fireOn = "", fireOff = "", fireOffCheckup = "";
             bool classSet = false;
             try
             {
@@ -2865,7 +2865,7 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
                 Checks.SetRecipeMember(recipe, "RequiresTrait", null);
                 fireOn = Said(true);
                 config.SetBool("allowFireSpread", false);
-                fireOff = Said(true);
+                fireOff = Said(true); fireOffCheckup = Said(false);
             }
             finally
             {
@@ -2877,7 +2877,8 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             t.Check("settings: with the map off as well, or coordinates shown, nothing is said about them", !mapOff.Contains(coords) && !classes.Contains(coords), null);
             t.Check("settings: a recipe for one class at the anvil is said on the world page, with what it makes and the class", classSet && classes.Contains("for one class are made where the server doesn't check the class") && classes.Contains("(needs doctortesttrait)") && !classesCheckup.Contains("doctortesttrait"),
                 (classSet ? "" : "the recipe's class couldn't be set; ") + First(classes, "for one class") + " / " + First(classes, "doctortesttrait") + " / " + classesBefore + " such recipe(s) on this server before the test");
-            t.Check("settings: fire spread off is said on the world page, and not while it is on", fireOff.Contains("Fire spread is off, but lava still sets things alight") && !fireOn.Contains("Fire spread is off"), First(fireOff, "Fire spread is off"));
+            const string fire = "Fire spread is off, but lava still sets things alight";
+            t.Check("settings: fire spread off is said as a note, on the check-up too, and not while it is on", fireOff.Contains(fire) && fireOffCheckup.Contains(fire) && !fireOn.Contains("Fire spread is off"), First(fireOffCheckup, "Fire spread is off"));
             t.Check("settings: everything is back as it was", keys.All(k => (config.HasAttribute(k) ? (bool?)config.GetBool(k) : null) == was[k]) && Checks.ClassRecipesOutsideGrid(sapi).Count == classesBefore, null);
         }
 
