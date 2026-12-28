@@ -54,7 +54,7 @@ namespace VintageDoctor
             Piles = new PileWatch(api, Snapshot);
             api.Event.RegisterGameTickListener(_ => Piles.Look(), 60000);
             api.Event.RegisterGameTickListener(_ => { if (LeakTrace.Running) LeakTrace.Tick(api); }, 500);
-            LeakTrace.OnFinished = () => { ForgetEvidence(); if (dialog != null && dialog.IsOpened()) OpenDoctor(Checks.TopicPiles, ""); };
+            LeakTrace.OnFinished = () => { ForgetEvidence(); if (dialog != null && dialog.IsOpened()) OpenDoctor(Checks.TopicLeaks, ""); };
             api.Event.RegisterGameTickListener(_ => { Ticks.Tick(); MemoryTrend.Tick(); if (Profile.Running) Profile.Tick(); if (Net.Running) Net.Tick(); }, 1);
             api.Event.RegisterGameTickListener(_ => Net.Sample(), 1000);
             Profile.OnFinished = _ => { if (dialog != null && dialog.IsOpened()) OpenDoctor(Checks.TopicPerf, ""); };
