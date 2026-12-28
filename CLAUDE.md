@@ -10,6 +10,8 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   from a session, so everything is pushed to the branch `ci-results-<branch>` (build.log, selftest.txt, every page as
   text, the server's log, the zip). Read that branch after a run.
 - **It runs on pushes to main, work/** and ci/**.** Work on a `work/...` branch, read its results, then merge into main.
+- Base's kit/docs/doctor.md (Comp-any/Base) lists what the doctor finds, for mod authors. A release that adds or changes a check or a fix
+  updates that page too, with the new version at its top.
 - **Publishing:** bump `version` in modinfo.json and `<Version>` in VintageDoctor.csproj, add a `## <version>` section
   to CHANGELOG.md (it becomes the release notes and the Mod DB changelog), merge to main, then
   `gh workflow run build.yml -R Comp-any/Vintage-Doctor --ref main -f release=true`. Publish every version whose run passes.
