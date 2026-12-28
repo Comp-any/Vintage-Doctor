@@ -34,6 +34,7 @@ namespace VintageDoctor
             Add("doctor:delete-crashes", DeleteCrashes);
             Add("doctor:profile", Profile);
             Add("doctor:netmeasure", NetMeasure);
+            Add("doctor:leaktrace", TraceLeaks);
             if (api.Side == EnumAppSide.Server)
             {
                 Add("doctor:remove-items", RemoveItems);
@@ -216,6 +217,17 @@ namespace VintageDoctor
             if (p.Running) return x.T("fix-profile-running", p.SecondsLeft);
             if (!p.Start(x.Api.World, seconds)) return x.Failed(x.T("fix-profile-failed", p.Error ?? "?"));
             return x.T("fix-profile-started", p.Seconds);
+        }
+
+        /// <summary>Has the game note where each model and texture is made for a while, to say whose the lost ones are (1.18.0).</summary>
+        static string TraceLeaks(DoctorFixContext x)
+        {
+            if (x.Side != EnumAppSide.Client) return x.Failed(x.T("fix-leaktrace-server"));
+            int.TryParse(x.Argument, NumberStyles.Integer, CultureInfo.InvariantCulture, out int seconds);
+            if (seconds <= 0) seconds = 120;
+            LeakTrace trace = x.Doctor.LeakTrace;
+            if (!trace.Start(seconds)) return x.T("lost-tracing", trace.SecondsLeft);
+            return x.T("fix-leaktrace-started", trace.SecondsLeft + 1);
         }
 
         /// <summary>Counts the network traffic by kind and by mod for a while (1.9.0).</summary>

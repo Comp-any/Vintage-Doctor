@@ -2,6 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
+using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 
 // A mod that is broken on purpose, for the doctor's "sick server" test: it writes the same error three times, throws once
@@ -27,6 +28,17 @@ namespace DoctorCrashy
             // recipes off often does it: the anvil doesn't go by that mark and goes on offering it.
             bool marked = false;
             api.Event.RegisterGameTickListener(_ => { if (marked) return; marked = true; Guard(() => SwitchOff(api)); }, 100);
+            // A block's object that isn't in the world and still ticks and hears of events, the way one is left when a
+            // mod forgets to call the game's own clean-up; and far too much kept with one piece of land.
+            var lost = new LostBox { Pos = new BlockPos(5, 5, 5, 0) };
+            api.Event.RegisterGameTickListener(lost.Tick, lost.Pos, null, 1000);
+            api.Event.DidBreakBlock += lost.Broken;
+            bool kept = false;
+            api.Event.RegisterGameTickListener(_ =>
+            {
+                if (kept) return;
+                foreach (IServerChunk land in api.WorldManager.AllLoadedChunks.Values) { land.SetModdata("doctorcrashy-history", new byte[200000]); kept = true; break; }
+            }, 100);
             // A step in making new land that takes far too long, for the doctor's measured run to find whose it is.
             api.Event.ChunkColumnGeneration(SlowLand, EnumWorldGenPass.Vegetation, "standard");
             // Two texts of the doctorsick mod with formatting tags out of place, read by the game's own parser the
@@ -35,6 +47,12 @@ namespace DoctorCrashy
             Vintagestory.API.Common.VtmlParser.Tokenize(api.Logger, "Pull the lever -> the gate opens");   // font-ok: the broken text the test is about
             Vintagestory.API.Common.VtmlParser.Tokenize(api.Logger, "<strong>Hot!</font> Don't touch");
             throw new MissingMethodException("Method not found: 'Void Vintagestory.API.Common.DoesNotExist.Gone()'.");
+        }
+
+        class LostBox : BlockEntity
+        {
+            public void Tick(float dt) { }
+            public void Broken(IServerPlayer byPlayer, int oldBlockId, BlockSelection at) { }
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]

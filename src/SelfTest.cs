@@ -157,6 +157,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("bag slots the player's game doesn't know of", () => BagSlotTests(t, doctor, sapi, folder));
             t.Guard("recipes marked as off that the game still uses", () => SwitchedOffRecipeTests(t, doctor, sapi));
             t.Guard("world settings the game only half keeps to", () => HalfKeptSettingsTests(t, doctor, sapi));
+            t.Guard("what piles up", () => PileTests(t, doctor, sapi, folder));
             if (ci) t.Guard("fixes on the real server", () => RealFixes(t, doctor, sapi));
             else t.Skip("fixes on the real server", "only with SelfTestOnStart");
 
@@ -1049,6 +1050,15 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             File.WriteAllText(Path.Combine(folder, "sick-checkup.txt"), checkup);
             string sickMod = SickPage(doctor, sapi, ev, folder, Checks.TopicMod, "doctorsick", "sick-mod-doctorsick");
 
+            {
+                int wait = PileWatch.GoneForMs;
+                try { PileWatch.GoneForMs = 0; doctor.Piles.Look(); doctor.Piles.Look(); }
+                finally { PileWatch.GoneForMs = wait; }
+                string leaks = SickPage(doctor, sapi, ev, folder, Checks.TopicPiles, "", "sick-leaks");
+                t.Check("sick: a block that is gone but still ticks and still hears of events is told to its mod", leaks.Contains("Doctor Crashy left 2 thing(s) running") && leaks.Contains("LostBox: its regular tick still runs") && leaks.Contains("LostBox: it is still told of the game's events"),
+                    First(leaks, "LostBox") + " " + doctor.Piles.Error);
+                t.Check("sick: a mod that keeps a lot with a piece of land is named, with how much", leaks.Contains("Doctor Crashy keeps 195 KB with one piece of land") && leaks.Contains("doctorcrashy-history"), First(leaks, "piece of land"));
+            }
             t.Check("sick: a mod that failed to start is named, with its error", startup.Contains("Doctor Crashy threw an error while starting: Method not found"), First(startup, "threw an error"));
             t.Check("sick: the error is explained", startup.Contains("built for a different version"));
             t.Check("sick: the part of the mod the game gave up on is named", startup.Contains("Not started: ") && startup.Contains("DoctorCrashy"), First(startup, "Not started"));
@@ -2838,6 +2848,106 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
         /// World settings the game only half keeps to (ChecksSettings.cs): the world is put in each state for a moment,
         /// and an anvil recipe is given a class, then everything is put back as it was.
         /// </summary>
+        // ---------------------------------------------------------------- what piles up (1.18.0)
+
+        /// <summary>Stands for a mod's static field that holds on to something of an earlier world.</summary>
+        static object heldForTheTest;
+        sealed class Holder { public object Inner; }
+        static int patchedRuns;
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        static void PatchedForTheTest() { }
+        static void PatchForTheTest() => patchedRuns++;
+
+        static void PileTests(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi, string folder)
+        {
+            // Growth, from made-up samples a minute apart.
+            List<(double, int)> Samples(int n, System.Func<int, int> f) => Enumerable.Range(0, n).Select(i => ((double)i, f(i))).ToList();
+            var flat = Samples(60, i => 400);
+            t.Check("growing: steady growth over an hour is seen", PileWatch.Growing(Samples(60, i => 50 + i * 5), flat, 60));
+            t.Check("growing: not in the first half hour", !PileWatch.Growing(Samples(30, i => 50 + i * 5), flat, 60));
+            t.Check("growing: what goes up and down isn't a leak", !PileWatch.Growing(Samples(60, i => 100 + i % 10 * 20), flat, 60));
+            t.Check("growing: what filled up and stopped isn't a leak", !PileWatch.Growing(Samples(60, i => 50 + Math.Min(i, 20) * 10), flat, 60));
+            t.Check("growing: a few aren't worth a word", !PileWatch.Growing(Samples(60, i => i / 2), flat, 60));
+            t.Check("growing: more of everything because more land is loaded isn't a leak", !PileWatch.Growing(Samples(60, i => 50 + i * 5), Samples(60, i => 400 + i * 40), 60));
+
+            // The game's lines about lost models, as it writes them; the trace names a class of this mod.
+            var lines = LeakLines.Read(new[]
+            {
+                "28.12.2026 10:00:00 [Debug] MeshRef with vao id 12 with 36 indices is leaking memory, missing call to Dispose. Set env var VAO_DEBUG_DISPOSE to get allocation trace.",
+                "28.12.2026 10:00:01 [Debug] Texture with texture id 7 is leaking memory, missing call to Dispose. Set env var TEXTURE_DEBUG_DISPOSE to get allocation trace.",
+                "28.12.2026 10:00:02 [Debug] MeshRef with vao id 13 with 36 indices is leaking memory, missing call to Dispose. Allocated at    at System.Environment.get_StackTrace()",
+                "   at Vintagestory.Client.NoObf.VAO..ctor()",
+                "   at VintageDoctor.NetWatch.Sample() in /src/NetWatch.cs:line 10.",
+                "28.12.2026 10:00:03 [Debug] something else",
+                "   at VintageDoctor.NetWatch.Sample()",
+                "28.12.2026 10:00:04 [Debug] Loaded sound vintagedoctor:sounds/hum.ogg is leaking memory, missing call to Dispose()"
+            }, doctor.Snapshot());
+            t.Check("lost: models and textures without a trace are counted", lines.Models == 1 && lines.Textures == 1 && lines.Traced == 1, lines.Models + " " + lines.Textures + " " + lines.Traced);
+            t.Check("lost: a trace names the mod and its method", lines.Groups.Any(g => g.Kind == "model" && g.Mod == "vintagedoctor" && g.Where == "VintageDoctor.NetWatch.Sample" && g.Count == 1), string.Join("; ", lines.Groups.Select(g => g.Kind + " " + g.Mod + " " + g.Where)));
+            t.Check("lost: a sound's own name names the mod", lines.Groups.Any(g => g.Kind == "sound" && g.Mod == "vintagedoctor" && g.Where == "vintagedoctor:sounds/hum.ogg"));
+
+            // An earlier world held through a static field, two steps away.
+            object world = new object();
+            var here = new[] { ("vintagedoctor", typeof(SelfTest).Assembly) };
+            t.Check("old world: nothing holds one that isn't held", OldWorlds.Holders(new[] { world }, here, 5000).Count == 0);
+            heldForTheTest = new List<object> { new Holder { Inner = world } };
+            var holders = OldWorlds.Holders(new[] { world }, here, 5000);
+            t.Check("old world: the static field that leads to it is named", holders.Count == 1 && holders[0].field == "SelfTest.heldForTheTest", string.Join("; ", holders.Select(h => h.field)));
+            heldForTheTest = null;
+            OldWorlds.Leaving(world);
+            t.Check("old world: one still there after a clean-up is noticed", OldWorlds.Alive(0).Count == 1 && OldWorlds.Alive(1000000).Count == 0);
+            OldWorlds.Forget();
+            GC.KeepAlive(world);
+
+            // A patch put on twice really runs twice, and is found.
+            var harmony = new HarmonyLib.Harmony("vintagedoctor.selftest.twice");
+            var place = HarmonyLib.AccessTools.Method(typeof(SelfTest), nameof(PatchedForTheTest));
+            var patch = new HarmonyLib.HarmonyMethod(HarmonyLib.AccessTools.Method(typeof(SelfTest), nameof(PatchForTheTest)));
+            try
+            {
+                harmony.Patch(place, prefix: patch);
+                bool once = !RepeatedPatch.Find(doctor.Snapshot()).Any(r => r.Method == "SelfTest.PatchForTheTest");
+                harmony.Patch(place, prefix: patch);
+                patchedRuns = 0;
+                PatchedForTheTest();
+                var twice = RepeatedPatch.Find(doctor.Snapshot()).Where(r => r.Method == "SelfTest.PatchForTheTest").ToList();
+                t.Check("patched twice: the second copy stays and both run", patchedRuns == 2, patchedRuns + " runs");
+                t.Check("patched twice: found, with the mod and the place, and not when it is there once", once && twice.Count == 1 && twice[0].Times == 2 && twice[0].Mod == "vintagedoctor" && twice[0].Place == "SelfTest.PatchedForTheTest", twice.Count + "");
+            }
+            finally { harmony.Unpatch(place, HarmonyLib.HarmonyPatchType.All, "vintagedoctor.selftest.twice"); }
+
+            // The cards that only a player's game can fill, from made-up findings.
+            var x = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Client, Ev = doctor.EvidenceNow(false) };
+            var made = new PileWatch(sapi, doctor.Snapshot) { SoundsPlaying = 240 };
+            made.Sounds.Add(new PileWatch.SoundCount { Name = "game:sounds/hum", Count = 230, Stopped = 200 });
+            Checks.SoundsPlaying(x, made, false);
+            Checks.OldWorldCards(x, 1, holders);
+            x.Ev.Leaks = lines;
+            Checks.LostModels(x, true);
+            x.Ev.Leaks = null;
+            string cards = x.R.PlainText(sapi.World);
+            File.WriteAllText(Path.Combine(folder, "leak-cards.txt"), cards);
+            t.Check("cards: sounds, an old world and lost models are told", cards.Contains("240 sounds are playing at once") && cards.Contains("230×  game:sounds/hum") && cards.Contains("SelfTest.heldForTheTest")
+                && cards.Contains("lost 2 model(s)") && cards.Contains("1 model(s) and 1 texture(s) were lost"), cards.Replace("\n", " / "));
+
+            // The real server, looked at twice: nothing here leaves anything behind.
+            int wait = PileWatch.GoneForMs;
+            try
+            {
+                PileWatch.GoneForMs = 0;
+                doctor.Piles.Look();
+                doctor.Piles.Look();
+            }
+            finally { PileWatch.GoneForMs = wait; }
+            t.Check("leaks real: the game's lists could be read", doctor.Piles.Error == null && doctor.Piles.Looks >= 2 && doctor.Piles.History.Values.Any(s => s.Kind == "handlers" && s.Mod == "vintagedoctor") && doctor.Piles.Land.Last().count > 0,
+                (doctor.Piles.Error ?? "") + " " + string.Join(", ", doctor.Piles.History.Keys.Take(12)));
+            t.Check("leaks real: a look is quick", doctor.Piles.LastLookMs < 50, doctor.Piles.LastLookMs + " ms");
+            string page = doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicPiles, "").PlainText(sapi.World);
+            File.WriteAllText(Path.Combine(folder, "page-leaks.txt"), page);
+            // The sick server has a mod that does; there this part is looked at in its own test.
+            if (!doctor.Snapshot().Has("doctorcrashy")) t.Check("leaks real: a healthy server has nothing left behind", doctor.Piles.LeftBehind.All(l => l.Mod == null) && !page.Contains("left ") , page.Replace("\n", " / "));
+        }
+
         static void HalfKeptSettingsTests(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi)
         {
             ITreeAttribute config = sapi.World.Config;

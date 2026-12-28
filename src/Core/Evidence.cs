@@ -200,6 +200,8 @@ namespace VintageDoctor
         public WorldGenErrors WorldGenLog;
         /// <summary>For the log's errors about formatting tags: the text the game was showing, by error, where the debug or chat log had it.</summary>
         public Dictionary<string, string> TagTexts = new Dictionary<string, string>(StringComparer.Ordinal);
+        /// <summary>In the player's game: the game's lines about models, textures and sounds that were never given back.</summary>
+        public LeakLines Leaks;
         public long ReadMilliseconds;
 
         public static string LogFile(EnumAppSide side) => System.IO.Path.Combine(GamePaths.Logs, side == EnumAppSide.Client ? "client-main.log" : "server-main.log");
@@ -238,6 +240,7 @@ namespace VintageDoctor
             if (side == EnumAppSide.Server) ev.WorldGenLog = WorldGenErrors.Read(System.IO.Path.Combine(GamePaths.Logs, "server-worldgen.log"), mods);
             if (ev.Log?.TagErrors.Count > 0)
                 ev.TagTexts = TextTags.ShownTexts(GamePaths.Logs, side == EnumAppSide.Client ? "client" : "server", ev.Log.TagErrors.Select(t => t.message).Distinct().ToList());
+            if (side == EnumAppSide.Client) ev.Leaks = LeakLines.ReadFile(System.IO.Path.Combine(GamePaths.Logs, "client-debug.log"), mods);
             if (files)
             {
                 try { ev.Folder = FolderScan.Read(ModFolders(mods), mods); } catch (Exception e) { ev.Folder = new FolderScan(); ev.Folder.Errors.Add(e.Message); }

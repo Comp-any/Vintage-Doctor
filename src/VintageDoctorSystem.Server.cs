@@ -30,6 +30,8 @@ namespace VintageDoctor
             serverChannel.SetMessageHandler<DoctorRequestPacket>(OnRequest);
             BeginSession();
             Net = new NetWatch(api);
+            Piles = new PileWatch(api, Snapshot);
+            api.Event.RegisterGameTickListener(_ => Piles.Look(), 60000);
             api.Event.RegisterGameTickListener(_ => { Ticks.Tick(); MemoryTrend.Tick(); if (Profile.Running) Profile.Tick(); if (Net.Running) Net.Tick(); }, 1);
             api.Event.RegisterGameTickListener(_ => Net.Sample(), 1000);
             Profile.OnFinished = _ => OnProfileFinished();

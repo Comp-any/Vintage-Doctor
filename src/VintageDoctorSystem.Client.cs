@@ -51,6 +51,10 @@ namespace VintageDoctor
             clientChannel.SetMessageHandler<DoctorOpenPacket>(p => OpenDoctor(p?.Topic ?? "", p?.Arg ?? ""));
             BeginSession();
             Net = new NetWatch(api);
+            Piles = new PileWatch(api, Snapshot);
+            api.Event.RegisterGameTickListener(_ => Piles.Look(), 60000);
+            api.Event.RegisterGameTickListener(_ => { if (LeakTrace.Running) LeakTrace.Tick(api); }, 500);
+            LeakTrace.OnFinished = () => { ForgetEvidence(); if (dialog != null && dialog.IsOpened()) OpenDoctor(Checks.TopicPiles, ""); };
             api.Event.RegisterGameTickListener(_ => { Ticks.Tick(); MemoryTrend.Tick(); if (Profile.Running) Profile.Tick(); if (Net.Running) Net.Tick(); }, 1);
             api.Event.RegisterGameTickListener(_ => Net.Sample(), 1000);
             Profile.OnFinished = _ => { if (dialog != null && dialog.IsOpened()) OpenDoctor(Checks.TopicPerf, ""); };
@@ -275,6 +279,7 @@ namespace VintageDoctor
                 if (serverNetEndsAt > 0 && netMs <= -5000) serverNetEndsAt = 0;
                 int net = Math.Max(Net != null && Net.Running ? Math.Max(1, Net.SecondsLeft) : 0, serverNetEndsAt > 0 && netMs > 0 ? (int)Math.Ceiling(netMs / 1000.0) : 0);
                 if (net > 0) text = Lang.Get("vintagedoctor:gui-netmeasuring", net);
+                else if (LeakTrace.Running) text = Lang.Get("vintagedoctor:gui-leaktrace", Math.Max(1, LeakTrace.SecondsLeft));
             }
             dialog.SetProfiling(text == null ? null : GameFont.Drawable(text));
         }

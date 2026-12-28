@@ -48,6 +48,9 @@ namespace VintageDoctor
         public readonly MemoryWatch MemoryTrend = new MemoryWatch();
         /// <summary>The network traffic, sampled every second (1.9.0).</summary>
         public NetWatch Net;
+        /// <summary>What piles up while the world runs, looked at once a minute (1.18.0).</summary>
+        public PileWatch Piles;
+        public readonly LeakTrace LeakTrace = new LeakTrace();
         /// <summary>Times the making of new land when asked to (the server's side).</summary>
         public LandWatch Land;
         public string DataFolder { get; private set; }
@@ -537,6 +540,9 @@ namespace VintageDoctor
             try { Profile.Stop(); } catch { }
             try { Net?.Stop(); } catch { }
             try { Land?.Stop(); } catch { }
+            try { LeakTrace.Stop(); } catch { }
+            // Only a weak note is kept, to see later whether something still holds this world.
+            if (api?.Side == EnumAppSide.Client) OldWorlds.Leaving(api.World);
             if (api?.Side == EnumAppSide.Server) Checks.ForgetWorld();
             Checks.ForgetSounds();
             EndSession();
