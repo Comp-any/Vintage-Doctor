@@ -64,6 +64,7 @@ namespace VintageDoctor
             t.Check("leaks: a count that goes down again isn't one", Judge(MadeUp(range.Select(i => 60 + i % 20 * 5))).Count == 0);
             t.Check("leaks: one raid at the end isn't one, nor one at the start", Judge(MadeUp(range.Select(i => i > 50 ? 90 : 20))).Count == 0 && Judge(MadeUp(range.Select(i => i < 3 ? 20 + i * 30 : 80))).Count == 0);
             t.Check("leaks: growth while new land is loaded or players join isn't one", Judge(MadeUp(range.Select(i => 10 + i * 2), i => 400 + i * 20)).Count == 0 && Judge(MadeUp(range.Select(i => 10 + i * 2), null, i => 1 + i / 20)).Count == 0);
+            t.Check("leaks: growth while land is unloaded and players leave is one all the same", Judge(MadeUp(range.Select(i => 10 + i * 2), i => 400 - i * 5, i => i < 30 ? 3 : 1)).Count == 1);
             var late = Judge(MadeUp(range.Select(i => i < 20 ? 30 : 30 + (i - 20) * 3)));
             t.Check("leaks: the quiet time before it began isn't counted", late.Count == 1 && late[0].Minutes <= 41 && late[0].From == 30, late.Count == 0 ? "nothing" : late[0].Minutes + " min");
 
@@ -94,7 +95,7 @@ namespace VintageDoctor
                 return c.R.PlainText(sapi.World);
             }
             string saved = Text(c => Checks.SaveDataCheck(c, true, null, new List<SaveEntry> { new SaveEntry { Name = "ledger", Bytes = 200000 }, new SaveEntry { Name = "map", Bytes = 3000000, Owner = "game" } }, grown));
-            t.Check("save: the cards for one that grows and for a large one of the game's", saved.Contains(DoctorReport.WarnMark + " An unknown mod keeps more in the save every time") && saved.Contains(DoctorReport.InfoMark + " The game itself keeps"), First(saved, "every time") + " / " + First(saved, "under one name"));
+            t.Check("save: a card for one that grows, none for a large one of the game's own", saved.Contains(DoctorReport.WarnMark + " An unknown mod keeps more in the save every time") && !saved.Contains("The game itself keeps"), First(saved, "every time") + " / " + First(saved, "under one name"));
 
             // ---- 4: the fact the check stands on, asked of the game's own writer and reader, then the check.
             var high = new StartsHigh { Level = 0, On = false, Names = new List<string> { "b" }, Required = 0, Told = 0, Replaced = new List<string> { "b" } };
@@ -204,7 +205,7 @@ namespace VintageDoctor
             t.Check("sick leaks: listeners of machines that aren't in the world", leaky.Contains("Doctor Leaky left 12 listeners behind") && leaky.Contains("12×  DoctorLeaky.LeakyMachine.Turn"), First(leaky, "listeners behind"));
             t.Check("sick leaks: a big entry in the save, with its name", leaky.Contains("Doctor Leaky keeps 1") && leaky.Contains("in the save under one name") && leaky.Contains("doctorleaky-ledger"), First(leaky, "in the save"));
             t.Check("sick leaks: a saved class whose fields don't start at zero", leaky.Contains("For Doctor Leaky's author: 3 saved field(s)") && leaky.Contains("DoctorLeaky.LeakyNotes.Level starts at 3") && leaky.Contains("DoctorLeaky.LeakyNotes.Names is a list") && !leaky.Contains("Fine"), First(leaky, "saved field"));
-            t.Check("sick leaks: translations with other places for values", leaky.Contains(DoctorReport.WarnMark + " Doctor Leaky: 3 text(s) whose places for values don't fit") && leaky.Contains("raid-over in de: has {1}") && leaky.Contains("raid-coming in de: leaves out {0}") && leaky.Contains("raid-gap in English: skips {1}") && !leaky.Contains("raid-fine"),
+            t.Check("sick leaks: translations with other places for values", leaky.Contains(DoctorReport.WarnMark + " 3 text(s) whose places for values don't fit") && leaky.Contains("raid-over in de: has {1}") && leaky.Contains("raid-coming in de: leaves out {0}") && leaky.Contains("raid-gap in English: skips {1}") && !leaky.Contains("raid-fine"),
                 First(leaky, "places for values") + " / " + First(leaky, "raid-"));
             t.Check("sick leaks: data thrown away before the last save is a note that says it may be normal, and the system that stores first is left alone", leaky.Contains(DoctorReport.InfoMark + " Doctor Leaky may lose the last changes") && leaky.Contains("This may be normal for this mod")
                 && leaky.Contains("DoctorLeaky.DoctorLeakySystem.Save stores what is in ledger") && !leaky.Contains("DoctorTidySystem"), First(leaky, "last changes") + " / " + First(leaky, "stores what"));

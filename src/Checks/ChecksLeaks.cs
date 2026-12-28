@@ -98,6 +98,7 @@ namespace VintageDoctor
                 double minutes = w.Samples.Count == 0 ? 0 : w.Samples[w.Samples.Count - 1].Minutes;
                 if (minutes < w.WindowMinutes) x.Detail(x.T("leaks-early", N(minutes, "0"), N(w.WindowMinutes, "0")));
             }
+            if (full && all.Count > 0 && said > 0) x.Info(x.T("creatures-list", all.Count));
             if (full && all.Count > 0)
                 foreach (var g in all.GroupBy(e => e.Code.Domain).OrderByDescending(g => g.Count()).Take(20))
                     x.Detail(x.T("creatures-count", ModSnapshot.IsGameMod(g.Key) ? x.T("the-game") : x.ModName(g.Key), g.Count()));
@@ -151,6 +152,7 @@ namespace VintageDoctor
                 double minutes = w.Samples.Count == 0 ? 0 : w.Samples[w.Samples.Count - 1].Minutes;
                 if (minutes < w.WindowMinutes) x.Detail(x.T("leaks-early", N(minutes, "0"), N(w.WindowMinutes, "0")));
             }
+            if (full && all.Count > 0 && said > 0) x.Info(x.T("listeners-list", all.Count));
             if (full)
                 foreach (var g in all.GroupBy(l => l.Mod).OrderByDescending(g => g.Count()).Take(20))
                     x.Detail(x.T("listeners-count", x.ModName(g.Key), g.Count(), g.Count(l => l.Owner != null || l.AtBlock)));
@@ -177,7 +179,8 @@ namespace VintageDoctor
             {
                 if (onlyMod != null && e.Owner != onlyMod) continue;
                 bool grows = SaveData.Grows(sessions, e.Name, out long first);
-                if (e.Bytes < SaveData.Large && !grows) continue;
+                // The game's own (its lists of block and item numbers) are as big as the mods make them: only growth is worth a word.
+                if ((e.Bytes < SaveData.Large || e.Owner == SaveData.Game) && !grows) continue;
                 said++;
                 string title = grows ? x.T("savedata-grows", Owner(e), Size(e.Bytes), Size(first), SaveData.GrowSessions) : x.T("savedata-large", Owner(e), Size(e.Bytes));
                 if (e.Owner == SaveData.Game && title.Length > 0) title = char.ToUpperInvariant(title[0]) + title.Substring(1);
@@ -197,6 +200,7 @@ namespace VintageDoctor
                 return;
             }
             if (said == 0 && Listed(x, full)) x.Ok(x.T("savedata-ok", entries.Count, Size(entries.Sum(e => e.Bytes))));
+            if (full && said > 0) x.Info(x.T("savedata-list", entries.Count, Size(entries.Sum(e => e.Bytes))));
             if (full) foreach (SaveEntry e in entries.Take(60)) x.Detail(x.T("savedata-entry", Size(e.Bytes), DoctorReport.Safe(e.Name), Owner(e)));
         }
 

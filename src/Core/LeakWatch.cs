@@ -106,12 +106,12 @@ namespace VintageDoctor
             return Judge(Samples, counter, WindowMinutes, c.Floor, c.Growth);
         }
 
-        /// <summary>Whether two numbers of players or pieces of land are about the same.</summary>
-        static bool Steady(int least, int most, int slack) => most - least <= Math.Max(slack, least / 10);
+        /// <summary>Whether there were clearly more players or more land later on: that alone brings more of everything. Fewer explain nothing.</summary>
+        static bool Became(int then, int most, int slack) => most - then > Math.Max(slack, then / 10);
 
         /// <summary>
         /// Who has had more and more of something: from the newest sample back, as long as the count never went down and
-        /// players and loaded land stayed about the same, for at least <paramref name="window"/> minutes. One jump isn't a
+        /// neither players nor loaded land became more, for at least <paramref name="window"/> minutes. One jump isn't a
         /// leak (a raid that has just begun): it has to have grown in at least three of the four quarters of that time.
         /// </summary>
         public static List<LeakFinding> Judge(IList<LeakSample> samples, string counter, double window, int floor, int growth)
@@ -124,13 +124,12 @@ namespace VintageDoctor
                 int now = end.Of(key);
                 if (now < floor) continue;
                 int first = samples.Count - 1;
-                int leastLand = end.Land, mostLand = end.Land, leastPlayers = end.Players, mostPlayers = end.Players;
+                int mostLand = end.Land, mostPlayers = end.Players;
                 while (first > 0 && samples[first - 1].Of(key) <= samples[first].Of(key))
                 {
                     LeakSample s = samples[first - 1];
-                    leastLand = Math.Min(leastLand, s.Land); mostLand = Math.Max(mostLand, s.Land);
-                    leastPlayers = Math.Min(leastPlayers, s.Players); mostPlayers = Math.Max(mostPlayers, s.Players);
-                    if (!Steady(leastLand, mostLand, 20) || !Steady(leastPlayers, mostPlayers, 0)) break;
+                    if (Became(s.Land, mostLand, 20) || Became(s.Players, mostPlayers, 0)) break;
+                    mostLand = Math.Max(mostLand, s.Land); mostPlayers = Math.Max(mostPlayers, s.Players);
                     first--;
                 }
                 // The time before it began to grow isn't part of it.

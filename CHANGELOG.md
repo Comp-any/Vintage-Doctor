@@ -4,7 +4,7 @@
 
 Checks for what mods leave behind and what they keep, for any mod. They have a page of their own (`/doctor leaks`), are on the check-up under the mod they are about, and on each mod's own page.
 
-- **Creatures that pile up.** Once a minute the doctor counts the loaded creatures of every mod. When a mod's have only become more for half an hour or longer, while players and loaded land stayed about the same, it says how many, of which kinds and where most of them are. Forty or more of one kind within four blocks are said at once.
+- **Creatures that pile up.** Once a minute the doctor counts the loaded creatures of every mod. When a mod's have only become more for half an hour or longer, while neither players nor loaded land became more, it says how many, of which kinds and where most of them are. Forty or more of one kind within four blocks are said at once.
 - **Listeners that pile up.** Mods ask the game to call their code every so often. The doctor counts those requests and warns when a mod asks for more and more without taking any back, and when requests are left over from machines or creatures that are gone, with the method behind them.
 - **What each mod keeps in the save**, with its size and whose it is. A warning for one of more than 1 MB, and for one that was bigger at the start of each of the last five sessions.
 - **For mod authors: saved fields that don't start at zero.** The game leaves out a 0 or false when it writes a saved class, so a field that starts at 5 and was saved as 0 comes back as 5; a list that starts with entries gets them again. The doctor names those fields, as a note.

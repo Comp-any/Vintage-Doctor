@@ -924,7 +924,7 @@
   "creatures-grow-game": "There are more and more of the game's own creatures: {0} became {1} in {2} minutes, and there were never fewer",
   "creatures-kinds": "Which kinds: {0}",
   "creatures-where": "{0} of them around {1}",
-  "creatures-grow-why": "Players and loaded land stayed about the same in that time, so it isn't new land bringing its animals. Creatures that never leave cost time every tick, and they are saved with the world, so they are still there after a restart.",
+  "creatures-grow-why": "Neither players nor loaded land became more in that time, so it isn't new land bringing its animals. Creatures that never leave cost time every tick, and they are saved with the world, so they are still there after a restart.",
   "creatures-grow-advice": "Update {0}. If it goes on, tell its author with the copy button: whatever makes these creatures doesn't take them away again.",
   "creatures-grow-advice-game": "A mod that makes the game's creatures (raids, spawners, farms) is the likely reason; the kinds above say which one to look at.",
   "creatures-heap": "{0} creatures of one kind ({1}) stand on one spot, at {2}",
@@ -994,5 +994,8 @@
   "tabs-why": "When you take something from a creative tab your game only tells the server the place you clicked. The server hands out what its own list has in that place, so you get the wrong thing.",
   "tabs-advice": "Make sure your game and the server have the same version of the mod, with the same settings. If they do, tell its author with the copy button: something is put in the tab on one side only.",
   "tabs-ok": "The {0} creative tabs are the same in your game and on the server.",
-  "tabs-nobody": "Creative tabs are compared when a player with the doctor opens this page: it takes both sides."
+  "tabs-nobody": "Creative tabs are compared when a player with the doctor opens this page: it takes both sides.",
+  "creatures-list": "All loaded creatures, by mod ({0})",
+  "listeners-list": "All of mods' listeners, by mod ({0})",
+  "savedata-list": "Everything kept in the save ({0} thing(s), {1})"
 }

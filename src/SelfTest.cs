@@ -130,6 +130,8 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                 {
                     t.Guard("land on the sick server", () => MeasuredLand(t, doctor, sapi, folder, true));
                     Finish(t, doctor, sapi, folder);
+                    // Closed the way an owner does: the leaky mod writes down whether it is cleared up before it is asked to save.
+                    sapi.Event.RegisterCallback(_ => sapi.InjectConsole("/stop"), 3000);
                 });
                 return string.Join("\n", t.Lines) + "\n" + t.Passed + " passed, " + t.Failed + " failed so far; timing land follows";
             }
@@ -1367,7 +1369,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             string filesAfter = SickPage(doctor, sapi, after, folder, Checks.TopicFiles, "", "sick-files-after-fixes");
             t.Check("sick: after the fixes the Mods folder and the config files are clean", filesAfter.Contains("nothing wrong with them") && filesAfter.Contains("read without a problem"), First(filesAfter, DoctorReport.ProblemMark) + First(filesAfter, DoctorReport.WarnMark));
             int kept = Directory.Exists(Path.Combine(doctor.DataFolder, "backups")) ? Directory.GetFiles(Path.Combine(doctor.DataFolder, "backups"), "*", SearchOption.AllDirectories).Length : 0;
-            t.Check("sick: everything that was moved is in the backups, nothing deleted", kept == 10, kept + " files in the backups");
+            t.Check("sick: everything that was moved is in the backups, nothing deleted", kept == 11, kept + " files in the backups");
 
             // The crash reports are the one thing the doctor deletes outright, when its button is pressed.
             string crashFile = Evidence.CrashFile(EnumAppSide.Server);
