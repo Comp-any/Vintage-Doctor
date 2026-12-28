@@ -1,0 +1,18 @@
+{
+  "Sessions": [
+    {
+      "Time": "2026-12-28 10:41",
+      "GameVersion": "1.22.7",
+      "Mods": {
+        "doctorexample": "1.0.0",
+        "doctorexamplejson": "1.0.0",
+        "primitivesurvival": "5.1.4",
+        "vintagedoctor": "1.18.0"
+      },
+      "CleanExit": false,
+      "ClosedBy": null,
+      "ClosedWhy": null
+    }
+  ],
+  "CrashLogBytes": 0
+}
