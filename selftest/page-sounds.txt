@@ -1,0 +1,6 @@
+== Sounds ==
+A mod's blocks, items and creatures name the sounds they make, and the mod brings the sound files. The doctor went through 152 sound name(s) in use and 12 sound file(s) the mods bring: whether every name leads to a file, and whether every file is one the game can play.
+The game's own sound files aren't on this server (a server plays nothing), so names of the game's sounds were left alone here. Asked from a game that has Vintage Doctor, this page looks at those too.
+✓ Sounds: the 2 sound name(s) the mods' blocks, items and creatures use all lead to a file, and the 12 sound file(s) the mods bring are all of the kind the game plays.
+
+152 names in use, 2 judged; the game's sound files here: 0, mods': 12; mods' files looked into: 12; sets: 31 (soundconfig.json read: True); missing: none; can't be played: 0; stereo: 0; long: 0
