@@ -28,7 +28,7 @@ namespace VintageDoctor
         /// <summary>One kind of thing a gone block or creature left behind.</summary>
         public sealed class Left
         {
-            /// <summary>"tick", "handler" or "poi" (a place creatures are told of).</summary>
+            /// <summary>"handler" or "poi" (a place creatures are told of). Ticks are told by <see cref="TickListeners"/>.</summary>
             public string Kind;
             /// <summary>The class it belongs to, the mod that class is from (null: the game's own), and where some of them were.</summary>
             public string Type, Mod;
@@ -217,17 +217,6 @@ namespace VintageDoctor
                 foreach (object manager in managers)
                 {
                     if (manager == null) continue;
-                    foreach (string listName in new[] { "GameTickListenersEntity", "GameTickListenersBlock" })
-                    {
-                        if (!(Get(manager, listName) is IList ticks)) continue;
-                        for (int i = 0; i < ticks.Count; i++)
-                        {
-                            object tick = ticks[i];
-                            if (tick == null) continue;
-                            Delegate d = Get(tick, "Handler") as Delegate ?? Get(tick, "HandlerBare") as Delegate;
-                            if (d != null) Judge(found, "tick", OwnerOf(d), d.Method, now);
-                        }
-                    }
                     foreach (Delegate d in Handlers(manager))
                     {
                         object owner = OwnerOf(d);

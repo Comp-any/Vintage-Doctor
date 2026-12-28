@@ -1,0 +1,7 @@
+{
+  "code": "raider",
+  "class": "DoctorLeakyRaider",
+  "hitboxSize": { "x": 0.6, "y": 1.8 },
+  "client": { "renderer": "Shape", "shape": { "base": "game:block/basic/cube" }, "behaviors": [] },
+  "server": { "behaviors": [] }
+}

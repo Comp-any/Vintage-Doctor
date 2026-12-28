@@ -20,7 +20,7 @@ namespace VintageDoctor
     /// page is built from the real server's own logs, and the API is used the way another mod would. Results go to
     /// ModData/vintagedoctor/selftest (selftest.txt and one text per page).
     /// </summary>
-    public static class SelfTest
+    public static partial class SelfTest
     {
         sealed class Run_
         {
@@ -130,6 +130,8 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                 {
                     t.Guard("land on the sick server", () => MeasuredLand(t, doctor, sapi, folder, true));
                     Finish(t, doctor, sapi, folder);
+                    // Closed the way an owner does: the leaky mod writes down whether it is cleared up before it is asked to save.
+                    sapi.Event.RegisterCallback(_ => sapi.InjectConsole("/stop"), 3000);
                 });
                 return string.Join("\n", t.Lines) + "\n" + t.Passed + " passed, " + t.Failed + " failed so far; timing land follows";
             }
@@ -158,6 +160,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("recipes marked as off that the game still uses", () => SwitchedOffRecipeTests(t, doctor, sapi));
             t.Guard("world settings the game only half keeps to", () => HalfKeptSettingsTests(t, doctor, sapi));
             t.Guard("what piles up", () => PileTests(t, doctor, sapi, folder));
+            t.Guard("what mods leave behind and keep", () => LeakTests(t, doctor, sapi, folder));
             if (ci) t.Guard("fixes on the real server", () => RealFixes(t, doctor, sapi));
             else t.Skip("fixes on the real server", "only with SelfTestOnStart");
 
@@ -243,6 +246,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                         t.Check("network: the page has the measure button and the perf page a button to it", text.Contains("fix doctor:netmeasure")
                             && doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicPerf, "").PlainText(sapi.World).Contains("/doctor network"), null);
                     });
+                    if (ci) t.Guard("what mods leave behind, sampled", () => LeakSamplesHealthy(t, doctor));
                     whatCameLater();
                     landThenFinish();
                 }, 8000);
@@ -1049,13 +1053,14 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             string checkup = doctor.CheckUp(doctor.BuildPage(ev, null, "en", Pages.Overview, ""), ev, null, "en").PlainText(sapi.World);
             File.WriteAllText(Path.Combine(folder, "sick-checkup.txt"), checkup);
             string sickMod = SickPage(doctor, sapi, ev, folder, Checks.TopicMod, "doctorsick", "sick-mod-doctorsick");
+            t.Guard("the leaky mod", () => SickLeaks(t, doctor, sapi, ev, folder, checkup));
 
             {
                 int wait = PileWatch.GoneForMs;
                 try { PileWatch.GoneForMs = 0; doctor.Piles.Look(); doctor.Piles.Look(); }
                 finally { PileWatch.GoneForMs = wait; }
-                string leaks = SickPage(doctor, sapi, ev, folder, Checks.TopicPiles, "", "sick-leaks");
-                t.Check("sick: a block that is gone but still ticks and still hears of events is told to its mod", leaks.Contains("Doctor Crashy left 2 thing(s) running") && leaks.Contains("LostBox: its regular tick still runs") && leaks.Contains("LostBox: it is still told of the game's events"),
+                string leaks = SickPage(doctor, sapi, ev, folder, Checks.TopicLeaks, "", "sick-piles");
+                t.Check("sick: a block that is gone but still hears of events is told to its mod", leaks.Contains("Doctor Crashy left 1 thing(s) running") && leaks.Contains("LostBox: it is still told of the game's events"),
                     First(leaks, "LostBox") + " " + doctor.Piles.Error);
                 t.Check("sick: a mod that keeps a lot with a piece of land is named, with how much", leaks.Contains("Doctor Crashy keeps 195 KB with one piece of land") && leaks.Contains("doctorcrashy-history"), First(leaks, "piece of land"));
             }
@@ -1374,7 +1379,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             string filesAfter = SickPage(doctor, sapi, after, folder, Checks.TopicFiles, "", "sick-files-after-fixes");
             t.Check("sick: after the fixes the Mods folder and the config files are clean", filesAfter.Contains("nothing wrong with them") && filesAfter.Contains("read without a problem"), First(filesAfter, DoctorReport.ProblemMark) + First(filesAfter, DoctorReport.WarnMark));
             int kept = Directory.Exists(Path.Combine(doctor.DataFolder, "backups")) ? Directory.GetFiles(Path.Combine(doctor.DataFolder, "backups"), "*", SearchOption.AllDirectories).Length : 0;
-            t.Check("sick: everything that was moved is in the backups, nothing deleted", kept == 10, kept + " files in the backups");
+            t.Check("sick: everything that was moved is in the backups, nothing deleted", kept == 11, kept + " files in the backups");
 
             // The crash reports are the one thing the doctor deletes outright, when its button is pressed.
             string crashFile = Evidence.CrashFile(EnumAppSide.Server);
@@ -2310,7 +2315,7 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             var pages = new List<(string topic, string arg)>
             {
                 (Pages.Overview, ""), ("deep", ""), (Checks.TopicCrash, ""), (Checks.TopicStartup, ""), (Checks.TopicLog, ""), (Checks.TopicLog, firstMod), (Checks.TopicMods, ""),
-                (Checks.TopicMod, DoctorApi.ModId), (Checks.TopicMod, firstMod), (Checks.TopicMod, "nosuchmod"), (Checks.TopicPerf, ""), (Checks.TopicNetwork, ""), (Checks.TopicFiles, ""), (Checks.TopicPatches, ""), (Checks.TopicClashes, ""),
+                (Checks.TopicMod, DoctorApi.ModId), (Checks.TopicMod, firstMod), (Checks.TopicMod, "nosuchmod"), (Checks.TopicPerf, ""), (Checks.TopicNetwork, ""), (Checks.TopicLeaks, ""), (Checks.TopicFiles, ""), (Checks.TopicPatches, ""), (Checks.TopicClashes, ""),
                 (Checks.TopicChanges, ""), (Checks.TopicWorld, ""), (Checks.TopicItem, "game:ingot-copper"), (Checks.TopicItem, "game:nosuchitem"), (Checks.TopicItem, ""), (Checks.TopicBlock, ""),
                 (Checks.TopicCraft, "game:axe-copper"), (Checks.TopicCraft, "game:ingot-copper"), (Pages.BugReportTopic, ""), (Pages.BugReportTopic, firstMod), (Pages.Api, ""),
                 ("example-tanks", ""), ("example-pipes", ""), ("nosuchpage", ""), (firstMod, ""), ("game:ingot-copper", "")
@@ -2942,10 +2947,10 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             t.Check("leaks real: the game's lists could be read", doctor.Piles.Error == null && doctor.Piles.Looks >= 2 && doctor.Piles.History.Values.Any(s => s.Kind == "handlers" && s.Mod == "vintagedoctor") && doctor.Piles.Land.Last().count > 0,
                 (doctor.Piles.Error ?? "") + " " + string.Join(", ", doctor.Piles.History.Keys.Take(12)));
             t.Check("leaks real: a look is quick", doctor.Piles.LastLookMs < 50, doctor.Piles.LastLookMs + " ms");
-            string page = doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicPiles, "").PlainText(sapi.World);
-            File.WriteAllText(Path.Combine(folder, "page-leaks.txt"), page);
+            string page = doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicLeaks, "").PlainText(sapi.World);
+            File.WriteAllText(Path.Combine(folder, "page-piles.txt"), page);
             // The sick server has a mod that does; there this part is looked at in its own test.
-            if (!doctor.Snapshot().Has("doctorcrashy")) t.Check("leaks real: a healthy server has nothing left behind", doctor.Piles.LeftBehind.All(l => l.Mod == null) && !page.Contains("left ") , page.Replace("\n", " / "));
+            if (!doctor.Snapshot().Has("doctorcrashy")) t.Check("leaks real: a healthy server has nothing left behind", doctor.Piles.LeftBehind.All(l => l.Mod == null) && page.Contains("Nothing found that mods leave running"), page.Replace("\n", " / "));
         }
 
         static void HalfKeptSettingsTests(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi)

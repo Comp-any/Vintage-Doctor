@@ -1,0 +1,6 @@
+{
+  "raid-coming": "Ein Angriff kommt von {1}",
+  "raid-over": "Der Angriff ist nach {0} von {1} Minuten vorbei",
+  "raid-gap": "{0} Angreifer und {2} Wachen",
+  "raid-fine": "Von {1} wurden {0} genommen"
+}

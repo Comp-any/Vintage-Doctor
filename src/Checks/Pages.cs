@@ -25,7 +25,7 @@ namespace VintageDoctor
         public static readonly string[] Topics =
         {
             Overview, Checks.TopicCrash, Checks.TopicStartup, Checks.TopicLog, Checks.TopicMods, Checks.TopicMod, Checks.TopicPerf, Checks.TopicFiles,
-            Checks.TopicPatches, Checks.TopicClashes, Checks.TopicChanges, Checks.TopicWorld, Checks.TopicItem, Checks.TopicBlock, Checks.TopicCraft, Checks.TopicHotkeys, Checks.TopicNetwork, Checks.TopicDeepScan, Checks.TopicSounds, Checks.TopicPiles, BugReportTopic, Api
+            Checks.TopicPatches, Checks.TopicClashes, Checks.TopicChanges, Checks.TopicWorld, Checks.TopicItem, Checks.TopicBlock, Checks.TopicCraft, Checks.TopicHotkeys, Checks.TopicLeaks, Checks.TopicNetwork, Checks.TopicDeepScan, Checks.TopicSounds, BugReportTopic, Api
         };
 
         public static string Canonical(string topic)
@@ -48,8 +48,8 @@ namespace VintageDoctor
                 case "recipe": case "crafting": return Checks.TopicCraft;
                 case "keys": case "hotkey": return Checks.TopicHotkeys;
                 case "net": case "bandwidth": case "traffic": case "ping": case "connection": return Checks.TopicNetwork;
+                case "leak": case "memory": case "growing": case "piles": case "leftovers": case "listeners": case "save": case "savedata": return Checks.TopicLeaks;
                 case "sound": case "audio": case "music": return Checks.TopicSounds;
-                case "memory": case "growing": return Checks.TopicPiles;
                 case "report": case "bug": return BugReportTopic;
                 default: return topic;
             }
@@ -122,7 +122,7 @@ namespace VintageDoctor
                     if (!(server && x.SameProcess)) Checks.Guarded(x, "network", () => { x.Section(x.T("sec-net")); Checks.Network(x, false); });
                     break;
                 case Checks.TopicNetwork: Checks.Guarded(x, "network", () => Checks.Network(x, true)); break;
-                case Checks.TopicPiles: Checks.Guarded(x, "leaks", () => Checks.Piles(x, true)); break;
+                case Checks.TopicLeaks: Checks.Leaks(x); break;
                 case Checks.TopicFiles:
                     if (server && x.SameProcess) break;
                     Checks.Guarded(x, "folder", () => Checks.Folder(x, true));
@@ -135,6 +135,8 @@ namespace VintageDoctor
                 case Checks.TopicClashes:
                     Checks.Guarded(x, "clashes", () => Checks.Clashes(x, true));
                     Checks.Guarded(x, "tags", () => Checks.TextTagsCheck(x, true));
+                    Checks.Guarded(x, "translations", () => Checks.PlacesCheck(x, true));
+                    if (server) Checks.Guarded(x, "creative tabs", () => Checks.TabsCheck(x, true));
                     if (server || !x.Doctor.ServerAnswers) Checks.Guarded(x, "conflicts", () => Checks.Conflicts(x));
                     if (!(server && x.SameProcess)) Checks.Guarded(x, "patches", () => Checks.CodePatches(x, false));
                     if (server) Checks.Guarded(x, "jsonpatches", () => Checks.JsonPatchOverlaps(x));
@@ -356,6 +358,14 @@ namespace VintageDoctor
             Checks.Guarded(x, "names", () => Checks.MissingNames(x));
             if (Checks.SoundsHere(x)) Checks.Guarded(x, "sounds", () => Checks.Sounds(x, false));
             Checks.Guarded(x, "tags", () => Checks.TextTagsCheck(x, false));
+            Checks.Guarded(x, "translations", () => Checks.PlacesCheck(x, false));
+            Checks.Guarded(x, "creative tabs", () => Checks.TabsCheck(x, false));
+            Checks.Guarded(x, "creatures left behind", () => Checks.CreaturesCheck(x, false));
+            Checks.Guarded(x, "tick listeners", () => Checks.ListenersCheck(x, false));
+            Checks.Guarded(x, "what mods keep in the save", () => Checks.SaveDataCheck(x, false));
+            Checks.Guarded(x, "map marks", () => Checks.MarksCheck(x, false));
+            Checks.Guarded(x, "saving when the world closes", () => Checks.SaveOnCloseCheck(x, false));
+            Checks.Guarded(x, "saved classes", () => Checks.SavedClassesCheck(x, false));
             if (!x.SameProcess)
             {
                 Checks.Guarded(x, "patches", () => Checks.CodePatches(x, false));
@@ -388,6 +398,9 @@ namespace VintageDoctor
             }
             Checks.Guarded(x, "sounds", () => Checks.Sounds(x, false));
             Checks.Guarded(x, "tags", () => Checks.TextTagsCheck(x, false));
+            Checks.Guarded(x, "translations", () => Checks.PlacesCheck(x, false));
+            Checks.Guarded(x, "tick listeners", () => Checks.ListenersCheck(x, false));
+            Checks.Guarded(x, "saved classes", () => Checks.SavedClassesCheck(x, false));
             Checks.Guarded(x, "patches", () => Checks.CodePatches(x, false));
             Checks.Guarded(x, "changes", () => Checks.Changes(x, false));
             Checks.Guarded(x, "modchecks", () => Checks.ModChecks(x));
@@ -709,7 +722,7 @@ namespace VintageDoctor
             Line(DoctorReport.Open(Checks.TopicCrash, "", x.T("q-crash")));
             Line(DoctorReport.Open(Checks.TopicPerf, "", x.T("q-perf")));
             Line(DoctorReport.Open(Checks.TopicNetwork, "", x.T("q-network")));
-            Line(DoctorReport.Open(Checks.TopicPiles, "", x.T("q-piles")));
+            Line(DoctorReport.Open(Checks.TopicLeaks, "", x.T("q-leaks")));
             Line(DoctorReport.Open(Checks.TopicMods, "", x.T("q-mods")));
             Line(DoctorReport.Open(Checks.TopicChanges, "", x.T("q-changes")));
             Line(DoctorReport.Open(Checks.TopicItem, "hand", x.HeldItem?.Collectible != null ? x.T("q-item-held", DoctorReport.NameOf(x.HeldItem.Collectible)) : x.T("q-item")));

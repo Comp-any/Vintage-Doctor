@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.18.0
+
+- **What piles up.** The game gets slower, or uses more memory, the longer it runs when a mod signs something up and never takes it back. The doctor now looks for more of that, once a minute, and says whose it is (`/doctor leaks`, the check-up and under each mod):
+  - **Left behind by a block or creature that is gone:** handlers of the game's events still called for it, and places creatures are still sent to. Certain after two looks, with the place.
+  - **More and more of the same:** handlers, things that draw every frame, lights, particle makers and shared stores that only grow for over half an hour, by more than the land that is loaded explains.
+  - **Sounds that never stop** (your game): the game leaves new sounds out at 250. The doctor says which ones fill the list.
+  - **Models, textures and sounds that were lost without being given back** (your game), from the game's own lines in its debug log. **Find out whose** has the game note for two minutes where each is made, and then names the mod and the method.
+  - **Worlds you left that are still in memory** (your game), with the mod's static field that holds them.
+  - **The same change to the game's code put in place more than once,** so that it runs twice, by mod and place.
+- **What mods keep with players and with pieces of land** in the save: a warning when one player's is over 512 KB or one piece of land's over 128 KB, with whose it is. Land's is also sent to every player who comes near.
+- **Land kept loaded for good** is counted, and said when it is more than a spawn needs.
+
+## 1.17.0
+
+Checks for what mods leave behind and what they keep, for any mod. They have a page of their own (`/doctor leaks`), are on the check-up under the mod they are about, and on each mod's own page.
+
+- **Creatures that pile up.** Once a minute the doctor counts the loaded creatures of every mod. When a mod's have only become more for half an hour or longer, while neither players nor loaded land became more, it says how many, of which kinds and where most of them are. Forty or more of one kind within four blocks are said at once.
+- **Listeners that pile up.** Mods ask the game to call their code every so often. The doctor counts those requests and warns when a mod asks for more and more without taking any back, and when requests are left over from machines or creatures that are gone, with the method behind them.
+- **What each mod keeps in the save**, with its size and whose it is. A warning for one of more than 1 MB, and for one that was bigger at the start of each of the last five sessions.
+- **For mod authors: saved fields that don't start at zero.** The game leaves out a 0 or false when it writes a saved class, so a field that starts at 5 and was saved as 0 comes back as 5; a list that starts with entries gets them again. The doctor names those fields, as a note.
+- **Map marks nobody owns**, and many copies of one mark on the same spot. A button writes them to the doctor's backups folder, takes them off the map and sends everybody their map again.
+- **Translations with other places for values** than the English text: a {0} left out, one too many, or an English text that skips a number. With the mod, the text's key and the language.
+- **Data that may be lost when the world closes.** A closing world tells the mods to clear up first and saves after. A mod whose code throws its data away while clearing up, and only stores it when the world is saved, gets a note, which also says that this may be normal for that mod.
+- **Creative tabs that differ between your game and the server.** Taking something from a tab only tells the server the place you clicked, so two lists that differ hand out the wrong thing. The doctor compares them when it is on both sides, and says which tab and whose things, and whether they are different things or the same in another order.
+
 ## 1.16.0
 
 - **World settings the game only half keeps to.** Some settings say one thing while a part of the game doesn't go by them. The doctor now says so while the world is in the state where it shows:

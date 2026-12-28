@@ -60,6 +60,8 @@ namespace VintageDoctor
             Profile.OnFinished = _ => { if (dialog != null && dialog.IsOpened()) OpenDoctor(Checks.TopicPerf, ""); };
             // With the server measuring too, its answer opens the page; alone, this game does.
             Net.OnFinished = _ => { if (dialog != null && dialog.IsOpened() && !ServerAnswers) OpenDoctor(Checks.TopicNetwork, ""); };
+            Leak = new LeakWatch(api, Snapshot);
+            api.Event.RegisterGameTickListener(_ => Leak.Tick(), 5000);
             // While a measured run goes (this game's or the server's), the window counts it down.
             api.Event.RegisterGameTickListener(_ => ShowProfileCountdown(), 500);
 
@@ -81,6 +83,8 @@ namespace VintageDoctor
             // Tell the server this game has the doctor, so /doctor there can open the window here.
             api.Event.LevelFinalize += () =>
             {
+                // The creative tabs as this game has them, ready for when the server is asked for a page.
+                Task.Run(() => { try { myTabs = TabsHere(); } catch (Exception e) { api.Logger.Warning("[vintagedoctor] Could not read the creative tabs: {0}", e.Message); } });
                 try
                 {
                     if (api.Network.GetChannelState(Channel) == EnumChannelState.Connected) clientChannel.SendPacket(new DoctorRequestPacket { Topic = "hello", ClientVersion = DoctorVersion });
@@ -88,6 +92,8 @@ namespace VintageDoctor
                 catch (Exception e) { api.Logger.Warning("[vintagedoctor] Could not greet the server: {0}", e.Message); }
             };
         }
+
+        volatile TabPrint myTabs;
 
         void OnSendChat(int groupId, ref string message, ref EnumHandling handled)
         {
@@ -168,7 +174,8 @@ namespace VintageDoctor
                     {
                         Id = p.Seq, Topic = topic, Arg = arg, Fresh = fresh, HeldStack = HeldStackBytes(), SameProcess = capi.IsSinglePlayer, ClientVersion = DoctorVersion,
                         FixId = serverFix ? fix.Substring(2) : "", FixArg = serverFix ? fixArg ?? "" : "",
-                        ClientFacts = FactsToBytes(p.Facts), ClientHasTopic = TopicFor(topic) != null
+                        ClientFacts = FactsToBytes(p.Facts), ClientHasTopic = TopicFor(topic) != null,
+                        Tabs = topic == Pages.Overview || topic == Checks.TopicClashes ? myTabs : null
                     };
                     BlockPos looked = capi.World.Player.CurrentBlockSelection?.Position;
                     if (looked != null) { packet.HasLookedAt = true; packet.LookedAtX = looked.X; packet.LookedAtY = looked.Y; packet.LookedAtZ = looked.Z; packet.LookedAtDim = looked.dimension; }

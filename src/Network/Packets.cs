@@ -33,6 +33,8 @@ namespace VintageDoctor
         [ProtoMember(15)] public byte[] ClientFacts;
         /// <summary>The page is one of a mod's that this game has itself, so a server that doesn't know it has nothing to add (and shouldn't answer with the check-up).</summary>
         [ProtoMember(16)] public bool ClientHasTopic;
+        /// <summary>(1.17.0) A fingerprint of the creative tabs as this game has them, with a page that compares them with the server's.</summary>
+        [ProtoMember(17)] public TabPrint Tabs;
     }
 
     /// <summary>Server → client: a page, as lines (see <see cref="DoctorReport"/>).</summary>

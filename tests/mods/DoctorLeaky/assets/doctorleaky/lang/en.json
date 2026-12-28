@@ -1,0 +1,7 @@
+{
+  "item-creature-raider": "Leaky raider",
+  "raid-coming": "A raid of {0} comes from the {1}",
+  "raid-over": "The raid is over after {0} minutes",
+  "raid-gap": "{0} raiders and {2} guards",
+  "raid-fine": "Took {0:0.#} of {1}"
+}

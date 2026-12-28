@@ -343,6 +343,16 @@ namespace VintageDoctor
             // Its code patches.
             HarmonyFor(x, m);
             try { TextTagsCheck(x, false, m.Id); } catch { }
+            // What it leaves behind, keeps in the save and has in its translations (ChecksLeaks.cs).
+            Guarded(x, "translations", () => PlacesCheck(x, false, m.Id));
+            if (x.Side == EnumAppSide.Server)
+            {
+                Guarded(x, "creatures left behind", () => CreaturesCheck(x, false, m.Id));
+                Guarded(x, "what it keeps in the save", () => SaveDataCheck(x, false, m.Id));
+                Guarded(x, "saving when the world closes", () => SaveOnCloseCheck(x, false, m.Id));
+            }
+            Guarded(x, "tick listeners", () => ListenersCheck(x, false, m.Id));
+            Guarded(x, "saved classes", () => SavedClassesCheck(x, false, m.Id));
             Conflicts(x, m.Id);
             // Its sounds: names that lead to no file, files the game can't play.
             if (SoundsHere(x)) Guarded(x, "sounds", () => Sounds(x, false, m.Id));

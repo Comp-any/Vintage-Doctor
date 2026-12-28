@@ -101,6 +101,7 @@ jobs:
           dotnet build example/DoctorExample/DoctorExample.csproj -c Release 2>&1 | tee results/build-example.log
           dotnet build tests/mods/DoctorCrashy/DoctorCrashy.csproj -c Release 2>&1 | tee results/build-crashy.log
           dotnet build tests/mods/DoctorBags/DoctorBags.csproj -c Release 2>&1 | tee results/build-bags.log
+          dotnet build tests/mods/DoctorLeaky/DoctorLeaky.csproj -c Release 2>&1 | tee results/build-leaky.log
           ls -la bin/Release/Mods/vintagedoctor
 
       - name: Zip the mod
@@ -166,6 +167,8 @@ jobs:
           cp -r tests/mods/DoctorCrashy/bin/Release/doctorcrashy "$data/Mods/"
           # A backpack with six bag slots, as a save keeps it after the mod that added two is gone (the doctor's bag-slot check).
           cp -r tests/mods/DoctorBags/bin/Release/doctorbags "$data/Mods/"
+          # A mod that leaves creatures, listeners, marks and data behind.
+          cp -r tests/mods/DoctorLeaky/bin/Release/doctorleaky "$data/Mods/"
           cp -r tests/mods/doctorsick "$data/Mods/"
           python3 tools/ci_sick_server.py "$data" "$VSDIR"
           ls -la "$data/Mods" | tee results/sick-mods.txt
@@ -177,12 +180,16 @@ jobs:
             if ! kill -0 $pid 2>/dev/null; then echo "server exited early"; break; fi
             sleep 4
           done
-          kill -INT $pid 2>/dev/null; sleep 10; kill -9 $pid 2>/dev/null
+          # The test closes the server itself (/stop); wait for that, up to 40 seconds.
+          for i in $(seq 1 40); do kill -0 $pid 2>/dev/null || break; sleep 1; done
+          kill -9 $pid 2>/dev/null
           cd "$GITHUB_WORKSPACE"
           mkdir -p results/sick
           cp "$data"/ModData/vintagedoctor/selftest/*.txt results/sick/ 2>/dev/null
           cp "$data/ModData/vintagedoctor/selftest/selftest.txt" results/selftest-sick.txt 2>/dev/null
           cp "$data/Logs/server-main.log" results/sick-server-main.log 2>/dev/null
+          # The order in which a closing server clears its mods up and saves: what the note about data lost on closing stands on.
+          grep -h "\[doctorleaky\] \(clearing up\|the world is being saved\)" "$data/Logs/server-main.log" | tail -2 > results/sick-close-order.txt
           # What the game wrote about making land (the doctor reads this file: its real wording is what counts).
           head -c 300000 "$data/Logs/server-worldgen.log" > results/sick-server-worldgen.log 2>/dev/null
           # Which of the server's logs got the full text of a broken formatting tag (the game's VerboseDebug line).
@@ -243,6 +250,7 @@ jobs:
           cat results/selftest-sick.txt
           if grep -q "^FAIL" results/selftest-sick.txt; then echo "::error::the sick-server test has failures"; exit 1; fi
           grep -q "^Self-test: .* 0 failed" results/selftest-sick.txt || { echo "::error::the sick-server test did not finish cleanly"; exit 1; }
+          head -1 results/sick-close-order.txt | grep -q "clearing up" && tail -1 results/sick-close-order.txt | grep -q "the ledger has gone" || { echo "::error::a closing server no longer clears mods up before it saves, or the sick server did not close (results/sick-close-order.txt)"; exit 1; }
           [ -s results/linked/verdict.txt ] || { echo "::error::the server with a Mods folder under two names never ran (results/linked)"; exit 1; }
           cat results/linked/verdict.txt
           if grep -q "^FAIL" results/linked/verdict.txt; then echo "::error::the server with a Mods folder under two names has failures"; exit 1; fi

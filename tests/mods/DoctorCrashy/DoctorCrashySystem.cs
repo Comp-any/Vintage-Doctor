@@ -28,10 +28,9 @@ namespace DoctorCrashy
             // recipes off often does it: the anvil doesn't go by that mark and goes on offering it.
             bool marked = false;
             api.Event.RegisterGameTickListener(_ => { if (marked) return; marked = true; Guard(() => SwitchOff(api)); }, 100);
-            // A block's object that isn't in the world and still ticks and hears of events, the way one is left when a
+            // A block's object that isn't in the world and still hears of events, the way one is left when a
             // mod forgets to call the game's own clean-up; and far too much kept with one piece of land.
             var lost = new LostBox { Pos = new BlockPos(5, 5, 5, 0) };
-            api.Event.RegisterGameTickListener(lost.Tick, lost.Pos, null, 1000);
             api.Event.DidBreakBlock += lost.Broken;
             bool kept = false;
             api.Event.RegisterGameTickListener(_ =>
@@ -51,7 +50,6 @@ namespace DoctorCrashy
 
         class LostBox : BlockEntity
         {
-            public void Tick(float dt) { }
             public void Broken(IServerPlayer byPlayer, int oldBlockId, BlockSelection at) { }
         }
 

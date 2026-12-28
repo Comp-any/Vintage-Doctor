@@ -9,8 +9,6 @@ namespace VintageDoctor
     /// <summary>What piles up while the game runs, and what mods keep in the save besides the world's own data (1.18.0).</summary>
     public static partial class Checks
     {
-        public const string TopicPiles = "piles";
-
         /// <summary>The game skips new sounds at 250 playing at once.</summary>
         const int MostSounds = 250;
 
@@ -37,10 +35,10 @@ namespace VintageDoctor
             bool found = x.R.Lines.Skip(before).Any(l => l.Style == DoctorLineStyle.Check && l.Indent == 0 && (l.Text.StartsWith(DoctorReport.WarnMark) || l.Text.StartsWith(DoctorReport.ProblemMark)));
             if (!found) x.Ok(x.T("piles-ok"));
             if (full && w != null) x.Aside(x.T("piles-looks", w.Looks, N(w.LastLookMs, "0.0")));
-            if (!full && found) x.LinkButton(TopicPiles, "", x.T("btn-piles"));
+            if (!full && found) x.LinkButton(TopicLeaks, "", x.T("btn-piles"));
         }
 
-        static string KindOfLeft(DoctorContext x, string kind) => kind == "tick" ? x.T("left-tick") : kind == "poi" ? x.T("left-poi") : x.T("left-handler");
+        static string KindOfLeft(DoctorContext x, string kind) => kind == "poi" ? x.T("left-poi") : x.T("left-handler");
 
         /// <summary>One card per mod: the classes whose blocks or creatures are gone and what each left running.</summary>
         public static void LeftBehind(DoctorContext x, PileWatch w)
