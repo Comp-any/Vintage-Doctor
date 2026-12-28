@@ -39,6 +39,7 @@ namespace VintageDoctor
                 Add("doctor:remove-items", RemoveItems);
                 Add("doctor:landmeasure", LandMeasure);
                 Add(Checks.FixBagSlots, Checks.FixBagSlotsRun);
+                Add(Checks.FixMarks, Checks.MoveMarks);
             }
             else
             {
@@ -55,7 +56,7 @@ namespace VintageDoctor
             return x.T("fix-clear-chat-done");
         }
 
-        static string Backups(DoctorFixContext x)
+        internal static string Backups(DoctorFixContext x)
         {
             return Path.Combine(x.Doctor.DataFolder, "backups", DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss", CultureInfo.InvariantCulture));
         }

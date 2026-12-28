@@ -49,6 +49,10 @@ server's findings are shown to its admins only, under "On the server:".
 | **Texts with formatting tags out of place** | The game's "Found closing tag" errors (from chat, item descriptions, the handbook) traced to the mod and the text that makes them, by reading every mod's texts the way the game does. |
 | **Mods against each other** | Which mods change the game's code, and for every place two of them change: which place, which mods, and what each does there (runs before the game's code, after it, or rewrites it); JSON patches from different mods on the same thing; files that two mods both replace (only one copy is used); recipes with the same ingredients that make different things; the same code library in two mods; mods that say they clash; your mods' versions against the server's. |
 | **Mods against themselves** | Blocks and items that name code no loaded mod has (they exist but do nothing); two things added under the same name (only the first exists); files of a mod the game couldn't read; a mod whose blocks and items never arrived; code in a mod that calls itself a content mod (the game leaves it out); a `.dll` in a subfolder (the game refuses the mod); patches for files that are no longer there; mods that ship whole copies of the game's files from an older version; mods with their own copy of a library the game has; mods with code made for an older game that have errors now; things that show a code instead of a name. |
+| **What mods leave behind** | Creatures and code listeners of a mod's that only ever become more, listeners of machines and creatures that are gone, heaps of one creature on one spot, marks on the map that belong to nobody or are there many times over (`/doctor leaks`). |
+| **What mods keep in the save** | Every entry with its size and its mod, the ones that are large or grow from session to session; a mod that seems to throw its data away before the closing world is saved; for authors, saved fields that don't start at zero and come back wrong. |
+| **Translations** | Texts whose places for values ({0}, {1}) don't fit the English ones, by mod, key and language. |
+| **Creative tabs** | Whether your game and the server have the same things in the same places: if not, taking something from a tab gives you something else. |
 | **The world** | Free disk space where it is saved; blocks and items left by mods that are gone; time running at another pace; bag slots in a player's backpack that their game doesn't know of, left by a mod that gave more of them and is gone (the game crashes the first time something goes into one of those bags). |
 | **Dimensions** | Which mod keeps which dimension (a separate space of the world under a number), and whether two mods, or a mod and the game, use the same number: they would overwrite each other's land. Land and players in a dimension no mod has said is its own. |
 | **Making new land** | A part of world generation that failed to start, and the mod's file that did it (one structures file without its three parts stops the game placing any structure at all); the errors the game writes for every piece of land it then makes; groups of structures the game can't set up and why (a structure file that isn't there, a block name that only lacks `game:`); structures that name blocks and items that don't exist, and whose blocks a mod's structures are built from; structures placed at a height another mod's file chose; locator maps that can never find anything; story locations that could not be placed, or never can be; plants, ore and trees left out for want of their blocks. **Measure making land** times every step the game and the mods take to make a piece of land, on test land that is thrown away again, and says which mod makes it slow. |
@@ -68,6 +72,7 @@ server's findings are shown to its admins only, under "On the server:".
 - Switch a mod off from the next start.
 - Remove the items lying on the ground when there are hundreds.
 - Cut a player's backpack back to the bag slots their game knows of, and give them the extra bags and everything in them.
+- Move map marks that belong to nobody, or copies of one mark, off the map and into a file.
 - Turn down the graphics settings that cost the most frames.
 - Delete the crash reports once you have dealt with them (the game never empties that file itself).
 - Whatever other mods offer through the API.
@@ -80,6 +85,7 @@ server's findings are shown to its admins only, under "On the server:".
 `/doctor` opens the check-up. Every page is a command too, which is how it works from a server's console:
 
 `/doctor crash`, `perf`, `mods`, `mod <mod id>`, `log [mod id]`, `startup`, `files`, `patches`, `clashes`, `changes`, `world`,
+`leaks`, `network`, `sounds`, `deepscan`,
 `item [code]`, `block`, `craft [code]`, `hotkeys`, `bugreport [mod id]`, `api`
 
 `/doctor fix <id> [argument]` does a fix; each fix's command is shown next to it in the console's output.

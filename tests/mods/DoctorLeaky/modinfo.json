@@ -1,0 +1,11 @@
+{
+  "type": "code",
+  "modid": "doctorleaky",
+  "name": "Doctor Leaky",
+  "authors": [ "demonic69" ],
+  "description": "Leaves everything behind on purpose: Vintage Doctor's test checks that each of it is found.",
+  "version": "1.0.0",
+  "side": "Server",
+  "requiredOnClient": false,
+  "dependencies": { "game": "1.22.0" }
+}

@@ -47,7 +47,7 @@ button that copies it all for a report.
   said once. The server's half needs the `controlserver` privilege.
 - **Pages** (each also a command, `/doctor <page> [argument]`):
   - `crash`, `perf`, `mods`, `mod <id>`, `log [id]`, `startup`, `files`, `patches`, `clashes`, `changes`, `world`;
-  - `item [code]`, `block`, `craft [code]`, `hotkeys`, `network`, `bugreport [id]`, `api`;
+  - `item [code]`, `block`, `craft [code]`, `hotkeys`, `network`, `leaks`, `bugreport [id]`, `api`;
   - plus any page a mod adds (`emc`, `farrelief`).
 
   `/doctor fix <id> [argument]` runs a fix.
@@ -86,6 +86,12 @@ button that copies it all for a report.
   - versions against the server's.
 - **Formatting tags:** the game's "Found closing tag..." log errors, traced to the mod text or command help that makes
   exactly that error. Also chat lines that break the chat window, with **Clear the chat**.
+- **What mods leave behind** (1.17.0, page `leaks`): creatures and tick listeners that only grow, listeners of things that
+  are gone, big or growing entries in the save, map marks nobody owns, saved classes whose fields don't start at zero,
+  data thrown away before the closing save. Code: `src/Core/LeakWatch.cs`, `TickListeners.cs`, `SaveData.cs`,
+  `SavedClasses.cs`, `SaveOnClose.cs`, `src/Checks/ChecksLeaks.cs`.
+- **Translations** whose `{0}` places differ from the English text (`LangPlaces.cs`); **creative tabs** that differ between
+  the player's game and the server (`TabPrints.cs`).
 - **World:** disk space, blocks and items left by removed mods, time speed.
 - **One thing:** a mod's page, the held item, the block looked at, why something can't be crafted.
 

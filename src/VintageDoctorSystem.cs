@@ -48,6 +48,8 @@ namespace VintageDoctor
         public readonly MemoryWatch MemoryTrend = new MemoryWatch();
         /// <summary>The network traffic, sampled every second (1.9.0).</summary>
         public NetWatch Net;
+        /// <summary>Counts what mods may leave behind, about once a minute (1.17.0).</summary>
+        public LeakWatch Leak;
         /// <summary>Times the making of new land when asked to (the server's side).</summary>
         public LandWatch Land;
         public string DataFolder { get; private set; }
@@ -368,6 +370,23 @@ namespace VintageDoctor
 
         public void ForgetEvidence() => cached = null;
 
+        /// <summary>What is looked for once and takes a while (mods' saved classes, their translations, the creative tabs), off the main thread before a page asks for it.</summary>
+        void WarmUp(ModSnapshot snap)
+        {
+            try { SavedClasses.Of(snap); } catch { }
+            try { LangPlaces.Of(snap); } catch { }
+            if (api.Side == EnumAppSide.Server) { try { SaveData.Entries((Vintagestory.API.Server.ICoreServerAPI)api, snap); } catch { } try { TabsHere(); } catch { } }
+        }
+
+        TabPrint tabsHere;
+        readonly object tabsGate = new object();
+
+        /// <summary>This side's creative tabs, made once the world runs (nothing in them changes after that).</summary>
+        public TabPrint TabsHere()
+        {
+            lock (tabsGate) return tabsHere ??= TabPrint.Of(api.World.Blocks.ToArray(), api.World.Items.ToArray());
+        }
+
         /// <summary>Reads the logs and folders off the main thread, then calls <paramref name="then"/> on it.</summary>
         public void WithEvidence(bool fresh, Action<Evidence> then)
         {
@@ -379,6 +398,7 @@ namespace VintageDoctor
             {
                 Evidence e;
                 lock (evidenceGate) e = Evidence.Gather(side, snap, Known, Config, true);
+                WarmUp(snap);
                 api.Event.EnqueueMainThreadTask(() =>
                 {
                     cached = e;

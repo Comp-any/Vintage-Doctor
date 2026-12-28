@@ -32,11 +32,21 @@ namespace VintageDoctor
             Net = new NetWatch(api);
             api.Event.RegisterGameTickListener(_ => { Ticks.Tick(); MemoryTrend.Tick(); if (Profile.Running) Profile.Tick(); if (Net.Running) Net.Tick(); }, 1);
             api.Event.RegisterGameTickListener(_ => Net.Sample(), 1000);
+            Leak = new LeakWatch(api, Snapshot);
+            bool sickTest = false;
+            if (Config.SelfTestOnStart)
+            {
+                // The test run can't wait half an hour: it samples twice a second. Its sick server judges six seconds.
+                Leak.IntervalMs = 500;
+                sickTest = System.IO.File.Exists(System.IO.Path.Combine(GamePaths.ModConfig, SelfTest.SickMarker));
+                if (sickTest) Leak.WindowMinutes = 0.1;
+            }
+            api.Event.RegisterGameTickListener(_ => Leak.Tick(), Config.SelfTestOnStart ? 250 : 5000);
             Profile.OnFinished = _ => OnProfileFinished();
             Net.OnFinished = _ => OnNetFinished();
             Land = new LandWatch { OnFinished = OnLandFinished };
             RegisterCommand(api);
-            api.Event.PlayerDisconnect += p => { lock (gate) clientsWithDoctor.Remove(p.PlayerUID); playingSince.Remove(p.PlayerUID); };
+            api.Event.PlayerDisconnect += p => { lock (gate) { clientsWithDoctor.Remove(p.PlayerUID); playersTabs.Remove(p.PlayerUID); } playingSince.Remove(p.PlayerUID); };
             api.Event.PlayerNowPlaying += OnPlayerNowPlaying;
             api.Event.PlayerNowPlaying += p => playingSince[p.PlayerUID] = sapi.World.ElapsedMilliseconds;
             // Errors thrown while the game runs, said in chat as they turn up (1.13.0).
@@ -45,7 +55,8 @@ namespace VintageDoctor
             api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () =>
             {
                 // A few seconds in, so the log holds the whole start-up.
-                api.Event.RegisterCallback(_ => StartupScan(), 4000);
+                api.Event.RegisterCallback(_ => StartupScan(), sickTest ? 15000 : 4000);
+                RememberSaveSizes();
             });
         }
 
@@ -73,6 +84,38 @@ namespace VintageDoctor
                     catch (Exception e) { sapi.Logger.Error("[vintagedoctor] The self-test failed to run: {0}", e); }
                 }
             });
+        }
+
+        /// <summary>How big what mods keep in this world's save was, the last times it was opened and now.</summary>
+        public List<SaveData.Session> SaveSessions { get; private set; } = new List<SaveData.Session>();
+
+        void RememberSaveSizes()
+        {
+            // The names and sizes on the main thread are a matter of microseconds; whose they are comes with the check-up.
+            ModSnapshot snap = Snapshot();
+            Task.Run(() =>
+            {
+                try
+                {
+                    List<SaveEntry> entries = SaveData.Entries(sapi, snap);
+                    if (entries == null) return;
+                    string file = System.IO.Path.Combine(DataFolder, "save-sizes.json"), world = sapi.World.SavegameIdentifier;
+                    SaveData.History h = SaveData.History.Load(file);
+                    h.Add(world, entries, DateTime.Now);
+                    h.Save(file);
+                    SaveSessions = h.Of(world);
+                }
+                catch (Exception e) { sapi.Logger.Warning("[vintagedoctor] Could not note how much mods keep in the save: {0}", e.Message); }
+            });
+        }
+
+        /// <summary>The creative tabs as each player's game last said it has them.</summary>
+        readonly Dictionary<string, TabPrint> playersTabs = new Dictionary<string, TabPrint>(StringComparer.Ordinal);
+
+        public TabPrint TabsOf(IPlayer player)
+        {
+            if (player?.PlayerUID == null) return null;
+            lock (gate) return playersTabs.TryGetValue(player.PlayerUID, out TabPrint t) ? t : null;
         }
 
         bool MaySeeServer(IServerPlayer player) => player != null && player.HasPrivilege(Config.ServerReportPrivilege);
@@ -186,6 +229,7 @@ namespace VintageDoctor
                     serverChannel.SendPacket(new DoctorReportPacket { Id = p.Id, Denied = true, Key = (p.Topic ?? "") + "|" + (p.Arg ?? ""), ServerVersion = DoctorVersion }, player);
                     return;
                 }
+                if (p.Tabs != null) lock (gate) playersTabs[player.PlayerUID] = p.Tabs;
                 ItemStack held = null;
                 if (p.HeldStack != null && p.HeldStack.Length > 0)
                 {

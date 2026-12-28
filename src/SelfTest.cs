@@ -20,7 +20,7 @@ namespace VintageDoctor
     /// page is built from the real server's own logs, and the API is used the way another mod would. Results go to
     /// ModData/vintagedoctor/selftest (selftest.txt and one text per page).
     /// </summary>
-    public static class SelfTest
+    public static partial class SelfTest
     {
         sealed class Run_
         {
@@ -157,6 +157,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("bag slots the player's game doesn't know of", () => BagSlotTests(t, doctor, sapi, folder));
             t.Guard("recipes marked as off that the game still uses", () => SwitchedOffRecipeTests(t, doctor, sapi));
             t.Guard("world settings the game only half keeps to", () => HalfKeptSettingsTests(t, doctor, sapi));
+            t.Guard("what mods leave behind and keep", () => LeakTests(t, doctor, sapi, folder));
             if (ci) t.Guard("fixes on the real server", () => RealFixes(t, doctor, sapi));
             else t.Skip("fixes on the real server", "only with SelfTestOnStart");
 
@@ -242,6 +243,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                         t.Check("network: the page has the measure button and the perf page a button to it", text.Contains("fix doctor:netmeasure")
                             && doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicPerf, "").PlainText(sapi.World).Contains("/doctor network"), null);
                     });
+                    if (ci) t.Guard("what mods leave behind, sampled", () => LeakSamplesHealthy(t, doctor));
                     whatCameLater();
                     landThenFinish();
                 }, 8000);
@@ -1048,6 +1050,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             string checkup = doctor.CheckUp(doctor.BuildPage(ev, null, "en", Pages.Overview, ""), ev, null, "en").PlainText(sapi.World);
             File.WriteAllText(Path.Combine(folder, "sick-checkup.txt"), checkup);
             string sickMod = SickPage(doctor, sapi, ev, folder, Checks.TopicMod, "doctorsick", "sick-mod-doctorsick");
+            t.Guard("the leaky mod", () => SickLeaks(t, doctor, sapi, ev, folder, checkup));
 
             t.Check("sick: a mod that failed to start is named, with its error", startup.Contains("Doctor Crashy threw an error while starting: Method not found"), First(startup, "threw an error"));
             t.Check("sick: the error is explained", startup.Contains("built for a different version"));
@@ -2300,7 +2303,7 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             var pages = new List<(string topic, string arg)>
             {
                 (Pages.Overview, ""), ("deep", ""), (Checks.TopicCrash, ""), (Checks.TopicStartup, ""), (Checks.TopicLog, ""), (Checks.TopicLog, firstMod), (Checks.TopicMods, ""),
-                (Checks.TopicMod, DoctorApi.ModId), (Checks.TopicMod, firstMod), (Checks.TopicMod, "nosuchmod"), (Checks.TopicPerf, ""), (Checks.TopicNetwork, ""), (Checks.TopicFiles, ""), (Checks.TopicPatches, ""), (Checks.TopicClashes, ""),
+                (Checks.TopicMod, DoctorApi.ModId), (Checks.TopicMod, firstMod), (Checks.TopicMod, "nosuchmod"), (Checks.TopicPerf, ""), (Checks.TopicNetwork, ""), (Checks.TopicLeaks, ""), (Checks.TopicFiles, ""), (Checks.TopicPatches, ""), (Checks.TopicClashes, ""),
                 (Checks.TopicChanges, ""), (Checks.TopicWorld, ""), (Checks.TopicItem, "game:ingot-copper"), (Checks.TopicItem, "game:nosuchitem"), (Checks.TopicItem, ""), (Checks.TopicBlock, ""),
                 (Checks.TopicCraft, "game:axe-copper"), (Checks.TopicCraft, "game:ingot-copper"), (Pages.BugReportTopic, ""), (Pages.BugReportTopic, firstMod), (Pages.Api, ""),
                 ("example-tanks", ""), ("example-pipes", ""), ("nosuchpage", ""), (firstMod, ""), ("game:ingot-copper", "")

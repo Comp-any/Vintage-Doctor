@@ -112,6 +112,18 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   too, as the user asked). They are
   notes, not faults of a mod, and have no fix button. No sick-server case: the self-test puts the healthy server's world in each
   state for a moment (`HalfKeptSettingsTests`).
+- **What mods leave behind** (1.17.0, `src/Checks/ChecksLeaks.cs`; tests in `src/SelfTestLeaks.cs`; sick mod `tests/mods/DoctorLeaky`).
+  `LeakWatch` samples once a minute; **a new thing to count is one more `LeakCounter`** in `Counters` (an id, a floor, a growth and a
+  method that says whose each one is), then `Judge(id)` in a check. `Judge` only looks at samples: feed it made-up ones in a test. The
+  test runs sample twice a second (`SelfTestOnStart`), the sick server judges six seconds. `TickListeners` reads the game's lists of
+  listeners by name; what belongs to a block entity or creature isn't judged by growth but by whether its owner is still in the world.
+  `SaveData` finds an entry's mod by its name, else by which mod's DLL holds that name; sizes by session are in `save-sizes.json`.
+- **Closing a world** (`SaveOnClose`): mods' `Dispose` runs first, then the save event is still sent to them. So a mod with **no**
+  Dispose loses nothing; one whose Dispose empties what its save code reads does. The check reads both methods' code for that. The
+  sick server proves the order at every run (`sick-close-order.txt`, judged).
+- **Creative tabs** (`TabPrint`): made the way the game fills its creative inventory (the self-test compares it with the game's own,
+  place by place). The player's game sends its fingerprint with the check-up (`DoctorRequestPacket.Tabs`). Stacks with the same code
+  but other contents aren't judged: the two sides may write the same contents differently.
 - **Fixes move, they don't delete**, with one exception the user asked for (1.10.1): `doctor:delete-crashes` deletes this side's
   crash log (`client-crash.log` / `server-crash.log`). After it `CrashReportsDeleted` resets the remembered size, so the next crash
   counts as new.
