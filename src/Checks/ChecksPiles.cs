@@ -34,9 +34,10 @@ namespace VintageDoctor
             // In single player both sides run in one program and share the patches: said once.
             if (!(x.Side == EnumAppSide.Server && x.SameProcess)) PatchedTwice(x, RepeatedPatch.Find(x.Ev.Mods));
             if (x.Side == EnumAppSide.Server && x.Api is ICoreServerAPI sapi) KeptWithPlayersAndLand(x, SavedExtras.Read(sapi), full);
-            if (x.R.Lines.Count == before) x.Ok(x.T("piles-ok"));
+            bool found = x.R.Lines.Skip(before).Any(l => l.Style == DoctorLineStyle.Check && l.Indent == 0 && (l.Text.StartsWith(DoctorReport.WarnMark) || l.Text.StartsWith(DoctorReport.ProblemMark)));
+            if (!found) x.Ok(x.T("piles-ok"));
             if (full && w != null) x.Aside(x.T("piles-looks", w.Looks, N(w.LastLookMs, "0.0")));
-            if (!full && x.R.Lines.Count > before) x.LinkButton(TopicPiles, "", x.T("btn-piles"));
+            if (!full && found) x.LinkButton(TopicPiles, "", x.T("btn-piles"));
         }
 
         static string KindOfLeft(DoctorContext x, string kind) => kind == "tick" ? x.T("left-tick") : kind == "poi" ? x.T("left-poi") : x.T("left-handler");

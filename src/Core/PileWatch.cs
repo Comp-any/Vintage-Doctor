@@ -12,6 +12,7 @@ using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Config;
+using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 
 namespace VintageDoctor
@@ -164,7 +165,9 @@ namespace VintageDoctor
             {
                 // Dimension 1 holds the small moving pieces of land, which count their places in their own way.
                 if (be.Pos == null || be.Pos.dimension == Dimensions.MiniDimensions) return false;
-                place = be.Pos.X + ", " + be.Pos.Y + ", " + be.Pos.Z;
+                // The numbers the player sees: counted from the spawn.
+                Vec3i at = be.Pos.ToLocalPosition(api);
+                place = at.X + ", " + at.Y + ", " + at.Z;
                 return api.World.BlockAccessor.GetChunkAtBlockPos(be.Pos) == null || !ReferenceEquals(api.World.BlockAccessor.GetBlockEntity(be.Pos), be);
             }
             if (o is Entity e)
@@ -689,8 +692,8 @@ namespace VintageDoctor
             object map = PileWatch.Get(sapi.World, "WorldMap");
             long wide = PileWatch.Get(map, "index3dMulX") is int w ? w : 0, deep = PileWatch.Get(map, "index3dMulZ") is int d ? d : 0;
             if (wide <= 0 || deep <= 0) return "?";
-            long x = index % wide * 32 + 16 - sapi.WorldManager.MapSizeX / 2, z = index / wide % deep * 32 + 16 - sapi.WorldManager.MapSizeZ / 2;
-            return x + ", " + z;
+            Vec3i at = new BlockPos((int)(index % wide * 32 + 16), 0, (int)(index / wide % deep * 32 + 16), 0).ToLocalPosition(sapi);
+            return at.X + ", " + at.Z;
         }
     }
 }
