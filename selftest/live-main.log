@@ -1,0 +1,4 @@
+5.12.2026 02:00:00 [Notification] Server logger started.
+5.12.2026 02:00:01 [Notification] Game Version: v1.22.7 (Stable)
+5.12.2026 03:00:00 [Error] [othermod] System.ArgumentException: Bad value
+   at OtherMod.Thing.Do()

@@ -1,0 +1,16 @@
+⚠ 240 sounds are playing at once; from 250 on the game leaves new ones out
+  230×  game:sounds/hum, 200 of them finished
+  The game holds 250 sounds at most. When something starts sounds and never ends them, the list fills up and new sounds are silently left out: footsteps, tools and music go missing.
+  → The sounds at the top of the list fill it. If they are a mod's, tell its author with the copy button; leaving the world and coming back empties the list.
+⚠ Vintage Doctor keeps 1 world(s) you left earlier in memory
+  SelfTest.heldForTheTest
+  A world that was left should make room. This one can't, because something still points to it, so memory grows with every world you open until the game is closed.
+  → Closing the game and starting it again frees the memory. Tell the mod's author with the copy button: the static fields listed have to be emptied in Dispose.
+• Vintage Doctor lost 2 model(s), texture(s) or sound(s) without giving them back
+  1×  model: VintageDoctor.NetWatch.Sample
+  1×  sound: vintagedoctor:sounds/hum.ogg
+  They stay in the graphics card's or the sound system's memory until the game is closed. A few don't matter; many make the game run out of memory in the end.
+  → Tell the mod's author with the copy button. For the author: call Dispose on what is made there when it is no longer used.
+• 1 model(s) and 1 texture(s) were lost without being given back, by nobody knows whom
+  The game says that they were lost, not whose they were. It can note where each one is made for a while: play on as usual meanwhile. The frame rate is lower during that time.
+  Find out whose (120 s) (.doctor fix doctor:leaktrace 120)
