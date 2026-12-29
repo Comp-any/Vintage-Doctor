@@ -71,6 +71,9 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   (`GetRegisteredWorldGenHandlers`; the game walks them by number) and swapped back. Never leave them in: mods find the game's steps
   in those lists by their class, and an error's trace would have the doctor in it. `InitWorldGenerator` steps are never wrapped (the
   game names the failing class from the step's own target). The test land is made with `PeekChunkColumn` (not saved, not sent).
+- **Stranded players** (1.20.0, `src/Checks/ChecksStranded.cs`): the note `dimensions:wayhome` in a player's mod data is written by Base's
+  `dimensions` pack (`WayHome.cs`); its layout is public (`docs/api.md`) and must stay readable. No player joins a test run, so moving
+  somebody has never been tried.
 - **Dimensions**: mods say theirs with `int[] DimensionsInUse` on a ModSystem or `IDoctorApi.ClaimDimension` (API 4); what is loaded
   per dimension comes from `AllLoadedChunks` (a chunk's number divided down to its y, then by 1024), remembered for 20 s.
 - **Log deep scan** (1.11.0, `src/Core/LogDeepScan.cs`, `Checks.DeepScan`): `LogScan` keeps the ordinary lines (Notification, Event) that

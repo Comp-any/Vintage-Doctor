@@ -40,6 +40,7 @@ namespace VintageDoctor
                 Add("doctor:remove-items", RemoveItems);
                 Add("doctor:landmeasure", LandMeasure);
                 Add(Checks.FixBagSlots, Checks.FixBagSlotsRun);
+                Add(Checks.FixBringHome, Checks.FixBringHomeRun);
                 Add(Checks.FixMarks, Checks.MoveMarks);
             }
             else

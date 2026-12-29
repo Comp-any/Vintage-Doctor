@@ -157,6 +157,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("the log deep scan", () => DeepScanTests(t, doctor, sapi, folder));
             t.Guard("sounds", () => SoundTests(t, doctor, sapi, folder));
             t.Guard("bag slots the player's game doesn't know of", () => BagSlotTests(t, doctor, sapi, folder));
+            t.Guard("players stranded in a dimension", () => StrandedTests(t, doctor, sapi));
             t.Guard("recipes marked as off that the game still uses", () => SwitchedOffRecipeTests(t, doctor, sapi));
             t.Guard("world settings the game only half keeps to", () => HalfKeptSettingsTests(t, doctor, sapi));
             t.Guard("what piles up", () => PileTests(t, doctor, sapi, folder));
@@ -3021,6 +3022,25 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             const string fire = "Fire spread is off, but lava still sets things alight";
             t.Check("settings: fire spread off is said as a note, on the check-up too, and not while it is on", fireOff.Contains(fire) && fireOffCheckup.Contains(fire) && !fireOn.Contains("Fire spread is off"), First(fireOffCheckup, "Fire spread is off"));
             t.Check("settings: everything is back as it was", keys.All(k => (config.HasAttribute(k) ? (bool?)config.GetBool(k) : null) == was[k]) && Checks.ClassRecipesOutsideGrid(sapi).Count == classesBefore, null);
+        }
+
+        /// <summary>No player ever joins a test run: the reading and the judging are tried, not the moving.</summary>
+        static void StrandedTests(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi)
+        {
+            var tree = new TreeAttribute();
+            tree.SetInt("v", 1); tree.SetInt("dim", 57); tree.SetString("mod", "gonemod"); tree.SetString("place", "Gone Place"); tree.SetInt("homeDim", 0);
+            tree.SetDouble("x", 5000.5); tree.SetDouble("y", 120); tree.SetDouble("z", 6000.5);
+            Stranded.Note note = Stranded.Read(tree.ToBytes());
+            t.Check("stranded: the way home a dimension mod writes is read", note != null && note.Dimension == 57 && note.Mod == "gonemod" && note.Place == "Gone Place" && note.X == 5000.5);
+            t.Check("stranded: what isn't such a note is none", Stranded.Read(null) == null && Stranded.Read(new byte[] { 1, 2, 3 }) == null && Stranded.Read(new TreeAttribute().ToBytes()) == null);
+            t.Check("stranded: a player whose dimension's mod is gone is, one whose mod is there isn't", Stranded.Judge(57, note, id => false, false, true) && !Stranded.Judge(57, note, id => true, false, false));
+            t.Check("stranded: without a note about it, only where nobody claims the dimension and there is no land", Stranded.Judge(58, note, id => true, false, false)
+                && !Stranded.Judge(58, note, id => true, false, true) && !Stranded.Judge(58, null, id => true, true, false) && !Stranded.Judge(0, null, id => false, false, false) && !Stranded.Judge(1, null, id => false, false, false));
+            Vec3d home = Stranded.Home(note, 57, 1000000, 256, 1000000);
+            t.Check("stranded: the way home is the note's place, and none off the map or for another dimension", home != null && home.X == 5000.5 && home.Y == 120
+                && Stranded.Home(note, 57, 4000, 256, 4000) == null && Stranded.Home(note, 58, 1000000, 256, 1000000) == null);
+            string nobody = doctor.RunFix(Checks.FixBringHome, "nobody-at-all", null, "en", null);
+            t.Check("stranded: the fix says so when the player isn't there", nobody.Contains("nobody-at-all") && nobody.Contains("online"), nobody);
         }
 
         static void BagSlotTests(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi, string folder)

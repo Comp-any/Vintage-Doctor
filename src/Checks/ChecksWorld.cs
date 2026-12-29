@@ -87,6 +87,7 @@ namespace VintageDoctor
 
             // Bag slots in players' backpacks that their games don't know of, left by a mod that is gone (ChecksBags.cs).
             Guarded(x, "bag slots", () => BagSlotsCheck(x, full));
+            Guarded(x, "stranded players", () => StrandedCheck(x, full));
 
             // Recipes a mod marked as off, in places where the game doesn't go by that mark (ChecksRecipes.cs).
             Guarded(x, "switched-off recipes", () => SwitchedOffRecipesCheck(x, full));

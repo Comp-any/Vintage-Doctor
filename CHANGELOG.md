@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.20.0
+
+- **Players stranded in a dimension whose mod is gone.** Take a mod with a dimension of its own out of a world, and whoever was inside
+  stays there with no way out. The check-up now says who, in which dimension and, when the mod wrote it down, whose it was; a button
+  brings them back to where they went in, or to the world's spawn when that isn't known. The player has to be online. Mods write the
+  way home into the player's own saved data (`docs/api.md` says how); without it only a dimension nobody claims, with no land where the
+  player is, counts.
+
 ## 1.19.1
 
 - **Sounds that creatures make at what they do** (wandering, attacking, fleeing) are checked too. Until now only the creature's own list of sounds was, so one named wrongly in a task was simply never heard, and nothing said so. The usual slip is one of the game's sounds without `game:` in front of it: most tasks then look for it among the mod's own sounds. Only the server knows these, so it looks at them even when the player's game does the rest.

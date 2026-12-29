@@ -476,3 +476,21 @@ doesn't put anything in its place.
   Don't delete anything: move it, or ask.
 - **Don't repeat the doctor.** It already reports your mod's errors in the log, a failed start, your patches that
   didn't apply and your broken config files, and puts them on your mod's page.
+
+## The way home out of your dimension (1.20.0)
+
+If your mod has a dimension of its own, write into the player's saved data where they were when they went in, and take it off when they are
+out again. Should your mod be taken out of the world while somebody is inside, the doctor can bring them back by it. In C#, with the
+player as `IServerPlayer`:
+
+```csharp
+var tree = new TreeAttribute();
+tree.SetInt("v", 1);
+tree.SetInt("dim", dimension);          // the one they are going into
+tree.SetString("mod", "yourmodid");
+tree.SetString("place", "Your Place");  // what players call it
+tree.SetInt("homeDim", 0);
+tree.SetDouble("x", x); tree.SetDouble("y", y); tree.SetDouble("z", z);
+tree.SetFloat("yaw", yaw);
+player.SetModdata("dimensions:wayhome", tree.ToBytes());
+```
