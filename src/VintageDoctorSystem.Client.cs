@@ -371,6 +371,7 @@ namespace VintageDoctor
                 string topic = local.Key.Split('|')[0];
                 bool checkUp = topic == Pages.Overview;
                 DoctorReport server = two ? DoctorReport.FromPacket(p.Server) : null;
+                final.About = local.About ?? server?.About;
                 // Why the server's half isn't there, if it isn't.
                 string without = two ? null : p.Server != null && p.Server.Denied ? Lang.Get("vintagedoctor:server-denied") : p.TimedOut ? Lang.Get("vintagedoctor:server-timeout")
                     : p.ServerMissing && !capi.IsSinglePlayer ? Lang.Get("vintagedoctor:server-missing") : null;

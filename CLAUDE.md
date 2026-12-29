@@ -94,6 +94,12 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   there are sounds under the game's name that no mod brought (1.13.1): a mod's `assets/game/sounds/...` file made a
   50-mod server call every game sound missing. Sick case: `doctor-sick-sounds.zip`
   (`tools/ci_sick_server.py`).
+  **Creatures' tasks** (1.19.1): `sound` and `finishSound` of a task are only on the server (a player's game gets no server behaviours, in
+  single player either), so `Checks.Sounds` on the server looks at those alone (`TaskSoundsNow`) when the player's game does the rest. A name
+  without a mod in front is the creature's own mod's in the older tasks (`AiTaskBase`) and the game's in the newer (`AiTaskBaseR`, codes ending
+  in `-r`); `SoundSource.TaskKind` tells them apart by the game's list of tasks, and a task built on neither is left alone.
+- **A copied card's first line** (1.19.1, `DoctorReport.ReportHead`): the mod is the card's section on the check-up, else `DoctorReport.About`
+  (set by `Pages.AboutOf` for a mod's own page and a page a mod hands over), and the page's command follows.
 - **Errors while the game runs** (1.13.0, `src/Core/LiveLog.cs`). The check-up only reads the log when it is opened, so an
   error a mod threw and caught during play went unsaid (Vintage Doors' StabilityTick, 2026-12-05). `LiveLog` follows the
   main log every five seconds, off the main thread: it reads what the file gained, takes an entry once it is whole (another

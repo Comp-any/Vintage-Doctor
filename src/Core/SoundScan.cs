@@ -7,6 +7,7 @@ using System.Linq;
 using Newtonsoft.Json.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Datastructures;
 
 namespace VintageDoctor
 {
@@ -207,8 +208,12 @@ namespace VintageDoctor
 
         public const int MostThings = 4;
 
-        /// <summary>From the running game, on either side: the sounds are files both sides have.</summary>
-        public static SoundSource Of(ICoreAPI api, IEnumerable<ModFile> loaded, ModSnapshot mods)
+        /// <summary>
+        /// From the running game, on either side: the sounds are files both sides have. What creatures do of their own
+        /// accord (their tasks) only the server knows, with the sounds they make at it: on a player's game there are
+        /// none of those here. <paramref name="onlyTasks"/>: only those.
+        /// </summary>
+        public static SoundSource Of(ICoreAPI api, IEnumerable<ModFile> loaded, ModSnapshot mods, bool onlyTasks = false)
         {
             var src = new SoundSource();
             foreach (AssetLocation l in api.Assets.GetLocations("sounds/"))
@@ -258,6 +263,17 @@ namespace VintageDoctor
                 Named("block", b.Code, "hit" + with, s.Hit.Location);
                 Named("block", b.Code, "ambient" + with, s.Ambient);
             }
+            foreach (EntityProperties e in api.World.EntityTypes)
+            {
+                if (e?.Code == null || e.Server?.BehaviorsAsJsonObj == null) continue;
+                try
+                {
+                    foreach (JsonObject behavior in e.Server.BehaviorsAsJsonObj)
+                        foreach (var (slot, sound) in TaskSounds(behavior, e.Code.Domain, TaskKind)) Named("creature", e.Code, slot, sound);
+                }
+                catch { }
+            }
+            if (onlyTasks) { src.Uses = uses.Values.ToList(); return src; }
             foreach (Block b in api.World.Blocks)
             {
                 if (b?.Code == null) continue;
@@ -285,6 +301,58 @@ namespace VintageDoctor
             }
             src.Uses = uses.Values.ToList();
             return src;
+        }
+
+        /// <summary>How a kind of creature task takes a sound named without a mod in front of it.</summary>
+        public enum TaskSoundRule
+        {
+            /// <summary>Not a task the game knows, or one that isn't built on either of the game's own: not for the doctor to judge.</summary>
+            Unknown,
+            /// <summary>The older tasks (AiTaskBase): a sound of the creature's own mod.</summary>
+            Creatures,
+            /// <summary>The newer ones (AiTaskBaseR, "wander-r" and so on): a sound of the game's.</summary>
+            Games
+        }
+
+        /// <summary>
+        /// The sounds a creature makes at its tasks ("sound" and "finishSound" of each entry of the taskai behaviour's
+        /// aitasks), as the game would look for them, each with what it is for. Tasks that are switched off make none.
+        /// </summary>
+        public static IEnumerable<(string slot, AssetLocation sound)> TaskSounds(JsonObject behavior, string domain, System.Func<string, TaskSoundRule> ruleOf)
+        {
+            if (behavior == null || behavior["code"].AsString() != "taskai" || !behavior["aitasks"].IsArray()) yield break;
+            foreach (JsonObject task in behavior["aitasks"].AsArray())
+            {
+                string code = task?["code"].AsString();
+                if (string.IsNullOrEmpty(code) || !task["enabled"].AsBool(true)) continue;
+                TaskSoundRule rule = ruleOf(code);
+                if (rule == TaskSoundRule.Unknown) continue;
+                foreach (string which in new[] { "sound", "finishSound" })
+                {
+                    string named = task[which].AsString();
+                    if (string.IsNullOrWhiteSpace(named)) continue;
+                    yield return (code + " " + which, AssetLocation.Create(named, rule == TaskSoundRule.Creatures ? domain : "game").WithPathPrefixOnce("sounds/"));
+                }
+            }
+        }
+
+        static System.Collections.IDictionary taskTypes;
+
+        /// <summary>Which of the game's two kinds of task a code stands for, from the game's own list of tasks (which mods add theirs to).</summary>
+        public static TaskSoundRule TaskKind(string code)
+        {
+            try
+            {
+                taskTypes ??= AppDomain.CurrentDomain.GetAssemblies().Where(a => a.GetName().Name == "VSEssentials")
+                    .Select(a => a.GetType("Vintagestory.GameContent.AiTaskRegistry", false)?.GetField("TaskTypes")?.GetValue(null) as System.Collections.IDictionary).FirstOrDefault(d => d != null);
+                for (Type t = taskTypes?[code] as Type; t != null; t = t.BaseType)
+                {
+                    if (t.FullName == "Vintagestory.API.Common.AiTaskBaseR") return TaskSoundRule.Games;
+                    if (t.FullName == "Vintagestory.API.Common.AiTaskBase") return TaskSoundRule.Creatures;
+                }
+            }
+            catch { }
+            return TaskSoundRule.Unknown;
         }
     }
 

@@ -70,6 +70,8 @@ namespace VintageDoctor
         [ProtoMember(18)] public int ServerProfileLeft;
         /// <summary>Seconds left of the server's measured network run (1.9.0), 0 when none runs.</summary>
         [ProtoMember(19)] public int ServerNetLeft;
+        /// <summary>(1.19.1) The mod the whole page is about, with its version; null when it is about none in particular.</summary>
+        [ProtoMember(20)] public string About;
     }
 
     /// <summary>Server → client: open the doctor's window on this page (the player typed /doctor).</summary>

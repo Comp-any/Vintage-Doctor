@@ -32,9 +32,37 @@ namespace VintageDoctor
             }
         }
 
+        static SoundScan taskScan;
+        static string taskScanFor;
+
+        /// <summary>
+        /// (1.19.1) The sounds creatures make at their tasks, which a player's game isn't told of: the server looks at
+        /// those also when the player's game does the rest. Only names that lead to no file; the files themselves are
+        /// the other side's to judge.
+        /// </summary>
+        public static SoundScan TaskSoundsNow(DoctorContext x)
+        {
+            var world = x.Api?.World;
+            if (world?.EntityTypes == null) return null;
+            string key = world.EntityTypes.Count + "|" + (x.Ev?.Mods?.Mods.Count ?? 0) + "|" + (x.Ev?.Folder != null);
+            lock (soundGate)
+            {
+                if (taskScan == null || taskScanFor != key)
+                {
+                    SoundScan scan = SoundScan.Read(SoundSource.Of(x.Api, LoadedFiles(x), x.Ev?.Mods, true));
+                    scan.Unplayables.Clear();
+                    scan.Stereos.Clear();
+                    scan.Longs.Clear();
+                    taskScan = scan;
+                    taskScanFor = key;
+                }
+                return taskScan;
+            }
+        }
+
         public static void ForgetSounds()
         {
-            lock (soundGate) { soundScan = null; soundScanFor = null; }
+            lock (soundGate) { soundScan = null; soundScanFor = null; taskScan = null; taskScanFor = null; }
         }
 
         /// <summary>
@@ -47,13 +75,19 @@ namespace VintageDoctor
         /// Sounds: names that lead to no file, files the game can't play, stereo files used for things with a place in
         /// the world (<see cref="SoundScan"/>). By mod on the check-up and on a mod's own page; all of it on its own page.
         /// </summary>
-        public static void Sounds(DoctorContext x, bool full, string onlyMod = null) => SoundCards(x, full, onlyMod, SoundsNow(x));
+        public static void Sounds(DoctorContext x, bool full, string onlyMod = null)
+        {
+            if (SoundsHere(x)) { SoundCards(x, full, onlyMod, SoundsNow(x)); return; }
+            // The player's game looks at the rest. Nothing is said here when these are all there: that side says it.
+            SoundScan tasks = TaskSoundsNow(x);
+            if (tasks != null && tasks.Missings.Any(m => onlyMod == null || string.Equals(m.Mod, onlyMod, StringComparison.OrdinalIgnoreCase))) SoundCards(x, full, onlyMod, tasks, true);
+        }
 
-        internal static void SoundCards(DoctorContext x, bool full, string onlyMod, SoundScan scan)
+        internal static void SoundCards(DoctorContext x, bool full, string onlyMod, SoundScan scan, bool onlyTasks = false)
         {
             if (full) x.Section(onlyMod == null ? x.T("sec-sounds") : x.T("sec-sounds-mod", x.ModName(onlyMod)));
             if (scan == null) return;
-            if (full)
+            if (full && !onlyTasks)
             {
                 x.Line(x.T("sounds-help", scan.Named, scan.Looked), DoctorLineStyle.Note);
                 if (!scan.GameSoundsHere) x.Line(x.T("sounds-nogame"), DoctorLineStyle.Note);

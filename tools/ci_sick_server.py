@@ -60,9 +60,18 @@ drum = {"code": "drum", "sounds": {"place": "block/planks", "break": "drum/nosuc
 # The stick also names one of the game's own sounds, and the mod brings a sound under the game's name (1.13.1): a server
 # has none of the game's sound files, and that one file must not make the doctor look for the game's sounds there.
 stick = {"code": "drumstick", "heldSounds": {"attack": "drum/nosuchswing", "equip": "game:block/planks"}}
+# And a creature (1.19.1): one task's sounds are looked for among the mod's own (one isn't there, one is), a newer task's
+# ("-r") among the game's, one that is switched off isn't looked at. It is never put in the world.
+howler = {"code": "howler", "class": "EntityAgent", "hitboxSize": {"x": 0.5, "y": 0.5},
+    "client": {"renderer": "Shape", "shape": {"base": "game:block/basic/cube"}, "texture": {"base": "game:block/stone/rock/granite1"}, "behaviors": []},
+    "server": {"behaviors": [{"code": "taskai", "aitasks": [
+        {"code": "wander", "priority": 1, "sound": "creature/nosuchhowl", "finishSound": "drum/fine"},
+        {"code": "idle", "enabled": False, "priority": 1, "sound": "creature/switchedoff"},
+        {"code": "wander-r", "priority": 1, "sound": "creature/newkind"}]}]}}
 write_zip("doctor-sick-sounds.zip", [("modinfo.json", info("doctorsicksound")),
+    ("assets/doctorsicksound/entities/howler.json", json.dumps(howler)),
     ("assets/doctorsicksound/blocktypes/drum.json", json.dumps(drum)), ("assets/doctorsicksound/itemtypes/drumstick.json", json.dumps(stick)),
-    ("assets/doctorsicksound/lang/en.json", json.dumps({"block-drum": "Sick drum", "item-drumstick": "Sick drumstick"})),
+    ("assets/doctorsicksound/lang/en.json", json.dumps({"block-drum": "Sick drum", "item-drumstick": "Sick drumstick", "item-creature-howler": "Sick howler"})),
     ("assets/doctorsicksound/sounds/drum/thump.wav", wav), ("assets/doctorsicksound/sounds/drum/wide.ogg", vorbis(2)),
     ("assets/doctorsicksound/sounds/drum/hum.ogg", opus), ("assets/doctorsicksound/sounds/drum/song.ogg", mp3),
     ("assets/doctorsicksound/sounds/drum/fine.ogg", vorbis(1)), ("assets/game/sounds/drum/extra.ogg", vorbis(1))])

@@ -56,6 +56,18 @@ namespace VintageDoctor
             }
         }
 
+        /// <summary>
+        /// The mod a whole page is about, with its version, for a card copied from it: the mod's own page, its part of
+        /// the log's, the deep scan's or the sounds' page, and a page the mod handed over. Null for the rest.
+        /// </summary>
+        static string AboutOf(DoctorContext x, string topic, string arg)
+        {
+            string id = topic == Checks.TopicMod || topic == Checks.TopicLog || topic == Checks.TopicDeepScan || topic == Checks.TopicSounds ? arg : Topics.Contains(topic) ? null : x.Doctor.TopicFor(topic)?.ModId;
+            if (string.IsNullOrEmpty(id) || x.Ev?.Mods == null) return null;
+            ModEntry mod = x.Ev.Mods.Get(id) ?? x.Ev.Mods.Get(x.Ev.Mods.ByLooseName(id));
+            return mod == null ? null : SectionTitle(x, mod.Id);
+        }
+
         /// <summary>Whether this side has something to say on a topic.</summary>
         static bool ServerOnly(string topic) => topic == Checks.TopicWorld || topic == Checks.TopicBlock;
         static bool ClientOnly(string topic) => topic == Checks.TopicHotkeys;
@@ -89,6 +101,7 @@ namespace VintageDoctor
             x.Argument = arg;
             x.R.Key = topic + "|" + arg;
             x.R.Title = x.T("title");
+            x.R.About = AboutOf(x, topic, arg);
 
             switch (topic)
             {
@@ -109,7 +122,8 @@ namespace VintageDoctor
                 case Checks.TopicDeepScan: Checks.Guarded(x, "log deep scan", () => Checks.DeepScan(x, true, arg.Length > 0 && arg != "all" ? arg : null)); break;
                 case Checks.TopicSounds:
                     // One side looks: the player's game when it has the doctor (it has the game's own sounds too), else the server.
-                    if (Checks.SoundsHere(x)) Checks.Guarded(x, "sounds", () => Checks.Sounds(x, true, arg.Length > 0 && arg != "all" ? arg : null));
+                    // Only the sounds of creatures' tasks are always the server's to look at.
+                    Checks.Guarded(x, "sounds", () => Checks.Sounds(x, true, arg.Length > 0 && arg != "all" ? arg : null));
                     break;
                 case Checks.TopicMods: Checks.Guarded(x, "mods", () => Checks.ModsPage(x)); break;
                 case Checks.TopicMod:
@@ -360,7 +374,7 @@ namespace VintageDoctor
             Checks.Guarded(x, "conflicts", () => Checks.Conflicts(x));
             Checks.Guarded(x, "jsonpatches", () => Checks.JsonPatchOverlaps(x));
             Checks.Guarded(x, "names", () => Checks.MissingNames(x));
-            if (Checks.SoundsHere(x)) Checks.Guarded(x, "sounds", () => Checks.Sounds(x, false));
+            Checks.Guarded(x, "sounds", () => Checks.Sounds(x, false));
             Checks.Guarded(x, "tags", () => Checks.TextTagsCheck(x, false));
             Checks.Guarded(x, "translations", () => Checks.PlacesCheck(x, false));
             Checks.Guarded(x, "creative tabs", () => Checks.TabsCheck(x, false));

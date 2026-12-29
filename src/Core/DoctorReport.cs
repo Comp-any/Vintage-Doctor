@@ -49,6 +49,8 @@ namespace VintageDoctor
         public string Key = "overview|";
         /// <summary>Where the text was saved (null if it couldn't be).</summary>
         public string File;
+        /// <summary>(1.19.1) The mod the whole page is about, with its version ("Vintage-E 1.29.20"): one mod's page, or a page a mod handed over. Null on others.</summary>
+        public string About;
         public readonly List<DoctorLine> Lines = new List<DoctorLine>();
         /// <summary>On the check-up: the heading of each section (a mod's name and version), by its key.</summary>
         public readonly Dictionary<string, string> SectionTitles = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -218,12 +220,28 @@ namespace VintageDoctor
             return sb.ToString().TrimEnd();
         }
 
+        /// <summary>
+        /// The first line of a card copied for a report: the versions, the mod it is about (the card's own section on
+        /// the check-up, else what the page is about) and the command that opens the page it was copied from.
+        /// </summary>
+        public static string ReportHead(string doctor, string game, string section, string about, string key)
+        {
+            var sb = new StringBuilder();
+            sb.Append("Vintage Doctor ").Append(doctor).Append(", Vintage Story ").Append(game);
+            string mod = string.IsNullOrEmpty(section) ? about : section;
+            if (!string.IsNullOrEmpty(mod)) sb.Append(", about ").Append(mod);
+            string[] page = (key ?? "").Split(new[] { '|' }, 2);
+            if (page[0].Length > 0 && page[0] != "overview") sb.Append(", page /doctor ").Append(page[0]).Append(page.Length > 1 && page[1].Length > 0 ? " " + page[1] : "");
+            return sb.ToString();
+        }
+
         public DoctorReportPacket ToPacket(int id = 0) => new DoctorReportPacket
         {
             Id = id,
             Title = Title,
             Key = Key,
             File = File,
+            About = About,
             Texts = Lines.Select(l => l.Text).ToArray(),
             Indents = Lines.Select(l => (byte)Math.Min(l.Indent, 20)).ToArray(),
             Styles = Lines.Select(l => (byte)l.Style).ToArray(),
@@ -233,7 +251,7 @@ namespace VintageDoctor
 
         public static DoctorReport FromPacket(DoctorReportPacket p)
         {
-            var r = new DoctorReport { Title = p?.Title ?? "", Key = p?.Key ?? "overview|", File = p?.File };
+            var r = new DoctorReport { Title = p?.Title ?? "", Key = p?.Key ?? "overview|", File = p?.File, About = p?.About };
             string[] texts = p?.Texts ?? Array.Empty<string>();
             for (int i = 0; i < texts.Length; i++)
             {

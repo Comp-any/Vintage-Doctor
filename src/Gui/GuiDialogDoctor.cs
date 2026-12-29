@@ -286,9 +286,7 @@ namespace VintageDoctor
                 int at = Array.IndexOf(current.Sections, e.Section);
                 if (at >= 0 && at < current.SectionTitles.Length) section = current.SectionTitles[at];
             }
-            sb.Append("Vintage Doctor ").Append(version).Append(", Vintage Story ").Append(GameVersion.ShortGameVersion);
-            if (!string.IsNullOrEmpty(section)) sb.Append(", about ").Append(section);
-            sb.Append('\n');
+            sb.Append(DoctorReport.ReportHead(version, GameVersion.ShortGameVersion, section, current?.About, current?.Key)).Append('\n');
             for (int i = e.Index; i < texts.Length; i++)
             {
                 DoctorLineStyle style = current.Styles != null && i < current.Styles.Length ? (DoctorLineStyle)current.Styles[i] : DoctorLineStyle.Text;

@@ -356,7 +356,7 @@ namespace VintageDoctor
             Guarded(x, "saved classes", () => SavedClassesCheck(x, false, m.Id));
             Conflicts(x, m.Id);
             // Its sounds: names that lead to no file, files the game can't play.
-            if (SoundsHere(x)) Guarded(x, "sounds", () => Sounds(x, false, m.Id));
+            Guarded(x, "sounds", () => Sounds(x, false, m.Id));
             // Measured time, if a run was made.
             TickProfile p = x.Doctor.Profile;
             if (p.HasResult)

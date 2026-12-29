@@ -300,6 +300,12 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             r.Lines[1].Section = "carryon,game";
             r.SectionTitles["carryon"] = "Carry On 1.14.3";
             back = DoctorReport.FromPacket(r.ToPacket(8));
+            r.About = "Carry On 1.14.3";
+            t.Check("so does the mod a whole page is about", DoctorReport.FromPacket(r.ToPacket(9)).About == "Carry On 1.14.3" && back.About == null);
+            t.Check("a card copied for a report names the versions, the mod and the page: the card's own section first, else what the page is about",
+                DoctorReport.ReportHead("1.2", "1.22.8", null, "Vintage-E 1.29.20", "emc|values") == "Vintage Doctor 1.2, Vintage Story 1.22.8, about Vintage-E 1.29.20, page /doctor emc values"
+                && DoctorReport.ReportHead("1.2", "1.22.8", "Carry On 1.14.3", null, "overview|") == "Vintage Doctor 1.2, Vintage Story 1.22.8, about Carry On 1.14.3"
+                && DoctorReport.ReportHead("1.2", "1.22.8", "", null, "perf|") == "Vintage Doctor 1.2, Vintage Story 1.22.8, page /doctor perf");
             t.Check("so do the check-up's sections and their headings", back.Lines[0].Section == "carryon" && back.Lines[1].Section == "carryon,game" && back.Lines[2].Section == "" && back.SectionTitles["carryon"] == "Carry On 1.14.3");
             r.Add(DoctorReport.ProblemMark + " bad " + DoctorReport.Fix('s', "doctor:x", "a|b{c}", "Do it"), DoctorLineStyle.Check);
             t.Check("a card that is under two mods counts once", r.Problems == 1);
@@ -917,6 +923,10 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             string asked = doctor.CheckUp(doctor.BuildPage(ev, null, "en", Pages.Overview, ""), ev, null, "en").PlainText(sapi.World);
             t.Check("guests: it is a button on the check-up, in its mod's section", Under(asked, me).Contains("My guest notes are missing (/doctor guest-notes)"), First(asked, "guest-notes"));
             string crashWords = ask.T("q-crash");
+            DoctorTopic handed = doctor.AllTopics().FirstOrDefault(tp => ev.Mods.Get(tp.ModId) != null);
+            string whose = handed == null ? null : doctor.BuildPage(ev, null, "en", handed.Id, "").About, own = doctor.BuildPage(ev, null, "en", Checks.TopicMod, DoctorApi.ModId).About;
+            t.Check("guests: a page a mod hands over knows whose it is, with the version, as a mod's own page does; the check-up is about none in particular", whose != null && whose.EndsWith(" " + ev.Mods.Get(handed.ModId).Version)
+                && own == "Vintage Doctor " + ev.Mods.Get(DoctorApi.ModId).Version && doctor.BuildPage(ev, null, "en", Pages.Overview, "").About == null, (handed?.Id ?? "no topic") + ": " + (whose ?? "none") + "; " + (own ?? "none"));
             t.Check("guests: a question given as a lang key is shown in words, here and for a player's game", asked.Contains(crashWords + " (/doctor guest-keyed)") && !asked.Contains("vintagedoctor:q-crash")
                 && VintageDoctorSystem.WordsIn("en", "vintagedoctor:q-crash") == crashWords && VintageDoctorSystem.WordsIn("en", "Plain words: kept") == "Plain words: kept", First(asked, "guest-keyed"));
 
@@ -1291,6 +1301,11 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                     && sounds.Contains("No sound file begins with that.") && sounds.Contains(d + ":sounds/block/planks: named by block " + d + ":drum (place)"),
                     First(sounds, " names ") + " / " + First(sounds, "nosuchhit") + " / " + First(sounds, "drum/thump:") + " / " + First(sounds, "roll*") + " / " + First(sounds, "block/planks"));
                 t.Check("sick sounds: an item's sound too", sounds.Contains(d + ":sounds/drum/nosuchswing: named by item " + d + ":drumstick (attack)"), First(sounds, "nosuchswing"));
+                t.Check("sick sounds: what a creature's task names (1.19.1): looked for among its mod's own sounds, one that is there isn't told, nor one of a task that is switched off, nor a newer task's, which is the game's",
+                    sounds.Contains(d + ":sounds/creature/nosuchhowl: named by creature " + d + ":howler (wander sound)") && !sounds.Contains("drum/fine") && !sounds.Contains("switchedoff") && !sounds.Contains(d + ":sounds/creature/newkind"), First(sounds, "howler"));
+                SoundScan tasks = Checks.TaskSoundsNow(new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Ev = ev });
+                t.Check("sick sounds: beside a player's game that looks at the rest, the server tells of the creature's alone", tasks != null && tasks.Missings.Any(m => m.Sound == d + ":sounds/creature/nosuchhowl")
+                    && tasks.Missings.All(m => m.Kind == "creature") && tasks.Unplayables.Count == 0, tasks == null ? "nothing" : string.Join(", ", tasks.Missings.Select(m => m.Sound)));
                 bool gameHere = !sounds.Contains("aren't on this server");
                 t.Check("sick sounds: where the game's own sounds are here, a name the game has is said to need game: in front", !gameHere || sounds.Contains("it has to be written game:block/planks"),
                     (gameHere ? "the game's sounds are on this server" : "the game's sounds aren't on this server") + " / " + First(sounds, "has to be written"));
@@ -2277,6 +2292,17 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             DoctorContext Asked(EnumAppSide side, bool sameProcess) => new DoctorContext { Doctor = doctor, Api = sapi, Side = side, SameProcess = sameProcess };
             t.Check("sounds: one side looks: the player's game when it has the doctor, the server for its console and for players without", Checks.SoundsHere(Asked(EnumAppSide.Client, false)) && Checks.SoundsHere(Asked(EnumAppSide.Client, true))
                 && Checks.SoundsHere(Asked(EnumAppSide.Server, false)) && !Checks.SoundsHere(Asked(EnumAppSide.Server, true)) && !doctor.HasDoctor(null));
+
+            // ---- creatures' tasks (1.19.1): the older kind looks among the creature's own mod's sounds, the newer among the game's
+            SoundSource.TaskSoundRule K(string code) => SoundSource.TaskKind(code);
+            t.Check("sounds: the game's own list says which kind a creature's task is", K("wander") == SoundSource.TaskSoundRule.Creatures && K("meleeattack") == SoundSource.TaskSoundRule.Creatures && K("wander-r") == SoundSource.TaskSoundRule.Games
+                && K("nosuchtask") == SoundSource.TaskSoundRule.Unknown, K("wander") + ", " + K("meleeattack") + ", " + K("wander-r") + ", " + K("nosuchtask"));
+            var brain = JsonObject.FromJson("{ code: 'taskai', aitasks: [ { code: 'wander', sound: 'creature/howl', finishSound: 'game:creature/end' }, { code: 'wander-r', sound: 'sounds/creature/new' }, { code: 'idle', enabled: false, sound: 'off' }, { code: 'nosuchtask', sound: 'x' }, { code: 'fleeentity' } ] }");
+            string heard = string.Join(" | ", SoundSource.TaskSounds(brain, "mymod", K).Select(s => s.slot + "=" + s.sound.Domain + ":" + s.sound.Path));
+            t.Check("sounds: a creature's tasks name theirs the way the game reads them", heard == "wander sound=mymod:sounds/creature/howl | wander finishSound=game:sounds/creature/end | wander-r sound=game:sounds/creature/new"
+                && !SoundSource.TaskSounds(JsonObject.FromJson("{ code: 'health' }"), "mymod", K).Any(), heard);
+            int gamesTasks = sapi.World.EntityTypes.Where(e => e?.Server?.BehaviorsAsJsonObj != null).Sum(e => e.Server.BehaviorsAsJsonObj.Sum(b => SoundSource.TaskSounds(b, e.Code.Domain, K).Count()));
+            t.Check("sounds: the game's own creatures have such sounds, so they are read where they are", gamesTasks > 20, gamesTasks + " in all");
 
             // ---- this server's own blocks, items, creatures and mods
             Evidence real = doctor.EvidenceNow(true);

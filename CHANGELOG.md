@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.19.1
+
+- **Sounds that creatures make at what they do** (wandering, attacking, fleeing) are checked too. Until now only the creature's own list of sounds was, so one named wrongly in a task was simply never heard, and nothing said so. The usual slip is one of the game's sounds without `game:` in front of it: most tasks then look for it among the mod's own sounds. Only the server knows these, so it looks at them even when the player's game does the rest.
+- **Copy this for a report** says which mod and version a card is about on that mod's own pages too, those it hands the doctor itself (such as Vintage-E's) included, and which page the card came from. Before, only a card copied from the check-up named the mod's version.
+
 ## 1.19.0
 
 - **What mods are able to do.** The doctor reads every mod's code, without running it, and lists what it can do: contact websites (and which), start programs, load code, use code outside .NET, close the game, give out rights, read logins, name one particular player, hide its code. It is on each mod's page and, for all of them, on a page of its own (`/doctor safety`).
