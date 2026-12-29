@@ -50,6 +50,8 @@ namespace ModScanning
         /// <summary>Files that look like code and couldn't be read, and why.</summary>
         public readonly List<string> Unread = new List<string>();
         public int CodeFiles;
+        /// <summary>Every function outside the mod that its code names, "Type.Member" (only filled when a test tool asks for it).</summary>
+        public static HashSet<string> Uses;
         /// <summary>The file itself couldn't be opened.</summary>
         public string Error;
 
@@ -394,6 +396,7 @@ namespace ModScanning
                     }
                     if (s.Member == null || s.Type == null || !s.Own.IsNil) continue;
                     string type = s.Type, member = s.Member;
+                    Uses?.Add(type + "." + member);
                     if (member == "get_PlayerUID") asksPlayer = true;
                     if (type == "System.Net.HttpListener" || type == "System.Net.Sockets.TcpListener") Add("server", false, At(m));
                     else if (Under(type, "System.Net.Http.HttpClient") || Under(type, "System.Net.Http.HttpMessageInvoker") || type == "System.Net.WebClient" || type == "System.Net.WebRequest" || type == "System.Net.HttpWebRequest"
