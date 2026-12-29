@@ -15,6 +15,8 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
 - **Publishing:** bump `version` in modinfo.json and `<Version>` in VintageDoctor.csproj, add a `## <version>` section
   to CHANGELOG.md (it becomes the release notes and the Mod DB changelog), merge to main, then
   `gh workflow run build.yml -R Comp-any/Vintage-Doctor --ref main -f release=true`. Publish every version whose run passes.
+- **One run for a release:** a push to main builds by itself and the release run builds again. So let the last commit pushed to main
+  (a line of notes will do) say `[skip ci]`, and start only the release run. A push to `ci/scan...` only scans popular mods.
 - **Waiting for a run:** `timeout 30 gh run watch <id> -R Comp-any/Vintage-Doctor --interval 30 --exit-status`, repeated.
   Never the default interval (it uses up the account's GitHub limit) and never an `until` loop on `gh api`.
 - **Texts** live in `assets/vintagedoctor/lang/en.json`; `python3 tools/check_lang.py` checks every text the code
