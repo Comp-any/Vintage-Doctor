@@ -1,0 +1,37 @@
+name: Scan popular mods
+# How the mod scan (src/Shared/ModScan.cs) judges the Mod DB's most downloaded mods: a warning on a well-known mod is
+# most likely a false alarm to look into. Nothing of the mods is run. Results: branch ci-results-scan.
+on:
+  push:
+    branches: [ 'ci/scan**' ]
+  workflow_dispatch:
+    inputs:
+      mods: { description: "How many mods", default: "200" }
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - name: Build the scanner
+        run: |
+          mkdir -p results
+          dotnet build tools/ScanMods/ScanMods.csproj -c Release -o scanner 2>&1 | tee results/build.log
+          test -f scanner/ScanMods.dll
+      - name: Fetch the mods
+        run: python3 tools/ScanMods/fetch.py "${{ github.event.inputs.mods || '200' }}" mods | tee results/mods.txt
+      - name: Scan
+        run: dotnet scanner/ScanMods.dll mods > results/scan.txt
+      - name: Push the results to a branch
+        if: always()
+        run: |
+          cd results
+          git init -q -b ci-results-scan
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Scan results for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-results-scan
