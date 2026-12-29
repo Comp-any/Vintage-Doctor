@@ -22,17 +22,17 @@ jobs:
           dotnet build tools/ScanMods/ScanMods.csproj -c Release -o scanner 2>&1 | tee results/build.log
           test -f scanner/ScanMods.dll
       - name: Fetch the mods
-        run: python3 tools/ScanMods/fetch.py "${{ github.event.inputs.mods || '40' }}" mods | tee results/mods.txt
+        run: python3 tools/ScanMods/fetch.py "${{ github.event.inputs.mods || '200' }}" mods | tee results/mods.txt
       - name: Scan
         run: dotnet scanner/ScanMods.dll mods > results/scan.txt
-      - name: A known case, version by version
-        # Config Lib shipped hidden code that crashed the player's game (retracted versions of 2026): the scan has to tell
-        # those from the clean ones. Only names of functions it uses are written down, none of its code.
+      - name: Known cases, version by version
+        # Two Waypoint Together mods are on the game's block list for running commands other players' games send: the scan has to name that.
+        # Config Lib's versions with code that crashed the game were taken off the Mod DB, so only its clean ones are here: no warning.
         run: |
-          python3 tools/ScanMods/fetch.py all:configlib known | tee results/known-mods.txt
+          for mod in waypointtogethercontiued waypointtogetherrecontiued waypointtogether configlib; do
+            python3 tools/ScanMods/fetch.py all:$mod known || true
+          done | cut -c1-200 | tee results/known-mods.txt
           dotnet scanner/ScanMods.dll known > results/known-scan.txt
-          old=known/configlib_1.10.7.zip
-          for f in $(ls known/*.zip | sort -V); do [ -f "$old" ] && dotnet scanner/ScanMods.dll --new-uses "$old" "$f"; done > results/known-uses.txt || true
       - name: Push the results to a branch
         if: always()
         run: |

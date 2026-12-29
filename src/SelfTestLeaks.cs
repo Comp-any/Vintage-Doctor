@@ -223,7 +223,8 @@ namespace VintageDoctor
             string safety = SickPage(doctor, sapi, ev, folder, Checks.TopicSafety, "", "sick-safety");
             foreach (var (what, text) in new[] { ("a message run by the server's console", "Doctor Leaky runs commands that other players' games send it"), ("where", "DoctorLeaky.Risky.Obey"),
                 ("fetching and loading code", "Doctor Leaky contacts websites and also loads code from outside the mod"), ("the address", "doctorleaky.example.org"),
-                ("closing the game because of another mod", "Doctor Leaky can close the game depending on which other mods are installed"), ("which mod", "betterraids"),
+                ("closing the game because of another mod", "Doctor Leaky can close the game because of other mods"), ("which mod", "betterraids"), ("closing the game after reading other mods' code", "DoctorLeaky.Risky.Inspect"),
+                ("closing the game and handling its crash reports", "Doctor Leaky can close the game and also handles the game's crash reports"),
                 ("hidden code with something risky", "Doctor Leaky hides its code and also does something risky"), ("how it is hidden", "names can't be read") })
                 t.Check("sick safety: " + what, safety.Contains(text) && (text.StartsWith("Doctor Leaky") ? leaky.Contains(text.Substring(13)) : true), First(safety, "Doctor Leaky") + " / " + First(leaky, "commands"));
             t.Check("sick safety: a command written in the mod with a name put in is only listed", safety.Contains("runs commands put together from messages of other players' games: DoctorLeaky.Risky.Careful") && !safety.Contains("Risky.ListenCarefully"), First(safety, "put together"));

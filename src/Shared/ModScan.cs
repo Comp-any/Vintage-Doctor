@@ -42,8 +42,8 @@ namespace ModScanning
         /// <summary>Every id an ability can have.</summary>
         public static readonly string[] Ids =
         {
-            "remotecommands", "downloadrun", "closesothers", "sendslogin", "hiddenrisk", "spies", "disguised", "oneplayerrights",   // warnings
-            "partcommands", "web", "server", "programs", "loadcode", "packed", "native", "login", "secrets", "userfolders", "closes", "rights", "oneplayer", "hidden", "scripts"
+            "remotecommands", "downloadrun", "closesothers", "sendslogin", "hiddenrisk", "spies", "disguised", "oneplayerrights", "hidescrash",   // warnings
+            "partcommands", "web", "server", "programs", "loadcode", "packed", "native", "login", "secrets", "userfolders", "closes", "rights", "oneplayer", "readscode", "crashlogs", "hidden", "scripts"
         };
 
         public readonly List<ModAbility> Abilities = new List<ModAbility>();
@@ -197,7 +197,7 @@ namespace ModScanning
             {
                 // The game may still be able to load it: tools that hide code break these tables on purpose.
                 Unread.Add(file + ": its tables are broken");
-                Add("hidden", false, file + ": can't be read the normal way");
+                Unclear(file + ": can't be read the normal way");
             }
             catch (Exception e) { Unread.Add(file + ": " + e.GetType().Name); }
         }
@@ -370,6 +370,8 @@ namespace ModScanning
         /// <summary>Files browsers, wallets and chat programs keep passwords and logins in.</summary>
         // (Written with ~ in them, or the scan would find its own list in the mods that bring it.)
         static readonly Regex Secrets = new Regex(@"(Log~in Data|log~ins\.json|ke~y[34]\.db|coo~kies\.sqlite|wal~let\.dat|User Da~ta[\\/]+Default|Local Stor~age[\\/]+leveldb|disc~ord(canary|ptb)?[\\/]+Local|[\\/]\.ss~h\b|id_r~sa|Exo~dus[\\/]+exodus\.wal~let)".Replace("~", ""), RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        /// <summary>The game's crash reports, and the part of the game that writes them.</summary>
+        static readonly Regex CrashFiles = new Regex("(client-cra~sh|server-cra~sh|Crash~Reporter)".Replace("~", ""), RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         static readonly HashSet<string> LoginNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "session~key".Replace("~", ""), "session~signature".Replace("~", ""), "mp~token".Replace("~", "") };
         /// <summary>A player's number as the game writes it: 24 characters.</summary>
         static readonly Regex PlayerNumber = new Regex(@"^[A-Za-z0-9+/]{24}$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
@@ -379,6 +381,8 @@ namespace ModScanning
             var hosts = new List<string>();
             bool web = false;
             var closing = new HashSet<MethodDefinitionHandle>();
+            var reading = new HashSet<MethodDefinitionHandle>();
+            var breaking = new HashSet<MethodDefinitionHandle>();
             foreach (var kv in methods)
             {
                 Method m = kv.Value;
@@ -391,6 +395,7 @@ namespace ModScanning
                     {
                         foreach (Match a in Address.Matches(s.Text)) hosts.Add(a.Groups[1].Value.ToLowerInvariant());
                         if (Secrets.IsMatch(s.Text)) Add("secrets", false, At(m) + ": " + Cut(s.Text));
+                        if (CrashFiles.IsMatch(s.Text)) Add("crashlogs", false, At(m) + ": " + Cut(s.Text));
                         if (LoginNames.Contains(s.Text)) Add("login", false, At(m));
                         if (PlayerNumber.IsMatch(s.Text) && s.Text.Any(char.IsDigit) && s.Text.Any(char.IsUpper) && s.Text.Any(char.IsLower)) { namesPlayer = true; number = s.Text; }
                         continue;
@@ -399,6 +404,10 @@ namespace ModScanning
                     string type = s.Type, member = s.Member;
                     Uses?.Add(type + "." + member);
                     if (member == "get_PlayerUID") asksPlayer = true;
+                    if (type.EndsWith(".CrashReporter", StringComparison.Ordinal)) Add("crashlogs", false, At(m));
+                    if (member == "GetILAsByteArray" || (member == "ReadMethodBody" && type.EndsWith(".PatchProcessor", StringComparison.Ordinal)) || type == "System.Reflection.PortableExecutable.PEReader"
+                        || (Under(type, "Mono.Cecil.") && (member == "ReadAssembly" || member == "ReadModule"))) { Add("readscode", false, At(m)); reading.Add(kv.Key); }
+                    if (type == "System.Runtime.InteropServices.Marshal" && member.StartsWith("Write", StringComparison.Ordinal)) breaking.Add(kv.Key);
                     if (type == "System.Net.HttpListener" || type == "System.Net.Sockets.TcpListener") Add("server", false, At(m));
                     else if (Under(type, "System.Net.Http.HttpClient") || Under(type, "System.Net.Http.HttpMessageInvoker") || type == "System.Net.WebClient" || type == "System.Net.WebRequest" || type == "System.Net.HttpWebRequest"
                         || Under(type, "System.Net.Sockets.") || Under(type, "System.Net.WebSockets.Client") || Under(type, "Vintagestory.Common.VSWebClient")) web = true;
@@ -445,6 +454,14 @@ namespace ModScanning
                     if (!closing.Any(c => c == kv.Key || Within(methods, kv.Key, 3).Contains(c))) continue;
                     string ids = string.Join(", ", kv.Value.Steps.Where(s => s.Text != null && Regex.IsMatch(s.Text, "^[a-z][a-z0-9]{2,40}$")).Select(s => s.Text).Distinct().Take(8));
                     Add("closesothers", true, At(kv.Value) + (ids.Length > 0 ? ": " + ids : ""));
+                }
+            // Reads the code of other mods and closes the game, or writes over its memory, from the same place.
+            breaking.UnionWith(closing);
+            if (reading.Count > 0 && breaking.Count > 0)
+                foreach (var kv in methods)
+                {
+                    HashSet<MethodDefinitionHandle> near = Within(methods, kv.Key, 2);
+                    if (near.Overlaps(reading) && near.Overlaps(breaking)) Add("closesothers", true, At(kv.Value));
                 }
             Commands(methods);
         }
@@ -611,6 +628,11 @@ namespace ModScanning
             return name.Length >= 5 && (name.All(c => c == 'l' || c == 'I' || c == '1') || name.All(c => c == 'O' || c == '0' || c == 'o') || name.All(c => c == '_'));
         }
 
+        /// <summary>Some of its code really can't be read, as opposed to only carrying a tool's mark.</summary>
+        bool unreadableCode;
+
+        void Unclear(string seen) { unreadableCode = true; Add("hidden", false, seen); }
+
         void Hidden(MetadataReader md, Dictionary<MethodDefinitionHandle, Method> methods, string file)
         {
             var types = new List<string>();
@@ -635,10 +657,10 @@ namespace ModScanning
             }
 
             int unreadable = types.Count(Unreadable) + names.Count(Unreadable), all = types.Count + names.Count;
-            if (unreadable >= 8 && unreadable * 10 >= all) Add("hidden", false, file + ": " + unreadable + " of " + all + " names can't be read");
+            if (unreadable >= 8 && unreadable * 10 >= all) Unclear(file + ": " + unreadable + " of " + all + " names can't be read");
             int shortTypes = types.Count(n => n.Length <= 2), shortNames = names.Count(n => n.Length <= 2);
-            if (types.Count >= 12 && shortTypes * 2 >= types.Count && shortNames * 3 >= names.Count) Add("hidden", false, file + ": " + shortTypes + " of " + types.Count + " classes are named with one or two letters");
-            if (broken >= 5 && broken * 20 >= methods.Count) Add("hidden", false, file + ": " + broken + " methods whose code can't be read");
+            if (types.Count >= 12 && shortTypes * 2 >= types.Count && shortNames * 3 >= names.Count) Unclear(file + ": " + shortTypes + " of " + types.Count + " classes are named with one or two letters");
+            if (broken >= 5 && broken * 20 >= methods.Count) Unclear(file + ": " + broken + " methods whose code can't be read");
             broken = 0;
 
             // Texts kept scrambled: one method of the mod's own that is asked for text by number, again and again.
@@ -657,7 +679,7 @@ namespace ModScanning
             {
                 if (kv.Value < 40 || kv.Value < plain * 2) continue;
                 if (md.GetMethodDefinition(kv.Key).DecodeSignature(Names.One, null).ReturnType != "System.String") continue;
-                Add("hidden", false, file + ": its texts are scrambled and only put right while it runs (" + kv.Value + " places)");
+                Unclear(file + ": its texts are scrambled and only put right while it runs (" + kv.Value + " places)");
                 break;
             }
         }
@@ -744,9 +766,11 @@ namespace ModScanning
             string Where(params string[] ids) => string.Join("; ", ids.Select(Get).Where(a => a != null && a.Seen.Count > 0).Select(a => a.Seen[0]).Distinct());
             if (web && Has("loadcode")) Add("downloadrun", true, Where("loadcode"));
             if (web && (Has("login") || Has("secrets"))) Add("sendslogin", true, Where("login", "secrets"));
+            if (Has("crashlogs") && Has("closes")) Add("hidescrash", true, Where("crashlogs", "closes"));
             // Hiding is a caution by itself: some authors only want to stop copying. With something risky it isn't.
-            if (Has("hidden") && (Has("loadcode") || Has("programs") || Has("login") || Has("secrets") || Has("spies") || Has("closes") || Has("remotecommands") || Has("rights")))
-                Add("hiddenrisk", true, Where("loadcode", "programs", "login", "secrets", "spies", "closes", "remotecommands", "rights"));
+            // (A tool's mark alone doesn't count: some of them are also used for other things, and leave every name readable.)
+            if (unreadableCode && (Has("loadcode") || Has("programs") || Has("login") || Has("secrets") || Has("spies") || Has("closes") || Has("remotecommands") || Has("rights") || Has("readscode") || Has("crashlogs")))
+                Add("hiddenrisk", true, Where("loadcode", "programs", "login", "secrets", "spies", "closes", "remotecommands", "rights", "readscode", "crashlogs"));
             // The warnings first, then in the order of the list.
             Abilities.Sort((a, b) => a.Warn != b.Warn ? (a.Warn ? -1 : 1) : Array.IndexOf(Ids, a.Id).CompareTo(Array.IndexOf(Ids, b.Id)));
         }

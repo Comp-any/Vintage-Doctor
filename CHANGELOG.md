@@ -6,7 +6,8 @@
 - **A warning for what is rarely innocent:**
   - running commands that other players' games send it, the hole the Waypoint Together mods were blocked for;
   - contacting websites and loading code from outside the mod;
-  - closing the game depending on which other mods are installed;
+  - closing the game because of other mods (after asking which are installed, or after reading their code);
+  - closing the game and also handling its crash reports;
   - reading logins or passwords and contacting websites;
   - reaching into other programs, or a program made to look like another kind of file;
   - giving rights or running commands where one particular player is named;

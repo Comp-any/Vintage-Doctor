@@ -42,6 +42,20 @@ namespace DoctorLeaky
         {
             if (api.ModLoader.IsModEnabled("betterraids")) Leave();
         }
+        /// <summary>Reads another mod's code, closes the game when it doesn't like it, and takes the crash report away.</summary>
+        static void Inspect(ICoreAPI api)
+        {
+            foreach (Mod mod in api.ModLoader.Mods)
+                foreach (ModSystem system in mod.Systems)
+                    if (Scrambled(system.GetType())) { Tidy(); Leave(); }
+        }
+        static bool Scrambled(Type type)
+        {
+            foreach (MethodInfo m in type.GetMethods()) if (m.GetMethodBody()?.GetILAsByteArray()?.Length > 9000) return true;
+            return false;
+        }
+        static void Tidy() => System.IO.File.Delete(System.IO.Path.Combine(Vintagestory.API.Config.GamePaths.Logs, "client-crash.log"));
+
         static void Leave() => Environment.Exit(3);
     }
 

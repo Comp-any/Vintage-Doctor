@@ -177,6 +177,7 @@ namespace VintageDoctor
         // a heading and only looked for in headings.
         static readonly Dictionary<string, char> LogTexts = new Dictionary<string, char>(StringComparer.Ordinal)
         {
+            ["can-hidescrash"] = '-', ["can-crashlogs"] = '-', ["why-hidescrash"] = '-',
             { "sec-log", 'm' }, { "sec-log-mod", 'm' }, { "sec-startup", 'm' }, { "sec-crash", 'c' },
             { "crash-none", 'f' }, { "crash-none-why", 'f' }, { "crash-unreadable", 'c' }, { "crash-older", 'c' },
             { "unclean-title", 'f' }, { "unclean-why", 'f' }, { "log-nofile", 'f' },

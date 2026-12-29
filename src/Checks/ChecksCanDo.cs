@@ -59,6 +59,9 @@ namespace VintageDoctor
                 case "spies": return x.T("can-spies");
                 case "disguised": return x.T("can-disguised");
                 case "oneplayerrights": return x.T("can-oneplayerrights");
+                case "hidescrash": return x.T("can-hidescrash");
+                case "readscode": return x.T("can-readscode");
+                case "crashlogs": return x.T("can-crashlogs");
                 case "partcommands": return x.T("can-partcommands");
                 case "web": return x.T("can-web");
                 case "server": return x.T("can-server");
@@ -90,6 +93,7 @@ namespace VintageDoctor
                 case "spies": return x.T("why-spies");
                 case "disguised": return x.T("why-disguised");
                 case "oneplayerrights": return x.T("why-oneplayerrights");
+                case "hidescrash": return x.T("why-hidescrash");
                 default: return x.T("cando-why");
             }
         }
