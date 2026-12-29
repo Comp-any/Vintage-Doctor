@@ -1,7 +1,7 @@
 // What a mod is able to do, read from its files without loading or running any of it.
 //
-// This one file is shared: its home is Vintage Doctor (src/Shared/ModScan.cs), and Vintage Auto Update has the same file.
-// Change it in Vintage Doctor, then copy it. It uses nothing of the game and nothing of either mod.
+// This one file is shared by several mods and is the same in all of them. Its home is the shared tools of the mods' author
+// (the pack "modscan"): change it there, then copy it. It uses nothing of the game and nothing of the mod it is in.
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
