@@ -51,7 +51,7 @@ namespace ModScanning
         public readonly List<string> Unread = new List<string>();
         public int CodeFiles;
         /// <summary>Every function outside the mod that its code names, "Type.Member" (only filled when a test tool asks for it).</summary>
-        public static HashSet<string> Uses;
+        public static HashSet<string> Uses = null;
         /// <summary>The file itself couldn't be opened.</summary>
         public string Error;
 
@@ -592,7 +592,8 @@ namespace ModScanning
 
         // ---------------------------------------------------------------- hidden code
 
-        static readonly Regex Tools = new Regex(@"(Confuser|ConfusedBy|Dotfuscator|SmartAssembly|Babel(Obfuscator|Attribute)|CryptoObfuscator|Obfuscated?By|NetReactor|Eazfuscator|Goliath|NineRays|Xenocode|DNGuard|Obfuscar|Agile\.?NET)", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        // What these tools add to a DLL they have been over. (Labels an author writes for such a tool, "do not obfuscate this", say nothing.)
+        static readonly Regex Tools = new Regex(@"^(ConfusedBy|ConfuserEx|Dotfuscator|PoweredBy|Babel(Obfuscator)?|CryptoObfuscator|ObfuscatedBy|NetReactor|Eazfuscator|Goliath|NineRays|Xenocode|ZYXDNGuarder)\w*$", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         /// <summary>A name no person would type: signs that can't be seen, or nothing but l, I and 1.</summary>
         static bool Unreadable(string name)
@@ -620,7 +621,6 @@ namespace ModScanning
                 TypeDefinition t = md.GetTypeDefinition(h);
                 string name = md.GetString(t.Name);
                 Tool(name);
-                Tool(md.GetString(t.Namespace));
                 if (name == "<Module>" || name.IndexOf('<') >= 0) continue;
                 int generic = name.IndexOf('`');
                 if (generic > 0) name = name.Substring(0, generic);
@@ -633,7 +633,6 @@ namespace ModScanning
                     if (n.IndexOf('<') < 0 && n.IndexOf('.') < 0 && (d.Attributes & (MethodAttributes.SpecialName | MethodAttributes.Virtual)) == 0) names.Add(n);
                 }
             }
-            foreach (TypeReferenceHandle h in md.TypeReferences) Tool(md.GetString(md.GetTypeReference(h).Name));
 
             int unreadable = types.Count(Unreadable) + names.Count(Unreadable), all = types.Count + names.Count;
             if (unreadable >= 8 && unreadable * 10 >= all) Add("hidden", false, file + ": " + unreadable + " of " + all + " names can't be read");
