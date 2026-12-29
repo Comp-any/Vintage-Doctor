@@ -1,0 +1,35 @@
+== What mods are able to do ==
+⚠ Doctor Leaky runs commands that other players' games send it
+  DoctorLeaky.Risky.Obey
+  The text of a message from another player's game is run as it is, as a chat or console command. Whoever changes their own game can send any command, and it runs with the rights of the player or server that receives it: an admin's, for example. That is the hole the Waypoint Together mods were blocked for.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+⚠ Doctor Leaky contacts websites and also loads code from outside the mod
+  DoctorLeaky.Risky.Fetch
+  With both, the mod could fetch new code and run it without a new version of the mod ever being released. Few mods need that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+⚠ Doctor Leaky can close the game because of other mods
+  DoctorLeaky.Risky.Jealous: betterraids
+  DoctorLeaky.Risky.Inspect
+  The code that closes the game is reached from the place that asks which mods are there, or that reads other mods' code. A mod that only wants to say it doesn't fit with another one can do so without closing the game.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+⚠ Doctor Leaky hides its code and also does something risky
+  DoctorLeaky.Risky.Fetch; DoctorLeaky.Risky.Leave; DoctorLeaky.Risky.Obey; DoctorLeaky.Risky.Scrambled; DoctorLeaky.Risky.Tidy: client-crash.log
+  Its names or texts are scrambled so that nobody can read what it does. Some authors only want to keep others from copying their work, but this mod also does what is listed here, and nobody can check why.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+⚠ Doctor Leaky can close the game and also handles the game's crash reports
+  DoctorLeaky.Risky.Tidy: client-crash.log; DoctorLeaky.Risky.Leave
+  A mod that can close the game and also touches its crash reports could make a crash look like something else, or leave no trace of it. Tools that help with crashes do this too, so look at what the mod is for.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+• What Doctor Leaky is able to do
+  runs commands put together from messages of other players' games: DoctorLeaky.Risky.Careful
+  contacts websites or other computers: doctorleaky.example.org
+  loads code from files or memory while it runs: DoctorLeaky.Risky.Fetch
+  can close the game or other programs: DoctorLeaky.Risky.Leave
+  reads the code of mods or programs: DoctorLeaky.Risky.Scrambled
+  handles the game's crash reports: DoctorLeaky.Risky.Tidy: client-crash.log
+  hides its code (it is obfuscated): DoctorLeaky.dll: 11 of 33 names can't be read
+• What Vintage Doctor is able to do
+  starts other programs: VintageDoctor.VintageDoctorSystem.OpenFile
+  reads the code of mods or programs: ModScanning.ModScan.Dll; ModScanning.ModScan.Resources; VintageDoctor.SaveOnClose.Follow
+  handles the game's crash reports: VintageDoctor.DoctorContext.get_CrashLogName: server-crash.log; VintageDoctor.DoctorContext.get_CrashLogName: client-crash.log; VintageDoctor.Evidence.CrashFile: server-crash.log
+This can't prove that a mod is safe, or that it is harmful: it only sees what the code is able to do, and somebody who wants to hide something can. Get mods from places you trust.

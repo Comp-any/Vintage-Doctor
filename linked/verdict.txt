@@ -1,0 +1,16 @@
+ok:   the game itself found a mod that is there once twice (the folder has two names for it)
+ok:   check-up: the doctor itself isn't said to be installed twice
+ok:   check-up: a mod that is there once isn't said to be installed twice
+ok:   check-up: the mod that really is there twice is found, with two copies and not four
+ok:   check-up: it says that the folder has two names
+ok:   check-up: of what the game said at start-up, only the real spare copy is a warning
+ok:   check-up: and the rest is explained as the folder's two names
+ok:   the Mods folder page: no mod that is there once is said to be installed twice
+ok:   the Mods folder page: it names the two names of the folder
+ok:   the Mods folder page: the real spare copy
+ok:   fix: the older copy of the mod that is there twice was moved out
+ok:   fix: its newer copy stays
+ok:   fix: the older copy is in the doctor's backups
+ok:   fix: asked to move the spare copies of a mod that is there once, it moves nothing
+ok:   fix: and the doctor's own file stays
+ok:   after the fix nothing is said to be installed more than once

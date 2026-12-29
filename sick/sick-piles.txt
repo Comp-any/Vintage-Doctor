@@ -1,0 +1,63 @@
+== What mods leave behind ==
+⚠ Doctor Leaky has more and more creatures in the world: 0 became 159 in 0 minutes, and there were never fewer
+  Which kinds: raider (162)
+  162 of them around 1, 114, 1
+  Neither players nor loaded land became more in that time, so it isn't new land bringing its animals. Creatures that never leave cost time every tick, and they are saved with the world, so they are still there after a restart.
+  → Update Doctor Leaky. If it goes on, tell its author with the copy button: whatever makes these creatures doesn't take them away again.
+⚠ 162 creatures of one kind (doctorleaky:raider) stand on one spot, at 1, 114, 1
+  So many within four blocks push each other about all the time, which slows the server. A spawner or a mod that puts creatures in the same place over and over does this; so can a very full pen.
+  → Go and look. If a mod put them there, tell its author with the copy button.
+• All loaded creatures, by mod (176)
+  Doctor Leaky: 162 loaded
+  the game itself: 14 loaded
+⚠ Doctor Leaky asks the game to call more and more of its code: 1 listeners became 531 in 0 minutes
+  541×  DoctorLeaky.DoctorLeakySystem.StartServerSide
+  A mod asks the game to call a method every so often, until it takes that back. Asked for again and again and never taken back, the same work is done more times every tick, and the game gets slower the longer it runs. A restart puts it right for a while.
+  → Update Doctor Leaky. If it goes on, tell its author with the copy button: the methods above are the ones to look at.
+⚠ Doctor Leaky left 12 listeners behind for blocks or creatures that are gone
+  12×  DoctorLeaky.LeakyMachine.Turn
+  A machine or a creature asked the game to call it every so often and didn't take that back when it was broken, unloaded or removed. The game goes on calling it and can't clear it from memory; each one that is unloaded and loaded again adds another.
+  → Update Doctor Leaky. If it goes on, tell its author with the copy button: the methods above are the ones to look at.
+• All of mods' listeners, by mod (561)
+  Doctor Leaky: 553 listeners, 12 of them for blocks and creatures
+  Vintage Doctor: 5 listeners, 0 of them for blocks and creatures
+  Doctor Crashy: 3 listeners, 0 of them for blocks and creatures
+
+== What is kept in the save ==
+⚠ Doctor Leaky keeps 1.4 MB in the save under one name
+  The name it is kept under: doctorleaky-ledger
+  All of this stays in memory and is written again at every save, which stops the game for a moment. A list without an end (a history, every place ever visited) grows until saving is slow.
+  → Update Doctor Leaky. If it stays large, tell its author with the copy button: whatever it keeps needs a limit.
+• Everything kept in the save (6 thing(s), 2.1 MB)
+  1.4 MB  doctorleaky-ledger  (Doctor Leaky)
+  491 KB  BlockIDs  (the game itself)
+  149 KB  ItemIDs  (the game itself)
+  1 KB  attemptedToGenerateStoryLocation  (the game itself)
+  1 KB  graceTimeUntilTotalDays  (the game itself)
+  1 KB  nextClothId  (the game itself)
+✓ The marks on the map all belong to somebody (0).
+• Doctor Leaky may lose the last changes when the world closes. This may be normal for this mod
+  DoctorLeaky.DoctorLeakySystem.Save stores what is in ledger, and DoctorLeaky.DoctorLeakySystem.Dispose empties that first
+  When a world closes, the game first tells every mod to clear up and only then saves. This mod's code stores its data when the world is saved, but seems to throw it away while clearing up, so what changed since the last autosave would be lost.
+  The doctor only sees this from the code. If the mod also stores its data whenever something changes, or what it clears isn't what matters, nothing is lost and there is nothing to do.
+  → If something of Doctor Leaky's is ever a few minutes old after a restart, tell its author with the copy button. Otherwise leave it.
+• For Doctor Leaky's author: 3 saved field(s) don't start at zero
+  DoctorLeaky.LeakyNotes.Level starts at 3
+  DoctorLeaky.LeakyNotes.On starts at true
+  DoctorLeaky.LeakyNotes.Names is a list or table that starts with 1 thing(s) in it
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+
+== What else piles up ==
+⚠ Doctor Crashy left 1 thing(s) running for blocks or creatures that are gone
+  1×  LostBox: it is still told of the game's events  (-511995, 5, -511995)
+  The block was broken or its land put away, or the creature is gone, but its code is still called. Each time the land is loaded again there is one more, so the game slowly gets slower until it is restarted.
+  → Tell the mod's author with the copy button. For the author: call the base method in OnBlockUnloaded and OnBlockRemoved, and take back in both what Initialize signed up for.
+⚠ Doctor Crashy keeps 195 KB with one piece of land (around 16, 16)
+  doctorcrashy-history: with 1 of them, 195 KB in all
+  It is saved with that piece of land, and sent to every player who comes near it, so it costs network traffic too.
+  → Tell the mod's author with the copy button. It isn't something to delete by hand: the mod may need it.
+• Mods and the game keep 0 kind(s) of data with players and 1 with pieces of land
+  with land: doctorcrashy-history: with 1 of them, 195 KB in all
+• 1 column(s) of land are kept loaded for good
+Looked at 2 time(s) since the world started, once a minute; the last look took 0.5 ms. Whether something keeps growing can only be said after about 35 minutes.

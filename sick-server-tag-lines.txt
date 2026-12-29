@@ -1,0 +1,4 @@
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/data-sick/Logs/server-main.log:124:29.12.2026 03:25:42 [Error] Found closing tag char > but no tag was opened at 16. Use &gt;/&lt; if you want to display them as plain characters. See debug log for full text.
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/data-sick/Logs/server-main.log:125:29.12.2026 03:25:42 [Error] Found closing tag <font> at position 18 but <strong> should be closed first. See debug log for full text.
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/data-sick/Logs/server-main.log-126-29.12.2026 03:25:42 [Error] [doctorcrashy] An exception was thrown when trying to start the mod:
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/data-sick/Logs/server-main.log-127-29.12.2026 03:25:42 [Error] [doctorcrashy] Exception: Method not found: 'Void Vintagestory.API.Common.DoesNotExist.Gone()'.

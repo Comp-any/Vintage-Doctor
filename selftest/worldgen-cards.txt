@@ -1,0 +1,92 @@
+✖ A part of world generation failed to start: structures (ruins, villages, traders)
+  Vintagestory.ServerMods.GenStructures: Object reference not set to an instance of an object.
+  alpha's file worldgen/structures.json has no 'rocktypeRemapGroups', 'schematicYOffsets'
+  gamma's file worldgen/villages.json has no 'villageTypes'
+  delta's file worldgen/story/deltaplace/structures.json has no 'structures'
+  The game reads this file from every mod and takes for granted that each one has these parts, even if empty. One file without them stops it reading all of them.
+  Land made from now on gets no ruins, villages, traders or other structures, and the game writes an error for every piece of it. Land that already exists isn't changed; land made now stays without them.
+  → Take alpha, gamma and delta out until it is fixed, and tell its author what this page says.
+✖ delta will stop the game reading story locations: its file worldgen/storystructures.json has no 'rocktypeRemapGroups', 'schematicYOffsets'
+  The game reads this file from every mod and takes for granted that each one has these parts, even if empty. One file without them stops it reading all of them.
+  Story locations aren't placed, so the maps and quests that lead to them lead nowhere.
+  → Take delta out until it is fixed, and tell its author what this page says.
+✖ delta will stop the game setting up every story location: 1 of its own can't be set up
+  deltabroken: its structure file delta:dgone isn't there
+  deltabroken: the list of rock replacements 'nogroup' it names doesn't exist
+  The game sets up all story locations in one go and doesn't carry on past one it can't set up.
+  Story locations aren't placed, so the maps and quests that lead to them lead nowhere.
+  → Take delta out until it is fixed, and tell its author what this page says.
+⚠ delta: 3 story location(s) of its own can never be placed
+  deltalost: it is to be placed near the story location 'nowhere', which doesn't exist
+  deltaearly: it is to be placed near the story location 'deltalate', which comes after it in the list, so the game doesn't know yet where that is
+  deltalate: it doesn't say what it is to be placed near ('spawn', where players first arrive, or another story location)
+  The game places a story location at a distance from where players first arrive or from another story location that comes before it. Without that it gives up on it when the world is made, and the maps and quests that lead there lead nowhere.
+✖ Making new land goes wrong: 3 error(s) in the step structures and caves (TerrainFeatures)
+  System.NullReferenceException: Object reference not set to an instance of an object.
+    at Vintagestory.ServerMods.GenStructures.TryGenVillages(IMapRegion region, Int32 chunkX, Int32 chunkZ, Boolean postPass, ITreeAttribute chunkGenParams) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\…
+    at Vintagestory.ServerMods.GenStructures.OnChunkColumnGen(IChunkColumnGenerateRequest request) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 290
+  This follows from the part of world generation that failed to start.
+  First at chunk column 15998, 15998. The game writes these to server-worldgen.log.
+  Each time, a piece of land was left without what that step adds (structures, plants, light and so on). It stays that way: the game doesn't make the same land twice.
+✖ Making new land goes wrong: 1 error(s) in the step plants and creatures (Vegetation)
+  System.IndexOutOfRangeException: Index was outside the bounds of the array.
+    at VintageDoctor.SelfTest.Run(VintageDoctorSystem doctor, ICoreServerAPI sapi) in x.cs:line 1
+  The error comes from Vintage Doctor's code.
+  First at chunk column 16001, 15990. The game writes these to server-worldgen.log.
+  Each time, a piece of land was left without what that step adds (structures, plants, light and so on). It stays that way: the game doesn't make the same land twice.
+  Vintage Doctor's page (/doctor mod vintagedoctor)
+⚠ beta: 6 group(s) of structures can't be set up
+  beta-nofile: its structure file beta:missing isn't there
+  beta-nomatch: no structure file matches beta:nothing/*
+  beta-none: it names no structure files
+  beta-nolayer: the ground block beta:soil-low-normal it should blend into doesn't exist
+    The game has a block called soil-low-normal: 'game:soil-low-normal' would find it.
+  beta-noinside: the block game:nosuchblock it must be placed in doesn't exist
+  beta-noremap: the list of rock replacements 'nogroup' it names doesn't exist
+  The game gives up on a group it can't set up and writes an error as the world starts. Its structures are never placed, and when the group's turn comes while land is made, that can fail with an error too.
+  In a mod's file, a name without a mod in front of it means the mod's own block or file. The game's need 'game:' in front.
+⚠ The game gave up on alpha's group of structures 'alpha-fine'
+  Something else went wrong in there
+  The game gives up on a group it can't set up and writes an error as the world starts. Its structures are never placed, and when the group's turn comes while land is made, that can fail with an error too.
+⚠ The game gave up on the group of structures 'whoknows'
+  The given key 'x' was not present in the dictionary.
+  The game gives up on a group it can't set up and writes an error as the world starts. Its structures are never placed, and when the group's turn comes while land is made, that can fail with an error too.
+⚠ beta: 1 structure(s) name 3 block(s) or item(s) that don't exist
+  beta:ghostwall (in 1 structure(s))
+  beta:lostcoin (in 1 structure(s))
+  gone:lamp (in 1 structure(s))
+  Some belong to mods that aren't installed: gone
+  The game builds a structure without the blocks it can't find, which leaves holes, and puts unknown items where items are missing.
+⚠ epsilon: 1 structure(s) name 1 block(s) or item(s) that don't exist
+  epsilon:roof (in 1 structure(s))
+  1 of them it ships under another name than its own: game:worldgen/schematics/surface/undername.json
+  The game builds a structure without the blocks it can't find, which leaves holes, and puts unknown items where items are missing.
+⚠ The game went to build 1 more structure(s) and found blocks or items missing
+  omega:rooms/hall.json: omega:key
+  The game builds a structure without the blocks it can't find, which leaves holes, and puts unknown items where items are missing.
+⚠ beta: 1 structure(s) are placed at a height someone else chose
+  surface/hut: the mod says -3, but the game itself said -9 for a structure of the same name first
+  surface/tower: the mod says 5, but the structure isn't its own and the game itself said -2 first
+  The game keeps a structure's height offset (how far it is sunk into the ground) by the name of its file alone, without the mod, and the first to give one wins; the game's own files come first. Structures with the same name in different mods share one offset.
+  → For the mod's author: give the structure file a name no other mod uses.
+⚠ gamma: 1 structure(s) are placed at a height someone else chose
+  surface/hut: the height offset -9 is used, which the game itself gives to a structure of the same name
+  The game keeps a structure's height offset (how far it is sunk into the ground) by the name of its file alone, without the mod, and the first to give one wins; the game's own files come first. Structures with the same name in different mods share one offset.
+  → For the mod's author: give the structure file a name no other mod uses.
+• alpha's structures are built with blocks or items from Vintage Doctor, which it doesn't list as needed
+  Vintage Doctor: in 1 of its structure(s)
+  Without that mod those structures are built with holes. For the mod's author: list it as a dependency in modinfo.json.
+• beta sets how often structures are placed ('chanceMultiplier' 3 in worldgen/structures.json), which the game doesn't use: it takes its own, 0.46
+  The game takes this number from its own file alone, whatever a mod's file says. For the mod's author: to make them more or less common, change each group's own chance.
+⚠ Map to nowhere (beta:deadmap) can never find anything: it looks for structures called 'beta-nowhere', which nothing makes
+  A locator map marks the nearest structure of the group, or the story location, that it names. No mod has either under that name, so the map always says there is no location.
+⚠ 1 story location(s) could not be placed in this world: resonancearchive
+  The game adds a story location to a world the first time it is needed. It found no room for these (the land there has been built on, or a location they depend on is missing), so the maps and quests that lead to them lead nowhere.
+  → Someone who may run server commands can place one: stand on open land far from where anyone has built and run /wgen story setpos [name].
+⚠ World generation leaves out 2 thing(s) whose blocks don't exist
+  Block patch Nr. 12: Unable to resolve block with code gone:flower-poppy. Will ignore.
+  Deposit gone:worldgen/deposits/tin.json: No block with code/wildcard 'gone:ore-tin-*' was found (unresolved code: gone:ore-tin-*)
+  Plants, ore, rock layers and trees are listed in files that name the blocks to place. An entry whose block doesn't exist is skipped, so that plant, ore or tree is missing from new land. It is usually a mod made for another game version, or one that needs a mod that isn't installed.
+• 1 name(s) of groups of structures are used by more than one mod
+  ruins: the game itself, beta
+  Locator maps and the game's commands find structures by their group's name, so they can't tell these apart.
