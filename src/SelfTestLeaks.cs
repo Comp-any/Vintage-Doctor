@@ -171,6 +171,12 @@ namespace VintageDoctor
 
             // ---- the healthy server: none of them fires for the game, the doctor or its examples.
             string checkup = doctor.CheckUp(doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Pages.Overview, ""), doctor.EvidenceNow(false), null, "en").PlainText(sapi.World);
+            if (!doctor.Snapshot().Has("doctorleaky"))
+            {
+                string safe = doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicSafety, "").PlainText(sapi.World);
+                File.WriteAllText(Path.Combine(folder, "page-safety.txt"), safe);
+                t.Check("safety: ordinary mods get no warning, and the page says that this is no proof", safe.Contains("Nothing suspicious in what the ") && safe.Contains("can't prove that a mod is safe") && !safe.Contains(DoctorReport.WarnMark), safe.Replace("\n", " / "));
+            }
             foreach (string ok in new[] { "No creatures piling up", "No listeners piling up", "What the game and the mods keep in the save is small", "The marks on the map all belong to somebody" })
                 t.Check("healthy: \"" + ok + "\" is on the check-up", checkup.Contains(ok), First(checkup, ok));
             var own = new[] { "vintagedoctor", "doctorexample", "doctorexamplejson" };
@@ -190,6 +196,8 @@ namespace VintageDoctor
             var found = w.Counters.SelectMany(c => LeakWatch.Judge(w.Samples, c.Id, 0.1, c.Floor, c.Growth).Select(f => c.Id + " " + f.Mod + " " + f.From + "-" + f.To)).ToList();
             t.Check("healthy: judged over seconds instead of half an hour, nothing piles up", found.Count == 0, string.Join(", ", found));
         }
+
+        static string[] Lines(string page) => page.Split('\n').Select(l => l.Trim()).ToArray();
 
         /// <summary>The sick server's leaky mod: each thing it leaves behind is found from the real game, and the marks are moved for real.</summary>
         static void SickLeaks(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi, Evidence ev, string folder, string checkup)
@@ -211,6 +219,15 @@ namespace VintageDoctor
                 && leaky.Contains("DoctorLeaky.DoctorLeakySystem.Save stores what is in ledger") && !leaky.Contains("DoctorTidySystem"), First(leaky, "last changes") + " / " + First(leaky, "stores what"));
             t.Check("sick leaks: marks for a player who doesn't exist, with the button that moves them", checkup.Contains("3 mark(s) on the map belong to nobody this server knows (1 unknown owner(s))") && checkup.Contains("Leaky camp 0 at 10, 110, 0") && checkup.Contains("/doctor fix doctor:move-marks lost"), First(checkup, "belong to nobody") + " / " + First(checkup, "Leaky camp"));
             t.Check("sick leaks: the page and the mod's own page have them too", page.Contains("doctorleaky-ledger") && page.Contains("left 12 listeners") && mod.Contains("more and more creatures") && mod.Contains("3 saved field(s)") && mod.Contains("doctorleaky-ledger"));
+            // What its code is able to do (Risky.cs, never run), found by reading its file.
+            string safety = SickPage(doctor, sapi, ev, folder, Checks.TopicSafety, "", "sick-safety");
+            foreach (var (what, text) in new[] { ("a message run by the server's console", "Doctor Leaky runs commands that other players' games send it"), ("where", "DoctorLeaky.Risky.Obey"),
+                ("fetching and loading code", "Doctor Leaky contacts websites and also loads code from outside the mod"), ("the address", "doctorleaky.example.org"),
+                ("closing the game because of another mod", "Doctor Leaky can close the game depending on which other mods are installed"), ("which mod", "betterraids"),
+                ("hidden code with something risky", "Doctor Leaky hides its code and also does something risky"), ("how it is hidden", "names can't be read") })
+                t.Check("sick safety: " + what, safety.Contains(text) && (text.StartsWith("Doctor Leaky") ? leaky.Contains(text.Substring(13)) : true), First(safety, "Doctor Leaky") + " / " + First(leaky, "commands"));
+            t.Check("sick safety: a command written in the mod with a name put in is only listed", safety.Contains("runs commands put together from messages of other players' games: DoctorLeaky.Risky.Careful") && !safety.Contains("Risky.ListenCarefully"), First(safety, "put together"));
+            t.Check("sick safety: the other mods, this one included, aren't warned about", !Lines(safety).Any(l => l.StartsWith(DoctorReport.WarnMark) && !l.Contains("Doctor Leaky")), string.Join(" / ", Lines(safety).Where(l => l.StartsWith(DoctorReport.WarnMark))));
             string done = doctor.RunFix(Checks.FixMarks, "lost", null, "en", ev);
             var files = Directory.Exists(Path.Combine(doctor.DataFolder, "backups")) ? Directory.GetFiles(Path.Combine(doctor.DataFolder, "backups"), "map-marks-lost.json", SearchOption.AllDirectories) : new string[0];
             t.Check("sick leaks: the fix writes the marks to the backups folder and takes them off the map", done.StartsWith("Moved 3 mark(s)") && Checks.Marks(sapi).Count == 0 && files.Length == 1 && File.ReadAllText(files[0]).Contains("Leaky camp 2"), done);

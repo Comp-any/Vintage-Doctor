@@ -352,6 +352,7 @@ namespace VintageDoctor
                 Guarded(x, "saving when the world closes", () => SaveOnCloseCheck(x, false, m.Id));
             }
             Guarded(x, "tick listeners", () => ListenersCheck(x, false, m.Id));
+            Guarded(x, "what it can do", () => CanDo(x, false, m.Id));
             Guarded(x, "saved classes", () => SavedClassesCheck(x, false, m.Id));
             Conflicts(x, m.Id);
             // Its sounds: names that lead to no file, files the game can't play.

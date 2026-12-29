@@ -51,6 +51,7 @@ server's findings are shown to its admins only, under "On the server:".
 | **Mods against themselves** | Blocks and items that name code no loaded mod has (they exist but do nothing); two things added under the same name (only the first exists); files of a mod the game couldn't read; a mod whose blocks and items never arrived; code in a mod that calls itself a content mod (the game leaves it out); a `.dll` in a subfolder (the game refuses the mod); patches for files that are no longer there; mods that ship whole copies of the game's files from an older version; mods with their own copy of a library the game has; mods with code made for an older game that have errors now; things that show a code instead of a name. |
 | **What mods leave behind** | Creatures and code listeners of a mod's that only ever become more, listeners of machines and creatures that are gone, heaps of one creature on one spot, marks on the map that belong to nobody or are there many times over (`/doctor leaks`). |
 | **What else piles up** | Event handlers and creature targets left by blocks and creatures that are gone; handlers, renderers, lights, particle makers and shared stores that only grow; sounds that never stop (the game leaves new ones out at 250); models and textures never given back, with a button that finds out whose; worlds you left that a mod still holds in memory; the same change to the game's code put in place twice; large data kept with players and pieces of land; land kept loaded for good (`/doctor leaks`). |
+| **What mods are able to do** | Read from their code without running it: websites, programs, loading code, closing the game, logins, rights, hidden (obfuscated) code. A warning for what is rarely innocent, such as running commands other players' games send. No proof that a mod is safe or harmful (`/doctor safety`). |
 | **What mods keep in the save** | Every entry with its size and its mod, the ones that are large or grow from session to session; a mod that seems to throw its data away before the closing world is saved; for authors, saved fields that don't start at zero and come back wrong. |
 | **Translations** | Texts whose places for values ({0}, {1}) don't fit the English ones, by mod, key and language. |
 | **Creative tabs** | Whether your game and the server have the same things in the same places: if not, taking something from a tab gives you something else. |
@@ -86,7 +87,7 @@ server's findings are shown to its admins only, under "On the server:".
 `/doctor` opens the check-up. Every page is a command too, which is how it works from a server's console:
 
 `/doctor crash`, `perf`, `mods`, `mod <mod id>`, `log [mod id]`, `startup`, `files`, `patches`, `clashes`, `changes`, `world`,
-`leaks`, `network`, `sounds`, `deepscan`,
+`leaks`, `safety`, `network`, `sounds`, `deepscan`,
 `item [code]`, `block`, `craft [code]`, `hotkeys`, `bugreport [mod id]`, `api`
 
 `/doctor fix <id> [argument]` does a fix; each fix's command is shown next to it in the console's output.

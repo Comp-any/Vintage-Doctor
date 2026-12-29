@@ -47,7 +47,7 @@ button that copies it all for a report.
   said once. The server's half needs the `controlserver` privilege.
 - **Pages** (each also a command, `/doctor <page> [argument]`):
   - `crash`, `perf`, `mods`, `mod <id>`, `log [id]`, `startup`, `files`, `patches`, `clashes`, `changes`, `world`;
-  - `item [code]`, `block`, `craft [code]`, `hotkeys`, `network`, `leaks`, `bugreport [id]`, `api`;
+  - `item [code]`, `block`, `craft [code]`, `hotkeys`, `network`, `leaks`, `safety`, `bugreport [id]`, `api`;
   - plus any page a mod adds (`emc`, `farrelief`).
 
   `/doctor fix <id> [argument]` runs a fix.
@@ -93,6 +93,8 @@ button that copies it all for a report.
 - **What else piles up** (1.18.0, page `leaks`): handlers of gone blocks and creatures, growing renderers, lights and stores,
   endless sounds, models never disposed, old worlds in memory, patches put on twice, data with players and land.
   Code: `src/Core/PileWatch.cs`, `src/Checks/ChecksPiles.cs`.
+- **What mods are able to do** (1.19.0, page `safety`): read from their code without running it; warnings for remote commands,
+  downloading and loading code, closing the game over other mods, hidden code with something risky. Code: `src/Shared/ModScan.cs`.
 - **Translations** whose `{0}` places differ from the English text (`LangPlaces.cs`); **creative tabs** that differ between
   the player's game and the server (`TabPrints.cs`).
 - **World:** disk space, blocks and items left by removed mods, time speed.

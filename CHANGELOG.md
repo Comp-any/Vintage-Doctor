@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.19.0
+
+- **What mods are able to do.** The doctor reads every mod's code, without running it, and lists what it can do: contact websites (and which), start programs, load code, use code outside .NET, close the game, give out rights, read logins, name one particular player, hide its code. It is on each mod's page and, for all of them, on a page of its own (`/doctor safety`).
+- **A warning for what is rarely innocent:**
+  - running commands that other players' games send it, the hole the Waypoint Together mods were blocked for;
+  - contacting websites and loading code from outside the mod;
+  - closing the game depending on which other mods are installed;
+  - reading logins or passwords and contacting websites;
+  - reaching into other programs, or a program made to look like another kind of file;
+  - giving rights or running commands where one particular player is named;
+  - hiding its code together with something risky.
+- **Obfuscated mods are recognised** by names nobody can read, texts that are only put right while the mod runs, the marks of tools that hide code, and code that can't be read the normal way. By itself that is only said, not warned about: some authors just don't want to be copied.
+- This can't prove that a mod is safe or harmful, and the page says so.
+
 ## 1.18.0
 
 - **What piles up.** The game gets slower, or uses more memory, the longer it runs when a mod signs something up and never takes it back. The doctor now looks for more of that, once a minute, and says whose it is (`/doctor leaks`, the check-up and under each mod):

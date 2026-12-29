@@ -126,6 +126,12 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   that were left and looks for the static field that holds one. `RepeatedPatch`: the same patch method at one place more than once
   (Harmony keeps and runs both; the self-test proves it). `SavedExtras`: mod data with players and land.
   Everything of the player's game here has only been tested with made-up findings.
+- **What mods are able to do** (1.19.0, `src/Shared/ModScan.cs`, `src/Core/ModScans.cs`, `src/Checks/ChecksCanDo.cs`, page `/doctor safety`).
+  `ModScan` reads the DLLs with System.Reflection.Metadata: nothing of a mod is loaded or run. **It is shared with Vintage Auto Update**
+  (same file there, holds downloads back): change it here, copy it there. Warnings are combinations that are rarely innocent; the rest is
+  only listed. Before changing what warns, push the branch as `ci/scan-...`: `scan-popular.yml` scans the Mod DB's 200 most downloaded
+  mods and every release of a known bad one (results on `ci-results-scan`), and a warning on a well-known mod is most likely a false alarm.
+  Risky code to find is in `tests/mods/DoctorLeaky/Risky.cs`. Never put a mod's code on a branch here, only names of functions it uses.
 - **Closing a world** (`SaveOnClose`): mods' `Dispose` runs first, then the save event is still sent to them. So a mod with **no**
   Dispose loses nothing; one whose Dispose empties what its save code reads does. The check reads both methods' code for that. The
   sick server proves the order at every run (`sick-close-order.txt`, judged).

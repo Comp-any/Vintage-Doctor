@@ -368,8 +368,9 @@ namespace ModScanning
         };
         static readonly Regex Address = new Regex(@"\b(?:https?|wss?)://([A-Za-z0-9.\-]+\.[A-Za-z]{2,}|\d{1,3}(?:\.\d{1,3}){3})", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         /// <summary>Files browsers, wallets and chat programs keep passwords and logins in.</summary>
-        static readonly Regex Secrets = new Regex(@"(Login Data|logins\.json|key[34]\.db|cookies\.sqlite|wallet\.dat|User Data[\\/]+Default|Local Storage[\\/]+leveldb|discord(canary|ptb)?[\\/]+Local|[\\/]\.ssh\b|id_rsa|Exodus[\\/]+exodus\.wallet)", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
-        static readonly HashSet<string> LoginNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "sessionkey", "sessionsignature", "mptoken" };
+        // (Written with ~ in them, or the scan would find its own list in the mods that bring it.)
+        static readonly Regex Secrets = new Regex(@"(Log~in Data|log~ins\.json|ke~y[34]\.db|coo~kies\.sqlite|wal~let\.dat|User Da~ta[\\/]+Default|Local Stor~age[\\/]+leveldb|disc~ord(canary|ptb)?[\\/]+Local|[\\/]\.ss~h\b|id_r~sa|Exo~dus[\\/]+exodus\.wal~let)".Replace("~", ""), RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        static readonly HashSet<string> LoginNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "session~key".Replace("~", ""), "session~signature".Replace("~", ""), "mp~token".Replace("~", "") };
         /// <summary>A player's number as the game writes it: 24 characters.</summary>
         static readonly Regex PlayerNumber = new Regex(@"^[A-Za-z0-9+/]{24}$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 

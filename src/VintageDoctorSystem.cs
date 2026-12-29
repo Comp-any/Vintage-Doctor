@@ -502,6 +502,7 @@ namespace VintageDoctor
                     GameVersion = GameVersion.ShortGameVersion
                 };
                 foreach (ModEntry m in Snapshot().UserMods) thisSession.Mods[m.Id] = m.Version;
+                ModScans.Warm(Snapshot());
                 state.Sessions.Add(thisSession);
                 while (state.Sessions.Count > 12) state.Sessions.RemoveAt(0);
                 state.Save(statePath);
