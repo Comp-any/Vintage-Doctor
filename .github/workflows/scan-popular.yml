@@ -22,7 +22,7 @@ jobs:
           dotnet build tools/ScanMods/ScanMods.csproj -c Release -o scanner 2>&1 | tee results/build.log
           test -f scanner/ScanMods.dll
       - name: Fetch the mods
-        run: python3 tools/ScanMods/fetch.py "${{ github.event.inputs.mods || '200' }}" mods | tee results/mods.txt
+        run: python3 tools/ScanMods/fetch.py "${{ github.event.inputs.mods || '40' }}" mods | tee results/mods.txt
       - name: Scan
         run: dotnet scanner/ScanMods.dll mods > results/scan.txt
       - name: A known case, version by version
