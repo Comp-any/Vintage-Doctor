@@ -9,6 +9,9 @@ on:
       mods: { description: "How many mods", default: "200" }
 permissions:
   contents: write
+concurrency:
+  group: scan-popular
+  cancel-in-progress: true
 jobs:
   scan:
     runs-on: ubuntu-latest
