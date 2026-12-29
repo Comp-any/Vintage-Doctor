@@ -1,0 +1,4 @@
+  Determining projects to restore...
+  Restored /home/runner/work/Vintage-Doctor/Vintage-Doctor/VintageDoctor.csproj (in 75 ms).
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/src/Core/LeakWatch.cs(46,105): warning CS0419: Ambiguous reference in cref attribute: 'Judge'. Assuming 'VintageDoctor.LeakWatch.Judge(string)', but could have also matched other overloads including 'VintageDoctor.LeakWatch.Judge(System.Collections.Generic.IList<VintageDoctor.LeakSample>, string, double, int, int)'. [/home/runner/work/Vintage-Doctor/Vintage-Doctor/VintageDoctor.csproj]
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/src/Core/TextTags.cs(26,21): warning CS0419: Ambiguous reference in cref attribute: 'Errors'. Assuming 'VintageDoctor.TextTags.Errors(string)', but could have also matched other overloads including 'VintageDoctor.TextTags.Errors(string, System.Collections.Generic.List<string>)'. [/home/runner/work/Vintage-Doctor/Vintage-Doctor/VintageDoctor.csproj]
