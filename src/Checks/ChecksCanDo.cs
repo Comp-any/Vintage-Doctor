@@ -76,6 +76,7 @@ namespace VintageDoctor
                 case "rights": return x.T("can-rights");
                 case "oneplayer": return x.T("can-oneplayer");
                 case "hidden": return x.T("can-hidden");
+                case "hidetool": return x.T("can-hidetool");
                 case "scripts": return x.T("can-scripts");
                 default: return id;
             }

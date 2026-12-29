@@ -1094,6 +1094,7 @@
   "can-rights": "gives players roles or rights",
   "can-oneplayer": "names one particular player by their number",
   "can-hidden": "hides its code (it is obfuscated)",
+  "can-hidetool": "went through a tool that can hide code, though its names can be read",
   "can-scripts": "brings programs or scripts",
   "why-remotecommands": "The text of a message from another player's game is run as it is, as a chat or console command. Whoever changes their own game can send any command, and it runs with the rights of the player or server that receives it: an admin's, for example. That is the hole the Waypoint Together mods were blocked for.",
   "why-downloadrun": "With both, the mod could fetch new code and run it without a new version of the mod ever being released. Few mods need that.",

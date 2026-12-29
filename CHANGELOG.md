@@ -12,7 +12,7 @@
   - reaching into other programs, or a program made to look like another kind of file;
   - giving rights or running commands where one particular player is named;
   - hiding its code together with something risky.
-- **Obfuscated mods are recognised** by names nobody can read, texts that are only put right while the mod runs, the marks of tools that hide code, and code that can't be read the normal way. By itself that is only said, not warned about: some authors just don't want to be copied.
+- **Obfuscated mods are recognised** by names nobody can read, texts that are only put right while the mod runs, and code that can't be read the normal way. By itself that is only said, not warned about: some authors just don't want to be copied.
 - This can't prove that a mod is safe or harmful, and the page says so.
 
 ## 1.18.0

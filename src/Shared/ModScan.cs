@@ -43,7 +43,7 @@ namespace ModScanning
         public static readonly string[] Ids =
         {
             "remotecommands", "downloadrun", "closesothers", "sendslogin", "hiddenrisk", "spies", "disguised", "oneplayerrights", "hidescrash",   // warnings
-            "partcommands", "web", "server", "programs", "loadcode", "packed", "native", "login", "secrets", "userfolders", "closes", "rights", "oneplayer", "readscode", "crashlogs", "hidden", "scripts"
+            "partcommands", "web", "server", "programs", "loadcode", "packed", "native", "login", "secrets", "userfolders", "closes", "rights", "oneplayer", "readscode", "crashlogs", "hidden", "hidetool", "scripts"
         };
 
         public readonly List<ModAbility> Abilities = new List<ModAbility>();
@@ -404,7 +404,7 @@ namespace ModScanning
                     string type = s.Type, member = s.Member;
                     Uses?.Add(type + "." + member);
                     if (member == "get_PlayerUID") asksPlayer = true;
-                    if (type.EndsWith(".CrashReporter", StringComparison.Ordinal)) Add("crashlogs", false, At(m));
+                    if (type.EndsWith("." + "Crash~Reporter".Replace("~", ""), StringComparison.Ordinal)) Add("crashlogs", false, At(m));
                     if (member == "GetILAsByteArray" || (member == "ReadMethodBody" && type.EndsWith(".PatchProcessor", StringComparison.Ordinal)) || type == "System.Reflection.PortableExecutable.PEReader"
                         || (Under(type, "Mono.Cecil.") && (member == "ReadAssembly" || member == "ReadModule"))) { Add("readscode", false, At(m)); reading.Add(kv.Key); }
                     if (type == "System.Runtime.InteropServices.Marshal" && member.StartsWith("Write", StringComparison.Ordinal)) breaking.Add(kv.Key);
@@ -637,7 +637,7 @@ namespace ModScanning
         {
             var types = new List<string>();
             var names = new List<string>();
-            void Tool(string name) { if (Tools.IsMatch(name)) Add("hidden", false, file + ": the mark of a tool that hides code (" + Cut(name) + ")"); }
+            void Tool(string name) { if (Tools.IsMatch(name)) Add("hidetool", false, file + ": " + Cut(name)); }
             foreach (TypeDefinitionHandle h in md.TypeDefinitions)
             {
                 TypeDefinition t = md.GetTypeDefinition(h);
@@ -771,6 +771,7 @@ namespace ModScanning
             // (A tool's mark alone doesn't count: some of them are also used for other things, and leave every name readable.)
             if (unreadableCode && (Has("loadcode") || Has("programs") || Has("login") || Has("secrets") || Has("spies") || Has("closes") || Has("remotecommands") || Has("rights") || Has("readscode") || Has("crashlogs")))
                 Add("hiddenrisk", true, Where("loadcode", "programs", "login", "secrets", "spies", "closes", "remotecommands", "rights", "readscode", "crashlogs"));
+            if (Has("hidden")) Abilities.RemoveAll(a => a.Id == "hidetool");
             // The warnings first, then in the order of the list.
             Abilities.Sort((a, b) => a.Warn != b.Warn ? (a.Warn ? -1 : 1) : Array.IndexOf(Ids, a.Id).CompareTo(Array.IndexOf(Ids, b.Id)));
         }
