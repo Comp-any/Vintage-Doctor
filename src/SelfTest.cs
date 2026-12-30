@@ -1188,6 +1188,8 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Check("sick: a mod with code made for an older game that has errors now", LineHas(clashes, "with code were made for an older game", "1 mod(s)", "have errors now", "Doctor Crashy (1.20.0)"),
                 First(clashes, "with code were made"));
             t.Check("sick: two recipes with the same ingredients", clashes.Contains("1 recipe(s) have exactly the same ingredients as another recipe"), First(clashes, "same ingredients"));
+            // Doctor Sick's wet-a and wet-b take a bucket and a flint each, one a bucket of water and one of honey: the grid tells them apart (1.24.1).
+            t.Check("sick: a bucket of water and a bucket of honey aren't the same ingredient", !clashes.Contains("game:woodbucket"), First(clashes, "game:woodbucket"));
             t.Check("sick: the same on the item's own crafting page", flint.Contains("Another recipe has exactly the same ingredients"), First(flint, "same ingredients"));
             t.Check("sick: a mod's own page has what is wrong with its files", sickMod.Contains("2 block(s) or item(s) need code that isn't in the game") && sickMod.Contains("1 of its files couldn't be read")
                 && sickMod.Contains("tries to change 1 file(s) that aren't there") && sickMod.Contains("It replaces 1 of the game's own files"), First(sickMod, "need code") + " / " + First(sickMod, "replaces"));

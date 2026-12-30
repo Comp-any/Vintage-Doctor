@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.24.1
+
+- **Recipes that only differ in what a bucket has to hold are no longer called the same.** The game's dough takes flour and a bucket of water. Butchering's blood dough takes flour and a bucket of blood, and Hydrate Or Diedrate's dough a bucket of its own kinds of water. The doctor looked at the bucket and not at what has to be in it, so with either mod installed the check-up said "143 recipe(s) have exactly the same ingredients as another recipe that makes something else". Nothing was wrong with those mods. The doctor now also goes by what a recipe asks a bucket, jug or bowl to hold.
+- **`/doctor` typed in a server's console no longer lands in the log as an error** when the page has a curly bracket in it, as the card about a translation that leaves out `{0}` has. The game's log took the page for a text with places to fill in and wrote "Couldn't write to log file, failed formatting" in front of it.
+- Both were found by running the doctor on a server with 29 of the Mod DB's most used mods.
+
 ## 1.24.0
 
 - **A rare crash that lost the save is caught before it happens.** When two parts of the server write light in the same piece of land at the same moment (a mod that lights land itself, while the game lights a block there), that land is damaged: the server stops the next time it is put away or saved, with "Compressing light mismatch", and the save is lost. The doctor now looks at all loaded land every five seconds and right before each save, mends such land, and says in the check-up where it was.

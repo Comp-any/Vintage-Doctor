@@ -474,7 +474,14 @@ namespace VintageDoctor
 
         // ---------------------------------------------------------------- recipes with the same ingredients
 
-        static string RecipeSignature(GridRecipe r)
+        /// <summary>
+        /// What a recipe asks for, as one text: two recipes with the same text can't be told apart by the crafting grid.
+        /// A thing's own code has a say in whether it fits (a bucket asks what it holds), and goes by the ingredient's
+        /// <c>RecipeAttributes</c> and the recipe's own <c>Attributes</c> for that: a bucket of water and a bucket of blood
+        /// are the same block. So both are part of the text (1.24.1); without them the game's dough and a mod's blood
+        /// dough counted as one recipe with two results.
+        /// </summary>
+        internal static string RecipeSignature(GridRecipe r)
         {
             var cells = new List<string>();
             foreach (CraftingRecipeIngredient ing in r.ResolvedIngredients ?? Array.Empty<CraftingRecipeIngredient>())
@@ -482,13 +489,14 @@ namespace VintageDoctor
                 if (ing == null) { cells.Add("_"); continue; }
                 string variants = ing.AllowedVariants == null ? "" : string.Join(",", ing.AllowedVariants);
                 string attrs = ing.Attributes?.ToString() ?? "";
+                string holds = ing.RecipeAttributes?.ToString() ?? "";
                 string code = ing.Code?.ToString() ?? "?";
                 // An ingredient matched by tags has no code: its own description tells two of them apart.
                 if (code == "*:*") code = ing.ToString() ?? code;
-                cells.Add(ing.Type + ":" + code + "*" + ing.Quantity + (ing.IsTool ? "T" : "") + "[" + variants + "]" + attrs);
+                cells.Add(ing.Type + ":" + code + "*" + ing.Quantity + (ing.IsTool ? "T" : "") + "[" + variants + "]" + attrs + "~" + holds);
             }
             if (r.Shapeless) cells.Sort(StringComparer.Ordinal);
-            return (r.Shapeless ? "S" : r.Width + "x" + r.Height) + "|" + (r.RequiresTrait ?? "") + "|" + string.Join("|", cells);
+            return (r.Shapeless ? "S" : r.Width + "x" + r.Height) + "|" + (r.RequiresTrait ?? "") + "|" + (r.Attributes?.ToString() ?? "") + "|" + string.Join("|", cells);
         }
 
         static string OutputOf(GridRecipe r)

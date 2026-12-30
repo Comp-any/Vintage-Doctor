@@ -272,6 +272,11 @@ jobs:
           [ -s results/search/summary.txt ] || { echo "::error::the search for a bad mod never came to its end (results/search)"; exit 1; }
           cat results/search/verdict.txt
           if grep -q "^FAIL" results/search/verdict.txt; then echo "::error::the search for a bad mod has failures"; exit 1; fi
+          # /doctor typed in the console (the self-test does it last on both servers): the game writes the answer to its log as a text
+          # with places for values. The sick server's check-up has a card that says "leaves out {0}", which the log once couldn't write.
+          if grep -l "failed formatting" results/server-main.log results/sick-server-main.log; then echo "::error::the game's log couldn't write something the doctor handed it (failed formatting)"; exit 1; fi
+          grep -q "leaves out {0}" results/sick-server-main.log || { echo "::error::the check-up asked for in the sick server's console isn't in its log, or its curly brackets aren't as they should be"; exit 1; }
+          if grep -q "leaves out {{0}}" results/sick-server-main.log; then echo "::error::the console's check-up is in the log with its curly brackets written twice"; exit 1; fi
 
       - name: Publish the release
         if: env.RELEASE == 'true'

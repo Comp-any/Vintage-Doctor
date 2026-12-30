@@ -379,6 +379,8 @@ There are two ways to send those commands:
 - **From your mod's own self-test** (a test command or config switch of yours). Run the command with the game's
   `api.ChatCommands.ExecuteUnparsed("/doctor mod mymod", args)` with a console caller (`EnumCallerType.Console`,
   privileges `*`), then read the reply or `last-report-server.txt`. Vintage-E and Vintage Computer do it this way.
+  Since 1.24.1 a curly bracket in the reply is written twice (`{{0}}` for `{0}`): the game writes a console's reply to
+  its log as a text with places for values, and one bracket alone made the log give up. The file has the page as it is.
 
 After each command, wait for the file to change before reading it. A page a mod builds later (`later = true`) is
 written when it is delivered.

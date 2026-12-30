@@ -364,6 +364,9 @@ namespace VintageDoctor
             string topic = (args[0] as string ?? "").Trim();
             string arg = (args[1] as string ?? "").Trim();
             string lang = args.LanguageCode ?? "en";
+            // Asked from the console (or by anything that isn't a player): the game writes the answer to its log, see ForConsole.
+            bool console = !(args.Caller?.Player is IServerPlayer);
+            string Out(string text) => console ? ForConsole(text) : text;
             try
             {
                 var player = args.Caller?.Player as IServerPlayer;
@@ -382,7 +385,7 @@ namespace VintageDoctor
                 if (topic.Equals("selftest", StringComparison.OrdinalIgnoreCase))
                 {
                     if (player != null && !MaySeeServer(player)) return TextCommandResult.Error(Lang.GetL(lang, "vintagedoctor:cmd-noprivilege", Config.ServerReportPrivilege));
-                    return TextCommandResult.Success(SelfTest.Run(this, sapi));
+                    return TextCommandResult.Success(Out(SelfTest.Run(this, sapi)));
                 }
                 Evidence ev = EvidenceNow(true);
                 // A command has to answer at once. When a mod needs time for its fix or its page, the answer says so,
@@ -400,7 +403,7 @@ namespace VintageDoctor
                 if (topic.Equals("fix", StringComparison.OrdinalIgnoreCase))
                 {
                     string[] parts = arg.Split(new[] { ' ' }, 2);
-                    if (parts[0].Length == 0) return TextCommandResult.Error(ChatSafe(Lang.GetL(lang, "vintagedoctor:cmd-fix-usage")));
+                    if (parts[0].Length == 0) return TextCommandResult.Error(Out(ChatSafe(Lang.GetL(lang, "vintagedoctor:cmd-fix-usage"))));
                     string now = null;
                     RunFixThen(parts[0], parts.Length > 1 ? parts[1] : "", player, lang, ev, null, outcome =>
                     {
@@ -410,7 +413,7 @@ namespace VintageDoctor
                     answered = true;
                     ForgetEvidence();
                     if (now == null) return TextCommandResult.Success(Lang.GetL(lang, "vintagedoctor:cmd-working"));
-                    return now.StartsWith(DoctorReport.WarnMark, StringComparison.Ordinal) ? TextCommandResult.Error(ChatSafe(now)) : TextCommandResult.Success(ChatSafe(now));
+                    return now.StartsWith(DoctorReport.WarnMark, StringComparison.Ordinal) ? TextCommandResult.Error(Out(ChatSafe(now))) : TextCommandResult.Success(Out(ChatSafe(now)));
                 }
                 string page = null;
                 BuildPageThen(ev, player, lang, topic, arg, player?.InventoryManager?.ActiveHotbarSlot?.Itemstack, null, false, null, null, false, r =>
@@ -424,12 +427,12 @@ namespace VintageDoctor
                 });
                 answered = true;
                 if (page == null) return TextCommandResult.Success(Lang.GetL(lang, "vintagedoctor:cmd-working"));
-                return TextCommandResult.Success(player != null ? ChatSafe(page) : page);
+                return TextCommandResult.Success(player != null ? ChatSafe(page) : ForConsole(page));
             }
             catch (Exception e)
             {
                 sapi.Logger.Error("[vintagedoctor] /doctor failed: {0}", e);
-                return TextCommandResult.Error("/doctor failed: " + e.Message + " (the server log has the details)");
+                return TextCommandResult.Error(Out("/doctor failed: " + e.Message + " (the server log has the details)"));
             }
         }
 
@@ -439,5 +442,14 @@ namespace VintageDoctor
         /// markup and a stack trace would break the message.
         /// </summary>
         internal static string ChatSafe(string text) => GameFont.Drawable(text ?? "").Replace("<", "&lt;").Replace(">", "&gt;");
+
+        /// <summary>
+        /// Text for the server's console (1.24.1). The game writes a console command's answer to its log as a text with
+        /// places for values, so one curly bracket in it (a card about a translation that leaves out a value says which)
+        /// made the log give up: "Couldn't write to log file, failed formatting", and the whole page as an error line.
+        /// A bracket written twice is written once, which is how the game's own code hands such a text to its log.
+        /// Only for what goes back as a command's answer: a text logged with values of its own needs none of this.
+        /// </summary>
+        internal static string ForConsole(string text) => (text ?? "").Replace("{", "{{").Replace("}", "}}");
     }
 }

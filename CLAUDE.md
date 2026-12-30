@@ -160,6 +160,13 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   time once it is done). Never say more than that. The sick server's `DoctorCrashy.Dawdle` is the case.
 - **The doctor's only question to the internet** is `NextGame` (1.23.0), on a button. Keep it that way, or say it in the page's text (`next-sent`) and the changelog.
 - **A fix that moves or changes something calls `Undo.Moved` / `SwitchedOff` / `Set`** (1.23.0) once it has worked, or it can't be changed back on `/doctor undo`.
+- **Recipes with the same ingredients** (`Checks.RecipeSignature`, 1.24.1): what a recipe asks for includes the ingredient's `RecipeAttributes` and the recipe's own `Attributes`. A bucket's own code decides
+  whether it fits and goes by those for what it has to hold (public source: `BlockLiquidContainerBase.MatchesForCrafting` in `anegostudios/vssurvivalmod`); without them the game's dough and a mod's blood dough were one recipe
+  with two results, 143 times over with Butchering or Hydrate Or Diedrate. Doctor Sick's `wet-a` and `wet-b` are the case. Found by a run with many real mods: `gh workflow run build.yml --ref main -f extraMods=<Mod DB ids>
+  -f resultsBranch=<a branch of its own>`. The Mod DB only gives files marked for the exact `gameVersion`, and a mod whose requirement isn't in the list is left out by the game: add the libraries too.
+- **A console command's answer goes through `ForConsole`** (1.24.1, `VintageDoctorSystem.Server.cs`): the game writes it to its log as a text with places for values, so `{` and `}` are written twice. A mod's test that reads the
+  reply of `ExecuteUnparsed` with a console caller sees them twice too (`docs/for-agents.md` says so); `last-report-server.txt` has the page as it is. The build's last step fails on "failed formatting" in either server's log.
+  What a player without the doctor on their game gets in chat for the same page was not looked at: no player joins a test run.
 - **Damaged light** (1.24.0, `src/Shared/LightGuard.cs`, `LightTurn.cs`, `src/Checks/ChecksLight.cs`). Two threads that give one chunk a new brightness at the same moment leave its list one longer than its store, and the game stops
   when it packs or saves that chunk. The guard looks every five seconds and before each save. Its home is Base's pack `dimensions`: change it there, then here. One guard works for a server (`lightguard:by` in the game's shared store), and
   what any mod's guard found is in `lightguard:finds`, as plain text. The known problem's `match` must not be a part of what the guard itself logs.
