@@ -62,6 +62,7 @@ server's findings are shown to its admins only, under "On the server:".
 | **Land left over** | How much of the save belongs to dimensions no loaded mod claims, with a button that clears one after a copy of the whole save. A mod that is only switched off counts as gone too, and the card says so. |
 | **What each dimension costs** | In a measured run: the time creatures, machines and growing blocks take in each dimension, and how much land is loaded and new there. |
 | **Drops and trades** | Blocks, creatures, traders, loot vessels and pans that name something that isn't in the game, by mod. |
+| **Damaged light** | Loaded land whose light two parts of the server wrote at the same moment, which would stop the server at the next save. Found every few seconds and before each save, mended at once, and said here with the place. |
 | **Stranded players** | A player who is still in a dimension whose mod was taken out of the world, with a button that brings them back to where they went in, or to the world's spawn. |
 | **Making new land** | A part of world generation that failed to start, and the mod's file that did it (one structures file without its three parts stops the game placing any structure at all); the errors the game writes for every piece of land it then makes; groups of structures the game can't set up and why (a structure file that isn't there, a block name that only lacks `game:`); structures that name blocks and items that don't exist, and whose blocks a mod's structures are built from; structures placed at a height another mod's file chose; locator maps that can never find anything; story locations that could not be placed, or never can be; plants, ore and trees left out for want of their blocks. **Measure making land** times every step the game and the mods take to make a piece of land, on test land that is thrown away again, and says which mod makes it slow. |
 | **A structure in the world** | Look at a block in a ruin: its page says which structure the game placed there, and which mod that structure came with. |
@@ -123,6 +124,7 @@ taken out. **Copy this page** puts it on the clipboard; it is also saved to
 | `TellAdminsOnJoin` | Tell admins in chat when they join if the check-up found a problem or the game crashed last time. Default on. |
 | `ScanAtStartup` | Write one line to the server log after start-up with the number of problems and warnings. Default on. |
 | `TellOfErrors` | Say in chat when the game's or a mod's code throws an error while the game runs: once for each kind, to admins for the server's side and to you for your own game's. Default on. |
+| `GuardLight` | Look at the light of loaded land every five seconds and before each save, and mend what would stop the server. Default on. |
 | `IgnoreLogMessages` | Log lines containing any of these are left out of the doctor's pages. |
 | `KnownProblems` | Your own explanations for log lines, in the form mods use ([docs/api.md](docs/api.md)). |
 | `AllowCommandFixes` | Let fix buttons that mods describe in JSON run a server command (the command is always shown). Default on. |

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.24.0
+
+- **A rare crash that lost the save is caught before it happens.** When two parts of the server write light in the same piece of land at the same moment (a mod that lights land itself, while the game lights a block there), that land is damaged: the server stops the next time it is put away or saved, with "Compressing light mismatch", and the save is lost. The doctor now looks at all loaded land every five seconds and right before each save, mends such land, and says in the check-up where it was.
+  - A few blocks there may stay too bright or too dark until something near them changes.
+  - It takes a few thousandths of a second, on a big server too. `GuardLight` in `vintagedoctor.json` turns it off.
+- The crash itself is explained, for a server that had it before.
+
 ## 1.23.0
 
 - **Find the bad mod by halves.** When something is wrong and nothing says which mod it is, `/doctor search` (also on the mods page) switches some of your mods off, asks after each start whether the trouble is still there, and goes on until one mod is left, or two that only make trouble together. The first try is without any mod, so you also learn when it isn't a mod at all. Mods that others need stay on with them.

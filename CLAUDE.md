@@ -160,6 +160,9 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   time once it is done). Never say more than that. The sick server's `DoctorCrashy.Dawdle` is the case.
 - **The doctor's only question to the internet** is `NextGame` (1.23.0), on a button. Keep it that way, or say it in the page's text (`next-sent`) and the changelog.
 - **A fix that moves or changes something calls `Undo.Moved` / `SwitchedOff` / `Set`** (1.23.0) once it has worked, or it can't be changed back on `/doctor undo`.
+- **Damaged light** (1.24.0, `src/Shared/LightGuard.cs`, `LightTurn.cs`, `src/Checks/ChecksLight.cs`). Two threads that give one chunk a new brightness at the same moment leave its list one longer than its store, and the game stops
+  when it packs or saves that chunk. The guard looks every five seconds and before each save. Its home is Base's pack `dimensions`: change it there, then here. One guard works for a server (`lightguard:by` in the game's shared store), and
+  what any mod's guard found is in `lightguard:finds`, as plain text. The known problem's `match` must not be a part of what the guard itself logs.
 - **What mods are able to do** (1.19.0, `src/Shared/ModScan.cs`, `src/Core/ModScans.cs`, `src/Checks/ChecksCanDo.cs`, page `/doctor safety`).
   `ModScan` reads the DLLs with System.Reflection.Metadata: nothing of a mod is loaded or run. **It is shared**: its home is
   Base's pack `modscan`, and Vintage Auto Update has it too (holds downloads back). Change all three together, byte for byte the same. Warnings are combinations that are rarely innocent; the rest is

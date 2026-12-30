@@ -60,6 +60,7 @@ namespace VintageDoctor
             api.Event.RegisterGameTickListener(_ => Freezes.Beat(), 1);
             // What is loaded where is looked at once a minute: a dimension something uses is never taken for left over.
             api.Event.RegisterGameTickListener(_ => DimensionUse.InUse(api, true), 60000);
+            if (Config.GuardLight) LightGuard.Start(api);
             RegisterCommand(api);
             api.Event.PlayerDisconnect += p => { lock (gate) { clientsWithDoctor.Remove(p.PlayerUID); playersTabs.Remove(p.PlayerUID); } playingSince.Remove(p.PlayerUID); };
             api.Event.PlayerNowPlaying += OnPlayerNowPlaying;

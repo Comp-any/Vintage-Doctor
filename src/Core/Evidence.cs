@@ -173,6 +173,8 @@ namespace VintageDoctor
         /// error, to admins for the server's side and to you for your own game's.
         /// </summary>
         public bool TellOfErrors = true;
+        /// <summary>Look at the light of loaded land every five seconds and before each save, and mend what two threads damaged: it would stop the server and lose the save.</summary>
+        public bool GuardLight = true;
         /// <summary>Log lines containing any of these are left out of the doctor's reports.</summary>
         public List<string> IgnoreLogMessages = new List<string>();
         /// <summary>Your own explanations for log lines, in the same form mods use (see docs/api.md).</summary>

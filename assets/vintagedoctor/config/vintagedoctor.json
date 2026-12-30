@@ -2,6 +2,14 @@
   "//": "Log messages Vintage Doctor explains by itself, and (\"harmless\") ordinary lines that mean nothing however they sound, for the log deep scan. Other mods add their own with a file of the same name and shape in assets/<their mod id>/config/ (see docs/api.md). tools/check_known.py checks every text here against the game's own files.",
   "knownProblems": [
     {
+      "id": "light-two-writers",
+      "match": "Likely code error! Compressing light mismatch",
+      "level": "problem",
+      "title": "The server stopped because the light of a piece of land was damaged",
+      "explain": "Two parts of the server wrote light in the same piece of land at the same moment, mostly a mod that lights land itself while the game was lighting a block there. The game stops when it puts such land away or saves it, so what was done since the save before is lost. Your world itself is as it was at that save.",
+      "advice": "Start the server again. The doctor now finds and mends such land every few seconds while the server runs (GuardLight in vintagedoctor.json has to be on). If it comes back, copy the crash report for the author of the mod whose dimension or machine you were at."
+    },
+    {
       "id": "shape-duplicate-attachment",
       "match": "Found duplicated attachment point code",
       "level": "info",

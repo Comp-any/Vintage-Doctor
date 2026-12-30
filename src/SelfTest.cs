@@ -163,6 +163,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("dimensions looked after", () => DimensionCareTests(t, doctor, sapi, folder));
             t.Guard("the first sentence, copies of the world and places", () => FirstThingsTests(t, doctor, sapi, folder));
             t.Guard("players stranded in a dimension", () => StrandedTests(t, doctor, sapi));
+            t.Guard("damaged light", () => LightTests(t, doctor, sapi));
             t.Guard("recipes marked as off that the game still uses", () => SwitchedOffRecipeTests(t, doctor, sapi));
             t.Guard("world settings the game only half keeps to", () => HalfKeptSettingsTests(t, doctor, sapi));
             t.Guard("what piles up", () => PileTests(t, doctor, sapi, folder));
@@ -3037,6 +3038,42 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             const string fire = "Fire spread is off, but lava still sets things alight";
             t.Check("settings: fire spread off is said as a note, on the check-up too, and not while it is on", fireOff.Contains(fire) && fireOffCheckup.Contains(fire) && !fireOn.Contains("Fire spread is off"), First(fireOffCheckup, "Fire spread is off"));
             t.Check("settings: everything is back as it was", keys.All(k => (config.HasAttribute(k) ? (bool?)config.GetBool(k) : null) == was[k]) && Checks.ClassRecipesOutsideGrid(sapi).Count == classesBefore, null);
+        }
+
+        /// <summary>A loaded piece of land is given the damage two writers leave (its list of brightnesses one longer than its store), and the guard has to put it right before the game packs it.</summary>
+        static void LightTests(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi)
+        {
+            string Page() => doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicWorld, "").PlainText(sapi.World);
+            string ok = Page();
+            t.Check("light: the guard is at work and says that all is well", LightGuard.By(sapi) == "vintagedoctor" && ok.Contains("The light of the loaded land is sound"), LightGuard.By(sapi) + " " + LightGuard.Problem + " " + First(ok, "light of the loaded land"));
+            t.Check("light: how many bits a list of brightnesses needs", new[] { (1, 1), (2, 1), (3, 2), (4, 2), (5, 3), (64, 6), (65, 7) }.All(p => LightGuard.BitsFor(p.Item1) == p.Item2));
+            const System.Reflection.BindingFlags any = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            int looked = 0;
+            string wrong = "no loaded land with light was found";
+            foreach (var chunk in sapi.WorldManager.AllLoadedChunks.Values)
+            {
+                if (chunk == null) continue;
+                chunk.Unpack();
+                looked++;
+                if (LightGuard.Read(chunk) is not { bits: > 0 } was) continue;
+                object layer = chunk.Lighting.GetType().GetField("lightLayer", any).GetValue(chunk.Lighting);
+                var length = layer.GetType().GetField("paletteCount", any);
+                try
+                {
+                    length.SetValue(layer, was.places + 1);
+                    int mended = LightGuard.Look(sapi);
+                    var now = LightGuard.Read(chunk);
+                    string page = Page();
+                    wrong = mended == 1 && now is { } n && n.count == was.places && n.bits == was.bits && page.Contains("Damaged light was found in loaded land 1 time(s), and mended") && page.Contains("Compressing light mismatch: paletteCount " + (was.places + 1)) ? null
+                        : $"mended {mended}, the list is {now?.count} for {now?.bits} bits ({was.places} places); {LightGuard.Problem} {LightGuard.Last} / {First(page, "amaged light")}";
+                }
+                // (never left broken: the server would stop when it packs this land)
+                finally { length.SetValue(layer, was.count); LightGuard.ForgetFinds(sapi); }
+                break;
+            }
+            t.Check("light: land damaged by two writers is mended, and the check-up says so", wrong == null, wrong);
+            t.Check("light: nothing is left to mend", LightGuard.Look(sapi) == 0 && Page().Contains("The light of the loaded land is sound"), LightGuard.Last);
+            sapi.Logger.Notification("[vintagedoctor] light: the longest look at {0} pieces of loaded land took {1:0.0} ms", sapi.WorldManager.AllLoadedChunks.Count, LightGuard.LongestMs);
         }
 
         /// <summary>No player ever joins a test run: the reading and the judging are tried, not the moving.</summary>
