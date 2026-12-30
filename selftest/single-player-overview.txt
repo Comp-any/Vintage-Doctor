@@ -1,0 +1,71 @@
+The world (the game's built-in server)
+✓ No crash reports: the game hasn't crashed on this side.
+  {{folder|logs||Open the Logs folder}}
+⚠ 2 mod(s) were left out because something they need is missing: carryon (needs carryonlib@1.0.0), configlib (needs vsimgui@1.2.0)
+  The game doesn't load a mod whose requirements aren't met, so nothing of these mods is in the game.
+  → Install what they need (the name after 'needs' is a mod id, with the lowest version that will do), or remove them.
+  {{url|https://mods.vintagestory.at/list/mod?text=carryonlib||Find carryonlib on the Mod DB}} {{url|https://mods.vintagestory.at/list/mod?text=vsimgui||Find vsimgui on the Mod DB}}
+  {{open|startup||Everything from start-up}}
+⚠ Doctor Example: An example pump jammed
+  [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+  This line in the log comes from the example mod; the JSON example mod knows what it means.
+  → Nothing to do: it is only an example.
+  {{fix|s:doctorexamplejson:pump-jammed/fix||Start the example's config afresh}}
+✓ No errors in the log this session (3 kind(s) of warnings, 5 line(s)).
+  {{open|log||Every error and warning}} {{folder|logs|server-main.log|Open server-main.log}}
+✓ Log deep scan: no ordinary line of the log sounds like trouble.
+✓ The server keeps up: a tick every 33.8 ms (30 a second).
+  Last minute: average 33.8 ms, 95% under 34 ms, worst 66 ms (130 ticks).
+  {{fix|s:doctor:profile|20|Measure where the time goes (20 seconds)}}
+✓ 29 creatures and things loaded (0 items on the ground), 392 chunks, 0 player(s).
+  Most of: game:hare 5, game:deer 5, game:chicken 5, game:fox 4, game:raccoon 4
+  392 chunks loaded for 0 player(s).
+✓ Nothing found that mods leave running or let pile up.
+✓ 85.5 GB free where the world is saved.
+  The save file is 4 KB.
+✓ Nothing in this world comes from a mod that isn't installed.
+✓ Time runs at the normal pace.
+✓ Nobody is online whose backpack could be looked at for bag slots their game doesn't know of.
+✓ No player is stranded in a dimension whose mod is gone.
+✓ The light of the loaded land is sound (looked at every few seconds and before each save).
+✓ No recipe for the anvil, the barrel, clay forming, knapping, cooking or alloying is marked as off while the game still uses it (847 looked at).
+✓ Drops, trades and loot: the 17738 things named are all in the game.
+✓ No world setting is in a state the game only half keeps to (hidden coordinates, recipes for one class, fire spread).
+✓ No mod keeps a dimension of its own.
+✓ Nothing wrong found with how new land is made (0 group(s) of structures from mods, 0 structure file(s) of theirs).
+✓ Every block and item that needs code has it.
+✓ No mod tries to change a file that isn't there.
+✓ No recipe from a mod has the same ingredients as another recipe that makes something else (13748 crafting recipes looked at).
+• Doctor Example (JSON) and Doctor Example don't get on
+  Nothing is really wrong: the two example mods say they clash so the doctor has a clash to show.
+  Doctor Example (JSON) says so itself (in its vintagedoctor.json).
+  {{open|mod|doctorexamplejson|Doctor Example (JSON)'s page}} {{open|mod|doctorexample|Doctor Example's page}}
+✓ 33 JSON patches in 30 files, no two mods replacing the same thing.
+✓ Every mod's blocks and items have names.
+✓ No formatting tags out of place: no errors about them in the log, and none in the mods' texts.
+  {{folder|logs|server-main.log|Open server-main.log}}
+✓ Mods' translations have the same places for values as their English texts.
+✓ No creatures piling up (29 loaded).
+  Something that only ever grows shows after a while: 0 of 30 minutes watched so far.
+✓ No listeners piling up (13 of mods' in use).
+  Something that only ever grows shows after a while: 0 of 30 minutes watched so far.
+✓ What the game and the mods keep in the save is small: 5 thing(s), 682 KB in all.
+✓ The marks on the map all belong to somebody (0).
+✓ No mod seems to clear its data before the last save (2 listen for it).
+✓ No mod's saved classes have fields that don't start at zero.
+• Doctor Example: 1 kind(s) of messages from the example mod this session
+  {{folder|logs|server-main.log|Open server-main.log}}
+⚠ Doctor Example: 3 example pumps are jammed
+  pump at 10 5 10
+  A pump jams when its outlet is blocked.
+  → Clear the outlets, or let the doctor restart the pumps.
+  {{fix|s:doctorexample:unjam|all|Restart the example pumps}}
+  1 message(s) from this mod in the log
+• Doctor Example: 2 example tanks are half empty
+  tank at 10 3 10
+  tank at 12 3 10
+  → Fill them from a pump.
+  {{fix|s:bus:doctorexample:fill||Fill the example tanks}}
+• Doctor Example: The example mod started
+  reported with ReportIncident
+  Last at 2026-12-30 17:46.

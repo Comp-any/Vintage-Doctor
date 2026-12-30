@@ -1,0 +1,55 @@
+30.12.2026 17:53:19 [Notification] Server logger started.
+30.12.2026 17:53:19 [Notification] Game Version: v1.22.7 (Stable)
+30.12.2026 17:53:19 [Notification] C# Framework: .net 10.0.16
+30.12.2026 17:53:19 [Notification] Zstd Version: 1.5.7
+30.12.2026 17:53:19 [Notification] Operating System: Linux (Ubuntu 26.04.1 LTS) [Kernel 7.0.0.1024]
+30.12.2026 17:53:19 [Notification] CPU Cores: 4
+30.12.2026 17:53:19 [Notification] CPU: AMD EPYC 9V74 80-Core Processor
+30.12.2026 17:53:19 [Notification] Available RAM: 15983 MB
+30.12.2026 17:53:19 [Event] It begins...
+30.12.2026 17:53:19 [Event] Launching server...
+30.12.2026 17:53:19 [Event] It senses...
+30.12.2026 17:53:19 [Event] Server v1.22.7, network v1.22.6, api v1.22.0
+30.12.2026 17:53:19 [Notification] Entering runphase Initialization
+30.12.2026 17:53:19 [Event] Loading configuration...
+30.12.2026 17:53:19 [Notification] Entering runphase Configuration
+30.12.2026 17:53:19 [Notification] Loading savegame
+30.12.2026 17:53:19 [Notification] Loaded existing save game data. Playstyle: surviveandbuild, Playstyle Lang code: surviveandbuild-bands, WorldType: standard
+30.12.2026 17:53:19 [Notification] Savegame ~/work/Vintage-Doctor/Vintage-Doctor/data-search/Saves/default.vcdbs loaded
+30.12.2026 17:53:19 [Notification] World size = 1024000 256 1024000
+30.12.2026 17:53:19 [Notification] Start discovering assets
+30.12.2026 17:53:19 [Notification] Found 2 base assets in category blocktypes
+30.12.2026 17:53:19 [Notification] Found 0 base assets in category itemtypes
+30.12.2026 17:53:19 [Notification] Found 35 base assets in category lang
+30.12.2026 17:53:19 [Notification] Found 0 base assets in category patches
+30.12.2026 17:53:19 [Notification] Found 24 base assets in category config
+30.12.2026 17:53:19 [Notification] Found 0 base assets in category worldproperties
+30.12.2026 17:53:19 [Notification] Found 1 base assets in category sounds
+30.12.2026 17:53:19 [Notification] Found 230 base assets in category shapes
+30.12.2026 17:53:19 [Notification] Found 21 base assets in category textures
+30.12.2026 17:53:19 [Notification] Found 0 base assets in category recipes
+30.12.2026 17:53:19 [Notification] Found 0 base assets in category worldgen
+30.12.2026 17:53:19 [Notification] Found 3 base assets in category entities
+30.12.2026 17:53:19 [Notification] Found 316 base assets in total
+30.12.2026 17:53:19 [Event] Building assets...
+30.12.2026 17:53:19 [Notification] Entering runphase LoadAssets
+30.12.2026 17:53:19 [Notification] Will search the following paths for mods:
+30.12.2026 17:53:19 [Notification]     ~/work/Vintage-Doctor/Vintage-Doctor/vs/Mods
+30.12.2026 17:53:19 [Notification]     ~/work/Vintage-Doctor/Vintage-Doctor/data-search/Mods
+30.12.2026 17:53:19 [Notification] Found 10 mods (2 disabled)
+30.12.2026 17:53:19 [Notification] Mods, sorted by dependency: game, halfa, halfb, halfc, halflib, vintagedoctor, creative, survival
+30.12.2026 17:53:19 [Notification] Instantiated 149 mod systems from 8 enabled mods
+30.12.2026 17:53:19 [Notification] External Origins in load order: modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vs/assets/creative/, modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vs/assets/survival/, mod@vintagedoctor_1.24.0.zip
+30.12.2026 17:53:19 [Notification] Found 541 external assets in category blocktypes
+30.12.2026 17:53:19 [Notification] Found 315 external assets in category itemtypes
+30.12.2026 17:53:19 [Notification] Found 1 external assets in category lang
+30.12.2026 17:53:19 [Notification] Found 10 external assets in category patches
+30.12.2026 17:53:19 [Notification] Found 129 external assets in category config
+30.12.2026 17:53:19 [Notification] Found 25 external assets in category worldproperties
+30.12.2026 17:53:19 [Notification] Found 1 external assets in category sounds
+30.12.2026 17:53:19 [Notification] Found 6123 external assets in category shapes
+30.12.2026 17:53:19 [Notification] Found 25 external assets in category textures
+30.12.2026 17:53:19 [Notification] Found 419 external assets in category recipes
+30.12.2026 17:53:19 [Notification] Found 1455 external assets in category worldgen
+30.12.2026 17:53:19 [Notification] Found 74 external assets in category entities
+30.12.2026 17:53:19 [Notification] Found 0 external assets in category compatibility

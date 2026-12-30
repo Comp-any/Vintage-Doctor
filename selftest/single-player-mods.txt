@@ -1,0 +1,11 @@
+Every mod at a glance
+4 mod(s) loaded; 2 have something against them. A mod's page shows everything the doctor knows about it.
+• Vintage Doctor 1.24.0: 2 kind(s) of warnings
+  {{open|mod|vintagedoctor|Vintage Doctor's page}}
+• Doctor Example 1.0.0: 1 kind(s) of warnings
+  {{open|mod|doctorexample|Doctor Example's page}}
+✓ 2 mod(s) have nothing against them
+  {{open|mod|doctorexamplejson|Doctor Example (JSON) 1.0.0}} {{open|mod|primitivesurvival|Primitive Survival 5.1.4}}
+{{open|search||Something is wrong and nothing says which mod it is: find it by switching off half of them}}
+⚠ 2 more left out by the game: carryon, configlib
+  {{open|startup||Everything from start-up}}
