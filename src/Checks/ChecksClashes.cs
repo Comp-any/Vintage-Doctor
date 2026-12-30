@@ -577,6 +577,8 @@ namespace VintageDoctor
         }
 
         static readonly Dictionary<EnumAppSide, NameCount> nameCounts = new Dictionary<EnumAppSide, NameCount>();
+        /// <summary>The next world may have other mods.</summary>
+        public static void ForgetNames(EnumAppSide side) { lock (nameCounts) nameCounts.Remove(side); }
 
         /// <summary>
         /// Asks every block and item of every mod for its name, once for each side of the game: the blocks, the items

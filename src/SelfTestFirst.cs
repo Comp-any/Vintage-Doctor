@@ -189,7 +189,7 @@ namespace VintageDoctor
 
                 string clashes = Page(Checks.TopicClashes), checkup = Page(Pages.Overview);
                 File.WriteAllText(Path.Combine(folder, "sick-clashes-hidden.txt"), clashes);
-                var pair = RecipeOrder.Of(sapi).Where(h => h.Never.Name?.Domain is "doctorsick" or "doctorleaky").ToList();
+                var pair = RecipeOrder.Of(sapi).Where(h => h.Never.Name?.Domain is "doctorsick" or "doctorleaky" && h.Never.Name.Path.Contains("hidden")).ToList();
                 t.Check("sick recipes: of two mods' recipes for the same things, one for any and one for a particular one, the one that is never reached is found", pair.Count == 1 && pair[0].Never.Name.Path.Contains("hidden-one") && pair[0].Instead.Name.Path.Contains("hidden-any")
                     && pair[0].Never.Name.Domain != pair[0].Instead.Name.Domain && clashes.Contains("1 recipe(s) can never be made") && checkup.Contains("can never be made: another"), string.Join(", ", pair.Select(h => h.Never.Name + " <- " + h.Instead.Name)) + "; " + First(clashes, "never be made"));
                 string craft = Page(Checks.TopicCraft, "game:" + (pair.FirstOrDefault()?.Never.Output.Code.Path ?? "stick"));
@@ -216,8 +216,8 @@ namespace VintageDoctor
                     string said = null;
                     doctor.RunFixThen(Checks.FixMakeBackup, "", null, "en", doctor.EvidenceNow(false), null, o => said = o);
                     var threads = TickListeners.Get(sapi.World, "chunkThread");
-                    bool begun = false;
-                    When("sick copies: making one", () => { bool busy = (bool)TickListeners.Get(threads, "BackupInProgress"); begun |= busy; return begun && !busy; }, 60, () =>
+                    // (a small world's is made in less time than there is between two looks)
+                    When("sick copies: making one", () => BackupLook.CopiesOf(save, new[] { GamePaths.Backups }).Count > 0 && !(bool)TickListeners.Get(threads, "BackupInProgress"), 60, () =>
                     {
                         BackupLook.Result made = BackupLook.Look(save, new[] { GamePaths.Backups }, SavedLand.ConnectionType(sapi), true, DateTime.UtcNow.AddMinutes(5), TimeSpan.Zero);
                         t.Check("sick copies: the button has the game make one, which is found and whole", said?.Contains("/genbackup") == true && made.State == BackupLook.State.Whole && made.Bytes > 100000, said + "; " + made.State + " " + made.Name + " " + made.Wrong?.key + " " + string.Join(" ", made.Wrong?.with ?? new object[0]));

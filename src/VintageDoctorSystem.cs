@@ -575,6 +575,9 @@ namespace VintageDoctor
             if (api?.Side == EnumAppSide.Client) OldWorlds.Leaving(api.World);
             if (api?.Side == EnumAppSide.Server) Checks.ForgetWorld();
             Checks.ForgetSounds();
+            Checks.ForgetNames(api?.Side ?? EnumAppSide.Universal);
+            // (a recipe knows its world: kept, it would hold the world that was left in memory)
+            RecipeOrder.Forget(api?.Side ?? EnumAppSide.Universal);
             EndSession();
             lock (live) live.Remove(this);
             base.Dispose();

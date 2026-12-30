@@ -214,7 +214,7 @@ namespace VintageDoctor
             else
             {
                 x.Info(x.T("gone-title", found.Sum(k => k.Count), found.Count, pieces, Time(at)));
-                foreach (LeftBlocks.Kind k in found.Take(40)) x.Detail(x.T("gone-line", k.Block.Code, k.Count, PlaceText(x, k.Nearest.X, k.Nearest.Y, k.Nearest.Z, k.Nearest.dimension)));
+                foreach (LeftBlocks.Kind k in found.Take(40)) x.Detail(x.T("gone-line", k.Block.Code, k.Count, PlaceText(x, k.Nearest.X + 0.5, k.Nearest.Y, k.Nearest.Z + 0.5, k.Nearest.dimension)));
                 if (found.Count > 40) x.Detail(x.T("more-lines", found.Count - 40));
             }
             x.Explain(x.T("gone-why"));

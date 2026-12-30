@@ -805,7 +805,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             string shown = whole.PlainText(sapi.World);
             File.WriteAllText(Path.Combine(doctor.DataFolder, "selftest", "checkup-by-mod.txt"), shown);
             string mine = Under(shown, me), game = Under(shown, "The game (Vintage Story");
-            t.Check("check-up: every card has a section, and the page begins with the game's", half.Lines.All(l => l.Section != null) && shown.TrimStart().StartsWith("== The game (Vintage Story " + GameVersion.ShortGameVersion + ") =="),
+            t.Check("check-up: every card has a section, and after the first sentence the page begins with the game's", half.Lines.All(l => l.Section != null) && string.Join("\n", shown.Split('\n').Skip(1)).TrimStart().StartsWith("== The game (Vintage Story " + GameVersion.ShortGameVersion + ") =="),
                 First(shown, "=="));
             t.Check("check-up: a mod's cards are under that mod's heading, not the game's", mine.Contains("3 pipes aren't connected") && mine.Contains("pumps are fine") && mine.Contains("A pump jammed") && !game.Contains("3 pipes aren't connected"),
                 mine.Replace("\n", " / "));
@@ -828,7 +828,9 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                 both.Lines.Count(l => l.Text == "On the server:") == 1 && noteAt > 0 && onlyAt > noteAt && both.Lines.First(l => l.Text == "On the server:").Style == DoctorLineStyle.Text
                 && both.Lines.Where(l => l.Style == DoctorLineStyle.Check).GroupBy(l => l.Section + "|" + l.Text).All(g => g.Count() == 1) && both.Lines.Count(l => l.Style == DoctorLineStyle.Check) == whole.Lines.Count(l => l.Style == DoctorLineStyle.Check) + 1,
                 both.Lines.Count(l => l.Style == DoctorLineStyle.Check) + " cards from two halves, " + whole.Lines.Count(l => l.Style == DoctorLineStyle.Check) + " from one; the note at " + noteAt + ", the server's card at " + onlyAt);
-            int gameAt = shown.IndexOf("== The game (", StringComparison.Ordinal), mineAt = shown.IndexOf(me, StringComparison.Ordinal), restAt = shown.IndexOf("== The other mods ==", StringComparison.Ordinal);
+            // (above it all stands the one sentence)
+            string below = shown.Substring(shown.IndexOf('\n') + 1).TrimStart();
+            int gameAt = below.IndexOf("== The game (", StringComparison.Ordinal), mineAt = below.IndexOf(me, StringComparison.Ordinal), restAt = below.IndexOf("== The other mods ==", StringComparison.Ordinal);
             t.Check("check-up: the game first, then the mods with something to say, then the rest in one card", gameAt == 0 && mineAt > gameAt && (restAt < 0 || restAt > mineAt), gameAt + ", " + mineAt + ", " + restAt);
             t.Check("check-up: nothing in it needs a character the game's font may lack once it is made drawable", Undrawable(GameFont.Drawable(shown)).Length == 0, Undrawable(GameFont.Drawable(shown)));
             t.Check("check-up: a check that found nothing says so too", (shown.Contains("no two mods replacing the same thing") || shown.Contains("replaced or removed by more than one mod"))

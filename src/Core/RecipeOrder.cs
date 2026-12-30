@@ -21,6 +21,7 @@ namespace VintageDoctor
         static readonly Dictionary<EnumAppSide, List<Hidden>> known = new Dictionary<EnumAppSide, List<Hidden>>();
         static readonly object gate = new object();
         public static string Error { get; private set; }
+        public static void Forget(EnumAppSide side) { lock (gate) known.Remove(side); }
 
         /// <summary>All of them, worked out once for each side of the game: recipes don't change while it runs. Takes a second or so with many mods, so it is asked for off the main thread first.</summary>
         public static List<Hidden> Of(ICoreAPI api)
