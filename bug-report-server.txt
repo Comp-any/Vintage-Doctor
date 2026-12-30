@@ -1,0 +1,146 @@
+Vintage Doctor 1.23.0 on Vintage Story v1.22.7 (Stable), dedicated server, 2026-12-30 17:56
+Linux (Ubuntu 26.04.1 LTS) [Kernel 7.0.0.1024]; AMD EPYC 9V74 80-Core Processor; 15983 MB RAM; .net 10.0.16
+
+== Mods (32) ==
+alchemy 2.1.26, betterruins 0.6.6, bettertraders 0.2.2, bloodtrail 1.2.14, butchering 1.14.3
+capreolinae 2.0.21, carryon 2.0.0, carryonlib 1.0.0, chiseltools 1.17.9, coinage 2.5.0, doctorexample 1.0.0
+doctorexamplejson 1.0.0, foodshelves 3.1.1, footprints 1.2.17, fromgoldencombs 2.1.0, hydrateordiedrate 2.5.12
+knapster 4.2.0, millwright 1.3.5, molds 0.3.7, pantherinae 1.2.19, primitivesurvival 5.1.4
+prospecttogether 2.2.1, purposefulstorage 2.3.1, realsmoke 2.0.0, rustboundmagic 4.0.9, sortablestorage 3.0.0
+stonebakeoven 1.4.1, tailorsdelight 2.2.2, tankardsandgoblets 1.4.4, translocatorengineeringredux 1.6.7
+vintagedoctor 1.23.0, vsroofing 2.1.2
+
+== Findings ==
+✓ No crash reports: the game hasn't crashed on this side.
+⚠ 5 mod(s) were left out because something they need is missing: bricklayers (needs em@3.8.0), configlib (needs vsimgui@1.2.0), noticeboard (needs attributerenderinglibrary@3.2.0), vinconomy (needs commercially@0.1.1), wool (needs shearlib@1.3.0)
+• 1 recipe(s) or drop(s) name things that don't exist, by the mod of the missing thing: fromgoldencombs (1)
+    fromgoldencombs:langstrothside-veryaged
+⚠ Doctor Example: An example pump jammed
+  [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+✓ No errors in the log this session (3 kind(s) of warnings, 5 line(s)).
+• Log deep scan: Alchemy wrote 1 kind(s) of ordinary line(s) that sound like trouble (1 line(s))
+  [Alchemy] Combat Overhaul weapon buff system not found; weapon coatings will use legacy behaviour only. (Is the buff-system mod installed and is the type name correct for your version?)
+✓ 37 mod file(s) in 2 folder(s), nothing wrong with them.
+  Every file in 35 zip(s) was read to the end.
+✓ 26 config file(s) read without a problem.
+✓ The server keeps up: a tick every 33.7 ms (30 a second).
+  Last minute: average 33.7 ms, 95% under 35 ms, worst 56 ms (151 ticks).
+✓ 17 creatures and things loaded (0 items on the ground), 392 chunks, 0 player(s).
+  Most of: game:chicken 8, game:fox 4, game:hare 2, game:goat 2, capreolinae:cervidae 1
+  392 chunks loaded for 0 player(s).
+✓ Memory: the game holds 3.3 GB of the 15.6 GB it can use.
+  2.4 GB in the game's own objects; 23 full clean-ups so far; 4 processor threads.
+• Network: not watched long enough yet (5 s).
+✓ Nothing found that mods leave running or let pile up.
+✓ 85.0 GB free where the world is saved.
+  The save file is 4 KB.
+• 3 name(s) of groups of structures are used by more than one mod
+  gates: the game itself, BetterRuins
+  trader-outpost: the game itself, BetterTraders
+  trader-plains: the game itself, BetterTraders
+• Doctor Example (JSON) and Doctor Example don't get on
+  Nothing is really wrong: the two example mods say they clash so the doctor has a clash to show.
+✓ 528 JSON patches in 490 files, no two mods replacing the same thing.
+✓ Every mod's blocks and items have names.
+⚠ chiseltools names 11 sound(s) that aren't there
+  chiseltools:sounds/block/anvil: named by block chiseltools:chiseledanvil-copper (break), chiseltools:chiseledanvil-copper (place) and 19 more
+    The game has a sound of that name. In a mod's own files it has to be written game:block/anvil.
+  chiseltools:sounds/block/ceramichit: named by block chiseltools:chiseledplanter-deco (hit), chiseltools:chiseledstoragevessel-burned (hit) and 1 more
+  chiseltools:sounds/block/ceramicplace: named by block chiseltools:chiseledplanter-deco (break), chiseltools:chiseledplanter-deco (place) and 8 more
+  ... and 8 more
+⚠ Rustbound Magic names 4 sound(s) that aren't there
+  rustboundmagic:sounds/block/anvil: named by block rustboundmagic:supportbeam-enchantedstone (break), rustboundmagic:supportbeam-enchantedstone (place) and 52 more
+    The game has a sound of that name. In a mod's own files it has to be written game:block/anvil.
+  rustboundmagic:sounds/block/planks: named by block rustboundmagic:supportrope-one-mageweave (break), rustboundmagic:supportrope-one-mageweave (place) and 7 more
+  rustboundmagic:sounds/walk/stone1: named by block rustboundmagic:supportbeam-enchantedstone (walk), rustboundmagic:supportbeam-astralith (walk) and 16 more
+  ... and 1 more
+⚠ Fauna of the Stone Age: Capreolinae names 2 sound(s) that aren't there
+  capreolinae:sounds/creature/alces/babyscared: named by creature capreolinae:cervidae-alceini-baby-female-alcesalces (fleeentity sound), capreolinae:cervidae-alceini-baby-female-alcesalces (fleeentity sound) and 22 more
+  capreolinae:sounds/creature/hydropotes/call: named by creature capreolinae:cervidae-capreolini-adult-female-hydropotesinermis (idle sound), capreolinae:cervidae-capreolini-adult-male-hydropotesinermis (idle sound)
+⚠ FoodShelves names 2 sound(s) that aren't there
+  foodshelves:sounds/block/planks: named by block foodshelves:shortshelf-normal-north (break), foodshelves:shortshelf-normal-north (place) and 10 more
+  foodshelves:sounds/walk/wood: named by block foodshelves:shortshelf-normal-north (walk), foodshelves:shortshelf-normal-east (walk) and 2 more
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/wood.
+⚠ Alchemy names 1 sound(s) that aren't there
+  alchemy:sounds/walk/stone: named by block alchemy:claythrowableflask-blue-raw (walk), alchemy:claythrowableflask-fire-raw (walk) and 1 more
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/stone.
+⚠ Molds names 1 sound(s) that aren't there
+  molds:sounds/walk/stone: named by block molds:toolmold-raw-blue-2xknife (walk), molds:toolmold-burned-blue-2xknife (walk) and 167 more
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/stone.
+• Footprints: 2 of its texts have formatting tags out of place
+  Also footprints:Config.Hint.ToggleDomesticated: a > with no < before it, at character 47: ... for domesticated animals. (Gen > 0) (Need restart)
+  Also footprints:Config.Hint.BabySize: a > with no < before it, at character 59: ... baby animals. (x0.75) | False => normal size
+• From Golden Combs: 1 of its texts have formatting tags out of place
+  Also fromgoldencombs:langstrothguide-text: </i> while <strong> is still open, at character 5789: ...lot, not your inventory slot!</i></strong><br><br> <font...
+• Alchemy: 3 text(s) whose places for values don't fit
+  effect-lose in cs: leaves out {0}
+  effect-lose in es-419: leaves out {0}
+  effect-lose in ru: leaves out {0}
+• From Golden Combs: 1 text(s) whose places for values don't fit
+  nearbyflowers in uk: leaves out {1}
+• For chiseltools's author: 19 saved field(s) don't start at zero
+  chisel.src.DoorData.name starts at "Door"
+  chisel.src.TriggerSettings.minTimeBetweenTrigger starts at 100
+  chiseltools.src.ChiselProjectorData.scale starts at 16
+  chiseltools.src.ChiselProjectorData.r starts at 1
+  chiseltools.src.ChiselProjectorData.g starts at 1
+  chiseltools.src.ChiselProjectorData.b starts at 1
+  chiseltools.src.ChiselProjectorData.a starts at 0.5
+  chiseltools.src.ChiselProjectorData.glow starts at 64
+  chiseltools.src.ChiselProjectorData.ShouldRenderBig starts at true
+  chiseltools.src.ChiselProjectorData.ShouldRenderSmall starts at true
+  chisel.src.ChiselToolLoader.ChiselToolServerData.handPlanerBaseDurabilityUse starts at 1
+  chisel.src.ChiselToolLoader.ChiselToolServerData.handPlanerBaseDurabilityMultiplier starts at 0.00625
+  ... and 7 more
+• For Coinage's author: 4 saved field(s) don't start at zero
+  Coinage.Packets.NetworkOpenDialog.AdminDialog starts at 1
+  Coinage.Classes.Config.CreateCoinPrivilege starts at "useblock"
+  Coinage.Classes.Config.RequiredHammerToolTier starts at 3
+  Coinage.Classes.Config.HammerCooldownMilliseconds starts at 1000
+• For From Golden Combs's author: 113 saved field(s) don't start at zero
+  FromGoldenCombs.Util.Config.FGCServerConfig.ConfigVersion starts at 1.8
+  FromGoldenCombs.Util.Config.FGCServerConfig.<id> starts at 7
+  FromGoldenCombs.Util.Config.FGCServerConfig.<id> starts at 7
+  FromGoldenCombs.Util.Config.FGCServerConfig.<id> starts at 3.5
+  FromGoldenCombs.Util.Config.FGCServerConfig.MaxStackSize starts at 6
+  FromGoldenCombs.Util.Config.FGCServerConfig.baseframedurability starts at 32
+  FromGoldenCombs.Util.Config.FGCServerConfig.minFramePerCycle starts at 2
+  FromGoldenCombs.Util.Config.FGCServerConfig.maxFramePerCycle starts at 3
+  FromGoldenCombs.Util.Config.FGCServerConfig.showcombpoptime starts at true
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepBaseChargesPerDay starts at 2
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepMaxCropCharges starts at 60
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepCropRange starts at 5
+  ... and 101 more
+• For ProspectTogether's author: 2 saved field(s) don't start at zero
+  ProspectTogether.Shared.PlayerSharesProspectingPacket.GroupId starts at -1
+  ProspectTogether.Shared.PlayerRequestsInfoForGroupPacket.GroupId starts at -1
+• For Rustbound Magic's author: 7 saved field(s) don't start at zero
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTFOOD1_BASE_MANACOST starts at 14
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTHOE1_BASE_MANACOST starts at 10
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTSHOVEL1_BASE_MANACOST starts at 14
+  rustboundmagic.src.system.gateways.ExtraGatewayInfoRM.Id starts at " "
+  rustboundmagic.src.system.gateways.ExtraGatewayInfoRM.EffectedPlayerID starts at " "
+  rustboundmagic.src.system.effects.BuffTimersRM.Id starts at " "
+  rustboundmagic.src.system.effects.BuffTimersRM.EffectedPlayerID starts at " "
+• For VS Roofing Mod's author: 1 saved field(s) don't start at zero
+  VSRoofing.ConfigData.SimpleSelectionBoxesWhileBuilding starts at true
+• 12 mod(s) change the game's code in 87 place(s)
+  Hydrate Or Diedrate (27), Knapster (20), Alchemy (13), From Golden Combs (8), Coinage (6), Real Smoke (4), Carry On (3), Rustbound Magic (2), ...
+• Doctor Example: 1 kind(s) of messages from the example mod this session
+⚠ Doctor Example: 3 example pumps are jammed
+  pump at 10 5 10
+  1 message(s) from this mod in the log
+• Doctor Example: 2 example tanks are half empty
+  tank at 10 3 10
+  tank at 12 3 10
+• Doctor Example: The example mod started
+  reported with ReportIncident
+  Last at 2026-12-30 17:55.
+
+== Errors and warnings in server-main.log (most frequent first) ==
+×2 [Warning] [doctorselftest] Its check 'doctorselftest:throws' for Vintage Doctor failed: System.InvalidOperationException: the check's own bug  {doctorselftest}
+    at VintageDoctor.SelfTest.<>c.<Api>b__18_1(IDoctorContext ctx)
+    at VintageDoctor.Checks.RunChecks(DoctorContext x, List`1 checks)
+×2 [Warning] [vintagedoctor] guestmod said it would deliver 'guest-notes' later and didn't in time.  {vintagedoctor}
+[Warning] [doctorexample] pump 3 jammed (a made-up warning from the example mod)  {doctorexample}
+[Warning] [vintagedoctor] A mod offered a page with the id 'crash', which is taken by the doctor itself or has characters other than a-z, 0-9 and '-'. It was left out.  {vintagedoctor}

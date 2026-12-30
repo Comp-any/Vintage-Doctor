@@ -1,0 +1,47 @@
+Vintage Doctor 1.23.0 on Vintage Story v1.22.7 (Stable), dedicated server, 2026-12-30 17:56
+Linux (Ubuntu 26.04.1 LTS) [Kernel 7.0.0.1024]; AMD EPYC 9V74 80-Core Processor; 15983 MB RAM; .net 10.0.16
+About: Alchemy 2.1.26 (alchemy)
+
+== Mods (32) ==
+alchemy 2.1.26, betterruins 0.6.6, bettertraders 0.2.2, bloodtrail 1.2.14, butchering 1.14.3
+capreolinae 2.0.21, carryon 2.0.0, carryonlib 1.0.0, chiseltools 1.17.9, coinage 2.5.0, doctorexample 1.0.0
+doctorexamplejson 1.0.0, foodshelves 3.1.1, footprints 1.2.17, fromgoldencombs 2.1.0, hydrateordiedrate 2.5.12
+knapster 4.2.0, millwright 1.3.5, molds 0.3.7, pantherinae 1.2.19, primitivesurvival 5.1.4
+prospecttogether 2.2.1, purposefulstorage 2.3.1, realsmoke 2.0.0, rustboundmagic 4.0.9, sortablestorage 3.0.0
+stonebakeoven 1.4.1, tailorsdelight 2.2.2, tankardsandgoblets 1.4.4, translocatorengineeringredux 1.6.7
+vintagedoctor 1.23.0, vsroofing 2.1.2
+
+== Findings ==
+• Alchemy 2.1.26, by Llama3013
+  Mod id alchemy; Code mod; runs on: Universal; file alchemy_2.1.26.zip
+✓ Everything it needs is there (1).
+  The game: wants 1.22.0 or newer, this is 1.22.7
+✓ In the game from this mod: 568 blocks, 231 items, 1 creatures.
+✓ Its config file(s) read fine: alchemy.json
+• It changes the game's code in 13 place(s), 0 of them shared with other mods
+  BlockEntityBarrel.FindMatchingRecipe: runs after it
+  CharacterSystem.onCharacterSelection: runs after it
+  CollectibleObject.OnAttackingWith: runs after it
+  Entity.Initialize: runs after it
+  Entity.OnEntityLoaded: runs after it
+  Entity.OnEntitySpawn: runs after it
+  EntityAgent.TryMount: runs before it
+  EntityBehaviorBodyTemperature.get_CurBodyTemperature: runs after it
+  EntityBehaviorBreathe.get_Oxygen: runs after it
+  EntityPlayer.get_LightHsv: runs after it
+  EntityProjectile.OnCollided: runs after it
+  EntityProjectileBase.ImpactOnEntity: runs after it
+  ... and 1 more
+• Alchemy: 3 text(s) whose places for values don't fit
+  effect-lose in cs: leaves out {0}
+  effect-lose in es-419: leaves out {0}
+  effect-lose in ru: leaves out {0}
+• What Alchemy is able to do
+  loads code from files or memory while it runs: Alchemy.CombatOverhaulCompat.LoadEmbeddedCompatAssembly
+  has more code packed inside it: Alchemy.AlchemyCombatOverhaulCompat.dll
+⚠ It names 1 sound(s) that aren't there
+  alchemy:sounds/walk/stone: named by block alchemy:claythrowableflask-blue-raw (walk), alchemy:claythrowableflask-fire-raw (walk) and 1 more
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/stone.
+✓ Nothing from Alchemy in the log this session.
+• Log deep scan: it wrote 1 kind(s) of ordinary line(s) that sound like trouble (1 line(s))
+  [Alchemy] Combat Overhaul weapon buff system not found; weapon coatings will use legacy behaviour only. (Is the buff-system mod installed and is the type name correct for your version?)

@@ -1,0 +1,140 @@
+== What mods leave behind ==
+✓ No creatures piling up (17 loaded).
+  Something that only ever grows shows after a while: 0 of 30 minutes watched so far.
+  the game itself: 16 loaded
+  Fauna of the Stone Age: Capreolinae: 1 loaded
+✓ No listeners piling up (20 of mods' in use).
+  Something that only ever grows shows after a while: 0 of 30 minutes watched so far.
+  Vintage Doctor: 11 listeners, 0 of them for blocks and creatures
+  Hydrate Or Diedrate: 3 listeners, 0 of them for blocks and creatures
+  Real Smoke: 3 listeners, 0 of them for blocks and creatures
+  Primitive Survival: 1 listeners, 0 of them for blocks and creatures
+  ProspectTogether: 1 listeners, 0 of them for blocks and creatures
+  From Golden Combs: 1 listeners, 0 of them for blocks and creatures
+
+== What is kept in the save ==
+✓ What the game and the mods keep in the save is small: 5 thing(s), 1.6 MB in all.
+  1.2 MB  BlockIDs  (the game itself)
+  487 KB  ItemIDs  (the game itself)
+  1 KB  attemptedToGenerateStoryLocation  (the game itself)
+  1 KB  graceTimeUntilTotalDays  (the game itself)
+  1 KB  nextClothId  (the game itself)
+✓ The marks on the map all belong to somebody (0).
+✓ No mod seems to clear its data before the last save (4 listen for it).
+• For chiseltools's author: 19 saved field(s) don't start at zero
+  chisel.src.DoorData.name starts at "Door"
+  chisel.src.TriggerSettings.minTimeBetweenTrigger starts at 100
+  chiseltools.src.ChiselProjectorData.scale starts at 16
+  chiseltools.src.ChiselProjectorData.r starts at 1
+  chiseltools.src.ChiselProjectorData.g starts at 1
+  chiseltools.src.ChiselProjectorData.b starts at 1
+  chiseltools.src.ChiselProjectorData.a starts at 0.5
+  chiseltools.src.ChiselProjectorData.glow starts at 64
+  chiseltools.src.ChiselProjectorData.ShouldRenderBig starts at true
+  chiseltools.src.ChiselProjectorData.ShouldRenderSmall starts at true
+  chisel.src.ChiselToolLoader.ChiselToolServerData.handPlanerBaseDurabilityUse starts at 1
+  chisel.src.ChiselToolLoader.ChiselToolServerData.handPlanerBaseDurabilityMultiplier starts at 0.00625
+  chisel.src.ChiselToolLoader.ChiselToolServerData.pantographBaseDurabilityMultiplier starts at 0.001
+  chisel.src.ChiselToolLoader.ChiselToolServerData.pantographMinimumDamagePerOp starts at 1
+  chisel.src.ChiselToolLoader.ChiselToolServerData.enablePantographLeftClickCopy starts at true
+  chisel.src.ChiselToolLoader.ChiselToolServerData.pantographInstantMode starts at true
+  chisel.src.ChiselToolLoader.ChiselToolServerData.paintBrushUseRate starts at 10
+  chisel.src.ChiselToolLoader.ChiselToolServerData.paintBrushLiquidMultiplier starts at 10
+  chisel.src.ChiselToolLoader.ChiselToolServerData.minimumVoxelsForLadder starts at 8
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• For Coinage's author: 4 saved field(s) don't start at zero
+  Coinage.Packets.NetworkOpenDialog.AdminDialog starts at 1
+  Coinage.Classes.Config.CreateCoinPrivilege starts at "useblock"
+  Coinage.Classes.Config.RequiredHammerToolTier starts at 3
+  Coinage.Classes.Config.HammerCooldownMilliseconds starts at 1000
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• For From Golden Combs's author: 113 saved field(s) don't start at zero
+  FromGoldenCombs.Util.Config.FGCServerConfig.ConfigVersion starts at 1.8
+  FromGoldenCombs.Util.Config.FGCServerConfig.SkepDaysToHarvestIn30DayMonths starts at 7
+  FromGoldenCombs.Util.Config.FGCServerConfig.ClayPotDaysToHarvestIn30DayMonths starts at 7
+  FromGoldenCombs.Util.Config.FGCServerConfig.LangstrothDaysToHarvestIn30DayMonths starts at 3.5
+  FromGoldenCombs.Util.Config.FGCServerConfig.MaxStackSize starts at 6
+  FromGoldenCombs.Util.Config.FGCServerConfig.baseframedurability starts at 32
+  FromGoldenCombs.Util.Config.FGCServerConfig.minFramePerCycle starts at 2
+  FromGoldenCombs.Util.Config.FGCServerConfig.maxFramePerCycle starts at 3
+  FromGoldenCombs.Util.Config.FGCServerConfig.showcombpoptime starts at true
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepBaseChargesPerDay starts at 2
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepMaxCropCharges starts at 60
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepCropRange starts at 5
+  FromGoldenCombs.Util.Config.FGCServerConfig.ceramicBaseChargesPerDay starts at 4
+  FromGoldenCombs.Util.Config.FGCServerConfig.ceramicMaxCropCharges starts at 100
+  FromGoldenCombs.Util.Config.FGCServerConfig.ceramicCropRange starts at 7
+  FromGoldenCombs.Util.Config.FGCServerConfig.langstrothBaseChargesPerDay starts at 5
+  FromGoldenCombs.Util.Config.FGCServerConfig.langstrothMaxCropCharges starts at 150
+  FromGoldenCombs.Util.Config.FGCServerConfig.langstrothCropRange starts at 8
+  FromGoldenCombs.Util.Config.FGCServerConfig.showExtraBeehiveInfo starts at true
+  FromGoldenCombs.Util.Config.FGCServerConfig.backpackSlotOnly starts at true
+  FromGoldenCombs.Util.Config.FGCServerConfig.cropBoostPercentage starts at 0.2
+  FromGoldenCombs.Util.Config.FGCServerConfig.minFlowersPerHive starts at 3
+  FromGoldenCombs.Util.Config.FGCServerConfig.langstrothCropBoostPercentage starts at 0.3
+  FromGoldenCombs.Util.Config.FGCServerConfig.ceramicCropBoostPercentage starts at 0.2
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepCropBoostPercentage starts at 0.1
+  FromGoldenCombs.Util.Config.FGCServerConfig.enabledGreenHouse starts at true
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesEnabled starts at true
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesPerSkep starts at 20
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesPerCeramicHive starts at 30
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesPerLangstrothHive starts at 40
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesGlobalCap starts at 400
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesRadius starts at 10
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesMinFlowerVisits starts at 2
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesMaxFlowerVisits starts at 6
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesRainfallStop starts at 0.1
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesMinSunAltitudeDeg starts at -3
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesFullSunAltitudeDeg starts at 8
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesMinTemperature starts at 8
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesFullTemperature starts at 16
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesSpawnCooldownMs starts at 600
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesVisitCrops starts at true
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesScoutWithoutFlowers starts at true
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesDensity starts at 1
+  FromGoldenCombs.Util.Config.FGCServerConfig.roamingBeesPerWildHive starts at 20
+  FromGoldenCombs.Util.Config.FGCServerConfig.CeramicPotMinYield starts at 2
+  FromGoldenCombs.Util.Config.FGCServerConfig.CeramicPotMaxYield starts at 5
+  FromGoldenCombs.Util.Config.FGCServerConfig.FrameMinYield starts at 2
+  FromGoldenCombs.Util.Config.FGCServerConfig.FrameMaxYield starts at 5
+  FromGoldenCombs.Util.Config.FGCServerConfig.SkepMinYield starts at 1
+  FromGoldenCombs.Util.Config.FGCServerConfig.SkepMaxYield starts at 3
+  FromGoldenCombs.Util.Config.FGCServerConfig.SkepHiveMinTemp starts at 10
+  FromGoldenCombs.Util.Config.FGCServerConfig.SkepHiveMaxTemp starts at 37
+  FromGoldenCombs.Util.Config.FGCServerConfig.CeramicHiveMinTemp starts at 10
+  FromGoldenCombs.Util.Config.FGCServerConfig.CeramicHiveMaxTemp starts at 37
+  FromGoldenCombs.Util.Config.FGCServerConfig.LangstrothHiveMinTemp starts at 10
+  FromGoldenCombs.Util.Config.FGCServerConfig.LangstrothHiveMaxTemp starts at 37
+  FromGoldenCombs.RoamingBees.BeeCatchupRequestPacket.Marker starts at 1
+  FromGoldenCombs.Util.Config.NetworkHandler.FGCConfigFromServerMessage.ConfigVersion starts at 1.8
+  FromGoldenCombs.Util.Config.NetworkHandler.FGCConfigFromServerMessage.SkepDaysToHarvestIn30DayMonths starts at 7
+  FromGoldenCombs.Util.Config.NetworkHandler.FGCConfigFromServerMessage.ClayPotDaysToHarvestIn30DayMonths starts at 7
+  ... and 53 more
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• For ProspectTogether's author: 2 saved field(s) don't start at zero
+  ProspectTogether.Shared.PlayerSharesProspectingPacket.GroupId starts at -1
+  ProspectTogether.Shared.PlayerRequestsInfoForGroupPacket.GroupId starts at -1
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• For Rustbound Magic's author: 7 saved field(s) don't start at zero
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTFOOD1_BASE_MANACOST starts at 14
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTHOE1_BASE_MANACOST starts at 10
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTSHOVEL1_BASE_MANACOST starts at 14
+  rustboundmagic.src.system.gateways.ExtraGatewayInfoRM.Id starts at " "
+  rustboundmagic.src.system.gateways.ExtraGatewayInfoRM.EffectedPlayerID starts at " "
+  rustboundmagic.src.system.effects.BuffTimersRM.Id starts at " "
+  rustboundmagic.src.system.effects.BuffTimersRM.EffectedPlayerID starts at " "
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• For VS Roofing Mod's author: 1 saved field(s) don't start at zero
+  VSRoofing.ConfigData.SimpleSelectionBoxesWhileBuilding starts at true
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+
+== What else piles up ==
+• 1 column(s) of land are kept loaded for good
+✓ Nothing found that mods leave running or let pile up.
+Looked at 0 time(s) since the world started, once a minute; the last look took 0.0 ms. Whether something keeps growing can only be said after about 35 minutes.

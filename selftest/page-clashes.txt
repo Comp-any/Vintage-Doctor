@@ -1,0 +1,230 @@
+== Mods getting in each other's way, or their own ==
+✓ Every block and item that needs code has it.
+✓ No mod tries to change a file that isn't there.
+✓ Every mod that has block and item files has them in the game.
+✓ No mod brings its own copy of a library the game or another mod already has.
+✓ No two mods replace the same file, and none replaces the game's own.
+⚠ 143 recipe(s) have exactly the same ingredients as another recipe that makes something else
+  Wooden bucket (game:woodbucket), Spelt flour (game:flour-spelt):
+    Spelt dough (game:dough-spelt)  (the game itself, dough)
+    Spelt blooddough (butchering:blooddough-spelt)  (Butchering, blooddough)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Rice flour (game:flour-rice):
+    Rice dough (game:dough-rice)  (the game itself, dough)
+    Rice blooddough (butchering:blooddough-rice)  (Butchering, blooddough)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Flax flour (game:flour-flax):
+    Flax dough (game:dough-flax)  (the game itself, dough)
+    Flax blooddough (butchering:blooddough-flax)  (Butchering, blooddough)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Rye flour (game:flour-rye):
+    Rye dough (game:dough-rye)  (the game itself, dough)
+    Rye blooddough (butchering:blooddough-rye)  (Butchering, blooddough)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Cassava flour (game:flour-cassava):
+    Cassava dough (game:dough-cassava)  (the game itself, dough)
+    Cassava blooddough (butchering:blooddough-cassava)  (Butchering, blooddough)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Amaranth flour (game:flour-amaranth):
+    Amaranth dough (game:dough-amaranth)  (the game itself, dough)
+    Amaranth blooddough (butchering:blooddough-amaranth)  (Butchering, blooddough)
+    Amaranth dough (game:dough-amaranth)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Amaranth dough (game:dough-amaranth)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Amaranth dough (game:dough-amaranth)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Amaranth dough (game:dough-amaranth)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Sunflower flour (game:flour-sunflower):
+    Sunflower dough (game:dough-sunflower)  (the game itself, dough)
+    Sunflower blooddough (butchering:blooddough-sunflower)  (Butchering, blooddough)
+    Sunflower dough (game:dough-sunflower)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Sunflower dough (game:dough-sunflower)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Sunflower dough (game:dough-sunflower)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Sunflower dough (game:dough-sunflower)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:bowl-*-fired, Spelt flour (game:flour-spelt):
+    Spelt dough (game:dough-spelt)  (the game itself, dough)
+    Spelt blooddough (butchering:blooddough-spelt)  (Butchering, blooddough)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:bowl-*-fired, Rice flour (game:flour-rice):
+    Rice dough (game:dough-rice)  (the game itself, dough)
+    Rice blooddough (butchering:blooddough-rice)  (Butchering, blooddough)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:bowl-*-fired, Flax flour (game:flour-flax):
+    Flax dough (game:dough-flax)  (the game itself, dough)
+    Flax blooddough (butchering:blooddough-flax)  (Butchering, blooddough)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:bowl-*-fired, Rye flour (game:flour-rye):
+    Rye dough (game:dough-rye)  (the game itself, dough)
+    Rye blooddough (butchering:blooddough-rye)  (Butchering, blooddough)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:bowl-*-fired, Cassava flour (game:flour-cassava):
+    Cassava dough (game:dough-cassava)  (the game itself, dough)
+    Cassava blooddough (butchering:blooddough-cassava)  (Butchering, blooddough)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:bowl-*-fired, Amaranth flour (game:flour-amaranth):
+    Amaranth dough (game:dough-amaranth)  (the game itself, dough)
+    Amaranth blooddough (butchering:blooddough-amaranth)  (Butchering, blooddough)
+    Amaranth dough (game:dough-amaranth)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Amaranth dough (game:dough-amaranth)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Amaranth dough (game:dough-amaranth)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Amaranth dough (game:dough-amaranth)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:bowl-*-fired, Sunflower flour (game:flour-sunflower):
+    Sunflower dough (game:dough-sunflower)  (the game itself, dough)
+    Sunflower blooddough (butchering:blooddough-sunflower)  (Butchering, blooddough)
+    Sunflower dough (game:dough-sunflower)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Sunflower dough (game:dough-sunflower)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Sunflower dough (game:dough-sunflower)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Sunflower dough (game:dough-sunflower)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:jug-*-fired, Spelt flour (game:flour-spelt):
+    Spelt dough (game:dough-spelt)  (the game itself, dough)
+    Spelt blooddough (butchering:blooddough-spelt)  (Butchering, blooddough)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:jug-*-fired, Rice flour (game:flour-rice):
+    Rice dough (game:dough-rice)  (the game itself, dough)
+    Rice blooddough (butchering:blooddough-rice)  (Butchering, blooddough)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:jug-*-fired, Flax flour (game:flour-flax):
+    Flax dough (game:dough-flax)  (the game itself, dough)
+    Flax blooddough (butchering:blooddough-flax)  (Butchering, blooddough)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:jug-*-fired, Rye flour (game:flour-rye):
+    Rye dough (game:dough-rye)  (the game itself, dough)
+    Rye blooddough (butchering:blooddough-rye)  (Butchering, blooddough)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:jug-*-fired, Cassava flour (game:flour-cassava):
+    Cassava dough (game:dough-cassava)  (the game itself, dough)
+    Cassava blooddough (butchering:blooddough-cassava)  (Butchering, blooddough)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:jug-*-fired, Amaranth flour (game:flour-amaranth):
+    Amaranth dough (game:dough-amaranth)  (the game itself, dough)
+    Amaranth blooddough (butchering:blooddough-amaranth)  (Butchering, blooddough)
+    Amaranth dough (game:dough-amaranth)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Amaranth dough (game:dough-amaranth)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Amaranth dough (game:dough-amaranth)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Amaranth dough (game:dough-amaranth)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:jug-*-fired, Sunflower flour (game:flour-sunflower):
+    Sunflower dough (game:dough-sunflower)  (the game itself, dough)
+    Sunflower blooddough (butchering:blooddough-sunflower)  (Butchering, blooddough)
+    Sunflower dough (game:dough-sunflower)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Sunflower dough (game:dough-sunflower)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Sunflower dough (game:dough-sunflower)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Sunflower dough (game:dough-sunflower)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  game:hammer-* (tool), Large Demijohn Bottle (tankardsandgoblets:t&g-largedemijohn-null-green):
+    Clear quartz (game:clearquartz) ×6  (Tankards, Goblets and More!, recipes/grid/large demijohn.json)
+    Olivine (game:ore-olivine) ×12  (Tankards, Goblets and More!, recipes/grid/large demijohn.json)
+  game:hammer-* (tool), Large Wicker Demijohn (tankardsandgoblets:t&g-largedemijohn-wicker-green):
+    Clear quartz (game:clearquartz) ×6  (Tankards, Goblets and More!, recipes/grid/large demijohn.json)
+    Olivine (game:ore-olivine) ×12  (Tankards, Goblets and More!, recipes/grid/large demijohn.json)
+  game:hammer-* (tool), Small Demijohn Bottle (tankardsandgoblets:t&g-smalldemijohn-null-green):
+    Clear quartz (game:clearquartz) ×4  (Tankards, Goblets and More!, recipes/grid/small demijohn.json)
+    Olivine (game:ore-olivine) ×8  (Tankards, Goblets and More!, recipes/grid/small demijohn.json)
+  game:hammer-* (tool), Small Wicker Demijohn (tankardsandgoblets:t&g-smalldemijohn-wicker-green):
+    Clear quartz (game:clearquartz) ×4  (Tankards, Goblets and More!, recipes/grid/small demijohn.json)
+    Olivine (game:ore-olivine) ×8  (Tankards, Goblets and More!, recipes/grid/small demijohn.json)
+  game:hammer-* (tool), Glass Bottle (tankardsandgoblets:t&g-winebottle-green):
+    Olivine (game:ore-olivine) ×4  (Tankards, Goblets and More!, recipes/grid/winebottle.json)
+    Clear quartz (game:clearquartz) ×2  (Tankards, Goblets and More!, recipes/grid/winebottle.json)
+  Artisan's Blueprint (betterruins:br-schematic-artisan), game:bowl-*-fired, Gray ceramic storage vessel (game:storagevessel-gray-fired):
+    Storage vessel (Cornflower) (game:storagevessel-cornflower)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Cornflower) (game:storagevessel-cornflower)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Chthonic) (game:storagevessel-chthonic)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Earthen) (game:storagevessel-earthen)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Cowrie) (game:storagevessel-cowrie)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Honeydew) (game:storagevessel-honeydew)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+  Artisan's Blueprint (betterruins:br-schematic-artisan), game:bowl-*-fired, Red ceramic storage vessel (game:storagevessel-red-fired):
+    Storage vessel (Copper) (game:storagevessel-copper)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Oxblood) (game:storagevessel-oxblood)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Oxblood) (game:storagevessel-oxblood)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Spring flowers) (game:storagevessel-springflowers)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+  Artisan's Blueprint (betterruins:br-schematic-artisan), game:bowl-*-fired, Cream ceramic storage vessel (game:storagevessel-cream-fired):
+    Storage vessel (Rain) (game:storagevessel-rain)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Rutile) (game:storagevessel-rutile)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Rutile) (game:storagevessel-rutile)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Seasalt) (game:storagevessel-seasalt)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Colonnade) (game:storagevessel-collonade)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Golden) (game:storagevessel-golden)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+  Artisan's Blueprint (betterruins:br-schematic-artisan), game:bowl-*-fired, Earthy brown ceramic storage vessel (game:storagevessel-blue-fired):
+    Storage vessel (Rime) (game:storagevessel-rime)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Loam) (game:storagevessel-loam)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Undergrowth) (game:storagevessel-undergrowth)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Beehive) (game:storagevessel-beehive)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+    Storage vessel (Harvest) (game:storagevessel-harvest)  (BetterRuins, recipes/grid/schematic-artisan/artisan.json)
+  ... and 113 more
+  The crafting grid can only offer one result for one set of ingredients, so only one of each pair can ever be crafted. This happens when two mods each add a recipe without knowing of the other.
+  → Many mods can switch single recipes off in their config. Otherwise tell both authors: one of them has to change an ingredient.
+
+== Texts with formatting tags out of place ==
+• Footprints: 2 of its texts have formatting tags out of place
+  Also footprints:Config.Hint.ToggleDomesticated: a > with no < before it, at character 47: ... for domesticated animals. (Gen > 0) (Need restart)
+  Also footprints:Config.Hint.BabySize: a > with no < before it, at character 59: ... baby animals. (x0.75) | False => normal size
+  Nothing in this session's errors was traced to these texts, but each would make the game write an error when it shows it: the game reads < and > in texts as formatting tags.
+  → Tell Footprints's author which texts these are (the names above are their keys in the mod's lang file): a > that isn't part of a tag has to be written &gt;, and a < as &lt;.
+• From Golden Combs: 1 of its texts have formatting tags out of place
+  Also fromgoldencombs:langstrothguide-text: </i> while <strong> is still open, at character 5789: ...lot, not your inventory slot!</i></strong><br><br> <font...
+  Nothing in this session's errors was traced to these texts, but each would make the game write an error when it shows it: the game reads < and > in texts as formatting tags.
+  → Tell From Golden Combs's author which texts these are (the names above are their keys in the mod's lang file): a > that isn't part of a tag has to be written &gt;, and a < as &lt;.
+• Alchemy: 3 text(s) whose places for values don't fit
+  effect-lose in cs: leaves out {0}
+  effect-lose in es-419: leaves out {0}
+  effect-lose in ru: leaves out {0}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+• From Golden Combs: 1 text(s) whose places for values don't fit
+  nearbyflowers in uk: leaves out {1}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+• Creative tabs are compared when a player with the doctor opens this page: it takes both sides.
+• Doctor Example (JSON) and Doctor Example don't get on
+  Nothing is really wrong: the two example mods say they clash so the doctor has a clash to show.
+  Doctor Example (JSON) says so itself (in its vintagedoctor.json).
+  Doctor Example (JSON)'s page (/doctor mod doctorexamplejson) Doctor Example's page (/doctor mod doctorexample)
+• 12 mod(s) change the game's code in 87 place(s)
+  Hydrate Or Diedrate (27), Knapster (20), Alchemy (13), From Golden Combs (8), Coinage (6), Real Smoke (4), Carry On (3), Rustbound Magic (2), ...
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+  All code patches (/doctor patches)
+
+== Mods changing the same thing ==
+✓ 528 JSON patches in 490 files, no two mods replacing the same thing.

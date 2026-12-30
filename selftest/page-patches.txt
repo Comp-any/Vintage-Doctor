@@ -1,0 +1,8 @@
+== Mods that change the game's code ==
+• 12 mod(s) change the game's code in 87 place(s)
+  Hydrate Or Diedrate (27), Knapster (20), Alchemy (13), From Golden Combs (8), Coinage (6), Real Smoke (4), Carry On (3), Rustbound Magic (2), Sortable Storage (1), Translocator Engineering Redux (1), Butchering (1), Doctor Example (1)
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+✓ No two mods change the same place in the game's code.
+
+== Mods changing the same thing ==
+✓ 528 JSON patches in 490 files, no two mods replacing the same thing.

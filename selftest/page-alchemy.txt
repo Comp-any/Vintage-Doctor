@@ -1,0 +1,52 @@
+== Alchemy ==
+• Alchemy 2.1.26, by Llama3013
+  Mod id alchemy; Code mod; runs on: Universal; file alchemy_2.1.26.zip
+  An alchemy mod that adds a couple of player enhancing potions.
+  Its website (https://github.com/llama3013/vsmod-Alchemy) Find Alchemy on the Mod DB (https://mods.vintagestory.at/list/mod?text=Alchemy)
+✓ Everything it needs is there (1).
+  The game: wants 1.22.0 or newer, this is 1.22.7
+✓ In the game from this mod: 568 blocks, 231 items, 1 creatures.
+✓ Its config file(s) read fine: alchemy.json
+  If the mod acts oddly after an update, an old config is a common reason: starting it afresh puts every setting back to the mod's defaults (the old file is kept in the doctor's backups).
+  Start alchemy.json afresh (the old one is kept) (/doctor fix doctor:reset-config alchemy.json)
+• It changes the game's code in 13 place(s), 0 of them shared with other mods
+  BlockEntityBarrel.FindMatchingRecipe: runs after it
+  CharacterSystem.onCharacterSelection: runs after it
+  CollectibleObject.OnAttackingWith: runs after it
+  Entity.Initialize: runs after it
+  Entity.OnEntityLoaded: runs after it
+  Entity.OnEntitySpawn: runs after it
+  EntityAgent.TryMount: runs before it
+  EntityBehaviorBodyTemperature.get_CurBodyTemperature: runs after it
+  EntityBehaviorBreathe.get_Oxygen: runs after it
+  EntityPlayer.get_LightHsv: runs after it
+  EntityProjectile.OnCollided: runs after it
+  EntityProjectileBase.ImpactOnEntity: runs after it
+  ... and 1 more
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+• Alchemy: 3 text(s) whose places for values don't fit
+  effect-lose in cs: leaves out {0}
+  effect-lose in es-419: leaves out {0}
+  effect-lose in ru: leaves out {0}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+• What Alchemy is able to do
+  loads code from files or memory while it runs: Alchemy.CombatOverhaulCompat.LoadEmbeddedCompatAssembly
+  has more code packed inside it: Alchemy.AlchemyCombatOverhaulCompat.dll
+  Read from the mod's files, without running them. These are things its code can do, not things it did wrong: many good mods open a web page or start a program.
+⚠ It names 1 sound(s) that aren't there
+  alchemy:sounds/walk/stone: named by block alchemy:claythrowableflask-blue-raw (walk), alchemy:claythrowableflask-fire-raw (walk) and 1 more
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/stone.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  Alchemy's sounds (/doctor sounds alchemy)
+
+== Errors and warnings from Alchemy ==
+✓ Nothing from Alchemy in the log this session.
+• Log deep scan: it wrote 1 kind(s) of ordinary line(s) that sound like trouble (1 line(s))
+  [Alchemy] Combat Overhaul weapon buff system not found; weapon coatings will use legacy behaviour only. (Is the buff-system mod installed and is the type name correct for your version?)
+  The mod didn't mark these as errors, so they may be nothing: a setting it filled in by itself, something it skipped on purpose. They are worth a look when the mod misbehaves.
+  Log deep scan: Alchemy (/doctor deepscan alchemy)
+
+== Next ==
+Switch Alchemy off (/doctor fix doctor:disable-mod alchemy) A report about Alchemy (/doctor bugreport alchemy) What would be lost without Alchemy? (/doctor without alchemy) Every mod at a glance (/doctor mods) Back to the check-up (/doctor)

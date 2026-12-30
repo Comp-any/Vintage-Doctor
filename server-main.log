@@ -1,0 +1,1007 @@
+30.12.2026 17:55:29 [Notification] Server logger started.
+30.12.2026 17:55:29 [Notification] Game Version: v1.22.7 (Stable)
+30.12.2026 17:55:29 [Notification] C# Framework: .net 10.0.16
+30.12.2026 17:55:29 [Notification] Zstd Version: 1.5.7
+30.12.2026 17:55:29 [Notification] Operating System: Linux (Ubuntu 26.04.1 LTS) [Kernel 7.0.0.1024]
+30.12.2026 17:55:29 [Notification] CPU Cores: 4
+30.12.2026 17:55:29 [Notification] CPU: AMD EPYC 9V74 80-Core Processor
+30.12.2026 17:55:29 [Notification] Available RAM: 15983 MB
+30.12.2026 17:55:29 [Event] It begins...
+30.12.2026 17:55:29 [Event] Launching server...
+30.12.2026 17:55:29 [Event] It senses...
+30.12.2026 17:55:29 [Event] Server v1.22.7, network v1.22.6, api v1.22.0
+30.12.2026 17:55:29 [Notification] Entering runphase Initialization
+30.12.2026 17:55:29 [Event] Loading configuration...
+30.12.2026 17:55:29 [Notification] Entering runphase Configuration
+30.12.2026 17:55:29 [Notification] serverconfig.json not found, creating new one
+30.12.2026 17:55:30 [Notification] Loading savegame
+30.12.2026 17:55:30 [Notification] Create new save game data. Playstyle: surviveandbuild
+30.12.2026 17:55:30 [Notification] Savegame ~/work/Vintage-Doctor/Vintage-Doctor/data/Saves/default.vcdbs loaded
+30.12.2026 17:55:30 [Notification] World size = 1024000 256 1024000
+30.12.2026 17:55:30 [Notification] Start discovering assets
+30.12.2026 17:55:30 [Notification] Found 2 base assets in category blocktypes
+30.12.2026 17:55:30 [Notification] Found 0 base assets in category itemtypes
+30.12.2026 17:55:30 [Notification] Found 35 base assets in category lang
+30.12.2026 17:55:30 [Notification] Found 0 base assets in category patches
+30.12.2026 17:55:30 [Notification] Found 24 base assets in category config
+30.12.2026 17:55:30 [Notification] Found 0 base assets in category worldproperties
+30.12.2026 17:55:30 [Notification] Found 1 base assets in category sounds
+30.12.2026 17:55:30 [Notification] Found 230 base assets in category shapes
+30.12.2026 17:55:30 [Notification] Found 21 base assets in category textures
+30.12.2026 17:55:30 [Notification] Found 0 base assets in category recipes
+30.12.2026 17:55:30 [Notification] Found 0 base assets in category worldgen
+30.12.2026 17:55:30 [Notification] Found 3 base assets in category entities
+30.12.2026 17:55:30 [Notification] Found 316 base assets in total
+30.12.2026 17:55:30 [Event] Building assets...
+30.12.2026 17:55:30 [Notification] Entering runphase LoadAssets
+30.12.2026 17:55:30 [Notification] Will search the following paths for mods:
+30.12.2026 17:55:30 [Notification]     ~/work/Vintage-Doctor/Vintage-Doctor/vs/Mods
+30.12.2026 17:55:30 [Notification]     ~/work/Vintage-Doctor/Vintage-Doctor/data/Mods
+30.12.2026 17:55:30 [Notification] Found 40 mods (0 disabled)
+30.12.2026 17:55:30 [Error] [bricklayers] Could not resolve some dependencies:
+30.12.2026 17:55:30 [Error] [bricklayers]     em@3.8.0 - Missing
+30.12.2026 17:55:30 [Error] [configlib] Could not resolve some dependencies:
+30.12.2026 17:55:30 [Error] [configlib]     vsimgui@1.2.0 - Missing
+30.12.2026 17:55:30 [Error] [noticeboard] Could not resolve some dependencies:
+30.12.2026 17:55:30 [Error] [noticeboard]     attributerenderinglibrary@3.2.0 - Missing
+30.12.2026 17:55:30 [Error] [vinconomy] Could not resolve some dependencies:
+30.12.2026 17:55:30 [Error] [vinconomy]     commercially@0.1.1 - Missing
+30.12.2026 17:55:30 [Error] [wool] Could not resolve some dependencies:
+30.12.2026 17:55:30 [Error] [wool]     shearlib@1.3.0 - Missing
+30.12.2026 17:55:30 [Notification] Mods, sorted by dependency: chiseltools, configlib, capreolinae, pantherinae, hydrateordiedrate, millwright, molds, primitivesurvival, prospecttogether, sortablestorage, tankardsandgoblets, translocatorengineeringredux, game, alchemy, betterruins, bettertraders, bloodtrail, butchering, carryonlib, coinage, doctorexample, doctorexamplejson, foodshelves, footprints, fromgoldencombs, knapster, noticeboard, purposefulstorage, realsmoke, rustboundmagic, stonebakeoven, vinconomy, vintagedoctor, creative, vsroofing, survival, bricklayers, carryon, tailorsdelight, wool
+30.12.2026 17:55:34 [Notification] Instantiated 220 mod systems from 35 enabled mods
+30.12.2026 17:55:34 [Event] Starting mod 'Knapster v4.2.0' by ApacheTech Solutions...
+30.12.2026 17:55:35 [Notification] CarryOn: Harmony patches enabled.
+30.12.2026 17:55:35 [Event] started 'CarryOn' mod
+30.12.2026 17:55:36 [Notification] External Origins in load order: modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vs/assets/creative/, modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vs/assets/survival/, mod@ChiselTools1.17.9.zip, mod@FotSA-Capreolinae-v2.0.21.zip, mod@FotSA-Pantherinae-v1.2.19.zip, mod@hydrateordiedrate_2.5.12.zip, mod@millwright_1.3.5.zip, mod@Molds_v0.3.7.zip, mod@primitivesurvival_5.1.4.zip, mod@ProspectTogether-2.2.1.zip, mod@sortablestorage_3.0.0.zip, mod@TankardsandGoblets_v1.4.4.zip, mod@translocatorengineeringredux_1.6.7.zip, mod@alchemy_2.1.26.zip, mod@BetterRuinsv0.6.6.zip, mod@BetterTradersv0.2.2.zip, mod@BloodTrail-v1.2.14.zip, mod@butchering_1.14.3.zip, mod@coinage-2.5.0.zip, mod@doctorexamplejson, mod@foodshelves_3.1.1.zip, mod@Footprints-v1.2.17.zip, mod@FromGoldenCombs-1.22-v2.1.0.zip, mod@Knapster_v4.2.0.zip, mod@purposefulstorage_2.3.1.zip, mod@realsmoke_2.0.0.zip, mod@rustboundmagic_4.0.9.zip, mod@stonebakeoven_1.4.1.zip, mod@vintagedoctor_1.23.0.zip, mod@vsroofing_2.1.2.zip, mod@CarryOn-1.22.0_v2.0.0.zip, mod@tailors_delight-2.2.2.zip
+30.12.2026 17:55:36 [Notification] Found 877 external assets in category blocktypes
+30.12.2026 17:55:36 [Notification] Found 630 external assets in category itemtypes
+30.12.2026 17:55:36 [Notification] Found 292 external assets in category lang
+30.12.2026 17:55:36 [Notification] Found 487 external assets in category patches
+30.12.2026 17:55:36 [Notification] Found 347 external assets in category config
+30.12.2026 17:55:36 [Notification] Found 38 external assets in category worldproperties
+30.12.2026 17:55:36 [Notification] Found 138 external assets in category sounds
+30.12.2026 17:55:36 [Notification] Found 9065 external assets in category shapes
+30.12.2026 17:55:36 [Notification] Found 2672 external assets in category textures
+30.12.2026 17:55:36 [Notification] Found 1058 external assets in category recipes
+30.12.2026 17:55:36 [Notification] Found 2197 external assets in category worldgen
+30.12.2026 17:55:36 [Notification] Found 149 external assets in category entities
+30.12.2026 17:55:36 [Notification] Found 275 external assets in category compatibility
+30.12.2026 17:55:36 [Notification] Reloaded lang file with mod assets
+30.12.2026 17:55:36 [Event] started 'Sortable Storage' mod
+30.12.2026 17:55:36 [Notification] [Alchemy] Combat Overhaul weapon buff system not found; weapon coatings will use legacy behaviour only. (Is the buff-system mod installed and is the type name correct for your version?)
+30.12.2026 17:55:36 [Notification] No Mod Config specified. Falling back to default settings
+30.12.2026 17:55:36 [Notification] Generating new client config.
+30.12.2026 17:55:36 [Notification] Generating new server config.
+30.12.2026 17:55:37 [Notification] Compatibility lib: 23 assets added, 0 assets replaced.
+30.12.2026 17:55:38 [Notification] JsonPatch Loader: 2874 patches total, successfully applied 2892 patches, unmet conditions on 1962 patches, no errors
+30.12.2026 17:55:39 [Event] It remembers...
+30.12.2026 17:55:44 [Notification] Loaded 11097 unique items
+30.12.2026 17:55:44 [Event] All that came before...
+30.12.2026 17:55:47 [Notification] Loaded 26294 unique blocks
+30.12.2026 17:55:48 [Notification] Loaded 1502 unique entitiess
+30.12.2026 17:55:48 [Notification] BlockLoader: Entities, Blocks and Items loaded
+30.12.2026 17:55:48 [Event] Remapping blocks and items...
+30.12.2026 17:55:48 [Event] 23 cooking recipes loaded
+30.12.2026 17:55:48 [Event] Taste and smell...
+30.12.2026 17:55:48 [Event] 9 metal alloys loaded
+30.12.2026 17:55:48 [Event] Glimmers in the soil...
+30.12.2026 17:55:50 [Event] 4295 grid recipes loaded from 733 files
+30.12.2026 17:55:50 [Event] Grand inventions...
+30.12.2026 17:55:50 [Event] 72 smithing recipes loaded from 71 files
+30.12.2026 17:55:50 [Event] Burning sparks...
+30.12.2026 17:55:50 [Event] 68 clay forming recipes loaded from 70 files
+30.12.2026 17:55:50 [Event] Molded forms...
+30.12.2026 17:55:50 [Event] 88 knapping recipes loaded from 90 files
+30.12.2026 17:55:50 [Event] Simple tools...
+30.12.2026 17:55:50 [Warning] Failed resolving a blocks itemdrop or smeltedstack with code fromgoldencombs:langstrothside-veryaged in RecipeLoader
+30.12.2026 17:55:50 [Event] 163 barrel recipe recipes loaded from 61 files, failed to resolve 1 recipes
+30.12.2026 17:55:50 [Notification] Tags registry was locked.
+30.12.2026 17:55:50 [Notification] Entering runphase AssetsFinalize
+30.12.2026 17:55:52 [Event] Server assets loaded, parsed, registered and finalized
+30.12.2026 17:55:52 [Event] Initialising systems...
+30.12.2026 17:55:52 [Notification] Entering runphase LoadGamePre
+30.12.2026 17:55:52 [Notification] ProspectTogetherServer: non-existant modconfig at 'ModConfig/ProspectTogetherServer.json', creating default...
+30.12.2026 17:55:52 [Notification] Reloaded 19 weather patterns, 5 wind patterns and 5 weather events
+30.12.2026 17:55:52 [Notification] [coinage] Found 0 coins and 0 shapes in the database
+30.12.2026 17:55:52 [Warning] [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+30.12.2026 17:55:52 [Notification] CarryOn: Watching /home/runner/work/Vintage-Doctor/Vintage-Doctor/data/ModConfig/CarryOnConfig.json for config changes
+30.12.2026 17:55:52 [Notification] Started 174 systems on Server:
+30.12.2026 17:55:52 [Notification]     Mod 'Knapster_v4.2.0.zip' (knapster):
+30.12.2026 17:55:52 [Notification]         Knapster.Program
+30.12.2026 17:55:52 [Notification]         Knapster.Features.ModMenu.Systems.KnapsterAdminModMenu
+30.12.2026 17:55:52 [Notification]         Knapster.Features.EasyTilling.Systems.EasyTillingServer
+30.12.2026 17:55:52 [Notification]         Knapster.Features.EasySmithing.Systems.EasySmithingServer
+30.12.2026 17:55:52 [Notification]         Knapster.Features.EasyPressing.Systems.EasyPressingServer
+30.12.2026 17:55:52 [Notification]         Knapster.Features.EasyPanning.Systems.EasyPanningServer
+30.12.2026 17:55:52 [Notification]         Knapster.Features.EasyKnapping.Systems.EasyKnappingServer
+30.12.2026 17:55:52 [Notification]         Knapster.Features.EasyHarvesting.Systems.EasyHarvestingServer
+30.12.2026 17:55:52 [Notification]         Knapster.Features.EasyGrinding.Systems.EasyGrindingServer
+30.12.2026 17:55:52 [Notification]         Knapster.Features.EasyClayForming.Systems.EasyClayFormingServer
+30.12.2026 17:55:52 [Notification]     Mod 'VSEssentials.dll' (game):
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.Core
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenTerra
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenSnowLayer
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.EntityPartitioning
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ErrorReporter
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenTerraPostProcess
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.ModCompatiblityUtil
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.NoObf.ModJsonPatchLoader
+30.12.2026 17:55:52 [Notification]         FluffyClouds.FluffyCloudsModSystem
+30.12.2026 17:55:52 [Notification]         Vintagestory.Systems.ModSystemTfEditFromAttributes
+30.12.2026 17:55:52 [Notification]         Vintagestory.Essentials.PathfindSystem
+30.12.2026 17:55:52 [Notification]         Vintagestory.Essentials.PathFindDebug
+30.12.2026 17:55:52 [Notification]         Vintagestory.Essentials.PathfindingAsync
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.JsonExport
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.ModBasicBlocksLoader
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenMaps
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenRockStrataNew
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenHotSprings
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenCreatures
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.ModSystemWorldGenStructures
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemItemRendererOptimizer
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.AiRuntimeConfig
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemSyncHarvestableDropsToClient
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemEmotes
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.LeafBlockDecay
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.POIRegistry
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.RoomRegistry
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.WeatherSystemCommands
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.WeatherSystemServer
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.SystemRemotePlayerTracking
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.WorldMapManager
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenDeposits
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.NoObf.ModRegistryObjectTypeLoader
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.LoadColorMaps
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenCaves
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenStructures
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.WgenCommands
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenBlockLayers
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenPonds
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ClothManager
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenStructuresPosPass
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenVegetationAndPatches
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenRivulets
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenLightSurvival
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.CollectibleBuffDebug
+30.12.2026 17:55:52 [Notification]     Mod 'VSSurvivalMod.dll' (survival):
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemControlPoints
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.SurvivalCoreSystem
+30.12.2026 17:55:52 [Notification]         Vintagestory.Systems.StoryLockableDoor
+30.12.2026 17:55:52 [Notification]         Vintagestory.Client.NoObf.StoryGenFailedSystem
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.UpgradeTasks
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.ChiselBlockBulkSetMaterial
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.ModSystemDetailModeSync
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.NpcControl
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.ModSystemTiledDungeons
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemExplosionAffectedStability
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.MyceliumSystem
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModsystemButterflySpawnCondsExtra
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemFishInstaFlee
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemCatchCreature
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.FishingSupportModSystem
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemGliding
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemSnowShoveling
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemSubTongsDurability
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemSwoopDev
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.Timeswitch
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ClutterBookshelfUtil
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ScreenshakeToClientModSystem
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemResoArchiveCommands
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.StoryStructuresSpawnConditions
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemNPCHairStyling
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemSkinnableAdditions
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemVillagerDebug
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemAuction
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemBlockReinforcement
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.Core
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemBoatingSoundAndRatlineStamina
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.CharacterSystem
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.CustomSpawnConditions
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.VariablesModSystem
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModsystemElevator
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ActivityModSystem
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ActivityEditorSystem
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemFarming
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemCommandHandbook
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemTutorial
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.HeldItemMouseInputHandler
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemCorpseReturnTeleporter
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemNightVision
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.TobiasTeleporter
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModJournal
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.LiquidItemStackRenderer
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemStructureLocator
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModLootRandomizer
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemEntityOwnership
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemRifts
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemRiftWeather
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSleeping
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemSupportBeamPlacer
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.TeleporterManager
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModTemperature
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.SystemTemporalStability
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.TemporalStabilityEffects
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemClimateSpecificTraderTypes
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemWearableStats
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemEditableBook
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.Mechanics.ModSystemWindTurbulence
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.Mechanics.MechanicalPowerMod
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenDungeons
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.GenStoryStructures
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.WgenCommandsExt
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenDevastationLayer
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.RecipeRegistrySystem
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.RecipeLoader
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemFishDepletion
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemWormGrunting
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemFireFromLightning
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemOreMap
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemSnowballs
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.HumanoidOutfits
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.ModSystemDevastationEffects
+30.12.2026 17:55:52 [Notification]         Vintagestory.GameContent.DisableRecipeRegisteringSystem
+30.12.2026 17:55:52 [Notification]     Mod 'VSCreativeMod.dll' (creative):
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.Core
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.WorldEdit.WorldEdit
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenBlockLayersFlat
+30.12.2026 17:55:52 [Notification]         Vintagestory.ServerMods.GenLightCreative
+30.12.2026 17:55:52 [Notification]     Mod 'CarryOn-1.22.0_v2.0.0.zip' (carryon):
+30.12.2026 17:55:52 [Notification]         CarryOn.Common.Compatibility.SeraphAttachmentPointCompat
+30.12.2026 17:55:52 [Notification]         CarryOn.CarrySystem
+30.12.2026 17:55:52 [Notification]     Mod 'vintagedoctor_1.23.0.zip' (vintagedoctor):
+30.12.2026 17:55:52 [Notification]         VintageDoctor.VintageDoctorSystem
+30.12.2026 17:55:52 [Notification]     Mod 'ChiselTools1.17.9.zip' (chiseltools):
+30.12.2026 17:55:52 [Notification]         chisel.src.ChiselToolLoader
+30.12.2026 17:55:52 [Notification]     Mod 'hydrateordiedrate_2.5.12.zip' (hydrateordiedrate):
+30.12.2026 17:55:52 [Notification]         HydrateOrDiedrate.Hydration.DrinkingInteractionModSystem
+30.12.2026 17:55:52 [Notification]         HydrateOrDiedrate.HydrateOrDiedrateModSystem
+30.12.2026 17:55:52 [Notification]     Mod 'millwright_1.3.5.zip' (millwright):
+30.12.2026 17:55:52 [Notification]         Millwright.ModSystem.MillwrightSystem
+30.12.2026 17:55:52 [Notification]     Mod 'primitivesurvival_5.1.4.zip' (primitivesurvival):
+30.12.2026 17:55:52 [Notification]         PrimitiveSurvival.ModSystem.PrimitiveSurvivalSystem
+30.12.2026 17:55:52 [Notification]         PrimitiveSurvival.ModSystem.TreeHollows
+30.12.2026 17:55:52 [Notification]     Mod 'ProspectTogether-2.2.1.zip' (prospecttogether):
+30.12.2026 17:55:52 [Notification]         ProspectTogether.ProspectTogetherModSystem
+30.12.2026 17:55:52 [Notification]     Mod 'sortablestorage_3.0.0.zip' (sortablestorage):
+30.12.2026 17:55:52 [Notification]         SortableStorage.ModSystem.SortableStorageSystem
+30.12.2026 17:55:52 [Notification]     Mod 'translocatorengineeringredux_1.6.7.zip' (translocatorengineeringredux):
+30.12.2026 17:55:52 [Notification]         TranslocatorEngineering.ModSystem.TranslocatorEngineeringMod
+30.12.2026 17:55:52 [Notification]     Mod 'alchemy_2.1.26.zip' (alchemy):
+30.12.2026 17:55:52 [Notification]         Alchemy.AlchemyMod
+30.12.2026 17:55:52 [Notification]         Alchemy.LiquidMigrationCommands
+30.12.2026 17:55:52 [Notification]     Mod 'BloodTrail-v1.2.14.zip' (bloodtrail):
+30.12.2026 17:55:52 [Notification]         BloodTrail.Core
+30.12.2026 17:55:52 [Notification]     Mod 'butchering_1.14.3.zip' (butchering):
+30.12.2026 17:55:52 [Notification]         Butchering.src.system.ButcheringSystem
+30.12.2026 17:55:52 [Notification]     Mod 'CarryOnLib-1.22.0_v1.0.0.zip' (carryonlib):
+30.12.2026 17:55:52 [Notification]         CarryOn.CarryOnLib.CarryOnLibSystem
+30.12.2026 17:55:52 [Notification]     Mod 'coinage-2.5.0.zip' (coinage):
+30.12.2026 17:55:52 [Notification]         Coinage.CoinageModSystem
+30.12.2026 17:55:52 [Notification]         Coinage.Systems.CoinageCommandSystem
+30.12.2026 17:55:52 [Notification]         Coinage.Systems.CoinagePatchSystem
+30.12.2026 17:55:52 [Notification]     Mod 'doctorexample' (doctorexample):
+30.12.2026 17:55:52 [Notification]         DoctorExample.DoctorExampleSystem
+30.12.2026 17:55:52 [Notification]     Mod 'foodshelves_3.1.1.zip' (foodshelves):
+30.12.2026 17:55:52 [Notification]         FoodShelves.Core
+30.12.2026 17:55:52 [Notification]     Mod 'Footprints-v1.2.17.zip' (footprints):
+30.12.2026 17:55:52 [Notification]         Core
+30.12.2026 17:55:52 [Notification]         Footprints.src.managers.FootprintRegistry
+30.12.2026 17:55:52 [Notification]     Mod 'FromGoldenCombs-1.22-v2.1.0.zip' (fromgoldencombs):
+30.12.2026 17:55:52 [Notification]         FromGoldenCombs.FromGoldenCombs
+30.12.2026 17:55:52 [Notification]         FromGoldenCombs.Util.HarmonyPatches.FGCHarmonySystem
+30.12.2026 17:55:52 [Notification]         FromGoldenCombs.RoamingBees.RoamingBeesModSystem
+30.12.2026 17:55:52 [Notification]     Mod 'purposefulstorage_2.3.1.zip' (purposefulstorage):
+30.12.2026 17:55:52 [Notification]         PurposefulStorage.Core
+30.12.2026 17:55:52 [Notification]     Mod 'realsmoke_2.0.0.zip' (realsmoke):
+30.12.2026 17:55:52 [Notification]         RealSmoke.ModSystem
+30.12.2026 17:55:52 [Notification]     Mod 'rustboundmagic_4.0.9.zip' (rustboundmagic):
+30.12.2026 17:55:52 [Notification]         rustboundmagic.src.RustboundMagic
+30.12.2026 17:55:52 [Notification]         rustboundmagic.src.system.NetworkHandlerRM
+30.12.2026 17:55:52 [Notification]         rustboundmagic.src.system.modsystems.ModSystemCompanionsRM
+30.12.2026 17:55:52 [Notification]         rustboundmagic.src.system.modsystems.ModSystemElementalDamageModifiersRM
+30.12.2026 17:55:52 [Notification]         rustboundmagic.src.system.modsystems.ModSystemGatewaysRM
+30.12.2026 17:55:52 [Notification]         rustboundmagic.src.system.modsystems.ModSystemRiftsRM
+30.12.2026 17:55:52 [Notification]         rustboundmagic.src.system.modsystems.ModSystemRitualsRM
+30.12.2026 17:55:52 [Notification]         rustboundmagic.src.system.modsystems.ModSystemWearableMagicStatsRM
+30.12.2026 17:55:52 [Notification]     Mod 'stonebakeoven_1.4.1.zip' (stonebakeoven):
+30.12.2026 17:55:52 [Notification]         StoneBakeOven.OatsOven
+30.12.2026 17:55:52 [Notification]     Mod 'vsroofing_2.1.2.zip' (vsroofing):
+30.12.2026 17:55:52 [Notification]         VSRoofing.VSRoofingModSystem
+30.12.2026 17:55:52 [Event] 32 traits loaded from 2 files
+30.12.2026 17:55:52 [Event] 7 classes loaded from 2 files
+30.12.2026 17:55:55 [Event] [rustboundmagic] Leyline essence gateways...
+30.12.2026 17:55:59 [Notification] Server map set
+30.12.2026 17:55:59 [Event] A world unbroken...
+30.12.2026 17:55:59 [Notification] Entering runphase GameReady
+30.12.2026 17:55:59 [Notification] Entering runphase WorldReady
+30.12.2026 17:55:59 [Event] The center unfolding...
+30.12.2026 17:55:59 [Event] Starting world generators...
+30.12.2026 17:56:05 [Notification] Reloaded 35 tree generators
+30.12.2026 17:56:05 [Event] Loading 7x7x8 spawn chunks...
+30.12.2026 17:56:05 [Event] 0% (49 in queue)
+30.12.2026 17:56:05 [Event] The carved mountains...
+30.12.2026 17:56:08 [Event] 0% (49 in queue)
+30.12.2026 17:56:08 [Event] The rolling hills...
+30.12.2026 17:56:10 [Event] 0% (81 in queue)
+30.12.2026 17:56:10 [Event] The sheer cliffs...
+30.12.2026 17:56:11 [Event] 0% (116 in queue)
+30.12.2026 17:56:11 [Event] The endless plains...
+30.12.2026 17:56:13 [Event] 0% (159 in queue)
+30.12.2026 17:56:13 [Event] The winter snows...
+30.12.2026 17:56:13 [Notification] Tried to get block outside generating chunks! Set RuntimeEnv.DebugOutOfRangeBlockAccess to debug.
+30.12.2026 17:56:15 [Event] 0% (178 in queue)
+30.12.2026 17:56:15 [Event] And scorching deserts...
+30.12.2026 17:56:15 [Event] Begin game ticking...
+30.12.2026 17:56:15 [Event] ... it calls to you
+30.12.2026 17:56:15 [Notification] Entering runphase RunGame
+30.12.2026 17:56:15 [Notification] Starting server threads
+30.12.2026 17:56:15 [Event] Dedicated Server now running on Port 42420 and all ips!
+30.12.2026 17:56:15 [Event] Return again.
+30.12.2026 17:56:15 [Notification] Please be aware that as of 1.20, servers default configurations have changed - servers no longer register themselves to the public servers list and are invite-only (whitelisted) out of the box. If you desire so, you can enable server advertising with '/serverconfig advertise on' and disable the whitelist mode with '/serverconfig whitelistmode off'
+30.12.2026 17:56:22 [Notification] [vintagedoctor] Check-up after start-up: 0 problem(s), 10 warning(s). Type /doctor to see them.
+30.12.2026 17:56:23 [Warning] [doctorselftest] Its check 'doctorselftest:throws' for Vintage Doctor failed: System.InvalidOperationException: the check's own bug
+   at VintageDoctor.SelfTest.<>c.<Api>b__18_1(IDoctorContext ctx)
+   at VintageDoctor.Checks.RunChecks(DoctorContext x, List`1 checks)
+30.12.2026 17:56:23 [Notification] [vintagedoctor] Fix 'doctorselftest:reconnect' (all) asked for by the console: Reconnected 3 pipes
+30.12.2026 17:56:23 [Notification] [vintagedoctor] Fix 'doctorselftest:reconnect' () asked for by the console: ⚠ which?
+30.12.2026 17:56:23 [Warning] [doctorselftest] Its check 'doctorselftest:throws' for Vintage Doctor failed: System.InvalidOperationException: the check's own bug
+   at VintageDoctor.SelfTest.<>c.<Api>b__18_1(IDoctorContext ctx)
+   at VintageDoctor.Checks.RunChecks(DoctorContext x, List`1 checks)
+30.12.2026 17:56:23 [Warning] [vintagedoctor] A mod offered a page with the id 'crash', which is taken by the doctor itself or has characters other than a-z, 0-9 and '-'. It was left out.
+30.12.2026 17:56:24 [Warning] [vintagedoctor] guestmod said it would deliver 'guest-notes' later and didn't in time.
+30.12.2026 17:56:24 [Notification] [vintagedoctor] Fix 'bus:guestmod:read' (7) asked for by the console: Read note 7
+30.12.2026 17:56:24 [Notification] [vintagedoctor] Fix 'bus:guestmod:slowread' (8) asked for by the console: its mod is working on it.
+30.12.2026 17:56:24 [Notification] [vintagedoctor] Fix 'bus:guestmod:slowread' (9) asked for by the console: its mod is working on it.
+30.12.2026 17:56:24 [Warning] [vintagedoctor] guestmod said it would deliver 'guestmod:slowread' later and didn't in time.
+30.12.2026 17:56:25 [Notification] [vintagedoctor] vintageautoupdate says it is closing the game: restarting to install 3 mod update(s)
+30.12.2026 17:56:25 [Notification] [vintagedoctor] Fix 'doctorexample:unjam' (all) asked for by the console: Restarted 3 example pumps
+30.12.2026 17:56:25 [Notification] [vintagedoctor] Fix 'doctorexamplejson:pump-jammed/fix' () asked for by the console: Moved doctorexample.json to ModData/vintagedoctor/backups/2026-12-30_17-56-25/doctorexample.json. A fresh one is written the next time its mod starts (restart the game or the server).
+30.12.2026 17:56:26 [Notification] [vintagedoctor] Bag slots of selftester: 6 -> 4; 18 item(s) taken out, 18 given back, 0 dropped, 1 throwaway sack(s) not given back
+30.12.2026 17:56:26 [Notification] [vintagedoctor] Fix 'doctor:fix-bag-slots' (cache:selftester) asked for by the console: selftester's backpack cut back from 6 to 4 bag slots: 18 item(s) taken out of the extra slots, 18 given back. 1 sack(s) the missing mod made for its own slots weren't given back.
+30.12.2026 17:56:26 [Notification] [vintagedoctor] Fix 'doctor:fix-bag-slots' (cache:selftester) asked for by the console: selftester's backpack has nothing to fix: 4 bag slots, all of which the player's game knows of.
+30.12.2026 17:56:26 [Notification] [vintagedoctor] Fix 'doctor:fix-bag-slots' (nobody-here) asked for by the console: ⚠ There is no backpack of nobody-here to fix: the player must be online.
+30.12.2026 17:56:27 [Notification] [vintagedoctor] Fix 'doctor:bring-home' (nobody-at-all) asked for by the console: ⚠ There is no player nobody-at-all to bring home: the player must be online.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:search' (yes) asked for by the console: ⚠ There is no search to go on with.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:search' (end) asked for by the console: ⚠ There is no search to go on with.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:ask-moddb' () asked for by the console: Asking the Mod DB. The page opens again when it has answered.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:reset-config' (doctor-selftest-broken.json) asked for by the console: Moved doctor-selftest-broken.json to ModData/vintagedoctor/backups/2026-12-30_17-56-51/doctor-selftest-broken.json. A fresh one is written the next time its mod starts (restart the game or the server).
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:reset-config' (../serverconfig.json) asked for by the console: ⚠ '../serverconfig.json' isn't a file the doctor may touch (it only moves files in ModConfig and the Mods folders it listed).
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:reset-config' (vintagedoctor.json) asked for by the console: ⚠ The doctor leaves its own config file alone.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:remove-items' () asked for by the console: Removed 0 items from the ground.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:move-file' (9/whatever.zip) asked for by the console: ⚠ '9/whatever.zip' isn't a file the doctor may touch (it only moves files in ModConfig and the Mods folders it listed).
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:undo' (2 yes) asked for by the console: ⚠ Something newer stands there now: doctor-selftest-broken.json, written 2026-12-30 17:56. Changing back moves it to the backups folder. Press again to do that.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:undo' (2) asked for by the console: ⚠ Something newer stands there now: doctor-selftest-broken.json, written 2026-12-30 17:56. Changing back moves it to the backups folder. Press again to do that.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:undo' (2 yes) asked for by the console: doctor-selftest-broken.json is as it was. What stood there is in ModData/vintagedoctor/backups/2026-12-30_17-56-51/doctor-selftest-broken-2.json. It counts from the next start.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:undo' (2) asked for by the console: doctor-selftest-broken.json is already as it was.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:undo' (3) asked for by the console: a.zip is as it was. What stood there is in ModData/vintagedoctor/backups/2026-12-30_17-56-51/a.zip. It counts from the next start.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:undo' (4) asked for by the console: folder is as it was. It counts from the next start.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:undo' (5) asked for by the console: ⚠ a.zip can't be changed back: the old one isn't there any more.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:undo' (99999) asked for by the console: ⚠ There is no change with the number 99999.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:undo' (../x) asked for by the console: ⚠ There is no change with the number ../x.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:disable-mod' (doctorexamplejson) asked for by the console: Doctor Example (JSON) is switched off from the next server start (the world's list of disabled mods in serverconfig.json; take it out there to bring it back).
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:undo' (6) asked for by the console: Doctor Example (JSON) is as it was. It counts from the next start.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:disable-mod' (vintagedoctor) asked for by the console: ⚠ Vintage Doctor isn't something the doctor switches off.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'bus:doctorexample:slowfill' () asked for by the console: its mod is working on it.
+30.12.2026 17:56:51 [Notification] Handling Console Command /doctor example-tanks slow
+30.12.2026 17:56:51 [Notification] A mod is still working on that. The result follows in a moment.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] Fix 'doctor:landmeasure' () asked for by the console: A measured run is already going.
+30.12.2026 17:56:51 [Warning] Server overloaded. A tick took 30309ms to complete.
+30.12.2026 17:56:51 [Warning] Over 400ms tick. Skipping 898 physics ticks.
+30.12.2026 17:56:51 [Notification] [vintagedoctor] /doctor example-tanks slow
+== The example tanks ==
+⚠ 2 example tanks are half empty
+  tank at 10 3 10
+  → Fill them from a pump.
+  Fill the example tanks (/doctor fix bus:doctorexample:fill) Fill them slowly (/doctor fix bus:doctorexample:slowfill) The same page, slowly (/doctor example-tanks slow)
+This page came a moment later.
+Saved to ModData/vintagedoctor/last-report-server.txt
+30.12.2026 17:56:56 [Warning] Server overloaded. A tick took 2526ms to complete.
+30.12.2026 17:56:59 [Notification] [vintagedoctor self-test] Self-test: 569 passed, 0 failed
+30.12.2026 17:56:59 [Notification] Handling Console Command /doctor 
+30.12.2026 17:56:59 [Error] Couldn't write to log file, failed formatting Nothing is broken. Most worth doing: Doctor Example: An example pump jammed. Its card is under Doctor Example (JSON) 1.0.0.
+
+== The game (Vintage Story 1.22.7) ==
+⚠ The server stood still 1 time(s), for up to 3 seconds, because memory ran short
+  2026-12-30 17:56:54, 3 seconds: the clean-up of memory held everything up
+  A second thread watches the server's and sees that it stands still, whether memory is being cleaned up or the world saved, and how busy the processor is. It can't see the code itself.
+  → Lower the server's view distance (MaxChunkRadius), restart it once a day, or give it more memory.
+✓ No crash reports: the game hasn't crashed on this side.
+⚠ The server fell behind on moving things
+  Over 400ms tick. Skipping 898 physics ticks.
+  Creatures and dropped items move in jumps. It goes with a server that has too much to do; the performance page shows what.
+✓ No errors in the log this session (3 kind(s) of warnings, 5 line(s)).
+  Every error and warning (/doctor log)
+✓ 37 mod file(s) in 2 folder(s), nothing wrong with them.
+  Every file in 35 zip(s) was read to the end.
+✓ 26 config file(s) read without a problem.
+✓ The server keeps up: a tick every 41.5 ms (24 a second).
+  Last minute: average 41.5 ms, 95% under 35 ms, worst 2539 ms (315 ticks).
+  The game itself logged 2 tick(s) over half a second this session (the worst 30309 ms; 2 in the last 10 minutes).
+  Measure where the time goes (20 seconds) (/doctor fix doctor:profile 20) The whole performance page (/doctor perf)
+✓ 4 creatures and things loaded (0 items on the ground), 120 chunks, 0 player(s).
+  Most of: game:hare 2, game:chicken 2
+  120 chunks loaded for 0 player(s).
+✓ Memory: the game holds 3.7 GB of the 15.6 GB it can use.
+  2.3 GB in the game's own objects; 25 full clean-ups so far; 4 processor threads.
+• The measured time by dimension
+  The normal world: 0.47 ms a tick (creatures 0.11, machines 0.37, growing and flowing 0.00); 112 pieces of land loaded, 0 of them new during the run
+  Dimension 9 (nobody has said it is theirs): 0.00 ms a tick (creatures 0.00, machines 0.00, growing and flowing 0.00); 8 pieces of land loaded, 0 of them new during the run
+  Timed one by one: what each creature does, what block entities asked to be called for, and blocks that grow, burn or flow. Not in it, because the game doesn't do it by place: creatures' movement, sending land, a mod's own work, and the making of land. How many pieces were new says where land was made or loaded, not what that cost.
+✓ Network: sending 0 B/s and receiving 0 B/s on average over the last 14 s, 0 player(s) online.
+  Since the server started: sent 1 KB, received 1 KB. Busiest second of the last minute: sent 0 B/s, received 0 B/s.
+  The network page (/doctor network)
+✓ Nothing found that mods leave running or let pile up.
+✓ Nothing suspicious in what the 32 mod(s) are able to do.
+✓ 85.0 GB free where the world is saved.
+  The save file is 5.5 MB.
+✓ Nothing in this world comes from a mod that isn't installed.
+✓ Time runs at the normal pace.
+✓ Nobody is online whose backpack could be looked at for bag slots their game doesn't know of.
+✓ No player is stranded in a dimension whose mod is gone.
+✓ No recipe for the anvil, the barrel, clay forming, knapping, cooking or alloying is marked as off while the game still uses it (1711 looked at).
+✓ Drops, trades and loot: the 28642 things named are all in the game.
+✓ No world setting is in a state the game only half keeps to (hidden coordinates, recipes for one class, fire spread).
+• Dimension 9 is in use (8 chunk(s) and 0 creature(s) loaded), and no mod has said it is theirs
+  The doctor can only tell that two mods share a number when both say which they use, and the mod that uses this one doesn't. For mod authors: the doctor's API has ClaimDimension, and a public int[] DimensionsInUse on a ModSystem does the same.
+✓ Nothing wrong found with how new land is made (138 group(s) of structures from mods, 738 structure file(s) of theirs).
+✓ Making a piece of new land takes 122.2 ms here: 119.2 ms in the game's own steps, 3 ms in mods'
+  By mod:
+    3.01 ms  2%  Vintage Doctor
+    0.01 ms  0%  Primitive Survival
+  The slowest steps:
+    92.26 ms  GenStructures.OnChunkColumnGen (structures and caves)
+    9.19 ms  GenTerra.OnChunkColumnGen (the ground)
+    3.87 ms  GenStructures.OnChunkColumnGenPostPass (structures and caves)
+  A new region (16 by 16 pieces of land) takes another 51 ms, once.
+  Measured at 17:56 on 1 piece(s) of test land and the land around them, in 6.3 s.
+✓ Every block and item that needs code has it.
+✓ No mod tries to change a file that isn't there.
+✓ Every mod that has block and item files has them in the game.
+✓ No mod brings its own copy of a library the game or another mod already has.
+✓ No two mods replace the same file, and none replaces the game's own.
+✓ 528 JSON patches in 490 files, no two mods replacing the same thing.
+✓ Every mod's blocks and items have names.
+✓ No creatures piling up (4 loaded).
+  Something that only ever grows shows after a while: 0 of 30 minutes watched so far.
+✓ No listeners piling up (23 of mods' in use).
+  Something that only ever grows shows after a while: 0 of 30 minutes watched so far.
+✓ What the game and the mods keep in the save is small: 5 thing(s), 1.6 MB in all.
+✓ The marks on the map all belong to somebody (0).
+✓ No mod seems to clear its data before the last save (4 listen for it).
+• 13 mod(s) change the game's code in 89 place(s)
+  Hydrate Or Diedrate (27), Knapster (20), Alchemy (13), From Golden Combs (8), Coinage (6), Real Smoke (4), Carry On (3), Vintage Doctor (3), ...
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+  All code patches (/doctor patches)
+• This is the first session the doctor has seen here, so there is nothing to compare with yet.
+  From now on it notes the mods and their versions at every start, and shows here what changed.
+Pick what matches; each opens a page that looks into just that.
+The game crashed (/doctor crash)
+The game is slow or stutters (/doctor perf)
+The connection is slow or uses a lot of data (/doctor network)
+The game gets slower the longer it runs: what mods leave behind and keep (/doctor leaks)
+Is a mod safe? What mods' code is able to do (/doctor safety)
+A mod isn't working (/doctor mods)
+Something broke after I added or updated mods (/doctor changes)
+An item looks or acts wrong (hold it first) (/doctor item hand)
+The block I'm looking at looks or acts wrong (/doctor block)
+I can't craft something (/doctor craft hand)
+Show me what happened while the game started (/doctor startup)
+Show me every error and warning (/doctor log)
+Log deep scan: what else did mods say went wrong? (/doctor deepscan)
+Is a sound missing or wrong? (/doctor sounds)
+Check my Mods folder and config files (/doctor files)
+Are any mods getting in each other's way? (/doctor clashes)
+Which mods change the game's code? (/doctor patches)
+Is my world all right? (/doctor world)
+Put together a report to post (/doctor bugreport)
+For mod authors: what mods told the doctor (/doctor api)
+
+== Alchemy 2.1.26 ==
+• Log deep scan: Alchemy wrote 1 kind(s) of ordinary line(s) that sound like trouble (1 line(s))
+  [Alchemy] Combat Overhaul weapon buff system not found; weapon coatings will use legacy behaviour only. (Is the buff-system mod installed and is the type name correct for your version?)
+  The mod didn't mark these as errors, so they may be nothing: a setting it filled in by itself, something it skipped on purpose. They are worth a look when the mod misbehaves.
+  Log deep scan: Alchemy (/doctor deepscan alchemy)
+⚠ Alchemy names 1 sound(s) that aren't there
+  alchemy:sounds/walk/stone: named by block alchemy:claythrowableflask-blue-raw (walk), alchemy:claythrowableflask-fire-raw (walk) and 1 more
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/stone.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  Alchemy's sounds (/doctor sounds alchemy)
+• 3 text(s) whose places for values don't fit
+  effect-lose in cs: leaves out {0}
+  effect-lose in es-419: leaves out {0}
+  effect-lose in ru: leaves out {0}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+• Alchemy changes the game's code in 13 place(s), none of them changed by another mod
+  BlockEntityBarrel.FindMatchingRecipe: runs after it
+  CharacterSystem.onCharacterSelection: runs after it
+  CollectibleObject.OnAttackingWith: runs after it
+  Entity.Initialize: runs after it
+  Entity.OnEntityLoaded: runs after it
+  Entity.OnEntitySpawn: runs after it
+  ... and 7 more
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Alchemy (/doctor mod alchemy)
+
+== Bricklayers (not loaded) ==
+⚠ 5 mod(s) were left out because something they need is missing: bricklayers (needs em@3.8.0), configlib (needs vsimgui@1.2.0), noticeboard (needs attributerenderinglibrary@3.2.0), vinconomy (needs commercially@0.1.1), wool (needs shearlib@1.3.0)
+  The game doesn't load a mod whose requirements aren't met, so nothing of these mods is in the game.
+  → Install what they need (the name after 'needs' is a mod id, with the lowest version that will do), or remove them.
+  Find em on the Mod DB (https://mods.vintagestory.at/list/mod?text=em) Find vsimgui on the Mod DB (https://mods.vintagestory.at/list/mod?text=vsimgui) Find attributerenderinglibrary on the Mod DB (https://mods.vintagestory.at/list/mod?text=attributerenderinglibrary) Find commercially on the Mod DB (https://mods.vintagestory.at/list/mod?text=commercially) Find shearlib on the Mod DB (https://mods.vintagestory.at/list/mod?text=shearlib)
+
+== Butchering 1.14.3 ==
+⚠ 143 recipe(s) have exactly the same ingredients as another recipe that makes something else
+  Wooden bucket (game:woodbucket), Spelt flour (game:flour-spelt):
+    Spelt dough (game:dough-spelt)  (the game itself, dough)
+    Spelt blooddough (butchering:blooddough-spelt)  (Butchering, blooddough)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Rice flour (game:flour-rice):
+    Rice dough (game:dough-rice)  (the game itself, dough)
+    Rice blooddough (butchering:blooddough-rice)  (Butchering, blooddough)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Flax flour (game:flour-flax):
+    Flax dough (game:dough-flax)  (the game itself, dough)
+    Flax blooddough (butchering:blooddough-flax)  (Butchering, blooddough)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Rye flour (game:flour-rye):
+    Rye dough (game:dough-rye)  (the game itself, dough)
+    Rye blooddough (butchering:blooddough-rye)  (Butchering, blooddough)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Cassava flour (game:flour-cassava):
+    Cassava dough (game:dough-cassava)  (the game itself, dough)
+    Cassava blooddough (butchering:blooddough-cassava)  (Butchering, blooddough)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  ... and 138 more
+  The crafting grid can only offer one result for one set of ingredients, so only one of each pair can ever be crafted. This happens when two mods each add a recipe without knowing of the other.
+  → Many mods can switch single recipes off in their config. Otherwise tell both authors: one of them has to change an ingredient.
+  All clashes between mods (/doctor clashes)
+• Butchering changes the game's code in 1 place(s), none of them changed by another mod
+  EntityBehaviorHarvestable.get_dropQuantityMultiplier: runs after it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Butchering (/doctor mod butchering)
+
+== chiseltools 1.17.9 ==
+⚠ chiseltools names 11 sound(s) that aren't there
+  chiseltools:sounds/block/anvil: named by block chiseltools:chiseledanvil-copper (break), chiseltools:chiseledanvil-copper (place) and 19 more
+    The game has a sound of that name. In a mod's own files it has to be written game:block/anvil.
+  chiseltools:sounds/block/ceramichit: named by block chiseltools:chiseledplanter-deco (hit), chiseltools:chiseledstoragevessel-burned (hit) and 1 more
+  chiseltools:sounds/block/ceramicplace: named by block chiseltools:chiseledplanter-deco (break), chiseltools:chiseledplanter-deco (place) and 8 more
+  ... and 8 more
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  chiseltools's sounds (/doctor sounds chiseltools)
+• For chiseltools's author: 19 saved field(s) don't start at zero
+  chisel.src.DoorData.name starts at "Door"
+  chisel.src.TriggerSettings.minTimeBetweenTrigger starts at 100
+  chiseltools.src.ChiselProjectorData.scale starts at 16
+  chiseltools.src.ChiselProjectorData.r starts at 1
+  chiseltools.src.ChiselProjectorData.g starts at 1
+  chiseltools.src.ChiselProjectorData.b starts at 1
+  chiseltools.src.ChiselProjectorData.a starts at 0.5
+  chiseltools.src.ChiselProjectorData.glow starts at 64
+  chiseltools.src.ChiselProjectorData.ShouldRenderBig starts at true
+  chiseltools.src.ChiselProjectorData.ShouldRenderSmall starts at true
+  chisel.src.ChiselToolLoader.ChiselToolServerData.handPlanerBaseDurabilityUse starts at 1
+  chisel.src.ChiselToolLoader.ChiselToolServerData.handPlanerBaseDurabilityMultiplier starts at 0.00625
+  ... and 7 more
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+Everything about chiseltools (/doctor mod chiseltools)
+
+== Config lib (not loaded) ==
+⚠ 5 mod(s) were left out because something they need is missing: bricklayers (needs em@3.8.0), configlib (needs vsimgui@1.2.0), noticeboard (needs attributerenderinglibrary@3.2.0), vinconomy (needs commercially@0.1.1), wool (needs shearlib@1.3.0)
+  The game doesn't load a mod whose requirements aren't met, so nothing of these mods is in the game.
+  → Install what they need (the name after 'needs' is a mod id, with the lowest version that will do), or remove them.
+  Find em on the Mod DB (https://mods.vintagestory.at/list/mod?text=em) Find vsimgui on the Mod DB (https://mods.vintagestory.at/list/mod?text=vsimgui) Find attributerenderinglibrary on the Mod DB (https://mods.vintagestory.at/list/mod?text=attributerenderinglibrary) Find commercially on the Mod DB (https://mods.vintagestory.at/list/mod?text=commercially) Find shearlib on the Mod DB (https://mods.vintagestory.at/list/mod?text=shearlib)
+
+== Doctor Example (JSON) 1.0.0 ==
+⚠ Doctor Example: An example pump jammed
+  [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+  This line in the log comes from the example mod; the JSON example mod knows what it means.
+  → Nothing to do: it is only an example.
+  Start the example's config afresh (/doctor fix doctorexamplejson:pump-jammed/fix)
+• Doctor Example (JSON) and Doctor Example don't get on
+  Nothing is really wrong: the two example mods say they clash so the doctor has a clash to show.
+  Doctor Example (JSON) says so itself (in its vintagedoctor.json).
+  Doctor Example (JSON)'s page (/doctor mod doctorexamplejson) Doctor Example's page (/doctor mod doctorexample)
+Everything about Doctor Example (JSON) (/doctor mod doctorexamplejson)
+
+== Doctor Example 1.0.0 ==
+⚠ An example pump jammed
+  [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+  This line in the log comes from the example mod; the JSON example mod knows what it means.
+  → Nothing to do: it is only an example.
+  Start the example's config afresh (/doctor fix doctorexamplejson:pump-jammed/fix)
+• By mod: Vintage Doctor 0.12 ms, Real Smoke 0.02 ms, Doctor Example 0.01 ms, Hydrate Or Diedrate 0.00 ms
+  0.12 ms  10%  Vintage Doctor its page (/doctor mod vintagedoctor)
+  0.02 ms  2%  Real Smoke its page (/doctor mod realsmoke)
+  0.01 ms  1%  Doctor Example its page (/doctor mod doctorexample)
+  0.00 ms  0%  Hydrate Or Diedrate its page (/doctor mod hydrateordiedrate)
+  0.00 ms  0%  From Golden Combs its page (/doctor mod fromgoldencombs)
+  Only the work the game can tell apart by its code (things that tick, windows, timers) is counted against a mod; what a mod adds to creatures or to the world's generation isn't. A mod with many machines running is not broken for being first here.
+  Measure again (20 seconds) (/doctor fix doctor:profile 20)
+• Doctor Example (JSON) and Doctor Example don't get on
+  Nothing is really wrong: the two example mods say they clash so the doctor has a clash to show.
+  Doctor Example (JSON) says so itself (in its vintagedoctor.json).
+  Doctor Example (JSON)'s page (/doctor mod doctorexamplejson) Doctor Example's page (/doctor mod doctorexample)
+• Doctor Example changes the game's code in 1 place(s); 1 other mod(s) change 1 of the same place(s)
+  SelfTest.SharedPlace: runs after it; 1 other mod(s) change it too
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+• Doctor Example and Vintage Doctor change the same 1 place(s) in the game's code
+  SelfTest.SharedPlace: Doctor Example (runs after it), Vintage Doctor (runs before it)
+  Each line is one piece of the game's code and what each mod does to it. Mods that only run something before or after the game's code usually get along. It goes wrong when one of them stops the game's code from running, which the other counted on, or when both rewrite it. If something these mods have to do with misbehaves, these are the places to tell their authors about.
+• 1 kind(s) of messages from the example mod this session
+✓ All example pumps are running
+• 2 example tanks are half empty
+  tank at 10 3 10
+  tank at 12 3 10
+  → Fill them from a pump.
+  Fill the example tanks (/doctor fix bus:doctorexample:fill)
+• The example mod started
+  reported with ReportIncident
+  Last at 2026-12-30 17:55.
+My example pipes leak (/doctor example-pipes)
+My example pumps aren't pumping (/doctor example-pumps)
+My example tanks are empty (/doctor example-tanks)
+Everything about Doctor Example (/doctor mod doctorexample)
+
+== Fauna of the Stone Age: Capreolinae 2.0.21 ==
+⚠ Fauna of the Stone Age: Capreolinae names 2 sound(s) that aren't there
+  capreolinae:sounds/creature/alces/babyscared: named by creature capreolinae:cervidae-alceini-baby-female-alcesalces (fleeentity sound), capreolinae:cervidae-alceini-baby-female-alcesalces (fleeentity sound) and 22 more
+  capreolinae:sounds/creature/hydropotes/call: named by creature capreolinae:cervidae-capreolini-adult-female-hydropotesinermis (idle sound), capreolinae:cervidae-capreolini-adult-male-hydropotesinermis (idle sound)
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  Fauna of the Stone Age: Capreolinae's sounds (/doctor sounds capreolinae)
+Everything about Fauna of the Stone Age: Capreolinae (/doctor mod capreolinae)
+
+== FoodShelves 3.1.1 ==
+⚠ FoodShelves names 2 sound(s) that aren't there
+  foodshelves:sounds/block/planks: named by block foodshelves:shortshelf-normal-north (break), foodshelves:shortshelf-normal-north (place) and 10 more
+  foodshelves:sounds/walk/wood: named by block foodshelves:shortshelf-normal-north (walk), foodshelves:shortshelf-normal-east (walk) and 2 more
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/wood.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  FoodShelves's sounds (/doctor sounds foodshelves)
+Everything about FoodShelves (/doctor mod foodshelves)
+
+== Hydrate Or Diedrate 2.5.12 ==
+• By mod: Vintage Doctor 0.12 ms, Real Smoke 0.02 ms, Doctor Example 0.01 ms, Hydrate Or Diedrate 0.00 ms
+  0.12 ms  10%  Vintage Doctor its page (/doctor mod vintagedoctor)
+  0.02 ms  2%  Real Smoke its page (/doctor mod realsmoke)
+  0.01 ms  1%  Doctor Example its page (/doctor mod doctorexample)
+  0.00 ms  0%  Hydrate Or Diedrate its page (/doctor mod hydrateordiedrate)
+  0.00 ms  0%  From Golden Combs its page (/doctor mod fromgoldencombs)
+  Only the work the game can tell apart by its code (things that tick, windows, timers) is counted against a mod; what a mod adds to creatures or to the world's generation isn't. A mod with many machines running is not broken for being first here.
+  Measure again (20 seconds) (/doctor fix doctor:profile 20)
+⚠ 143 recipe(s) have exactly the same ingredients as another recipe that makes something else
+  Wooden bucket (game:woodbucket), Spelt flour (game:flour-spelt):
+    Spelt dough (game:dough-spelt)  (the game itself, dough)
+    Spelt blooddough (butchering:blooddough-spelt)  (Butchering, blooddough)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Rice flour (game:flour-rice):
+    Rice dough (game:dough-rice)  (the game itself, dough)
+    Rice blooddough (butchering:blooddough-rice)  (Butchering, blooddough)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Flax flour (game:flour-flax):
+    Flax dough (game:dough-flax)  (the game itself, dough)
+    Flax blooddough (butchering:blooddough-flax)  (Butchering, blooddough)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Rye flour (game:flour-rye):
+    Rye dough (game:dough-rye)  (the game itself, dough)
+    Rye blooddough (butchering:blooddough-rye)  (Butchering, blooddough)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Cassava flour (game:flour-cassava):
+    Cassava dough (game:dough-cassava)  (the game itself, dough)
+    Cassava blooddough (butchering:blooddough-cassava)  (Butchering, blooddough)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  ... and 138 more
+  The crafting grid can only offer one result for one set of ingredients, so only one of each pair can ever be crafted. This happens when two mods each add a recipe without knowing of the other.
+  → Many mods can switch single recipes off in their config. Otherwise tell both authors: one of them has to change an ingredient.
+  All clashes between mods (/doctor clashes)
+• Hydrate Or Diedrate changes the game's code in 27 place(s), none of them changed by another mod
+  BlockCookedContainer.GetHeldItemInfo: runs after it
+  BlockCrock.GetHeldItemInfo: runs after it
+  BlockLiquidContainerBase.OnGroundIdle: runs before it
+  BlockLiquidContainerBase.SplitStackAndPerformAction: runs before it
+  BlockLiquidContainerBase.TryFillFromBlock: runs before it
+  BlockLiquidContainerBase.tryEatStop: rewrites it
+  ... and 21 more
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Hydrate Or Diedrate (/doctor mod hydrateordiedrate)
+
+== Molds 0.3.7 ==
+⚠ Molds names 1 sound(s) that aren't there
+  molds:sounds/walk/stone: named by block molds:toolmold-raw-blue-2xknife (walk), molds:toolmold-burned-blue-2xknife (walk) and 167 more
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/stone.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  Molds's sounds (/doctor sounds molds)
+Everything about Molds (/doctor mod molds)
+
+== Notice Board (not loaded) ==
+⚠ 5 mod(s) were left out because something they need is missing: bricklayers (needs em@3.8.0), configlib (needs vsimgui@1.2.0), noticeboard (needs attributerenderinglibrary@3.2.0), vinconomy (needs commercially@0.1.1), wool (needs shearlib@1.3.0)
+  The game doesn't load a mod whose requirements aren't met, so nothing of these mods is in the game.
+  → Install what they need (the name after 'needs' is a mod id, with the lowest version that will do), or remove them.
+  Find em on the Mod DB (https://mods.vintagestory.at/list/mod?text=em) Find vsimgui on the Mod DB (https://mods.vintagestory.at/list/mod?text=vsimgui) Find attributerenderinglibrary on the Mod DB (https://mods.vintagestory.at/list/mod?text=attributerenderinglibrary) Find commercially on the Mod DB (https://mods.vintagestory.at/list/mod?text=commercially) Find shearlib on the Mod DB (https://mods.vintagestory.at/list/mod?text=shearlib)
+
+== Rustbound Magic 4.0.9 ==
+⚠ Rustbound Magic names 4 sound(s) that aren't there
+  rustboundmagic:sounds/block/anvil: named by block rustboundmagic:supportbeam-enchantedstone (break), rustboundmagic:supportbeam-enchantedstone (place) and 52 more
+    The game has a sound of that name. In a mod's own files it has to be written game:block/anvil.
+  rustboundmagic:sounds/block/planks: named by block rustboundmagic:supportrope-one-mageweave (break), rustboundmagic:supportrope-one-mageweave (place) and 7 more
+  rustboundmagic:sounds/walk/stone1: named by block rustboundmagic:supportbeam-enchantedstone (walk), rustboundmagic:supportbeam-astralith (walk) and 16 more
+  ... and 1 more
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  Rustbound Magic's sounds (/doctor sounds rustboundmagic)
+• For Rustbound Magic's author: 7 saved field(s) don't start at zero
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTFOOD1_BASE_MANACOST starts at 14
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTHOE1_BASE_MANACOST starts at 10
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTSHOVEL1_BASE_MANACOST starts at 14
+  rustboundmagic.src.system.gateways.ExtraGatewayInfoRM.Id starts at " "
+  rustboundmagic.src.system.gateways.ExtraGatewayInfoRM.EffectedPlayerID starts at " "
+  rustboundmagic.src.system.effects.BuffTimersRM.Id starts at " "
+  rustboundmagic.src.system.effects.BuffTimersRM.EffectedPlayerID starts at " "
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• Rustbound Magic changes the game's code in 2 place(s), none of them changed by another mod
+  HudHotbar.OnMouseWheel: runs before it, runs after it
+  SystemPlayerControl.OnGameTick: runs before it, runs after it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Rustbound Magic (/doctor mod rustboundmagic)
+
+== Vinconomy (not loaded) ==
+⚠ 5 mod(s) were left out because something they need is missing: bricklayers (needs em@3.8.0), configlib (needs vsimgui@1.2.0), noticeboard (needs attributerenderinglibrary@3.2.0), vinconomy (needs commercially@0.1.1), wool (needs shearlib@1.3.0)
+  The game doesn't load a mod whose requirements aren't met, so nothing of these mods is in the game.
+  → Install what they need (the name after 'needs' is a mod id, with the lowest version that will do), or remove them.
+  Find em on the Mod DB (https://mods.vintagestory.at/list/mod?text=em) Find vsimgui on the Mod DB (https://mods.vintagestory.at/list/mod?text=vsimgui) Find attributerenderinglibrary on the Mod DB (https://mods.vintagestory.at/list/mod?text=attributerenderinglibrary) Find commercially on the Mod DB (https://mods.vintagestory.at/list/mod?text=commercially) Find shearlib on the Mod DB (https://mods.vintagestory.at/list/mod?text=shearlib)
+
+== Wool & More (not loaded) ==
+⚠ 5 mod(s) were left out because something they need is missing: bricklayers (needs em@3.8.0), configlib (needs vsimgui@1.2.0), noticeboard (needs attributerenderinglibrary@3.2.0), vinconomy (needs commercially@0.1.1), wool (needs shearlib@1.3.0)
+  The game doesn't load a mod whose requirements aren't met, so nothing of these mods is in the game.
+  → Install what they need (the name after 'needs' is a mod id, with the lowest version that will do), or remove them.
+  Find em on the Mod DB (https://mods.vintagestory.at/list/mod?text=em) Find vsimgui on the Mod DB (https://mods.vintagestory.at/list/mod?text=vsimgui) Find attributerenderinglibrary on the Mod DB (https://mods.vintagestory.at/list/mod?text=attributerenderinglibrary) Find commercially on the Mod DB (https://mods.vintagestory.at/list/mod?text=commercially) Find shearlib on the Mod DB (https://mods.vintagestory.at/list/mod?text=shearlib)
+
+== BetterRuins 0.6.6 ==
+• 3 name(s) of groups of structures are used by more than one mod
+  gates: the game itself, BetterRuins
+  trader-outpost: the game itself, BetterTraders
+  trader-plains: the game itself, BetterTraders
+  Locator maps and the game's commands find structures by their group's name, so they can't tell these apart.
+Everything about BetterRuins (/doctor mod betterruins)
+
+== BetterTraders 0.2.2 ==
+• 3 name(s) of groups of structures are used by more than one mod
+  gates: the game itself, BetterRuins
+  trader-outpost: the game itself, BetterTraders
+  trader-plains: the game itself, BetterTraders
+  Locator maps and the game's commands find structures by their group's name, so they can't tell these apart.
+Everything about BetterTraders (/doctor mod bettertraders)
+
+== Carry On 2.0.0 ==
+• Carry On changes the game's code in 3 place(s), none of them changed by another mod
+  ClientMain.sendRuntimeSettings: runs after it
+  EntityBehaviorAttachable.TryRemoveAttachment: runs before it
+  EntitySeat.onControls: runs before it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Carry On (/doctor mod carryon)
+
+== Coinage 2.5.0 ==
+• For Coinage's author: 4 saved field(s) don't start at zero
+  Coinage.Packets.NetworkOpenDialog.AdminDialog starts at 1
+  Coinage.Classes.Config.CreateCoinPrivilege starts at "useblock"
+  Coinage.Classes.Config.RequiredHammerToolTier starts at 3
+  Coinage.Classes.Config.HammerCooldownMilliseconds starts at 1000
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• Coinage changes the game's code in 6 place(s), none of them changed by another mod
+  BlockEntityContainer.Initialize: runs after it
+  BlockEntityGroundStorage.Dispose: runs after it
+  BlockEntityGroundStorage.OnTesselation: runs before it
+  BlockEntityToolrack.Initialize: runs after it
+  CharacterSystem.Event_MatchesGridRecipe: runs after it
+  InventoryBase.Open: runs after it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Coinage (/doctor mod coinage)
+
+== Footprints 1.2.17 ==
+• 2 of its texts have formatting tags out of place
+  Also footprints:Config.Hint.ToggleDomesticated: a > with no < before it, at character 47: ... for domesticated animals. (Gen > 0) (Need restart)
+  Also footprints:Config.Hint.BabySize: a > with no < before it, at character 59: ... baby animals. (x0.75) | False => normal size
+  Nothing in this session's errors was traced to these texts, but each would make the game write an error when it shows it: the game reads < and > in texts as formatting tags.
+  → Tell Footprints's author which texts these are (the names above are their keys in the mod's lang file): a > that isn't part of a tag has to be written &gt;, and a < as &lt;.
+Everything about Footprints (/doctor mod footprints)
+
+== From Golden Combs 2.1.0 ==
+• 1 recipe(s) or drop(s) name things that don't exist, by the mod of the missing thing: fromgoldencombs (1)
+    fromgoldencombs:langstrothside-veryaged
+  The game skips those recipes. Usually the mod expects another mod (or another version of one) to be installed.
+  Everything from start-up (/doctor startup)
+• By mod: Vintage Doctor 0.12 ms, Real Smoke 0.02 ms, Doctor Example 0.01 ms, Hydrate Or Diedrate 0.00 ms
+  0.12 ms  10%  Vintage Doctor its page (/doctor mod vintagedoctor)
+  0.02 ms  2%  Real Smoke its page (/doctor mod realsmoke)
+  0.01 ms  1%  Doctor Example its page (/doctor mod doctorexample)
+  0.00 ms  0%  Hydrate Or Diedrate its page (/doctor mod hydrateordiedrate)
+  0.00 ms  0%  From Golden Combs its page (/doctor mod fromgoldencombs)
+  Only the work the game can tell apart by its code (things that tick, windows, timers) is counted against a mod; what a mod adds to creatures or to the world's generation isn't. A mod with many machines running is not broken for being first here.
+  Measure again (20 seconds) (/doctor fix doctor:profile 20)
+• 1 of its texts have formatting tags out of place
+  Also fromgoldencombs:langstrothguide-text: </i> while <strong> is still open, at character 5789: ...lot, not your inventory slot!</i></strong><br><br> <font...
+  Nothing in this session's errors was traced to these texts, but each would make the game write an error when it shows it: the game reads < and > in texts as formatting tags.
+  → Tell From Golden Combs's author which texts these are (the names above are their keys in the mod's lang file): a > that isn't part of a tag has to be written &gt;, and a < as &lt;.
+• 1 text(s) whose places for values don't fit
+  nearbyflowers in uk: leaves out {1}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+• For From Golden Combs's author: 113 saved field(s) don't start at zero
+  FromGoldenCombs.Util.Config.FGCServerConfig.ConfigVersion starts at 1.8
+  FromGoldenCombs.Util.Config.FGCServerConfig.SkepDaysToHarvestIn30DayMonths starts at 7
+  FromGoldenCombs.Util.Config.FGCServerConfig.ClayPotDaysToHarvestIn30DayMonths starts at 7
+  FromGoldenCombs.Util.Config.FGCServerConfig.LangstrothDaysToHarvestIn30DayMonths starts at 3.5
+  FromGoldenCombs.Util.Config.FGCServerConfig.MaxStackSize starts at 6
+  FromGoldenCombs.Util.Config.FGCServerConfig.baseframedurability starts at 32
+  FromGoldenCombs.Util.Config.FGCServerConfig.minFramePerCycle starts at 2
+  FromGoldenCombs.Util.Config.FGCServerConfig.maxFramePerCycle starts at 3
+  FromGoldenCombs.Util.Config.FGCServerConfig.showcombpoptime starts at true
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepBaseChargesPerDay starts at 2
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepMaxCropCharges starts at 60
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepCropRange starts at 5
+  ... and 101 more
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• From Golden Combs changes the game's code in 8 place(s), none of them changed by another mod
+  Block.GetAmbientSoundStrength: runs before it
+  BlockEntityBeehive.Initialize: runs after it
+  BlockEntityBeehive.OnBlockRemoved: runs after it
+  BlockEntityBeehive.OnBlockUnloaded: runs after it
+  BlockEntityBeehive.SpawnBeeParticles: runs before it
+  BlockEntityFruitTreePart.OnBlockInteractStop: runs before it
+  ... and 2 more
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about From Golden Combs (/doctor mod fromgoldencombs)
+
+== Knapster 4.2.0 ==
+• Knapster changes the game's code in 20 place(s), none of them changed by another mod
+  BlockEntityAnvil.OnUseOver: runs before it
+  BlockEntityClayForm.OnUseOver: runs before it
+  BlockEntityKnappingSurface.OnUseOver: runs before it
+  BlockEntityQuern.get_GrindSpeed: runs after it
+  BlockPan.OnHeldInteractStep: rewrites it
+  BlockPan.OnHeldInteractStop: runs before it
+  ... and 14 more
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Knapster (/doctor mod knapster)
+
+== ProspectTogether 2.2.1 ==
+• For ProspectTogether's author: 2 saved field(s) don't start at zero
+  ProspectTogether.Shared.PlayerSharesProspectingPacket.GroupId starts at -1
+  ProspectTogether.Shared.PlayerRequestsInfoForGroupPacket.GroupId starts at -1
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+Everything about ProspectTogether (/doctor mod prospecttogether)
+
+== Real Smoke 2.0.0 ==
+• By mod: Vintage Doctor 0.12 ms, Real Smoke 0.02 ms, Doctor Example 0.01 ms, Hydrate Or Diedrate 0.00 ms
+  0.12 ms  10%  Vintage Doctor its page (/doctor mod vintagedoctor)
+  0.02 ms  2%  Real Smoke its page (/doctor mod realsmoke)
+  0.01 ms  1%  Doctor Example its page (/doctor mod doctorexample)
+  0.00 ms  0%  Hydrate Or Diedrate its page (/doctor mod hydrateordiedrate)
+  0.00 ms  0%  From Golden Combs its page (/doctor mod fromgoldencombs)
+  Only the work the game can tell apart by its code (things that tick, windows, timers) is counted against a mod; what a mod adds to creatures or to the world's generation isn't. A mod with many machines running is not broken for being first here.
+  Measure again (20 seconds) (/doctor fix doctor:profile 20)
+• Real Smoke changes the game's code in 4 place(s), none of them changed by another mod
+  BlockBunchOCandles.OnAsyncClientParticleTick: runs after it
+  BlockEntityBeeHiveKiln.OnClientTick50ms: rewrites it
+  BlockEntityStoneCoffin.onClientTick50ms: rewrites it
+  ServerWorldMap.MarkBlockEntityDirty: runs after it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Real Smoke (/doctor mod realsmoke)
+
+== Sortable Storage 3.0.0 ==
+• Sortable Storage changes the game's code in 1 place(s), none of them changed by another mod
+  GuiDialogBlockEntityInventory..ctor: runs after it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Sortable Storage (/doctor mod sortablestorage)
+
+== Translocator Engineering Redux 1.6.7 ==
+• Translocator Engineering Redux changes the game's code in 1 place(s), none of them changed by another mod
+  BlockEntityStaticTranslocator.DoRepair: runs before it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Translocator Engineering Redux (/doctor mod translocatorengineeringredux)
+
+== Vintage Doctor 1.23.0 ==
+• Measured for 5 seconds (94 ticks): 1.15 ms of work per tick, at 2026-12-30 17:56
+  The parts that took the most time, per tick. The name in square brackets is the mod the code belongs to; (N×) is how many of them ran each tick.
+  0.26 ms  23%  Work handed to the main thread
+  0.17 ms  15%  Ticking: BlockEntityGenericTypedContainer
+  0.11 ms  10%  Ticking: VintageDoctorSystem [Vintage Doctor]  (2×)
+  0.09 ms  8%  Timer: BlockBehaviorFiniteSpreadingLiquid  (3×)
+  0.07 ms  6%  Ticking: BlockEntityQuern
+  0.06 ms  5%  Ticking: ServerSystemBlockSimulation
+  0.03 ms  3%  Creatures (thinking and moving)  (17×)
+  0.03 ms  3%  Ticking: BlockEntityFirepit  (2×)
+• By mod: Vintage Doctor 0.12 ms, Real Smoke 0.02 ms, Doctor Example 0.01 ms, Hydrate Or Diedrate 0.00 ms
+  0.12 ms  10%  Vintage Doctor its page (/doctor mod vintagedoctor)
+  0.02 ms  2%  Real Smoke its page (/doctor mod realsmoke)
+  0.01 ms  1%  Doctor Example its page (/doctor mod doctorexample)
+  0.00 ms  0%  Hydrate Or Diedrate its page (/doctor mod hydrateordiedrate)
+  0.00 ms  0%  From Golden Combs its page (/doctor mod fromgoldencombs)
+  Only the work the game can tell apart by its code (things that tick, windows, timers) is counted against a mod; what a mod adds to creatures or to the world's generation isn't. A mod with many machines running is not broken for being first here.
+  Measure again (20 seconds) (/doctor fix doctor:profile 20)
+• Vintage Doctor changes the game's code in 3 place(s); 1 other mod(s) change 1 of the same place(s)
+  SelfTest.SharedPlace: runs before it; 1 other mod(s) change it too
+  ServerMain.BroadcastArbitraryPacket: runs before it
+  ServerMain.SendArbitraryPacket: runs before it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+• Doctor Example and Vintage Doctor change the same 1 place(s) in the game's code
+  SelfTest.SharedPlace: Doctor Example (runs after it), Vintage Doctor (runs before it)
+  Each line is one piece of the game's code and what each mod does to it. Mods that only run something before or after the game's code usually get along. It goes wrong when one of them stops the game's code from running, which the other counted on, or when both rewrite it. If something these mods have to do with misbehaves, these are the places to tell their authors about.
+Everything about Vintage Doctor (/doctor mod vintagedoctor)
+
+== VS Roofing Mod 2.1.2 ==
+• For VS Roofing Mod's author: 1 saved field(s) don't start at zero
+  VSRoofing.ConfigData.SimpleSelectionBoxesWhileBuilding starts at true
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+Everything about VS Roofing Mod (/doctor mod vsroofing)
+
+== The other mods ==
+✓ 9 mod(s) have nothing against them
+  BloodTrail, CarryOnLib, Fauna of the Stone Age: Pantherinae, Millwright, Primitive Survival, PurposefulStorage, Stone Bake Oven, Tailor's Delight, Tankards, Goblets and More!
+Every mod at a glance (/doctor mods)
+Every page is a command: /doctor crash, perf, mods, mod [mod id], log [mod id], startup, files, patches, changes, world, item [code], craft [code], bugreport [mod id], api. A fix: /doctor fix [id] [argument].
+Saved to ModData/vintagedoctor/last-report-server.txt (FormatException)
+30.12.2026 17:56:59 [Notification] Handling Console Command /doctor mods
+30.12.2026 17:56:59 [Notification] == Every mod at a glance ==
+32 mod(s) loaded; 2 have something against them. A mod's page shows everything the doctor knows about it.
+• Vintage Doctor 1.23.0: 2 kind(s) of warnings
+  Vintage Doctor's page (/doctor mod vintagedoctor)
+• Doctor Example 1.0.0: 1 kind(s) of warnings
+  Doctor Example's page (/doctor mod doctorexample)
+✓ 30 mod(s) have nothing against them
+  Alchemy 2.1.26 (/doctor mod alchemy) BetterRuins 0.6.6 (/doctor mod betterruins) BetterTraders 0.2.2 (/doctor mod bettertraders) BloodTrail 1.2.14 (/doctor mod bloodtrail) Butchering 1.14.3 (/doctor mod butchering)
+  Carry On 2.0.0 (/doctor mod carryon) CarryOnLib 1.0.0 (/doctor mod carryonlib) chiseltools 1.17.9 (/doctor mod chiseltools) Coinage 2.5.0 (/doctor mod coinage) Doctor Example (JSON) 1.0.0 (/doctor mod doctorexamplejson)
+  Fauna of the Stone Age: Capreolinae 2.0.21 (/doctor mod capreolinae) Fauna of the Stone Age: Pantherinae 1.2.19 (/doctor mod pantherinae) FoodShelves 3.1.1 (/doctor mod foodshelves) Footprints 1.2.17 (/doctor mod footprints) From Golden Combs 2.1.0 (/doctor mod fromgoldencombs)
+  Hydrate Or Diedrate 2.5.12 (/doctor mod hydrateordiedrate) Knapster 4.2.0 (/doctor mod knapster) Millwright 1.3.5 (/doctor mod millwright) Molds 0.3.7 (/doctor mod molds) Primitive Survival 5.1.4 (/doctor mod primitivesurvival)
+  ProspectTogether 2.2.1 (/doctor mod prospecttogether) PurposefulStorage 2.3.1 (/doctor mod purposefulstorage) Real Smoke 2.0.0 (/doctor mod realsmoke) Rustbound Magic 4.0.9 (/doctor mod rustboundmagic) Sortable Storage 3.0.0 (/doctor mod sortablestorage)
+  Stone Bake Oven 1.4.1 (/doctor mod stonebakeoven) Tailor's Delight 2.2.2 (/doctor mod tailorsdelight) Tankards, Goblets and More! 1.4.4 (/doctor mod tankardsandgoblets) Translocator Engineering Redux 1.6.7 (/doctor mod translocatorengineeringredux) VS Roofing Mod 2.1.2 (/doctor mod vsroofing)
+Something is wrong and nothing says which mod it is: find it by switching off half of them (/doctor search)
+Will my mods work with the next version of the game? (/doctor nextgame)
+⚠ 5 more left out by the game: bricklayers, configlib, noticeboard, vinconomy, wool
+  Everything from start-up (/doctor startup)
+Saved to ModData/vintagedoctor/last-report-server.txt
+30.12.2026 17:57:01 [Warning] Server overloaded. A tick took 1016ms to complete.
+30.12.2026 17:57:04 [Warning] Server overloaded. A tick took 1015ms to complete.
+30.12.2026 17:57:13 [Warning] Server overloaded. A tick took 1027ms to complete.

@@ -1,0 +1,522 @@
+Nothing is broken. Most worth doing: busmod: 2 tanks are leaking. Its card is under busmod (not loaded).
+
+== The game (Vintage Story 1.22.7) ==
+✓ No crash reports: the game hasn't crashed on this side.
+✓ No errors in the log this session.
+✓ 37 mod file(s) in 2 folder(s), nothing wrong with them.
+  Every file in 35 zip(s) was read to the end.
+✓ 26 config file(s) read without a problem.
+✓ The server keeps up: a tick every 33.7 ms (30 a second).
+  Last minute: average 33.7 ms, 95% under 35 ms, worst 56 ms (151 ticks).
+  Measure where the time goes (20 seconds) (/doctor fix doctor:profile 20)
+✓ Memory: the game holds 3.2 GB of the 15.6 GB it can use.
+  2.8 GB in the game's own objects; 23 full clean-ups so far; 4 processor threads.
+• Network: not watched long enough yet (5 s).
+  The network page (/doctor network)
+✓ Nothing found that mods leave running or let pile up.
+✓ Nothing suspicious in what the 32 mod(s) are able to do.
+✓ 85.0 GB free where the world is saved.
+  The save file is 4 KB.
+✓ Nothing in this world comes from a mod that isn't installed.
+✓ Time runs at the normal pace.
+✓ Nobody is online whose backpack could be looked at for bag slots their game doesn't know of.
+✓ No player is stranded in a dimension whose mod is gone.
+✓ No recipe for the anvil, the barrel, clay forming, knapping, cooking or alloying is marked as off while the game still uses it (1711 looked at).
+✓ Drops, trades and loot: the 28642 things named are all in the game.
+✓ No world setting is in a state the game only half keeps to (hidden coordinates, recipes for one class, fire spread).
+✓ No mod keeps a dimension of its own.
+11 of the mods' 738 structure files have been looked into so far; the rest follow the next time this page is opened.
+✓ Nothing wrong found with how new land is made (138 group(s) of structures from mods, 738 structure file(s) of theirs).
+✓ Every block and item that needs code has it.
+✓ No mod tries to change a file that isn't there.
+✓ Every mod that has block and item files has them in the game.
+✓ No mod brings its own copy of a library the game or another mod already has.
+✓ No two mods replace the same file, and none replaces the game's own.
+✓ 528 JSON patches in 490 files, no two mods replacing the same thing.
+✓ Every mod's blocks and items have names.
+✓ No creatures piling up (17 loaded).
+  Something that only ever grows shows after a while: 0 of 30 minutes watched so far.
+✓ No listeners piling up (16 of mods' in use).
+  Something that only ever grows shows after a while: 0 of 30 minutes watched so far.
+✓ What the game and the mods keep in the save is small: 5 thing(s), 1.6 MB in all.
+✓ The marks on the map all belong to somebody (0).
+✓ No mod seems to clear its data before the last save (4 listen for it).
+• 12 mod(s) change the game's code in 87 place(s)
+  Hydrate Or Diedrate (27), Knapster (20), Alchemy (13), From Golden Combs (8), Coinage (6), Real Smoke (4), Carry On (3), Rustbound Magic (2), ...
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+  All code patches (/doctor patches)
+✓ No two mods change the same place in the game's code.
+• This is the first session the doctor has seen here, so there is nothing to compare with yet.
+  From now on it notes the mods and their versions at every start, and shows here what changed.
+Pick what matches; each opens a page that looks into just that.
+The game crashed (/doctor crash)
+The game is slow or stutters (/doctor perf)
+The connection is slow or uses a lot of data (/doctor network)
+The game gets slower the longer it runs: what mods leave behind and keep (/doctor leaks)
+Is a mod safe? What mods' code is able to do (/doctor safety)
+A mod isn't working (/doctor mods)
+Something broke after I added or updated mods (/doctor changes)
+An item looks or acts wrong (hold it first) (/doctor item hand)
+The block I'm looking at looks or acts wrong (/doctor block)
+I can't craft something (/doctor craft hand)
+Show me what happened while the game started (/doctor startup)
+Show me every error and warning (/doctor log)
+Log deep scan: what else did mods say went wrong? (/doctor deepscan)
+Is a sound missing or wrong? (/doctor sounds)
+Check my Mods folder and config files (/doctor files)
+Are any mods getting in each other's way? (/doctor clashes)
+Which mods change the game's code? (/doctor patches)
+Is my world all right? (/doctor world)
+Put together a report to post (/doctor bugreport)
+For mod authors: what mods told the doctor (/doctor api)
+
+== Alchemy 2.1.26 ==
+• Log deep scan: Alchemy wrote 1 kind(s) of ordinary line(s) that sound like trouble (1 line(s))
+  [Alchemy] Combat Overhaul weapon buff system not found; weapon coatings will use legacy behaviour only. (Is the buff-system mod installed and is the type name correct for your version?)
+  The mod didn't mark these as errors, so they may be nothing: a setting it filled in by itself, something it skipped on purpose. They are worth a look when the mod misbehaves.
+  Log deep scan: Alchemy (/doctor deepscan alchemy)
+⚠ Alchemy names 1 sound(s) that aren't there
+  alchemy:sounds/walk/stone: named by block alchemy:claythrowableflask-blue-raw (walk), alchemy:claythrowableflask-fire-raw (walk) and 1 more
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/stone.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  Alchemy's sounds (/doctor sounds alchemy)
+• 3 text(s) whose places for values don't fit
+  effect-lose in cs: leaves out {0}
+  effect-lose in es-419: leaves out {0}
+  effect-lose in ru: leaves out {0}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+• Alchemy changes the game's code in 13 place(s), none of them changed by another mod
+  BlockEntityBarrel.FindMatchingRecipe: runs after it
+  CharacterSystem.onCharacterSelection: runs after it
+  CollectibleObject.OnAttackingWith: runs after it
+  Entity.Initialize: runs after it
+  Entity.OnEntityLoaded: runs after it
+  Entity.OnEntitySpawn: runs after it
+  ... and 7 more
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Alchemy (/doctor mod alchemy)
+
+== Bricklayers (not loaded) ==
+⚠ 5 mod(s) were left out because something they need is missing: bricklayers (needs em@3.8.0), configlib (needs vsimgui@1.2.0), noticeboard (needs attributerenderinglibrary@3.2.0), vinconomy (needs commercially@0.1.1), wool (needs shearlib@1.3.0)
+  The game doesn't load a mod whose requirements aren't met, so nothing of these mods is in the game.
+  → Install what they need (the name after 'needs' is a mod id, with the lowest version that will do), or remove them.
+  Find em on the Mod DB (https://mods.vintagestory.at/list/mod?text=em) Find vsimgui on the Mod DB (https://mods.vintagestory.at/list/mod?text=vsimgui) Find attributerenderinglibrary on the Mod DB (https://mods.vintagestory.at/list/mod?text=attributerenderinglibrary) Find commercially on the Mod DB (https://mods.vintagestory.at/list/mod?text=commercially) Find shearlib on the Mod DB (https://mods.vintagestory.at/list/mod?text=shearlib)
+
+== busmod (not loaded) ==
+⚠ busmod: 2 tanks are leaking
+  tank at 1 1 1
+  tank at 2 2 2
+  Seal them (/doctor fix bus:busmod:seal)
+
+== Butchering 1.14.3 ==
+⚠ 143 recipe(s) have exactly the same ingredients as another recipe that makes something else
+  Wooden bucket (game:woodbucket), Spelt flour (game:flour-spelt):
+    Spelt dough (game:dough-spelt)  (the game itself, dough)
+    Spelt blooddough (butchering:blooddough-spelt)  (Butchering, blooddough)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Rice flour (game:flour-rice):
+    Rice dough (game:dough-rice)  (the game itself, dough)
+    Rice blooddough (butchering:blooddough-rice)  (Butchering, blooddough)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Flax flour (game:flour-flax):
+    Flax dough (game:dough-flax)  (the game itself, dough)
+    Flax blooddough (butchering:blooddough-flax)  (Butchering, blooddough)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Rye flour (game:flour-rye):
+    Rye dough (game:dough-rye)  (the game itself, dough)
+    Rye blooddough (butchering:blooddough-rye)  (Butchering, blooddough)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Cassava flour (game:flour-cassava):
+    Cassava dough (game:dough-cassava)  (the game itself, dough)
+    Cassava blooddough (butchering:blooddough-cassava)  (Butchering, blooddough)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  ... and 138 more
+  The crafting grid can only offer one result for one set of ingredients, so only one of each pair can ever be crafted. This happens when two mods each add a recipe without knowing of the other.
+  → Many mods can switch single recipes off in their config. Otherwise tell both authors: one of them has to change an ingredient.
+  All clashes between mods (/doctor clashes)
+• Butchering changes the game's code in 1 place(s), none of them changed by another mod
+  EntityBehaviorHarvestable.get_dropQuantityMultiplier: runs after it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Butchering (/doctor mod butchering)
+
+== chiseltools 1.17.9 ==
+⚠ chiseltools names 11 sound(s) that aren't there
+  chiseltools:sounds/block/anvil: named by block chiseltools:chiseledanvil-copper (break), chiseltools:chiseledanvil-copper (place) and 19 more
+    The game has a sound of that name. In a mod's own files it has to be written game:block/anvil.
+  chiseltools:sounds/block/ceramichit: named by block chiseltools:chiseledplanter-deco (hit), chiseltools:chiseledstoragevessel-burned (hit) and 1 more
+  chiseltools:sounds/block/ceramicplace: named by block chiseltools:chiseledplanter-deco (break), chiseltools:chiseledplanter-deco (place) and 8 more
+  ... and 8 more
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  chiseltools's sounds (/doctor sounds chiseltools)
+• For chiseltools's author: 19 saved field(s) don't start at zero
+  chisel.src.DoorData.name starts at "Door"
+  chisel.src.TriggerSettings.minTimeBetweenTrigger starts at 100
+  chiseltools.src.ChiselProjectorData.scale starts at 16
+  chiseltools.src.ChiselProjectorData.r starts at 1
+  chiseltools.src.ChiselProjectorData.g starts at 1
+  chiseltools.src.ChiselProjectorData.b starts at 1
+  chiseltools.src.ChiselProjectorData.a starts at 0.5
+  chiseltools.src.ChiselProjectorData.glow starts at 64
+  chiseltools.src.ChiselProjectorData.ShouldRenderBig starts at true
+  chiseltools.src.ChiselProjectorData.ShouldRenderSmall starts at true
+  chisel.src.ChiselToolLoader.ChiselToolServerData.handPlanerBaseDurabilityUse starts at 1
+  chisel.src.ChiselToolLoader.ChiselToolServerData.handPlanerBaseDurabilityMultiplier starts at 0.00625
+  ... and 7 more
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+Everything about chiseltools (/doctor mod chiseltools)
+
+== Config lib (not loaded) ==
+⚠ 5 mod(s) were left out because something they need is missing: bricklayers (needs em@3.8.0), configlib (needs vsimgui@1.2.0), noticeboard (needs attributerenderinglibrary@3.2.0), vinconomy (needs commercially@0.1.1), wool (needs shearlib@1.3.0)
+  The game doesn't load a mod whose requirements aren't met, so nothing of these mods is in the game.
+  → Install what they need (the name after 'needs' is a mod id, with the lowest version that will do), or remove them.
+  Find em on the Mod DB (https://mods.vintagestory.at/list/mod?text=em) Find vsimgui on the Mod DB (https://mods.vintagestory.at/list/mod?text=vsimgui) Find attributerenderinglibrary on the Mod DB (https://mods.vintagestory.at/list/mod?text=attributerenderinglibrary) Find commercially on the Mod DB (https://mods.vintagestory.at/list/mod?text=commercially) Find shearlib on the Mod DB (https://mods.vintagestory.at/list/mod?text=shearlib)
+
+== Doctor Example (JSON) 1.0.0 ==
+⚠ Doctor Example: An example pump jammed
+  [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+  This line in the log comes from the example mod; the JSON example mod knows what it means.
+  → Nothing to do: it is only an example.
+  Start the example's config afresh (/doctor fix doctorexamplejson:pump-jammed/fix)
+• Doctor Example (JSON) and Doctor Example don't get on
+  Nothing is really wrong: the two example mods say they clash so the doctor has a clash to show.
+  Doctor Example (JSON) says so itself (in its vintagedoctor.json).
+  Doctor Example (JSON)'s page (/doctor mod doctorexamplejson) Doctor Example's page (/doctor mod doctorexample)
+Everything about Doctor Example (JSON) (/doctor mod doctorexamplejson)
+
+== Doctor Example 1.0.0 ==
+⚠ An example pump jammed
+  [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+  This line in the log comes from the example mod; the JSON example mod knows what it means.
+  → Nothing to do: it is only an example.
+  Start the example's config afresh (/doctor fix doctorexamplejson:pump-jammed/fix)
+• Doctor Example (JSON) and Doctor Example don't get on
+  Nothing is really wrong: the two example mods say they clash so the doctor has a clash to show.
+  Doctor Example (JSON) says so itself (in its vintagedoctor.json).
+  Doctor Example (JSON)'s page (/doctor mod doctorexamplejson) Doctor Example's page (/doctor mod doctorexample)
+• Doctor Example changes the game's code in 1 place(s), none of them changed by another mod
+  SelfTest.SharedPlace: runs after it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+• 1 kind(s) of messages from the example mod this session
+⚠ 3 example pumps are jammed
+  pump at 10 5 10
+  A pump jams when its outlet is blocked.
+  → Clear the outlets, or let the doctor restart the pumps.
+  Restart the example pumps (/doctor fix doctorexample:unjam all)
+  1 message(s) from this mod in the log
+• 2 example tanks are half empty
+  tank at 10 3 10
+  tank at 12 3 10
+  → Fill them from a pump.
+  Fill the example tanks (/doctor fix bus:doctorexample:fill)
+• The example mod started
+  reported with ReportIncident
+  Last at 2026-12-30 17:55.
+My example pipes leak (/doctor example-pipes)
+My example pumps aren't pumping (/doctor example-pumps)
+My example tanks are empty (/doctor example-tanks)
+Everything about Doctor Example (/doctor mod doctorexample)
+
+== doctorselftest (not loaded) ==
+⚠ doctorselftest: 3 pipes aren't connected
+  at 10 5 10
+  pipes need a neighbour
+  → connect them
+  Reconnect them (/doctor fix doctorselftest:reconnect all)
+✓ doctorselftest: pumps are fine
+• doctorselftest: a deeper look
+⚠ doctorselftest's own check 'doctorselftest:throws' stopped with an error: InvalidOperationException: the check's own bug
+  That is a bug in the mod's check, not in your game; the mod's author will want to know.
+⚠ doctorselftest: A pump jammed (×2)
+  at 4 5 6
+  Last at 2026-12-30 17:56.
+My pipes aren't moving anything (/doctor selftest-pipes)
+
+== Fauna of the Stone Age: Capreolinae 2.0.21 ==
+✓ 17 creatures and things loaded (0 items on the ground), 392 chunks, 0 player(s).
+  Most of: game:chicken 8, game:fox 4, game:hare 2, game:goat 2, capreolinae:cervidae 1
+  392 chunks loaded for 0 player(s).
+⚠ Fauna of the Stone Age: Capreolinae names 2 sound(s) that aren't there
+  capreolinae:sounds/creature/alces/babyscared: named by creature capreolinae:cervidae-alceini-baby-female-alcesalces (fleeentity sound), capreolinae:cervidae-alceini-baby-female-alcesalces (fleeentity sound) and 22 more
+  capreolinae:sounds/creature/hydropotes/call: named by creature capreolinae:cervidae-capreolini-adult-female-hydropotesinermis (idle sound), capreolinae:cervidae-capreolini-adult-male-hydropotesinermis (idle sound)
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  Fauna of the Stone Age: Capreolinae's sounds (/doctor sounds capreolinae)
+Everything about Fauna of the Stone Age: Capreolinae (/doctor mod capreolinae)
+
+== FoodShelves 3.1.1 ==
+⚠ FoodShelves names 2 sound(s) that aren't there
+  foodshelves:sounds/block/planks: named by block foodshelves:shortshelf-normal-north (break), foodshelves:shortshelf-normal-north (place) and 10 more
+  foodshelves:sounds/walk/wood: named by block foodshelves:shortshelf-normal-north (walk), foodshelves:shortshelf-normal-east (walk) and 2 more
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/wood.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  FoodShelves's sounds (/doctor sounds foodshelves)
+Everything about FoodShelves (/doctor mod foodshelves)
+
+== Hydrate Or Diedrate 2.5.12 ==
+⚠ 143 recipe(s) have exactly the same ingredients as another recipe that makes something else
+  Wooden bucket (game:woodbucket), Spelt flour (game:flour-spelt):
+    Spelt dough (game:dough-spelt)  (the game itself, dough)
+    Spelt blooddough (butchering:blooddough-spelt)  (Butchering, blooddough)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Spelt dough (game:dough-spelt)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Rice flour (game:flour-rice):
+    Rice dough (game:dough-rice)  (the game itself, dough)
+    Rice blooddough (butchering:blooddough-rice)  (Butchering, blooddough)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Rice dough (game:dough-rice)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Flax flour (game:flour-flax):
+    Flax dough (game:dough-flax)  (the game itself, dough)
+    Flax blooddough (butchering:blooddough-flax)  (Butchering, blooddough)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Flax dough (game:dough-flax)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Rye flour (game:flour-rye):
+    Rye dough (game:dough-rye)  (the game itself, dough)
+    Rye blooddough (butchering:blooddough-rye)  (Butchering, blooddough)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Rye dough (game:dough-rye)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  Wooden bucket (game:woodbucket), Cassava flour (game:flour-cassava):
+    Cassava dough (game:dough-cassava)  (the game itself, dough)
+    Cassava blooddough (butchering:blooddough-cassava)  (Butchering, blooddough)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    Cassava dough (game:dough-cassava)  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  ... and 138 more
+  The crafting grid can only offer one result for one set of ingredients, so only one of each pair can ever be crafted. This happens when two mods each add a recipe without knowing of the other.
+  → Many mods can switch single recipes off in their config. Otherwise tell both authors: one of them has to change an ingredient.
+  All clashes between mods (/doctor clashes)
+• Hydrate Or Diedrate changes the game's code in 27 place(s), none of them changed by another mod
+  BlockCookedContainer.GetHeldItemInfo: runs after it
+  BlockCrock.GetHeldItemInfo: runs after it
+  BlockLiquidContainerBase.OnGroundIdle: runs before it
+  BlockLiquidContainerBase.SplitStackAndPerformAction: runs before it
+  BlockLiquidContainerBase.TryFillFromBlock: runs before it
+  BlockLiquidContainerBase.tryEatStop: rewrites it
+  ... and 21 more
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Hydrate Or Diedrate (/doctor mod hydrateordiedrate)
+
+== Molds 0.3.7 ==
+⚠ Molds names 1 sound(s) that aren't there
+  molds:sounds/walk/stone: named by block molds:toolmold-raw-blue-2xknife (walk), molds:toolmold-burned-blue-2xknife (walk) and 167 more
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/stone.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  Molds's sounds (/doctor sounds molds)
+Everything about Molds (/doctor mod molds)
+
+== Notice Board (not loaded) ==
+⚠ 5 mod(s) were left out because something they need is missing: bricklayers (needs em@3.8.0), configlib (needs vsimgui@1.2.0), noticeboard (needs attributerenderinglibrary@3.2.0), vinconomy (needs commercially@0.1.1), wool (needs shearlib@1.3.0)
+  The game doesn't load a mod whose requirements aren't met, so nothing of these mods is in the game.
+  → Install what they need (the name after 'needs' is a mod id, with the lowest version that will do), or remove them.
+  Find em on the Mod DB (https://mods.vintagestory.at/list/mod?text=em) Find vsimgui on the Mod DB (https://mods.vintagestory.at/list/mod?text=vsimgui) Find attributerenderinglibrary on the Mod DB (https://mods.vintagestory.at/list/mod?text=attributerenderinglibrary) Find commercially on the Mod DB (https://mods.vintagestory.at/list/mod?text=commercially) Find shearlib on the Mod DB (https://mods.vintagestory.at/list/mod?text=shearlib)
+
+== Rustbound Magic 4.0.9 ==
+⚠ Rustbound Magic names 4 sound(s) that aren't there
+  rustboundmagic:sounds/block/anvil: named by block rustboundmagic:supportbeam-enchantedstone (break), rustboundmagic:supportbeam-enchantedstone (place) and 52 more
+    The game has a sound of that name. In a mod's own files it has to be written game:block/anvil.
+  rustboundmagic:sounds/block/planks: named by block rustboundmagic:supportrope-one-mageweave (break), rustboundmagic:supportrope-one-mageweave (place) and 7 more
+  rustboundmagic:sounds/walk/stone1: named by block rustboundmagic:supportbeam-enchantedstone (walk), rustboundmagic:supportbeam-astralith (walk) and 16 more
+  ... and 1 more
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  Rustbound Magic's sounds (/doctor sounds rustboundmagic)
+• For Rustbound Magic's author: 7 saved field(s) don't start at zero
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTFOOD1_BASE_MANACOST starts at 14
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTHOE1_BASE_MANACOST starts at 10
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTSHOVEL1_BASE_MANACOST starts at 14
+  rustboundmagic.src.system.gateways.ExtraGatewayInfoRM.Id starts at " "
+  rustboundmagic.src.system.gateways.ExtraGatewayInfoRM.EffectedPlayerID starts at " "
+  rustboundmagic.src.system.effects.BuffTimersRM.Id starts at " "
+  rustboundmagic.src.system.effects.BuffTimersRM.EffectedPlayerID starts at " "
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• Rustbound Magic changes the game's code in 2 place(s), none of them changed by another mod
+  HudHotbar.OnMouseWheel: runs before it, runs after it
+  SystemPlayerControl.OnGameTick: runs before it, runs after it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Rustbound Magic (/doctor mod rustboundmagic)
+
+== Vinconomy (not loaded) ==
+⚠ 5 mod(s) were left out because something they need is missing: bricklayers (needs em@3.8.0), configlib (needs vsimgui@1.2.0), noticeboard (needs attributerenderinglibrary@3.2.0), vinconomy (needs commercially@0.1.1), wool (needs shearlib@1.3.0)
+  The game doesn't load a mod whose requirements aren't met, so nothing of these mods is in the game.
+  → Install what they need (the name after 'needs' is a mod id, with the lowest version that will do), or remove them.
+  Find em on the Mod DB (https://mods.vintagestory.at/list/mod?text=em) Find vsimgui on the Mod DB (https://mods.vintagestory.at/list/mod?text=vsimgui) Find attributerenderinglibrary on the Mod DB (https://mods.vintagestory.at/list/mod?text=attributerenderinglibrary) Find commercially on the Mod DB (https://mods.vintagestory.at/list/mod?text=commercially) Find shearlib on the Mod DB (https://mods.vintagestory.at/list/mod?text=shearlib)
+
+== Wool & More (not loaded) ==
+⚠ 5 mod(s) were left out because something they need is missing: bricklayers (needs em@3.8.0), configlib (needs vsimgui@1.2.0), noticeboard (needs attributerenderinglibrary@3.2.0), vinconomy (needs commercially@0.1.1), wool (needs shearlib@1.3.0)
+  The game doesn't load a mod whose requirements aren't met, so nothing of these mods is in the game.
+  → Install what they need (the name after 'needs' is a mod id, with the lowest version that will do), or remove them.
+  Find em on the Mod DB (https://mods.vintagestory.at/list/mod?text=em) Find vsimgui on the Mod DB (https://mods.vintagestory.at/list/mod?text=vsimgui) Find attributerenderinglibrary on the Mod DB (https://mods.vintagestory.at/list/mod?text=attributerenderinglibrary) Find commercially on the Mod DB (https://mods.vintagestory.at/list/mod?text=commercially) Find shearlib on the Mod DB (https://mods.vintagestory.at/list/mod?text=shearlib)
+
+== BetterRuins 0.6.6 ==
+• 3 name(s) of groups of structures are used by more than one mod
+  gates: the game itself, BetterRuins
+  trader-outpost: the game itself, BetterTraders
+  trader-plains: the game itself, BetterTraders
+  Locator maps and the game's commands find structures by their group's name, so they can't tell these apart.
+Everything about BetterRuins (/doctor mod betterruins)
+
+== BetterTraders 0.2.2 ==
+• 3 name(s) of groups of structures are used by more than one mod
+  gates: the game itself, BetterRuins
+  trader-outpost: the game itself, BetterTraders
+  trader-plains: the game itself, BetterTraders
+  Locator maps and the game's commands find structures by their group's name, so they can't tell these apart.
+Everything about BetterTraders (/doctor mod bettertraders)
+
+== Carry On 2.0.0 ==
+• Carry On changes the game's code in 3 place(s), none of them changed by another mod
+  ClientMain.sendRuntimeSettings: runs after it
+  EntityBehaviorAttachable.TryRemoveAttachment: runs before it
+  EntitySeat.onControls: runs before it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Carry On (/doctor mod carryon)
+
+== Coinage 2.5.0 ==
+• For Coinage's author: 4 saved field(s) don't start at zero
+  Coinage.Packets.NetworkOpenDialog.AdminDialog starts at 1
+  Coinage.Classes.Config.CreateCoinPrivilege starts at "useblock"
+  Coinage.Classes.Config.RequiredHammerToolTier starts at 3
+  Coinage.Classes.Config.HammerCooldownMilliseconds starts at 1000
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• Coinage changes the game's code in 6 place(s), none of them changed by another mod
+  BlockEntityContainer.Initialize: runs after it
+  BlockEntityGroundStorage.Dispose: runs after it
+  BlockEntityGroundStorage.OnTesselation: runs before it
+  BlockEntityToolrack.Initialize: runs after it
+  CharacterSystem.Event_MatchesGridRecipe: runs after it
+  InventoryBase.Open: runs after it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Coinage (/doctor mod coinage)
+
+== Footprints 1.2.17 ==
+• 2 of its texts have formatting tags out of place
+  Also footprints:Config.Hint.ToggleDomesticated: a > with no < before it, at character 47: ... for domesticated animals. (Gen > 0) (Need restart)
+  Also footprints:Config.Hint.BabySize: a > with no < before it, at character 59: ... baby animals. (x0.75) | False => normal size
+  Nothing in this session's errors was traced to these texts, but each would make the game write an error when it shows it: the game reads < and > in texts as formatting tags.
+  → Tell Footprints's author which texts these are (the names above are their keys in the mod's lang file): a > that isn't part of a tag has to be written &gt;, and a < as &lt;.
+Everything about Footprints (/doctor mod footprints)
+
+== From Golden Combs 2.1.0 ==
+• 1 recipe(s) or drop(s) name things that don't exist, by the mod of the missing thing: fromgoldencombs (1)
+    fromgoldencombs:langstrothside-veryaged
+  The game skips those recipes. Usually the mod expects another mod (or another version of one) to be installed.
+  Everything from start-up (/doctor startup)
+• 1 of its texts have formatting tags out of place
+  Also fromgoldencombs:langstrothguide-text: </i> while <strong> is still open, at character 5789: ...lot, not your inventory slot!</i></strong><br><br> <font...
+  Nothing in this session's errors was traced to these texts, but each would make the game write an error when it shows it: the game reads < and > in texts as formatting tags.
+  → Tell From Golden Combs's author which texts these are (the names above are their keys in the mod's lang file): a > that isn't part of a tag has to be written &gt;, and a < as &lt;.
+• 1 text(s) whose places for values don't fit
+  nearbyflowers in uk: leaves out {1}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+• For From Golden Combs's author: 113 saved field(s) don't start at zero
+  FromGoldenCombs.Util.Config.FGCServerConfig.ConfigVersion starts at 1.8
+  FromGoldenCombs.Util.Config.FGCServerConfig.SkepDaysToHarvestIn30DayMonths starts at 7
+  FromGoldenCombs.Util.Config.FGCServerConfig.ClayPotDaysToHarvestIn30DayMonths starts at 7
+  FromGoldenCombs.Util.Config.FGCServerConfig.LangstrothDaysToHarvestIn30DayMonths starts at 3.5
+  FromGoldenCombs.Util.Config.FGCServerConfig.MaxStackSize starts at 6
+  FromGoldenCombs.Util.Config.FGCServerConfig.baseframedurability starts at 32
+  FromGoldenCombs.Util.Config.FGCServerConfig.minFramePerCycle starts at 2
+  FromGoldenCombs.Util.Config.FGCServerConfig.maxFramePerCycle starts at 3
+  FromGoldenCombs.Util.Config.FGCServerConfig.showcombpoptime starts at true
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepBaseChargesPerDay starts at 2
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepMaxCropCharges starts at 60
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepCropRange starts at 5
+  ... and 101 more
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• From Golden Combs changes the game's code in 8 place(s), none of them changed by another mod
+  Block.GetAmbientSoundStrength: runs before it
+  BlockEntityBeehive.Initialize: runs after it
+  BlockEntityBeehive.OnBlockRemoved: runs after it
+  BlockEntityBeehive.OnBlockUnloaded: runs after it
+  BlockEntityBeehive.SpawnBeeParticles: runs before it
+  BlockEntityFruitTreePart.OnBlockInteractStop: runs before it
+  ... and 2 more
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about From Golden Combs (/doctor mod fromgoldencombs)
+
+== Knapster 4.2.0 ==
+• Knapster changes the game's code in 20 place(s), none of them changed by another mod
+  BlockEntityAnvil.OnUseOver: runs before it
+  BlockEntityClayForm.OnUseOver: runs before it
+  BlockEntityKnappingSurface.OnUseOver: runs before it
+  BlockEntityQuern.get_GrindSpeed: runs after it
+  BlockPan.OnHeldInteractStep: rewrites it
+  BlockPan.OnHeldInteractStop: runs before it
+  ... and 14 more
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Knapster (/doctor mod knapster)
+
+== ProspectTogether 2.2.1 ==
+• For ProspectTogether's author: 2 saved field(s) don't start at zero
+  ProspectTogether.Shared.PlayerSharesProspectingPacket.GroupId starts at -1
+  ProspectTogether.Shared.PlayerRequestsInfoForGroupPacket.GroupId starts at -1
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+Everything about ProspectTogether (/doctor mod prospecttogether)
+
+== Real Smoke 2.0.0 ==
+• Real Smoke changes the game's code in 4 place(s), none of them changed by another mod
+  BlockBunchOCandles.OnAsyncClientParticleTick: runs after it
+  BlockEntityBeeHiveKiln.OnClientTick50ms: rewrites it
+  BlockEntityStoneCoffin.onClientTick50ms: rewrites it
+  ServerWorldMap.MarkBlockEntityDirty: runs after it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Real Smoke (/doctor mod realsmoke)
+
+== Sortable Storage 3.0.0 ==
+• Sortable Storage changes the game's code in 1 place(s), none of them changed by another mod
+  GuiDialogBlockEntityInventory..ctor: runs after it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Sortable Storage (/doctor mod sortablestorage)
+
+== Translocator Engineering Redux 1.6.7 ==
+• Translocator Engineering Redux changes the game's code in 1 place(s), none of them changed by another mod
+  BlockEntityStaticTranslocator.DoRepair: runs before it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+Everything about Translocator Engineering Redux (/doctor mod translocatorengineeringredux)
+
+== VS Roofing Mod 2.1.2 ==
+• For VS Roofing Mod's author: 1 saved field(s) don't start at zero
+  VSRoofing.ConfigData.SimpleSelectionBoxesWhileBuilding starts at true
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+Everything about VS Roofing Mod (/doctor mod vsroofing)
+
+== The other mods ==
+✓ 10 mod(s) have nothing against them
+  BloodTrail, CarryOnLib, Fauna of the Stone Age: Pantherinae, Millwright, Primitive Survival, PurposefulStorage, Stone Bake Oven, Tailor's Delight, Tankards, Goblets and More!, Vintage Doctor
+Every mod at a glance (/doctor mods)
+Every page is a command: /doctor crash, perf, mods, mod [mod id], log [mod id], startup, files, patches, changes, world, item [code], craft [code], bugreport [mod id], api. A fix: /doctor fix [id] [argument].

@@ -1,0 +1,199 @@
+The world (the game's built-in server)
+✓ No crash reports: the game hasn't crashed on this side.
+  {{folder|logs||Open the Logs folder}}
+⚠ 5 mod(s) were left out because something they need is missing: bricklayers (needs em@3.8.0), configlib (needs vsimgui@1.2.0), noticeboard (needs attributerenderinglibrary@3.2.0), vinconomy (needs commercially@0.1.1), wool (needs shearlib@1.3.0)
+  The game doesn't load a mod whose requirements aren't met, so nothing of these mods is in the game.
+  → Install what they need (the name after 'needs' is a mod id, with the lowest version that will do), or remove them.
+  {{url|https://mods.vintagestory.at/list/mod?text=em||Find em on the Mod DB}} {{url|https://mods.vintagestory.at/list/mod?text=vsimgui||Find vsimgui on the Mod DB}} {{url|https://mods.vintagestory.at/list/mod?text=attributerenderinglibrary||Find attributerenderinglibrary on the Mod DB}} {{url|https://mods.vintagestory.at/list/mod?text=commercially||Find commercially on the Mod DB}} {{url|https://mods.vintagestory.at/list/mod?text=shearlib||Find shearlib on the Mod DB}}
+• 1 recipe(s) or drop(s) name things that don't exist, by the mod of the missing thing: fromgoldencombs (1)
+    fromgoldencombs:langstrothside-veryaged
+  The game skips those recipes. Usually the mod expects another mod (or another version of one) to be installed.
+  {{open|startup||Everything from start-up}}
+⚠ Doctor Example: An example pump jammed
+  [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+  This line in the log comes from the example mod; the JSON example mod knows what it means.
+  → Nothing to do: it is only an example.
+  {{fix|s:doctorexamplejson:pump-jammed/fix||Start the example's config afresh}}
+✓ No errors in the log this session (3 kind(s) of warnings, 5 line(s)).
+  {{open|log||Every error and warning}} {{folder|logs|server-main.log|Open server-main.log}}
+• Log deep scan: Alchemy wrote 1 kind(s) of ordinary line(s) that sound like trouble (1 line(s))
+  [Alchemy] Combat Overhaul weapon buff system not found; weapon coatings will use legacy behaviour only. (Is the buff-system mod installed and is the type name correct for your version?)
+  The mod didn't mark these as errors, so they may be nothing: a setting it filled in by itself, something it skipped on purpose. They are worth a look when the mod misbehaves.
+  {{open|deepscan|alchemy|Log deep scan: Alchemy}} {{folder|logs|server-main.log|Open server-main.log}}
+✓ The server keeps up: a tick every 33.7 ms (30 a second).
+  Last minute: average 33.7 ms, 95% under 35 ms, worst 56 ms (151 ticks).
+  {{fix|s:doctor:profile|20|Measure where the time goes (20 seconds)}}
+✓ 17 creatures and things loaded (0 items on the ground), 392 chunks, 0 player(s).
+  Most of: game:chicken 8, game:fox 4, game:hare 2, game:goat 2, capreolinae:cervidae 1
+  392 chunks loaded for 0 player(s).
+✓ Nothing found that mods leave running or let pile up.
+✓ 85.0 GB free where the world is saved.
+  The save file is 4 KB.
+✓ Nothing in this world comes from a mod that isn't installed.
+✓ Time runs at the normal pace.
+✓ Nobody is online whose backpack could be looked at for bag slots their game doesn't know of.
+✓ No player is stranded in a dimension whose mod is gone.
+✓ No recipe for the anvil, the barrel, clay forming, knapping, cooking or alloying is marked as off while the game still uses it (1711 looked at).
+✓ Drops, trades and loot: the 28642 things named are all in the game.
+✓ No world setting is in a state the game only half keeps to (hidden coordinates, recipes for one class, fire spread).
+✓ No mod keeps a dimension of its own.
+• 3 name(s) of groups of structures are used by more than one mod
+  gates: the game itself, BetterRuins
+  trader-outpost: the game itself, BetterTraders
+  trader-plains: the game itself, BetterTraders
+  Locator maps and the game's commands find structures by their group's name, so they can't tell these apart.
+✓ Nothing wrong found with how new land is made (138 group(s) of structures from mods, 738 structure file(s) of theirs).
+✓ Every block and item that needs code has it.
+✓ No mod tries to change a file that isn't there.
+⚠ 143 recipe(s) have exactly the same ingredients as another recipe that makes something else
+  [[block:game:woodbucket]], [[item:game:flour-spelt]]:
+    [[item:game:dough-spelt]]  (the game itself, dough)
+    [[item:butchering:blooddough-spelt]]  (Butchering, blooddough)
+    [[item:game:dough-spelt]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    [[item:game:dough-spelt]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    [[item:game:dough-spelt]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    [[item:game:dough-spelt]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  [[block:game:woodbucket]], [[item:game:flour-rice]]:
+    [[item:game:dough-rice]]  (the game itself, dough)
+    [[item:butchering:blooddough-rice]]  (Butchering, blooddough)
+    [[item:game:dough-rice]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    [[item:game:dough-rice]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    [[item:game:dough-rice]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    [[item:game:dough-rice]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  [[block:game:woodbucket]], [[item:game:flour-flax]]:
+    [[item:game:dough-flax]]  (the game itself, dough)
+    [[item:butchering:blooddough-flax]]  (Butchering, blooddough)
+    [[item:game:dough-flax]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    [[item:game:dough-flax]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    [[item:game:dough-flax]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    [[item:game:dough-flax]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  [[block:game:woodbucket]], [[item:game:flour-rye]]:
+    [[item:game:dough-rye]]  (the game itself, dough)
+    [[item:butchering:blooddough-rye]]  (Butchering, blooddough)
+    [[item:game:dough-rye]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    [[item:game:dough-rye]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    [[item:game:dough-rye]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    [[item:game:dough-rye]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  [[block:game:woodbucket]], [[item:game:flour-cassava]]:
+    [[item:game:dough-cassava]]  (the game itself, dough)
+    [[item:butchering:blooddough-cassava]]  (Butchering, blooddough)
+    [[item:game:dough-cassava]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-natural-clean)
+    [[item:game:dough-cassava]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-boiled-rain-clean)
+    [[item:game:dough-cassava]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-distilled-clean)
+    [[item:game:dough-cassava]]  (Hydrate Or Diedrate, -HoD-dough-waterportion-fresh-rain-clean)
+  ... and 138 more
+  The crafting grid can only offer one result for one set of ingredients, so only one of each pair can ever be crafted. This happens when two mods each add a recipe without knowing of the other.
+  → Many mods can switch single recipes off in their config. Otherwise tell both authors: one of them has to change an ingredient.
+  {{open|clashes||All clashes between mods}}
+• Doctor Example (JSON) and Doctor Example don't get on
+  Nothing is really wrong: the two example mods say they clash so the doctor has a clash to show.
+  Doctor Example (JSON) says so itself (in its vintagedoctor.json).
+  {{open|mod|doctorexamplejson|Doctor Example (JSON)'s page}} {{open|mod|doctorexample|Doctor Example's page}}
+✓ 528 JSON patches in 490 files, no two mods replacing the same thing.
+✓ Every mod's blocks and items have names.
+⚠ Fauna of the Stone Age: Capreolinae names 2 sound(s) that aren't there
+  capreolinae:sounds/creature/alces/babyscared: named by creature capreolinae:cervidae-alceini-baby-female-alcesalces (fleeentity sound), capreolinae:cervidae-alceini-baby-female-alcesalces (fleeentity sound) and 22 more
+  capreolinae:sounds/creature/hydropotes/call: named by creature capreolinae:cervidae-capreolini-adult-female-hydropotesinermis (idle sound), capreolinae:cervidae-capreolini-adult-male-hydropotesinermis (idle sound)
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  {{open|sounds|capreolinae|Fauna of the Stone Age: Capreolinae's sounds}}
+• Footprints: 2 of its texts have formatting tags out of place
+  Also footprints:Config.Hint.ToggleDomesticated: a > with no < before it, at character 47: ... for domesticated animals. (Gen > 0) (Need restart)
+  Also footprints:Config.Hint.BabySize: a > with no < before it, at character 59: ... baby animals. (x0.75) | False => normal size
+  Nothing in this session's errors was traced to these texts, but each would make the game write an error when it shows it: the game reads < and > in texts as formatting tags.
+  → Tell Footprints's author which texts these are (the names above are their keys in the mod's lang file): a > that isn't part of a tag has to be written &gt;, and a < as &lt;.
+• From Golden Combs: 1 of its texts have formatting tags out of place
+  Also fromgoldencombs:langstrothguide-text: </i> while <strong> is still open, at character 5789: ...lot, not your inventory slot!</i></strong><br><br> <font...
+  Nothing in this session's errors was traced to these texts, but each would make the game write an error when it shows it: the game reads < and > in texts as formatting tags.
+  → Tell From Golden Combs's author which texts these are (the names above are their keys in the mod's lang file): a > that isn't part of a tag has to be written &gt;, and a < as &lt;.
+• Alchemy: 3 text(s) whose places for values don't fit
+  effect-lose in cs: leaves out {0}
+  effect-lose in es-419: leaves out {0}
+  effect-lose in ru: leaves out {0}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+• From Golden Combs: 1 text(s) whose places for values don't fit
+  nearbyflowers in uk: leaves out {1}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+✓ No creatures piling up (17 loaded).
+  Something that only ever grows shows after a while: 0 of 30 minutes watched so far.
+✓ No listeners piling up (20 of mods' in use).
+  Something that only ever grows shows after a while: 0 of 30 minutes watched so far.
+✓ What the game and the mods keep in the save is small: 5 thing(s), 1.6 MB in all.
+✓ The marks on the map all belong to somebody (0).
+✓ No mod seems to clear its data before the last save (4 listen for it).
+• For chiseltools's author: 19 saved field(s) don't start at zero
+  chisel.src.DoorData.name starts at "Door"
+  chisel.src.TriggerSettings.minTimeBetweenTrigger starts at 100
+  chiseltools.src.ChiselProjectorData.scale starts at 16
+  chiseltools.src.ChiselProjectorData.r starts at 1
+  chiseltools.src.ChiselProjectorData.g starts at 1
+  chiseltools.src.ChiselProjectorData.b starts at 1
+  chiseltools.src.ChiselProjectorData.a starts at 0.5
+  chiseltools.src.ChiselProjectorData.glow starts at 64
+  chiseltools.src.ChiselProjectorData.ShouldRenderBig starts at true
+  chiseltools.src.ChiselProjectorData.ShouldRenderSmall starts at true
+  chisel.src.ChiselToolLoader.ChiselToolServerData.handPlanerBaseDurabilityUse starts at 1
+  chisel.src.ChiselToolLoader.ChiselToolServerData.handPlanerBaseDurabilityMultiplier starts at 0.00625
+  ... and 7 more
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• For Coinage's author: 4 saved field(s) don't start at zero
+  Coinage.Packets.NetworkOpenDialog.AdminDialog starts at 1
+  Coinage.Classes.Config.CreateCoinPrivilege starts at "useblock"
+  Coinage.Classes.Config.RequiredHammerToolTier starts at 3
+  Coinage.Classes.Config.HammerCooldownMilliseconds starts at 1000
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• For From Golden Combs's author: 113 saved field(s) don't start at zero
+  FromGoldenCombs.Util.Config.FGCServerConfig.ConfigVersion starts at 1.8
+  FromGoldenCombs.Util.Config.FGCServerConfig.SkepDaysToHarvestIn30DayMonths starts at 7
+  FromGoldenCombs.Util.Config.FGCServerConfig.ClayPotDaysToHarvestIn30DayMonths starts at 7
+  FromGoldenCombs.Util.Config.FGCServerConfig.LangstrothDaysToHarvestIn30DayMonths starts at 3.5
+  FromGoldenCombs.Util.Config.FGCServerConfig.MaxStackSize starts at 6
+  FromGoldenCombs.Util.Config.FGCServerConfig.baseframedurability starts at 32
+  FromGoldenCombs.Util.Config.FGCServerConfig.minFramePerCycle starts at 2
+  FromGoldenCombs.Util.Config.FGCServerConfig.maxFramePerCycle starts at 3
+  FromGoldenCombs.Util.Config.FGCServerConfig.showcombpoptime starts at true
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepBaseChargesPerDay starts at 2
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepMaxCropCharges starts at 60
+  FromGoldenCombs.Util.Config.FGCServerConfig.skepCropRange starts at 5
+  ... and 101 more
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• For ProspectTogether's author: 2 saved field(s) don't start at zero
+  ProspectTogether.Shared.PlayerSharesProspectingPacket.GroupId starts at -1
+  ProspectTogether.Shared.PlayerRequestsInfoForGroupPacket.GroupId starts at -1
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• For Rustbound Magic's author: 7 saved field(s) don't start at zero
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTFOOD1_BASE_MANACOST starts at 14
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTHOE1_BASE_MANACOST starts at 10
+  rustboundmagic.src.system.PCSyncSpellConfigsAtLoginSettingsConjuration.SUMMONOBJECTSHOVEL1_BASE_MANACOST starts at 14
+  rustboundmagic.src.system.gateways.ExtraGatewayInfoRM.Id starts at " "
+  rustboundmagic.src.system.gateways.ExtraGatewayInfoRM.EffectedPlayerID starts at " "
+  rustboundmagic.src.system.effects.BuffTimersRM.Id starts at " "
+  rustboundmagic.src.system.effects.BuffTimersRM.EffectedPlayerID starts at " "
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• For VS Roofing Mod's author: 1 saved field(s) don't start at zero
+  VSRoofing.ConfigData.SimpleSelectionBoxesWhileBuilding starts at true
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• Doctor Example: 1 kind(s) of messages from the example mod this session
+  {{folder|logs|server-main.log|Open server-main.log}}
+⚠ Doctor Example: 3 example pumps are jammed
+  pump at 10 5 10
+  A pump jams when its outlet is blocked.
+  → Clear the outlets, or let the doctor restart the pumps.
+  {{fix|s:doctorexample:unjam|all|Restart the example pumps}}
+  1 message(s) from this mod in the log
+• Doctor Example: 2 example tanks are half empty
+  tank at 10 3 10
+  tank at 12 3 10
+  → Fill them from a pump.
+  {{fix|s:bus:doctorexample:fill||Fill the example tanks}}
+• Doctor Example: The example mod started
+  reported with ReportIncident
+  Last at 2026-12-30 17:55.

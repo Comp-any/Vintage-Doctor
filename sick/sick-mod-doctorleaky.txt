@@ -1,0 +1,92 @@
+== Doctor Leaky ==
+• Doctor Leaky 1.0.0, by demonic69
+  Mod id doctorleaky; Code mod; runs on: Server; file doctorleaky
+  Leaves everything behind on purpose: Vintage Doctor's test checks that each of it is found.
+  Find Doctor Leaky on the Mod DB (https://mods.vintagestory.at/list/mod?text=Doctor%20Leaky)
+✓ Everything it needs is there (1).
+  The game: wants 1.22.0 or newer, this is 1.22.7
+✓ In the game from this mod: 0 blocks, 0 items, 1 creatures.
+✖ Doctor Leaky uses the dimension number 1500, which a world has no room for
+  Its land would be kept as dimension 476's, which nobody has said is theirs, and would not be found again under its own number.
+  Nothing is loaded there now.
+  The save has room for the numbers 0 to 1023. Of a higher one it keeps only what is left after taking off 1024 as often as that goes, so the land ends up in another dimension's place. Sounds the server sends are silent from 1024 up, and from 2048 up land already gets mixed up in memory.
+  → Don't go there until the mod uses another number: look for one in its settings, or tell its author. A mod may use 10 to 1023, and low numbers are better. Make a copy of the world first if somebody has been there already.
+• Doctor Leaky uses a dimension number the game may want for itself: 4
+  The game uses 0 (the world), 1 and 2 itself. It uses 3 to 9 for nothing now, but nothing says that it won't, and mods that hand out numbers by themselves start at 10. Nothing is wrong today; an update of the game could change that.
+• Doctor Leaky keeps a dimension under a high number: 700
+  This isn't a fault, and nothing is damaged by it. A dimension's number is its height, and the higher it is the coarser the game places what is only heard and seen there: sounds, flames, dust and the frames round blocks can be up to a whole block out of place. Walking, building and the land itself are exact everywhere.
+  → If flames or dust show beside their block, this is why. The number can't be changed in a world that has land there; for new worlds a number below 64 is best.
+• It keeps a dimension of its own under the number 4, 700, 1500.
+⚠ Doctor Leaky: 3 text(s) whose places for values don't fit
+  raid-over in de: has {1}, which the English text doesn't have
+  raid-coming in de: leaves out {0}
+  raid-gap in English: skips {1}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+⚠ Doctor Leaky has more and more creatures in the world: 0 became 120 in 0 minutes, and there were never fewer
+  Which kinds: raider (123)
+  123 of them around 1, 118, 1
+  Neither players nor loaded land became more in that time, so it isn't new land bringing its animals. Creatures that never leave cost time every tick, and they are saved with the world, so they are still there after a restart.
+  → Update Doctor Leaky. If it goes on, tell its author with the copy button: whatever makes these creatures doesn't take them away again.
+⚠ 123 creatures of one kind (doctorleaky:raider) stand on one spot, at 1, 118, 1
+  So many within four blocks push each other about all the time, which slows the server. A spawner or a mod that puts creatures in the same place over and over does this; so can a very full pen.
+  → Go and look. If a mod put them there, tell its author with the copy button.
+⚠ Doctor Leaky keeps 1.4 MB in the save under one name
+  The name it is kept under: doctorleaky-ledger
+  All of this stays in memory and is written again at every save, which stops the game for a moment. A list without an end (a history, every place ever visited) grows until saving is slow.
+  → Update Doctor Leaky. If it stays large, tell its author with the copy button: whatever it keeps needs a limit.
+• Doctor Leaky may lose the last changes when the world closes. This may be normal for this mod
+  DoctorLeaky.DoctorLeakySystem.Save stores what is in ledger, and DoctorLeaky.DoctorLeakySystem.Dispose empties that first
+  When a world closes, the game first tells every mod to clear up and only then saves. This mod's code stores its data when the world is saved, but seems to throw it away while clearing up, so what changed since the last autosave would be lost.
+  The doctor only sees this from the code. If the mod also stores its data whenever something changes, or what it clears isn't what matters, nothing is lost and there is nothing to do.
+  → If something of Doctor Leaky's is ever a few minutes old after a restart, tell its author with the copy button. Otherwise leave it.
+⚠ Doctor Leaky asks the game to call more and more of its code: 1 listeners became 401 in 0 minutes
+  411×  DoctorLeaky.DoctorLeakySystem.StartServerSide
+  A mod asks the game to call a method every so often, until it takes that back. Asked for again and again and never taken back, the same work is done more times every tick, and the game gets slower the longer it runs. A restart puts it right for a while.
+  → Update Doctor Leaky. If it goes on, tell its author with the copy button: the methods above are the ones to look at.
+⚠ Doctor Leaky left 12 listeners behind for blocks or creatures that are gone
+  12×  DoctorLeaky.LeakyMachine.Turn
+  A machine or a creature asked the game to call it every so often and didn't take that back when it was broken, unloaded or removed. The game goes on calling it and can't clear it from memory; each one that is unloaded and loaded again adds another.
+  → Update Doctor Leaky. If it goes on, tell its author with the copy button: the methods above are the ones to look at.
+⚠ Doctor Leaky runs commands that other players' games send it
+  DoctorLeaky.Risky.Obey
+  The text of a message from another player's game is run as it is, as a chat or console command. Whoever changes their own game can send any command, and it runs with the rights of the player or server that receives it: an admin's, for example. That is the hole the Waypoint Together mods were blocked for.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+⚠ Doctor Leaky contacts websites and also loads code from outside the mod
+  DoctorLeaky.Risky.Fetch
+  With both, the mod could fetch new code and run it without a new version of the mod ever being released. Few mods need that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+⚠ Doctor Leaky can close the game because of other mods
+  DoctorLeaky.Risky.Jealous: betterraids
+  DoctorLeaky.Risky.Inspect
+  The code that closes the game is reached from the place that asks which mods are there, or that reads other mods' code. A mod that only wants to say it doesn't fit with another one can do so without closing the game.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+⚠ Doctor Leaky hides its code and also does something risky
+  DoctorLeaky.Risky.Fetch; DoctorLeaky.Risky.Leave; DoctorLeaky.Risky.Obey; DoctorLeaky.Risky.Scrambled; DoctorLeaky.Risky.Tidy: client-crash.log
+  Its names or texts are scrambled so that nobody can read what it does. Some authors only want to keep others from copying their work, but this mod also does what is listed here, and nobody can check why.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+⚠ Doctor Leaky can close the game and also handles the game's crash reports
+  DoctorLeaky.Risky.Tidy: client-crash.log; DoctorLeaky.Risky.Leave
+  A mod that can close the game and also touches its crash reports could make a crash look like something else, or leave no trace of it. Tools that help with crashes do this too, so look at what the mod is for.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+• What Doctor Leaky is able to do
+  runs commands put together from messages of other players' games: DoctorLeaky.Risky.Careful
+  contacts websites or other computers: doctorleaky.example.org
+  loads code from files or memory while it runs: DoctorLeaky.Risky.Fetch
+  can close the game or other programs: DoctorLeaky.Risky.Leave
+  reads the code of mods or programs: DoctorLeaky.Risky.Scrambled
+  handles the game's crash reports: DoctorLeaky.Risky.Tidy: client-crash.log
+  hides its code (it is obfuscated): DoctorLeaky.dll: 11 of 36 names can't be read
+  Read from the mod's files, without running them. These are things its code can do, not things it did wrong: many good mods open a web page or start a program.
+• For Doctor Leaky's author: 3 saved field(s) don't start at zero
+  DoctorLeaky.LeakyNotes.Level starts at 3
+  DoctorLeaky.LeakyNotes.On starts at true
+  DoctorLeaky.LeakyNotes.Names is a list or table that starts with 1 thing(s) in it
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+
+== Errors and warnings from Doctor Leaky ==
+✓ Nothing from Doctor Leaky in the log this session.
+
+== Next ==
+Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) A report about Doctor Leaky (/doctor bugreport doctorleaky) What would be lost without Doctor Leaky? (/doctor without doctorleaky) Every mod at a glance (/doctor mods) Back to the check-up (/doctor)
