@@ -86,6 +86,8 @@ def main():
         return 0
     lang = json.load(open("assets/vintagedoctor/lang/en.json", encoding="utf-8"))
     problems = []
+    twice = json.load(open("assets/vintagedoctor/lang/en.json", encoding="utf-8"), object_pairs_hook=lambda pairs: [k for k, _ in pairs])
+    for key in sorted({k for k in twice if twice.count(k) > 1}): problems.append(f"{key}: written twice in the file; the game takes the last")
     for key, args in sorted(used.items()):
         text = lang.get(key)
         if text is None: problems.append(f"missing: {key} ({args} values)"); continue

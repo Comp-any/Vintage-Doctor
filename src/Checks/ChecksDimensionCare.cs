@@ -80,6 +80,8 @@ namespace VintageDoctor
         public static void LeftoverLand(DoctorContext x, bool full)
         {
             if (!(x.Api is ICoreServerAPI) || x.Doctor.SavedLand == null) return;
+            // (what is loaded this moment counts as used, not what was at the last look)
+            if (x.Doctor.SavedLand.Counted != null) DimensionUse.InUse((ICoreServerAPI)x.Api, true);
             LeftoverCards(x, full, x.Doctor.SavedLand, x.Doctor.SavedLand.Counted, x.Doctor.DimensionClaims());
         }
 
@@ -136,7 +138,7 @@ namespace VintageDoctor
             {
                 var kept = counted.Where(kv => !DimensionUse.IsGames(kv.Key)).OrderBy(kv => kv.Key).ToList();
                 x.Ok(x.T("land-left-none"));
-                if (full) foreach (var kv in kept.Take(40)) x.Detail(x.T("land-kept", kv.Key, NameList(x, claims.Where(c => c.Dimension == kv.Key).Select(c => x.ModName(c.ModId)).Distinct().ToList()), kv.Value.Pieces, Size(kv.Value.Bytes)));
+                if (full) foreach (var kv in kept.Take(40)) x.Detail(x.T("land-kept", kv.Key, NameList(x, claims.Where(c => (c.Dimension & SavedLand.Numbers - 1) == kv.Key).Select(c => x.ModName(c.ModId)).Distinct().ToList()), kv.Value.Pieces, Size(kv.Value.Bytes)));
             }
             if (full && !land.Counting && !land.Busy) x.FixButton(FixCountLand, "", x.T("btn-count-land-again"));
         }
@@ -198,7 +200,7 @@ namespace VintageDoctor
             if (p?.Result == null || ticks <= 0) return;
             if (p.Clocks < 8)
             {
-                x.Info(x.T("places-notmeasured"));
+                x.Info(x.T("slowplaces-notmeasured"));
                 if (p.Error != null) x.Detail(p.Error);
                 return;
             }
@@ -206,11 +208,11 @@ namespace VintageDoctor
             var numbers = all.Select(kv => kv.Key).Union(p.LandAfter?.Keys ?? Enumerable.Empty<int>()).ToList();
             if (!numbers.Any(d => d != 0)) return;
             double Ms(long t) => TickProfile.Ms(t) / ticks;
-            string Name(int d) => d == 0 ? x.T("places-world") : claims.FirstOrDefault(c => c.Dimension == d) is { } c ? x.T("places-mods", d, x.ModName(c.ModId))
-                : DimensionUse.IsGames(d) ? x.T("places-games", d) : x.T("places-nobodys", d);
+            string Name(int d) => d == 0 ? x.T("slowplaces-world") : claims.FirstOrDefault(c => c.Dimension == d) is { } c ? x.T("slowplaces-mods", d, x.ModName(c.ModId))
+                : DimensionUse.IsGames(d) ? x.T("slowplaces-games", d) : x.T("slowplaces-nobodys", d);
             var most = all.Where(kv => kv.Key != 0).Select(kv => (d: kv.Key, ms: Ms(kv.Value.Total))).DefaultIfEmpty((d: 0, ms: 0)).First();
             bool heavy = most.d != 0 && most.ms >= Math.Max(4, work * 0.3);
-            string title = heavy ? x.T("places-heavy", Name(most.d), N(most.ms, "0.0"), N(work > 0 ? most.ms * 100 / work : 0, "0")) : x.T("places-title");
+            string title = heavy ? x.T("slowplaces-heavy", Name(most.d), N(most.ms, "0.0"), N(work > 0 ? most.ms * 100 / work : 0, "0")) : x.T("slowplaces-title");
             if (heavy) x.Warn(title); else x.Info(title);
             if (heavy) x.About(claims.Where(c => c.Dimension == most.d).Select(c => c.ModId).Take(1).ToArray());
             foreach (int d in numbers.Take(12))
@@ -220,9 +222,9 @@ namespace VintageDoctor
                 int land = 0, fresh = 0;
                 p.LandAfter?.TryGetValue(d, out land);
                 p.LandNew?.TryGetValue(d, out fresh);
-                x.Detail(x.T("places-line", Name(d), N(Ms(cost.Total), "0.00"), N(Ms(cost.Ticks[PlaceWatch.Creatures]), "0.00"), N(Ms(cost.Ticks[PlaceWatch.Machines]), "0.00"), N(Ms(cost.Ticks[PlaceWatch.Blocks]), "0.00"), land, fresh));
+                x.Detail(x.T("slowplaces-line", Name(d), N(Ms(cost.Total), "0.00"), N(Ms(cost.Ticks[PlaceWatch.Creatures]), "0.00"), N(Ms(cost.Ticks[PlaceWatch.Machines]), "0.00"), N(Ms(cost.Ticks[PlaceWatch.Blocks]), "0.00"), land, fresh));
             }
-            x.Explain(x.T("places-why"));
+            x.Explain(x.T("slowplaces-why"));
         }
 
         // ---------------------------------------------------------------- drops and trades that aren't there

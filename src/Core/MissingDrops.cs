@@ -126,7 +126,7 @@ namespace VintageDoctor
         {
             var named = new List<(bool, AssetLocation)>();
             if (!(list?.Token is JArray)) return named;
-            foreach (JsonObject one in list.AsArray(Array.Empty<JsonObject>()))
+            foreach (JsonObject one in list.AsArray())
             {
                 if (!(one?.Token is JObject)) continue;
                 bool block = !string.Equals(one["type"].AsString("block"), "item", StringComparison.OrdinalIgnoreCase);
