@@ -45,6 +45,7 @@ namespace VintageDoctor
             if (overloads.Count > 0) x.Detail(x.T("perf-overloads", overloads.Count, worstOverload, recentOverloads));
             ProfileButtons(x);
 
+            if (full) Guarded(x, "freezes", () => FreezeCheck(x, true));
             Entities(x, sapi, full);
             if (!x.SameProcess) Memory(x, full);
             if (full || x.Doctor.Profile.HasResult || x.Doctor.Profile.Running) ProfileResult(x, full);

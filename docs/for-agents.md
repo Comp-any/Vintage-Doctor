@@ -47,7 +47,7 @@ button that copies it all for a report.
   said once. The server's half needs the `controlserver` privilege.
 - **Pages** (each also a command, `/doctor <page> [argument]`):
   - `crash`, `perf`, `mods`, `mod <id>`, `log [id]`, `startup`, `files`, `patches`, `clashes`, `changes`, `world`;
-  - `item [code]`, `block`, `craft [code]`, `hotkeys`, `network`, `leaks`, `safety`, `bugreport [id]`, `api`;
+  - `item [code]`, `block`, `craft [code]`, `hotkeys`, `network`, `leaks`, `safety`, `search`, `undo`, `nextgame`, `without <id>`, `bugreport [id]`, `api`;
   - plus any page a mod adds (`emc`, `farrelief`).
 
   `/doctor fix <id> [argument]` runs a fix.

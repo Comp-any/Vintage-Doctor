@@ -167,6 +167,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("world settings the game only half keeps to", () => HalfKeptSettingsTests(t, doctor, sapi));
             t.Guard("what piles up", () => PileTests(t, doctor, sapi, folder));
             t.Guard("what mods leave behind and keep", () => LeakTests(t, doctor, sapi, folder));
+            t.Guard("the search for a bad mod, freezes, the next version, a mod taken out", () => ChangeTests(t, doctor, sapi, folder));
             if (ci) t.Guard("fixes on the real server", () => RealFixes(t, doctor, sapi));
             else t.Skip("fixes on the real server", "only with SelfTestOnStart");
 
@@ -1081,6 +1082,9 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                 int wait = PileWatch.GoneForMs;
                 try { PileWatch.GoneForMs = 0; doctor.Piles.Look(); doctor.Piles.Look(); }
                 finally { PileWatch.GoneForMs = wait; }
+                string perf = SickPage(doctor, sapi, ev, folder, Checks.TopicPerf, "", "sick-freezes");
+                t.Check("sick: a mod that held the server up for four seconds is named, with the code whose turn it was, on the check-up and on the performance page",
+                    new[] { checkup, perf }.All(p => p.Contains("Doctor Crashy held the server up 1 time(s), for up to 4 seconds") && p.Contains("DoctorCrashySystem")), First(perf, "stood still") + " / " + First(perf, "at work in") + " / " + Newtonsoft.Json.JsonConvert.SerializeObject(doctor.Freezes.News()));
                 string leaks = SickPage(doctor, sapi, ev, folder, Checks.TopicLeaks, "", "sick-piles");
                 t.Check("sick: a block that is gone but still hears of events is told to its mod", leaks.Contains("Doctor Crashy left 1 thing(s) running") && leaks.Contains("LostBox: it is still told of the game's events"),
                     First(leaks, "LostBox") + " " + doctor.Piles.Error);
@@ -3161,12 +3165,17 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             string items = doctor.RunFix("doctor:remove-items", "", null, "en", ev);
             t.Check("real fix: removing dropped items runs", !items.StartsWith(DoctorReport.WarnMark), items);
             t.Check("real fix: a loaded mod's file can't be moved by a made-up argument", doctor.RunFix("doctor:move-file", "9/whatever.zip", null, "en", ev).StartsWith(DoctorReport.WarnMark));
+            UndoTests(t, doctor, sapi, name, path, ev);
             // Switching a mod off on a dedicated server goes through the server's own config.
             ModEntry victim = ev.Mods.UserMods.FirstOrDefault(m => m.Id == "doctorexamplejson") ?? ev.Mods.UserMods.FirstOrDefault(m => m.Id != DoctorApi.ModId && !m.Id.StartsWith("doctorexample"));
             if (victim != null && sapi.Server.IsDedicated)
             {
                 string off = doctor.RunFix("doctor:disable-mod", victim.Id, null, "en", ev);
                 t.Check("real fix: switching a mod off on a dedicated server", !off.StartsWith(DoctorReport.WarnMark), off);
+                Undo.Change last = Undo.List(doctor).LastOrDefault();
+                string undone = doctor.RunFix(Checks.FixUndo, last?.Nr.ToString(), null, "en", ev);
+                t.Check("undo: the mod is switched on again, in the server's own list on the disk too", last?.Kind == "mod" && ModSwitches.Read(sapi)?.Contains(victim.Key) == false && !undone.StartsWith(DoctorReport.WarnMark)
+                    && !File.ReadAllText(Path.Combine(Vintagestory.API.Config.GamePaths.Config, "serverconfig.json")).Contains("\"" + victim.Key + "\""), undone);
             }
             else t.Skip("real fix: switching a mod off", "no other mod loaded, or not a dedicated server");
             t.Check("real fix: the doctor won't switch itself off", doctor.RunFix("doctor:disable-mod", DoctorApi.ModId, null, "en", ev).StartsWith(DoctorReport.WarnMark));

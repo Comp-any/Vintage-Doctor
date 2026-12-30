@@ -61,6 +61,7 @@ namespace VintageDoctor
             // With the server measuring too, its answer opens the page; alone, this game does.
             Net.OnFinished = _ => { if (dialog != null && dialog.IsOpened() && !ServerAnswers) OpenDoctor(Checks.TopicNetwork, ""); };
             Leak = new LeakWatch(api, Snapshot);
+            Next = new NextGame(DataFolder);
             api.Event.RegisterGameTickListener(_ => Leak.Tick(), 5000);
             // While a measured run goes (this game's or the server's), the window counts it down.
             api.Event.RegisterGameTickListener(_ => ShowProfileCountdown(), 500);
@@ -83,6 +84,7 @@ namespace VintageDoctor
             // Tell the server this game has the doctor, so /doctor there can open the window here.
             api.Event.LevelFinalize += () =>
             {
+                try { SearchInWorld(); } catch (Exception e) { api.Logger.Error("[vintagedoctor] The search for a bad mod: {0}", e); }
                 // The creative tabs as this game has them, ready for when the server is asked for a page.
                 Task.Run(() => { try { myTabs = TabsHere(); } catch (Exception e) { api.Logger.Warning("[vintagedoctor] Could not read the creative tabs: {0}", e.Message); } });
                 try

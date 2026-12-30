@@ -53,6 +53,11 @@ namespace VintageDoctor
             SavedLand = new SavedLand(api, DimensionClaims, () => DimensionUse.Silent(api, DimensionClaims()));
             Backups = new BackupLook(api, () => SavedLand.SaveFile);
             LeftBlocks = new LeftBlocks(api);
+            ModBlocks = new LeftBlocks(api);
+            Next = new NextGame(DataFolder);
+            Freezes = new FreezeWatch(api, DataFolder, Snapshot);
+            if (Config.SelfTestOnStart) Freezes.LeastNow = 2;
+            api.Event.RegisterGameTickListener(_ => Freezes.Beat(), 1);
             // What is loaded where is looked at once a minute: a dimension something uses is never taken for left over.
             api.Event.RegisterGameTickListener(_ => DimensionUse.InUse(api, true), 60000);
             RegisterCommand(api);
@@ -67,6 +72,9 @@ namespace VintageDoctor
                 // A few seconds in, so the log holds the whole start-up.
                 api.Event.RegisterCallback(_ => StartupScan(), sickTest ? 15000 : 4000);
                 RememberSaveSizes();
+                try { SearchInWorld(); } catch (Exception e) { sapi.Logger.Error("[vintagedoctor] The search for a bad mod: {0}", e); }
+                // (what the start itself holds up isn't meant)
+                api.Event.RegisterCallback(_ => Freezes.Start(), Config.SelfTestOnStart ? 1000 : 60000);
                 // Once things have settled down, on a thread of its own. A very large save is only gone through when somebody asks.
                 if (!Config.SelfTestOnStart) api.Event.RegisterCallback(_ => Backups.Start(false), 150000);
                 if (!Config.SelfTestOnStart) api.Event.RegisterGameTickListener(_ => Backups.Start(false), 6 * 3600 * 1000);
@@ -317,10 +325,12 @@ namespace VintageDoctor
         void OnLandFinished() => OpenWhenDone(ref landAsker, Checks.TopicWorld);
 
         /// <summary>The same for work whose button remembers who pressed it.</summary>
-        public void OpenFor(string uid, string topic) => OpenWhenDone(ref uid, topic);
+        public void OpenFor(string uid, string topic, string arg = "") => OpenWhenDone(ref uid, topic, arg);
+        /// <summary>On whichever side was asked: this game's own window, or the one of the player who asked the server.</summary>
+        public void OpenWhereAsked(string uid, string topic) { if (capi != null) OpenDoctor(topic, ""); else OpenFor(uid, topic); }
 
         /// <summary>A measured run is done: the page it belongs to opens again on the game of whoever started it.</summary>
-        void OpenWhenDone(ref string asker, string topic)
+        void OpenWhenDone(ref string asker, string topic, string arg = "")
         {
             if (sapi == null) return;
             string uid = asker;
@@ -331,7 +341,7 @@ namespace VintageDoctor
                 var player = sapi.World.PlayerByUid(uid) as IServerPlayer;
                 bool has;
                 lock (gate) has = clientsWithDoctor.Contains(uid);
-                if (player != null && has && player.ConnectionState == EnumClientState.Playing) serverChannel.SendPacket(new DoctorOpenPacket { Topic = topic, Arg = "" }, player);
+                if (player != null && has && player.ConnectionState == EnumClientState.Playing) serverChannel.SendPacket(new DoctorOpenPacket { Topic = topic, Arg = arg }, player);
             }
             catch { }
         }

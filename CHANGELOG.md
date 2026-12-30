@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.23.0
+
+- **Find the bad mod by halves.** When something is wrong and nothing says which mod it is, `/doctor search` (also on the mods page) switches some of your mods off, asks after each start whether the trouble is still there, and goes on until one mod is left, or two that only make trouble together. The first try is without any mod, so you also learn when it isn't a mod at all. Mods that others need stay on with them.
+  - Exactly the mods that were on are switched on again at the end, when you stop halfway, and when the game crashes before there is a world. They are written down before anything is switched, in a plain text file too.
+  - A world that is opened without some of its mods loses what is in those mods' chests and machines. Use a new world or a copy. If you open your own, the doctor copies it to the Backups folder first, and doesn't let it open when it can't.
+  - In single player and on a dedicated server (by its admin, from the console too).
+- **When the server stood still.** A second thread notices when the server hangs for five seconds or more and writes down when, for how long, and what can be told of the reason: a mod's code whose turn it was, memory being cleaned up, the world being saved, or the whole computer. The check-up speaks of it only when there is something to do about it; the performance page has all of them.
+- **The next version of the game:** a page, from the mods page, that asks the Mod DB which of your mods have a release for it. Only when you press the button, at most twice a day; the mods' ids and the doctor's name and version are sent, nothing else. It is the only thing the doctor ever asks the internet.
+- **What would be lost without a mod:** a button on the mod's own page. Its blocks in the loaded land, chests and machines whose contents would be gone for good, creatures, dimensions, entries in the save, and the mods that need it.
+- **Changing back what the doctor changed:** `/doctor undo` (also on the page of the Mods folder and config files) lists files its buttons moved or mended, mods switched off and settings, each with a button that changes it back. Nothing is written over: what stands there now goes to the backups folder, and if it is newer than what the doctor left, it asks first.
+
 ## 1.22.0
 
 - **The check-up begins with one sentence:** all is well, or the one thing to do first. It is chosen from the cards below it, the worst colour first and among those one you can do something about, so it never calls a game fine that has a red or yellow card.

@@ -240,9 +240,17 @@ namespace VintageDoctor
                     LeftBlocks.Kind k = doctor.LeftBlocks.Found.FirstOrDefault(f => f.Block == gone);
                     string world = Page(Checks.TopicWorld);
                     gone.IsMissing = false;
-                    for (int i = 0; i < 5; i++) ba.SetBlock(0, at.AddCopy(i, i % 2, 0));
                     t.Check("sick blocks left behind: all five are counted, with the nearest, and the world's page shows them", k != null && k.Count == 5 && k.Nearest.Equals(at) && world.Contains("doctorsick:wrongdrop: 5, the nearest at"), k?.Count + " at " + k?.Nearest + " of " + doctor.LeftBlocks.Pieces + " pieces; " + First(world, "the nearest at"));
-                    Over();
+                    string said = doctor.RunFix(Checks.FixCountMod, "doctorsick", null, "en", doctor.EvidenceNow(false));
+                    When("sick without a mod: counting its blocks", () => !doctor.ModBlocks.Running && doctor.ModBlocks.Found != null, 60, () =>
+                    {
+                        string without = Page(Checks.TopicWithout, "doctorsick");
+                        File.WriteAllText(Path.Combine(folder, "sick-without.txt"), without);
+                        for (int i = 0; i < 5; i++) ba.SetBlock(0, at.AddCopy(i, i % 2, 0));
+                        t.Check("sick without a mod: its page says how many of its blocks stand where, and its button is on the mod's own page", without.Contains("What this world would lose without Doctor Sick") && without.Contains("doctorsick:wrongdrop: 5, the nearest at")
+                            && Page(Checks.TopicMod, "doctorsick").Contains("What would be lost without"), said + " / " + First(without, "stand in"));
+                        Over();
+                    });
                 });
             }
         }

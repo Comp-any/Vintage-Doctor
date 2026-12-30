@@ -33,6 +33,9 @@ namespace VintageDoctor
             Add("doctor:disable-mod", DisableMod);
             Add("doctor:delete-crashes", DeleteCrashes);
             Add("doctor:profile", Profile);
+            Add(Checks.FixSearch, Checks.SearchRun);
+            Add(Checks.FixUndo, Undo.Run);
+            Add(Checks.FixAskNext, Checks.AskNextRun);
             Add("doctor:netmeasure", NetMeasure);
             Add("doctor:leaktrace", TraceLeaks);
             if (api.Side == EnumAppSide.Server)
@@ -44,6 +47,7 @@ namespace VintageDoctor
                 Add(Checks.FixMarks, Checks.MoveMarks);
                 Add(Checks.FixCheckBackup, Checks.CheckBackupRun);
                 Add(Checks.FixMakeBackup, Checks.MakeBackupRun);
+                Add(Checks.FixCountMod, Checks.CountModRun);
                 Add(Checks.FixCountLeft, Checks.CountLeftRun);
                 Add(Checks.FixCountLand, Checks.CountLandRun);
                 Add(Checks.FixClearLand, Checks.ClearLandRun);
@@ -78,6 +82,7 @@ namespace VintageDoctor
             if (!path.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || !File.Exists(path)) return x.Failed(x.T("fix-badfile", name));
             if (string.Equals(Path.GetFileName(path), VintageDoctorSystem.ConfigFile, StringComparison.OrdinalIgnoreCase)) return x.Failed(x.T("fix-ownconfig"));
             string dest = FolderScan.MoveAside(path, Backups(x));
+            Undo.Moved(x.Doctor, path, dest);
             return x.T("fix-reset-config-done", name, Anonymise.Short(dest));
         }
 
@@ -96,6 +101,7 @@ namespace VintageDoctor
             if (f == null) return error;
             if (f.Kind != "zip") return x.Failed(x.T("fix-notzip", f.Name));
             int changed = FolderScan.Repack(f.Path, Backups(x), out string backup);
+            Undo.Moved(x.Doctor, f.Path, backup, f.Path);
             return x.T("fix-repack-done", f.Name, changed, Anonymise.Short(backup));
         }
 
@@ -114,6 +120,7 @@ namespace VintageDoctor
             // The mod's own code must stay: with nothing but the game's libraries in it there would be no mod left.
             if (string.Equals(f.Type, "code", StringComparison.OrdinalIgnoreCase) && drop.Count == f.Dlls.Count) return x.Failed(x.T("fix-strip-all", f.Name));
             FolderScan.Repack(f.Path, Backups(x), out string backup, n => n.IndexOf('/') < 0 && game.Contains(n));
+            Undo.Moved(x.Doctor, f.Path, backup, f.Path);
             return x.T("fix-strip-done", f.Name, string.Join(", ", drop), Anonymise.Short(backup));
         }
 
@@ -123,6 +130,7 @@ namespace VintageDoctor
             if (f == null) return error;
             if (f.Loaded && f.ReadError == null && !f.NoModInfo) return x.Failed(x.T("fix-move-loaded", f.Name));
             string dest = FolderScan.MoveAside(f.Path, Backups(x));
+            Undo.Moved(x.Doctor, f.Path, dest);
             return x.T("fix-move-done", f.Name, Anonymise.Short(dest));
         }
 
@@ -134,7 +142,7 @@ namespace VintageDoctor
             string backups = Backups(x);
             List<string> moved;
             var same = new List<string>();
-            try { moved = FolderScan.MoveOlderCopies(dup.Value.copies, backups, same); }
+            try { moved = FolderScan.MoveOlderCopies(dup.Value.copies, backups, same, (was, kept) => Undo.Moved(x.Doctor, was, kept)); }
             catch (Exception e) { return x.Failed(x.T("fix-move-failed", x.Argument, e.Message)); }
             // Nothing to move: the "copies" were one file that the game reaches under two folder names
             if (moved.Count == 0) return x.Failed(x.T("fix-duplicates-same", dup.Value.copies[0].Name));
@@ -165,6 +173,7 @@ namespace VintageDoctor
                 return x.Failed(x.T("fix-unwrap-bad", f.InnerZip));
             }
             string dest = FolderScan.MoveAside(f.Path, Backups(x));
+            Undo.Moved(x.Doctor, f.Path, dest, target);
             return x.T("fix-unwrap-done", Path.GetFileName(target), Anonymise.Short(dest));
         }
 
@@ -183,8 +192,10 @@ namespace VintageDoctor
                 List<string> list;
                 try { list = capi.Settings.Strings["disabledMods"]; } catch { list = null; }
                 list = list == null ? new List<string>() : new List<string>(list);
-                if (!list.Contains(key)) list.Add(key);
+                bool on = !list.Contains(key);
+                if (on) list.Add(key);
                 capi.Settings.Strings["disabledMods"] = list;
+                if (on) Undo.SwitchedOff(x.Doctor, m.Name, key);
                 return x.T("fix-disable-done-client", m.Name);
             }
             var sapi = x.Api as ICoreServerAPI;
@@ -208,8 +219,10 @@ namespace VintageDoctor
                     else return x.Failed(x.T("fix-disable-manual", key));
                     list = fresh;
                 }
-                if (!list.Contains(key)) list.Add(key);
+                bool on = !list.Contains(key);
+                if (on) list.Add(key);
                 sapi.Server.MarkConfigDirty();
+                if (on) Undo.SwitchedOff(x.Doctor, m.Name, key);
                 return x.T("fix-disable-done-server", m.Name);
             }
             catch (Exception e) { return x.Failed(x.T("fix-disable-manual", key) + " (" + e.Message + ")"); }
@@ -303,6 +316,7 @@ namespace VintageDoctor
             // Only the settings the doctor itself suggests: a button can't be made to change anything else.
             string[] allowed = { "viewDistance", "shadowMapQuality", "ssaoQuality", "godRays", "ssaa", "bloom", "glDebugMode", "occlusionculling" };
             if (!allowed.Contains(key)) return x.Failed(x.T("fix-setting-bad", arg));
+            string old = Undo.Value(x.Api, type + ":" + key);
             switch (type)
             {
                 case "int":
@@ -318,6 +332,7 @@ namespace VintageDoctor
                     break;
                 default: return x.Failed(x.T("fix-setting-bad", arg));
             }
+            if (old != null && Undo.Value(x.Api, type + ":" + key) is { } now && now != old) Undo.Set(x.Doctor, type + ":" + key, old, now);
             return x.T("fix-setting-done", key, value);
         }
 

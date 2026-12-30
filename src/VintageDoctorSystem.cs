@@ -62,6 +62,13 @@ namespace VintageDoctor
         /// <summary>Server: the newest copy of the world, and where blocks of mods that are gone stand (1.22.0).</summary>
         public BackupLook Backups;
         public LeftBlocks LeftBlocks;
+        /// <summary>The same for the blocks of one mod that is there, for the page on what would be lost without it (1.23.0).</summary>
+        public LeftBlocks ModBlocks;
+        public string ModBlocksOf;
+        /// <summary>Server: when it stood still (1.23.0).</summary>
+        public FreezeWatch Freezes;
+        /// <summary>What the Mod DB says about the next version of the game, once it was asked.</summary>
+        public NextGame Next;
         public string DataFolder { get; private set; }
         public bool IsDedicated { get; private set; }
 
@@ -95,6 +102,7 @@ namespace VintageDoctor
             try { DataFolder = api.GetOrCreateDataPath(Path.Combine("ModData", DoctorApi.ModId)); }
             catch { DataFolder = Path.Combine(GamePaths.DataPath, "ModData", DoctorApi.ModId); }
             LoadConfig();
+            if (api is ICoreServerAPI server) SearchAtStart(server);
         }
 
         public override void Start(ICoreAPI api)
@@ -570,6 +578,7 @@ namespace VintageDoctor
             try { Net?.Stop(); } catch { }
             try { Land?.Stop(); } catch { }
             try { SavedLand?.Dispose(); } catch { }
+            Freezes?.Stop();
             try { LeakTrace.Stop(); } catch { }
             // Only a weak note is kept, to see later whether something still holds this world.
             if (api?.Side == EnumAppSide.Client) OldWorlds.Leaving(api.World);

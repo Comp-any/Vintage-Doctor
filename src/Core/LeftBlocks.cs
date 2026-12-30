@@ -32,11 +32,11 @@ namespace VintageDoctor
 
         public LeftBlocks(ICoreServerAPI sapi) => this.sapi = sapi;
 
-        /// <summary>from: what "nearest" is counted from.</summary>
-        public void Start(BlockPos from, Action then)
+        /// <summary>from: what "nearest" is counted from. which: other blocks than those whose mod is gone.</summary>
+        public void Start(BlockPos from, Action then, System.Func<Block, bool> which = null)
         {
             if (Running) return;
-            List<Block> gone = sapi.World.Blocks.Where(b => b != null && b.IsMissing && b.Id != 0).ToList();
+            List<Block> gone = sapi.World.Blocks.Where(b => b != null && b.Id != 0 && (which?.Invoke(b) ?? b.IsMissing)).ToList();
             Running = true;
             Pieces = 0;
             var kinds = new Dictionary<int, Kind>();

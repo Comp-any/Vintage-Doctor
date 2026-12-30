@@ -426,7 +426,7 @@ namespace VintageDoctor
         /// other was moved, they were one file, and it is put back). Returns the names moved; <paramref name="same"/>
         /// gets the names left alone for being the copy that stays.
         /// </summary>
-        public static List<string> MoveOlderCopies(IList<ModFile> copies, string backupFolder, List<string> same)
+        public static List<string> MoveOlderCopies(IList<ModFile> copies, string backupFolder, List<string> same, Action<string, string> note = null)
         {
             var moved = new List<string>();
             ModFile keep = copies[0];
@@ -442,6 +442,7 @@ namespace VintageDoctor
                     continue;
                 }
                 moved.Add(f.Name);
+                note?.Invoke(f.Path, dest);
             }
             return moved;
         }

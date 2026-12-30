@@ -208,6 +208,12 @@ namespace VintageDoctor
                     for (int i = 0; i < fine.Count; i += 5)
                         x.Buttons(fine.Skip(i).Take(5).Select(h => DoctorReport.Open(TopicMod, h.Mod.Id, h.Mod.Name + " " + h.Mod.Version)).ToArray());
             }
+            if (!x.Compact)
+            {
+                // (the server's half has the search on a dedicated server, the player's game in single player)
+                if (x.Doctor.OwnsSearch) x.Line(DoctorReport.Open(TopicSearch, "", x.T("q-search")));
+                if (!(x.Side == EnumAppSide.Server && x.SameProcess)) x.Line(DoctorReport.Open(TopicNext, "", x.T("q-nextgame")));
+            }
             LogScan log = x.Ev.Log;
             if (log != null && log.Skipped.Count > 0)
             {
@@ -380,6 +386,7 @@ namespace VintageDoctor
                 {
                     m.Id != DoctorApi.ModId ? x.PlayerFixToken("doctor:disable-mod", m.Id, x.T("btn-disable", m.Name)) : null,
                     DoctorReport.Open("bugreport", m.Id, x.T("btn-bugreport-mod", m.Name)),
+                    x.Side == EnumAppSide.Server ? DoctorReport.Open(TopicWithout, m.Id, x.T("btn-without", m.Name)) : null,
                     DoctorReport.Open(TopicMods, "", x.T("btn-mods")),
                     DoctorReport.Open("overview", "", x.T("btn-home"))
                 }.Where(t => t != null)));

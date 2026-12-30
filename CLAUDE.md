@@ -151,6 +151,15 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   that were left and looks for the static field that holds one. `RepeatedPatch`: the same patch method at one place more than once
   (Harmony keeps and runs both; the self-test proves it). `SavedExtras`: mod data with players and land.
   Everything of the player's game here has only been tested with made-up findings.
+- **The search for a bad mod** (1.23.0, `src/Core/ModSearch.cs`, `ModSwitches.cs`, `WorldCopy.cs`, `src/Checks/ChecksSearch.cs`). `ModSearch` is logic only and needs nothing of the
+  game: `src/SelfTestSearch.cs` runs thousands of made-up searches through it and can be run by itself (those two files and Newtonsoft). Orders that must stay: going on writes the state
+  first and switches after; ending switches back first and writes after. `PutBack` takes out every key a mod of the search ever had and touches nothing else. A world is copied in `StartPre`
+  of the server, before land is loaded; without a copy the start is called off. When it can't be known who switched a mod, nothing is switched: the page asks. `tools/ci_search_server.sh`
+  starts a real server about twenty times for it, with kills, and judges the game's own list of mods that are off (`results/search`). Single player has never been tried by a test.
+- **Freezes** (1.23.0, `src/Core/FreezeWatch.cs`): what another thread does can't be read from outside, so whose turn it is comes from the game's lists of tick listeners (each gets its
+  time once it is done). Never say more than that. The sick server's `DoctorCrashy.Dawdle` is the case.
+- **The doctor's only question to the internet** is `NextGame` (1.23.0), on a button. Keep it that way, or say it in the page's text (`next-sent`) and the changelog.
+- **A fix that moves or changes something calls `Undo.Moved` / `SwitchedOff` / `Set`** (1.23.0) once it has worked, or it can't be changed back on `/doctor undo`.
 - **What mods are able to do** (1.19.0, `src/Shared/ModScan.cs`, `src/Core/ModScans.cs`, `src/Checks/ChecksCanDo.cs`, page `/doctor safety`).
   `ModScan` reads the DLLs with System.Reflection.Metadata: nothing of a mod is loaded or run. **It is shared**: its home is
   Base's pack `modscan`, and Vintage Auto Update has it too (holds downloads back). Change all three together, byte for byte the same. Warnings are combinations that are rarely innocent; the rest is

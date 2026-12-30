@@ -40,7 +40,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       VS_VERSION: ${{ inputs.gameVersion || '1.22.7' }}
       EXTRA_MODS: ${{ github.event_name == 'workflow_dispatch' && inputs.extraMods || 'carryon,configlib,primitivesurvival' }}
@@ -209,6 +209,20 @@ jobs:
           mkdir -p results
           bash tools/ci_linked_server.sh "$VSDIR" "$PWD/results/vintagedoctor_${VERSION}.zip" "$PWD/results"
 
+      - name: Search for a bad mod on a server that is started again and again
+        # The search by halves for real, with kills, a world that can't be copied and files that were hurt (tools/ci_search_server.sh; results/search).
+        run: |
+          mkdir -p results
+          timeout 900 bash tools/ci_search_server.sh "$VSDIR" "$PWD/results/vintagedoctor_${VERSION}.zip" "$PWD/results"
+
+      - name: What the Mod DB answers about the next version
+        # Kept to be read: what the page about the next version of the game goes by.
+        if: always()
+        run: |
+          curl -fsSL "https://mods.vintagestory.at/api/gameversions" -o results/moddb-versions.json || true
+          for v in "${VS_VERSION}" 1.23.0-pre.5; do curl -sSL "https://mods.vintagestory.at/api/v2/mods/install-information?ids=carryon,configlib,primitivesurvival,nosuchmodatall&gv=$v" -o "results/moddb-ask-$v.json" || true; done
+          cp data/ModData/vintagedoctor/next-game.json results/ 2>/dev/null || true
+
       - name: Collect results
         if: always()
         run: |
@@ -255,6 +269,9 @@ jobs:
           [ -s results/linked/verdict.txt ] || { echo "::error::the server with a Mods folder under two names never ran (results/linked)"; exit 1; }
           cat results/linked/verdict.txt
           if grep -q "^FAIL" results/linked/verdict.txt; then echo "::error::the server with a Mods folder under two names has failures"; exit 1; fi
+          [ -s results/search/summary.txt ] || { echo "::error::the search for a bad mod never came to its end (results/search)"; exit 1; }
+          cat results/search/verdict.txt
+          if grep -q "^FAIL" results/search/verdict.txt; then echo "::error::the search for a bad mod has failures"; exit 1; fi
 
       - name: Publish the release
         if: env.RELEASE == 'true'

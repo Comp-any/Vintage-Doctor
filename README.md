@@ -65,6 +65,10 @@ server's findings are shown to its admins only, under "On the server:".
 | **Stranded players** | A player who is still in a dimension whose mod was taken out of the world, with a button that brings them back to where they went in, or to the world's spawn. |
 | **Making new land** | A part of world generation that failed to start, and the mod's file that did it (one structures file without its three parts stops the game placing any structure at all); the errors the game writes for every piece of land it then makes; groups of structures the game can't set up and why (a structure file that isn't there, a block name that only lacks `game:`); structures that name blocks and items that don't exist, and whose blocks a mod's structures are built from; structures placed at a height another mod's file chose; locator maps that can never find anything; story locations that could not be placed, or never can be; plants, ore and trees left out for want of their blocks. **Measure making land** times every step the game and the mods take to make a piece of land, on test land that is thrown away again, and says which mod makes it slow. |
 | **A structure in the world** | Look at a block in a ruin: its page says which structure the game placed there, and which mod that structure came with. |
+| **Which mod is it?** | A search by halves (`/doctor search`): switches mods off, asks after each start, and ends with the mod, or the two together, that make the trouble. All mods come back at the end, or whenever you stop. Your own world is copied before it is opened without its mods. |
+| **When the server stood still** | For five seconds or more: when, how long, and whose code was at work, when that can be told. |
+| **The next version of the game** | Which of your mods have a release for it, as the Mod DB says. Asked only when you press the button; the mods' ids are sent, nothing about you. |
+| **A mod taken out** | What your world would lose without it, on the mod's own page. |
 | **What your mods bring** | Checks, fixes and whole pages that other mods hand the doctor. A mod with a doctor of its own (Vintage-E, for its EMC values) shows it here instead of in a second window. |
 | **One thing** | A page for any mod (`/doctor mod carryon`), for the item you hold or the block you look at, and for why something can't be crafted (a recipe only for another class, say). |
 | **What changed** | Mods added, updated and removed since last time, and which of them have errors now. |
@@ -83,6 +87,7 @@ server's findings are shown to its admins only, under "On the server:".
 - Bring a player home who is stranded in a dimension whose mod is gone.
 - Clear the land of a dimension whose mod is gone for good out of the save, after a copy of the whole save.
 - Move map marks that belong to nobody, or copies of one mark, off the map and into a file.
+- Change back what its buttons changed (`/doctor undo`), without writing over anything newer.
 - Turn down the graphics settings that cost the most frames.
 - Delete the crash reports once you have dealt with them (the game never empties that file itself).
 - Whatever other mods offer through the API.
@@ -95,7 +100,7 @@ server's findings are shown to its admins only, under "On the server:".
 `/doctor` opens the check-up. Every page is a command too, which is how it works from a server's console:
 
 `/doctor crash`, `perf`, `mods`, `mod <mod id>`, `log [mod id]`, `startup`, `files`, `patches`, `clashes`, `changes`, `world`,
-`leaks`, `safety`, `network`, `sounds`, `deepscan`,
+`leaks`, `safety`, `network`, `sounds`, `deepscan`, `search`, `undo`, `nextgame`, `without <mod id>`,
 `item [code]`, `block`, `craft [code]`, `hotkeys`, `bugreport [mod id]`, `api`
 
 `/doctor fix <id> [argument]` does a fix; each fix's command is shown next to it in the console's output.

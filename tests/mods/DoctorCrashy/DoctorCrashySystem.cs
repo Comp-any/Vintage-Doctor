@@ -28,6 +28,9 @@ namespace DoctorCrashy
             // recipes off often does it: the anvil doesn't go by that mark and goes on offering it.
             bool marked = false;
             api.Event.RegisterGameTickListener(_ => { if (marked) return; marked = true; Guard(() => SwitchOff(api)); }, 100);
+            // A tick that holds the whole server up for four seconds, once, a few seconds after the world is there.
+            long first = 0;
+            api.Event.RegisterGameTickListener(_ => { if (first == 0) first = Environment.TickCount64; if (first > 0 && Environment.TickCount64 - first > 4000) { first = -1; Dawdle(); } }, 100);
             // A block's object that isn't in the world and still hears of events, the way one is left when a
             // mod forgets to call the game's own clean-up; and far too much kept with one piece of land.
             var lost = new LostBox { Pos = new BlockPos(5, 5, 5, 0) };
@@ -47,6 +50,9 @@ namespace DoctorCrashy
             Vintagestory.API.Common.VtmlParser.Tokenize(api.Logger, "<strong>Hot!</font> Don't touch");
             throw new MissingMethodException("Method not found: 'Void Vintagestory.API.Common.DoesNotExist.Gone()'.");
         }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static void Dawdle() => System.Threading.Thread.Sleep(4000);
 
         class LostBox : BlockEntity
         {

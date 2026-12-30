@@ -109,7 +109,7 @@ namespace VintageDoctor
             if (copies.Count == 0) return new Result { State = State.None };
             FileInfo newest = copies[0];
             var r = new Result { Name = newest.Name, Made = newest.LastWriteTime, Bytes = newest.Length, Copies = copies.Count };
-            r.Every = Habit(copies.Where(f => f.Name.IndexOf("-before-clearing-", StringComparison.Ordinal) < 0).Select(f => f.LastWriteTimeUtc).ToList());
+            r.Every = Habit(copies.Where(f => f.Name.IndexOf("-before-", StringComparison.Ordinal) < 0).Select(f => f.LastWriteTimeUtc).ToList());
             r.Late = IsLate(nowUtc - newest.LastWriteTimeUtc, r.Every, up);
             r.Wrong = WhatIsWrong(newest.FullName, connection, thorough || newest.Length <= ReadWhole);
             r.State = r.Wrong != null ? State.Broken : thorough || newest.Length <= ReadWhole ? State.Whole : State.Opens;

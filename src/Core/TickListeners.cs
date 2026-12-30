@@ -44,7 +44,7 @@ namespace VintageDoctor
         internal static object Get(object from, string name) => from == null ? null : Field(from.GetType(), name)?.GetValue(from);
 
         /// <summary>The game's event managers on this side (the server has two, one of them the mods').</summary>
-        static List<object> Managers(ICoreAPI api)
+        internal static List<object> Managers(ICoreAPI api)
         {
             var found = new List<object>();
             foreach (string name in new[] { "EventManager", "ModEventManager", "eventManager" })

@@ -25,7 +25,7 @@ namespace VintageDoctor
         public static readonly string[] Topics =
         {
             Overview, Checks.TopicCrash, Checks.TopicStartup, Checks.TopicLog, Checks.TopicMods, Checks.TopicMod, Checks.TopicPerf, Checks.TopicFiles,
-            Checks.TopicPatches, Checks.TopicClashes, Checks.TopicChanges, Checks.TopicWorld, Checks.TopicItem, Checks.TopicBlock, Checks.TopicCraft, Checks.TopicHotkeys, Checks.TopicLeaks, Checks.TopicSafety, Checks.TopicNetwork, Checks.TopicDeepScan, Checks.TopicSounds, BugReportTopic, Api
+            Checks.TopicPatches, Checks.TopicClashes, Checks.TopicChanges, Checks.TopicWorld, Checks.TopicItem, Checks.TopicBlock, Checks.TopicCraft, Checks.TopicHotkeys, Checks.TopicLeaks, Checks.TopicSafety, Checks.TopicNetwork, Checks.TopicSearch, Checks.TopicUndo, Checks.TopicNext, Checks.TopicWithout, Checks.TopicDeepScan, Checks.TopicSounds, BugReportTopic, Api
         };
 
         public static string Canonical(string topic)
@@ -50,6 +50,9 @@ namespace VintageDoctor
                 case "net": case "bandwidth": case "traffic": case "ping": case "connection": return Checks.TopicNetwork;
                 case "safe": case "security": case "malicious": case "virus": case "obfuscated": return Checks.TopicSafety;
                 case "leak": case "memory": case "growing": case "piles": case "leftovers": case "listeners": case "save": case "savedata": return Checks.TopicLeaks;
+                case "bisect": case "halves": case "badmod": case "findmod": return Checks.TopicSearch;
+                case "changes-made": case "fixes": case "putback": case "restore": return Checks.TopicUndo;
+                case "next": case "nextversion": case "ready": case "gameupdate": return Checks.TopicNext;
                 case "sound": case "audio": case "music": return Checks.TopicSounds;
                 case "report": case "bug": return BugReportTopic;
                 default: return topic;
@@ -143,6 +146,7 @@ namespace VintageDoctor
                     if (server && x.SameProcess) break;
                     Checks.Guarded(x, "folder", () => Checks.Folder(x, true));
                     Checks.Guarded(x, "configs", () => Checks.Configs(x, true));
+                    x.LinkButton(Checks.TopicUndo, "", x.T("btn-undo-page"));
                     break;
                 case Checks.TopicPatches:
                     if (!(server && x.SameProcess)) Checks.Guarded(x, "patches", () => Checks.CodePatches(x, true));
@@ -158,6 +162,10 @@ namespace VintageDoctor
                     if (server) Checks.Guarded(x, "jsonpatches", () => Checks.JsonPatchOverlaps(x));
                     break;
                 case Checks.TopicChanges: if (!(server && x.SameProcess)) Checks.Guarded(x, "changes", () => Checks.Changes(x, true)); break;
+                case Checks.TopicSearch: Checks.Guarded(x, "search", () => Checks.SearchPage(x)); break;
+                case Checks.TopicUndo: if (!(server && x.SameProcess)) Checks.Guarded(x, "undo", () => Checks.UndoPage(x)); break;
+                case Checks.TopicNext: if (server ? !x.SameProcess : !x.Doctor.ServerAnswers || x.SameProcess || (x.Api as Vintagestory.API.Client.ICoreClientAPI)?.IsSinglePlayer == true) Checks.Guarded(x, "next game", () => Checks.NextGamePage(x)); break;
+                case Checks.TopicWithout: Checks.Guarded(x, "without", () => Checks.WithoutPage(x, arg)); break;
                 case Checks.TopicWorld: if (server) Checks.Guarded(x, "world", () => Checks.WorldChecks(x, true)); break;
                 case Checks.TopicItem: if (server || !x.Doctor.ServerAnswers) Checks.Guarded(x, "item", () => Checks.ItemPage(x, arg)); break;
                 case Checks.TopicCraft: if (server || !x.Doctor.ServerAnswers) Checks.Guarded(x, "craft", () => Checks.CraftPage(x, arg)); break;
@@ -355,6 +363,8 @@ namespace VintageDoctor
         static void ServerOverview(DoctorContext x)
         {
             x.R.Section(x.SameProcess ? x.T("sec-server-sp") : x.T("sec-server"));
+            Checks.Guarded(x, "search", () => Checks.SearchCheck(x));
+            Checks.Guarded(x, "freezes", () => Checks.FreezeCheck(x, false));
             Checks.Guarded(x, "crash", () => Checks.Crash(x, false));
             if (!x.SameProcess) Checks.Guarded(x, "shutdown", () => Checks.Shutdown(x));
             Checks.Guarded(x, "startup", () => Checks.Startup(x, false));
@@ -395,6 +405,7 @@ namespace VintageDoctor
         static void ClientOverview(DoctorContext x)
         {
             x.R.Section(x.T("sec-client"));
+            Checks.Guarded(x, "search", () => Checks.SearchCheck(x));
             Checks.Guarded(x, "crash", () => Checks.Crash(x, false));
             Checks.Guarded(x, "shutdown", () => Checks.Shutdown(x));
             Checks.Guarded(x, "startup", () => Checks.Startup(x, false));
