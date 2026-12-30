@@ -1,0 +1,77 @@
+{
+  "Format": 1,
+  "Began": null,
+  "Active": false,
+  "Mods": [
+    {
+      "Id": "halfa",
+      "Name": "halfa",
+      "Keys": [
+        "halfa@1.0.0"
+      ],
+      "Needs": []
+    },
+    {
+      "Id": "halfb",
+      "Name": "halfb",
+      "Keys": [
+        "halfb@1.0.0"
+      ],
+      "Needs": []
+    },
+    {
+      "Id": "halfc",
+      "Name": "halfc",
+      "Keys": [
+        "halfc@1.0.0"
+      ],
+      "Needs": []
+    },
+    {
+      "Id": "halfd",
+      "Name": "halfd",
+      "Keys": [
+        "halfd@1.0.0"
+      ],
+      "Needs": []
+    },
+    {
+      "Id": "halflib",
+      "Name": "halflib",
+      "Keys": [
+        "halflib@1.0.0"
+      ],
+      "Needs": []
+    }
+  ],
+  "Phase": "over",
+  "Good": [],
+  "Bad": [],
+  "First": [],
+  "Second": [],
+  "On": [
+    "halfa",
+    "halfb",
+    "halfc",
+    "halfd",
+    "halflib"
+  ],
+  "Try": 0,
+  "Result": "stopped",
+  "Starts": 0,
+  "Reached": false,
+  "Held": false,
+  "HeldFor": null,
+  "Worlds": [],
+  "Before": [],
+  "Seen": true,
+  "All": [
+    "halfa",
+    "halfb",
+    "halfc",
+    "halfd",
+    "halflib"
+  ],
+  "Off": [],
+  "MostLeft": 0
+}

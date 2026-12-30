@@ -1,0 +1,19 @@
+{
+  "Sessions": [
+    {
+      "Time": "2026-12-30 17:33",
+      "GameVersion": "1.22.8",
+      "Mods": {
+        "carryon": "2.0.0",
+        "carryonlib": "1.0.0",
+        "doctorexample": "1.0.0",
+        "doctorexamplejson": "1.0.0",
+        "vintagedoctor": "1.23.0"
+      },
+      "CleanExit": false,
+      "ClosedBy": null,
+      "ClosedWhy": null
+    }
+  ],
+  "CrashLogBytes": 0
+}

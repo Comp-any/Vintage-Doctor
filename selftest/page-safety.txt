@@ -1,0 +1,8 @@
+== What mods are able to do ==
+• What Vintage Doctor is able to do
+  contacts websites or other computers: mods.vintagestory.at; github.com
+  starts other programs: VintageDoctor.VintageDoctorSystem.OpenFile
+  reads the code of mods or programs: ModScanning.ModScan.Dll; ModScanning.ModScan.Resources; VintageDoctor.SaveOnClose.Follow
+  handles the game's crash reports: VintageDoctor.DoctorContext.get_CrashLogName: server-crash.log; VintageDoctor.DoctorContext.get_CrashLogName: client-crash.log; VintageDoctor.Evidence.CrashFile: server-crash.log
+✓ Nothing suspicious in what the 5 mod(s) are able to do.
+This can't prove that a mod is safe, or that it is harmful: it only sees what the code is able to do, and somebody who wants to hide something can. Get mods from places you trust.

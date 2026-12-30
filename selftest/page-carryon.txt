@@ -1,0 +1,25 @@
+== Carry On ==
+• Carry On 2.0.0, by copygirl, NerdScurvy
+  Mod id carryon; Code mod; runs on: Universal; file CarryOn-1.22.0_v2.0.0.zip
+  Adds the capability to carry various things
+  Its website (https://github.com/NerdScurvy/CarryOn) Find Carry On on the Mod DB (https://mods.vintagestory.at/list/mod?text=Carry%20On)
+✓ Everything it needs is there (2).
+  The game: wants 1.22.0 or newer, this is 1.22.8
+  CarryOnLib: wants 1.0.0 or newer, 1.0.0 is installed
+✓ In the game from this mod: 1 blocks, 668 items, 1 creatures.
+✓ Its config file(s) read fine: CarryOnConfig.json
+  If the mod acts oddly after an update, an old config is a common reason: starting it afresh puts every setting back to the mod's defaults (the old file is kept in the doctor's backups).
+  Start CarryOnConfig.json afresh (the old one is kept) (/doctor fix doctor:reset-config CarryOnConfig.json)
+• It changes the game's code in 3 place(s), 0 of them shared with other mods
+  ClientMain.sendRuntimeSettings: runs after it
+  EntityBehaviorAttachable.TryRemoveAttachment: runs before it
+  EntitySeat.onControls: runs before it
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+• Nothing out of the ordinary in what Carry On is able to do
+  Read from the mod's files, without running them. These are things its code can do, not things it did wrong: many good mods open a web page or start a program.
+
+== Errors and warnings from Carry On ==
+✓ Nothing from Carry On in the log this session.
+
+== Next ==
+Switch Carry On off (/doctor fix doctor:disable-mod carryon) A report about Carry On (/doctor bugreport carryon) What would be lost without Carry On? (/doctor without carryon) Every mod at a glance (/doctor mods) Back to the check-up (/doctor)
