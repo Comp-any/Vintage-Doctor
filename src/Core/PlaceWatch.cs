@@ -29,13 +29,18 @@ namespace VintageDoctor
         {
             public readonly long[] Ticks = new long[Kinds], Calls = new long[Kinds];
             public long Total => Ticks.Sum();
+            /// <summary>For a column of land: the height of the last thing in it that was called.</summary>
+            public int Y;
         }
 
         /// <summary>By dimension. Only written on the server's own thread.</summary>
         static Dictionary<int, Cost> now;
+        /// <summary>By column of land, for the places that hold the server up (1.22.0).</summary>
+        static Dictionary<(int dim, int cx, int cz), Cost> spots;
         static readonly Dictionary<object, object> owners = new Dictionary<object, object>(ReferenceEqualityComparer.Instance);
 
         public Dictionary<int, Cost> Result { get; private set; }
+        public Dictionary<(int dim, int cx, int cz), Cost> Spots { get; private set; }
         /// <summary>Pieces of land in the server's memory when the run began and when it ended, by dimension.</summary>
         public Dictionary<int, int> LandBefore { get; private set; }
         public Dictionary<int, int> LandAfter { get; private set; }
@@ -56,10 +61,12 @@ namespace VintageDoctor
             if (Running) return;
             sapi = api;
             Result = null;
+            Spots = null;
             Error = null;
             Clocks = 0;
             changed.Clear();
             owners.Clear();
+            spots = new Dictionary<(int, int, int), Cost>();
             now = new Dictionary<int, Cost>();
             placed = 0;
             Running = true;
@@ -89,6 +96,8 @@ namespace VintageDoctor
             Running = false;
             Result = now;
             now = null;
+            Spots = spots;
+            spots = null;
             owners.Clear();
             try { var harmony = new Harmony(Id); foreach (MethodBase m in changed) harmony.Unpatch(m, HarmonyPatchType.Transpiler, Id); }
             catch (Exception e) { Error ??= e.GetType().Name + ": " + e.Message; }
@@ -120,19 +129,24 @@ namespace VintageDoctor
             long took = Stopwatch.GetTimestamp() - since;
             try
             {
-                if (!(Whose(what) is int dimension)) return;
+                if (!(Whose(what) is { } at)) return;
+                int dimension = at.dim;
                 if (!all.TryGetValue(dimension, out Cost cost)) all[dimension] = cost = new Cost();
                 cost.Ticks[kind] += took;
                 cost.Calls[kind]++;
+                if (!spots.TryGetValue((at.dim, at.x >> 5, at.z >> 5), out Cost spot)) spots[(at.dim, at.x >> 5, at.z >> 5)] = spot = new Cost();
+                spot.Ticks[kind] += took;
+                spot.Calls[kind]++;
+                spot.Y = at.y;
             }
             catch { }
         }
 
-        /// <summary>The dimension something is in; null: it has no place.</summary>
-        static int? Whose(object what)
+        /// <summary>Where something is; null: it has no place.</summary>
+        static (int dim, int x, int y, int z)? Whose(object what)
         {
-            if (what is Entity e) return e.Pos.Dimension;
-            if (what is BlockPos p) return p.dimension;
+            if (what is Entity e) return (e.Pos.Dimension, (int)Math.Floor(e.Pos.X), (int)Math.Floor(e.Pos.Y), (int)Math.Floor(e.Pos.Z));
+            if (what is BlockPos p) return (p.dimension, p.X, p.Y, p.Z);
             if (what == null) return null;
             if (!owners.TryGetValue(what, out object owner)) owners[what] = owner = TickListeners.PlaceOf(what);
             return owner is Entity || owner is BlockPos ? Whose(owner) : null;

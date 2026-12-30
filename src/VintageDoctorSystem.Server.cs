@@ -51,6 +51,8 @@ namespace VintageDoctor
             Profile.OnStarted = () => Places.Start(api);
             Profile.OnStopped = () => Places.Stop();
             SavedLand = new SavedLand(api, DimensionClaims, () => DimensionUse.Silent(api, DimensionClaims()));
+            Backups = new BackupLook(api, () => SavedLand.SaveFile);
+            LeftBlocks = new LeftBlocks(api);
             // What is loaded where is looked at once a minute: a dimension something uses is never taken for left over.
             api.Event.RegisterGameTickListener(_ => DimensionUse.InUse(api, true), 60000);
             RegisterCommand(api);
@@ -66,6 +68,8 @@ namespace VintageDoctor
                 api.Event.RegisterCallback(_ => StartupScan(), sickTest ? 15000 : 4000);
                 RememberSaveSizes();
                 // Once things have settled down, on a thread of its own. A very large save is only gone through when somebody asks.
+                if (!Config.SelfTestOnStart) api.Event.RegisterCallback(_ => Backups.Start(false), 150000);
+                if (!Config.SelfTestOnStart) api.Event.RegisterGameTickListener(_ => Backups.Start(false), 6 * 3600 * 1000);
                 if (!Config.SelfTestOnStart) api.Event.RegisterCallback(_ => { if (SavedLand.SaveSize < 6L * 1024 * 1024 * 1024) SavedLand.StartCount(); }, 90000);
             });
         }
@@ -311,6 +315,9 @@ namespace VintageDoctor
         void OnProfileFinished() => OpenWhenDone(ref profileAsker, Checks.TopicPerf);
         void OnNetFinished() => OpenWhenDone(ref netAsker, Checks.TopicNetwork);
         void OnLandFinished() => OpenWhenDone(ref landAsker, Checks.TopicWorld);
+
+        /// <summary>The same for work whose button remembers who pressed it.</summary>
+        public void OpenFor(string uid, string topic) => OpenWhenDone(ref uid, topic);
 
         /// <summary>A measured run is done: the page it belongs to opens again on the game of whoever started it.</summary>
         void OpenWhenDone(ref string asker, string topic)

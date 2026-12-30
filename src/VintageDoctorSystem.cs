@@ -59,6 +59,9 @@ namespace VintageDoctor
         public PlaceWatch Places;
         /// <summary>The land in the world's save, by dimension (server only).</summary>
         public SavedLand SavedLand;
+        /// <summary>Server: the newest copy of the world, and where blocks of mods that are gone stand (1.22.0).</summary>
+        public BackupLook Backups;
+        public LeftBlocks LeftBlocks;
         public string DataFolder { get; private set; }
         public bool IsDedicated { get; private set; }
 
@@ -382,6 +385,7 @@ namespace VintageDoctor
         {
             try { SavedClasses.Of(snap); } catch { }
             try { LangPlaces.Of(snap); } catch { }
+            try { RecipeOrder.Of(api); } catch { }
             if (api.Side == EnumAppSide.Server) { try { SaveData.Entries((Vintagestory.API.Server.ICoreServerAPI)api, snap); } catch { } try { TabsHere(); } catch { } }
         }
 

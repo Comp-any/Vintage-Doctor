@@ -215,7 +215,9 @@ namespace VintageDoctor
             string Name(int d) => d == 0 ? x.T("slowplaces-world") : claims.FirstOrDefault(c => c.Dimension == d) is { } c ? x.T("slowplaces-mods", d, x.ModName(c.ModId))
                 : DimensionUse.IsGames(d) ? x.T("slowplaces-games", d) : x.T("slowplaces-nobodys", d);
             var most = all.Where(kv => kv.Key != 0).Select(kv => (d: kv.Key, ms: Ms(kv.Value.Total))).DefaultIfEmpty((d: 0, ms: 0)).First();
-            bool heavy = most.d != 0 && most.ms >= Math.Max(4, work * 0.3);
+            // (one place in it that takes most of that has a card of its own already)
+            bool onePlace = p.Spots != null && p.Spots.Where(s => s.Key.dim == most.d).Any(s => Ms(s.Value.Total) >= Math.Max(Math.Max(HeavyMs, work * HeavyShare), most.ms * 0.7));
+            bool heavy = most.d != 0 && !onePlace && most.ms >= Math.Max(4, work * 0.3);
             string title = heavy ? x.T("slowplaces-heavy", Name(most.d), N(most.ms, "0.0"), N(work > 0 ? most.ms * 100 / work : 0, "0")) : x.T("slowplaces-title");
             if (heavy) x.Warn(title); else x.Info(title);
             if (heavy) x.About(claims.Where(c => c.Dimension == most.d).Select(c => c.ModId).Take(1).ToArray());

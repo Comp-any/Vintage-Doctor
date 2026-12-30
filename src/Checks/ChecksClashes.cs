@@ -47,7 +47,11 @@ namespace VintageDoctor
                 Guarded(x, "replaced files", () => ReplacedFiles(x, full));
                 Guarded(x, "old mods", () => OldCodeMods(x, full));
             }
-            if (Listed(x, full) && worldParts) Guarded(x, "recipes", () => RecipeShadows(x, null, full));
+            if (Listed(x, full) && worldParts)
+            {
+                Guarded(x, "recipes", () => RecipeShadows(x, null, full));
+                Guarded(x, "recipes never reached", () => HiddenRecipes(x, null, full));
+            }
             if (!full && x.Problems + x.Warnings > before) x.LinkButton(TopicClashes, "", x.T("btn-clashes"));
         }
 

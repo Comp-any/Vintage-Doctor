@@ -129,12 +129,12 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                 WhenLandIsMeasured(doctor, sapi, () =>
                 {
                     t.Guard("land on the sick server", () => MeasuredLand(t, doctor, sapi, folder, true));
-                    SickDimensionCare(t, doctor, sapi, folder, () =>
+                    SickDimensionCare(t, doctor, sapi, folder, () => SickFirstThings(t, doctor, sapi, folder, () =>
                     {
                         Finish(t, doctor, sapi, folder);
                         // Closed the way an owner does: the leaky mod writes down whether it is cleared up before it is asked to save.
                         sapi.Event.RegisterCallback(_ => sapi.InjectConsole("/stop"), 3000);
-                    });
+                    }));
                 });
                 return string.Join("\n", t.Lines) + "\n" + t.Passed + " passed, " + t.Failed + " failed so far; timing land follows";
             }
@@ -161,6 +161,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("sounds", () => SoundTests(t, doctor, sapi, folder));
             t.Guard("bag slots the player's game doesn't know of", () => BagSlotTests(t, doctor, sapi, folder));
             t.Guard("dimensions looked after", () => DimensionCareTests(t, doctor, sapi, folder));
+            t.Guard("the first sentence, copies of the world and places", () => FirstThingsTests(t, doctor, sapi, folder));
             t.Guard("players stranded in a dimension", () => StrandedTests(t, doctor, sapi));
             t.Guard("recipes marked as off that the game still uses", () => SwitchedOffRecipeTests(t, doctor, sapi));
             t.Guard("world settings the game only half keeps to", () => HalfKeptSettingsTests(t, doctor, sapi));

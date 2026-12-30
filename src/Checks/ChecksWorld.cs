@@ -37,6 +37,9 @@ namespace VintageDoctor
             }
             catch (Exception e) { if (full) x.Line(x.T("world-disk-unknown", e.Message), DoctorLineStyle.Note); }
 
+            // The newest copy of the world (ChecksPlaces.cs).
+            Guarded(x, "copies of the world", () => BackupCheck(x, full));
+
             // Blocks and items the save still holds from mods that are no longer here.
             try
             {
@@ -67,6 +70,7 @@ namespace VintageDoctor
                     }
                     x.Explain(x.T("world-missing-why"));
                     x.Advice(x.T("world-missing-advice"));
+                    if (full && blocks > 0) LeftBlockLines(x);
                 }
                 else if (Listed(x, full)) x.Ok(x.T("world-missing-none"));
             }
@@ -265,6 +269,7 @@ namespace VintageDoctor
             }
             if (recipes.Count > 10) x.Line(x.T("more-lines", recipes.Count - 10));
             RecipeShadows(x, c, true);
+            Guarded(x, "recipes never reached", () => HiddenRecipes(x, c, true));
             x.Line(x.T("craft-tips"));
             Guarded(x, "what mods say about it", () => AboutChecks(x));
         }

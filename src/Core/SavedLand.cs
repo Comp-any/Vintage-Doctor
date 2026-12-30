@@ -100,11 +100,14 @@ namespace VintageDoctor
             return TickListeners.Get(thread, "gameDatabase") ?? throw new InvalidOperationException("the world's store isn't where it was in this version of the game");
         }
 
+        /// <summary>What the game reads its worlds with.</summary>
+        internal static Type ConnectionType(ICoreServerAPI sapi) =>
+            (TickListeners.Get(TickListeners.Get(TickListeners.Get(TickListeners.Get(sapi.World, "chunkThread"), "gameDatabase"), "conn"), "sqliteConn") ?? throw new InvalidOperationException("the world's store isn't what it was in this version of the game")).GetType();
+
         /// <summary>A second connection to a save file, for reading only, made of the same parts the game's own is.</summary>
         DbConnection OpenToRead(string file)
         {
-            object game = TickListeners.Get(TickListeners.Get(Store(), "conn"), "sqliteConn") ?? throw new InvalidOperationException("the world's store isn't what it was in this version of the game");
-            var made = (DbConnection)Activator.CreateInstance(game.GetType());
+            var made = (DbConnection)Activator.CreateInstance(ConnectionType(sapi));
             made.ConnectionString = new DbConnectionStringBuilder { { "Data Source", file }, { "Mode", "ReadOnly" }, { "Pooling", "false" } }.ToString();
             made.Open();
             return made;

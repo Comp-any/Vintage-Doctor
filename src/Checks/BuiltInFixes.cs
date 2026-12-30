@@ -42,6 +42,9 @@ namespace VintageDoctor
                 Add(Checks.FixBagSlots, Checks.FixBagSlotsRun);
                 Add(Checks.FixBringHome, Checks.FixBringHomeRun);
                 Add(Checks.FixMarks, Checks.MoveMarks);
+                Add(Checks.FixCheckBackup, Checks.CheckBackupRun);
+                Add(Checks.FixMakeBackup, Checks.MakeBackupRun);
+                Add(Checks.FixCountLeft, Checks.CountLeftRun);
                 Add(Checks.FixCountLand, Checks.CountLandRun);
                 Add(Checks.FixClearLand, Checks.ClearLandRun);
             }

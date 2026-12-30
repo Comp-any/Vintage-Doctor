@@ -48,6 +48,8 @@ namespace VintageDoctor
             Entities(x, sapi, full);
             if (!x.SameProcess) Memory(x, full);
             if (full || x.Doctor.Profile.HasResult || x.Doctor.Profile.Running) ProfileResult(x, full);
+            // Where by far the most stands together (ChecksPlaces.cs).
+            if (full) Guarded(x, "crowded places", () => CrowdedPlaces(x));
             // How long making new land takes, and whose code takes the time (ChecksWorldGen.cs).
             if (full)
             {
@@ -153,6 +155,7 @@ namespace VintageDoctor
                 shown++;
                 x.Detail(N(leaf.ms, "0.00") + " ms  " + N(work > 0 ? leaf.ms * 100 / work : 0, "0") + "%  " + ProfileName(x, leaf.code) + (leaf.calls >= 1.5 ? "  (" + N(leaf.calls, "0") + "×)" : ""));
             }
+            if (x.Side == EnumAppSide.Server) Guarded(x, "places that hold the server up", () => HeavyPlaces(x, p.Ticks, work, x.Doctor.Places));
             if (x.Side == EnumAppSide.Server) Guarded(x, "what each dimension costs", () => SlowPlaces(x, p.Ticks, work, x.Doctor.Places, x.Doctor.DimensionClaims()));
             // The same again, added up by the mod each class belongs to.
             var byMod = new Dictionary<string, double>(StringComparer.Ordinal);

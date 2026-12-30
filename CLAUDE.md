@@ -89,6 +89,12 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   (`"harmless"` and `"harmlessFromMods"` in any vintagedoctor.json) and matches the rest against the known problems. The user calls
   the two lists the white and the black list. Real modded server logs to tune them with: Vintage-E's result branches
   (`ci-analysis-top50-*`, file `server-main-full.log`; public repo, clone a branch).
+- **The first sentence** (1.22.0, `src/Checks/ChecksFirst.cs`): `Pages.FirstThing` reads the arranged check-up's own cards, never anything else, so it can't disagree with them. A button that only measures or looks is in `OnlyLooks`: add
+  new ones there. **The check-up must not grow for a healthy game** (the user, 2026-12-30): a new check says nothing there unless a player can act on it; the rest goes on a page. `SelfTestFirst.cs` checks that for 1.22.0's.
+- **Copies of the world** (`src/Core/BackupLook.cs`): opened with `immutable=1`, or a copy of a world in WAL mode gets files put next to it. "Overdue" needs a habit (four copies, evenly spaced) and a server that ran long enough.
+- **Recipes never reached** (`src/Core/RecipeOrder.cs`): a recipe's exact ingredients are laid out and the game's list is gone through in the grid's order. Recipes in any order, with attributes or a class are left out. Judge a change by
+  `selftest/recipes-never-reached.txt` on the results branch. On the check-up only a mod's recipe that lost to another mod or the game.
+- **Places** (`src/Checks/ChecksPlaces.cs`): `PlaceWatch.Spots` has the measured time by column of land; the list of crowded places is only counts, and never a warning.
 - **Known problems** (`assets/vintagedoctor/config/vintagedoctor.json`): `match` may be a list. **Every text must be one the game can
   write**: `tools/check_known.py <game folder>` looks each up in the game's DLLs (string literals are stored whole as UTF-16) and CI
   fails otherwise. So: no `{0}`/`{name}` places inside a text (a log line never reads like that), and no text that spans a place the

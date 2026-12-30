@@ -17,7 +17,7 @@ namespace VintageDoctor
     /// other. In single player, what both would see alike (the Mods folder, config files, code patches, memory) is
     /// left to the game's half.
     /// </summary>
-    public static class Pages
+    public static partial class Pages
     {
         public const string Overview = "overview", BugReportTopic = "bugreport", Api = "api";
 
@@ -602,9 +602,11 @@ namespace VintageDoctor
         /// </summary>
         /// <param name="halves">Each side's half, as <see cref="Build"/> made it, with the note that goes above its cards in a section (null for none).</param>
         /// <param name="otherTopics">Pages of mods on the other side that this side doesn't have.</param>
-        public static void Arrange(DoctorContext x, IList<(DoctorReport half, string note)> halves, IEnumerable<OtherTopic> otherTopics, bool hasServer, bool hasClient)
+        /// <param name="whole">Nothing is missing: false when a server is there and its half isn't.</param>
+        public static void Arrange(DoctorContext x, IList<(DoctorReport half, string note)> halves, IEnumerable<OtherTopic> otherTopics, bool hasServer, bool hasClient, bool whole = true)
         {
             DoctorReport r = x.R;
+            int top = r.Lines.Count;
             var order = new List<string>();
             var cards = new Dictionary<string, List<DoctorLine>[]>(StringComparer.Ordinal);
             var titles = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -730,6 +732,8 @@ namespace VintageDoctor
             // A note right under a card would be taken for one of its details: then it is plain text.
             DoctorLine last = r.Lines.Count > 0 ? r.Lines[r.Lines.Count - 1] : null;
             bool underCard = last != null && (IsDetail(last) || (last.Style == DoctorLineStyle.Check && last.Indent == 0));
+            // Above everything: how things stand, or the one thing to do first. Read off the cards that are there.
+            r.Lines.Insert(top, FirstThing(x, r.Lines, whole));
             r.Lines.Add(new DoctorLine { Text = hasClient ? x.T("questions-commands") : x.T("questions-console"), Style = underCard ? DoctorLineStyle.Text : DoctorLineStyle.Note });
         }
 

@@ -382,7 +382,7 @@ namespace VintageDoctor
                     if (without != null) final.Add(without, DoctorLineStyle.Note);
                     var halves = new List<(DoctorReport half, string note)> { (local, null) };
                     if (server != null) halves.Add((server, Lang.Get(capi.IsSinglePlayer ? "vintagedoctor:note-world" : "vintagedoctor:note-server")));
-                    Pages.Arrange(x, halves, two ? Pages.OtherTopics(serverTopics, serverTopicMods) : null, two, true);
+                    Pages.Arrange(x, halves, two ? Pages.OtherTopics(serverTopics, serverTopicMods) : null, two, true, two || without == null);
                 }
                 else
                 {

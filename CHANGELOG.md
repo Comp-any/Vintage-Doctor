@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.22.0
+
+- **The check-up begins with one sentence:** all is well, or the one thing to do first. It is chosen from the cards below it, the worst colour first and among those one you can do something about, so it never calls a game fine that has a red or yellow card.
+- **The newest copy of your world is looked at:** whether it opens, whether all of it is there, how old it is. The check-up only speaks of one that is broken, or when copies were made regularly and stopped. `/doctor world` always says how things stand, and has a button that makes a new one. Only read, on a thread of its own, and never the world you play.
+- **Places that hold the server up.** The measured run on the performance page now names the place, with its coordinates and dimension, when one spot takes much of every tick. The page also lists where by far the most machines, creatures, dropped items or lights stand together.
+- **Recipes that can never be made** because another takes the same things and comes first: one asks for oak planks, another mod's for any planks. Tried in the game's own order, so it is only said where it is so. On the page about crafting a thing too. Recipes with exactly the same ingredients were found already.
+- **Where the blocks of mods that are gone stand:** on `/doctor world` a button counts them in the loaded land, each kind with the nearest one. Nothing is replaced.
+
 ## 1.21.0
 
 - **Dimension numbers a world has no room for.** A world can keep 0 to 1023. A mod that says it uses a higher one, or land that is loaded under one, is a problem now, with whose land it would be written over: 1024 lands on the normal world. Judged by what a mod says it uses and what is loaded, not by its settings.
