@@ -32,12 +32,18 @@ namespace VintageDoctor
 
         readonly ICoreServerAPI sapi;
         readonly System.Func<List<DimensionClaim>> claims;
+        readonly System.Func<List<string>> silent;
 
-        public SavedLand(ICoreServerAPI sapi, System.Func<List<DimensionClaim>> claims)
+        /// <param name="silent">Loaded mods that keep dimensions and don't say which (<see cref="DimensionUse.Silent"/>): while there is one, nothing is cleared.</param>
+        public SavedLand(ICoreServerAPI sapi, System.Func<List<DimensionClaim>> claims, System.Func<List<string>> silent)
         {
             this.sapi = sapi;
             this.claims = claims;
+            this.silent = silent;
         }
+
+        /// <summary>The loaded mods that any unclaimed land may belong to.</summary>
+        public List<string> MayBeOf() => silent();
 
         // ---------------------------------------------------------------- where a piece is
 
@@ -187,6 +193,8 @@ namespace VintageDoctor
             // (a number too high for the save lands on this one: its land is somebody's too)
             whose = claims().FirstOrDefault(c => c.Dimension >= Numbers && c.Dimension % Numbers == dimension);
             if (whose != null) return ("fix-clearland-claimed", new object[] { dimension, whose.ModId });
+            var quiet = silent();
+            if (quiet.Count > 0) return ("fix-clearland-silent", new object[] { dimension, string.Join(", ", quiet) });
             if (freshly) DimensionUse.InUse(sapi, true);
             if (DimensionUse.SeenSinceStart(dimension)) return ("fix-clearland-used", new object[] { dimension });
             return null;

@@ -112,6 +112,8 @@ namespace VintageDoctor
             }
             var left = counted.Where(kv => !DimensionUse.IsGames(kv.Key) && !claims.Any(c => (c.Dimension & SavedLand.Numbers - 1) == kv.Key)).OrderByDescending(kv => kv.Value.Bytes).ToList();
             long all = counted.Values.Sum(a => a.Bytes);
+            // A loaded mod that keeps dimensions without saying which: this may all be its land, so there is no button.
+            List<string> quiet = left.Count > 0 ? land.MayBeOf() : new List<string>();
             foreach (var kv in left.Take(full ? 40 : 6))
             {
                 int d = kv.Key;
@@ -120,6 +122,7 @@ namespace VintageDoctor
                 string title = x.T("land-left", d, kv.Value.Pieces, Size(kv.Value.Bytes), N(all > 0 ? kv.Value.Bytes * 100.0 / all : 0, "0.#"));
                 if (code != null && !used) x.Warn(title); else x.Info(title);
                 if (used) { x.Detail(x.T("land-left-used")); continue; }
+                if (quiet.Count > 0) { x.Detail(x.T("land-left-silent", NameList(x, quiet.Select(x.ModName).ToList()))); continue; }
                 x.Explain(x.T("land-left-why"));
                 if (land.Busy) continue;
                 if (code == null)
@@ -179,6 +182,7 @@ namespace VintageDoctor
             {
                 case "fix-clearland-games": return T("fix-clearland-games", V(0));
                 case "fix-clearland-claimed": return T("fix-clearland-claimed", V(0), V(1));
+                case "fix-clearland-silent": return T("fix-clearland-silent", V(0), V(1));
                 case "fix-clearland-used": return T("fix-clearland-used", V(0));
                 case "fix-clearland-busy": return T("fix-clearland-busy", V(0));
                 case "fix-clearland-askagain": return T("fix-clearland-askagain", V(0));

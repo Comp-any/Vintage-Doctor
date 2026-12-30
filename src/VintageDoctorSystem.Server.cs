@@ -50,7 +50,7 @@ namespace VintageDoctor
             Places = new PlaceWatch();
             Profile.OnStarted = () => Places.Start(api);
             Profile.OnStopped = () => Places.Stop();
-            SavedLand = new SavedLand(api, DimensionClaims);
+            SavedLand = new SavedLand(api, DimensionClaims, () => DimensionUse.Silent(api, DimensionClaims()));
             // What is loaded where is looked at once a minute: a dimension something uses is never taken for left over.
             api.Event.RegisterGameTickListener(_ => DimensionUse.InUse(api, true), 60000);
             RegisterCommand(api);

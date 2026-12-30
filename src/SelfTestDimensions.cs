@@ -84,7 +84,8 @@ namespace VintageDoctor
                 [0] = new SavedLand.Amount { Pieces = 1000, Bytes = 90 * 1024 * 1024 }, [2] = new SavedLand.Amount { Pieces = 5, Bytes = 1024 }, [41] = new SavedLand.Amount { Pieces = 20, Bytes = 1024 * 1024 },
                 [42] = new SavedLand.Amount { Pieces = 80, Bytes = 10 * 1024 * 1024 }, [43] = new SavedLand.Amount { Pieces = 3, Bytes = 1024 }
             };
-            var land = new SavedLand(sapi, () => mine);
+            var quiet = new List<string>();
+            var land = new SavedLand(sapi, () => mine, () => quiet);
             string Left(bool full, List<DimensionClaim> claims, Dictionary<int, SavedLand.Amount> c) { DoctorContext x = Blank(doctor, sapi); Checks.LeftoverCards(x, full, land, c, claims); return x.R.PlainText(sapi.World); }
             string left = Left(true, mine, counted), clean = Left(true, mine, counted.Where(kv => kv.Key != 42).ToDictionary(kv => kv.Key, kv => kv.Value)), before = Left(true, none, null);
             t.Check("leftover land: only what no loaded mod claims, with how much, a warning that a mod may only be switched off, and a button", left.Contains(DoctorReport.InfoMark + " Dimension 42 has 80 pieces of land in the world's save (10 MB")
@@ -98,6 +99,15 @@ namespace VintageDoctor
                 && Refused(-1) == "fix-clearland-games" && Refused(1024) == "fix-clearland-games" && Refused(41) == "fix-clearland-claimed" && Refused(43) == "fix-clearland-claimed" && Refused(42) == "none"
                 && land.Clear(42, null)?.key == "fix-clearland-askagain" && land.Clear(42, "0")?.key == "fix-clearland-askagain" && land.Clear(41, land.Ask(41))?.key == "fix-clearland-claimed" && land.Now == SavedLand.Stage.Idle && code.Length == 4,
                 string.Join(", ", new[] { 0, 1, 2, -1, 1024, 41, 43, 42 }.Select(d => d + " " + Refused(d))) + "; " + land.Now);
+            // A loaded mod that keeps dimensions and doesn't say which: no button, and no clearing, however often it is asked for
+            quiet.Add("gamma");
+            string hushed = Left(true, mine, counted);
+            t.Check("leftover land: while a loaded mod keeps dimensions without saying which, nothing can be cleared", hushed.Contains("It may belong to gamma") && !hushed.Contains("doctor:clear-land") && Refused(42) == "fix-clearland-silent"
+                && land.Clear(42, land.AskedFor(42))?.key == "fix-clearland-silent" && Refused(41) == "fix-clearland-claimed", hushed.Replace("\n", " / ") + "; " + Refused(42));
+            quiet.Clear();
+            byte[] doctors = System.IO.File.ReadAllBytes(typeof(SavedLand).Assembly.Location), others = System.IO.File.ReadAllBytes(typeof(Newtonsoft.Json.JsonConvert).Assembly.Location);
+            t.Check("leftover land: code that can ask the game for a dimension's land is recognised, and other code isn't", DimensionUse.AsksForLand(doctors) && !DimensionUse.AsksForLand(others) && !DimensionUse.AsksForLand(new byte[0]),
+                DimensionUse.AsksForLand(doctors) + " " + DimensionUse.AsksForLand(others));
             string sure = Left(true, mine, counted);
             t.Check("leftover land: after the first press the card asks again, with what is lost", sure.Contains(DoctorReport.WarnMark + " Dimension 42 has") && sure.Contains("Are you sure?") && sure.Contains("doctor:clear-land 42 " + code) && sure.Contains("Yes, clear dimension 42 for good"), sure.Replace("\n", " / "));
 

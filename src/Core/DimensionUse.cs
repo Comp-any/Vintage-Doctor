@@ -111,6 +111,41 @@ namespace VintageDoctor
             return list;
         }
 
+        static readonly Dictionary<string, bool> asksForLand = new Dictionary<string, bool>(StringComparer.Ordinal);
+
+        /// <summary>True when code names one of the game's calls for a dimension's land, in its own metadata or as a text for reflection.</summary>
+        public static bool AsksForLand(byte[] code)
+        {
+            foreach (string call in new[] { "LoadChunkColumnForDimension", "CreateChunkColumnForDimension" })
+                if (code.AsSpan().IndexOf(System.Text.Encoding.UTF8.GetBytes(call)) >= 0 || code.AsSpan().IndexOf(System.Text.Encoding.Unicode.GetBytes(call)) >= 0) return true;
+            return false;
+        }
+
+        /// <summary>
+        /// Loaded mods whose code can make or load land in a dimension and that say of none that it is theirs. Land nobody claims may well be theirs. A mod whose
+        /// code can't be read counts too: nothing may be thrown away on a guess.
+        /// </summary>
+        public static List<string> Silent(ICoreAPI api, List<DimensionClaim> claims)
+        {
+            var found = new List<string>();
+            foreach (ModSystem sys in api.ModLoader.Systems)
+            {
+                string modId = null;
+                try { modId = sys?.Mod?.Info?.ModID; } catch { }
+                if (modId == null || ModSnapshot.IsGameMod(modId) || modId == API.DoctorApi.ModId || found.Contains(modId) || claims.Any(c => string.Equals(c.ModId, modId, StringComparison.OrdinalIgnoreCase))) continue;
+                bool asks = true;
+                try
+                {
+                    string file = sys.GetType().Assembly.Location;
+                    if (!string.IsNullOrEmpty(file))
+                        lock (asksForLand) if (!asksForLand.TryGetValue(file, out asks)) asksForLand[file] = asks = AsksForLand(System.IO.File.ReadAllBytes(file));
+                }
+                catch { asks = true; }
+                if (asks) found.Add(modId);
+            }
+            return found;
+        }
+
         /// <summary>What is loaded in each dimension right now: chunks and creatures.</summary>
         public sealed class Loaded
         {
