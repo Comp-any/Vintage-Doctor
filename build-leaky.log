@@ -1,0 +1,14 @@
+  Determining projects to restore...
+  Restored /home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorLeaky/DoctorLeaky.csproj (in 1 ms).
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorLeaky/Risky.cs(17,31): warning CS0649: Field 'Risky.server' is never assigned to, and will always have its default value null [/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorLeaky/DoctorLeaky.csproj]
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorLeaky/Risky.cs(18,31): warning CS0649: Field 'Risky.client' is never assigned to, and will always have its default value null [/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorLeaky/DoctorLeaky.csproj]
+  DoctorLeaky -> /home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorLeaky/bin/Release/doctorleaky/DoctorLeaky.dll
+
+Build succeeded.
+
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorLeaky/Risky.cs(17,31): warning CS0649: Field 'Risky.server' is never assigned to, and will always have its default value null [/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorLeaky/DoctorLeaky.csproj]
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorLeaky/Risky.cs(18,31): warning CS0649: Field 'Risky.client' is never assigned to, and will always have its default value null [/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorLeaky/DoctorLeaky.csproj]
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.22
