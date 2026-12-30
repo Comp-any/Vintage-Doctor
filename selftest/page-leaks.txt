@@ -1,0 +1,24 @@
+== What mods leave behind ==
+✓ No creatures piling up (25 loaded).
+  Something that only ever grows shows after a while: 0 of 30 minutes watched so far.
+  the game itself: 25 loaded
+✓ No listeners piling up (13 of mods' in use).
+  Something that only ever grows shows after a while: 0 of 30 minutes watched so far.
+  Vintage Doctor: 10 listeners, 0 of them for blocks and creatures
+  Primitive Survival: 3 listeners, 2 of them for blocks and creatures
+
+== What is kept in the save ==
+✓ What the game and the mods keep in the save is small: 5 thing(s), 682 KB in all.
+  525 KB  BlockIDs  (the game itself)
+  156 KB  ItemIDs  (the game itself)
+  1 KB  attemptedToGenerateStoryLocation  (the game itself)
+  1 KB  graceTimeUntilTotalDays  (the game itself)
+  1 KB  nextClothId  (the game itself)
+✓ The marks on the map all belong to somebody (0).
+✓ No mod seems to clear its data before the last save (1 listen for it).
+✓ No mod's saved classes have fields that don't start at zero.
+
+== What else piles up ==
+• 1 column(s) of land are kept loaded for good
+✓ Nothing found that mods leave running or let pile up.
+Looked at 0 time(s) since the world started, once a minute; the last look took 0.0 ms. Whether something keeps growing can only be said after about 35 minutes.
