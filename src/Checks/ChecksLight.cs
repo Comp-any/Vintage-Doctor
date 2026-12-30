@@ -17,7 +17,8 @@ namespace VintageDoctor
             IReadOnlyList<string> finds = LightGuard.Finds(x.Api);
             if (finds.Count == 0)
             {
-                if (!Listed(x, full)) return;
+                // (only on its page: the check-up doesn't grow for a healthy game)
+                if (!full) return;
                 if (LightGuard.By(x.Api) == null) x.Info(x.T("light-off"));
                 else if (LightGuard.Problem != null && LightGuard.By(x.Api) == "vintagedoctor") x.Info(x.T("light-unreadable", LightGuard.Problem));
                 else x.Ok(x.T("light-ok"));
