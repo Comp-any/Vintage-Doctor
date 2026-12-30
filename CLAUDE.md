@@ -74,7 +74,7 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
 - **Stranded players** (1.20.0, `src/Checks/ChecksStranded.cs`): the note `dimensions:wayhome` in a player's mod data is written by Base's
   `dimensions` pack (`WayHome.cs`); its layout is public (`docs/api.md`) and must stay readable. No player joins a test run, so moving
   somebody has never been tried.
-- **Dimensions looked after** (1.21.0, `src/Checks/ChecksDimensionCare.cs`, `src/Core/SavedLand.cs`, `PlaceWatch.cs`, `MissingDrops.cs`; tests in `src/SelfTestDimensions.cs`).
+- **Dimensions looked after** (1.21.0, `src/Checks/ChecksDimensionCare.cs`, `src/Core/SavedLand.cs`, `PlaceWatch.cs`, `MissingDrops.cs`; tests in `src/SelfTestDimensions.cs`). Land is only cleared while no loaded mod is `DimensionUse.Silent` (can make land in dimensions, claims none).
   `SavedLand` counts on its own thread over a read-only connection of its own (made of the same type as the game's, found by name), 4,000 pieces at a time; ten bits of a piece's number are its
   dimension. Clearing: second press with the number the first gave, a copy with the game's own `CreateBackup`, the copy counted against the save, then the game's own `DeleteChunks` on the server's thread
   with `chunkdbthread` paused, 100 pieces at a time, `Refusal` asked again before every slice. The game's store has one connection: never use it for anything while that thread runs.
