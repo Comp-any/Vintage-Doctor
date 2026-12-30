@@ -81,6 +81,7 @@ namespace VintageDoctor
                             if (copy == null)
                             {
                                 HoldSearch(server, s, "nocopy: " + error);
+                                s.Save(DataFolder);
                                 WorldCopy.CallOff(server, "The world can't be copied (" + error + "), and it isn't opened without its mods when there is no copy. All mods are switched on again: start once more.");
                                 return;
                             }
@@ -100,7 +101,7 @@ namespace VintageDoctor
                 }
                 if (s.Starts > 0 && !s.Reached)
                 {
-                    // The start before this one, with the same mods, ended before there was a world to ask in. Everything is on again from the next start.
+                    // The start before this one, with the same mods, ended before there was a world to ask in. This one has them once more; should it end that way too, everything is on again in the next.
                     HoldSearch(server, s, "nostart");
                 }
                 s.Starts++;
@@ -126,7 +127,8 @@ namespace VintageDoctor
             if (s.Active && !s.Broken)
             {
                 var (extra, _) = Compare(s, LoadedEverywhere().Select(m => m.Id));
-                if (extra.Count == 0 && !s.Reached) { s.Reached = true; s.Save(DataFolder); }
+                if (extra.Count == 0 && s.HeldFor == "nostart") { s.Held = false; s.HeldFor = null; s.Reached = true; GoOn(s); SearchWaitsForStart = false; }   // (it got here after all)
+                else if (extra.Count == 0 && !s.Reached) { s.Reached = true; s.Save(DataFolder); }
             }
             if (!s.Active && s.Seen) return;
             if (sapi != null) sapi.Logger.Notification("[vintagedoctor] {0}", s.Active ? "Mods are switched off for the search for a bad mod. /doctor search asks how this try went, and can end it." : "The search for a bad mod is over: /doctor search says what it found.");
@@ -192,7 +194,7 @@ namespace VintageDoctor
                 if (s != null && s.Phase == ModSearch.Over)
                 {
                     SearchResult(x, s);
-                    if (waits) x.Line(x.T("search-restart-all"));
+                    if (waits) { x.Line(x.T("search-restart-all")); return; }
                 }
                 int n = loaded.Count(m => !m.Core && m.Id != API.DoctorApi.ModId);
                 if (n < 2) { x.Info(x.T("search-toofew")); return; }
@@ -283,6 +285,8 @@ namespace VintageDoctor
             if (what == "begin")
             {
                 if (s?.Active == true) return x.Failed(x.T("search-going"));
+                // (which mods there are is only known again once they are loaded)
+                if (VintageDoctorSystem.SearchWaitsForStart) return x.Failed(x.T("search-restart-all"));
                 List<ModEntry> all = d.LoadedEverywhere().Where(m => !m.Core && m.Id != API.DoctorApi.ModId).ToList();
                 if (all.Count < 2) return x.Failed(x.T("search-toofew"));
                 List<string> off = ModSwitches.Read(x.Api);

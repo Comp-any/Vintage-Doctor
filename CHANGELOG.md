@@ -3,7 +3,7 @@
 ## 1.23.0
 
 - **Find the bad mod by halves.** When something is wrong and nothing says which mod it is, `/doctor search` (also on the mods page) switches some of your mods off, asks after each start whether the trouble is still there, and goes on until one mod is left, or two that only make trouble together. The first try is without any mod, so you also learn when it isn't a mod at all. Mods that others need stay on with them.
-  - Exactly the mods that were on are switched on again at the end, when you stop halfway, and when the game crashes before there is a world. They are written down before anything is switched, in a plain text file too.
+  - Exactly the mods that were on are switched on again at the end, when you stop halfway, and when the game crashes twice in a row before there is a world. They are written down before anything is switched, in a plain text file too.
   - A world that is opened without some of its mods loses what is in those mods' chests and machines. Use a new world or a copy. If you open your own, the doctor copies it to the Backups folder first, and doesn't let it open when it can't.
   - In single player and on a dedicated server (by its admin, from the console too).
 - **When the server stood still.** A second thread notices when the server hangs for five seconds or more and writes down when, for how long, and what can be told of the reason: a mod's code whose turn it was, memory being cleaned up, the world being saved, or the whole computer. The check-up speaks of it only when there is something to do about it; the performance page has all of them.

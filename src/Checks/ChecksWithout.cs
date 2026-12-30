@@ -77,7 +77,7 @@ namespace VintageDoctor
             if (l.Blocks + l.Items > 0)
             {
                 x.Detail(x.T("without-things", l.Blocks, l.Items));
-                x.Explain(x.T("world-missing-why"));
+                x.Explain(x.T("without-things-why"));
             }
             if (l.Blocks > 0)
             {

@@ -82,6 +82,14 @@ loaded() { grep -m1 "Mods, sorted by dependency" "$data/Logs/server-main.log" | 
 has() { case " $(loaded) " in *" $1 "*) return 0;; *) return 1;; esac; }
 answer() { if has halfb && has halfd; then echo yes; else echo no; fi; }
 
+# early <n>: a start that is killed as soon as the doctor has written down that it is the n-th for this try
+early() {
+  launch
+  for i in $(seq 1 300); do [ "$(state Starts)" = "$1" ] && break; sleep 0.1; done
+  same "$(state Starts)" "$1" "start $1 of the try is written down before there is a world"
+  crash; [ -f "$dd/startup-checkup.txt" ] && fail "the kill came after the world was there"
+}
+
 BEFORE="halfoff@1.0.0"
 
 # ---- a world that is there already, and a mod the owner has switched off
@@ -117,9 +125,9 @@ expect "$out/page-$STARTS.txt" "couldn't be copied first" "no copy: the page say
 press again; stop
 
 # ---- the tries, answered by what the game loaded
-killed_early=""; killed_late=""
+killed_late=""
 w2="$(world "$save")"
-for try in $(seq 1 14); do
+for try in $(seq 1 16); do
   start || break
   if [ "$try" = 1 ]; then
     copy="$(ls "$data/Backups"/*before-mod-search.vcdbs 2>/dev/null | head -1)"
@@ -137,13 +145,23 @@ for try in $(seq 1 14); do
   press "$(answer)"
   if [ "$(state Active)" = "False" ]; then page "-end"; stop; break; fi
   stop
-  if [ -z "$killed_early" ] && [ "$try" = 3 ]; then
-    killed_early=1; launch
-    for i in $(seq 1 200); do [ "$(state Starts)" = 1 ] && break; sleep 0.1; done
-    crash; [ -f "$dd/startup-checkup.txt" ] && note "(the kill came after the world was there)"
+  if [ "$try" = 3 ] || [ "$try" = 5 ]; then
+    t="$(state Try)"; list="$(off)"
+    early 1
+    if [ "$try" = 5 ]; then
+      # once: the next start is the same try again
+      start; page "-again"
+      same "$(state Try) $(state Held) $(off)" "$t False $list" "killed once before there was a world: the next start is the same try again"
+      expect "$out/page-$STARTS-again.txt" "is the trouble still there" "killed once before there was a world: the page asks"
+      stop; continue
+    fi
+    # twice in a row: the start after that has all mods, and asks what it was
+    early 2
+    same "$(off)" "$BEFORE" "killed twice before there was a world: the list is what it was before the next start"
     start; page "-held"
-    expect "$out/page-$STARTS-held.txt" "never got as far as a world" "killed before there was a world: the page says so"
-    same "$(off)" "$BEFORE" "killed before there was a world: all are switched on again"
+    has halfa && has halfb && has halfc && has halfd && has halflib && pass "killed twice: all five are loaded" || fail "killed twice: $(loaded)"
+    expect "$out/page-$STARTS-held.txt" "never got as far as a world" "killed twice before there was a world: the page says so"
+    same "$(off)" "$BEFORE" "killed twice before there was a world: all stay switched on"
     press again; stop
   fi
 done
@@ -165,7 +183,9 @@ press no; press end
 same "$(off)" "$BEFORE" "given up halfway: the list is exactly what it was"
 
 # ---- what was written down can't be read any more: everything is on again, and the world isn't opened without its mods
-press begin; stop
+press begin
+expect "$data/Logs/server-main.log" "loaded at the next start" "a new search has to wait until all mods are loaded again"
+stop; start; press begin; stop
 echo '{ "Mods": [' > "$dd/mod-search.json"; echo '{' > "$dd/mod-search.json.bak"
 launch
 if ended 90; then pass "unreadable: the server stops by itself"; else fail "unreadable: the server went on"; kill -9 $pid; fi

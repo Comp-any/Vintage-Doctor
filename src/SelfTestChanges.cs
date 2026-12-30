@@ -43,20 +43,23 @@ namespace VintageDoctor
                 && !wait.Contains("doctor:search yes") && wait.Contains("begins with the next start") && !wrong.Contains("doctor:search yes") && wrong.Contains("doesn't count") && h.Contains("never got as far") && h.Contains("doctor:search yes") && !nc.Contains("doctor:search yes") && nc.Contains("no room"),
                 string.Join(" ## ", ask, wait, wrong, h, nc));
             t.Check("search page: the end names the mod, says that all are on again, and where the copy of the world is", found.Contains("It is " + loaded.First(m => m.Id != API.DoctorApi.ModId).Name + ": with it") && found.Contains("are switched on again") && found.Contains("copy-1.vcdbs"), found);
+            t.Check("search page: until the start that loads them all again, no new search is offered", Search(one, true).Contains("loaded at the next start") && !Search(one, true).Contains("doctor:search begin") && Search(one).Contains("doctor:search begin"));
             t.Check("search: nothing was begun by looking", doctor.Search() == null && !File.Exists(ModSearch.FileIn(doctor.DataFolder)) && doctor.RunFix(Checks.FixSearch, "yes", null, "en", ev).StartsWith(DoctorReport.WarnMark) && doctor.RunFix(Checks.FixSearch, "end", null, "en", ev).StartsWith(DoctorReport.WarnMark));
 
             FreezeTests(t, doctor, sapi, folder);
 
             // ---- the next version of the game
-            string Next(string mine, params string[] all) => NextGame.NextOf(mine, all) ?? "none";
+            string Next(string mine, params string[] all) => string.Join("+", NextGame.NextOf(mine, all).DefaultIfEmpty("none"));
             string next = string.Join(" ", Next("1.22.7", "1.22.6", "1.22.7", "1.22.8", "1.23.0-pre.5"), Next("1.22.8", "1.22.7", "1.22.8", "1.23.0-pre.5", "1.23.0-rc.1", "1.23.0-pre.10", "junk"), Next("1.23.0-rc.1", "1.23.0-pre.9", "1.23.0"), Next("1.23.0", "1.23.0-rc.4", "1.22.9"), Next("1.9.9", "1.10.0"));
-            t.Check("next version: the newest finished one, else the newest before it is finished, never an older one", next == "1.22.8 1.23.0-rc.1 1.23.0 none 1.10.0", next);
-            var answer = new NextGame.Answer { Mine = "1.22.7", Next = "1.23.0", At = DateTime.Now };
-            NextGame.Sort(JObject.Parse(@"{""data"":{""carryon"":{""fileUrl"":""/x"",""fileName"":""c.zip""},""ConfigLib"":{""errorCode"":404}}}"), new[] { "carryon", "configlib", "gone" }, answer);
+            t.Check("next version: the newest finished one, and the newest unfinished one behind it, never an older one", next == "1.22.8+1.23.0-pre.5 1.23.0-rc.1 1.23.0 none 1.10.0", next);
+            var round = new NextGame.Round { Game = "1.23.0" };
+            var answer = new NextGame.Answer { Mine = "1.22.7", At = DateTime.Now, Rounds = { round } };
+            // (as the Mod DB answers: one it doesn't know at all gets the same number as one without a release)
+            NextGame.Sort(JObject.Parse(@"{""data"":{""carryon"":{""fileName"":""c.zip"",""fileUrl"":""/x"",""recommendedUpgrade"":""2.0.0""},""ConfigLib"":{""errorCode"":4041}}}"), new[] { "carryon", "configlib", "gone" }, round);
             DoctorContext nx = Blank(doctor, sapi);
             Checks.NextGameCards(nx, answer, false, null, new List<ModEntry> { new ModEntry { Id = "carryon", Name = "Carry On", Version = "1" }, new ModEntry { Id = "configlib", Name = "Config lib", Version = "1" }, new ModEntry { Id = "gone", Name = "Mine", Version = "1" } });
             string nt = nx.R.PlainText(sapi.World);
-            t.Check("next version: ready, not yet and not known are told apart, and it is said what was sent", answer.Ready.ContainsKey("carryon") && answer.NotYet.SequenceEqual(new[] { "configlib" }) && answer.Unknown.SequenceEqual(new[] { "gone" }) && nt.Contains("1 of your 3 mods") && nt.Contains("What is sent"), nt);
+            t.Check("next version: who has a release and who hasn't, and it is said what was sent", round.Ready["carryon"] == "2.0.0" && round.NotYet.SequenceEqual(new[] { "configlib", "gone" }) && nt.Contains("1 of your 3 mods") && nt.Contains("Carry On (2.0.0)") && !nt.Contains("small update") && NextGame.Small("1.22.7", "1.22.8") && nt.Contains("What is sent"), nt);
             t.Check("next version: nothing is asked by opening the page", doctor.Next.Last == null && !doctor.Next.Asking && doctor.BuildPage(ev, null, "en", Checks.TopicNext, "").PlainText(sapi.World).Contains("doctor:ask-moddb") && !doctor.Next.Asking);
             // (asked for real at the end: what came back is in the results as next-game.json)
             string asking = doctor.RunFix(Checks.FixAskNext, "", null, "en", ev);
