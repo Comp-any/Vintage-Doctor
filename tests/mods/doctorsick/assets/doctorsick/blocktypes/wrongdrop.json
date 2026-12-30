@@ -1,0 +1,17 @@
+{
+  "code": "wrongdrop",
+  "drops": [
+    {
+      "type": "item",
+      "code": "doctorsick:nosuchpebble"
+    },
+    {
+      "type": "item",
+      "code": "nosuchmod:coin"
+    },
+    {
+      "type": "item",
+      "code": "game:flint"
+    }
+  ]
+}

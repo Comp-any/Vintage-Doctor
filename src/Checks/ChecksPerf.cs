@@ -153,6 +153,7 @@ namespace VintageDoctor
                 shown++;
                 x.Detail(N(leaf.ms, "0.00") + " ms  " + N(work > 0 ? leaf.ms * 100 / work : 0, "0") + "%  " + ProfileName(x, leaf.code) + (leaf.calls >= 1.5 ? "  (" + N(leaf.calls, "0") + "×)" : ""));
             }
+            if (x.Side == EnumAppSide.Server) Guarded(x, "what each dimension costs", () => SlowPlaces(x, p.Ticks, work, x.Doctor.Places, x.Doctor.DimensionClaims()));
             // The same again, added up by the mod each class belongs to.
             var byMod = new Dictionary<string, double>(StringComparer.Ordinal);
             foreach (var leaf in leaves)

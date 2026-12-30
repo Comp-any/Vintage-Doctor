@@ -92,12 +92,16 @@ namespace VintageDoctor
             // Recipes a mod marked as off, in places where the game doesn't go by that mark (ChecksRecipes.cs).
             Guarded(x, "switched-off recipes", () => SwitchedOffRecipesCheck(x, full));
 
+            // Drops, trades and loot that name something that isn't in the game (ChecksDimensionCare.cs).
+            Guarded(x, "drops and trades", () => MissingDropsCheck(x, full));
+
             // World settings the game only half keeps to: hidden coordinates the map still shows, and the like (ChecksSettings.cs).
             Guarded(x, "half-kept settings", () => HalfKeptSettings(x, full));
 
             // Which mod keeps which dimension, and whether new land is being made as it should be (ChecksWorldGen.cs).
             if (full) x.Section(x.T("sec-dimensions"));
             Guarded(x, "dimensions", () => DimensionNumbers(x, full));
+            Guarded(x, "land nobody claims", () => LeftoverLand(x, full));
             if (full) x.Section(x.T("sec-worldgen"));
             Guarded(x, "world generation", () => WorldGen(x, full));
         }

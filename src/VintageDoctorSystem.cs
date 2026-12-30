@@ -55,6 +55,10 @@ namespace VintageDoctor
         public LeakWatch Leak;
         /// <summary>Times the making of new land when asked to (the server's side).</summary>
         public LandWatch Land;
+        /// <summary>Which dimension costs the server its time, measured along with <see cref="Profile"/> (server only).</summary>
+        public PlaceWatch Places;
+        /// <summary>The land in the world's save, by dimension (server only).</summary>
+        public SavedLand SavedLand;
         public string DataFolder { get; private set; }
         public bool IsDedicated { get; private set; }
 
@@ -561,6 +565,7 @@ namespace VintageDoctor
             try { Profile.Stop(); } catch { }
             try { Net?.Stop(); } catch { }
             try { Land?.Stop(); } catch { }
+            try { SavedLand?.Dispose(); } catch { }
             try { LeakTrace.Stop(); } catch { }
             // Only a weak note is kept, to see later whether something still holds this world.
             if (api?.Side == EnumAppSide.Client) OldWorlds.Leaving(api.World);

@@ -30,7 +30,7 @@ namespace VintageDoctor
         public static void DimensionCards(DoctorContext x, bool full, string onlyMod, List<DimensionClaim> claims, Dictionary<int, DimensionUse.Loaded> use)
         {
             bool Wanted(IEnumerable<string> mods) => onlyMod == null || mods.Any(m => string.Equals(m, onlyMod, StringComparison.OrdinalIgnoreCase));
-            int found = 0;
+            int found = NumberCards(x, onlyMod, claims, use);
             var byNumber = claims.GroupBy(c => c.Dimension).OrderBy(g => g.Key).ToList();
             foreach (var g in byNumber)
             {
@@ -67,7 +67,7 @@ namespace VintageDoctor
             if (use != null)
                 foreach (var kv in use.OrderBy(kv => kv.Key))
                 {
-                    if (DimensionUse.IsGames(kv.Key) || kv.Key < 0 || claimed.Contains(kv.Key) || kv.Value.Chunks + kv.Value.Entities == 0) continue;
+                    if (DimensionUse.IsGames(kv.Key) || kv.Key < 0 || kv.Key >= SavedLand.Numbers || claimed.Contains(kv.Key) || kv.Value.Chunks + kv.Value.Entities == 0) continue;
                     found++;
                     x.Info(x.T("dim-unclaimed", kv.Key, kv.Value.Chunks, kv.Value.Entities));
                     if (kv.Value.Players.Count > 0) x.Detail(x.T("dim-players", string.Join(", ", kv.Value.Players)));
@@ -111,6 +111,8 @@ namespace VintageDoctor
         /// <summary>What was remembered about a world's files belongs to that world's mods: dropped when the world closes.</summary>
         public static void ForgetWorld()
         {
+            DimensionUse.ForgetSeen();
+            MissingDrops.Forget();
             lock (worldGenGate) { worldGenScan = null; worldGenSource = null; }
             lock (patchGate) patchTargets = null;
         }

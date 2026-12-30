@@ -127,6 +127,8 @@ namespace VintageDoctor
         FrameProfilerUtil profiler;
         /// <summary>Called once when the run is over (on the main thread).</summary>
         public Action<TickProfile> OnFinished;
+        /// <summary>Called when a run has begun, and when it is over, before <see cref="OnFinished"/>: for what is measured along with it.</summary>
+        public Action OnStarted, OnStopped;
 
         public bool HasResult => !Running && Ticks > 0;
         public int SecondsLeft => Running ? Math.Max(0, (int)((endAt - Environment.TickCount64) / 1000)) : 0;
@@ -153,6 +155,7 @@ namespace VintageDoctor
                 StartedAt = DateTime.Now;
                 endAt = Environment.TickCount64 + Seconds * 1000L;
                 Running = true;
+                try { OnStarted?.Invoke(); } catch { }
                 return true;
             }
             catch (Exception e) { Error = e.Message; Running = false; return false; }
@@ -183,6 +186,7 @@ namespace VintageDoctor
             FinishedAt = DateTime.Now;
             try { if (profiler != null && !wasEnabled && !profiler.PrintSlowTicks) profiler.Enabled = false; } catch { }
             lastRoot = null;
+            try { OnStopped?.Invoke(); } catch { }
             try { OnFinished?.Invoke(this); } catch { }
         }
 

@@ -129,9 +129,12 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                 WhenLandIsMeasured(doctor, sapi, () =>
                 {
                     t.Guard("land on the sick server", () => MeasuredLand(t, doctor, sapi, folder, true));
-                    Finish(t, doctor, sapi, folder);
-                    // Closed the way an owner does: the leaky mod writes down whether it is cleared up before it is asked to save.
-                    sapi.Event.RegisterCallback(_ => sapi.InjectConsole("/stop"), 3000);
+                    SickDimensionCare(t, doctor, sapi, folder, () =>
+                    {
+                        Finish(t, doctor, sapi, folder);
+                        // Closed the way an owner does: the leaky mod writes down whether it is cleared up before it is asked to save.
+                        sapi.Event.RegisterCallback(_ => sapi.InjectConsole("/stop"), 3000);
+                    });
                 });
                 return string.Join("\n", t.Lines) + "\n" + t.Passed + " passed, " + t.Failed + " failed so far; timing land follows";
             }
@@ -157,6 +160,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Guard("the log deep scan", () => DeepScanTests(t, doctor, sapi, folder));
             t.Guard("sounds", () => SoundTests(t, doctor, sapi, folder));
             t.Guard("bag slots the player's game doesn't know of", () => BagSlotTests(t, doctor, sapi, folder));
+            t.Guard("dimensions looked after", () => DimensionCareTests(t, doctor, sapi, folder));
             t.Guard("players stranded in a dimension", () => StrandedTests(t, doctor, sapi));
             t.Guard("recipes marked as off that the game still uses", () => SwitchedOffRecipeTests(t, doctor, sapi));
             t.Guard("world settings the game only half keeps to", () => HalfKeptSettingsTests(t, doctor, sapi));
@@ -234,6 +238,10 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                         string text = r.PlainText(sapi.World);
                         File.WriteAllText(Path.Combine(folder, "page-perf-profiled.txt"), text);
                         t.Check("the performance page shows the measured run", text.Contains("ms") && text.Contains("%"), null);
+                        PlaceWatch places = doctor.Places;
+                        t.Check("places: the clocks went round the game's own calls, and out again", places.Clocks >= 8 && !places.Running && places.Error == null && places.Result != null && places.LandAfter.TryGetValue(0, out int land) && land > 0
+                            && !HarmonyLib.Harmony.GetAllPatchedMethods().Any(m => HarmonyLib.Harmony.GetPatchInfo(m)?.Transpilers.Any(p2 => p2.owner == "vintagedoctor.places") == true),
+                            places.Clocks + " clocks, " + places.Error + "; " + string.Join(", ", (places.Result ?? new Dictionary<int, PlaceWatch.Cost>()).Select(kv => kv.Key + ": " + string.Join("/", kv.Value.Calls))));
                     });
                     t.Guard("the network", () =>
                     {
@@ -1265,7 +1273,7 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
                 t.Check("sick land: the game's lines about all this aren't listed again as errors no mod could be named for", sickLog.WorldGenLinesSetAside >= 10 && !log.Contains("Init worldgen")
                     && !log.Contains("initialising structure") && !log.Contains("dependent structure") && sickLog.StoryUnplaced.Any(s => s.code == "doctorsick-lost" && s.near == "doctorsick-nowhere"),
                     sickLog.WorldGenLinesSetAside + " set aside / " + First(log, "worldgen") + " / " + First(log, "dependent structure"));
-                t.Check("sick land: no mod keeps a dimension here, and the page says so", Under(world, "Dimensions that mods keep").Contains("No mod keeps a dimension of its own."), Under(world, "Dimensions that mods keep").Replace("\n", " / "));
+                t.Guard("sick dimension numbers and drops", () => SickNumbersAndDrops(t, doctor, sapi, ev, folder, checkup, world, sickMod));
                 // Read on the player's own computer, the card about land made wrong opens the file it names.
                 var sp = new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Topic = Checks.TopicWorld, Argument = "", Ev = ev, SameProcess = true };
                 Pages.Build(sp);

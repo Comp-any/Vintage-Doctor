@@ -74,6 +74,14 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
 - **Stranded players** (1.20.0, `src/Checks/ChecksStranded.cs`): the note `dimensions:wayhome` in a player's mod data is written by Base's
   `dimensions` pack (`WayHome.cs`); its layout is public (`docs/api.md`) and must stay readable. No player joins a test run, so moving
   somebody has never been tried.
+- **Dimensions looked after** (1.21.0, `src/Checks/ChecksDimensionCare.cs`, `src/Core/SavedLand.cs`, `PlaceWatch.cs`, `MissingDrops.cs`; tests in `src/SelfTestDimensions.cs`).
+  `SavedLand` counts on its own thread over a read-only connection of its own (made of the same type as the game's, found by name), 4,000 pieces at a time; ten bits of a piece's number are its
+  dimension. Clearing: second press with the number the first gave, a copy with the game's own `CreateBackup`, the copy counted against the save, then the game's own `DeleteChunks` on the server's thread
+  with `chunkdbthread` paused, 100 pieces at a time, `Refusal` asked again before every slice. The game's store has one connection: never use it for anything while that thread runs.
+  **A mod is judged by what it claims and what is loaded, never by its settings:** Base's `dimensions` pack changes a number that can't be, or keeps the dimension shut and claims nothing.
+  `PlaceWatch` puts a clock round calls in four of the game's loops for the length of a measured run (transpilers, taken out after); fewer than 8 clocks means the game changed, and the page says it couldn't measure.
+  `MissingDrops` reads the lists once; creatures' drops only from the log, because the game takes what it can't find out of the list.
+  The sick server has `DoctorLeaky/Numbers.cs` (it only claims 1500, never makes land there) and puts made-up land for 57 to 59 in the save itself.
 - **Dimensions**: mods say theirs with `int[] DimensionsInUse` on a ModSystem or `IDoctorApi.ClaimDimension` (API 4); what is loaded
   per dimension comes from `AllLoadedChunks` (a chunk's number divided down to its y, then by 1024), remembered for 20 s.
 - **Log deep scan** (1.11.0, `src/Core/LogDeepScan.cs`, `Checks.DeepScan`): `LogScan` keeps the ordinary lines (Notification, Event) that

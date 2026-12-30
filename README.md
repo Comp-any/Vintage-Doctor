@@ -56,7 +56,10 @@ server's findings are shown to its admins only, under "On the server:".
 | **Translations** | Texts whose places for values ({0}, {1}) don't fit the English ones, by mod, key and language. |
 | **Creative tabs** | Whether your game and the server have the same things in the same places: if not, taking something from a tab gives you something else. |
 | **The world** | Free disk space where it is saved; blocks and items left by mods that are gone; time running at another pace; bag slots in a player's backpack that their game doesn't know of, left by a mod that gave more of them and is gone (the game crashes the first time something goes into one of those bags). |
-| **Dimensions** | Which mod keeps which dimension (a separate space of the world under a number), and whether two mods, or a mod and the game, use the same number: they would overwrite each other's land. Land and players in a dimension no mod has said is its own. |
+| **Dimensions** | Which mod keeps which dimension (a separate space of the world under a number), and whether two mods, or a mod and the game, use the same number: they would overwrite each other's land. Land and players in a dimension no mod has said is its own. Numbers a world has no room for (over 1023: the land would be written over another dimension's); notes on 3 to 9 and on high numbers. |
+| **Land left over** | How much of the save belongs to dimensions no loaded mod claims, with a button that clears one after a copy of the whole save. A mod that is only switched off counts as gone too, and the card says so. |
+| **What each dimension costs** | In a measured run: the time creatures, machines and growing blocks take in each dimension, and how much land is loaded and new there. |
+| **Drops and trades** | Blocks, creatures, traders, loot vessels and pans that name something that isn't in the game, by mod. |
 | **Stranded players** | A player who is still in a dimension whose mod was taken out of the world, with a button that brings them back to where they went in, or to the world's spawn. |
 | **Making new land** | A part of world generation that failed to start, and the mod's file that did it (one structures file without its three parts stops the game placing any structure at all); the errors the game writes for every piece of land it then makes; groups of structures the game can't set up and why (a structure file that isn't there, a block name that only lacks `game:`); structures that name blocks and items that don't exist, and whose blocks a mod's structures are built from; structures placed at a height another mod's file chose; locator maps that can never find anything; story locations that could not be placed, or never can be; plants, ore and trees left out for want of their blocks. **Measure making land** times every step the game and the mods take to make a piece of land, on test land that is thrown away again, and says which mod makes it slow. |
 | **A structure in the world** | Look at a block in a ruin: its page says which structure the game placed there, and which mod that structure came with. |
@@ -76,6 +79,7 @@ server's findings are shown to its admins only, under "On the server:".
 - Remove the items lying on the ground when there are hundreds.
 - Cut a player's backpack back to the bag slots their game knows of, and give them the extra bags and everything in them.
 - Bring a player home who is stranded in a dimension whose mod is gone.
+- Clear the land of a dimension whose mod is gone for good out of the save, after a copy of the whole save.
 - Move map marks that belong to nobody, or copies of one mark, off the map and into a file.
 - Turn down the graphics settings that cost the most frames.
 - Delete the crash reports once you have dealt with them (the game never empties that file itself).

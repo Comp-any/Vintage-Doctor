@@ -119,6 +119,12 @@ namespace VintageDoctor
             public List<string> Players = new List<string>();
         }
 
+        /// <summary>Dimensions that had land or creatures loaded at any look since the server started: something uses them, whoever it is.</summary>
+        static readonly HashSet<int> seen = new HashSet<int>();
+        public static bool SeenSinceStart(int dimension) { lock (seen) return seen.Contains(dimension); }
+        /// <summary>A new world: what the last one had loaded says nothing about it.</summary>
+        public static void ForgetSeen() { lock (seen) seen.Clear(); remembered = null; }
+
         static Dictionary<int, Loaded> remembered;
         static long rememberedAt;
 
@@ -152,6 +158,7 @@ namespace VintageDoctor
                 }
             }
             catch { }
+            lock (seen) foreach (var kv in use) if (kv.Value.Chunks + kv.Value.Entities > 0) seen.Add(kv.Key);
             remembered = use;
             rememberedAt = now;
             return use;

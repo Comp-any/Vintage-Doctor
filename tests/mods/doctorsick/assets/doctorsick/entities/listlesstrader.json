@@ -1,0 +1,24 @@
+{
+  "code": "listlesstrader",
+  "class": "EntityAgent",
+  "hitboxSize": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "game:block/basic/cube"
+    },
+    "texture": {
+      "base": "game:block/stone/rock/granite1"
+    },
+    "behaviors": []
+  },
+  "server": {
+    "behaviors": []
+  },
+  "attributes": {
+    "tradePropsFile": "config/tradelists/nosuchlist"
+  }
+}

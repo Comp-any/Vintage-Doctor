@@ -47,6 +47,12 @@ namespace VintageDoctor
             Profile.OnFinished = _ => OnProfileFinished();
             Net.OnFinished = _ => OnNetFinished();
             Land = new LandWatch { OnFinished = OnLandFinished };
+            Places = new PlaceWatch();
+            Profile.OnStarted = () => Places.Start(api);
+            Profile.OnStopped = () => Places.Stop();
+            SavedLand = new SavedLand(api, DimensionClaims);
+            // What is loaded where is looked at once a minute: a dimension something uses is never taken for left over.
+            api.Event.RegisterGameTickListener(_ => DimensionUse.InUse(api, true), 60000);
             RegisterCommand(api);
             api.Event.PlayerDisconnect += p => { lock (gate) { clientsWithDoctor.Remove(p.PlayerUID); playersTabs.Remove(p.PlayerUID); } playingSince.Remove(p.PlayerUID); };
             api.Event.PlayerNowPlaying += OnPlayerNowPlaying;
@@ -59,6 +65,8 @@ namespace VintageDoctor
                 // A few seconds in, so the log holds the whole start-up.
                 api.Event.RegisterCallback(_ => StartupScan(), sickTest ? 15000 : 4000);
                 RememberSaveSizes();
+                // Once things have settled down, on a thread of its own. A very large save is only gone through when somebody asks.
+                if (!Config.SelfTestOnStart) api.Event.RegisterCallback(_ => { if (SavedLand.SaveSize < 6L * 1024 * 1024 * 1024) SavedLand.StartCount(); }, 90000);
             });
         }
 

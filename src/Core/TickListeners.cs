@@ -89,6 +89,14 @@ namespace VintageDoctor
             }
         }
 
+        /// <summary>Where one of the game's listeners belongs: a block's place, or the creature it is of; null for one without a place.</summary>
+        internal static object PlaceOf(object listener)
+        {
+            if (Get(listener, "Pos") is Vintagestory.API.MathTools.BlockPos pos) return pos;
+            object target = Unwrap(((Get(listener, "Handler") ?? Get(listener, "HandlerBare")) as Delegate)?.Target);
+            return (target as BlockEntity ?? (target as BlockEntityBehavior)?.Blockentity)?.Pos ?? (object)(target as Entity ?? (target as EntityBehavior)?.entity);
+        }
+
         /// <summary>What a small piece of code written in place was made in: the compiler wraps it in a class of its own.</summary>
         static object Unwrap(object target)
         {

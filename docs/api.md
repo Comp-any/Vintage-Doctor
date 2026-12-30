@@ -283,7 +283,8 @@ The doctor can only tell that two mods share a number when both say which they u
   it again for the same mod and number changes the words; `Unregister` takes the claims away.
 
 A clash is a problem on the check-up, under both mods, with what each keeps there. So is a mod on one of the game's
-own numbers. Land or players in a dimension nobody has claimed is listed as something to know. `DimensionOwner(n)`
+own numbers. A number has to be 10 to 1023 (a world has no room for more, and the game may want those below for itself); say the one you really use,
+not the one your settings ask for. Land or players in a dimension nobody has claimed is listed as something to know. `DimensionOwner(n)`
 lets you pick a free number at start-up instead of a fixed one.
 
 **`DoctorCheck`** has, since API 2, `Pages`: the pages the check runs on. (`Deep` is still there so older mods load, but

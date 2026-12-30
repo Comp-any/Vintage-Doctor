@@ -1,0 +1,78 @@
+{
+  "code": "wrongtrader",
+  "class": "EntityAgent",
+  "hitboxSize": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "game:block/basic/cube"
+    },
+    "texture": {
+      "base": "game:block/stone/rock/granite1"
+    },
+    "behaviors": []
+  },
+  "server": {
+    "behaviors": []
+  },
+  "attributes": {
+    "tradeProps": {
+      "money": {
+        "avg": 10,
+        "var": 0
+      },
+      "selling": {
+        "maxItems": 2,
+        "list": [
+          {
+            "type": "item",
+            "code": "doctorsick:nosuchware",
+            "stacksize": 1,
+            "price": {
+              "avg": 1,
+              "var": 0
+            },
+            "stock": {
+              "avg": 1,
+              "var": 0
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:flint",
+            "stacksize": 1,
+            "price": {
+              "avg": 1,
+              "var": 0
+            },
+            "stock": {
+              "avg": 1,
+              "var": 0
+            }
+          }
+        ]
+      },
+      "buying": {
+        "maxItems": 1,
+        "list": [
+          {
+            "type": "item",
+            "code": "doctorsick:nosuchwish",
+            "stacksize": 1,
+            "price": {
+              "avg": 1,
+              "var": 0
+            },
+            "stock": {
+              "avg": 1,
+              "var": 0
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "code": "wrongvessel",
+  "class": "BlockLootVessel",
+  "attributes": {
+    "lootTries": 1,
+    "lootList": [
+      {
+        "type": "item",
+        "codes": [
+          "game:flint",
+          "doctorsick:nosuchrelic"
+        ],
+        "chance": 1,
+        "minQuantity": 1,
+        "maxQuantity": 1
+      }
+    ]
+  }
+}

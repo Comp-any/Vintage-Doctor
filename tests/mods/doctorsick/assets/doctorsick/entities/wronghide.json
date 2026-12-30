@@ -1,0 +1,39 @@
+{
+  "code": "wronghide",
+  "class": "EntityAgent",
+  "hitboxSize": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "game:block/basic/cube"
+    },
+    "texture": {
+      "base": "game:block/stone/rock/granite1"
+    },
+    "behaviors": []
+  },
+  "server": {
+    "behaviors": []
+  },
+  "drops": [
+    {
+      "type": "item",
+      "code": "doctorsick:nosuchhide",
+      "quantity": {
+        "avg": 1,
+        "var": 0
+      }
+    },
+    {
+      "type": "item",
+      "code": "game:flint",
+      "quantity": {
+        "avg": 1,
+        "var": 0
+      }
+    }
+  ]
+}

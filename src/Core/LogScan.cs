@@ -149,6 +149,9 @@ namespace VintageDoctor
         static readonly Regex NotRegistered = new Regex(@"^Failed registering (item|block) (\S+?):?$", RegexOptions.Compiled);
         static readonly Regex TypeNotLoaded = new Regex(@"^(Item|Block|Entity) type ([a-z0-9_.-]+):(\S+?) could not be loaded", RegexOptions.Compiled);
         static readonly Regex SyntaxError = new Regex(@"^Syntax error in json file '([a-z0-9_.-]+):([^']+)'", RegexOptions.Compiled);
+        /// <summary>Creatures' drops that aren't in the game: which creature, and what it was to drop (1.21.0). The game takes them out of the list, so only its line is left.</summary>
+        public readonly List<(string creature, string code)> CreatureDrops = new List<(string, string)>();
+        static readonly Regex CreatureDrop = new Regex(@"^Failed resolving a blocks (?:block|item) drop or smeltedstack with code (\S+) in Entity (\S+)", RegexOptions.Compiled);
         static readonly Regex Unresolvable = new Regex(@"^Failed resolving .* with code ([a-z0-9_.-]+):(\S+)", RegexOptions.Compiled);
         static readonly Regex DuplicateId = new Regex(@"^Multiple mods share the mod ID '([^']+)' \((.*)\)\. Will only load the highest version one - v(.+)\.$", RegexOptions.Compiled);
         static readonly Regex Overload = new Regex(@"^Server overloaded\. A tick took (\d+)ms", RegexOptions.Compiled);
@@ -508,6 +511,8 @@ namespace VintageDoctor
                 if (un.Success)
                 {
                     string domain = un.Groups[1].Value;
+                    Match cd = CreatureDrop.Match(text.TrimEnd());
+                    if (cd.Success && CreatureDrops.Count < 2000 && !CreatureDrops.Contains((cd.Groups[2].Value, cd.Groups[1].Value))) CreatureDrops.Add((cd.Groups[2].Value, cd.Groups[1].Value));
                     Bump(Unresolved, domain);
                     if (!UnresolvedExample.ContainsKey(domain)) UnresolvedExample[domain] = domain + ":" + un.Groups[2].Value.TrimEnd(':', ',', '.');
                     continue;

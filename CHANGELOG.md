@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.21.0
+
+- **Dimension numbers a world has no room for.** A world can keep 0 to 1023. A mod that says it uses a higher one, or land that is loaded under one, is a problem now, with whose land it would be written over: 1024 lands on the normal world. Judged by what a mod says it uses and what is loaded, not by its settings.
+- **Notes on numbers that work but could be better:** 3 to 9, which the game may want for itself one day, and those above 255, where sounds, flames and dust are placed coarsely.
+- **Land left over from mods that are gone.** The doctor counts the land in the world's save by dimension, on a thread of its own, and says how much belongs to dimensions no loaded mod claims (`/doctor world`). A button clears one. It asks twice, makes a copy of the whole save first and checks it, and clears nothing when it can't; the game's own dimensions, those of loaded mods and any with land loaded since the server started are refused. **A mod that is only switched off for now counts as gone too:** read the card before you press it.
+- **What each dimension costs the server.** The measured run on the performance page now also times creatures, machines, and growing and flowing blocks by the dimension they are in, and says how much land is loaded in each and what isn't in the numbers.
+- **Drops, trades and loot that aren't in the game,** by mod: blocks and creatures that should drop something that isn't there, traders' lists, loot vessels, panning. The game's log says some of this without saying whose list it was, and a trader's only once somebody meets the trader.
+
 ## 1.20.0
 
 - **Players stranded in a dimension whose mod is gone.** Take a mod with a dimension of its own out of a world, and whoever was inside
