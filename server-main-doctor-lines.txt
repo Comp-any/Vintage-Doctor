@@ -1,0 +1,77 @@
+51:30.12.2026 18:32:08 [Notification] Mods, sorted by dependency: chiseltools, configlib, capreolinae, pantherinae, hydrateordiedrate, millwright, molds, primitivesurvival, prospecttogether, sortablestorage, tankardsandgoblets, translocatorengineeringredux, game, alchemy, betterruins, bettertraders, bloodtrail, butchering, carryonlib, coinage, doctorexample, doctorexamplejson, foodshelves, footprints, fromgoldencombs, knapster, noticeboard, purposefulstorage, realsmoke, rustboundmagic, stonebakeoven, vinconomy, vintagedoctor, creative, vsroofing, survival, bricklayers, carryon, tailorsdelight, wool
+56:30.12.2026 18:32:13 [Notification] External Origins in load order: modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vs/assets/creative/, modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vs/assets/survival/, mod@ChiselTools1.17.9.zip, mod@FotSA-Capreolinae-v2.0.21.zip, mod@FotSA-Pantherinae-v1.2.19.zip, mod@hydrateordiedrate_2.5.12.zip, mod@millwright_1.3.5.zip, mod@Molds_v0.3.7.zip, mod@primitivesurvival_5.1.4.zip, mod@ProspectTogether-2.2.1.zip, mod@sortablestorage_3.0.0.zip, mod@TankardsandGoblets_v1.4.4.zip, mod@translocatorengineeringredux_1.6.7.zip, mod@alchemy_2.1.26.zip, mod@BetterRuinsv0.6.6.zip, mod@BetterTradersv0.2.2.zip, mod@BloodTrail-v1.2.14.zip, mod@butchering_1.14.3.zip, mod@coinage-2.5.0.zip, mod@doctorexamplejson, mod@foodshelves_3.1.1.zip, mod@Footprints-v1.2.17.zip, mod@FromGoldenCombs-1.22-v2.1.0.zip, mod@Knapster_v4.2.0.zip, mod@purposefulstorage_2.3.1.zip, mod@realsmoke_2.0.0.zip, mod@rustboundmagic_4.0.9.zip, mod@stonebakeoven_1.4.1.zip, mod@vintagedoctor_1.24.1.zip, mod@vsroofing_2.1.2.zip, mod@CarryOn-1.22.0_v2.0.0.zip, mod@tailors_delight-2.2.2.zip
+107:30.12.2026 18:32:38 [Warning] [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+252:30.12.2026 18:32:38 [Notification]     Mod 'vintagedoctor_1.24.1.zip' (vintagedoctor):
+283:30.12.2026 18:32:38 [Notification]     Mod 'doctorexample' (doctorexample):
+342:30.12.2026 18:33:15 [Notification] [vintagedoctor] Check-up after start-up: 0 problem(s), 10 warning(s). Type /doctor to see them.
+346:30.12.2026 18:33:16 [Notification] [vintagedoctor] Fix 'doctorselftest:reconnect' (all) asked for by the console: Reconnected 3 pipes
+347:30.12.2026 18:33:16 [Notification] [vintagedoctor] Fix 'doctorselftest:reconnect' () asked for by the console: ⚠ which?
+351:30.12.2026 18:33:17 [Warning] [vintagedoctor] A mod offered a page with the id 'crash', which is taken by the doctor itself or has characters other than a-z, 0-9 and '-'. It was left out.
+352:30.12.2026 18:33:18 [Warning] [vintagedoctor] guestmod said it would deliver 'guest-notes' later and didn't in time.
+353:30.12.2026 18:33:18 [Notification] [vintagedoctor] Fix 'bus:guestmod:read' (7) asked for by the console: Read note 7
+354:30.12.2026 18:33:18 [Notification] [vintagedoctor] Fix 'bus:guestmod:slowread' (8) asked for by the console: its mod is working on it.
+355:30.12.2026 18:33:18 [Notification] [vintagedoctor] Fix 'bus:guestmod:slowread' (9) asked for by the console: its mod is working on it.
+356:30.12.2026 18:33:18 [Warning] [vintagedoctor] guestmod said it would deliver 'guestmod:slowread' later and didn't in time.
+357:30.12.2026 18:33:20 [Notification] [vintagedoctor] vintageautoupdate says it is closing the game: restarting to install 3 mod update(s)
+358:30.12.2026 18:33:20 [Notification] [vintagedoctor] Fix 'doctorexample:unjam' (all) asked for by the console: Restarted 3 example pumps
+359:30.12.2026 18:33:20 [Notification] [vintagedoctor] Fix 'doctorexamplejson:pump-jammed/fix' () asked for by the console: Moved doctorexample.json to ModData/vintagedoctor/backups/2026-12-30_18-33-20/doctorexample.json. A fresh one is written the next time its mod starts (restart the game or the server).
+360:30.12.2026 18:33:22 [Notification] [vintagedoctor] Bag slots of selftester: 6 -> 4; 18 item(s) taken out, 18 given back, 0 dropped, 1 throwaway sack(s) not given back
+361:30.12.2026 18:33:22 [Notification] [vintagedoctor] Fix 'doctor:fix-bag-slots' (cache:selftester) asked for by the console: selftester's backpack cut back from 6 to 4 bag slots: 18 item(s) taken out of the extra slots, 18 given back. 1 sack(s) the missing mod made for its own slots weren't given back.
+362:30.12.2026 18:33:22 [Notification] [vintagedoctor] Fix 'doctor:fix-bag-slots' (cache:selftester) asked for by the console: selftester's backpack has nothing to fix: 4 bag slots, all of which the player's game knows of.
+363:30.12.2026 18:33:22 [Notification] [vintagedoctor] Fix 'doctor:fix-bag-slots' (nobody-here) asked for by the console: ⚠ There is no backpack of nobody-here to fix: the player must be online.
+364:30.12.2026 18:33:22 [Notification] [vintagedoctor] Fix 'doctor:bring-home' (nobody-at-all) asked for by the console: ⚠ There is no player nobody-at-all to bring home: the player must be online.
+365:30.12.2026 18:33:22 [Warning] [vintagedoctor] light: the list of brightnesses of chunk 16000, 3, 16000 (blocks from 512000, 96, 512000) was 9 long for a store of 3 bits (8 places); set to 8. Two threads wrote light there at the same moment (a mod writing light itself while the game was lighting blocks there, most likely). Unmended, the server stops when this land is packed or saved ("Compressing light mismatch: paletteCount 9, databits 3"). A few blocks there can have the wrong brightness until light is worked out again.
+366:30.12.2026 18:33:22 [Notification] [vintagedoctor] light: the last look at 400 pieces of loaded land took 0.19 ms, the longest 2.9 ms
+367:30.12.2026 18:33:49 [Notification] [vintagedoctor] Fix 'doctor:search' (yes) asked for by the console: ⚠ There is no search to go on with.
+368:30.12.2026 18:33:49 [Notification] [vintagedoctor] Fix 'doctor:search' (end) asked for by the console: ⚠ There is no search to go on with.
+369:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:ask-moddb' () asked for by the console: Asking the Mod DB. The page opens again when it has answered.
+370:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:reset-config' (doctor-selftest-broken.json) asked for by the console: Moved doctor-selftest-broken.json to ModData/vintagedoctor/backups/2026-12-30_18-33-50/doctor-selftest-broken.json. A fresh one is written the next time its mod starts (restart the game or the server).
+371:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:reset-config' (../serverconfig.json) asked for by the console: ⚠ '../serverconfig.json' isn't a file the doctor may touch (it only moves files in ModConfig and the Mods folders it listed).
+372:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:reset-config' (vintagedoctor.json) asked for by the console: ⚠ The doctor leaves its own config file alone.
+373:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:remove-items' () asked for by the console: Removed 0 items from the ground.
+374:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:move-file' (9/whatever.zip) asked for by the console: ⚠ '9/whatever.zip' isn't a file the doctor may touch (it only moves files in ModConfig and the Mods folders it listed).
+375:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:undo' (2 yes) asked for by the console: ⚠ Something newer stands there now: doctor-selftest-broken.json, written 2026-12-30 18:33. Changing back moves it to the backups folder. Press again to do that.
+376:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:undo' (2) asked for by the console: ⚠ Something newer stands there now: doctor-selftest-broken.json, written 2026-12-30 18:33. Changing back moves it to the backups folder. Press again to do that.
+377:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:undo' (2 yes) asked for by the console: doctor-selftest-broken.json is as it was. What stood there is in ModData/vintagedoctor/backups/2026-12-30_18-33-50/doctor-selftest-broken-2.json. It counts from the next start.
+378:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:undo' (2) asked for by the console: doctor-selftest-broken.json is already as it was.
+379:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:undo' (3) asked for by the console: a.zip is as it was. What stood there is in ModData/vintagedoctor/backups/2026-12-30_18-33-50/a.zip. It counts from the next start.
+380:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:undo' (4) asked for by the console: folder is as it was. It counts from the next start.
+381:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:undo' (5) asked for by the console: ⚠ a.zip can't be changed back: the old one isn't there any more.
+382:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:undo' (99999) asked for by the console: ⚠ There is no change with the number 99999.
+383:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:undo' (../x) asked for by the console: ⚠ There is no change with the number ../x.
+384:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:disable-mod' (doctorexamplejson) asked for by the console: Doctor Example (JSON) is switched off from the next server start (the world's list of disabled mods in serverconfig.json; take it out there to bring it back).
+385:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:undo' (6) asked for by the console: Doctor Example (JSON) is as it was. It counts from the next start.
+386:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:disable-mod' (vintagedoctor) asked for by the console: ⚠ Vintage Doctor isn't something the doctor switches off.
+387:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'bus:doctorexample:slowfill' () asked for by the console: its mod is working on it.
+390:30.12.2026 18:33:50 [Notification] [vintagedoctor] Fix 'doctor:landmeasure' () asked for by the console: A measured run is already going.
+393:30.12.2026 18:33:50 [Notification] [vintagedoctor] /doctor example-tanks slow
+398:  Fill the example tanks (/doctor fix bus:doctorexample:fill) Fill them slowly (/doctor fix bus:doctorexample:slowfill) The same page, slowly (/doctor example-tanks slow)
+400:Saved to ModData/vintagedoctor/last-report-server.txt
+403:30.12.2026 18:34:03 [Notification] [vintagedoctor self-test] Self-test: 573 passed, 0 failed
+574:  [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+577:  Start the example's config afresh (/doctor fix doctorexamplejson:pump-jammed/fix)
+580:  Doctor Example (JSON) says so itself (in its vintagedoctor.json).
+581:  Doctor Example (JSON)'s page (/doctor mod doctorexamplejson) Doctor Example's page (/doctor mod doctorexample)
+582:Everything about Doctor Example (JSON) (/doctor mod doctorexamplejson)
+586:  [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+589:  Start the example's config afresh (/doctor fix doctorexamplejson:pump-jammed/fix)
+591:  0.21 ms  16%  Vintage Doctor its page (/doctor mod vintagedoctor)
+593:  0.02 ms  2%  Doctor Example its page (/doctor mod doctorexample)
+600:  Doctor Example (JSON) says so itself (in its vintagedoctor.json).
+601:  Doctor Example (JSON)'s page (/doctor mod doctorexamplejson) Doctor Example's page (/doctor mod doctorexample)
+614:  Fill the example tanks (/doctor fix bus:doctorexample:fill)
+621:Everything about Doctor Example (/doctor mod doctorexample)
+780:  0.21 ms  16%  Vintage Doctor its page (/doctor mod vintagedoctor)
+782:  0.02 ms  2%  Doctor Example its page (/doctor mod doctorexample)
+824:  0.21 ms  16%  Vintage Doctor its page (/doctor mod vintagedoctor)
+826:  0.02 ms  2%  Doctor Example its page (/doctor mod doctorexample)
+864:  0.21 ms  16%  Vintage Doctor its page (/doctor mod vintagedoctor)
+866:  0.02 ms  2%  Doctor Example its page (/doctor mod doctorexample)
+903:  0.21 ms  16%  Vintage Doctor its page (/doctor mod vintagedoctor)
+905:  0.02 ms  2%  Doctor Example its page (/doctor mod doctorexample)
+918:Everything about Vintage Doctor (/doctor mod vintagedoctor)
+932:Saved to ModData/vintagedoctor/last-report-server.txt
+937:  Vintage Doctor's page (/doctor mod vintagedoctor)
+939:  Doctor Example's page (/doctor mod doctorexample)
+942:  Carry On 2.0.0 (/doctor mod carryon) CarryOnLib 1.0.0 (/doctor mod carryonlib) chiseltools 1.17.9 (/doctor mod chiseltools) Coinage 2.5.0 (/doctor mod coinage) Doctor Example (JSON) 1.0.0 (/doctor mod doctorexamplejson)
+951:Saved to ModData/vintagedoctor/last-report-server.txt

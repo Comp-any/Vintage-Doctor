@@ -1,0 +1,60 @@
+== Sounds ==
+A mod's blocks, items and creatures name the sounds they make, and the mod brings the sound files. The doctor went through 268 sound name(s) in use and 137 sound file(s) the mods bring: whether every name leads to a file, and whether every file is one the game can play.
+The game's own sound files aren't on this server (a server plays nothing), so names of the game's sounds were left alone here. Asked from a game that has Vintage Doctor, this page looks at those too.
+⚠ chiseltools names 11 sound(s) that aren't there
+  chiseltools:sounds/block/anvil: named by block chiseltools:chiseledanvil-copper (break), chiseltools:chiseledanvil-copper (place), chiseltools:chiseledanvil-copper (hit), chiseltools:chiseledanvil-tinbronze (break) and 17 more
+    The game has a sound of that name. In a mod's own files it has to be written game:block/anvil.
+  chiseltools:sounds/block/ceramichit: named by block chiseltools:chiseledplanter-deco (hit), chiseltools:chiseledstoragevessel-burned (hit), chiseltools:chiseledflowerpot-deco (hit)
+  chiseltools:sounds/block/ceramicplace: named by block chiseltools:chiseledplanter-deco (break), chiseltools:chiseledplanter-deco (place), chiseltools:chiseledstoragevessel-burned (break), chiseltools:chiseledstoragevessel-burned (place) and 6 more
+  chiseltools:sounds/block/glass: named by block chiseltools:chiseleddisplaycase (break), chiseltools:chiseleddisplaycase (hit)
+  chiseltools:sounds/block/planks: named by block chiseltools:chiseledchest-north (break), chiseltools:chiseledchest-north (place), chiseltools:chiseledchest-north (hit), chiseltools:chiseledchest-east (break) and 87 more
+  chiseltools:sounds/block/rock-break-pickaxe: named by block chiseltools:chiseledoven-north (break, pickaxe), chiseltools:chiseledoven-east (break, pickaxe), chiseltools:chiseledoven-south (break, pickaxe), chiseltools:chiseledoven-west (break, pickaxe) and 3 more
+  chiseltools:sounds/block/rock-hit-pickaxe: named by block chiseltools:chiseledoven-north (hit, pickaxe), chiseltools:chiseledoven-east (hit, pickaxe), chiseltools:chiseledoven-south (hit, pickaxe), chiseltools:chiseledoven-west (hit, pickaxe) and 3 more
+  chiseltools:sounds/walk/glass*: named by block chiseltools:chiseleddisplaycase (walk)
+    No sound file begins with that.
+  chiseltools:sounds/walk/stone: named by block chiseltools:chiseledplanter-deco (walk), chiseltools:chiseledstoragevessel-burned (walk), chiseltools:chiseledoven-north (walk), chiseltools:chiseledoven-east (walk) and 7 more
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/stone.
+  chiseltools:sounds/walk/stone*: named by block chiseltools:chiseledanvil-copper (walk), chiseltools:chiseledanvil-tinbronze (walk), chiseltools:chiseledanvil-bismuthbronze (walk), chiseltools:chiseledanvil-blackbronze (walk) and 3 more
+    No sound file begins with that.
+  chiseltools:sounds/walk/wood: named by block chiseltools:chiseledchest-north (walk), chiseltools:chiseledchest-east (walk), chiseltools:chiseledchest-south (walk), chiseltools:chiseledchest-west (walk) and 22 more
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/wood.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  chiseltools's page (/doctor mod chiseltools)
+⚠ Rustbound Magic names 4 sound(s) that aren't there
+  rustboundmagic:sounds/block/anvil: named by block rustboundmagic:supportbeam-enchantedstone (break), rustboundmagic:supportbeam-enchantedstone (place), rustboundmagic:supportbeam-enchantedstone (hit), rustboundmagic:supportbeam-astralith (break) and 50 more
+    The game has a sound of that name. In a mod's own files it has to be written game:block/anvil.
+  rustboundmagic:sounds/block/planks: named by block rustboundmagic:supportrope-one-mageweave (break), rustboundmagic:supportrope-one-mageweave (place), rustboundmagic:supportrope-one-mageweave (hit), rustboundmagic:supportrope-two-mageweave (break) and 5 more
+  rustboundmagic:sounds/walk/stone1: named by block rustboundmagic:supportbeam-enchantedstone (walk), rustboundmagic:supportbeam-astralith (walk), rustboundmagic:supportbeam-xegonite (walk), rustboundmagic:supportbeam-netherite (walk) and 14 more
+  rustboundmagic:sounds/walk/wood: named by block rustboundmagic:supportrope-one-mageweave (walk), rustboundmagic:supportrope-two-mageweave (walk), rustboundmagic:supportrope-three-mageweave (walk)
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/wood.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  Rustbound Magic's page (/doctor mod rustboundmagic)
+⚠ Fauna of the Stone Age: Capreolinae names 2 sound(s) that aren't there
+  capreolinae:sounds/creature/alces/babyscared: named by creature capreolinae:cervidae-alceini-baby-female-alcesalces (fleeentity sound), capreolinae:cervidae-alceini-baby-female-alcesalces (fleeentity sound), capreolinae:cervidae-alceini-baby-female-alcesalces (fleeentity sound), capreolinae:cervidae-alceini-baby-female-alcesalces (fleeentity sound) and 20 more
+  capreolinae:sounds/creature/hydropotes/call: named by creature capreolinae:cervidae-capreolini-adult-female-hydropotesinermis (idle sound), capreolinae:cervidae-capreolini-adult-male-hydropotesinermis (idle sound)
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  Fauna of the Stone Age: Capreolinae's page (/doctor mod capreolinae)
+⚠ FoodShelves names 2 sound(s) that aren't there
+  foodshelves:sounds/block/planks: named by block foodshelves:shortshelf-normal-north (break), foodshelves:shortshelf-normal-north (place), foodshelves:shortshelf-normal-north (hit), foodshelves:shortshelf-normal-east (break) and 8 more
+  foodshelves:sounds/walk/wood: named by block foodshelves:shortshelf-normal-north (walk), foodshelves:shortshelf-normal-east (walk), foodshelves:shortshelf-normal-south (walk), foodshelves:shortshelf-normal-west (walk)
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/wood.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  FoodShelves's page (/doctor mod foodshelves)
+⚠ Alchemy names 1 sound(s) that aren't there
+  alchemy:sounds/walk/stone: named by block alchemy:claythrowableflask-blue-raw (walk), alchemy:claythrowableflask-fire-raw (walk), alchemy:claythrowableflask-red-raw (walk)
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/stone.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  Alchemy's page (/doctor mod alchemy)
+⚠ Molds names 1 sound(s) that aren't there
+  molds:sounds/walk/stone: named by block molds:toolmold-raw-blue-2xknife (walk), molds:toolmold-burned-blue-2xknife (walk), molds:toolmold-raw-fire-2xknife (walk), molds:toolmold-burned-fire-2xknife (walk) and 165 more
+    The game has a sound of that name. In a mod's own files it has to be written game:walk/stone.
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  Molds's page (/doctor mod molds)
+
+268 names in use, 73 judged; the game's sound files here: 0, mods': 137; mods' files looked into: 137; sets: 31 (soundconfig.json read: True); missing: alchemy alchemy:sounds/walk/stone nofile/game=game:walk/stone x3 | capreolinae capreolinae:sounds/creature/alces/babyscared nofile x24 | capreolinae capreolinae:sounds/creature/hydropotes/call nofile x2 | chiseltools chiseltools:sounds/block/anvil nofile/game=game:block/anvil x21 | chiseltools chiseltools:sounds/block/ceramichit nofile x3 | chiseltools chiseltools:sounds/block/ceramicplace nofile x10 | chiseltools chiseltools:sounds/block/glass nofile x2 | chiseltools chiseltools:sounds/block/planks nofile x91 | chiseltools chiseltools:sounds/block/rock-break-pickaxe nofile x7 | chiseltools chiseltools:sounds/block/rock-hit-pickaxe nofile x7 | chiseltools chiseltools:sounds/walk/glass* nobegin x1 | chiseltools chiseltools:sounds/walk/stone nofile/game=game:walk/stone x11 | chiseltools chiseltools:sounds/walk/stone* nobegin x7 | chiseltools chiseltools:sounds/walk/wood nofile/game=game:walk/wood x26 | foodshelves foodshelves:sounds/block/planks nofile x12 | foodshelves foodshelves:sounds/walk/wood nofile/game=game:walk/wood x4 | molds molds:sounds/walk/stone nofile/game=game:walk/stone x169 | rustboundmagic rustboundmagic:sounds/block/anvil nofile/game=game:block/anvil x54 | rustboundmagic rustboundmagic:sounds/block/planks nofile x9 | rustboundmagic rustboundmagic:sounds/walk/stone1 nofile x18 | rustboundmagic rustboundmagic:sounds/walk/wood nofile/game=game:walk/wood x3; can't be played: 0; stereo: 0; long: 0

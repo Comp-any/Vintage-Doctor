@@ -1,0 +1,33 @@
+== The world and its save ==
+✓ 84.9 GB free where the world is saved.
+  The save file is 4 KB.
+• The newest copy of the world hasn't been looked at yet
+  Check it to its end (/doctor fix doctor:check-backup) Make a copy of the world now (/doctor fix doctor:make-backup)
+✓ Nothing in this world comes from a mod that isn't installed.
+✓ Time runs at the normal pace.
+✓ Nobody is online whose backpack could be looked at for bag slots their game doesn't know of.
+✓ No player is stranded in a dimension whose mod is gone.
+✓ The light of the loaded land is sound (looked at every few seconds and before each save).
+✓ No recipe for the anvil, the barrel, clay forming, knapping, cooking or alloying is marked as off while the game still uses it (1711 looked at).
+✓ Drops, trades and loot: the 28642 things named are all in the game.
+✓ No world setting is in a state the game only half keeps to (hidden coordinates, recipes for one class, fire spread).
+
+== Dimensions that mods keep ==
+✓ No mod keeps a dimension of its own.
+• The land in the world's save hasn't been counted yet (1.7 MB). Counting only reads, and the game goes on meanwhile.
+  Count the land in the save (/doctor fix doctor:count-land)
+
+== Making new land ==
+• BetterTraders sets how often structures are placed ('chanceMultiplier' 0.46 in worldgen/structures.json), which the game doesn't use: it takes its own, 0.3
+  The game takes this number from its own file alone, whatever a mod's file says. For the mod's author: to make them more or less common, change each group's own chance.
+• BetterRuins sets how often villages are placed ('chanceMultiplier' 0.08 in worldgen/villages.json), which the game doesn't use: it takes its own, 0.025
+  The game takes this number from its own file alone, whatever a mod's file says. For the mod's author: to make them more or less common, change each group's own chance.
+• 3 name(s) of groups of structures are used by more than one mod
+  gates: the game itself, BetterRuins
+  trader-outpost: the game itself, BetterTraders
+  trader-plains: the game itself, BetterTraders
+  Locator maps and the game's commands find structures by their group's name, so they can't tell these apart.
+✓ Nothing wrong found with how new land is made (138 group(s) of structures from mods, 738 structure file(s) of theirs).
+• How long making new land takes hasn't been measured this session.
+  A measured run has the game make a few pieces of land far from anyone, times every step the game and the mods take in it, and throws the land away again: nothing is saved and nothing in the world changes. It takes a few seconds, during which new land for players has to wait.
+  Measure making land (/doctor fix doctor:landmeasure)

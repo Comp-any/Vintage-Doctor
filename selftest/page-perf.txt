@@ -1,0 +1,31 @@
+== Is the server keeping up? ==
+✓ The server keeps up: a tick every 34.4 ms (29 a second).
+  Last minute: average 34.4 ms, 95% under 35 ms, worst 83 ms (161 ticks).
+  Measure where the time goes (20 seconds) (/doctor fix doctor:profile 20)
+• The server stood still 1 time(s), for up to 6 seconds
+  2026-12-30 18:33:13, 6 seconds: it was hard at work; at what can't be told
+  A second thread watches the server's and sees that it stands still, whether memory is being cleaned up or the world saved, and how busy the processor is. It can't see the code itself.
+✓ 2 creatures and things loaded (0 items on the ground), 392 chunks, 0 player(s).
+  Most of: game:armorstand 1, game:trader 1
+  392 chunks loaded for 0 player(s).
+✓ Memory: the game holds 3.3 GB of the 15.6 GB it can use.
+  2.3 GB in the game's own objects; 19 full clean-ups so far; 4 processor threads.
+
+== Where the server's time goes ==
+• Nothing measured yet.
+  The game can time every part of a tick: creatures, each kind of machine and block that does something, each mod's own work. The doctor switches that on, adds it up, and switches it off again. Each side measures itself: the button on your game's half times your game's frames, the one on the server's half the server's ticks. It runs for that many seconds of real time, so a game that lags fits fewer ticks into it, and the slow ones show as the time they took: that is what it is for. The window counts down while it runs.
+  Measure where the time goes (20 seconds) (/doctor fix doctor:profile 20)
+• Where by far the most stands together: 3 place(s)
+  47, 104, -17: 161 machines and containers, 0 creatures, 0 dropped items, 0 lights (most of all game:microblock: 86)
+  -49, 13, 111: 150 machines and containers, 0 creatures, 0 dropped items, 0 lights (most of all game:microblock: 86)
+  111, 57, 79: 134 machines and containers, 1 creatures, 0 dropped items, 1 lights (most of all game:chiseledblock: 61)
+  Each is a column of land 32 blocks wide, by its middle. Much in one place needn't be slow: the measured run says what really costs time.
+
+== How long making new land takes ==
+• How long making new land takes hasn't been measured this session.
+  A measured run has the game make a few pieces of land far from anyone, times every step the game and the mods take in it, and throws the land away again: nothing is saved and nothing in the world changes. It takes a few seconds, during which new land for players has to wait.
+  Measure making land (/doctor fix doctor:landmeasure)
+
+== Network traffic ==
+• Network: not watched long enough yet (5 s).
+  The network page (/doctor network)

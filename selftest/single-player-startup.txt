@@ -1,0 +1,9 @@
+Start-up
+{{folder|logs|server-main.log|Open server-main.log}}
+⚠ 5 mod(s) were left out because something they need is missing: bricklayers (needs em@3.8.0), configlib (needs vsimgui@1.2.0), noticeboard (needs attributerenderinglibrary@3.2.0), vinconomy (needs commercially@0.1.1), wool (needs shearlib@1.3.0)
+  The game doesn't load a mod whose requirements aren't met, so nothing of these mods is in the game.
+  → Install what they need (the name after 'needs' is a mod id, with the lowest version that will do), or remove them.
+  {{url|https://mods.vintagestory.at/list/mod?text=em||Find em on the Mod DB}} {{url|https://mods.vintagestory.at/list/mod?text=vsimgui||Find vsimgui on the Mod DB}} {{url|https://mods.vintagestory.at/list/mod?text=attributerenderinglibrary||Find attributerenderinglibrary on the Mod DB}} {{url|https://mods.vintagestory.at/list/mod?text=commercially||Find commercially on the Mod DB}} {{url|https://mods.vintagestory.at/list/mod?text=shearlib||Find shearlib on the Mod DB}}
+• 1 recipe(s) or drop(s) name things that don't exist, by the mod of the missing thing: fromgoldencombs (1)
+    fromgoldencombs:langstrothside-veryaged
+  The game skips those recipes. Usually the mod expects another mod (or another version of one) to be installed.

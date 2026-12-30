@@ -1,0 +1,75 @@
+== Mods getting in each other's way, or their own ==
+✓ Every block and item that needs code has it.
+✓ No mod tries to change a file that isn't there.
+✓ Every mod that has block and item files has them in the game.
+✓ No mod brings its own copy of a library the game or another mod already has.
+✓ No two mods replace the same file, and none replaces the game's own.
+⚠ 11 recipe(s) have exactly the same ingredients as another recipe that makes something else
+  game:hammer-* (tool), Large Demijohn Bottle (tankardsandgoblets:t&g-largedemijohn-null-green):
+    Clear quartz (game:clearquartz) ×6  (Tankards, Goblets and More!, recipes/grid/large demijohn.json)
+    Olivine (game:ore-olivine) ×12  (Tankards, Goblets and More!, recipes/grid/large demijohn.json)
+  game:hammer-* (tool), Large Wicker Demijohn (tankardsandgoblets:t&g-largedemijohn-wicker-green):
+    Clear quartz (game:clearquartz) ×6  (Tankards, Goblets and More!, recipes/grid/large demijohn.json)
+    Olivine (game:ore-olivine) ×12  (Tankards, Goblets and More!, recipes/grid/large demijohn.json)
+  game:hammer-* (tool), Small Demijohn Bottle (tankardsandgoblets:t&g-smalldemijohn-null-green):
+    Clear quartz (game:clearquartz) ×4  (Tankards, Goblets and More!, recipes/grid/small demijohn.json)
+    Olivine (game:ore-olivine) ×8  (Tankards, Goblets and More!, recipes/grid/small demijohn.json)
+  game:hammer-* (tool), Small Wicker Demijohn (tankardsandgoblets:t&g-smalldemijohn-wicker-green):
+    Clear quartz (game:clearquartz) ×4  (Tankards, Goblets and More!, recipes/grid/small demijohn.json)
+    Olivine (game:ore-olivine) ×8  (Tankards, Goblets and More!, recipes/grid/small demijohn.json)
+  game:hammer-* (tool), Glass Bottle (tankardsandgoblets:t&g-winebottle-green):
+    Olivine (game:ore-olivine) ×4  (Tankards, Goblets and More!, recipes/grid/winebottle.json)
+    Clear quartz (game:clearquartz) ×2  (Tankards, Goblets and More!, recipes/grid/winebottle.json)
+  game:chisel-* (tool), Enchanted stone block (rustboundmagic:enchantedstone-rock-none), game:saw-* (tool):
+    Enchanted stone support chain (rustboundmagic:supportchain-four-enchantedstone)  (Rustbound Magic, recipes/grid/resources/blocks/block-supportchain-two.json)
+    Enchanted stone support chain (rustboundmagic:supportchain-two-enchantedstone)  (Rustbound Magic, recipes/grid/resources/blocks/block-supportchain-four.json)
+  game:chisel-* (tool), Astralith block (rustboundmagic:astralith-rock), game:saw-* (tool):
+    Astralith support chain (rustboundmagic:supportchain-four-astralith)  (Rustbound Magic, recipes/grid/resources/blocks/block-supportchain-two.json)
+    Astralith support chain (rustboundmagic:supportchain-two-astralith)  (Rustbound Magic, recipes/grid/resources/blocks/block-supportchain-four.json)
+  game:chisel-* (tool), Xegonite block (rustboundmagic:xegonite-rock), game:saw-* (tool):
+    Xegonite support chain (rustboundmagic:supportchain-four-xegonite)  (Rustbound Magic, recipes/grid/resources/blocks/block-supportchain-two.json)
+    Xegonite support chain (rustboundmagic:supportchain-two-xegonite)  (Rustbound Magic, recipes/grid/resources/blocks/block-supportchain-four.json)
+  game:chisel-* (tool), Netherite block (rustboundmagic:netherite-rock), game:saw-* (tool):
+    Netherite support chain (rustboundmagic:supportchain-four-netherite)  (Rustbound Magic, recipes/grid/resources/blocks/block-supportchain-two.json)
+    Netherite support chain (rustboundmagic:supportchain-two-netherite)  (Rustbound Magic, recipes/grid/resources/blocks/block-supportchain-four.json)
+  game:chisel-* (tool), Eldrathium block (rustboundmagic:eldrathium-normal), game:saw-* (tool):
+    Eldrathium support chain (rustboundmagic:supportchain-four-eldrathium)  (Rustbound Magic, recipes/grid/resources/blocks/block-supportchain-two.json)
+    Eldrathium support chain (rustboundmagic:supportchain-two-eldrathium)  (Rustbound Magic, recipes/grid/resources/blocks/block-supportchain-four.json)
+  game:chisel-* (tool), Abysium block (rustboundmagic:abysium-rock), game:saw-* (tool):
+    Abysium support chain (rustboundmagic:supportchain-four-abysium)  (Rustbound Magic, recipes/grid/resources/blocks/block-supportchain-two.json)
+    Abysium support chain (rustboundmagic:supportchain-two-abysium)  (Rustbound Magic, recipes/grid/resources/blocks/block-supportchain-four.json)
+  The crafting grid can only offer one result for one set of ingredients, so only one of each pair can ever be crafted. This happens when two mods each add a recipe without knowing of the other.
+  → Many mods can switch single recipes off in their config. Otherwise tell both authors: one of them has to change an ingredient.
+
+== Texts with formatting tags out of place ==
+• Footprints: 2 of its texts have formatting tags out of place
+  Also footprints:Config.Hint.ToggleDomesticated: a > with no < before it, at character 47: ... for domesticated animals. (Gen > 0) (Need restart)
+  Also footprints:Config.Hint.BabySize: a > with no < before it, at character 59: ... baby animals. (x0.75) | False => normal size
+  Nothing in this session's errors was traced to these texts, but each would make the game write an error when it shows it: the game reads < and > in texts as formatting tags.
+  → Tell Footprints's author which texts these are (the names above are their keys in the mod's lang file): a > that isn't part of a tag has to be written &gt;, and a < as &lt;.
+• From Golden Combs: 1 of its texts have formatting tags out of place
+  Also fromgoldencombs:langstrothguide-text: </i> while <strong> is still open, at character 5789: ...lot, not your inventory slot!</i></strong><br><br> <font...
+  Nothing in this session's errors was traced to these texts, but each would make the game write an error when it shows it: the game reads < and > in texts as formatting tags.
+  → Tell From Golden Combs's author which texts these are (the names above are their keys in the mod's lang file): a > that isn't part of a tag has to be written &gt;, and a < as &lt;.
+• Alchemy: 3 text(s) whose places for values don't fit
+  effect-lose in cs: leaves out {0}
+  effect-lose in es-419: leaves out {0}
+  effect-lose in ru: leaves out {0}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+• From Golden Combs: 1 text(s) whose places for values don't fit
+  nearbyflowers in uk: leaves out {1}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+• Creative tabs are compared when a player with the doctor opens this page: it takes both sides.
+• Doctor Example (JSON) and Doctor Example don't get on
+  Nothing is really wrong: the two example mods say they clash so the doctor has a clash to show.
+  Doctor Example (JSON) says so itself (in its vintagedoctor.json).
+  Doctor Example (JSON)'s page (/doctor mod doctorexamplejson) Doctor Example's page (/doctor mod doctorexample)
+• 12 mod(s) change the game's code in 81 place(s)
+  Hydrate Or Diedrate (27), Knapster (14), Alchemy (13), From Golden Combs (8), Coinage (6), Real Smoke (4), Carry On (3), Rustbound Magic (2), ...
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+  All code patches (/doctor patches)
+
+== Mods changing the same thing ==
+✓ 528 JSON patches in 490 files, no two mods replacing the same thing.

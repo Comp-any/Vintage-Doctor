@@ -1,0 +1,81 @@
+{
+  "At": "2026-12-30T18:33:50.4258485+00:00",
+  "Mine": "1.22.7",
+  "Rounds": [
+    {
+      "Game": "1.22.8",
+      "Ready": {
+        "alchemy": "2.1.26",
+        "betterruins": "0.6.6",
+        "bloodtrail": "1.2.14",
+        "carryon": "2.0.0",
+        "carryonlib": "1.0.0",
+        "footprints": "1.2.17",
+        "stonebakeoven": "1.4.1"
+      },
+      "NotYet": [
+        "bettertraders",
+        "butchering",
+        "capreolinae",
+        "chiseltools",
+        "coinage",
+        "doctorexample",
+        "doctorexamplejson",
+        "foodshelves",
+        "fromgoldencombs",
+        "hydrateordiedrate",
+        "knapster",
+        "millwright",
+        "molds",
+        "pantherinae",
+        "primitivesurvival",
+        "prospecttogether",
+        "purposefulstorage",
+        "realsmoke",
+        "rustboundmagic",
+        "sortablestorage",
+        "tailorsdelight",
+        "tankardsandgoblets",
+        "translocatorengineeringredux",
+        "vsroofing"
+      ]
+    },
+    {
+      "Game": "1.23.0-rc.1",
+      "Ready": {},
+      "NotYet": [
+        "alchemy",
+        "betterruins",
+        "bettertraders",
+        "bloodtrail",
+        "butchering",
+        "capreolinae",
+        "carryon",
+        "carryonlib",
+        "chiseltools",
+        "coinage",
+        "doctorexample",
+        "doctorexamplejson",
+        "foodshelves",
+        "footprints",
+        "fromgoldencombs",
+        "hydrateordiedrate",
+        "knapster",
+        "millwright",
+        "molds",
+        "pantherinae",
+        "primitivesurvival",
+        "prospecttogether",
+        "purposefulstorage",
+        "realsmoke",
+        "rustboundmagic",
+        "sortablestorage",
+        "stonebakeoven",
+        "tailorsdelight",
+        "tankardsandgoblets",
+        "translocatorengineeringredux",
+        "vsroofing"
+      ]
+    }
+  ]
+}
