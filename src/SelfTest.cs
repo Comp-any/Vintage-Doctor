@@ -3072,8 +3072,8 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
                 break;
             }
             t.Check("light: land damaged by two writers is mended, and the check-up says so", wrong == null, wrong);
-            t.Check("light: nothing is left to mend", LightGuard.Look(sapi) == 0 && Page().Contains("The light of the loaded land is sound"), LightGuard.Last);
-            sapi.Logger.Notification("[vintagedoctor] light: the longest look at {0} pieces of loaded land took {1:0.0} ms", sapi.WorldManager.AllLoadedChunks.Count, LightGuard.LongestMs);
+            t.Check("light: nothing is left to mend", LightGuard.Look(sapi) == 0 && LightGuard.LastMs < 50 && Page().Contains("The light of the loaded land is sound"), LightGuard.LastMs + " ms " + LightGuard.Last);
+            sapi.Logger.Notification("[vintagedoctor] light: the last look at {0} pieces of loaded land took {1:0.00} ms, the longest {2:0.0} ms", sapi.WorldManager.AllLoadedChunks.Count, LightGuard.LastMs, LightGuard.LongestMs);
         }
 
         /// <summary>No player ever joins a test run: the reading and the judging are tried, not the moving.</summary>

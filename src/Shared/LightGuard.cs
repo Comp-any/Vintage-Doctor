@@ -49,6 +49,8 @@ public static class LightGuard
 
     /// <summary>The longest look so far, in ms.</summary>
     public static double LongestMs { get; private set; }
+    /// <summary>The last look, in ms. (The first one takes some 20 more: how light is read is put together then.)</summary>
+    public static double LastMs { get; private set; }
     /// <summary>The mod whose guard does the work on this server, or null.</summary>
     public static string By(ICoreAPI api) => api.ObjectCache.TryGetValue(ByKey, out object by) ? by as string : null;
     /// <summary>What was found on this server, by whichever mod's guard, the newest last.</summary>
@@ -170,7 +172,8 @@ public static class LightGuard
             if (certain) Mend(sapi, one.Key, one.Value, layer, list, count, bits);
             else (doubtful ??= new()).Add((one.Key, one.Value, layer, list, count, bits));
         }
-        LongestMs = Math.Max(LongestMs, Stopwatch.GetElapsedTime(began).TotalMilliseconds);
+        LastMs = Stopwatch.GetElapsedTime(began).TotalMilliseconds;
+        LongestMs = Math.Max(LongestMs, LastMs);
         if (doubtful == null) return;
         // A writer in the middle of making the list longer looks the same for a few millionths of a second
         Thread.Sleep(2);
