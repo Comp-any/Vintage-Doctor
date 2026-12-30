@@ -1,0 +1,12 @@
+== Every mod at a glance ==
+4 mod(s) loaded; 2 have something against them. A mod's page shows everything the doctor knows about it.
+• Vintage Doctor 1.23.0: 2 kind(s) of warnings
+  Vintage Doctor's page (/doctor mod vintagedoctor)
+• Doctor Example 1.0.0: 1 kind(s) of warnings
+  Doctor Example's page (/doctor mod doctorexample)
+✓ 2 mod(s) have nothing against them
+  Doctor Example (JSON) 1.0.0 (/doctor mod doctorexamplejson) Primitive Survival 5.1.4 (/doctor mod primitivesurvival)
+Something is wrong and nothing says which mod it is: find it by switching off half of them (/doctor search)
+Will my mods work with the next version of the game? (/doctor nextgame)
+⚠ 2 more left out by the game: carryon, configlib
+  Everything from start-up (/doctor startup)

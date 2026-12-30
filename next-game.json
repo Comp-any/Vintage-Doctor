@@ -1,0 +1,24 @@
+{
+  "At": "2026-12-30T05:05:49.6948718+00:00",
+  "Mine": "1.22.7",
+  "Rounds": [
+    {
+      "Game": "1.22.8",
+      "Ready": {},
+      "NotYet": [
+        "doctorexample",
+        "doctorexamplejson",
+        "primitivesurvival"
+      ]
+    },
+    {
+      "Game": "1.23.0-pre.5",
+      "Ready": {},
+      "NotYet": [
+        "doctorexample",
+        "doctorexamplejson",
+        "primitivesurvival"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+== Find the bad mod by halves ==
+• The doctor can find the mod that makes the trouble by switching some of your 5 mods off and asking you after each start
+  You need trouble you can see for yourself in a few minutes. The first try is without any mod. If it's still there, no mod is to blame; if it's gone, half of the mods come back, and so on. Mods that others need stay on with them. It takes about 9 starts at most, usually far fewer, and also finds two mods that only make trouble together.
+  Best use a new world for this, or a copy of yours. A world that is opened without some of its mods loses what is inside those mods' chests and machines, for good. If you open your own world during the search, the doctor copies it to the Backups folder first, and doesn't let it open when it can't.
+  You can stop at any time. The mods that are on now are written down before anything is switched, also in a plain text file (ModData/vintagedoctor/mods-switched-off-for-a-search.txt), and exactly those are switched on again at the end. If the game crashes twice in a row before there is a world, all of them are on again.
+  Begin: switch all mods off for the first try (/doctor fix doctor:search begin)

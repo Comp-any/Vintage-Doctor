@@ -1,0 +1,8 @@
+== Find the bad mod by halves ==
+• Try 1: is the trouble still there? (after this about 8 more at most)
+  All mods but the doctor are off.
+  Look long enough to be sure. A wrong answer leads to the wrong mod; you can take the last one back.
+  Yes, it's still there (/doctor fix doctor:search yes) No, it's gone (/doctor fix doctor:search no) End the search, all mods on again (/doctor fix doctor:search end)
+• 1 world(s) were opened without some of their mods during this search
+  default.vcdbs: as it was before, in the Backups folder: default-2026-12-30_05-10-06-before-mod-search.vcdbs
+  To have it back as it was, close the game or server, put the copy in the Saves folder in place of the world's file, under the same name, and keep the other until you have seen that all is well.
