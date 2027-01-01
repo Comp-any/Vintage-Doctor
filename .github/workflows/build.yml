@@ -1,9 +1,9 @@
 name: Build and test on a real server
 
-# Downloads the real Vintage Story server, compiles the mod against the game's own DLLs, starts a fresh world with
-# the mod, its two example mods and a few real mods, and lets the mod examine itself (its self-test: made-up logs,
-# crash reports, Mods folders and config files with known faults, every page built from the server's own logs, the
-# API used the way another mod would). The results, the pages as text and the zip are pushed to a results branch,
+# Downloads the real Vintage Story server, compiles the mod against the game's own DLLs (.github/scripts/build.sh), starts
+# a fresh world with the mod, its two example mods and a few real mods, and runs the tests in tests/ with Base's harness
+# (.github/scripts/smoke.sh: made-up logs, crash reports, Mods folders and config files with known faults, every page built
+# from the server's own logs, the API used the way another mod would). The results, the pages as text and the zip are pushed to a results branch,
 # because a session can't read job logs. With release=true (on main, after the tests pass) the zip is published
 # as the GitHub release v<version>.
 on:
@@ -94,126 +94,30 @@ jobs:
           python3 tools/check_known.py "$VSDIR" | tee results/known-check.txt
           test "${PIPESTATUS[0]}" -eq 0 || { echo "::error::a known message isn't one the game writes (results/known-check.txt)"; exit 1; }
 
-      - name: Compile against the real game
-        run: |
-          set -o pipefail
-          export VINTAGE_STORY="$VSDIR"
-          dotnet build VintageDoctor.csproj -c Release 2>&1 | tee results/build.log
-          dotnet build example/DoctorExample/DoctorExample.csproj -c Release 2>&1 | tee results/build-example.log
-          dotnet build tests/mods/DoctorCrashy/DoctorCrashy.csproj -c Release 2>&1 | tee results/build-crashy.log
-          dotnet build tests/mods/DoctorBags/DoctorBags.csproj -c Release 2>&1 | tee results/build-bags.log
-          dotnet build tests/mods/DoctorLeaky/DoctorLeaky.csproj -c Release 2>&1 | tee results/build-leaky.log
-          ls -la bin/Release/Mods/vintagedoctor
+      - name: Compile against the real game, and zip the mod
+        # Also the example and broken mods, and the tests: a mod of their own (tests/) that the harness runs (tools/harness). None of that is in the released zip.
+        run: bash .github/scripts/build.sh   # (the game lies in ./vs)
 
-      - name: Zip the mod
-        run: |
-          set -e
-          files="modinfo.json modicon.png VintageDoctor.dll VintageDoctor.xml assets"
-          [ -f bin/Release/Mods/vintagedoctor/moddb.json ] && files="$files moddb.json"
-          (cd bin/Release/Mods/vintagedoctor && zip -qr "$GITHUB_WORKSPACE/results/vintagedoctor_${VERSION}.zip" $files)
-          unzip -l "results/vintagedoctor_${VERSION}.zip" | tee results/zip-contents.txt
-          # The same things the doctor checks in other mods' zips.
-          unzip -Z1 "results/vintagedoctor_${VERSION}.zip" | grep -qx "modinfo.json" || { echo "::error::modinfo.json is not at the top of the zip"; exit 1; }
-          if unzip -Z1 "results/vintagedoctor_${VERSION}.zip" | grep -q '\\'; then echo "::error::backslashes in the zip's file names"; exit 1; fi
+      # Every round runs, also when one before it failed: a run tells all there is to mend.
+      - name: Self test on a healthy server
+        if: success() || failure()
+        run: bash .github/scripts/smoke.sh
 
-      - name: Run a server with the mod
-        run: |
-          set +e
-          data="$PWD/data"
-          mkdir -p "$data/Mods" "$data/ModConfig"
-          # The doctor from its zip, as a player would install it; the examples as folders.
-          cp "results/vintagedoctor_${VERSION}.zip" "$data/Mods/"
-          cp -r example/DoctorExample/bin/Release/doctorexample "$data/Mods/"
-          cp -r example/doctorexamplejson "$data/Mods/"
-          if [ -n "$EXTRA_MODS" ]; then
-            ids=$(echo "$EXTRA_MODS" | tr -d ' ')
-            curl -fsSL "https://mods.vintagestory.at/api/v2/mods/install-information?ids=${ids}&gv=${VS_VERSION}" -o extra.json || echo '{}' > extra.json
-            python3 - "$data/Mods" <<'PY'
-          import json, sys, urllib.request
-          info = json.load(open("extra.json")).get("data", {})
-          for mod, r in info.items():
-              if "fileUrl" not in r:
-                  print("no file for", mod, r); continue
-              url = r["fileUrl"] if r["fileUrl"].startswith("http") else "https://mods.vintagestory.at" + r["fileUrl"]
-              dest = sys.argv[1] + "/" + r["fileName"]
-              try:
-                  urllib.request.urlretrieve(url, dest)
-                  print("added", mod, "->", dest)
-              except Exception as e:
-                  print("could not download", mod, e)
-          PY
-          fi
-          ls -la "$data/Mods" | tee results/mods.txt
-          echo '{ "SelfTestOnStart": true }' > "$data/ModConfig/vintagedoctor.json"
-          cd "$VSDIR"
-          dotnet VintagestoryServer.dll --dataPath "$data" > "$GITHUB_WORKSPACE/results/server-console.log" 2>&1 &
-          pid=$!
-          for i in $(seq 1 150); do
-            if [ -f "$data/ModData/vintagedoctor/selftest/selftest.txt" ]; then echo "self-test finished after $((i*4))s"; sleep 6; break; fi
-            if ! kill -0 $pid 2>/dev/null; then echo "server exited early"; break; fi
-            sleep 4
-          done
-          kill -INT $pid 2>/dev/null; sleep 12; kill -9 $pid 2>/dev/null
-          cd "$GITHUB_WORKSPACE"
-          tail -30 results/server-console.log
+      - name: Self test on a sick server
+        # Full of the things that go wrong in real Mods folders: the doctor has to find each from what the game itself writes, and its fixes are used for real.
+        if: success() || failure()
+        run: bash .github/scripts/smoke.sh sick
 
-      - name: Run a sick server
-        # A second server, full of the things that go wrong in real Mods folders (tools/ci_sick_server.py and
-        # tests/mods): the doctor has to find each from what the game itself writes, and its fixes are used for real.
-        run: |
-          set +e
-          data="$PWD/data-sick"
-          mkdir -p "$data/Mods"
-          cp "results/vintagedoctor_${VERSION}.zip" "$data/Mods/"
-          cp -r tests/mods/DoctorCrashy/bin/Release/doctorcrashy "$data/Mods/"
-          # A backpack with six bag slots, as a save keeps it after the mod that added two is gone (the doctor's bag-slot check).
-          cp -r tests/mods/DoctorBags/bin/Release/doctorbags "$data/Mods/"
-          # A mod that leaves creatures, listeners, marks and data behind.
-          cp -r tests/mods/DoctorLeaky/bin/Release/doctorleaky "$data/Mods/"
-          cp -r tests/mods/doctorsick "$data/Mods/"
-          python3 tools/ci_sick_server.py "$data" "$VSDIR"
-          ls -la "$data/Mods" | tee results/sick-mods.txt
-          cd "$VSDIR"
-          dotnet VintagestoryServer.dll --dataPath "$data" > "$GITHUB_WORKSPACE/results/sick-server-console.log" 2>&1 &
-          pid=$!
-          for i in $(seq 1 100); do
-            if [ -f "$data/ModData/vintagedoctor/selftest/selftest.txt" ]; then echo "sick-server test finished after $((i*4))s"; sleep 3; break; fi
-            if ! kill -0 $pid 2>/dev/null; then echo "server exited early"; break; fi
-            sleep 4
-          done
-          # The test closes the server itself (/stop); wait for that, up to 40 seconds.
-          for i in $(seq 1 40); do kill -0 $pid 2>/dev/null || break; sleep 1; done
-          kill -9 $pid 2>/dev/null
-          cd "$GITHUB_WORKSPACE"
-          mkdir -p results/sick
-          cp "$data"/ModData/vintagedoctor/selftest/*.txt results/sick/ 2>/dev/null
-          cp "$data/ModData/vintagedoctor/selftest/selftest.txt" results/selftest-sick.txt 2>/dev/null
-          cp "$data/Logs/server-main.log" results/sick-server-main.log 2>/dev/null
-          # The order in which a closing server clears its mods up and saves: what the note about data lost on closing stands on.
-          grep -h "\[doctorleaky\] \(clearing up\|the world is being saved\)" "$data/Logs/server-main.log" | tail -2 > results/sick-close-order.txt
-          # What the game wrote about making land (the doctor reads this file: its real wording is what counts).
-          head -c 300000 "$data/Logs/server-worldgen.log" > results/sick-server-worldgen.log 2>/dev/null
-          # Which of the server's logs got the full text of a broken formatting tag (the game's VerboseDebug line).
-          ls -la "$data/Logs/" > results/sick-server-logs-list.txt 2>/dev/null || true
-          grep -n -A2 "Found closing tag" "$data"/Logs/*.log > results/sick-server-tag-lines.txt 2>/dev/null || true
-          cp "$data/ModData/vintagedoctor/startup-checkup.txt" results/sick-startup-checkup.txt 2>/dev/null
-          ls -la "$data/Mods" > results/sick-mods-after-fixes.txt
-          find "$data/ModData/vintagedoctor/backups" -type f 2>/dev/null | sed "s#$data/##" > results/sick-backups.txt
-          tail -5 results/sick-server-console.log
-
-      - name: Run a server whose Mods folder has two names
-        # The data folder's Mods is a link to the game's own Mods folder, so the game finds every mod twice. The doctor
-        # has to count each once, still find the mod that really is there twice, and move only that one's older copy
-        # (tools/ci_linked_server.sh; what the game wrote and the doctor's pages are in results/linked).
-        run: |
-          mkdir -p results
-          bash tools/ci_linked_server.sh "$VSDIR" "$PWD/results/vintagedoctor_${VERSION}.zip" "$PWD/results"
+      - name: A server whose Mods folder has two names
+        # The data folder's Mods is a link to the game's own Mods folder, so the game finds every mod twice. The doctor has to count each once, still find
+        # the mod that really is there twice, and move only that one's older copy.
+        if: success() || failure()
+        run: bash .github/scripts/smoke.sh linked
 
       - name: Search for a bad mod on a server that is started again and again
-        # The search by halves for real, with kills, a world that can't be copied and files that were hurt (tools/ci_search_server.sh; results/search).
-        run: |
-          mkdir -p results
-          timeout 900 bash tools/ci_search_server.sh "$VSDIR" "$PWD/results/vintagedoctor_${VERSION}.zip" "$PWD/results"
+        # The search by halves for real, with kills, a world that can't be copied and files that were hurt.
+        if: success() || failure()
+        run: bash .github/scripts/smoke.sh search
 
       - name: What the Mod DB answers about the next version
         # Kept to be read: what the page about the next version of the game goes by.
@@ -221,22 +125,15 @@ jobs:
         run: |
           curl -fsSL "https://mods.vintagestory.at/api/gameversions" -o results/moddb-versions.json || true
           for v in "${VS_VERSION}" 1.23.0-pre.5; do curl -sSL "https://mods.vintagestory.at/api/v2/mods/install-information?ids=carryon,configlib,primitivesurvival,nosuchmodatall&gv=$v" -o "results/moddb-ask-$v.json" || true; done
-          cp data/ModData/vintagedoctor/next-game.json results/ 2>/dev/null || true
+          cp ci/alone/next-game.json results/ 2>/dev/null || true
 
       - name: Collect results
+        # alone/, sick/, linked/ and search/ (the server's logs, every check with its details and every page as text), the compiler's logs and the zip.
         if: always()
         run: |
           mkdir -p results
-          cp -r data/ModData/vintagedoctor/selftest results/selftest 2>/dev/null || true
-          rm -rf results/selftest/fixture-mods results/selftest/fixture-backups results/selftest/fixture-config results/selftest/inner-real.zip results/selftest/fixture-linked-*
-          cp data/ModData/vintagedoctor/selftest/selftest.txt results/selftest.txt 2>/dev/null || true
-          cp data/ModData/vintagedoctor/*.txt results/ 2>/dev/null || true
-          cp data/ModData/vintagedoctor/state-server.json results/ 2>/dev/null || true
-          cp data/ModConfig/vintagedoctor.json results/vintagedoctor-config.json 2>/dev/null || true
-          cp data/Logs/server-main.log results/server-main.log 2>/dev/null || true
-          head -c 300000 data/Logs/server-worldgen.log > results/server-worldgen.log 2>/dev/null || true
-          cp data/Logs/*crash* results/ 2>/dev/null || true
-          grep -n "vintagedoctor\|doctorexample" data/Logs/server-main.log > results/server-main-doctor-lines.txt 2>/dev/null || true
+          cp -r ci/. results/ 2>/dev/null || true
+          cp out/*.zip results/ 2>/dev/null || true
           echo "game=${VS_VERSION} commit=${GITHUB_SHA} ref=${GITHUB_REF_NAME} run=${GITHUB_RUN_ID} extraMods=${EXTRA_MODS} release=${RELEASE}" > results/README.txt
           ls -la results | head -80
 
@@ -252,31 +149,6 @@ jobs:
           git add -A
           git commit -qm "Test results for ${GITHUB_SHA} on Vintage Story ${VS_VERSION}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
-
-      - name: Judge the run
-        run: |
-          set -e
-          [ -f "bin/Release/Mods/vintagedoctor/VintageDoctor.dll" ] || { echo "::error::the mod did not compile (results/build.log)"; exit 1; }
-          [ -f results/selftest.txt ] || { echo "::error::the self-test never finished (results/server-console.log)"; exit 1; }
-          cat results/selftest.txt
-          if grep -q "^FAIL" results/selftest.txt; then echo "::error::the self-test has failures"; exit 1; fi
-          grep -q "^Self-test: .* 0 failed" results/selftest.txt || { echo "::error::the self-test did not finish cleanly"; exit 1; }
-          [ -f results/selftest-sick.txt ] || { echo "::error::the sick-server test never finished (results/sick-server-console.log)"; exit 1; }
-          cat results/selftest-sick.txt
-          if grep -q "^FAIL" results/selftest-sick.txt; then echo "::error::the sick-server test has failures"; exit 1; fi
-          grep -q "^Self-test: .* 0 failed" results/selftest-sick.txt || { echo "::error::the sick-server test did not finish cleanly"; exit 1; }
-          head -1 results/sick-close-order.txt | grep -q "clearing up" && tail -1 results/sick-close-order.txt | grep -q "the ledger has gone" || { echo "::error::a closing server no longer clears mods up before it saves, or the sick server did not close (results/sick-close-order.txt)"; exit 1; }
-          [ -s results/linked/verdict.txt ] || { echo "::error::the server with a Mods folder under two names never ran (results/linked)"; exit 1; }
-          cat results/linked/verdict.txt
-          if grep -q "^FAIL" results/linked/verdict.txt; then echo "::error::the server with a Mods folder under two names has failures"; exit 1; fi
-          [ -s results/search/summary.txt ] || { echo "::error::the search for a bad mod never came to its end (results/search)"; exit 1; }
-          cat results/search/verdict.txt
-          if grep -q "^FAIL" results/search/verdict.txt; then echo "::error::the search for a bad mod has failures"; exit 1; fi
-          # /doctor typed in the console (the self-test does it last on both servers): the game writes the answer to its log as a text
-          # with places for values. The sick server's check-up has a card that says "leaves out {0}", which the log once couldn't write.
-          if grep -l "failed formatting" results/server-main.log results/sick-server-main.log; then echo "::error::the game's log couldn't write something the doctor handed it (failed formatting)"; exit 1; fi
-          grep -q "leaves out {0}" results/sick-server-main.log || { echo "::error::the check-up asked for in the sick server's console isn't in its log, or its curly brackets aren't as they should be"; exit 1; }
-          if grep -q "leaves out {{0}}" results/sick-server-main.log; then echo "::error::the console's check-up is in the log with its curly brackets written twice"; exit 1; fi
 
       - name: Publish the release
         if: env.RELEASE == 'true'

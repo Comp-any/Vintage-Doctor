@@ -1,0 +1,11 @@
+{
+  "type": "code",
+  "modid": "vintagedoctortests",
+  "name": "Vintage Doctor Tests",
+  "version": "1.0.0",
+  "authors": ["demonic69"],
+  "description": "The self tests of Vintage Doctor. Never released.",
+  "side": "Server",
+  "requiredOnClient": false,
+  "dependencies": { "game": "", "vintagedoctor": "", "testharness": "" }
+}

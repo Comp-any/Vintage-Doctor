@@ -181,7 +181,7 @@ namespace VintageDoctor
         public List<JObject> KnownProblems = new List<JObject>();
         /// <summary>Let fix buttons that mods describe in JSON run a server command (the command is always shown on the button).</summary>
         public bool AllowCommandFixes = true;
-        /// <summary>For testing: run every page once after start-up and write the results to ModData/vintagedoctor/selftest.</summary>
+        /// <summary>For the test run (tests/): samples are taken every half second instead of every minute, and what is normally looked at later in the background is left to the tests.</summary>
         public bool SelfTestOnStart = false;
     }
 

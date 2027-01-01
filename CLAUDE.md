@@ -5,10 +5,13 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
 
 - **Author in modinfo.json is always "demonic69"**, never comp-any. Never add unknown keys to modinfo.json (the Mod DB
   rejects the release); a Mod DB page number goes in `moddb.json` (`{ "page": N }`) next to it, and the build puts it in the zip.
-- **No .NET or game in a session.** `.github/workflows/build.yml` compiles against the real server, runs a server with
-  the mod, the two example mods and a few real ones, and the mod's self-test (`src/SelfTest.cs`). Job logs can't be read
-  from a session, so everything is pushed to the branch `ci-results-<branch>` (build.log, selftest.txt, every page as
-  text, the server's log, the zip). Read that branch after a run.
+- **The tests are a mod of their own** (`tests/`, since 2027-01): `tests/src/TestList.cs` lists them, Base's harness (`tools/harness`, synced from Base, as is `modcfg.py`; `base.json` lists what isn't) runs them. None of it is
+  in the released zip or DLL (`.github/scripts/build.sh` checks). They are C# and reach what is `internal` (`src/AssemblyInfo.cs`). What the doctor traces to the tests' own code is `vintagedoctortests`, not the doctor.
+  `.github/scripts/smoke.sh` has four rounds: alone (a healthy server), `sick`, `linked`, `search`; the last two are scripts that start and kill servers themselves and can't be tests in the harness.
+- **They run in a session**, with Base beside this repository: `python3 <Base>/tools/server/try.py . [sick] [only="Sounds|Piles"]` (about 75 s a round), and `<Base>/tools/before-push.py . doctor` for all four (`doctor` stands for the
+  three others here; the search alone takes eight minutes, so run it in the background). The few real mods beside the doctor are only there in a build on GitHub.
+- `.github/workflows/build.yml` runs the same two scripts. Job logs can't be read from a session, so everything is pushed to the branch `ci-results-<branch>`: the compiler's logs, the zip, and a folder for each round with the
+  server's log (`server-logs/`), `selftest/selftest.txt` (every check with its details) and every page as text. Read that branch after a run.
 - **It runs on pushes to main, work/** and ci/**.** Work on a `work/...` branch, read its results, then merge into main.
 - Base's kit/docs/doctor.md (Comp-any/Base) lists what the doctor finds, for mod authors. A release that adds or changes a check or a fix
   updates that page too, with the new version at its top.
@@ -29,7 +32,7 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   game version that words them differently fails the sick-server test instead of going unnoticed.
 - **A new kind of problem gets a sick-server case** (a broken file in `tests/mods/doctorsick`, or a zip made by
   `tools/ci_sick_server.py`) and an assertion in `SelfTest.SickServer` on what the page says. The first run shows what
-  the game really writes; read `sick-server-main.log` on the results branch before guessing.
+  the game really writes; read `sick/server-logs/server-main.log` on the results branch before guessing.
 - **Characters the game can draw.** The game draws text with the computer's own default font (`defaultFontName` is
   "sans-serif"; only headings and big buttons use Lora, which it brings) and has no second font to fall back on: a
   character the font lacks is an empty box. Arrows, ticks, warning signs, hammers and small triangles can't be
@@ -74,7 +77,7 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
 - **Stranded players** (1.20.0, `src/Checks/ChecksStranded.cs`): the note `dimensions:wayhome` in a player's mod data is written by Base's
   `dimensions` pack (`WayHome.cs`); its layout is public (`docs/api.md`) and must stay readable. No player joins a test run, so moving
   somebody has never been tried.
-- **Dimensions looked after** (1.21.0, `src/Checks/ChecksDimensionCare.cs`, `src/Core/SavedLand.cs`, `PlaceWatch.cs`, `MissingDrops.cs`; tests in `src/SelfTestDimensions.cs`). Land is only cleared while no loaded mod is `DimensionUse.Silent` (can make land in dimensions, claims none).
+- **Dimensions looked after** (1.21.0, `src/Checks/ChecksDimensionCare.cs`, `src/Core/SavedLand.cs`, `PlaceWatch.cs`, `MissingDrops.cs`; tests in `tests/src/SelfTestDimensions.cs`). Land is only cleared while no loaded mod is `DimensionUse.Silent` (can make land in dimensions, claims none).
   `SavedLand` counts on its own thread over a read-only connection of its own (made of the same type as the game's, found by name), 4,000 pieces at a time; ten bits of a piece's number are its
   dimension. Clearing: second press with the number the first gave, a copy with the game's own `CreateBackup`, the copy counted against the save, then the game's own `DeleteChunks` on the server's thread
   with `chunkdbthread` paused, 100 pieces at a time, `Refusal` asked again before every slice. The game's store has one connection: never use it for anything while that thread runs.
@@ -93,7 +96,7 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   new ones there. **The check-up must not grow for a healthy game** (the user, 2026-12-30): a new check says nothing there unless a player can act on it; the rest goes on a page. `SelfTestFirst.cs` checks that for 1.22.0's.
 - **Copies of the world** (`src/Core/BackupLook.cs`): opened with `immutable=1`, or a copy of a world in WAL mode gets files put next to it. "Overdue" needs a habit (four copies, evenly spaced) and a server that ran long enough.
 - **Recipes never reached** (`src/Core/RecipeOrder.cs`): a recipe's exact ingredients are laid out and the game's list is gone through in the grid's order. Recipes in any order, with attributes or a class are left out. Judge a change by
-  `selftest/recipes-never-reached.txt` on the results branch. On the check-up only a mod's recipe that lost to another mod or the game.
+  `alone/selftest/recipes-never-reached.txt` on the results branch. On the check-up only a mod's recipe that lost to another mod or the game.
 - **Places** (`src/Checks/ChecksPlaces.cs`): `PlaceWatch.Spots` has the measured time by column of land; the list of crowded places is only counts, and never a warning.
 - **Known problems** (`assets/vintagedoctor/config/vintagedoctor.json`): `match` may be a list. **Every text must be one the game can
   write**: `tools/check_known.py <game folder>` looks each up in the game's DLLs (string literals are stored whole as UTF-16) and CI
@@ -137,7 +140,7 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   too, as the user asked). They are
   notes, not faults of a mod, and have no fix button. No sick-server case: the self-test puts the healthy server's world in each
   state for a moment (`HalfKeptSettingsTests`).
-- **What mods leave behind** (1.17.0, `src/Checks/ChecksLeaks.cs`; tests in `src/SelfTestLeaks.cs`; sick mod `tests/mods/DoctorLeaky`).
+- **What mods leave behind** (1.17.0, `src/Checks/ChecksLeaks.cs`; tests in `tests/src/SelfTestLeaks.cs`; sick mod `tests/mods/DoctorLeaky`).
   `LeakWatch` samples once a minute; **a new thing to count is one more `LeakCounter`** in `Counters` (an id, a floor, a growth and a
   method that says whose each one is), then `Judge(id)` in a check. `Judge` only looks at samples: feed it made-up ones in a test. The
   test runs sample twice a second (`SelfTestOnStart`), the sick server judges six seconds. `TickListeners` reads the game's lists of
@@ -152,7 +155,7 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   (Harmony keeps and runs both; the self-test proves it). `SavedExtras`: mod data with players and land.
   Everything of the player's game here has only been tested with made-up findings.
 - **The search for a bad mod** (1.23.0, `src/Core/ModSearch.cs`, `ModSwitches.cs`, `WorldCopy.cs`, `src/Checks/ChecksSearch.cs`). `ModSearch` is logic only and needs nothing of the
-  game: `src/SelfTestSearch.cs` runs thousands of made-up searches through it and can be run by itself (those two files and Newtonsoft). Orders that must stay: going on writes the state
+  game: `tests/src/SelfTestSearch.cs` runs thousands of made-up searches through it and can be run by itself (those two files and Newtonsoft). Orders that must stay: going on writes the state
   first and switches after; ending switches back first and writes after. `PutBack` takes out every key a mod of the search ever had and touches nothing else. A world is copied in `StartPre`
   of the server, before land is loaded; without a copy the start is called off. When it can't be known who switched a mod, nothing is switched: the page asks. `tools/ci_search_server.sh`
   starts a real server about twenty times for it, with kills, and judges the game's own list of mods that are off (`results/search`). Single player has never been tried by a test.
@@ -178,7 +181,7 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   Risky code to find is in `tests/mods/DoctorLeaky/Risky.cs`. Never put a mod's code on a branch here, only names of functions it uses.
 - **Closing a world** (`SaveOnClose`): mods' `Dispose` runs first, then the save event is still sent to them. So a mod with **no**
   Dispose loses nothing; one whose Dispose empties what its save code reads does. The check reads both methods' code for that. The
-  sick server proves the order at every run (`sick-close-order.txt`, judged).
+  sick server proves the order at every run (`sick/close-order.txt`, judged).
 - **Creative tabs** (`TabPrint`): made the way the game fills its creative inventory (the self-test compares it with the game's own,
   place by place). The player's game sends its fingerprint with the check-up (`DoctorRequestPacket.Tabs`). Stacks with the same code
   but other contents aren't judged: the two sides may write the same contents differently.

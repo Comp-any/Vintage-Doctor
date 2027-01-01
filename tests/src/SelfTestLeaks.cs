@@ -13,7 +13,7 @@ using Vintagestory.API.Util;
 
 namespace VintageDoctor
 {
-    public static partial class SelfTest
+    static partial class SelfTest
     {
         [ProtoContract]
         public class StartsHigh

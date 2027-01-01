@@ -13,7 +13,7 @@ using Vintagestory.API.Server;
 namespace VintageDoctor
 {
     /// <summary>The self-test's part for dimensions looked after, and for drops and trades that aren't there (1.21.0).</summary>
-    public static partial class SelfTest
+    static partial class SelfTest
     {
         static DoctorContext Blank(VintageDoctorSystem doctor, ICoreServerAPI sapi, bool all = true) =>
             new DoctorContext { Doctor = doctor, Api = sapi, Side = EnumAppSide.Server, LanguageCode = "en", Topic = Checks.TopicWorld, Ev = doctor.EvidenceNow(false), ListAll = all };

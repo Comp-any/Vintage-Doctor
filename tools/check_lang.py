@@ -22,7 +22,7 @@ def undrawable(text, ok):
 
 # Code whose special characters are never handed to the game as they are: the table that turns them into drawable
 # ones, and the self-test, which feeds that table. Anywhere else, a line ending in a "font-ok: why" comment is let be.
-FONT_EXEMPT = ("src/Core/GameFont.cs", "src/SelfTest.cs")
+FONT_EXEMPT = ("src/Core/GameFont.cs",)
 
 def literals(line):
     """The string and char literals on a line of C#, with \\uXXXX written out, stopping at a // comment."""
