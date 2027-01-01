@@ -1,0 +1,22 @@
+[
+  {
+    "When": "2026-12-30 10:00:00",
+    "Seconds": 8.0,
+    "Why": "saving",
+    "Mod": null,
+    "Method": null,
+    "Work": 0.0,
+    "Never": false,
+    "Going": false
+  },
+  {
+    "When": "x",
+    "Seconds": 60.0,
+    "Why": "unknown",
+    "Mod": null,
+    "Method": null,
+    "Work": 0.0,
+    "Never": true,
+    "Going": false
+  }
+]

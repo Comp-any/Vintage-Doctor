@@ -1,0 +1,6 @@
+== Find the bad mod by halves ==
+⚠ The world wasn't opened: it couldn't be copied first. All mods are on again.
+  made up: no room
+  Without some of its mods the world would have lost what is in their chests and machines. Make room on the disk, or go on with a new world.
+  Off in that try: halfa, halfb, halfc, halfd, halflib
+  Try this once more (/doctor fix doctor:search again) End the search, all mods on again (/doctor fix doctor:search end)

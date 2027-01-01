@@ -1,0 +1,228 @@
+1.1.2027 18:42:00 [Server Notification] Server logger started.
+1.1.2027 18:42:00 [Server Notification] Game Version: v1.22.7 (Stable)
+1.1.2027 18:42:00 [Server Notification] C# Framework: .net 10.0.16
+1.1.2027 18:42:00 [Server Notification] Zstd Version: 1.5.7
+1.1.2027 18:42:00 [Server Notification] Operating System: Linux (Ubuntu 26.04.1 LTS) [Kernel 7.0.0.1024]
+1.1.2027 18:42:00 [Server Notification] CPU Cores: 4
+1.1.2027 18:42:00 [Server Notification] CPU: AMD EPYC 9V74 80-Core Processor
+1.1.2027 18:42:00 [Server Notification] Available RAM: 15983 MB
+1.1.2027 18:42:00 [Server Event] Launching server...
+1.1.2027 18:42:00 [Server Event] Server v1.22.7, network v1.22.6, api v1.22.0
+1.1.2027 18:42:00 [Server Notification] Entering runphase Initialization
+1.1.2027 18:42:00 [Server Event] Loading configuration...
+1.1.2027 18:42:00 [Server Notification] Entering runphase Configuration
+1.1.2027 18:42:00 [Server Notification] Loading savegame
+1.1.2027 18:42:00 [Server Notification] Loaded existing save game data. Playstyle: surviveandbuild, Playstyle Lang code: surviveandbuild-bands, WorldType: standard
+1.1.2027 18:42:00 [Server Notification] Savegame ~/work/Vintage-Doctor/Vintage-Doctor/data-search/Saves/default.vcdbs loaded
+1.1.2027 18:42:00 [Server Notification] World size = 1024000 256 1024000
+1.1.2027 18:42:00 [Server Notification] Start discovering assets
+1.1.2027 18:42:00 [Server Notification] Found 2 base assets in category blocktypes
+1.1.2027 18:42:00 [Server Notification] Found 0 base assets in category itemtypes
+1.1.2027 18:42:00 [Server Notification] Found 35 base assets in category lang
+1.1.2027 18:42:00 [Server Notification] Found 0 base assets in category patches
+1.1.2027 18:42:00 [Server Notification] Found 24 base assets in category config
+1.1.2027 18:42:00 [Server Notification] Found 0 base assets in category worldproperties
+1.1.2027 18:42:00 [Server Notification] Found 1 base assets in category sounds
+1.1.2027 18:42:00 [Server Notification] Found 230 base assets in category shapes
+1.1.2027 18:42:00 [Server Notification] Found 21 base assets in category textures
+1.1.2027 18:42:00 [Server Notification] Found 0 base assets in category recipes
+1.1.2027 18:42:00 [Server Notification] Found 0 base assets in category worldgen
+1.1.2027 18:42:00 [Server Notification] Found 3 base assets in category entities
+1.1.2027 18:42:00 [Server Notification] Found 316 base assets in total
+1.1.2027 18:42:00 [Server Event] Building assets...
+1.1.2027 18:42:00 [Server Notification] Entering runphase LoadAssets
+1.1.2027 18:42:01 [Server Notification] Will search the following paths for mods:
+1.1.2027 18:42:01 [Server Notification]     ~/work/Vintage-Doctor/Vintage-Doctor/vsdata-game/Mods
+1.1.2027 18:42:01 [Server Notification]     ~/work/Vintage-Doctor/Vintage-Doctor/data-search/Mods
+1.1.2027 18:42:01 [Server Notification] Found 10 mods (6 disabled)
+1.1.2027 18:42:01 [Server Notification] Mods, sorted by dependency: game, vintagedoctor, creative, survival
+1.1.2027 18:42:01 [Server Notification] Instantiated 149 mod systems from 4 enabled mods
+1.1.2027 18:42:01 [Server Notification] [vintagedoctor] Some mods are switched off for a search: the world is copied before it is opened. A large one takes a while.
+1.1.2027 18:42:01 [Server Notification] External Origins in load order: modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vsdata-game/assets/creative/, modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vsdata-game/assets/survival/, mod@vintagedoctor_1.24.1.zip
+1.1.2027 18:42:01 [Server Notification] Found 541 external assets in category blocktypes
+1.1.2027 18:42:01 [Server Notification] Found 315 external assets in category itemtypes
+1.1.2027 18:42:01 [Server Notification] Found 1 external assets in category lang
+1.1.2027 18:42:01 [Server Notification] Found 10 external assets in category patches
+1.1.2027 18:42:01 [Server Notification] Found 129 external assets in category config
+1.1.2027 18:42:01 [Server Notification] Found 25 external assets in category worldproperties
+1.1.2027 18:42:01 [Server Notification] Found 1 external assets in category sounds
+1.1.2027 18:42:01 [Server Notification] Found 6123 external assets in category shapes
+1.1.2027 18:42:01 [Server Notification] Found 25 external assets in category textures
+1.1.2027 18:42:01 [Server Notification] Found 419 external assets in category recipes
+1.1.2027 18:42:01 [Server Notification] Found 1455 external assets in category worldgen
+1.1.2027 18:42:01 [Server Notification] Found 74 external assets in category entities
+1.1.2027 18:42:01 [Server Notification] Found 0 external assets in category compatibility
+1.1.2027 18:42:01 [Server Notification] Reloaded lang file with mod assets
+1.1.2027 18:42:01 [Server Notification] Compatibility lib: 0 assets added, 0 assets replaced.
+1.1.2027 18:42:01 [Server Notification] JsonPatch Loader: 14 patches total, successfully applied 14 patches, unmet conditions on 23 patches, no errors
+1.1.2027 18:42:04 [Server Notification] Loaded 4468 unique items
+1.1.2027 18:42:07 [Server Notification] Loaded 14089 unique blocks
+1.1.2027 18:42:07 [Server Notification] Loaded 820 unique entitiess
+1.1.2027 18:42:07 [Server Notification] BlockLoader: Entities, Blocks and Items loaded
+1.1.2027 18:42:07 [Server Notification] Remapper: No applicable remappings found for this save game, all seems good for now
+1.1.2027 18:42:07 [Server Event] Remapping blocks and items...
+1.1.2027 18:42:08 [Server Debug] Found 0 missing blocks
+1.1.2027 18:42:08 [Server Debug] Block IDs have been written to savegame. Saved max BlockID was 14090
+1.1.2027 18:42:08 [Server Debug] ItemID Remapper: Begin
+1.1.2027 18:42:08 [Server Debug] Item IDs loaded from savegame.
+1.1.2027 18:42:08 [Server Debug] Found 0 Item requiring remapping
+1.1.2027 18:42:08 [Server Debug] Remapped 0 new Itemids
+1.1.2027 18:42:08 [Server Debug] Found 0 missing Items
+1.1.2027 18:42:08 [Server Debug] Item IDs have been written to savegame
+1.1.2027 18:42:08 [Server Event] 15 cooking recipes loaded
+1.1.2027 18:42:08 [Server Event] 9 metal alloys loaded
+1.1.2027 18:42:09 [Server Event] 1152 grid recipes loaded from 268 files
+1.1.2027 18:42:09 [Server Event] 44 smithing recipes loaded from 43 files
+1.1.2027 18:42:09 [Server Event] 31 clay forming recipes loaded from 31 files
+1.1.2027 18:42:09 [Server Event] 12 knapping recipes loaded from 12 files
+1.1.2027 18:42:09 [Server Event] 90 barrel recipe recipes loaded from 41 files
+1.1.2027 18:42:09 [Server Notification] Tags registry was locked.
+1.1.2027 18:42:09 [Server Notification] Entering runphase AssetsFinalize
+1.1.2027 18:42:09 [Server Event] Server assets loaded, parsed, registered and finalized
+1.1.2027 18:42:09 [Server Event] Initialising systems...
+1.1.2027 18:42:09 [Server Notification] Entering runphase LoadGamePre
+1.1.2027 18:42:09 [Server Notification] Reloaded 19 weather patterns, 5 wind patterns and 5 weather events
+1.1.2027 18:42:09 [Server Notification] Started 126 systems on Server:
+1.1.2027 18:42:09 [Server Notification]     Mod 'VSEssentials.dll' (game):
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.Core
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenTerra
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenSnowLayer
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.EntityPartitioning
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ErrorReporter
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenTerraPostProcess
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.ModCompatiblityUtil
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.NoObf.ModJsonPatchLoader
+1.1.2027 18:42:09 [Server Notification]         FluffyClouds.FluffyCloudsModSystem
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.Systems.ModSystemTfEditFromAttributes
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.Essentials.PathfindSystem
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.Essentials.PathFindDebug
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.Essentials.PathfindingAsync
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.JsonExport
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.ModBasicBlocksLoader
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenMaps
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenRockStrataNew
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenHotSprings
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenCreatures
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.ModSystemWorldGenStructures
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemItemRendererOptimizer
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.AiRuntimeConfig
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemSyncHarvestableDropsToClient
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemEmotes
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.LeafBlockDecay
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.POIRegistry
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.RoomRegistry
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.WeatherSystemCommands
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.WeatherSystemServer
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.SystemRemotePlayerTracking
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.WorldMapManager
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenDeposits
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.NoObf.ModRegistryObjectTypeLoader
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.LoadColorMaps
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenCaves
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenStructures
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.WgenCommands
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenBlockLayers
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenPonds
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ClothManager
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenStructuresPosPass
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenVegetationAndPatches
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenRivulets
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenLightSurvival
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.CollectibleBuffDebug
+1.1.2027 18:42:09 [Server Notification]     Mod 'VSSurvivalMod.dll' (survival):
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemControlPoints
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.SurvivalCoreSystem
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.Systems.StoryLockableDoor
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.Client.NoObf.StoryGenFailedSystem
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.UpgradeTasks
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.ChiselBlockBulkSetMaterial
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.ModSystemDetailModeSync
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.NpcControl
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.ModSystemTiledDungeons
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemExplosionAffectedStability
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.MyceliumSystem
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModsystemButterflySpawnCondsExtra
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemFishInstaFlee
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemCatchCreature
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.FishingSupportModSystem
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemGliding
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemSnowShoveling
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemSubTongsDurability
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemSwoopDev
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.Timeswitch
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ClutterBookshelfUtil
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ScreenshakeToClientModSystem
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemResoArchiveCommands
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.StoryStructuresSpawnConditions
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemNPCHairStyling
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemSkinnableAdditions
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemVillagerDebug
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemAuction
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemBlockReinforcement
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.Core
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemBoatingSoundAndRatlineStamina
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.CharacterSystem
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.CustomSpawnConditions
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.VariablesModSystem
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModsystemElevator
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ActivityModSystem
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ActivityEditorSystem
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemFarming
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemCommandHandbook
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemTutorial
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.HeldItemMouseInputHandler
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemCorpseReturnTeleporter
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemNightVision
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.TobiasTeleporter
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModJournal
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.LiquidItemStackRenderer
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemStructureLocator
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModLootRandomizer
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemEntityOwnership
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemRifts
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemRiftWeather
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSleeping
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemSupportBeamPlacer
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.TeleporterManager
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModTemperature
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.SystemTemporalStability
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.TemporalStabilityEffects
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemClimateSpecificTraderTypes
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemWearableStats
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemEditableBook
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.Mechanics.ModSystemWindTurbulence
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.Mechanics.MechanicalPowerMod
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenDungeons
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.GenStoryStructures
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.WgenCommandsExt
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenDevastationLayer
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.RecipeRegistrySystem
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.RecipeLoader
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemFishDepletion
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemWormGrunting
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemFireFromLightning
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemOreMap
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemSnowballs
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.HumanoidOutfits
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.ModSystemDevastationEffects
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.GameContent.DisableRecipeRegisteringSystem
+1.1.2027 18:42:09 [Server Notification]     Mod 'VSCreativeMod.dll' (creative):
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.Core
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.WorldEdit.WorldEdit
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenBlockLayersFlat
+1.1.2027 18:42:09 [Server Notification]         Vintagestory.ServerMods.GenLightCreative
+1.1.2027 18:42:09 [Server Notification]     Mod 'vintagedoctor_1.24.1.zip' (vintagedoctor):
+1.1.2027 18:42:09 [Server Notification]         VintageDoctor.VintageDoctorSystem
+1.1.2027 18:42:09 [Server Error] [vintagedoctor] The world can't be copied (made up: no room), and it isn't opened without its mods when there is no copy. All mods are switched on again: start once more.
+1.1.2027 18:42:09 [Server Notification] Server stop requested, begin shutdown sequence. Stop reason: The world can't be copied (made up: no room), and it isn't opened without its mods when there is no copy. All mods are switched on again: start once more.
+1.1.2027 18:42:09 [Server Notification] Entering runphase Shutdown
+1.1.2027 18:42:10 [Server Event] Shutting down 8 server threads... 
+1.1.2027 18:42:10 [Server Event] Killed console thread
+1.1.2027 18:42:11 [Server Event] All threads gracefully shut down
+1.1.2027 18:42:11 [Server Event] Stopped the server!
+1.1.2027 18:42:11 [Server Event] 26 traits loaded from 1 files
+1.1.2027 18:42:11 [Server Event] 6 classes loaded from 1 files
+1.1.2027 18:42:12 [Server Debug] Loading leaf block decay system
+1.1.2027 18:42:12 [Server Debug] Finished loading leaf block decay system
+1.1.2027 18:42:13 [Server Debug] Block simulation loaded blocks
+1.1.2027 18:42:13 [Server Debug] Block simulation loaded items
