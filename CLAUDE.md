@@ -168,7 +168,7 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   with two results, 143 times over with Butchering or Hydrate Or Diedrate. Doctor Sick's `wet-a` and `wet-b` are the case. Found by a run with many real mods: `gh workflow run build.yml --ref main -f extraMods=<Mod DB ids>
   -f resultsBranch=<a branch of its own>`. The Mod DB only gives files marked for the exact `gameVersion`, and a mod whose requirement isn't in the list is left out by the game: add the libraries too.
 - **A console command's answer goes through `ForConsole`** (1.24.1, `VintageDoctorSystem.Server.cs`): the game writes it to its log as a text with places for values, so `{` and `}` are written twice. A mod's test that reads the
-  reply of `ExecuteUnparsed` with a console caller sees them twice too (`docs/for-agents.md` says so); `last-report-server.txt` has the page as it is. The build's last step fails on "failed formatting" in either server's log.
+  reply of `ExecuteUnparsed` with a console caller sees them twice too (`docs/for-agents.md` says so); `last-report-server.txt` has the page as it is. `smoke.sh` fails on "failed formatting" in a server's log.
   What a player without the doctor on their game gets in chat for the same page was not looked at: no player joins a test run.
 - **Damaged light** (1.24.0, `src/Shared/LightGuard.cs`, `LightTurn.cs`, `src/Checks/ChecksLight.cs`). Two threads that give one chunk a new brightness at the same moment leave its list one longer than its store, and the game stops
   when it packs or saves that chunk. The guard looks every five seconds and before each save. Its home is Base's pack `dimensions`: change it there, then here. One guard works for a server (`lightguard:by` in the game's shared store), and
