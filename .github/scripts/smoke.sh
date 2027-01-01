@@ -111,7 +111,7 @@ grep -qE "SELFTEST PASS \(" "$main" || fail "the self test did not pass"
 grep -q "failed formatting" "$main" && fail "the game's log couldn't write something the doctor handed it (failed formatting)"
 if [ -z "${SELFTEST_ONLY:-}" ]; then
   # Tests that vanish don't fail. (There are 574 and 162 on the two servers.)
-  [ "$(grep -c "SELFTEST ok" "$main")" -ge "$([ "$ROUND" = sick ] && echo 160 || echo 570)" ] || fail "fewer checks than there should be"
+  [ "$(grep -cE "SELFTEST (ok|FAILED):" "$main")" -ge "$([ "$ROUND" = sick ] && echo 160 || echo 570)" ] || fail "fewer checks than there should be"
   if [ "$ROUND" = sick ]; then
     # The order in which a closing server clears its mods up and saves: what the note about data lost on closing stands on
     grep -h "\[doctorleaky\] \(clearing up\|the world is being saved\)" "$main" | tail -2 > "$OUT/close-order.txt"
