@@ -179,7 +179,10 @@ namespace VintageDoctor
             {
                 string safe = doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicSafety, "").PlainText(sapi.World);
                 File.WriteAllText(Path.Combine(folder, "page-safety.txt"), safe);
-                t.Check("safety: ordinary mods get no warning, and the page says that this is no proof", safe.Contains("Nothing suspicious in what the ") && safe.Contains("can't prove that a mod is safe") && !safe.Contains(DoctorReport.WarnMark), safe.Replace("\n", " / "));
+// (These tests are a mod of their own that does reach into the doctor: that one is told, by this one thing, and nobody else.)
+                var told = safe.Split('\n').Where(l => l.Contains(DoctorReport.WarnMark) || l.Contains(DoctorReport.ProblemMark)).ToList();
+                t.Check("safety: ordinary mods get no warning, only these tests, which do reach into the doctor", told.Count == 1 && told[0].Contains("Vintage Doctor Tests tries to change Vintage Doctor"), string.Join(" / ", told));
+                t.Check("safety: with a warning the page doesn't say that all is fine, and says what it can't prove", !safe.Contains("Nothing suspicious in what the ") && safe.Contains("can't prove that a mod is safe"), safe.Replace("\n", " / "));
             }
             foreach (string ok in new[] { "No creatures piling up", "No listeners piling up", "What the game and the mods keep in the save is small", "The marks on the map all belong to somebody" })
                 t.Check("healthy: \"" + ok + "\" is on the check-up", checkup.Contains(ok), First(checkup, ok));
