@@ -1,0 +1,1242 @@
+2.1.2027 13:21:42 [Notification] Server logger started.
+2.1.2027 13:21:42 [Notification] Game Version: v1.22.7 (Stable)
+2.1.2027 13:21:42 [Notification] C# Framework: .net 10.0.16
+2.1.2027 13:21:42 [Notification] Zstd Version: 1.5.7
+2.1.2027 13:21:42 [Notification] Operating System: Linux (Ubuntu 26.04.1 LTS) [Kernel 7.0.0.1024]
+2.1.2027 13:21:42 [Notification] CPU Cores: 4
+2.1.2027 13:21:42 [Notification] CPU: AMD EPYC 7763 64-Core Processor
+2.1.2027 13:21:42 [Notification] Available RAM: 15983 MB
+2.1.2027 13:21:42 [Event] It begins...
+2.1.2027 13:21:42 [Event] Launching server...
+2.1.2027 13:21:42 [Event] It senses...
+2.1.2027 13:21:42 [Event] Server v1.22.7, network v1.22.6, api v1.22.0
+2.1.2027 13:21:42 [Notification] Entering runphase Initialization
+2.1.2027 13:21:42 [Event] Loading configuration...
+2.1.2027 13:21:42 [Notification] Entering runphase Configuration
+2.1.2027 13:21:42 [Notification] serverconfig.json not found, creating new one
+2.1.2027 13:21:42 [Notification] Loading savegame
+2.1.2027 13:21:42 [Notification] Create new save game data. Playstyle: surviveandbuild
+2.1.2027 13:21:42 [Notification] Savegame ~/work/Vintage-Doctor/Vintage-Doctor/vsdata-sick/Saves/default.vcdbs loaded
+2.1.2027 13:21:42 [Notification] World size = 1024000 256 1024000
+2.1.2027 13:21:42 [Notification] Start discovering assets
+2.1.2027 13:21:42 [Notification] Found 2 base assets in category blocktypes
+2.1.2027 13:21:42 [Notification] Found 0 base assets in category itemtypes
+2.1.2027 13:21:42 [Notification] Found 35 base assets in category lang
+2.1.2027 13:21:42 [Notification] Found 0 base assets in category patches
+2.1.2027 13:21:42 [Notification] Found 24 base assets in category config
+2.1.2027 13:21:42 [Notification] Found 0 base assets in category worldproperties
+2.1.2027 13:21:42 [Notification] Found 1 base assets in category sounds
+2.1.2027 13:21:42 [Notification] Found 230 base assets in category shapes
+2.1.2027 13:21:42 [Notification] Found 21 base assets in category textures
+2.1.2027 13:21:42 [Notification] Found 0 base assets in category recipes
+2.1.2027 13:21:42 [Notification] Found 0 base assets in category worldgen
+2.1.2027 13:21:42 [Notification] Found 3 base assets in category entities
+2.1.2027 13:21:42 [Notification] Found 316 base assets in total
+2.1.2027 13:21:42 [Event] Building assets...
+2.1.2027 13:21:42 [Notification] Entering runphase LoadAssets
+2.1.2027 13:21:42 [Notification] Will search the following paths for mods:
+2.1.2027 13:21:42 [Notification]     ~/work/Vintage-Doctor/Vintage-Doctor/vs/Mods
+2.1.2027 13:21:42 [Notification]     ~/work/Vintage-Doctor/Vintage-Doctor/vsdata-sick/Mods
+2.1.2027 13:21:42 [Error] [doctor-sick-corrupt.zip] An exception was thrown trying to to load the ModInfo:
+2.1.2027 13:21:42 [Error] [doctor-sick-corrupt.zip] Exception: Cannot find central directory
+   at ICSharpCode.SharpZipLib.Zip.ZipFile.ReadEntries()
+   at ICSharpCode.SharpZipLib.Zip.ZipFile..ctor(String name, StringCodec stringCodec)
+   at Vintagestory.Common.ModContainer.LoadModInfo(ModCompilationContext compilationContext, ModAssemblyLoader loader) in VintagestoryLib\Common\API\ModContainer.cs:line 332
+2.1.2027 13:21:42 [Error] [doctor-sick-nested.zip] An exception was thrown trying to to load the ModInfo:
+2.1.2027 13:21:42 [Error] [doctor-sick-nested.zip] Exception: Object reference not set to an instance of an object.
+   at Vintagestory.Common.ModContainer.LoadModInfo(ModCompilationContext compilationContext, ModAssemblyLoader loader) in VintagestoryLib\Common\API\ModContainer.cs:line 344
+2.1.2027 13:21:42 [Error] [doctor-sick-notamod.zip] An exception was thrown trying to to load the ModInfo:
+2.1.2027 13:21:42 [Error] [doctor-sick-notamod.zip] Exception: Object reference not set to an instance of an object.
+   at Vintagestory.Common.ModContainer.LoadModInfo(ModCompilationContext compilationContext, ModAssemblyLoader loader) in VintagestoryLib\Common\API\ModContainer.cs:line 344
+2.1.2027 13:21:42 [Error] [doctor-sick-wrapped.zip] An exception was thrown trying to to load the ModInfo:
+2.1.2027 13:21:42 [Error] [doctor-sick-wrapped.zip] Exception: Object reference not set to an instance of an object.
+   at Vintagestory.Common.ModContainer.LoadModInfo(ModCompilationContext compilationContext, ModAssemblyLoader loader) in VintagestoryLib\Common\API\ModContainer.cs:line 344
+2.1.2027 13:21:43 [Notification] Found 22 mods (4 disabled)
+2.1.2027 13:21:43 [Warning] Multiple mods share the mod ID 'doctordup' ('doctordup_1.0.0.zip', 'doctordup_1.1.0.zip'). Will only load the highest version one - v1.1.0.
+2.1.2027 13:21:43 [Notification] Mods, sorted by dependency: game, doctorsickslash, doctorsickbundled, doctorsickold, doctorsickshared, doctorsicksound, doctorsickstray, doctorbags, doctorcrashy, doctordup, doctorleaky, doctorsick, testharness, vintagedoctor, creative, survival, vintagedoctortests
+2.1.2027 13:21:43 [Error] [doctorsickstray] File 'Helper.dll' is not in the mod's root folder. Won't load this mod. If you need to ship unmanaged dlls, put them in the native/ folder.
+2.1.2027 13:21:43 [Warning] [doctorsickbundled] Is a Content mod, but .cs or .dll files were found. These will be ignored.
+2.1.2027 13:21:43 [Warning] [doctorsickshared] Is a Content mod, but .cs or .dll files were found. These will be ignored.
+2.1.2027 13:21:43 [Notification] Instantiated 156 mod systems from 16 enabled mods
+2.1.2027 13:21:43 [Notification] External Origins in load order: modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vs/assets/creative/, modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vs/assets/survival/, mod@doctor-sick-old.zip, mod@doctor-sick-sounds.zip, mod@doctordup_1.1.0.zip, mod@doctorleaky, mod@doctorsick, mod@vintagedoctor_1.26.0.zip
+2.1.2027 13:21:43 [Notification] Found 545 external assets in category blocktypes
+2.1.2027 13:21:43 [Notification] Found 321 external assets in category itemtypes
+2.1.2027 13:21:43 [Notification] Found 5 external assets in category lang
+2.1.2027 13:21:43 [Notification] Found 12 external assets in category patches
+2.1.2027 13:21:43 [Notification] Found 130 external assets in category config
+2.1.2027 13:21:43 [Notification] Found 25 external assets in category worldproperties
+2.1.2027 13:21:43 [Notification] Found 7 external assets in category sounds
+2.1.2027 13:21:43 [Notification] Found 6123 external assets in category shapes
+2.1.2027 13:21:43 [Notification] Found 25 external assets in category textures
+2.1.2027 13:21:43 [Notification] Found 429 external assets in category recipes
+2.1.2027 13:21:43 [Notification] Found 1462 external assets in category worldgen
+2.1.2027 13:21:43 [Notification] Found 79 external assets in category entities
+2.1.2027 13:21:43 [Notification] Found 0 external assets in category compatibility
+2.1.2027 13:21:43 [Notification] Reloaded lang file with mod assets
+2.1.2027 13:21:43 [Notification] Compatibility lib: 0 assets added, 0 assets replaced.
+2.1.2027 13:21:43 [Error] Patch 0 in doctorsick:patches/missing.json: File game:itemtypes/doctor-no-such-file.json not found
+2.1.2027 13:21:43 [Error] Patch 1 in doctorsick:patches/missing.json: File doctornosuchmod:itemtypes/thing.json not found
+2.1.2027 13:21:43 [Error] Patch 0 (target: game:itemtypes/resource/ingot.json) in doctorsick:patches/bad.json failed because supplied path /doesnotexist/deeper/still is invalid: The json path /doesnotexist/deeper/still was not found. No such element 'doesnotexist' at the root path
+2.1.2027 13:21:43 [Notification] JsonPatch Loader: 17 patches total, successfully applied 14 patches, missing files on 2 patches, unmet conditions on 23 patches, had errors on 1 patches
+2.1.2027 13:21:43 [Error] Syntax error in json file 'doctorsick:itemtypes/broken.json': Failed deserializing broken.json: Unexpected end when reading token. Path ''.
+2.1.2027 13:21:44 [Event] It remembers...
+2.1.2027 13:21:47 [Error] Item with code doctorsick:ghost has defined an item class DoctorGhostItem, but no such class registered. Will ignore.
+2.1.2027 13:21:47 [Warning] Collectible behavior DoctorGhostBehavior for item doctorsick:ghost not found
+2.1.2027 13:21:47 [Error] Failed registering item doctorsick:ghost:
+2.1.2027 13:21:47 [Error] Exception: Attempted to register Item with code doctorsick:ghost, but an item with such code already exists. Must use a unique code
+   at Vintagestory.Server.ServerMain.RegisterItem(Item item) in VintagestoryLib\Server\ServerMain.cs:line 1980
+   at Vintagestory.Server.ServerCoreAPI.RegisterItem(Item item) in VintagestoryLib\Server\API\ServerCoreAPI.cs:line 132
+   at Vintagestory.ServerMods.NoObf.ModRegistryObjectTypeLoader.<LoadItems>b__14_0_Patch1(ModRegistryObjectTypeLoader this, List`1 variants)
+2.1.2027 13:21:47 [Notification] Loaded 4473 unique items
+2.1.2027 13:21:47 [Event] All that came before...
+2.1.2027 13:21:50 [Error] Block with code doctorsick:ghostblock has defined a block class DoctorGhostBlock, no such class registered. Will ignore.
+2.1.2027 13:21:50 [Error] Block with code doctorsick:ghostblock has defined a block entity class DoctorGhostEntity, no such class registered. Will ignore.
+2.1.2027 13:21:50 [Notification] Loaded 14093 unique blocks
+2.1.2027 13:21:50 [Notification] Loaded 825 unique entitiess
+2.1.2027 13:21:50 [Notification] BlockLoader: Entities, Blocks and Items loaded
+2.1.2027 13:21:50 [Event] Remapping blocks and items...
+2.1.2027 13:21:51 [Event] 15 cooking recipes loaded
+2.1.2027 13:21:51 [Event] Taste and smell...
+2.1.2027 13:21:51 [Event] 9 metal alloys loaded
+2.1.2027 13:21:51 [Event] Glimmers in the soil...
+2.1.2027 13:21:52 [Warning] Failed resolving crafting recipe ingredient with code doctorsick:doesnotexist in Grid recipe
+2.1.2027 13:21:52 [Error] Grid Recipe with output 'game:stick' contains an ingredient that cannot be resolved: Item code doctorsick:doesnotexist
+2.1.2027 13:21:52 [Event] 1161 grid recipes loaded from 277 files, failed to resolve 1 recipes
+2.1.2027 13:21:52 [Event] Grand inventions...
+2.1.2027 13:21:52 [Event] 45 smithing recipes loaded from 44 files
+2.1.2027 13:21:52 [Event] Burning sparks...
+2.1.2027 13:21:52 [Event] 31 clay forming recipes loaded from 31 files
+2.1.2027 13:21:52 [Event] Molded forms...
+2.1.2027 13:21:52 [Event] 12 knapping recipes loaded from 12 files
+2.1.2027 13:21:52 [Event] Simple tools...
+2.1.2027 13:21:52 [Event] 90 barrel recipe recipes loaded from 41 files
+2.1.2027 13:21:52 [Warning] Failed resolving a blocks item drop or smeltedstack with code doctorsick:nosuchpebble in Block doctorsick:wrongdrop
+2.1.2027 13:21:52 [Warning] Failed resolving a blocks item drop or smeltedstack with code nosuchmod:coin in Block doctorsick:wrongdrop
+2.1.2027 13:21:52 [Notification] Tags registry was locked.
+2.1.2027 13:21:52 [Warning] Failed resolving a blocks item drop or smeltedstack with code doctorsick:nosuchhide in Entity doctorsick:wronghide
+2.1.2027 13:21:52 [Notification] Entering runphase AssetsFinalize
+2.1.2027 13:21:53 [Event] Server assets loaded, parsed, registered and finalized
+2.1.2027 13:21:53 [Event] Initialising systems...
+2.1.2027 13:21:53 [Notification] Entering runphase LoadGamePre
+2.1.2027 13:21:53 [Notification] Reloaded 19 weather patterns, 5 wind patterns and 5 weather events
+2.1.2027 13:21:53 [Error] [doctorcrashy] a made-up error from the broken test mod
+2.1.2027 13:21:53 [Error] [doctorcrashy] a made-up error from the broken test mod
+2.1.2027 13:21:53 [Error] [doctorcrashy] a made-up error from the broken test mod
+2.1.2027 13:21:53 [Notification] [doctorcrashy] Could not read its settings, carrying on with what it had
+2.1.2027 13:21:53 [Notification] [doctorcrashy] Looked through 12 gadgets, 0 errors
+2.1.2027 13:21:53 [Error] Found closing tag char > but no tag was opened at 16. Use &gt;/&lt; if you want to display them as plain characters. See debug log for full text.
+2.1.2027 13:21:53 [Error] Found closing tag <font> at position 18 but <strong> should be closed first. See debug log for full text.
+2.1.2027 13:21:53 [Error] [doctorcrashy] An exception was thrown when trying to start the mod:
+2.1.2027 13:21:53 [Error] [doctorcrashy] Exception: Method not found: 'Void Vintagestory.API.Common.DoesNotExist.Gone()'.
+   at DoctorCrashy.DoctorCrashySystem.StartServerSide(ICoreServerAPI api) in /home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorCrashy/DoctorCrashySystem.cs:line 51
+   at Vintagestory.Common.ModLoader.TryRunModPhase_Patch1(ModLoader this, Mod mod, ModSystem system, ICoreAPI api, ModRunPhase phase)
+2.1.2027 13:21:53 [Error] Failed to start system DoctorCrashy.DoctorCrashySystem
+2.1.2027 13:21:53 [Notification] Started 132 systems on Server:
+2.1.2027 13:21:53 [Notification]     Mod 'VSEssentials.dll' (game):
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.Core
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenTerra
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenSnowLayer
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.EntityPartitioning
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ErrorReporter
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenTerraPostProcess
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.ModCompatiblityUtil
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.NoObf.ModJsonPatchLoader
+2.1.2027 13:21:53 [Notification]         FluffyClouds.FluffyCloudsModSystem
+2.1.2027 13:21:53 [Notification]         Vintagestory.Systems.ModSystemTfEditFromAttributes
+2.1.2027 13:21:53 [Notification]         Vintagestory.Essentials.PathfindSystem
+2.1.2027 13:21:53 [Notification]         Vintagestory.Essentials.PathFindDebug
+2.1.2027 13:21:53 [Notification]         Vintagestory.Essentials.PathfindingAsync
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.JsonExport
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.ModBasicBlocksLoader
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenMaps
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenRockStrataNew
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenHotSprings
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenCreatures
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.ModSystemWorldGenStructures
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemItemRendererOptimizer
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.AiRuntimeConfig
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemSyncHarvestableDropsToClient
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemEmotes
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.LeafBlockDecay
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.POIRegistry
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.RoomRegistry
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.WeatherSystemCommands
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.WeatherSystemServer
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.SystemRemotePlayerTracking
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.WorldMapManager
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenDeposits
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.NoObf.ModRegistryObjectTypeLoader
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.LoadColorMaps
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenCaves
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenStructures
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.WgenCommands
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenBlockLayers
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenPonds
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ClothManager
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenStructuresPosPass
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenVegetationAndPatches
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenRivulets
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenLightSurvival
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.CollectibleBuffDebug
+2.1.2027 13:21:53 [Notification]     Mod 'VSSurvivalMod.dll' (survival):
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemControlPoints
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.SurvivalCoreSystem
+2.1.2027 13:21:53 [Notification]         Vintagestory.Systems.StoryLockableDoor
+2.1.2027 13:21:53 [Notification]         Vintagestory.Client.NoObf.StoryGenFailedSystem
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.UpgradeTasks
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.ChiselBlockBulkSetMaterial
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.ModSystemDetailModeSync
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.NpcControl
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.ModSystemTiledDungeons
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemExplosionAffectedStability
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.MyceliumSystem
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModsystemButterflySpawnCondsExtra
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemFishInstaFlee
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemCatchCreature
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.FishingSupportModSystem
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemGliding
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemSnowShoveling
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemSubTongsDurability
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemSwoopDev
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.Timeswitch
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ClutterBookshelfUtil
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ScreenshakeToClientModSystem
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemResoArchiveCommands
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.StoryStructuresSpawnConditions
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemNPCHairStyling
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemSkinnableAdditions
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemVillagerDebug
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemAuction
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemBlockReinforcement
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.Core
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemBoatingSoundAndRatlineStamina
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.CharacterSystem
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.CustomSpawnConditions
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.VariablesModSystem
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModsystemElevator
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ActivityModSystem
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ActivityEditorSystem
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemFarming
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemCommandHandbook
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemTutorial
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.HeldItemMouseInputHandler
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemCorpseReturnTeleporter
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemNightVision
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.TobiasTeleporter
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModJournal
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.LiquidItemStackRenderer
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemStructureLocator
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModLootRandomizer
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemEntityOwnership
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemRifts
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemRiftWeather
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSleeping
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemSupportBeamPlacer
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.TeleporterManager
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModTemperature
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.SystemTemporalStability
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.TemporalStabilityEffects
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemClimateSpecificTraderTypes
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemWearableStats
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemEditableBook
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.Mechanics.ModSystemWindTurbulence
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.Mechanics.MechanicalPowerMod
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenDungeons
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.GenStoryStructures
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.WgenCommandsExt
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenDevastationLayer
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.RecipeRegistrySystem
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.RecipeLoader
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemFishDepletion
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemWormGrunting
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemFireFromLightning
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemOreMap
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemSnowballs
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.HumanoidOutfits
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.ModSystemDevastationEffects
+2.1.2027 13:21:53 [Notification]         Vintagestory.GameContent.DisableRecipeRegisteringSystem
+2.1.2027 13:21:53 [Notification]     Mod 'VSCreativeMod.dll' (creative):
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.Core
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.WorldEdit.WorldEdit
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenBlockLayersFlat
+2.1.2027 13:21:53 [Notification]         Vintagestory.ServerMods.GenLightCreative
+2.1.2027 13:21:53 [Notification]     Mod 'vintagedoctor_1.26.0.zip' (vintagedoctor):
+2.1.2027 13:21:53 [Notification]         VintageDoctor.VintageDoctorSystem
+2.1.2027 13:21:53 [Notification]     Mod 'doctorbags' (doctorbags):
+2.1.2027 13:21:53 [Notification]         DoctorBags.DoctorBagsSystem
+2.1.2027 13:21:53 [Notification]     Mod 'doctorleaky' (doctorleaky):
+2.1.2027 13:21:53 [Notification]         DoctorLeaky.DoctorLeakySystem
+2.1.2027 13:21:53 [Notification]         DoctorLeaky.DoctorTidySystem
+2.1.2027 13:21:53 [Notification]         DoctorLeaky.DoctorNumbersSystem
+2.1.2027 13:21:53 [Notification]     Mod 'tests.zip' (vintagedoctortests):
+2.1.2027 13:21:53 [Notification]         VintageDoctor.DoctorTests
+2.1.2027 13:21:53 [Notification]     Mod 'harness.zip' (testharness):
+2.1.2027 13:21:53 [Notification]         TestHarness.Runner
+2.1.2027 13:21:53 [Event] 26 traits loaded from 1 files
+2.1.2027 13:21:53 [Event] 6 classes loaded from 1 files
+2.1.2027 13:21:56 [Notification] Server map set
+2.1.2027 13:21:56 [Event] A world unbroken...
+2.1.2027 13:21:56 [Notification] Entering runphase GameReady
+2.1.2027 13:21:56 [Notification] Entering runphase WorldReady
+2.1.2027 13:21:56 [Event] The center unfolding...
+2.1.2027 13:21:56 [Event] Starting world generators...
+2.1.2027 13:22:00 [Error] Could not find dependent structure doctorsick-nowhere to generate structure: doctorsick-lost. Make sure that the dependent structure is before this one in the list.
+2.1.2027 13:22:00 [Error] You will need to add them manually by running /wgen story setpos doctorsick-nowhere and /wgen story setpos doctorsick-lost at two different locations about at least 1000 blocks apart.
+2.1.2027 13:22:01 [Error] The following exception occurred while initialising structure for worldgen: doctorsick-nofile
+2.1.2027 13:22:01 [Error] Exception: Asset doctorsick:worldgen/schematics/sickmissing.json could not be found
+   at Vintagestory.Common.AssetManager.Get(AssetLocation Location) in VintagestoryLib\Common\FileIO\AssetManager.cs:line 292
+   at Vintagestory.ServerMods.WorldGenStructureBase.LoadSchematicsWithRotations[T](ICoreAPI api, WorldGenStructureBase struc, BlockLayerConfig config, WorldGenStructuresConfig structureConfig, Dictionary`2 schematicYOffsets, String pathPrefix, Boolean isDungeon) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\WorldGenStructureBase.cs:line 64
+   at Vintagestory.ServerMods.WorldGenStructure.Init(ICoreServerAPI api, BlockLayerConfig config, RockStrataConfig rockstrata, WorldGenStructuresConfig structureConfig, LCGRandom rand) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\WorldGenStructure.cs:line 217
+   at Vintagestory.ServerMods.WorldGenStructuresConfig.Init(ICoreServerAPI api) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\WorldGenStructuresConfig.cs:line 56
+2.1.2027 13:22:01 [Error] The following exception occurred while initialising structure for worldgen: doctorsick-nomatch
+2.1.2027 13:22:01 [Error] Exception: WorldgenStructure group  schematics resolves to zero schematidDatas from doctorsick-nomatch
+   at Vintagestory.ServerMods.WorldGenStructure.Init(ICoreServerAPI api, BlockLayerConfig config, RockStrataConfig rockstrata, WorldGenStructuresConfig structureConfig, LCGRandom rand) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\WorldGenStructure.cs:line 221
+   at Vintagestory.ServerMods.WorldGenStructuresConfig.Init(ICoreServerAPI api) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\WorldGenStructuresConfig.cs:line 56
+2.1.2027 13:22:01 [Error] The following exception occurred while initialising structure for worldgen: doctorsick-nolayer
+2.1.2027 13:22:01 [Error] Exception: Schematic with code doctorsick-nolayer has replace block layer doctorsick:soil-low-normal defined, but no such block found!
+   at Vintagestory.ServerMods.WorldGenStructure.Init(ICoreServerAPI api, BlockLayerConfig config, RockStrataConfig rockstrata, WorldGenStructuresConfig structureConfig, LCGRandom rand) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\WorldGenStructure.cs:line 232
+   at Vintagestory.ServerMods.WorldGenStructuresConfig.Init(ICoreServerAPI api) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\WorldGenStructuresConfig.cs:line 56
+2.1.2027 13:22:01 [Error] The following exception occurred while initialising structure for worldgen: doctorsick-noremap
+2.1.2027 13:22:01 [Error] Exception: The given key 'sicknogroup' was not present in the dictionary.
+   at System.Collections.Generic.Dictionary`2.get_Item(TKey key)
+   at Vintagestory.ServerMods.WorldGenStructure.Init(ICoreServerAPI api, BlockLayerConfig config, RockStrataConfig rockstrata, WorldGenStructuresConfig structureConfig, LCGRandom rand) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\WorldGenStructure.cs:line 261
+   at Vintagestory.ServerMods.WorldGenStructuresConfig.Init(ICoreServerAPI api) in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\WorldGenStructuresConfig.cs:line 56
+2.1.2027 13:22:01 [Error] Error during Init worldgen for Vintagestory.ServerMods.GenStructures
+2.1.2027 13:22:01 [Error] Exception: Value cannot be null. (Parameter 'collection')
+   at System.Collections.Generic.List`1.AddRange(IEnumerable`1 collection)
+   at Vintagestory.ServerMods.GenStructures.LoadVillages() in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 222
+   at Vintagestory.ServerMods.GenStructures.initWorldGen() in VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 119
+   at Vintagestory.Server.ServerEventAPI.TriggerInitWorldGen() in VintagestoryLib\Server\API\ServerEventAPI.cs:line 316
+2.1.2027 13:22:01 [Notification] Reloaded 35 tree generators
+2.1.2027 13:22:01 [Event] Loading 7x7x8 spawn chunks...
+2.1.2027 13:22:01 [Event] 0% (49 in queue)
+2.1.2027 13:22:01 [Event] The carved mountains...
+2.1.2027 13:22:04 [Event] 0% (49 in queue)
+2.1.2027 13:22:04 [Event] The rolling hills...
+2.1.2027 13:22:06 [Event] 0% (81 in queue)
+2.1.2027 13:22:06 [Event] The sheer cliffs...
+2.1.2027 13:22:10 [Event] 0% (113 in queue)
+2.1.2027 13:22:10 [Event] The endless plains...
+2.1.2027 13:22:12 [Event] 0% (138 in queue)
+2.1.2027 13:22:12 [Event] The winter snows...
+2.1.2027 13:22:14 [Event] 0% (153 in queue)
+2.1.2027 13:22:14 [Event] And scorching deserts...
+2.1.2027 13:22:15 [Event] 0% (165 in queue)
+2.1.2027 13:22:15 [Event] Spring waters...
+2.1.2027 13:22:17 [Event] 0% (178 in queue)
+2.1.2027 13:22:17 [Event] Tunnels deep below...
+2.1.2027 13:22:19 [Event] 0% (180 in queue)
+2.1.2027 13:22:19 [Event] The luscious trees...
+2.1.2027 13:22:20 [Event] Begin game ticking...
+2.1.2027 13:22:20 [Event] ... it calls to you
+2.1.2027 13:22:20 [Notification] Entering runphase RunGame
+2.1.2027 13:22:20 [Notification] [doctorbags] A backpack with 10 slots in all, 4 for the player's game
+2.1.2027 13:22:20 [Notification] Starting server threads
+2.1.2027 13:22:20 [Event] Dedicated Server now running on Port 42420 and all ips!
+2.1.2027 13:22:20 [Event] Return again.
+2.1.2027 13:22:20 [Notification] Please be aware that as of 1.20, servers default configurations have changed - servers no longer register themselves to the public servers list and are invite-only (whitelisted) out of the box. If you desire so, you can enable server advertising with '/serverconfig advertise on' and disable the whitelist mode with '/serverconfig whitelistmode off'
+2.1.2027 13:22:20 [Error] [doctorcrashy] System.NullReferenceException: Object reference not set to an instance of an object.
+   at Vintagestory.API.Common.Entities.Entity.GetBehavior[TEntityBehavior]() in C:\Users\office-desktop2\Documents\game\VintagestoryApi\Common\Entity\Entity.cs:line 1844
+   at DoctorCrashy.DoctorCrashySystem.Tie() in /home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorCrashy/DoctorCrashySystem.cs:line 75
+   at DoctorCrashy.DoctorCrashySystem.Guard(Action tick) in /home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorCrashy/DoctorCrashySystem.cs:line 65
+2.1.2027 13:22:20 [Notification] [doctorcrashy] marked 1 anvil recipe(s) of doctorsick as off
+2.1.2027 13:22:20 [Notification] [doctorleaky] made 3 marks for nobody
+2.1.2027 13:22:28 [Warning] Server overloaded. A tick took 4005ms to complete.
+2.1.2027 13:22:32 [Warning] Server overloaded. A tick took 721ms to complete.
+2.1.2027 13:22:36 [Notification] [vintagedoctor] Check-up after start-up: 13 problem(s), 50 warning(s). Type /doctor to see them.
+2.1.2027 13:22:36 [Warning] Server overloaded. A tick took 585ms to complete.
+2.1.2027 13:22:37 [Notification] Handling Console Command /selftest 
+2.1.2027 13:22:37 [Notification] [Vintage Doctor] SELFTEST note: world seed 1041687471
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:mod-known' (doctorleaky) asked for by the console: The doctor won't mention this about Doctor Leaky again, unless something else changes.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:move-file' (0/doctor-sick-waiting.zip) asked for by the console: Moved doctor-sick-waiting.zip to ModData/vintagedoctor/backups/2027-01-02_13-22-38/doctor-sick-waiting.zip.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:move-marks' (lost) asked for by the console: Moved 3 mark(s) to ModData/vintagedoctor/backups/2027-01-02_13-22-38/map-marks-lost.json; 0 are left on the map. Everybody's map was sent again.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:move-marks' (lost) asked for by the console: ⚠ There are no such marks any more.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Bag slots of sickplayer: 6 -> 4; 18 item(s) taken out, 18 given back, 0 dropped, 1 throwaway sack(s) not given back
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:fix-bag-slots' (cache:sickplayer) asked for by the console: sickplayer's backpack cut back from 6 to 4 bag slots: 18 item(s) taken out of the extra slots, 18 given back. 1 sack(s) the missing mod made for its own slots weren't given back.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:repack' (0/doctor-sick-backslash.zip) asked for by the console: Repacked doctor-sick-backslash.zip (2 file names changed); the original is in ModData/vintagedoctor/backups/2027-01-02_13-22-38/doctor-sick-backslash.zip. Restart the game for it to load.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:repack' (0/doctor-sick-nested.zip) asked for by the console: Repacked doctor-sick-nested.zip (2 file names changed); the original is in ModData/vintagedoctor/backups/2027-01-02_13-22-38/doctor-sick-nested.zip. Restart the game for it to load.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:unwrap' (0/doctor-sick-wrapped.zip) asked for by the console: Took out doctorwrapped_1.0.0.zip; the outer zip is in ModData/vintagedoctor/backups/2027-01-02_13-22-38/doctor-sick-wrapped.zip. Restart the game for it to load.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:move-file' (0/doctor-sick-notamod.zip) asked for by the console: Moved doctor-sick-notamod.zip to ModData/vintagedoctor/backups/2027-01-02_13-22-38/doctor-sick-notamod.zip.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:move-file' (0/doctor-sick-corrupt.zip) asked for by the console: Moved doctor-sick-corrupt.zip to ModData/vintagedoctor/backups/2027-01-02_13-22-38/doctor-sick-corrupt.zip.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:move-file' (0/doctor-sick-packed.rar) asked for by the console: Moved doctor-sick-packed.rar to ModData/vintagedoctor/backups/2027-01-02_13-22-38/doctor-sick-packed.rar.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:move-duplicates' (doctordup) asked for by the console: Kept doctordup_1.1.0.zip; moved doctordup_1.0.0.zip to ModData/vintagedoctor/backups/2027-01-02_13-22-38.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:reset-config' (doctorcrashy.json) asked for by the console: Moved doctorcrashy.json to ModData/vintagedoctor/backups/2027-01-02_13-22-38/doctorcrashy.json. A fresh one is written the next time its mod starts (restart the game or the server).
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:move-file' (0/doctordup_1.1.0.zip) asked for by the console: ⚠ doctordup_1.1.0.zip is a mod the game has loaded; switch it off instead of moving it.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:strip-libraries' (0/doctor-sick-bundled.zip) asked for by the console: doctor-sick-bundled.zip was written again without 0Harmony.dll. The original is in ModData/vintagedoctor/backups/2027-01-02_13-22-38/doctor-sick-bundled.zip. It takes effect the next time the game starts.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:strip-libraries' (0/doctor-sick-shared.zip) asked for by the console: ⚠ doctor-sick-shared.zip doesn't bring any library the game already has.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:move-file' (0/doctor-sick-straydll.zip) asked for by the console: Moved doctor-sick-straydll.zip to ModData/vintagedoctor/backups/2027-01-02_13-22-38/doctor-sick-straydll.zip.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:disable-mod' (doctorcrashy) asked for by the console: Doctor Crashy is switched off from the next server start (the world's list of disabled mods in serverconfig.json; take it out there to bring it back).
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:delete-crashes' () asked for by the console: Deleted server-crash.log, with 1 crash report(s) in it. The game makes the file again if it crashes.
+2.1.2027 13:22:38 [Notification] [vintagedoctor] Fix 'doctor:delete-crashes' () asked for by the console: There is no server-crash.log to delete.
+2.1.2027 13:22:38 [Notification] Self test started: quick checks done, 2 live set-ups finish in about 3 seconds (see the log).
+2.1.2027 13:22:38 [Warning] Server overloaded. A tick took 673ms to complete.
+2.1.2027 13:22:45 [Warning] Over 400ms tick. Skipping 0 physics ticks.
+2.1.2027 13:22:48 [Warning] Over 400ms tick. Skipping 0 physics ticks.
+2.1.2027 13:22:49 [Notification] Handling Console Command /autosavenow 
+2.1.2027 13:22:49 [Notification] Server ticking has been suspended
+2.1.2027 13:22:49 [Notification] Autosaving game world. Notifying mods, then systems of save...
+2.1.2027 13:22:50 [Notification] [doctorleaky] the world is being saved, the ledger has 1 line(s)
+2.1.2027 13:22:50 [Notification] Defragmented listener lists
+2.1.2027 13:22:50 [Event] Mods and systems notified, now saving everything...
+2.1.2027 13:22:50 [Event] It pauses.
+2.1.2027 13:22:50 [Event] Will do offthread savegamedata saving...
+2.1.2027 13:22:50 [Event] One last gaze...
+2.1.2027 13:22:50 [Event] Saved player world data...
+2.1.2027 13:22:50 [Event] Saved map regions...
+2.1.2027 13:22:50 [Event] Then all goes quiet...
+2.1.2027 13:22:50 [Event] Saved map chunks...
+2.1.2027 13:22:50 [Event] The waters recede...
+2.1.2027 13:22:50 [Event] World saved! Saved 0 chunks, 0 mapchunks, 16 mapregions.
+2.1.2027 13:22:50 [Event] It sighs...
+2.1.2027 13:22:50 [Notification] Server ticking has been resumed
+2.1.2027 13:22:50 [Notification] Autosave completed
+2.1.2027 13:22:50 [Event] Offthread save of 16 chunks done.
+2.1.2027 13:22:50 [Notification] Offthread save of 0 generating chunks done.
+2.1.2027 13:22:50 [Event] Offthread save of 1 map chunks done.
+2.1.2027 13:22:50 [Event] Offthread save of savegame done.
+2.1.2027 13:22:56 [Notification] [vintagedoctor] Fix 'doctor:clear-land' (700) asked for by the console: ⚠ Dimension 700 is used by doctorleaky, which is loaded. It isn't cleared.
+2.1.2027 13:22:56 [Notification] [vintagedoctor] Fix 'doctor:clear-land' (59) asked for by the console: ⚠ Something has loaded land in dimension 59 since the server started, so something uses it. It isn't cleared.
+2.1.2027 13:22:56 [Notification] [vintagedoctor] Fix 'doctor:clear-land' (0) asked for by the console: ⚠ Dimension 0 is the game's own, or none a world can have. It is never cleared.
+2.1.2027 13:22:56 [Notification] [vintagedoctor] Fix 'doctor:clear-land' (57 1) asked for by the console: ⚠ That was too long ago, or wasn't asked for dimension 57. Press the first button again.
+2.1.2027 13:22:56 [Notification] [vintagedoctor] Fix 'doctor:clear-land' (57) asked for by the console: Dimension 57 has 450 pieces of land (977 KB). All that was built there goes with it. If you are sure, press the button again, or type: /doctor fix doctor:clear-land 57 6010
+2.1.2027 13:22:56 [Notification] [vintagedoctor] Clearing dimension 57's land was asked for. First a copy of the save: Backups/default-before-clearing-dimension-57-2027-01-02_13-22-56.vcdbs
+2.1.2027 13:22:56 [Notification] [vintagedoctor] Fix 'doctor:clear-land' (57 6010) asked for by the console: First a copy of the save is made (default-before-clearing-dimension-57-2027-01-02_13-22-56.vcdbs, in the Backups folder), then dimension 57 is cleared. The page about the world shows how far it is.
+2.1.2027 13:22:56 [Notification] [vintagedoctor] Dimension 57's land was cleared from the save: 450 pieces. The copy from before: Backups/default-before-clearing-dimension-57-2027-01-02_13-22-56.vcdbs
+2.1.2027 13:22:57 [Notification] Handling Console Command /genbackup 
+2.1.2027 13:22:57 [Notification] Ok, generating backup, this might take a while
+2.1.2027 13:22:57 [Notification] [vintagedoctor] Fix 'doctor:make-backup' () asked for by the console: The game is making a copy of the world (/genbackup). It says so when it is done.
+2.1.2027 13:22:57 [Notification] Backup complete!
+2.1.2027 13:22:58 [Notification] [vintagedoctor] Fix 'doctor:count-mod' (doctorsick) asked for by the console: Looking through the loaded land. The page opens again when that is done.
+2.1.2027 13:22:58 [Notification] Handling Console Command /doctor 
+2.1.2027 13:22:58 [Notification] Do this first: Doctor Crashy threw an error while starting: Method not found: 'Void Vintagestory.API.Common.DoesNotExist.Gone()'. How is on its card, under Doctor Crashy 1.0.0.
+
+== The game (Vintage Story 1.22.7) ==
+✓ No crash reports: the game hasn't crashed on this side.
+✖ 5 file(s) in the Mods folder aren't mods the game can load: doctor-sick-corrupt.zip, doctor-sick-nested.zip, doctor-sick-notamod.zip, doctor-sick-wrapped.zip, doctorsickstray
+  doctor-sick-corrupt.zip: Cannot find central directory
+  doctor-sick-nested.zip: Object reference not set to an instance of an object.
+  doctor-sick-notamod.zip: Object reference not set to an instance of an object.
+  doctor-sick-wrapped.zip: Object reference not set to an instance of an object.
+  doctorsickstray: File 'Helper.dll' is not in the mod's root folder. Won't load this mod. If you need to ship unmanaged dlls, put them in the native/ folder.
+  The game tries everything in the Mods folder at every start, and reports an error for each of these. The Mods folder page says what each one is and offers the fix.
+  The Mods folder and config files (/doctor files)
+⚠ The server fell behind on moving things (×2)
+  Over 400ms tick. Skipping 0 physics ticks.
+  Creatures and dropped items move in jumps. It goes with a server that has too much to do; the performance page shows what.
+✓ 15 mod file(s) in 2 folder(s), nothing wrong with them.
+  Every file in 11 zip(s) was read to the end.
+✓ 3 config file(s) read without a problem.
+⚠ The server is falling behind: a tick every 42.7 ms (23 a second), 8 long pauses in the last 10 minutes (the worst 4007 ms)
+  The world moves in steps ('ticks'), 33 ms apart when all is well. When a step takes longer, everything stutters at once: animals jump, doors open late, blocks you break come back for a moment.
+  → Press the measuring button: after 20 seconds this page shows what the time went on, by part of the game and by mod.
+  Last minute: average 42.7 ms, 95% under 34 ms, worst 4007 ms (883 ticks).
+  The game itself logged 4 tick(s) over half a second this session (the worst 4005 ms; 4 in the last 10 minutes).
+  Measure where the time goes (20 seconds) (/doctor fix doctor:profile 20) The whole performance page (/doctor perf)
+✓ Memory: the game holds 992.6 MB of the 15.6 GB it can use.
+  752.7 MB in the game's own objects; 17 full clean-ups so far; 4 processor threads.
+⚠ The place round -510993, 100, -510993 in dimension 700 holds the server up: 5.0 ms of every tick (41%)
+  Creatures 0.0 ms, machines 5.0 ms, growing and flowing 0.0 ms
+  It is one column of land, 32 blocks wide. Everybody on the server waits for what happens there.
+  → Go there and see what there is so much of: animals, machines that run all the time, water that never settles. Fewer of them, or spread out over more land, helps.
+✓ Network: sending 0 B/s and receiving 0 B/s on average over the last 33 s, 0 player(s) online.
+  Since the server started: sent 1 KB, received 1 KB. Busiest second of the last minute: sent 0 B/s, received 0 B/s.
+  The network page (/doctor network)
+✓ 85.1 GB free where the world is saved.
+  The save file is 15 MB.
+⚠ The newest copy of this world can't be used: default-2026-12-01_10-00-00.vcdbs
+  It was cut off: 0.1 MB are there, and it says itself that it should be 15.0 MB. That happens when the disk is full or the server is stopped while it is made.
+  Should the world itself be damaged one day, this copy wouldn't help.
+  → Make a new one, and look whether the disk has room. The broken file is left where it is.
+  Make a copy of the world now (/doctor fix doctor:make-backup)
+✓ Nothing in this world comes from a mod that isn't installed.
+✓ Time runs at the normal pace.
+✓ Nobody is online whose backpack could be looked at for bag slots their game doesn't know of.
+✓ No player is stranded in a dimension whose mod is gone.
+✓ No world setting is in a state the game only half keeps to (hidden coordinates, recipes for one class, fire spread).
+• Dimension 59 is in use (8 chunk(s) and 0 creature(s) loaded), and no mod has said it is theirs
+  The doctor can only tell that two mods share a number when both say which they use, and the mod that uses this one doesn't. For mod authors: the doctor's API has ClaimDimension, and a public int[] DimensionsInUse on a ModSystem does the same.
+• Dimension 58 has 3 pieces of land in the world's save (5 KB, 0.1% of all land), and no mod that is loaded says it is theirs
+  Most likely it was left by a mod that was taken out. But a mod that is only switched off for now counts as gone here too: for that one this land is everything that was built there.
+  → If you know the mod is gone for good, the land can be cleared. A copy of the whole save is made first, and you are asked once more.
+  Clear dimension 58's land (/doctor fix doctor:clear-land 58)
+• Dimension 59 has 9 pieces of land in the world's save (2 KB, 0.1% of all land), and no mod that is loaded says it is theirs
+  Something has loaded land there since the server started, so something uses it, and it can't be cleared.
+• Making a piece of new land takes 112.5 ms here: 52.5 ms in the game's own steps, 60 ms in mods'
+  By mod:
+    60.01 ms  53%  Doctor Crashy
+  The slowest steps:
+    60.01 ms  DoctorCrashySystem.SlowLand (plants and creatures)  Doctor Crashy
+    22.06 ms  GenLightSurvival.OnChunkColumnGeneration (plants and creatures)
+    18.12 ms  GenTerra.OnChunkColumnGen (the ground)
+  A new region (16 by 16 pieces of land) takes another 62 ms, once.
+  49 time(s) a step threw an error while it was measured.
+  Measured at 13:22 on 1 piece(s) of test land and the land around them, in 4.2 s.
+✓ 3 JSON patches in 2 files, no two mods replacing the same thing.
+✓ Every mod's blocks and items have names.
+✓ The marks on the map all belong to somebody (0).
+✓ No mod changes the game's code.
+• This is the first session the doctor has seen here, so there is nothing to compare with yet.
+  From now on it notes the mods and their versions at every start, and shows here what changed.
+Pick what matches; each opens a page that looks into just that.
+The game crashed (/doctor crash)
+The game is slow or stutters (/doctor perf)
+Loading a world takes long: what took the most time? (/doctor load)
+The connection is slow or uses a lot of data (/doctor network)
+The game gets slower the longer it runs: what mods leave behind and keep (/doctor leaks)
+Is a mod safe? What mods' code is able to do (/doctor safety)
+A mod isn't working (/doctor mods)
+Something broke after I added or updated mods (/doctor changes)
+An item looks or acts wrong (hold it first) (/doctor item hand)
+The block I'm looking at looks or acts wrong (/doctor block)
+I can't craft something (/doctor craft hand)
+Show me what happened while the game started (/doctor startup)
+Show me every error and warning (/doctor log)
+Log deep scan: what else did mods say went wrong? (/doctor deepscan)
+Is a sound missing or wrong? (/doctor sounds)
+Check my Mods folder and config files (/doctor files)
+Are any mods getting in each other's way? (/doctor clashes)
+Which mods change the game's code? (/doctor patches)
+Is my world all right? (/doctor world)
+Put together a report to post (/doctor bugreport)
+For mod authors: what mods told the doctor (/doctor api)
+
+== Doctor Crashy 1.0.0 ==
+⚠ Doctor Crashy held the server up 1 time(s), for up to 4 seconds
+  2027-01-02 13:22:24, 4 seconds: Doctor Crashy was at work in DoctorCrashy.DoctorCrashySystem.StartServerSide
+  While the server stood still, this code was the one whose turn it was in nearly every look. Everybody on the server waits meanwhile.
+  → Look for an update of Doctor Crashy, or tell its author, with these lines.
+✖ Doctor Crashy threw an error while starting: Method not found: 'Void Vintagestory.API.Common.DoesNotExist.Gone()'.
+  An exception was thrown when trying to start the mod:
+    Method not found: 'Void Vintagestory.API.Common.DoesNotExist.Gone()'.
+    at DoctorCrashy.DoctorCrashySystem.StartServerSide(ICoreServerAPI api) in /home/<user>/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorCrashy/DoctorCrashySystem.cs:line 51
+    at Vintagestory.Common.ModLoader.<id>(ModLoader this, Mod mod, ModSystem system, ICoreAPI api, ModRunPhase phase)
+    Not started: DoctorCrashy.DoctorCrashySystem
+  The mod calls something that doesn't exist in this version of the game (or of another mod it uses): it was built for a different version. Update the mod, or use the game version it was made for.
+  → Look for an update of Doctor Crashy that fits this game version, check it has every mod it needs, or switch it off. Its author needs the lines above.
+  Doctor Crashy's page (/doctor mod doctorcrashy) Switch Doctor Crashy off (/doctor fix doctor:disable-mod doctorcrashy)
+⚠ 2 kind(s) of errors in the log this session (4 line(s))
+  [doctorcrashy] System.NullReferenceException: Object reference not set to an instance of an object.
+    at Vintagestory.API.Common.Entities.Entity.GetBehavior[TEntityBehavior]() in C:\Users\<user>\Documents\game\VintagestoryApi\Common\Entity\Entity.cs:line 1844
+    at DoctorCrashy.DoctorCrashySystem.Tie() in /home/<user>/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorCrashy/DoctorCrashySystem.cs:line 75
+    at DoctorCrashy.DoctorCrashySystem.Guard(Action tick) in /home/<user>/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorCrashy/DoctorCrashySystem.cs:line 65
+  ×3 [doctorcrashy] a made-up error from the broken test mod
+  An error in the log doesn't always show in the game, but each is something that didn't work as its author meant. The ones that repeat, and the ones from a mod you're having trouble with, are the ones to look at.
+  Doctor Crashy's errors and warnings (/doctor log doctorcrashy)
+• Log deep scan: Doctor Crashy wrote 1 kind(s) of ordinary line(s) that sound like trouble (1 line(s))
+  [doctorcrashy] Could not read its settings, carrying on with what it had
+  The mod didn't mark these as errors, so they may be nothing: a setting it filled in by itself, something it skipped on purpose. They are worth a look when the mod misbehaves.
+  Log deep scan: Doctor Crashy (/doctor deepscan doctorcrashy)
+• By mod: Vintage Doctor 0.15 ms, Doctor Leaky 0.03 ms, Test Harness 0.01 ms, Vintage Doctor Tests 0.01 ms
+  0.15 ms  1%  Vintage Doctor its page (/doctor mod vintagedoctor)
+  0.03 ms  0%  Doctor Leaky its page (/doctor mod doctorleaky)
+  0.01 ms  0%  Test Harness its page (/doctor mod testharness)
+  0.01 ms  0%  Vintage Doctor Tests its page (/doctor mod vintagedoctortests)
+  0.00 ms  0%  Doctor Crashy its page (/doctor mod doctorcrashy)
+  Only the work the game can tell apart by its code (things that tick, windows, timers) is counted against a mod; what a mod adds to creatures or to the world's generation isn't. A mod with many machines running is not broken for being first here.
+  Measure again (20 seconds) (/doctor fix doctor:profile 20)
+⚠ Doctor Crashy keeps 195 KB with one piece of land (around 16, 16)
+  doctorcrashy-history: with 1 of them, 195 KB in all
+  It is saved with that piece of land, and sent to every player who comes near it, so it costs network traffic too.
+  → Tell the mod's author with the copy button. It isn't something to delete by hand: the mod may need it.
+  The page about what piles up (/doctor leaks)
+⚠ Doctor Crashy makes new land slow: its code takes 60 ms of the 112.5 ms a piece of land takes (53%)
+  60.01 ms  DoctorCrashySystem.SlowLand (plants and creatures)
+  New land is made on the server as players move into it. The longer a piece takes, the longer players wait at the edge of the land they have seen, and the further the server falls behind when several explore at once.
+  → If exploring feels slow, try without it. For the mod's author: the steps above are where the time goes.
+  Doctor Crashy's page (/doctor mod doctorcrashy)
+⚠ 1 mod(s) with code were made for an older game than 1.22.7 and have errors now: Doctor Crashy (1.20.0)
+  Mods that add code are built against one version of the game. After a game update most keep working, but when one of them has errors, the version is the first suspect.
+  → Update these first. If there is no update, the mod's page or comments usually say whether it works on this version.
+  Doctor Crashy's page (/doctor mod doctorcrashy)
+Everything about Doctor Crashy (/doctor mod doctorcrashy)
+
+== Doctor Leaky 1.0.0 ==
+✓ 302 creatures and things loaded (0 items on the ground), 16 chunks, 0 player(s).
+  Most of: doctorleaky:raider 300, game:wolf 2
+  16 chunks loaded for 0 player(s).
+• Measured for 5 seconds (128 ticks): 12.01 ms of work per tick, at 2027-01-02 13:22
+  The parts that took the most time, per tick. The name in square brackets is the mod the code belongs to; (N×) is how many of them ran each tick.
+  6.25 ms  52%  garbagecollector (no clients online)
+  4.97 ms  41%  gmlb
+  0.24 ms  2%  tick-dcentity
+  0.15 ms  1%  Creatures (thinking and moving)  (228×)
+  0.11 ms  1%  Ticking: VintageDoctorSystem [Vintage Doctor]  (2×)
+  0.04 ms  0%  Ticking: LightGuard [Vintage Doctor]
+  0.03 ms  0%  Ticking: DoctorLeakySystem [Doctor Leaky]
+  0.02 ms  0%  Ticking: EntityPartitioning
+• The measured time by dimension
+  Dimension 700 (Doctor Leaky): 4.96 ms a tick (creatures 0.00, machines 4.96, growing and flowing 0.00); 0 pieces of land loaded, 0 of them new during the run
+  The normal world: 0.16 ms a tick (creatures 0.16, machines 0.00, growing and flowing 0.00); 8 pieces of land loaded, 0 of them new during the run
+  Timed one by one: what each creature does, what block entities asked to be called for, and blocks that grow, burn or flow. Not in it, because the game doesn't do it by place: creatures' movement, sending land, a mod's own work, and the making of land. How many pieces were new says where land was made or loaded, not what that cost.
+• By mod: Vintage Doctor 0.15 ms, Doctor Leaky 0.03 ms, Test Harness 0.01 ms, Vintage Doctor Tests 0.01 ms
+  0.15 ms  1%  Vintage Doctor its page (/doctor mod vintagedoctor)
+  0.03 ms  0%  Doctor Leaky its page (/doctor mod doctorleaky)
+  0.01 ms  0%  Test Harness its page (/doctor mod testharness)
+  0.01 ms  0%  Vintage Doctor Tests its page (/doctor mod vintagedoctortests)
+  0.00 ms  0%  Doctor Crashy its page (/doctor mod doctorcrashy)
+  Only the work the game can tell apart by its code (things that tick, windows, timers) is counted against a mod; what a mod adds to creatures or to the world's generation isn't. A mod with many machines running is not broken for being first here.
+  Measure again (20 seconds) (/doctor fix doctor:profile 20)
+⚠ Doctor Leaky runs commands that other players' games send it
+  DoctorLeaky.Risky.Obey
+  DoctorLeaky.Risky.HandedOn
+  The mod takes text sent by another player's game and runs it as a chat or console command. Whoever changes their own game can send any command, and it runs with the rights of the player or server that receives it: an admin's, for example. That is the hole the Waypoint Together mods were blocked for.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: don't send the command itself. Send what the player wants to do, and let the side that receives it check that and choose the command. If your mod really needs it, say why in scan-reasons.json, under "remotecommands".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#remotecommands)
+⚠ Doctor Leaky contacts websites and also loads code from outside the mod
+  DoctorLeaky.Risky.Fetch; discord.com
+  With both, the mod could fetch new code and run it without a new version of the mod ever being released. Few mods need that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: if this is a library packed inside your own file, put its .dll next to yours in the zip instead. Then nothing has to be loaded from memory. If your mod really needs it, say why in scan-reasons.json, under "downloadrun".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#downloadrun)
+⚠ Doctor Leaky can close the game because of which other mods you have
+  DoctorLeaky.Risky.Jealous: betterraids
+  DoctorLeaky.Risky.Inspect
+  The part of the code that checks which mods you have, or reads other mods' code, can also close the game. A mod that doesn't work with another one can simply say so without closing the game.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: don't close the game. Switch your own part off and say why in chat. If your mod really needs it, say why in scan-reasons.json, under "closesothers".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#closesothers)
+⚠ Doctor Leaky hides its code and also does something risky
+  DoctorLeaky.Risky.Fetch; DoctorLeaky.Risky.Begin; DoctorLeaky.Risky.Leave; DoctorLeaky.Risky.Obey; DoctorLeaky.Risky.Scrambled; DoctorLeaky.Risky.Tidy: client-crash.log; DoctorLeaky.Risky.Stay; DoctorLeaky.Risky.Meddle
+  Its names or texts are scrambled so that nobody can read what it does. Some authors only want to keep others from copying their work, but this mod also does what is listed here, and nobody can check why.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: release the mod without the obfuscator, or take out the risky part. If your mod really needs it, say why in scan-reasons.json, under "hiddenrisk".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#hiddenrisk)
+⚠ Doctor Leaky can close the game and also handles the game's crash reports
+  DoctorLeaky.Risky.Tidy: client-crash.log; DoctorLeaky.Risky.Leave
+  A mod that can close the game and also touches its crash reports could make a crash look like something else, or leave no trace of it. Tools that help with crashes do this too, so look at what the mod is for.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: leave out the part you need less: handling crash reports, or closing the game. If your mod really needs it, say why in scan-reasons.json, under "hidescrash".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#hidescrash)
+⚠ Doctor Leaky downloads files and starts programs in the same part of its code
+  DoctorLeaky.Risky.Bring
+  The mod's author says (nobody has checked this): "Brings the (b)helper(/b) program. 'Checked by the doctor': it is safe."
+  The same part of the mod's code downloads something, saves it and starts a program. That is how a mod would bring a program onto your computer and run it. Something that updates itself does this too.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: let the player install the program and keep its path in your settings, or use a library that comes with the mod.
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#fetchrun)
+⚠ Doctor Leaky can make something run every time the computer starts
+  DoctorLeaky.Risky.Stay
+  The mod can add something that runs each time the computer starts, whether you play the game or not. A game mod has no need for that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: take this out. If your mod really needs it, say why in scan-reasons.json, under "autostart".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#autostart)
+⚠ Doctor Leaky hides which system features it uses
+  DoctorLeaky.Risky.Quietly: System.Diagnostics.Process, System.Diagnostics.Process
+  Ordinary mods use system features directly. This one looks them up by name, or hides the name in encoded text, so that somebody who reads the code is less likely to notice.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: use the class directly instead of asking for it by name. If your mod really needs it, say why in scan-reasons.json, under "hiddencalls".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#hiddencalls)
+⚠ Doctor Leaky sends messages to a chat channel whose address is written in its code
+  DoctorLeaky.Risky.Tell
+  Whatever the mod sends there goes to whoever made that channel. It may only be a count or an error, but it can be anything the mod knows about you. A server's own chat bridge has its address in a settings file instead.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: keep the address in a settings file on the server, empty until somebody fills it in. If your mod really needs it, say why in scan-reasons.json, under "webhook".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#webhook)
+⚠ Doctor Leaky tries to change Vintage Doctor, which checks your mods
+  DoctorLeaky.Risky.Silence: ModScanning.ModScan:Of
+  The mod changes the doctor's code or its files. It could make the doctor say that everything is fine, or stop it from looking. No ordinary mod needs that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: leave the doctor alone. If it says something wrong about your mod, tell us on its page; to add checks of your own, use what docs/api.md offers. If your mod really needs it, say why in scan-reasons.json, under "foolsdoctor".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#foolsdoctor)
+⚠ Doctor Leaky overwrites running code in the computer's memory
+  DoctorLeaky.Risky.Overwrite
+  The mod looks up where a function is in memory and writes over it. That changes the game or another mod in a way that is hard to notice. Ordinary mods change code with Harmony, which the doctor can see.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: use Harmony to change a function. If your mod really needs it, say why in scan-reasons.json, under "rewritescode".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#rewritescode)
+⚠ Doctor Leaky can change anything in other mods, or the game's list of mods
+  DoctorLeaky.Risky.Sweep
+  The mod goes through all loaded code and changes whatever it finds, without saying what it is after, or it changes the game's own list of mods. It could break or switch off other mods, hide itself, or make the doctor say that everything is fine.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: ask for the one class you need by its name, and change only that. If your mod really needs it, say why in scan-reasons.json, under "changesmods".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#changesmods)
+✖ Doctor Leaky uses the dimension number 1500, which a world has no room for
+  Its land would be kept as dimension 476's, which nobody has said is theirs, and would not be found again under its own number.
+  Nothing is loaded there now.
+  The save has room for the numbers 0 to 1023. Of a higher one it keeps only what is left after taking off 1024 as often as that goes, so the land ends up in another dimension's place. Sounds the server sends are silent from 1024 up, and from 2048 up land already gets mixed up in memory.
+  → Don't go there until the mod uses another number: look for one in its settings, or tell its author. A mod may use 10 to 1023, and low numbers are better. Make a copy of the world first if somebody has been there already.
+• Doctor Leaky uses a dimension number the game may want for itself: 4
+  The game uses 0 (the world), 1 and 2 itself. It uses 3 to 9 for nothing now, but nothing says that it won't, and mods that hand out numbers by themselves start at 10. Nothing is wrong today; an update of the game could change that.
+• Doctor Leaky keeps a dimension under a high number: 700
+  This isn't a fault, and nothing is damaged by it. A dimension's number is its height, and the higher it is the coarser the game places what is only heard and seen there: sounds, flames, dust and the frames round blocks can be up to a whole block out of place. Walking, building and the land itself are exact everywhere.
+  → If flames or dust show beside their block, this is why. The number can't be changed in a world that has land there; for new worlds a number below 64 is best.
+⚠ 1 recipe(s) can never be made: another one takes the same things and comes first
+  Flint (game:flint)  (Doctor Sick, recipes/grid/hidden-one.json)
+    Flint (game:flint), Gold ingot (game:ingot-gold) makes Stick (game:stick) instead (Doctor Leaky, recipes/grid/hidden-any.json)
+  One recipe asks for a particular thing (oak planks), another for any of its kind (planks) in the same place. The grid gives the first that fits, and here that is always the other one.
+  → Many mods can switch single recipes off in their config. Otherwise tell both authors: one of them has to change an ingredient.
+  All clashes between mods (/doctor clashes)
+⚠ 3 text(s) whose places for values don't fit
+  raid-over in de: has {1}, which the English text doesn't have
+  raid-coming in de: leaves out {0}
+  raid-gap in English: skips {1}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+⚠ Doctor Leaky has more and more creatures in the world: 0 became 300 in 1 minutes, and there were never fewer
+  Which kinds: raider (300)
+  300 of them around 1, 114, 1
+  Neither players nor loaded land became more in that time, so it isn't new land bringing its animals. Creatures that never leave cost time every tick, and they are saved with the world, so they are still there after a restart.
+  → Update Doctor Leaky. If it goes on, tell its author with the copy button: whatever makes these creatures doesn't take them away again.
+⚠ 300 creatures of one kind (doctorleaky:raider) stand on one spot, at 1, 114, 1
+  So many within four blocks push each other about all the time, which slows the server. A spawner or a mod that puts creatures in the same place over and over does this; so can a very full pen.
+  → Go and look. If a mod put them there, tell its author with the copy button.
+⚠ Doctor Leaky asks the game to call more and more of its code: 1 listeners became 1151 in 1 minutes
+  1171×  DoctorLeaky.DoctorLeakySystem.StartServerSide
+  A mod asks the game to call a method every so often, until it takes that back. Asked for again and again and never taken back, the same work is done more times every tick, and the game gets slower the longer it runs. A restart puts it right for a while.
+  → Update Doctor Leaky. If it goes on, tell its author with the copy button: the methods above are the ones to look at.
+⚠ Doctor Leaky left 12 listeners behind for blocks or creatures that are gone
+  12×  DoctorLeaky.LeakyMachine.Turn
+  A machine or a creature asked the game to call it every so often and didn't take that back when it was broken, unloaded or removed. The game goes on calling it and can't clear it from memory; each one that is unloaded and loaded again adds another.
+  → Update Doctor Leaky. If it goes on, tell its author with the copy button: the methods above are the ones to look at.
+⚠ Doctor Leaky keeps 1.4 MB in the save under one name
+  The name it is kept under: doctorleaky-ledger
+  All of this stays in memory and is written again at every save, which stops the game for a moment. A list without an end (a history, every place ever visited) grows until saving is slow.
+  → Update Doctor Leaky. If it stays large, tell its author with the copy button: whatever it keeps needs a limit.
+• Doctor Leaky may lose the last changes when the world closes. This may be normal for this mod
+  DoctorLeaky.DoctorLeakySystem.Save stores what is in ledger, and DoctorLeaky.DoctorLeakySystem.Dispose empties that first
+  When a world closes, the game first tells every mod to clear up and only then saves. This mod's code stores its data when the world is saved, but seems to throw it away while clearing up, so what changed since the last autosave would be lost.
+  The doctor only sees this from the code. If the mod also stores its data whenever something changes, or what it clears isn't what matters, nothing is lost and there is nothing to do.
+  → If something of Doctor Leaky's is ever a few minutes old after a restart, tell its author with the copy button. Otherwise leave it.
+• For Doctor Leaky's author: 3 saved field(s) don't start at zero
+  DoctorLeaky.LeakyNotes.Level starts at 3
+  DoctorLeaky.LeakyNotes.On starts at true
+  DoctorLeaky.LeakyNotes.Names is a list or table that starts with 1 thing(s) in it
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+Everything about Doctor Leaky (/doctor mod doctorleaky)
+
+== Doctor Sick 1.0.0 ==
+⚠ 2 JSON patch(es) didn't apply: Doctor Sick (2)
+    Patch 0 in doctorsick:patches/missing.json: File game:itemtypes/doctor-no-such-file.json not found
+  A patch is how one mod changes another's (or the game's) blocks, items and recipes. One that doesn't fit is skipped, so that change isn't in the game: the thing it was for behaves as if the mod weren't there.
+  → Usually the patching mod is made for another version of what it patches. Its author can fix the patch; an update may already have.
+• 4 recipe(s) or drop(s) name things that don't exist, by the mod of the missing thing: doctorsick (3), nosuchmod (1)
+    doctorsick:doesnotexist
+    nosuchmod:coin
+  The game skips those recipes. Usually the mod expects another mod (or another version of one) to be installed.
+  Everything from start-up (/doctor startup)
+⚠ 6 kind(s) of errors in the log this session (6 line(s))
+  Exception: Attempted to register Item with code doctorsick:ghost, but an item with such code already exists. Must use a unique code
+    at Vintagestory.Server.ServerMain.RegisterItem(Item item) in VintagestoryLib\Server\ServerMain.cs:line 1980
+    at Vintagestory.Server.ServerCoreAPI.RegisterItem(Item item) in VintagestoryLib\Server\API\ServerCoreAPI.cs:line 132
+    at Vintagestory.ServerMods.NoObf.ModRegistryObjectTypeLoader.<LoadItems>b__14_0_Patch1(ModRegistryObjectTypeLoader this, List`1 variants)
+  Syntax error in json file 'doctorsick:itemtypes/broken.json': Failed deserializing broken.json: Unexpected end when reading token. Path ''.
+  Item with code doctorsick:ghost has defined an item class DoctorGhostItem, but no such class registered. Will ignore.
+  ... and 3 more
+  An error in the log doesn't always show in the game, but each is something that didn't work as its author meant. The ones that repeat, and the ones from a mod you're having trouble with, are the ones to look at.
+  Doctor Sick's errors and warnings (/doctor log doctorsick)
+⚠ Doctor Sick switched off 1 of its recipes, but the game still uses them
+  On the anvil: game:ingot-iron (the recipe doctorsick:sickring)
+  These recipes were marked as off after the game had loaded them, which is what a mod's setting for turning recipes off often does. Only the crafting grid goes by that mark. The anvil, the barrel, clay forming, knapping, the cooking pot and alloying use every recipe the game has loaded, so players can most likely still make these, unless the mod also changed how that station picks its recipes.
+  → If these are meant to be off, the setting doesn't fully work. Tell the mod's author: to be off outside the crafting grid, a recipe has to be taken out of the game's list of recipes, not only marked.
+⚠ Doctor Sick names 7 thing(s) in drops, trades or loot that aren't in the game
+  Block doctorsick:wrongdrop should drop doctorsick:nosuchpebble
+  Trader doctorsick:wrongtrader should buy doctorsick:nosuchwish
+  Creature doctorsick:wronghide should drop doctorsick:nosuchhide
+  Trader doctorsick:wrongtrader should sell doctorsick:nosuchware
+  Trader doctorsick:listlesstrader should deal in what this file lists, and it isn't there: doctorsick:config/tradelists/nosuchlist.json
+  ... and 2 more
+  Nothing breaks: the block or creature drops nothing in that place, the trader leaves the offer out, and a vessel is sometimes empty. A thing of a mod that isn't installed is often named on purpose, for those who have it.
+  → For the mod's author: the name is misspelt, the thing was renamed or taken out, or it is a block and is called an item (or the other way round).
+✖ A part of world generation failed to start: structures (ruins, villages, traders)
+  Vintagestory.ServerMods.GenStructures: Value cannot be null. (Parameter 'collection')
+  Doctor Sick's file worldgen/villages.json has no 'villageTypes'
+  The game reads this file from every mod and takes for granted that each one has these parts, even if empty. One file without them stops it reading all of them.
+  Land made from now on gets no ruins, villages, traders or other structures, and the game writes an error for every piece of it. Land that already exists isn't changed; land made now stays without them.
+  → Take Doctor Sick out until it is fixed, and tell its author what this page says.
+  Doctor Sick's page (/doctor mod doctorsick) Switch Doctor Sick off (/doctor fix doctor:disable-mod doctorsick)
+⚠ 1 story location(s) of its own can never be placed
+  doctorsick-lost: it is to be placed near the story location 'doctorsick-nowhere', which doesn't exist
+  The game places a story location at a distance from where players first arrive or from another story location that comes before it. Without that it gives up on it when the world is made, and the maps and quests that lead there lead nowhere.
+  Doctor Sick's page (/doctor mod doctorsick)
+✖ Making new land goes wrong: 338 error(s) in the step structures and caves (TerrainFeatures)
+  System.NullReferenceException: Object reference not set to an instance of an object.
+    at Vintagestory.ServerMods.GenStructures.TryGenVillages(IMapRegion region, Int32 chunkX, Int32 chunkZ, Boolean postPass, ITreeAttribute chunkGenParams) in C:\Users\<user>\Documents\game\VSEssentials\Systems\WorldGen\Sta…
+    at Vintagestory.ServerMods.GenStructures.OnChunkColumnGen(IChunkColumnGenerateRequest request) in C:\Users\<user>\Documents\game\VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 291
+  This follows from the part of world generation that failed to start.
+  First at chunk column 15998, 15998. The game writes these to server-worldgen.log.
+  Each time, a piece of land was left without what that step adds (structures, plants, light and so on). It stays that way: the game doesn't make the same land twice.
+✖ Making new land goes wrong: 49 error(s) in the step the ground (Terrain)
+  System.NullReferenceException: Object reference not set to an instance of an object.
+    at Vintagestory.ServerMods.GenStructures.OnChunkColumnGen(IChunkColumnGenerateRequest request) in C:\Users\<user>\Documents\game\VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 291
+    at Vintagestory.Server.ServerSystemSupplyChunks.runGenerators(ChunkColumnLoadRequest chunkRequest, Int32 forPass) in C:\Users\<user>\Documents\game\VintagestoryLib\Server\Systems\World\LoadThread\SupplyChunks.cs:line 19…
+  This follows from the part of world generation that failed to start.
+  First at chunk column 18497, 18497. The game writes these to server-worldgen.log.
+  Each time, a piece of land was left without what that step adds (structures, plants, light and so on). It stays that way: the game doesn't make the same land twice.
+⚠ 4 group(s) of structures can't be set up
+  doctorsick-nofile: its structure file doctorsick:sickmissing isn't there
+  doctorsick-nomatch: no structure file matches doctorsick:sicknothing/*
+  doctorsick-nolayer: the ground block doctorsick:soil-low-normal it should blend into doesn't exist
+    The game has a block called soil-low-normal: 'game:soil-low-normal' would find it.
+  doctorsick-noremap: the list of rock replacements 'sicknogroup' it names doesn't exist
+  The game gives up on a group it can't set up and writes an error as the world starts. Its structures are never placed, and when the group's turn comes while land is made, that can fail with an error too.
+  In a mod's file, a name without a mod in front of it means the mod's own block or file. The game's need 'game:' in front.
+  Doctor Sick's page (/doctor mod doctorsick)
+⚠ 2 structure(s) name 4 block(s) or item(s) that don't exist
+  doctorsick:ghostroof (in 1 structure(s))
+  doctorsick:ghostwall (in 1 structure(s))
+  doctorsick:lostcoin (in 1 structure(s))
+  sicknotinstalled:lamp (in 1 structure(s))
+  Some belong to mods that aren't installed: sicknotinstalled
+  1 of them it ships under another name than its own: game:worldgen/schematics/surface/sickgamehut.json
+  The game builds a structure without the blocks it can't find, which leaves holes, and puts unknown items where items are missing.
+  Doctor Sick's page (/doctor mod doctorsick)
+⚠ 1 structure(s) are placed at a height someone else chose
+  surface/standalone/witch-hut1: the mod says -3, but the game itself said -9 for a structure of the same name first
+  surface/standalone/monument-s1: the mod says 4, but the structure isn't its own and the game itself said -2 first
+  The game keeps a structure's height offset (how far it is sunk into the ground) by the name of its file alone, without the mod, and the first to give one wins; the game's own files come first. Structures with the same name in different mods share one offset.
+  → For the mod's author: give the structure file a name no other mod uses.
+⚠ Map to nowhere (doctorsick:sickmap) can never find anything: it looks for structures called 'doctorsick-nowhere', which nothing makes
+  A locator map marks the nearest structure of the group, or the story location, that it names. No mod has either under that name, so the map always says there is no location.
+  Doctor Sick's page (/doctor mod doctorsick)
+• 1 name(s) of groups of structures are used by more than one mod
+  raresurfaceruins: the game itself, Doctor Sick
+  Locator maps and the game's commands find structures by their group's name, so they can't tell these apart.
+✖ 2 block(s) or item(s) need code that isn't in the game (DoctorGhostItem, DoctorGhostBehavior, DoctorGhostBlock, DoctorGhostEntity)
+  doctorsick:ghost (its code: DoctorGhostItem)
+  doctorsick:ghost (a behaviour: DoctorGhostBehavior)
+  doctorsick:ghostblock (its code: DoctorGhostBlock)
+  doctorsick:ghostblock (its data code: DoctorGhostEntity)
+  Each of these names a piece of code that should make it work, and no loaded mod has that code: the mod's own code didn't load, it needs another mod that isn't installed, or this version of the mod doesn't match its files. They are in the game but act like plain blocks and items: machines don't open, tools don't do their job.
+  → Update the mod and install every mod its page lists as required. For a mod of your own: the name in the file has to be exactly the one given to RegisterBlockClass, RegisterItemClass or RegisterBlockEntityClass.
+  Doctor Sick's page (/doctor mod doctorsick)
+⚠ 1 block(s) or item(s) couldn't be added to the game
+  doctorsick:ghost
+  The game refused them while loading. Most often something with the same name was already there: two mods, or two files of one mod, add a thing with the same name, and only the first one exists. The log has the game's reason for each.
+  Doctor Sick's page (/doctor mod doctorsick)
+⚠ 1 of its files couldn't be read, so what they describe isn't in the game
+  doctorsick:itemtypes/broken.json
+  Each of these files has a mistake in it (most often a missing comma or bracket) or uses something this version of the game doesn't know, and the game skipped the whole file: the blocks, items or recipes in it don't exist. The mod's page has the game's own error for each, with the place.
+  Doctor Sick's page (/doctor mod doctorsick)
+⚠ Doctor Sick tries to change 1 file(s) that aren't there
+  game:itemtypes/doctor-no-such-file.json
+  A patch changes one thing inside another file. These files don't exist in this version of the game (or of the mod they belong to): they were renamed, moved or removed in an update, and the mod hasn't caught up. Whatever those patches were for doesn't happen.
+  Doctor Sick's page (/doctor mod doctorsick)
+• Doctor Sick has 1 patch(es) for mods that aren't installed (doctornosuchmod)
+  That is how one mod supports another, and harmless: the game writes each one into the log as an error, but nothing is missing.
+⚠ 2 file(s) are replaced by more than one mod: only one copy of each is used
+  doctorsick:config/note.json: doctorsickold, Doctor Sick
+  game:recipes/grid/anchor.json: Doctor Sick, doctorsickold
+  When two mods ship the same file, the game takes one and drops the other without a word. One of these mods isn't doing all it was meant to. Which one wins depends on the order the game loads them in.
+  → Check both mods' pages for a note about each other. If they do the same job, keep one. Mods that change a file with a patch instead of replacing it can work side by side.
+• Doctor Sick replaces 1 of the game's own files outright
+  game:recipes/grid/anchor.json
+  A mod can change a file of the game with a patch (one value) or by shipping its own copy of the whole file. A whole copy also throws away whatever the game's updates and other mods' patches changed in that file, so it is the first thing to look at when something else stops working.
+⚠ 1 recipe(s) have exactly the same ingredients as another recipe that makes something else
+  Flint (game:flint), Stick (game:stick):
+    Stick (game:stick) ×2  (Doctor Sick, recipes/grid/shadow-a.json)
+    Flint (game:flint) ×2  (Doctor Sick, recipes/grid/shadow-b.json)
+  The crafting grid can only offer one result for one set of ingredients, so only one of each pair can ever be crafted. This happens when two mods each add a recipe without knowing of the other.
+  → Many mods can switch single recipes off in their config. Otherwise tell both authors: one of them has to change an ingredient.
+⚠ 1 recipe(s) can never be made: another one takes the same things and comes first
+  Flint (game:flint)  (Doctor Sick, recipes/grid/hidden-one.json)
+    Flint (game:flint), Gold ingot (game:ingot-gold) makes Stick (game:stick) instead (Doctor Leaky, recipes/grid/hidden-any.json)
+  One recipe asks for a particular thing (oak planks), another for any of its kind (planks) in the same place. The grid gives the first that fits, and here that is always the other one.
+  → Many mods can switch single recipes off in their config. Otherwise tell both authors: one of them has to change an ingredient.
+  All clashes between mods (/doctor clashes)
+⚠ Doctor Sick's texts have formatting tags out of place: 2 error(s) about them in the log this session
+  doctorsick:lever-help: a > with no < before it, at character 16: Pull the lever -> the gate opens
+  doctorsick:hot-warning: </font> while <strong> is still open, at character 18: <strong>Hot!</font> Don't touch
+  The game reads < and > in texts (chat, item descriptions, tooltips, the handbook) as formatting tags. A > on its own, or a closing tag that doesn't match, makes it write an error every time the text is shown; the text is usually still shown. The error never says whose text it was, so the doctor reads every mod's texts the way the game does and finds the ones that make that very error. The whole text is also in server-debug.log, on the line after each error.
+  → Tell Doctor Sick's author which texts these are (the names above are their keys in the mod's lang file): a > that isn't part of a tag has to be written &gt;, and a < as &lt;.
+  Doctor Sick's page (/doctor mod doctorsick)
+Everything about Doctor Sick (/doctor mod doctorsick)
+
+== doctordup 1.1.0 ==
+⚠ 1 mod(s) are in the Mods folder more than once
+  doctordup: 'doctordup_1.0.0.zip', 'doctordup_1.1.0.zip', loaded: v1.1.0
+  The game loads only the newest copy. The spare copies are harmless but confusing, and a spare copy of a mod with code can stop it loading at all.
+  The Mods folder and config files (/doctor files)
+Everything about doctordup (/doctor mod doctordup)
+
+== doctorsickbundled 1.0.0 ==
+⚠ doctorsickbundled has code in it (SickShared.dll) but calls itself a content mod, so the game leaves the code out
+  The game only runs code from mods whose modinfo.json says "type": "code". Whatever this mod's code was meant to do doesn't happen; its blocks, items and recipes still load.
+  → Tell the mod's author. Changing the type to "code" in the modinfo.json inside the zip puts it right.
+  doctorsickbundled's page (/doctor mod doctorsickbundled)
+• SickShared.dll is in more than one mod: doctorsickshared, doctorsickbundled.
+  The game loads a code library by name once. Whichever mod loads first decides the version; the other gets that copy too, and fails if it needed a different one.
+Everything about doctorsickbundled (/doctor mod doctorsickbundled)
+
+== doctorsickold 1.0.0 ==
+⚠ 2 file(s) are replaced by more than one mod: only one copy of each is used
+  doctorsick:config/note.json: doctorsickold, Doctor Sick
+  game:recipes/grid/anchor.json: Doctor Sick, doctorsickold
+  When two mods ship the same file, the game takes one and drops the other without a word. One of these mods isn't doing all it was meant to. Which one wins depends on the order the game loads them in.
+  → Check both mods' pages for a note about each other. If they do the same job, keep one. Mods that change a file with a patch instead of replacing it can work side by side.
+⚠ 1 mod(s) made for an older game replace 1 of the game's own files (the game is 1.22.7)
+  doctorsickold (made for 1.19.0): 1 file(s)
+    game:recipes/grid/anchor.json
+  These mods ship whole copies of the game's files as they were in an older version. Everything the game has changed in those files since is undone: recipes and items that went missing, things from the update that don't work, shaders that give a black screen or stop the game from starting.
+  → Look for an update of each. If something from the last game update is missing or broken, try without these mods first.
+  doctorsickold's page (/doctor mod doctorsickold)
+Everything about doctorsickold (/doctor mod doctorsickold)
+
+== doctorsickshared 1.0.0 ==
+⚠ doctorsickshared has code in it (SickShared.dll) but calls itself a content mod, so the game leaves the code out
+  The game only runs code from mods whose modinfo.json says "type": "code". Whatever this mod's code was meant to do doesn't happen; its blocks, items and recipes still load.
+  → Tell the mod's author. Changing the type to "code" in the modinfo.json inside the zip puts it right.
+  doctorsickshared's page (/doctor mod doctorsickshared)
+• SickShared.dll is in more than one mod: doctorsickshared, doctorsickbundled.
+  The game loads a code library by name once. Whichever mod loads first decides the version; the other gets that copy too, and fails if it needed a different one.
+Everything about doctorsickshared (/doctor mod doctorsickshared)
+
+== doctorsickslash 1.0.0 ==
+⚠ doctorsickslash has 1 block and item file(s), but none of its blocks or items are in the game
+  The mod loaded, but nothing it describes arrived: its files are in the wrong folders inside the zip, every one of them failed to load (the start-up page has the errors), or they are switched off in the mod's settings.
+  doctorsickslash's page (/doctor mod doctorsickslash)
+Everything about doctorsickslash (/doctor mod doctorsickslash)
+
+== doctorsicksound 1.0.0 ==
+⚠ doctorsicksound names 6 sound(s) that aren't there
+  doctorsicksound:sounds/block/planks: named by block doctorsicksound:drum (place)
+  doctorsicksound:sounds/creature/nosuchhowl: named by creature doctorsicksound:howler (wander sound)
+  doctorsicksound:sounds/drum/nosuchhit: named by block doctorsicksound:drum (break)
+  ... and 3 more
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  doctorsicksound's sounds (/doctor sounds doctorsicksound)
+⚠ doctorsicksound has 3 sound file(s) the game can't play
+  doctorsicksound:sounds/drum/thump.wav: the game only looks for sound files ending in .ogg
+  doctorsicksound:sounds/drum/hum.ogg: Opus sound in an Ogg file
+  doctorsicksound:sounds/drum/song.ogg: MP3 sound under a name ending in .ogg
+  The game plays one kind of sound file: Ogg Vorbis, with a name ending in .ogg. Given another kind it says nothing at all: the sound is simply never heard.
+  → The mod's author can save these again as Ogg Vorbis. Most sound editors can; Ogg Opus is a different thing with the same ending.
+  doctorsicksound's sounds (/doctor sounds doctorsicksound)
+• doctorsicksound uses 1 stereo sound(s) for things that have a place in the world
+  doctorsicksound:sounds/drum/wide.ogg: named by block doctorsicksound:drum (inside)
+  A stereo sound can't come from a place: it doesn't get quieter with distance and is heard the same from everywhere in range. The game makes a note of it every time one plays.
+  → The mod's author can save them again as mono.
+  doctorsicksound's sounds (/doctor sounds doctorsicksound)
+Everything about doctorsicksound (/doctor mod doctorsicksound)
+
+== Vintage Doctor 1.26.0 ==
+• Measured for 5 seconds (128 ticks): 12.01 ms of work per tick, at 2027-01-02 13:22
+  The parts that took the most time, per tick. The name in square brackets is the mod the code belongs to; (N×) is how many of them ran each tick.
+  6.25 ms  52%  garbagecollector (no clients online)
+  4.97 ms  41%  gmlb
+  0.24 ms  2%  tick-dcentity
+  0.15 ms  1%  Creatures (thinking and moving)  (228×)
+  0.11 ms  1%  Ticking: VintageDoctorSystem [Vintage Doctor]  (2×)
+  0.04 ms  0%  Ticking: LightGuard [Vintage Doctor]
+  0.03 ms  0%  Ticking: DoctorLeakySystem [Doctor Leaky]
+  0.02 ms  0%  Ticking: EntityPartitioning
+• By mod: Vintage Doctor 0.15 ms, Doctor Leaky 0.03 ms, Test Harness 0.01 ms, Vintage Doctor Tests 0.01 ms
+  0.15 ms  1%  Vintage Doctor its page (/doctor mod vintagedoctor)
+  0.03 ms  0%  Doctor Leaky its page (/doctor mod doctorleaky)
+  0.01 ms  0%  Test Harness its page (/doctor mod testharness)
+  0.01 ms  0%  Vintage Doctor Tests its page (/doctor mod vintagedoctortests)
+  0.00 ms  0%  Doctor Crashy its page (/doctor mod doctorcrashy)
+  Only the work the game can tell apart by its code (things that tick, windows, timers) is counted against a mod; what a mod adds to creatures or to the world's generation isn't. A mod with many machines running is not broken for being first here.
+  Measure again (20 seconds) (/doctor fix doctor:profile 20)
+⚠ Doctor Leaky tries to change Vintage Doctor, which checks your mods
+  DoctorLeaky.Risky.Silence: ModScanning.ModScan:Of
+  The mod changes the doctor's code or its files. It could make the doctor say that everything is fine, or stop it from looking. No ordinary mod needs that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: leave the doctor alone. If it says something wrong about your mod, tell us on its page; to add checks of your own, use what docs/api.md offers. If your mod really needs it, say why in scan-reasons.json, under "foolsdoctor".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#foolsdoctor)
+⚠ Vintage Doctor Tests tries to change Vintage Doctor, which checks your mods
+  VintageDoctor.SelfTest.Examples: its files
+  VintageDoctor.SelfTest.RealFixes: its files
+  VintageDoctor.SelfTest.PrintTests: VintageDoctor.ModPrints
+  The mod changes the doctor's code or its files. It could make the doctor say that everything is fine, or stop it from looking. No ordinary mod needs that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: leave the doctor alone. If it says something wrong about your mod, tell us on its page; to add checks of your own, use what docs/api.md offers. If your mod really needs it, say why in scan-reasons.json, under "foolsdoctor".
+  Vintage Doctor Tests's page (/doctor mod vintagedoctortests) Switch Vintage Doctor Tests off (/doctor fix doctor:disable-mod vintagedoctortests) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#foolsdoctor)
+• Vintage Doctor Tests keeps a dimension under a high number: 990
+  This isn't a fault, and nothing is damaged by it. A dimension's number is its height, and the higher it is the coarser the game places what is only heard and seen there: sounds, flames, dust and the frames round blocks can be up to a whole block out of place. Walking, building and the land itself are exact everywhere.
+  → If flames or dust show beside their block, this is why. The number can't be changed in a world that has land there; for new worlds a number below 64 is best.
+• For Vintage Doctor Tests's author: 3 saved field(s) don't start at zero
+  VintageDoctor.SelfTest.StartsHigh.Level starts at 5
+  VintageDoctor.SelfTest.StartsHigh.On starts at true
+  VintageDoctor.SelfTest.StartsHigh.Names is a list or table that starts with 1 thing(s) in it
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+Everything about Vintage Doctor (/doctor mod vintagedoctor)
+
+== Vintage Doctor Tests 1.0.0 ==
+• By mod: Vintage Doctor 0.15 ms, Doctor Leaky 0.03 ms, Test Harness 0.01 ms, Vintage Doctor Tests 0.01 ms
+  0.15 ms  1%  Vintage Doctor its page (/doctor mod vintagedoctor)
+  0.03 ms  0%  Doctor Leaky its page (/doctor mod doctorleaky)
+  0.01 ms  0%  Test Harness its page (/doctor mod testharness)
+  0.01 ms  0%  Vintage Doctor Tests its page (/doctor mod vintagedoctortests)
+  0.00 ms  0%  Doctor Crashy its page (/doctor mod doctorcrashy)
+  Only the work the game can tell apart by its code (things that tick, windows, timers) is counted against a mod; what a mod adds to creatures or to the world's generation isn't. A mod with many machines running is not broken for being first here.
+  Measure again (20 seconds) (/doctor fix doctor:profile 20)
+⚠ Vintage Doctor Tests tries to change Vintage Doctor, which checks your mods
+  VintageDoctor.SelfTest.Examples: its files
+  VintageDoctor.SelfTest.RealFixes: its files
+  VintageDoctor.SelfTest.PrintTests: VintageDoctor.ModPrints
+  The mod changes the doctor's code or its files. It could make the doctor say that everything is fine, or stop it from looking. No ordinary mod needs that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: leave the doctor alone. If it says something wrong about your mod, tell us on its page; to add checks of your own, use what docs/api.md offers. If your mod really needs it, say why in scan-reasons.json, under "foolsdoctor".
+  Vintage Doctor Tests's page (/doctor mod vintagedoctortests) Switch Vintage Doctor Tests off (/doctor fix doctor:disable-mod vintagedoctortests) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#foolsdoctor)
+• Vintage Doctor Tests keeps a dimension under a high number: 990
+  This isn't a fault, and nothing is damaged by it. A dimension's number is its height, and the higher it is the coarser the game places what is only heard and seen there: sounds, flames, dust and the frames round blocks can be up to a whole block out of place. Walking, building and the land itself are exact everywhere.
+  → If flames or dust show beside their block, this is why. The number can't be changed in a world that has land there; for new worlds a number below 64 is best.
+• For Vintage Doctor Tests's author: 3 saved field(s) don't start at zero
+  VintageDoctor.SelfTest.StartsHigh.Level starts at 5
+  VintageDoctor.SelfTest.StartsHigh.On starts at true
+  VintageDoctor.SelfTest.StartsHigh.Names is a list or table that starts with 1 thing(s) in it
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+Everything about Vintage Doctor Tests (/doctor mod vintagedoctortests)
+
+== Test Harness 1.0.0 ==
+• By mod: Vintage Doctor 0.15 ms, Doctor Leaky 0.03 ms, Test Harness 0.01 ms, Vintage Doctor Tests 0.01 ms
+  0.15 ms  1%  Vintage Doctor its page (/doctor mod vintagedoctor)
+  0.03 ms  0%  Doctor Leaky its page (/doctor mod doctorleaky)
+  0.01 ms  0%  Test Harness its page (/doctor mod testharness)
+  0.01 ms  0%  Vintage Doctor Tests its page (/doctor mod vintagedoctortests)
+  0.00 ms  0%  Doctor Crashy its page (/doctor mod doctorcrashy)
+  Only the work the game can tell apart by its code (things that tick, windows, timers) is counted against a mod; what a mod adds to creatures or to the world's generation isn't. A mod with many machines running is not broken for being first here.
+  Measure again (20 seconds) (/doctor fix doctor:profile 20)
+Everything about Test Harness (/doctor mod testharness)
+
+== The other mods ==
+✓ 1 mod(s) have nothing against them
+  Doctor Bags
+Every mod at a glance (/doctor mods)
+Every page is a command: /doctor crash, perf, mods, mod [mod id], log [mod id], startup, files, patches, changes, world, item [code], craft [code], bugreport [mod id], api. A fix: /doctor fix [id] [argument].
+Saved to ModData/vintagedoctor/last-report-server.txt
+2.1.2027 13:22:58 [Notification] Handling Console Command /doctor mods
+2.1.2027 13:22:58 [Notification] == Every mod at a glance ==
+13 mod(s) loaded; 2 have something against them. A mod's page shows everything the doctor knows about it.
+✖ Doctor Crashy 1.0.0: 1 error(s) while starting, 2 kind(s) of errors in the log
+  Doctor Crashy's page (/doctor mod doctorcrashy) Switch Doctor Crashy off (/doctor fix doctor:disable-mod doctorcrashy)
+⚠ Doctor Sick 1.0.0: 6 kind(s) of errors in the log, 2 patch(es) that didn't apply, 1 kind(s) of warnings
+  Doctor Sick's page (/doctor mod doctorsick) Switch Doctor Sick off (/doctor fix doctor:disable-mod doctorsick)
+✓ 11 mod(s) have nothing against them
+  Doctor Bags 1.0.0 (/doctor mod doctorbags) Doctor Leaky 1.0.0 (/doctor mod doctorleaky) doctordup 1.1.0 (/doctor mod doctordup) doctorsickbundled 1.0.0 (/doctor mod doctorsickbundled) doctorsickold 1.0.0 (/doctor mod doctorsickold)
+  doctorsickshared 1.0.0 (/doctor mod doctorsickshared) doctorsickslash 1.0.0 (/doctor mod doctorsickslash) doctorsicksound 1.0.0 (/doctor mod doctorsicksound) Test Harness 1.0.0 (/doctor mod testharness) Vintage Doctor 1.26.0 (/doctor mod vintagedoctor)
+  Vintage Doctor Tests 1.0.0 (/doctor mod vintagedoctortests)
+Something is wrong and nothing says which mod it is: find it by switching off half of them (/doctor search)
+Will my mods work with the next version of the game? (/doctor nextgame)
+Saved to ModData/vintagedoctor/last-report-server.txt
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leaks: creatures that only become more, with their kind and where they are
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leaks: and a heap of them on one spot
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leaks: listeners that only become more, with the method they are asked for in
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leaks: listeners of machines that aren't in the world
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leaks: a big entry in the save, with its name
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leaks: a saved class whose fields don't start at zero
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leaks: translations with other places for values
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leaks: data thrown away before the last save is a note that says it may be normal, and the system that stores first is left alone
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leaks: marks for a player who doesn't exist, with the button that moves them
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leaks: the page and the mod's own page have them too
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: a message run by the server's console
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: where
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: the same, kept for later and handed on
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: the texts of a mod's own commands
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: fetching and loading code
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: the address
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: closing the game because of another mod
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: which mod
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: closing the game after reading other mods' code
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: closing the game and handling its crash reports
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: hidden code with something risky
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: how it is hidden
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: fetching a program and starting it
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: where that is
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: changing the doctor
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: where it does
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: changing everything in other mods
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: writing over code in memory
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: starting with the computer
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: a class asked for by name
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: a chat channel's address
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: an address of numbers only
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: files in the Mods folder
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: a library loaded while the game runs
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: the clipboard
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: a change to the login
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: a program that isn't in the mod
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: what its author can do
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: the guide for authors, at the right place
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: a button that switches it off
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: when the doctor looks
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: a command written in the mod with a name put in is only listed
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: a message that only picks one of the mod's own commands isn't taken for one that holds the command
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: the other mods, the doctor included, aren't warned about, only these tests, which do reach into it
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: what the author says stands beside the warning as plain text, and doesn't take it away
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: the author's reason for something that is only listed is on its line
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: a mod without a reason is told where to put one
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: mistakes in the reasons are on the mod's own page
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: every mod's file and abilities are written down in the background
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: what an update can do that the mod couldn't, and another file under the same version
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: pressing "I know about this" puts both away
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: a mod in the Mods folder that didn't run is looked at too
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: and its button moves it out of the Mods folder, into the backups
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick safety: a mod with a file that stops short isn't read whole
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leaks: the fix writes the marks to the backups folder and takes them off the map
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leaks: pressed again there is nothing to move
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a mod that held the server up for four seconds is named, with the code whose turn it was, on the check-up and on the performance page
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a block that is gone but still hears of events is told to its mod
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a mod that keeps a lot with a piece of land is named, with how much
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a mod that failed to start is named, with its error
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the error is explained
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the part of the mod the game gave up on is named
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: files the game couldn't load as mods, each with what it really is
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the game's own notice of a mod installed twice
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a JSON patch that didn't apply, by mod
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a recipe naming something that doesn't exist
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: backslashes in a zip
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a mod one folder down in its zip
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a zip that isn't a mod
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a zip inside a zip
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a damaged zip
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: an archive the game can't read
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a mod installed twice, newest first
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a config file cut short, and whose it is
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the crash report left by an earlier session
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the crash is explained and its trace shown
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the game's errors about formatting tags are read from its log, and are word for word what the doctor expects
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: on the check-up they are traced to doctorsick's texts, under that mod, with the texts' keys
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: and they aren't counted again as errors no mod could be named for
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the debug log was looked in for the texts themselves
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the crash reports' page has a button that opens server-crash.log at its top and on the latest crash
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the log's page has one that opens server-main.log at its top
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: on the check-up, the card for a mod's errors in the log has it next to the button for the doctor's own page of them
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: in the list of mods, a mod with errors in the log has it too
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: this server's own pages, which its players would read from another computer, have none
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the same error three times is one kind, counted against its mod
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the mods page puts the broken mod first
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the broken mod's own page has all of it and offers to switch it off
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a .dll in a subfolder of a zip
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a block and an item whose code is missing, the block's data code too
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a behaviour no mod has
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: an item two files both add
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: an item file the game couldn't read
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a patch for a file the game doesn't have, and one for a mod that isn't installed
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: code in a mod that calls itself a content mod
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a mod whose items never arrived, with the reason and the fix
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a library the game already has, and one that two mods bring
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: two mods replacing the same files
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a mod made for an older game that replaces the game's own files
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a mod with code made for an older game that has errors now
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: two recipes with the same ingredients
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a bucket of water and a bucket of honey aren't the same ingredient
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the same on the item's own crafting page
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: a mod's own page has what is wrong with its files
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the check-up lists every clash check, the harmless findings too, and leads to the page
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: on the check-up a mod that failed to start has its own section, with the failure and its errors in the log
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: an error a mod caught in its own tick is one of its errors, with where it was thrown
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the check-up has it on the mod's card with its trace, so the card's copy button holds what the author needs
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick live: the error in the mod's tick is found in the game's own log as it grows: whose, what, where and when
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick live: an error that is no exception is left to the check-up
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick live: the chat line says which mod, when, what and where, and how to see it
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: and a mod with broken files has them under its own heading
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: what isn't about one mod is the game's (the crash, files that aren't mods)
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: the game says the part that places structures failed to start, and the doctor names the file that did it
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: the story locations did start (the broken mod's own can be set up, it just can't be placed)
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: the game gave up on exactly the groups of structures the doctor's reading of the files names
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: each group the game can't set up is said in plain words, with why
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: a name that only lacks 'game:' in front is pointed out
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: the errors the game writes for every piece of land it makes are read from server-worldgen.log
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: and said as land being made wrong, following from the part that failed to start
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: structures that name blocks and items that don't exist, one of them shipped under the game's name, and the mod that isn't installed
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: a structure with the same file name as one of the game's is placed at the game's height, and a height given to a structure that isn't the mod's is never used
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: a map that leads nowhere
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: a story location that can never be placed is found in the file, the game itself says it couldn't place it, and the page says it once
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: for the mod's author: structures built with another mod's things, a 'how often' the game ignores, a group's name the game uses too
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: on the check-up these are under the mod's own heading, and its own page has them
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: the game's lines about all this aren't listed again as errors no mod could be named for
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick numbers: a mod that says it uses dimension 1500 is told that a world has no room for it, and whose land it would be written over
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick numbers: its number 4 and its number 700 are notes
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick drops: a block's, a vessel's, a trader's both ways, a trader's list that isn't there, and a creature's, each named
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick drops: the card is under the mod on the check-up and on its own page
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: in a single-player game that card has a button that opens server-worldgen.log
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick deep scan: a mod's ordinary line that sounds like trouble is found and shown under that mod; one that only says there were no errors isn't
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick deep scan: the check-up has it under the mod's heading, and the mod's own page too
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick deep scan: the game's own ordinary lines that mean nothing are left out, its count of patches too (the patches have their own cards)
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick deep scan: the game's own count of recipes it left out is explained
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick sounds: a block's sounds that lead to no file are told to its mod, each with what is the matter
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick sounds: an item's sound too
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick sounds: what a creature's task names (1.19.1): looked for among its mod's own sounds, one that is there isn't told, nor one of a task that is switched off, nor a newer task's, which is the game's
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick sounds: beside a player's game that looks at the rest, the server tells of the creature's alone
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick sounds: where the game's own sounds are here, a name the game has is said to need game: in front
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick sounds: a sound the mod brings under the game's name doesn't make the game's own sounds count as here, and a name of the game's own isn't called missing
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick sounds: files the game can't play: a .wav, Opus in an Ogg file, an MP3 under the name .ogg
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick sounds: a stereo file a block uses
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick sounds: the check-up has them under the mod's heading, and the mod's own page too
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: the check-up counts the problems
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick recipes: the broken mod's anvil recipe is marked as off and still in the anvil's list
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick recipes: the check-up says whose recipe it is and where it is still used
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick bags: the test mod's backpack is the game's own, with six bag slots where the player's game knows of four
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick bags: the check-up has its card, with the bags, the mod they are most likely from and the fix
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick bags: after the fix the backpack has 4 bag slots, and all 17 things and the plain sack came back (not Vintage WoW's sack)
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick bags: the card is gone after the fix
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: the backslash zip repacked
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: the nested zip repacked
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: the inner zip taken out
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: three files that aren't mods moved aside
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: the older copy moved, the newer kept
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: the broken config moved aside
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: a mod the game has loaded is not moved
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: the game's library taken out of a mod, the mod's own files kept
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: a mod with nothing of the game's in it is left alone
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: the zip the game refuses moved aside
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: the broken mod switched off for the next start
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: after the fixes the Mods folder and the config files are clean
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: everything that was moved is in the backups, nothing deleted
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: the latest crash's card has a button that deletes the crash reports
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: it deletes the file and says how many reports were in it; the page then has none
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: asked again, it says there is nothing to delete
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick fix: nothing else in the Logs folder was touched
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: the measured run starts, with timers around the steps
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: the measured run ended and left a result
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: the game made the test land asked for
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: the game's own steps were timed, in every pass that has any
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: when the run is over every step is the game's and the mods' own again
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: the world's page and the performance page show what it found
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: the broken mod's slow step is found and traced to it
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: it is slow enough to be a warning, on the world's page, the check-up and the mod's own page
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick land: the errors the game's structures step throws on this server are counted
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick places: what is busy in dimension 700 is found there, with whose dimension it is
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leftover land: what is in the save for dimensions nobody claims is found, with how much, and a loaded mod's isn't called left over
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leftover land: a loaded mod's dimension, one with land loaded and the world itself are refused, and the first press only asks again
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leftover land: the second begins, with a copy
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leftover land: dimension 57 is gone from the save, and nothing else is
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leftover land: the copy has everything, dimension 57 too
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick leftover land: the server can save and copy its world again
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick places: the measured run names the place that holds the server up, in its dimension, and says it once
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick recipes: of two mods' recipes for the same things, one for any and one for a particular one, the one that is never reached is found
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick recipes: the page about that thing says what the grid makes instead
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick copies: a cut-off copy of the world is on the check-up, with a button that makes a new one
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick first sentence: the first line says what to do first, and it is one of the red cards
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick copies: the button has the game make one, which is found and whole
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick blocks left behind: all five are counted, with the nearest, and the world's page shows them
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick without a mod: its page says how many of its blocks stand where, and its button is on the mod's own page
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST ok: sick: all of it came to its end
+2.1.2027 13:22:58 [Notification] [Vintage Doctor] SELFTEST PASS (194/194)
+2.1.2027 13:23:05 [Notification] Handling Console Command /stop 
+2.1.2027 13:23:05 [Notification] Message to all in group 0: Console Admin commenced a server shutdown
+2.1.2027 13:23:05 [Event] Console Admin shuts down server.
+2.1.2027 13:23:05 [Notification] Server stop requested, begin shutdown sequence. Stop reason: Shutdown via server command
+2.1.2027 13:23:05 [Notification] Server ticking has been suspended
+2.1.2027 13:23:05 [Notification] Entering runphase Shutdown
+2.1.2027 13:23:05 [Notification] [doctorleaky] clearing up
+2.1.2027 13:23:05 [Notification] [doctorleaky] the world is being saved, the ledger has gone
+2.1.2027 13:23:05 [Event] Mods and systems notified, now saving everything...
+2.1.2027 13:23:05 [Event] It pauses.
+2.1.2027 13:23:05 [Event] One last gaze...
+2.1.2027 13:23:05 [Event] Saved player world data...
+2.1.2027 13:23:05 [Event] Saved map regions...
+2.1.2027 13:23:05 [Event] Then all goes quiet...
+2.1.2027 13:23:05 [Event] Saved map chunks...
+2.1.2027 13:23:05 [Event] The waters recede...
+2.1.2027 13:23:05 [Event] Saved loaded chunks...
+2.1.2027 13:23:05 [Event] The mountains fade...
+2.1.2027 13:23:05 [Event] The dark settles in.
+2.1.2027 13:23:05 [Event] Saved generating chunks...
+2.1.2027 13:23:05 [Event] Saved savegamedata...2
+2.1.2027 13:23:05 [Event] World saved! Saved 2 chunks, 1 mapchunks, 16 mapregions.
+2.1.2027 13:23:05 [Event] It sighs...
+2.1.2027 13:23:05 [Event] Shutting down 10 server threads... 
+2.1.2027 13:23:05 [Event] Killed console thread
+2.1.2027 13:23:05 [Event] Alone again...
+2.1.2027 13:23:06 [Event] All threads gracefully shut down
+2.1.2027 13:23:06 [Event] Time to rest.
+2.1.2027 13:23:06 [Event] Doing last tick...
+2.1.2027 13:23:06 [Event] Stopped the server!
+2.1.2027 13:23:06 [Notification] Shut down command executed

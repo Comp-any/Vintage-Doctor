@@ -1,0 +1,4 @@
+ModData/vintagedoctor/backups/2027-01-02_13-20-54/doctorexample.json
+ModData/vintagedoctor/backups/2027-01-02_13-21-25/a.zip
+ModData/vintagedoctor/backups/2027-01-02_13-21-25/doctor-selftest-broken.json
+ModData/vintagedoctor/backups/2027-01-02_13-21-25/doctor-selftest-broken-2.json

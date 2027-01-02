@@ -1,0 +1,44 @@
+ok:   before: the owner's own switched-off mod is off
+ok:   the page offers the search among the five mods that are on
+ok:   begun and killed at once: all five are switched off, the owner's stays
+ok:   the plain note says which mods it is about
+ok:   no copy: the server stops by itself
+ok:   no copy: it never came to a world
+ok:   no copy: nothing of the world's land was written
+ok:   no copy: the list is exactly what it was
+ok:   no copy: the next start has all five again
+ok:   no copy: the page says why
+ok:   the first try: the copy of the world holds all of its land as it was
+ok:   try 1: the game loaded exactly the mods of this try
+ok:   try 2: the game loaded exactly the mods of this try
+ok:   killed in the middle of a try: the same try goes on
+ok:   try 3: the game loaded exactly the mods of this try
+ok:   start 1 of the try is written down before there is a world
+ok:   start 2 of the try is written down before there is a world
+ok:   killed twice before there was a world: the list is what it was before the next start
+ok:   killed twice: all five are loaded
+ok:   killed twice before there was a world: the page says so
+ok:   killed twice before there was a world: all stay switched on
+ok:   try 4: the game loaded exactly the mods of this try
+ok:   try 5: the game loaded exactly the mods of this try
+ok:   start 1 of the try is written down before there is a world
+ok:   killed once before there was a world: the next start is the same try again
+ok:   killed once before there was a world: the page asks
+ok:   try 6: the game loaded exactly the mods of this try
+ok:   try 7: the game loaded exactly the mods of this try
+ok:   try 8: the game loaded exactly the mods of this try
+ok:   the search ends with two mods
+ok:   and names the right two
+ok:   and what comes along with them
+ok:   and where the copy of the world is
+ok:   the world was copied once, not at every try
+ok:   at the end the list is exactly what it was
+ok:   the plain note is gone
+ok:   after the search the five are loaded and the owner's is not
+ok:   the check-up says nothing of a search that is over
+ok:   while mods are off the check-up says so
+ok:   given up halfway: the list is exactly what it was
+ok:   a new search has to wait until all mods are loaded again
+ok:   unreadable: the server stops by itself
+ok:   unreadable: the list is exactly what it was
+ok:   unreadable: the next start has them all

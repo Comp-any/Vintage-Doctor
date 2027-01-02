@@ -1,0 +1,55 @@
+[
+  {
+    "When": "2027-01-02 13:22",
+    "Game": "1.22.7",
+    "Seconds": 38.4,
+    "Mods": 13,
+    "Single": false,
+    "Steps": [],
+    "ServerSteps": [
+      {
+        "Key": "s-files",
+        "Seconds": 1.32
+      },
+      {
+        "Key": "s-read",
+        "Seconds": 7.29
+      },
+      {
+        "Key": "s-recipes",
+        "Seconds": 1.76
+      },
+      {
+        "Key": "s-start",
+        "Seconds": 27.77
+      },
+      {
+        "Key": "s-open",
+        "Seconds": 0.23
+      }
+    ],
+    "Owns": [
+      {
+        "Mod": "game",
+        "Part": "Vintagestory.Server.ServerSystemLoadAndSaveGame.OnWorldgenStartup",
+        "Server": true,
+        "Seconds": 34.01,
+        "PartSeconds": 23.82
+      },
+      {
+        "Mod": "vintagedoctortests",
+        "Part": "DoctorTests, Normal",
+        "Server": true,
+        "Seconds": 0.31,
+        "PartSeconds": 0.16
+      }
+    ],
+    "Contents": [
+      {
+        "Mod": "game",
+        "Seconds": 7.29
+      }
+    ],
+    "Missing": []
+  }
+]

@@ -1,0 +1,30 @@
+== What mods leave behind ==
+✓ No creatures piling up (6 loaded).
+  Something that only ever grows shows after a while: 0 of 30 minutes watched so far.
+  the game itself: 6 loaded
+✓ No listeners piling up (20 of mods' in use).
+  Something that only ever grows shows after a while: 0 of 30 minutes watched so far.
+  Vintage Doctor: 12 listeners, 0 of them for blocks and creatures
+  Primitive Survival: 7 listeners, 6 of them for blocks and creatures
+  Test Harness: 1 listeners, 0 of them for blocks and creatures
+
+== What is kept in the save ==
+✓ What the game and the mods keep in the save is small: 5 thing(s), 682 KB in all.
+  525 KB  BlockIDs  (the game itself)
+  156 KB  ItemIDs  (the game itself)
+  1 KB  attemptedToGenerateStoryLocation  (the game itself)
+  1 KB  graceTimeUntilTotalDays  (the game itself)
+  1 KB  nextClothId  (the game itself)
+✓ The marks on the map all belong to somebody (0).
+✓ No mod seems to clear its data before the last save (2 listen for it).
+• For Vintage Doctor Tests's author: 3 saved field(s) don't start at zero
+  VintageDoctor.SelfTest.StartsHigh.Level starts at 5
+  VintageDoctor.SelfTest.StartsHigh.On starts at true
+  VintageDoctor.SelfTest.StartsHigh.Names is a list or table that starts with 1 thing(s) in it
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+
+== What else piles up ==
+• 1 column(s) of land are kept loaded for good
+✓ Nothing found that mods leave running or let pile up.
+Looked at 2 time(s) since the world started, once a minute; the last look took 0.5 ms. Whether something keeps growing can only be said after about 35 minutes.

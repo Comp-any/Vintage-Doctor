@@ -1,0 +1,96 @@
+{
+  "doctorexample": {
+    "Version": "1.0.0",
+    "Seen": "2027-01-02 13:20",
+    "Files": {},
+    "Abilities": [],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "doctorexamplejson": {
+    "Version": "1.0.0",
+    "Seen": "2027-01-02 13:20",
+    "Files": {},
+    "Abilities": [],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "primitivesurvival": {
+    "Version": "5.1.4",
+    "Seen": "2027-01-02 13:20",
+    "Files": {
+      "5.1.4": "9A107B107DADA0F12E423533222C6541874FB646D0E263F75C211E37A28FA379"
+    },
+    "Abilities": [],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "testharness": {
+    "Version": "1.0.0",
+    "Seen": "2027-01-02 13:20",
+    "Files": {
+      "1.0.0": "6A728544B34794059D3BA4E14B6DADAB3ACC9A2F3C9BC349D65EECBD19C0B7BC"
+    },
+    "Abilities": [
+      "closes",
+      "files",
+      "scriptengine"
+    ],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "vintagedoctor": {
+    "Version": "1.26.0",
+    "Seen": "2027-01-02 13:20",
+    "Files": {
+      "1.26.0": "39170C7B67A89121D8CA0B918AD5A2501957FFD921EC06032E32B7EEFE7DA254"
+    },
+    "Abilities": [
+      "web",
+      "programs",
+      "readscode",
+      "crashlogs",
+      "modfiles",
+      "files",
+      "commands",
+      "stops",
+      "openslink"
+    ],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "vintagedoctortests": {
+    "Version": "1.0.0",
+    "Seen": "2027-01-02 13:20",
+    "Files": {
+      "1.0.0": "4DD081E834F24C5EA10D83CC766B64E8FE69451A859FDD3CC4659E58AF5AD3B1"
+    },
+    "Abilities": [
+      "foolsdoctor",
+      "crashlogs",
+      "modfiles",
+      "files",
+      "commands"
+    ],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  }
+}

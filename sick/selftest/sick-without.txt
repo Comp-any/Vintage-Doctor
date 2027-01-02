@@ -1,0 +1,10 @@
+== Without Doctor Sick ==
+• What this world would lose without Doctor Sick
+  It brings 3 blocks and 2 items.
+  The game keeps them as unknown ('?') blocks and items. They do nothing until the mod is back.
+• 5 of its blocks, of 1 kinds, stand in the 16 pieces of land that are loaded
+  doctorsick:wrongdrop: 5, the nearest at 3, 132, 3
+  Only loaded land is looked through: there may be more elsewhere.
+• 3 kinds of creature are its own; 0 of them are alive in the loaded land
+  They are gone once their land was loaded without the mod.
+  → Before you take it out, empty its chests and machines and make a copy of the world.

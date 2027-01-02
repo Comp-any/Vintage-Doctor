@@ -1,0 +1,30 @@
+== What took the longest the last time ==
+Loading the world took 42 seconds. The longest step: Server getting the world ready.
+  20.5 s  Server getting the world ready
+  10.0 s  Getting blocks and items ready
+   5.0 s  Reading models
+   4.5 s  Starting mods and reading game files
+   2.0 s  Building the handbook, and joining
+
+== Each mod's own code (timed) ==
+   3.0 s  a (server)
+   0.6 s  b (your game)
+
+== Each mod's blocks, items, models and textures (estimated) ==
+  ~3.8 s  The game itself
+  ~1.2 s  a
+
+== Your last starts ==
+  42.0 s  2027-01-02 10:00, 0 mods
+  30.0 s  2027-01-01 10:00, 4 mods
+
+== What this page can't tell ==
+• Finding files, recipes and sounds aren't split by mod.
+  Work a mod does in the background only counts where the game waits for it.
+  Things a mod adds under the game's own name count as the game's.
+  The first bit of start-up code of mods that start before the doctor is missing.
+  A time with ~ is an estimate: the step's time, shared out by how much of the work was each mod's.
+  Not measured in this version of the game: some place.
+• For mod authors: the slowest part of each mod
+  2.0 s  a: Y
+  0.6 s  b: Z

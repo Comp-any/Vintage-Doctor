@@ -1,0 +1,23 @@
+== What took the longest the last time ==
+The server took 34 seconds to start. The longest step: Starting mods and the land.
+  20.6 s  Starting mods and the land
+   9.0 s  Reading blocks, items and creatures
+   2.2 s  Finding mods and files, patches
+   1.8 s  Reading recipes
+1 more, under half a second each: 0.2 s together.
+
+== Each mod's own code (timed) ==
+No mod's own code took half a second or more.
+
+== Each mod's blocks, items, models and textures (estimated) ==
+  ~8.7 s  The game itself
+1 more, under half a second each: 0.3 s together.
+
+== What this page can't tell ==
+• Finding files, recipes and sounds aren't split by mod.
+  Work a mod does in the background only counts where the game waits for it.
+  Things a mod adds under the game's own name count as the game's.
+  The first bit of start-up code of mods that start before the doctor is missing.
+  A time with ~ is an estimate: the step's time, shared out by how much of the work was each mod's.
+• For mod authors: the slowest part of each mod
+  0.2 s  Vintage Doctor Tests: DoctorTests, Normal

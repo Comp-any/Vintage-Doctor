@@ -1,0 +1,31 @@
+Vintage Doctor 1.26.0 on Vintage Story v1.22.7 (Stable), dedicated server, 2027-01-02 13:20
+Linux (Ubuntu 26.04.1 LTS) [Kernel 7.0.0.1024]; AMD EPYC 7763 64-Core Processor; 15983 MB RAM; .net 10.0.16
+About: Doctor Example 1.0.0 (doctorexample)
+
+== Mods (6) ==
+doctorexample 1.0.0, doctorexamplejson 1.0.0, primitivesurvival 5.1.4, testharness 1.0.0, vintagedoctor 1.26.0
+vintagedoctortests 1.0.0
+
+== Findings ==
+• Doctor Example 1.0.0, by demonic69
+  Mod id doctorexample; Code mod; runs on: Server; file doctorexample
+✓ Everything it needs is there (1).
+  The game: wants 1.22.0 or newer, this is 1.22.7
+• It changes the game's code in 1 place(s), 0 of them shared with other mods
+  SelfTest.SharedPlace: runs after it
+• Nothing out of the ordinary in what Doctor Example is able to do
+• Doctor Example (JSON) and Doctor Example don't get on
+  Nothing is really wrong: the two example mods say they clash so the doctor has a clash to show.
+• Doctor Example: 1 kind(s) of messages from the example mod this session
+⚠ Doctor Example: 3 example pumps are jammed
+  pump at 10 5 10
+  1 message(s) from this mod in the log
+• Doctor Example: 2 example tanks are half empty
+  tank at 10 3 10
+  tank at 12 3 10
+• Doctor Example: The example mod started
+  reported with ReportIncident
+  Last at 2027-01-02 13:20.
+⚠ Doctor Example: An example pump jammed
+  [doctorexample] pump 3 jammed (a made-up warning from the example mod)
+✓ Nothing from Doctor Example in the log this session.

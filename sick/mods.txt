@@ -1,0 +1,23 @@
+total 996
+drwxr-xr-x 6 runner runner   4096 Jan  2 13:21 .
+drwxr-xr-x 5 runner runner   4096 Jan  2 13:21 ..
+-rw-r--r-- 1 runner runner    565 Jan  2 13:21 doctor-sick-backslash.zip
+-rw-r--r-- 1 runner runner    470 Jan  2 13:21 doctor-sick-bundled.zip
+-rw-r--r-- 1 runner runner    248 Jan  2 13:21 doctor-sick-corrupt.zip
+-rw-r--r-- 1 runner runner    431 Jan  2 13:21 doctor-sick-nested.zip
+-rw-r--r-- 1 runner runner    129 Jan  2 13:21 doctor-sick-notamod.zip
+-rw-r--r-- 1 runner runner    817 Jan  2 13:21 doctor-sick-old.zip
+-rw-r--r-- 1 runner runner     18 Jan  2 13:21 doctor-sick-packed.rar
+-rw-r--r-- 1 runner runner    353 Jan  2 13:21 doctor-sick-shared.zip
+-rw-r--r-- 1 runner runner   2494 Jan  2 13:21 doctor-sick-sounds.zip
+-rw-r--r-- 1 runner runner    352 Jan  2 13:21 doctor-sick-straydll.zip
+-rw-r--r-- 1 runner runner    375 Jan  2 13:21 doctor-sick-wrapped.zip
+drwxr-xr-x 2 runner runner   4096 Jan  2 13:21 doctorbags
+drwxr-xr-x 2 runner runner   4096 Jan  2 13:21 doctorcrashy
+-rw-r--r-- 1 runner runner    228 Jan  2 13:21 doctordup_1.0.0.zip
+-rw-r--r-- 1 runner runner    399 Jan  2 13:21 doctordup_1.1.0.zip
+drwxr-xr-x 3 runner runner   4096 Jan  2 13:21 doctorleaky
+drwxr-xr-x 3 runner runner   4096 Jan  2 13:21 doctorsick
+-rw-r--r-- 1 runner runner 187609 Jan  2 13:21 harness.zip
+-rw-r--r-- 1 runner runner 190560 Jan  2 13:21 tests.zip
+-rw-r--r-- 1 runner runner 559709 Jan  2 13:21 vintagedoctor_1.26.0.zip
