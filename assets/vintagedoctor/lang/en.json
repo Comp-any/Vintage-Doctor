@@ -11,6 +11,7 @@
   "gui-scanning-long": "Reading the logs, the Mods folder and the config files...",
   "gui-home": "Check-up",
   "gui-back": "Back",
+  "gui-safety": "Mod safety",
   "gui-copy": "Copy this page",
   "gui-copy-card": "Copy this for a report",
   "gui-copied": "Copied to the clipboard.",

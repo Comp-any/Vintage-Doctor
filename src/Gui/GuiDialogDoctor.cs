@@ -373,7 +373,7 @@ namespace VintageDoctor
             // Run, Back and Copy are all the same width: the widest label plus padding (the game's button grows
             // past a narrower fixed width, which is what made them differ).
             CairoFont buttonFont = CairoFont.SmallButtonText(EnumButtonStyle.Normal);
-            double ButtonW = Math.Max(110, new[] { Lang.Get("vintagedoctor:gui-run"), Lang.Get("vintagedoctor:gui-scanning"), Lang.Get("vintagedoctor:gui-home"), Lang.Get("vintagedoctor:gui-back"), Lang.Get("vintagedoctor:gui-copy") }
+            double ButtonW = Math.Max(110, new[] { Lang.Get("vintagedoctor:gui-run"), Lang.Get("vintagedoctor:gui-scanning"), Lang.Get("vintagedoctor:gui-home"), Lang.Get("vintagedoctor:gui-back"), Lang.Get("vintagedoctor:gui-copy"), Lang.Get("vintagedoctor:gui-safety") }
                 .Max(t => TextWidth(buttonFont, t)) + 30);
             // The list of mods sits between the chips and Run checks again, right-aligned next to Run. With big counts
             // the chips grow into them, so then the two go on a row of their own under the chips.
@@ -382,10 +382,13 @@ namespace VintageDoctor
             CairoFont filterFont = CairoFont.WhiteSmallText();
             double filterW = sections.Count == 0 ? 0 : Math.Min(280, Math.Max(150, filterNames.Max(name => TextWidth(filterFont, name)) + 46));
             double chipsEnd = chips.Count == 0 ? 0 : chips[chips.Count - 1].x + chips[chips.Count - 1].w;
-            bool secondRow = chipsEnd + 12 > Width - ButtonW - 8 - filterW;
+            double besideRun = Width - ButtonW - 8 - (filterW > 0 ? filterW + 8 : 0); // where the list of mods begins, less the gap
+            bool secondRow = chipsEnd + 12 > besideRun - ButtonW;
             double buttonTop = secondRow ? top + 34 : top - 2;
             ElementBounds runBounds = ElementBounds.Fixed(Width - ButtonW, buttonTop, ButtonW, 30);
             ElementBounds filterBounds = ElementBounds.Fixed(Width - ButtonW - 8 - filterW, buttonTop + 1, Math.Max(1, filterW), 28);
+            // Mod safety: at the left of the row of its own, or beside the list of mods when all fit in one row.
+            ElementBounds safetyBounds = ElementBounds.Fixed(secondRow ? 0 : besideRun - ButtonW, buttonTop, ButtonW, 30);
             double barTop = buttonTop + 40;
             ElementBounds barBounds = ElementBounds.Fixed(0, barTop, Width, 6);
 
@@ -403,7 +406,7 @@ namespace VintageDoctor
 
             ElementBounds bgBounds = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
             bgBounds.BothSizing = ElementSizing.FitToChildren;
-            bgBounds.WithChildren(runBounds, filterBounds, barBounds, clipBounds, scrollbarBounds, homeBounds, backBounds, lastBounds, copyBounds);
+            bgBounds.WithChildren(runBounds, filterBounds, safetyBounds, barBounds, clipBounds, scrollbarBounds, homeBounds, backBounds, lastBounds, copyBounds);
             ElementBounds dialogBounds = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle);
 
             composing = true;
@@ -435,6 +438,7 @@ namespace VintageDoctor
             }
             if (sections.Count > 0) c.AddDropDown(filterValues, filterNames, Math.Max(0, Array.IndexOf(filterValues, modFilter ?? "")), OnModFilter, filterBounds, filterFont, "modfilter");
             c.AddSmallButton(busy ? Lang.Get("vintagedoctor:gui-scanning") : Lang.Get("vintagedoctor:gui-run"), OnRun, runBounds, EnumButtonStyle.Normal, "run");
+            c.AddSmallButton(Lang.Get("vintagedoctor:gui-safety"), OnSafety, safetyBounds, EnumButtonStyle.Normal, "safety");
             Canvas(c, barBounds, (ctx, b) => DrawBar(ctx, b, busy ? 0.55 : 1));
 
             // Link-only lines under one heading (the "What are you seeing?" questions, the next steps) become a
@@ -480,6 +484,8 @@ namespace VintageDoctor
             composing = false;
             SingleComposer.GetButton("back").Enabled = history.Count > 0;
             SingleComposer.GetButton("run").Enabled = !busy;
+            CurrentKey(out string topicNow, out _);
+            SingleComposer.GetButton("safety").Enabled = topicNow != Checks.TopicSafety;
             GuiElementScrollbar bar = SingleComposer.GetScrollbar("scrollbar");
             bar?.SetHeights((float)ListHeight, (float)content.fixedHeight);
             scrollContent = content;
@@ -1093,6 +1099,13 @@ namespace VintageDoctor
             replaceNext = true;
             SetBusy(Lang.Get("vintagedoctor:gui-scanning"));
             onAction?.Invoke("open", Pages.Overview, "");
+            return true;
+        }
+
+        /// <summary>The page about what mods' code is able to do.</summary>
+        bool OnSafety()
+        {
+            Act("open", Checks.TopicSafety, "");
             return true;
         }
 

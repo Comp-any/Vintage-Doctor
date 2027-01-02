@@ -2,6 +2,7 @@
 
 ## 1.25.1
 
+- **A "Mod safety" button at the top of the window.** It opens the page about what your mods' code is able to do, from every page. Before, it was a line at the end of the check-up.
 - **No more false alarm about creative tabs.** The doctor said that most tabs differ between your game and the server. It left things with ready-made contents out of the count on the player's side only.
 - **The game's version is the one you play.** The doctor showed the version it was built with (1.22.7 in a 1.22.8 game). Its checks of which game version a mod is for went by that too.
 - **A needed mod that is only switched off is called that.** The game says it is missing, and its download screen says it is already enabled, over and over. The doctor says to switch it on in the Mod Manager.

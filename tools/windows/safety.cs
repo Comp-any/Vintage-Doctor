@@ -58,4 +58,23 @@ static class SafetyWindows
         r.Add(T("cando-noproof"), DoctorLineStyle.Text);
         Open(p, r);
     }
+
+    // The check-up, for the row at the top: the chips, the list of mods, Mod safety and Run checks again.
+    static DoctorReport CheckUp(int fine, int warnings, params string[] mods)
+    {
+        var r = new DoctorReport { Title = T("title"), Key = "overview|" };
+        foreach (string mod in new[] { DoctorReport.GameSection }.Concat(mods))
+        {
+            int from = r.Lines.Count;
+            r.Section(mod == DoctorReport.GameSection ? "The game (Vintage Story 1.22.8)" : mod);
+            for (int i = 0; i < fine; i++) r.Add(DoctorReport.OkMark + " " + mod + ": check " + i + " is fine", DoctorLineStyle.Check);
+            for (int i = 0; i < warnings; i++) r.Add(DoctorReport.WarnMark + " " + mod + ": something to look at, number " + i, DoctorLineStyle.Check);
+            foreach (DoctorLine l in r.Lines.Skip(from)) l.Section = mod;
+        }
+        return r;
+    }
+
+    [Window("checkup-few")] static void Few(Preview p) => Open(p, CheckUp(2, 1, "Carry On"));
+    [Window("checkup-many")] static void Many(Preview p) => Open(p, CheckUp(45, 12, "Carry On", "A Mod With Quite A Long Name For Its Card", "Vintage-E"));
+    [Window("page-without-mods")] static void Plain(Preview p) { var r = new DoctorReport { Title = "Crash reports", Key = "crash|" }; r.Add(DoctorReport.OkMark + " No crash reports", DoctorLineStyle.Check); Open(p, r); }
 }
