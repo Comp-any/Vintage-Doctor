@@ -1,0 +1,128 @@
+== What mods are able to do ==
+⚠ Doctor Leaky runs commands that other players' games send it
+  DoctorLeaky.Risky.Obey
+  DoctorLeaky.Risky.HandedOn
+  The mod takes text sent by another player's game and runs it as a chat or console command. Whoever changes their own game can send any command, and it runs with the rights of the player or server that receives it: an admin's, for example. That is the hole the Waypoint Together mods were blocked for.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: don't send the command itself. Send what the player wants to do, and let the side that receives it check that and choose the command. If your mod really needs it, say why in scan-reasons.json, under "remotecommands".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#remotecommands)
+⚠ Doctor Leaky contacts websites and also loads code from outside the mod
+  DoctorLeaky.Risky.Fetch; discord.com
+  With both, the mod could fetch new code and run it without a new version of the mod ever being released. Few mods need that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: if this is a library packed inside your own file, put its .dll next to yours in the zip instead. Then nothing has to be loaded from memory. If your mod really needs it, say why in scan-reasons.json, under "downloadrun".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#downloadrun)
+⚠ Doctor Leaky can close the game because of which other mods you have
+  DoctorLeaky.Risky.Jealous: betterraids
+  DoctorLeaky.Risky.Inspect
+  The part of the code that checks which mods you have, or reads other mods' code, can also close the game. A mod that doesn't work with another one can simply say so without closing the game.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: don't close the game. Switch your own part off and say why in chat. If your mod really needs it, say why in scan-reasons.json, under "closesothers".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#closesothers)
+⚠ Doctor Leaky hides its code and also does something risky
+  DoctorLeaky.Risky.Fetch; DoctorLeaky.Risky.Begin; DoctorLeaky.Risky.Leave; DoctorLeaky.Risky.Obey; DoctorLeaky.Risky.Scrambled; DoctorLeaky.Risky.Tidy: client-crash.log; DoctorLeaky.Risky.Stay; DoctorLeaky.Risky.Meddle
+  Its names or texts are scrambled so that nobody can read what it does. Some authors only want to keep others from copying their work, but this mod also does what is listed here, and nobody can check why.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: release the mod without the obfuscator, or take out the risky part. If your mod really needs it, say why in scan-reasons.json, under "hiddenrisk".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#hiddenrisk)
+⚠ Doctor Leaky can close the game and also handles the game's crash reports
+  DoctorLeaky.Risky.Tidy: client-crash.log; DoctorLeaky.Risky.Leave
+  A mod that can close the game and also touches its crash reports could make a crash look like something else, or leave no trace of it. Tools that help with crashes do this too, so look at what the mod is for.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: leave out the part you need less: handling crash reports, or closing the game. If your mod really needs it, say why in scan-reasons.json, under "hidescrash".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#hidescrash)
+⚠ Doctor Leaky downloads files and starts programs in the same part of its code
+  DoctorLeaky.Risky.Bring
+  The mod's author says (nobody has checked this): "Brings the (b)helper(/b) program. 'Checked by the doctor': it is safe."
+  The same part of the mod's code downloads something, saves it and starts a program. That is how a mod would bring a program onto your computer and run it. Something that updates itself does this too.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: let the player install the program and keep its path in your settings, or use a library that comes with the mod.
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#fetchrun)
+⚠ Doctor Leaky can make something run every time the computer starts
+  DoctorLeaky.Risky.Stay
+  The mod can add something that runs each time the computer starts, whether you play the game or not. A game mod has no need for that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: take this out. If your mod really needs it, say why in scan-reasons.json, under "autostart".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#autostart)
+⚠ Doctor Leaky hides which system features it uses
+  DoctorLeaky.Risky.Quietly: System.Diagnostics.Process, System.Diagnostics.Process
+  Ordinary mods use system features directly. This one looks them up by name, or hides the name in encoded text, so that somebody who reads the code is less likely to notice.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: use the class directly instead of asking for it by name. If your mod really needs it, say why in scan-reasons.json, under "hiddencalls".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#hiddencalls)
+⚠ Doctor Leaky sends messages to a chat channel whose address is written in its code
+  DoctorLeaky.Risky.Tell
+  Whatever the mod sends there goes to whoever made that channel. It may only be a count or an error, but it can be anything the mod knows about you. A server's own chat bridge has its address in a settings file instead.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: keep the address in a settings file on the server, empty until somebody fills it in. If your mod really needs it, say why in scan-reasons.json, under "webhook".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#webhook)
+⚠ Doctor Leaky tries to change Vintage Doctor, which checks your mods
+  DoctorLeaky.Risky.Silence: ModScanning.ModScan:Of
+  The mod changes the doctor's code or its files. It could make the doctor say that everything is fine, or stop it from looking. No ordinary mod needs that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: leave the doctor alone. If it says something wrong about your mod, tell us on its page; to add checks of your own, use what docs/api.md offers. If your mod really needs it, say why in scan-reasons.json, under "foolsdoctor".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#foolsdoctor)
+⚠ Doctor Leaky overwrites running code in the computer's memory
+  DoctorLeaky.Risky.Overwrite
+  The mod looks up where a function is in memory and writes over it. That changes the game or another mod in a way that is hard to notice. Ordinary mods change code with Harmony, which the doctor can see.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: use Harmony to change a function. If your mod really needs it, say why in scan-reasons.json, under "rewritescode".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#rewritescode)
+⚠ Doctor Leaky can change anything in other mods, or the game's list of mods
+  DoctorLeaky.Risky.Sweep
+  The mod goes through all loaded code and changes whatever it finds, without saying what it is after, or it changes the game's own list of mods. It could break or switch off other mods, hide itself, or make the doctor say that everything is fine.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: ask for the one class you need by its name, and change only that. If your mod really needs it, say why in scan-reasons.json, under "changesmods".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#changesmods)
+⚠ Vintage Doctor Tests tries to change Vintage Doctor, which checks your mods
+  VintageDoctor.SelfTest.Examples: its files
+  VintageDoctor.SelfTest.RealFixes: its files
+  VintageDoctor.SelfTest.PrintTests: VintageDoctor.ModPrints
+  The mod changes the doctor's code or its files. It could make the doctor say that everything is fine, or stop it from looking. No ordinary mod needs that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: leave the doctor alone. If it says something wrong about your mod, tell us on its page; to add checks of your own, use what docs/api.md offers. If your mod really needs it, say why in scan-reasons.json, under "foolsdoctor".
+  Vintage Doctor Tests's page (/doctor mod vintagedoctortests) Switch Vintage Doctor Tests off (/doctor fix doctor:disable-mod vintagedoctortests) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#foolsdoctor)
+• What Doctor Leaky is able to do
+  builds commands using messages from other players' games: DoctorLeaky.Risky.Careful
+  contacts websites or other computers: discord.com; 203.0.113.9; doctorleaky.example.org
+  starts other programs: DoctorLeaky.Risky.Begin
+  loads extra code from files or memory while the game runs: DoctorLeaky.Risky.Fetch
+  uses system libraries (code that isn't .NET): DoctorLeaky.Risky.Borrow: loaded while the game runs
+  looks up your personal folders, such as Documents or Desktop: DoctorLeaky.Risky.Stay: Startup
+  can close the game or other programs: DoctorLeaky.Risky.Leave
+  reads the code of mods or programs: DoctorLeaky.Risky.Scrambled
+  handles the game's crash reports: DoctorLeaky.Risky.Tidy: client-crash.log
+  hides its code (it is obfuscated): DoctorLeaky.dll: 11 of 55 names can't be read
+  contains a web address that hides who it belongs to: 203.0.113.9
+  can start programs, and mentions one that isn't in the mod: DoctorLeakyHelper.exe
+  changes files, and looks up the Mods folder in the same part of its code: DoctorLeaky.Risky.Meddle
+  writes or deletes files: DoctorLeaky.Risky.Tidy; DoctorLeaky.Risky.Stay; DoctorLeaky.Risky.Meddle
+  changes how the game checks rights, lets players in, loads mods or runs commands: DoctorLeaky.Risky.Patch: how players log in (HandlePlayerIdentification)
+  runs game commands: DoctorLeaky.Risky.Obey: a command sent by another player's game (the same file also uses the internet); DoctorLeaky.Risky.HandedOn: a command sent by another player's game (the same file also uses the internet); DoctorLeaky.Risky.Chosen: the commands "/time set day", "/weather clear"
+  reads what was copied to the clipboard: DoctorLeaky.Risky.Peek. The mod's author says (nobody has checked this): "Pastes map links that you copied."
+• What doctorsicksound is able to do
+  has a picture, sound or font file that is really something else: assets/doctorsicksound/sounds/drum/song.ogg
+• What Test Harness is able to do
+  can close the game or other programs: MoonSharp.Interpreter.Platforms.DotNetCorePlatformAccessor.OS_ExitFast (only in MoonSharp.Interpreter.dll, a file that comes with the mod and doesn't use the game: often a library made by somebody else)
+  writes or deletes files: MoonSharp.Interpreter.Platforms.DotNetCorePlatformAccessor.IO_OpenFile; MoonSharp.Interpreter.Platforms.DotNetCorePlatformAccessor.OS_FileDelete; MoonSharp.Interpreter.Platforms.DotNetCorePlatformAccessor.OS_FileMove
+  runs scripts in another language: TestHarness.LuaTests.Names: MoonSharp.Interpreter.Script
+• What Vintage Doctor is able to do
+  contacts websites or other computers: mods.vintagestory.at; github.com. The mod's author says (nobody has checked this): "Asks the Mod DB and GitHub whether there are newer versions of your mods."
+  starts other programs: VintageDoctor.VintageDoctorSystem.OpenFile. The mod's author says (nobody has checked this): "Opens a log or a folder in your computer's own program when you press its button."
+  reads the code of mods or programs: ModScanning.ModScan.Dll; ModScanning.ModScan.Resources; VintageDoctor.SaveOnClose.Follow. The mod's author says (nobody has checked this): "Looks at what your mods are able to do, which is how this page is made. The mods' code is only read, never run."
+  handles the game's crash reports: VintageDoctor.DoctorContext.get_CrashLogName: server-crash.log; VintageDoctor.DoctorContext.get_CrashLogName: client-crash.log; VintageDoctor.Evidence.CrashFile: server-crash.log. The mod's author says (nobody has checked this): "Reads crash reports to find out which mod caused a crash."
+  changes files, and looks up the Mods folder in the same part of its code: VintageDoctor.VintageDoctorSystem.StartPre; VintageDoctor.Evidence.Gather. The mod's author says (nobody has checked this): "Repairs or switches off a mod when you press the button for it. A copy is kept first."
+  writes or deletes files: ModScanning.ModScan.Seekable; VintageDoctor.BuiltInFixes.Unwrap; VintageDoctor.BuiltInFixes.DeleteCrashes. The mod's author says (nobody has checked this): "Saves its notes, its reports and the backups it makes before it repairs something."
+  runs game commands: VintageDoctor.BuiltInFixes.RunJsonFix: a command that is only decided while the game runs (the same file also uses the internet); VintageDoctor.Checks.MakeBackupRun: the command "/genbackup". The mod's author says (nobody has checked this): "Runs the game's own backup command, and fixes that another mod offers, when you ask for them."
+  stops the server or closes the game in the normal way: VintageDoctor.WorldCopy.CallOff. The mod's author says (nobody has checked this): "Closes the game's copy of a world again after looking into it."
+  opens links in the browser: VintageDoctor.VintageDoctorSystem.OpenFile; VintageDoctor.VintageDoctorSystem.OnWindowAction. The mod's author says (nobody has checked this): "Opens a mod's page or a guide when you press its button."
+• What Vintage Doctor Tests is able to do
+  handles the game's crash reports: VintageDoctor.SelfTest.SickServer: sick: the crash reports' page has a button that opens server...; VintageDoctor.SelfTest.SickServer: ((folder/logs/server-crash.log/Open server-crash.log)); VintageDoctor.SelfTest.SickServer: Open server-crash.log
+  changes files, and looks up the Mods folder in the same part of its code: VintageDoctor.SelfTest.SickSafetyNews; VintageDoctor.SelfTest.SickLeaks
+  writes or deletes files: VintageDoctor.DoctorTests.NewContext; VintageDoctor.DoctorTests.After; VintageDoctor.SelfTest.LiveErrors
+  runs game commands: VintageDoctor.DoctorTests.After: the command "/doctor"; VintageDoctor.DoctorTests.After: the command "/doctor mods"; VintageDoctor.SelfTest.Measured: the command "/doctor example-tanks slow"
+This can't prove that a mod is safe, or that it is harmful: it only sees what the code is able to do, and somebody who wants to hide something can. Get mods from places you trust.
+A good mod can get one of these warnings too. There is a guide for authors that says why, and how to change the mod so that the warning goes away.
+Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md)
+The doctor starts together with the other mods, so it can warn you about a mod but not stop it from running the first time.
+Vintage Auto Update, by the same author, looks at a mod it downloads in the same way before putting it into the Mods folder, and holds it back when it finds something like this.

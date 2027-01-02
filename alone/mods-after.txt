@@ -1,0 +1,11 @@
+total 3996
+drwxr-xr-x  4 runner runner    4096 Jan  2 07:28 .
+drwxr-xr-x 13 runner runner    4096 Jan  2 07:29 ..
+-rw-r--r--  1 runner runner  678559 Jan  2 07:28 CarryOn-1.22.0_v2.0.0.zip
+-rw-r--r--  1 runner runner  193299 Jan  2 07:28 configlib_1.13.2.zip
+drwxr-xr-x  2 runner runner    4096 Jan  2 07:28 doctorexample
+drwxr-xr-x  3 runner runner    4096 Jan  2 07:28 doctorexamplejson
+-rw-r--r--  1 runner runner  187617 Jan  2 07:28 harness.zip
+-rw-r--r--  1 runner runner 2274231 Jan  2 07:28 primitivesurvival_5.1.4.zip
+-rw-r--r--  1 runner runner  185306 Jan  2 07:28 tests.zip
+-rw-r--r--  1 runner runner  541335 Jan  2 07:28 vintagedoctor_1.25.0.zip

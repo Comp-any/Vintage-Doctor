@@ -1,0 +1,34 @@
+== Is the server keeping up? ==
+⚠ The server is falling behind: a tick every 47.8 ms (21 a second), 3 long pauses in the last 10 minutes (the worst 4007 ms)
+  The world moves in steps ('ticks'), 33 ms apart when all is well. When a step takes longer, everything stutters at once: animals jump, doors open late, blocks you break come back for a moment.
+  → Press the measuring button: after 20 seconds this page shows what the time went on, by part of the game and by mod.
+  Last minute: average 47.8 ms, 95% under 34 ms, worst 4007 ms (365 ticks).
+  The game itself logged 3 tick(s) over half a second this session (the worst 4005 ms; 3 in the last 10 minutes).
+  Measure where the time goes (20 seconds) (/doctor fix doctor:profile 20)
+⚠ Doctor Crashy held the server up 1 time(s), for up to 4 seconds
+  2027-01-02 07:30:33, 4 seconds: Doctor Crashy was at work in DoctorCrashy.DoctorCrashySystem.StartServerSide
+  While the server stood still, this code was the one whose turn it was in nearly every look. Everybody on the server waits meanwhile.
+  → Look for an update of Doctor Crashy, or tell its author, with these lines.
+✓ 157 creatures and things loaded (0 items on the ground), 88 chunks, 0 player(s).
+  Most of: doctorleaky:raider 141, game:hare 3, game:chicken 3, game:fox 2, game:bear 2, game:raccoon 2, game:wolf 2, game:deer 1, game:trader 1
+  88 chunks loaded for 0 player(s).
+✓ Memory: the game holds 1.2 GB of the 15.6 GB it can use.
+  764.9 MB in the game's own objects; 13 full clean-ups so far; 4 processor threads.
+
+== Where the server's time goes ==
+• Nothing measured yet.
+  The game can time every part of a tick: creatures, each kind of machine and block that does something, each mod's own work. The doctor switches that on, adds it up, and switches it off again. Each side measures itself: the button on your game's half times your game's frames, the one on the server's half the server's ticks. It runs for that many seconds of real time, so a game that lags fits fewer ticks into it, and the slow ones show as the time they took: that is what it is for. The window counts down while it runs.
+  Measure where the time goes (20 seconds) (/doctor fix doctor:profile 20)
+• Where by far the most stands together: 1 place(s)
+  15, 118, 15: 1 machines and containers, 141 creatures, 0 dropped items, 0 lights (most of all doctorleaky:raider: 141)
+  Each is a column of land 32 blocks wide, by its middle. Much in one place needn't be slow: the measured run says what really costs time.
+
+== How long making new land takes ==
+• How long making new land takes hasn't been measured this session.
+  A measured run has the game make a few pieces of land far from anyone, times every step the game and the mods take in it, and throws the land away again: nothing is saved and nothing in the world changes. It takes a few seconds, during which new land for players has to wait.
+  Measure making land (/doctor fix doctor:landmeasure)
+
+== Network traffic ==
+✓ Network: sending 0 B/s and receiving 0 B/s on average over the last 14 s, 0 player(s) online.
+  Since the server started: sent 1 KB, received 1 KB. Busiest second of the last minute: sent 0 B/s, received 0 B/s.
+  The network page (/doctor network)

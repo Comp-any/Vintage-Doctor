@@ -1,0 +1,31 @@
+== Vintage Doctor ==
+• Vintage Doctor 1.25.0, by demonic69
+  Mod id vintagedoctor; Code mod; runs on: Universal; file vintagedoctor_1.25.0.zip
+  Works out what's wrong with your game and your mods, and fixes what it can: crashes traced to the mod that caused them, mods that failed to start or were left out, errors in the log by mod, broken config files and mod zips, lag measured by mod, clashing keys …
+  Its website (https://github.com/Comp-any/Vintage-Doctor) Find Vintage Doctor on the Mod DB (https://mods.vintagestory.at/list/mod?text=Vintage%20Doctor)
+✓ Everything it needs is there (1).
+  The game: wants 1.22.0 or newer, this is 1.22.7
+Needed by: Vintage Doctor Tests
+✓ Its config file(s) read fine: vintagedoctor.json
+  If the mod acts oddly after an update, an old config is a common reason: starting it afresh puts every setting back to the mod's defaults (the old file is kept in the doctor's backups).
+  Start vintagedoctor.json afresh (the old one is kept) (/doctor fix doctor:reset-config vintagedoctor.json)
+• What Vintage Doctor is able to do
+  contacts websites or other computers: mods.vintagestory.at; github.com. The mod's author says (nobody has checked this): "Asks the Mod DB and GitHub whether there are newer versions of your mods."
+  starts other programs: VintageDoctor.VintageDoctorSystem.OpenFile. The mod's author says (nobody has checked this): "Opens a log or a folder in your computer's own program when you press its button."
+  reads the code of mods or programs: ModScanning.ModScan.Dll; ModScanning.ModScan.Resources; VintageDoctor.SaveOnClose.Follow. The mod's author says (nobody has checked this): "Looks at what your mods are able to do, which is how this page is made. The mods' code is only read, never run."
+  handles the game's crash reports: VintageDoctor.DoctorContext.get_CrashLogName: server-crash.log; VintageDoctor.DoctorContext.get_CrashLogName: client-crash.log; VintageDoctor.Evidence.CrashFile: server-crash.log; VintageDoctor.Evidence.CrashFile: client-crash.log. The mod's author says (nobody has checked this): "Reads crash reports to find out which mod caused a crash."
+  changes files, and looks up the Mods folder in the same part of its code: VintageDoctor.VintageDoctorSystem.StartPre; VintageDoctor.Evidence.Gather. The mod's author says (nobody has checked this): "Repairs or switches off a mod when you press the button for it. A copy is kept first."
+  writes or deletes files: ModScanning.ModScan.Seekable; VintageDoctor.BuiltInFixes.Unwrap; VintageDoctor.BuiltInFixes.DeleteCrashes; VintageDoctor.Checks.MoveMarks; VintageDoctor.Pages.BugReport; VintageDoctor.VintageDoctorSystem.SaveText; VintageDoctor.BackupLook.WhatIsWrong; VintageDoctor.CrashScan.Read. The mod's author says (nobody has checked this): "Saves its notes, its reports and the backups it makes before it repairs something."
+  runs game commands: VintageDoctor.BuiltInFixes.RunJsonFix: a command that is only decided while the game runs (the same file also uses the internet); VintageDoctor.Checks.MakeBackupRun: the command "/genbackup". The mod's author says (nobody has checked this): "Runs the game's own backup command, and fixes that another mod offers, when you ask for them."
+  stops the server or closes the game in the normal way: VintageDoctor.WorldCopy.CallOff. The mod's author says (nobody has checked this): "Closes the game's copy of a world again after looking into it."
+  opens links in the browser: VintageDoctor.VintageDoctorSystem.OpenFile; VintageDoctor.VintageDoctorSystem.OnWindowAction. The mod's author says (nobody has checked this): "Opens a mod's page or a guide when you press its button."
+  Read from the mod's files, without running them. These are things its code can do, not things it did wrong: many good mods open a web page or start a program.
+
+== Errors and warnings from Vintage Doctor ==
+0 kind(s) of errors (0 line(s)) and 2 kind(s) of warnings (3 line(s)) in server-main.log, most frequent first. The same message counts once however often it was written.
+• Vintage Doctor: 0 kind(s) of errors, 2 kind(s) of warnings
+  ×2 [Warning] [vintagedoctor] guestmod said it would deliver 'guest-notes' later and didn't in time.
+  [Warning] [vintagedoctor] A mod offered a page with the id 'crash', which is taken by the doctor itself or has characters other than a-z, 0-9 and '-'. It was left out.
+
+== Next ==
+A report about Vintage Doctor (/doctor bugreport vintagedoctor) What would be lost without Vintage Doctor? (/doctor without vintagedoctor) Every mod at a glance (/doctor mods) Back to the check-up (/doctor)

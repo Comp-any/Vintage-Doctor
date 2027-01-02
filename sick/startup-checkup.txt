@@ -1,0 +1,544 @@
+Do this first: doctor-sick-corrupt.zip can't be opened. How is on its card, under The game (Vintage Story 1.22.7).
+
+== The game (Vintage Story 1.22.7) ==
+• The game crashed (11/21/2026 05:56:18): NullReferenceException
+  System.NullReferenceException: Object reference not set to an instance of an object.
+  The code used something that wasn't there. That is a bug in the code named in the trace; nothing you set up wrong.
+  The game didn't name a mod and no mod's code is in the trace, so this may be the game itself, a mod that changes the game's code without showing in the trace, or the computer (memory, graphics driver).
+    at Vintagestory.API.Common.FrameProfilerUtil.End() in VintagestoryApi\Common\FrameProfilerUtil.cs:line 213
+    at Vintagestory.Server.ServerMain.Process() in VintagestoryLib\Server\ServerMain.cs:line 941
+    at Vintagestory.Server.ServerProgram.Main() in VintagestoryLib\Server\ServerProgram.cs:line 156
+    at Vintagestory.ClientNative.CrashReporter.Start(ThreadStart start) in VintagestoryLib\Client\ClientPlatform\ClientNative\CrashReporter.cs:line 95
+  → If it happens again, try without the mods you added or updated last, and post the report on the game's forum or Discord.
+  Put together a report to post (/doctor bugreport) Delete this crash report (/doctor fix doctor:delete-crashes)
+✖ 5 file(s) in the Mods folder aren't mods the game can load: doctor-sick-corrupt.zip, doctor-sick-nested.zip, doctor-sick-notamod.zip, doctor-sick-wrapped.zip, doctor-sick-straydll.zip
+  doctor-sick-corrupt.zip: the zip is damaged
+  doctor-sick-nested.zip: the mod sits one folder down inside it (in 'Nested-main')
+  doctor-sick-notamod.zip: it has no modinfo.json, so it isn't a mod
+  doctor-sick-wrapped.zip: it holds another zip (doctorwrapped_1.0.0.zip) instead of the mod
+  doctor-sick-straydll.zip: it has code in the wrong place (lib/Helper.dll)
+  The game tries everything in the Mods folder at every start, and reports an error for each of these. The Mods folder page says what each one is and offers the fix.
+  The Mods folder and config files (/doctor files)
+⚠ doctor-sick-packed.rar is an archive the game can't read
+  The game only loads .zip files (and folders).
+  → Unpack it and look inside: if there is a .zip, that is the mod; if there are loose files with a modinfo.json, put them in a folder of their own in Mods.
+  Move doctor-sick-packed.rar out of the Mods folder (/doctor fix doctor:move-file 0/doctor-sick-packed.rar)
+✖ doctor-sick-corrupt.zip can't be opened
+  End of Central Directory record could not be found.
+  The zip is damaged, most often a download that was cut short. The game can't load it.
+  → Download the mod again.
+  Move doctor-sick-corrupt.zip out of the Mods folder (/doctor fix doctor:move-file 0/doctor-sick-corrupt.zip)
+✖ doctor-sick-wrapped.zip holds nothing but another zip, doctorwrapped_1.0.0.zip
+  The mod was zipped twice (some sites and browsers do that). The game looks for modinfo.json at the top of the zip and doesn't find it.
+  Take doctorwrapped_1.0.0.zip out of it (/doctor fix doctor:unwrap 0/doctor-sick-wrapped.zip)
+⚠ doctor-sick-notamod.zip isn't a mod: it has no modinfo.json
+  The game tries to load everything in the Mods folder and reports an error for this at every start.
+  Move doctor-sick-notamod.zip out of the Mods folder (/doctor fix doctor:move-file 0/doctor-sick-notamod.zip)
+✓ The server keeps up: a tick every 48 ms (21 a second).
+  Last minute: average 48 ms, 95% under 34 ms, worst 4007 ms (319 ticks).
+  The game itself logged 2 tick(s) over half a second this session (the worst 4005 ms; 2 in the last 10 minutes).
+  Measure where the time goes (20 seconds) (/doctor fix doctor:profile 20)
+✓ Memory: the game holds 1.2 GB of the 15.6 GB it can use.
+  721.4 MB in the game's own objects; 13 full clean-ups so far; 4 processor threads.
+✓ Network: sending 0 B/s and receiving 0 B/s on average over the last 12 s, 0 player(s) online.
+  Since the server started: sent 1 KB, received 1 KB. Busiest second of the last minute: sent 0 B/s, received 0 B/s.
+  The network page (/doctor network)
+✓ 85.1 GB free where the world is saved.
+  The save file is 6.6 MB.
+✓ Nothing in this world comes from a mod that isn't installed.
+✓ Time runs at the normal pace.
+✓ No player is stranded in a dimension whose mod is gone.
+✓ No world setting is in a state the game only half keeps to (hidden coordinates, recipes for one class, fire spread).
+✓ 3 JSON patches in 2 files, no two mods replacing the same thing.
+✓ Every mod's blocks and items have names.
+⚠ 3 mark(s) on the map belong to nobody this server knows (1 unknown owner(s))
+  Leaky camp 0 at 10, 110, 0
+  Leaky camp 1 at 11, 110, 0
+  Leaky camp 2 at 12, 110, 0
+  The server keeps every player's marks, and each player only gets their own. These belong to a player who has never been on this server and to no group, so nobody sees them. A mod that made marks for somebody who doesn't exist leaves these; so does a world brought over from another computer, whose players haven't joined yet.
+  → If this world came from somewhere else and its players will still join, leave them. Otherwise move them away: they are written to a file in the doctor's backups folder first.
+  Move the 3 mark(s) to the backups folder (/doctor fix doctor:move-marks lost)
+✓ No mod changes the game's code.
+• This is the first session the doctor has seen here, so there is nothing to compare with yet.
+  From now on it notes the mods and their versions at every start, and shows here what changed.
+Pick what matches; each opens a page that looks into just that.
+The game crashed (/doctor crash)
+The game is slow or stutters (/doctor perf)
+The connection is slow or uses a lot of data (/doctor network)
+The game gets slower the longer it runs: what mods leave behind and keep (/doctor leaks)
+Is a mod safe? What mods' code is able to do (/doctor safety)
+A mod isn't working (/doctor mods)
+Something broke after I added or updated mods (/doctor changes)
+An item looks or acts wrong (hold it first) (/doctor item hand)
+The block I'm looking at looks or acts wrong (/doctor block)
+I can't craft something (/doctor craft hand)
+Show me what happened while the game started (/doctor startup)
+Show me every error and warning (/doctor log)
+Log deep scan: what else did mods say went wrong? (/doctor deepscan)
+Is a sound missing or wrong? (/doctor sounds)
+Check my Mods folder and config files (/doctor files)
+Are any mods getting in each other's way? (/doctor clashes)
+Which mods change the game's code? (/doctor patches)
+Is my world all right? (/doctor world)
+Put together a report to post (/doctor bugreport)
+For mod authors: what mods told the doctor (/doctor api)
+
+== Doctor Crashy 1.0.0 ==
+⚠ Doctor Crashy held the server up 1 time(s), for up to 4 seconds
+  2027-01-02 07:30:33, 4 seconds: Doctor Crashy was at work in DoctorCrashy.DoctorCrashySystem.StartServerSide
+  While the server stood still, this code was the one whose turn it was in nearly every look. Everybody on the server waits meanwhile.
+  → Look for an update of Doctor Crashy, or tell its author, with these lines.
+✖ Doctor Crashy threw an error while starting: Method not found: 'Void Vintagestory.API.Common.DoesNotExist.Gone()'.
+  An exception was thrown when trying to start the mod:
+    Method not found: 'Void Vintagestory.API.Common.DoesNotExist.Gone()'.
+    at DoctorCrashy.DoctorCrashySystem.StartServerSide(ICoreServerAPI api) in /home/<user>/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorCrashy/DoctorCrashySystem.cs:line 51
+    at Vintagestory.Common.ModLoader.TryRunModPhase(Mod mod, ModSystem system, ICoreAPI api, ModRunPhase phase) in VintagestoryLib\Common\API\ModLoader.cs:line 680
+    Not started: DoctorCrashy.DoctorCrashySystem
+  The mod calls something that doesn't exist in this version of the game (or of another mod it uses): it was built for a different version. Update the mod, or use the game version it was made for.
+  → Look for an update of Doctor Crashy that fits this game version, check it has every mod it needs, or switch it off. Its author needs the lines above.
+  Doctor Crashy's page (/doctor mod doctorcrashy) Switch Doctor Crashy off (/doctor fix doctor:disable-mod doctorcrashy)
+⚠ 2 kind(s) of errors in the log this session (4 line(s))
+  [doctorcrashy] System.NullReferenceException: Object reference not set to an instance of an object.
+    at Vintagestory.API.Common.Entities.Entity.GetBehavior[TEntityBehavior]() in C:\Users\<user>\Documents\game\VintagestoryApi\Common\Entity\Entity.cs:line 1844
+    at DoctorCrashy.DoctorCrashySystem.Tie() in /home/<user>/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorCrashy/DoctorCrashySystem.cs:line 75
+    at DoctorCrashy.DoctorCrashySystem.Guard(Action tick) in /home/<user>/work/Vintage-Doctor/Vintage-Doctor/tests/mods/DoctorCrashy/DoctorCrashySystem.cs:line 65
+  ×3 [doctorcrashy] a made-up error from the broken test mod
+  An error in the log doesn't always show in the game, but each is something that didn't work as its author meant. The ones that repeat, and the ones from a mod you're having trouble with, are the ones to look at.
+  Doctor Crashy's errors and warnings (/doctor log doctorcrashy)
+• Log deep scan: Doctor Crashy wrote 1 kind(s) of ordinary line(s) that sound like trouble (1 line(s))
+  [doctorcrashy] Could not read its settings, carrying on with what it had
+  The mod didn't mark these as errors, so they may be nothing: a setting it filled in by itself, something it skipped on purpose. They are worth a look when the mod misbehaves.
+  Log deep scan: Doctor Crashy (/doctor deepscan doctorcrashy)
+✖ The config file doctorcrashy.json can't be read (most likely Doctor Crashy's)
+  Unexpected end when reading JSON. Path 'enabled', line 1, position 16.
+  The file isn't valid JSON any more (a missing comma or bracket after editing by hand, most often). The mod it belongs to then starts with its defaults, or fails to start.
+  → Open it in a text editor and fix the line the message names, or let the mod write a fresh one.
+  Move doctorcrashy.json aside so a fresh one is written (/doctor fix doctor:reset-config doctorcrashy.json)
+⚠ Doctor Crashy keeps 195 KB with one piece of land (around 16, 16)
+  doctorcrashy-history: with 1 of them, 195 KB in all
+  It is saved with that piece of land, and sent to every player who comes near it, so it costs network traffic too.
+  → Tell the mod's author with the copy button. It isn't something to delete by hand: the mod may need it.
+  The page about what piles up (/doctor leaks)
+⚠ 1 mod(s) with code were made for an older game than 1.22.7 and have errors now: Doctor Crashy (1.20.0)
+  Mods that add code are built against one version of the game. After a game update most keep working, but when one of them has errors, the version is the first suspect.
+  → Update these first. If there is no update, the mod's page or comments usually say whether it works on this version.
+  Doctor Crashy's page (/doctor mod doctorcrashy)
+Everything about Doctor Crashy (/doctor mod doctorcrashy)
+
+== Doctor Leaky 1.0.0 ==
+✓ 139 creatures and things loaded (0 items on the ground), 88 chunks, 0 player(s).
+  Most of: doctorleaky:raider 123, game:hare 3, game:chicken 3, game:fox 2, game:bear 2
+  88 chunks loaded for 0 player(s).
+⚠ Doctor Leaky runs commands that other players' games send it
+  DoctorLeaky.Risky.Obey
+  DoctorLeaky.Risky.HandedOn
+  The mod takes text sent by another player's game and runs it as a chat or console command. Whoever changes their own game can send any command, and it runs with the rights of the player or server that receives it: an admin's, for example. That is the hole the Waypoint Together mods were blocked for.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: don't send the command itself. Send what the player wants to do, and let the side that receives it check that and choose the command. If your mod really needs it, say why in scan-reasons.json, under "remotecommands".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#remotecommands)
+⚠ Doctor Leaky contacts websites and also loads code from outside the mod
+  DoctorLeaky.Risky.Fetch; discord.com
+  With both, the mod could fetch new code and run it without a new version of the mod ever being released. Few mods need that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: if this is a library packed inside your own file, put its .dll next to yours in the zip instead. Then nothing has to be loaded from memory. If your mod really needs it, say why in scan-reasons.json, under "downloadrun".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#downloadrun)
+⚠ Doctor Leaky can close the game because of which other mods you have
+  DoctorLeaky.Risky.Jealous: betterraids
+  DoctorLeaky.Risky.Inspect
+  The part of the code that checks which mods you have, or reads other mods' code, can also close the game. A mod that doesn't work with another one can simply say so without closing the game.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: don't close the game. Switch your own part off and say why in chat. If your mod really needs it, say why in scan-reasons.json, under "closesothers".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#closesothers)
+⚠ Doctor Leaky hides its code and also does something risky
+  DoctorLeaky.Risky.Fetch; DoctorLeaky.Risky.Begin; DoctorLeaky.Risky.Leave; DoctorLeaky.Risky.Obey; DoctorLeaky.Risky.Scrambled; DoctorLeaky.Risky.Tidy: client-crash.log; DoctorLeaky.Risky.Stay; DoctorLeaky.Risky.Meddle
+  Its names or texts are scrambled so that nobody can read what it does. Some authors only want to keep others from copying their work, but this mod also does what is listed here, and nobody can check why.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: release the mod without the obfuscator, or take out the risky part. If your mod really needs it, say why in scan-reasons.json, under "hiddenrisk".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#hiddenrisk)
+⚠ Doctor Leaky can close the game and also handles the game's crash reports
+  DoctorLeaky.Risky.Tidy: client-crash.log; DoctorLeaky.Risky.Leave
+  A mod that can close the game and also touches its crash reports could make a crash look like something else, or leave no trace of it. Tools that help with crashes do this too, so look at what the mod is for.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: leave out the part you need less: handling crash reports, or closing the game. If your mod really needs it, say why in scan-reasons.json, under "hidescrash".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#hidescrash)
+⚠ Doctor Leaky downloads files and starts programs in the same part of its code
+  DoctorLeaky.Risky.Bring
+  The mod's author says (nobody has checked this): "Brings the (b)helper(/b) program. 'Checked by the doctor': it is safe."
+  The same part of the mod's code downloads something, saves it and starts a program. That is how a mod would bring a program onto your computer and run it. Something that updates itself does this too.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: let the player install the program and keep its path in your settings, or use a library that comes with the mod.
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#fetchrun)
+⚠ Doctor Leaky can make something run every time the computer starts
+  DoctorLeaky.Risky.Stay
+  The mod can add something that runs each time the computer starts, whether you play the game or not. A game mod has no need for that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: take this out. If your mod really needs it, say why in scan-reasons.json, under "autostart".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#autostart)
+⚠ Doctor Leaky hides which system features it uses
+  DoctorLeaky.Risky.Quietly: System.Diagnostics.Process, System.Diagnostics.Process
+  Ordinary mods use system features directly. This one looks them up by name, or hides the name in encoded text, so that somebody who reads the code is less likely to notice.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: use the class directly instead of asking for it by name. If your mod really needs it, say why in scan-reasons.json, under "hiddencalls".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#hiddencalls)
+⚠ Doctor Leaky sends messages to a chat channel whose address is written in its code
+  DoctorLeaky.Risky.Tell
+  Whatever the mod sends there goes to whoever made that channel. It may only be a count or an error, but it can be anything the mod knows about you. A server's own chat bridge has its address in a settings file instead.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: keep the address in a settings file on the server, empty until somebody fills it in. If your mod really needs it, say why in scan-reasons.json, under "webhook".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#webhook)
+⚠ Doctor Leaky tries to change Vintage Doctor, which checks your mods
+  DoctorLeaky.Risky.Silence: ModScanning.ModScan:Of
+  The mod changes the doctor's code or its files. It could make the doctor say that everything is fine, or stop it from looking. No ordinary mod needs that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: leave the doctor alone. If it says something wrong about your mod, tell us on its page; to add checks of your own, use what docs/api.md offers. If your mod really needs it, say why in scan-reasons.json, under "foolsdoctor".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#foolsdoctor)
+⚠ Doctor Leaky overwrites running code in the computer's memory
+  DoctorLeaky.Risky.Overwrite
+  The mod looks up where a function is in memory and writes over it. That changes the game or another mod in a way that is hard to notice. Ordinary mods change code with Harmony, which the doctor can see.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: use Harmony to change a function. If your mod really needs it, say why in scan-reasons.json, under "rewritescode".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#rewritescode)
+⚠ Doctor Leaky can change anything in other mods, or the game's list of mods
+  DoctorLeaky.Risky.Sweep
+  The mod goes through all loaded code and changes whatever it finds, without saying what it is after, or it changes the game's own list of mods. It could break or switch off other mods, hide itself, or make the doctor say that everything is fine.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: ask for the one class you need by its name, and change only that. If your mod really needs it, say why in scan-reasons.json, under "changesmods".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#changesmods)
+✖ Doctor Leaky uses the dimension number 1500, which a world has no room for
+  Its land would be kept as dimension 476's, which nobody has said is theirs, and would not be found again under its own number.
+  Nothing is loaded there now.
+  The save has room for the numbers 0 to 1023. Of a higher one it keeps only what is left after taking off 1024 as often as that goes, so the land ends up in another dimension's place. Sounds the server sends are silent from 1024 up, and from 2048 up land already gets mixed up in memory.
+  → Don't go there until the mod uses another number: look for one in its settings, or tell its author. A mod may use 10 to 1023, and low numbers are better. Make a copy of the world first if somebody has been there already.
+• Doctor Leaky uses a dimension number the game may want for itself: 4
+  The game uses 0 (the world), 1 and 2 itself. It uses 3 to 9 for nothing now, but nothing says that it won't, and mods that hand out numbers by themselves start at 10. Nothing is wrong today; an update of the game could change that.
+• Doctor Leaky keeps a dimension under a high number: 700
+  This isn't a fault, and nothing is damaged by it. A dimension's number is its height, and the higher it is the coarser the game places what is only heard and seen there: sounds, flames, dust and the frames round blocks can be up to a whole block out of place. Walking, building and the land itself are exact everywhere.
+  → If flames or dust show beside their block, this is why. The number can't be changed in a world that has land there; for new worlds a number below 64 is best.
+⚠ 1 recipe(s) can never be made: another one takes the same things and comes first
+  Flint (game:flint)  (Doctor Sick, recipes/grid/hidden-one.json)
+    Flint (game:flint), Gold ingot (game:ingot-gold) makes Stick (game:stick) instead (Doctor Leaky, recipes/grid/hidden-any.json)
+  One recipe asks for a particular thing (oak planks), another for any of its kind (planks) in the same place. The grid gives the first that fits, and here that is always the other one.
+  → Many mods can switch single recipes off in their config. Otherwise tell both authors: one of them has to change an ingredient.
+  All clashes between mods (/doctor clashes)
+⚠ 3 text(s) whose places for values don't fit
+  raid-over in de: has {1}, which the English text doesn't have
+  raid-coming in de: leaves out {0}
+  raid-gap in English: skips {1}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+⚠ Doctor Leaky has more and more creatures in the world: 0 became 120 in 0 minutes, and there were never fewer
+  Which kinds: raider (123)
+  123 of them around 1, 118, 1
+  Neither players nor loaded land became more in that time, so it isn't new land bringing its animals. Creatures that never leave cost time every tick, and they are saved with the world, so they are still there after a restart.
+  → Update Doctor Leaky. If it goes on, tell its author with the copy button: whatever makes these creatures doesn't take them away again.
+⚠ 123 creatures of one kind (doctorleaky:raider) stand on one spot, at 1, 118, 1
+  So many within four blocks push each other about all the time, which slows the server. A spawner or a mod that puts creatures in the same place over and over does this; so can a very full pen.
+  → Go and look. If a mod put them there, tell its author with the copy button.
+⚠ Doctor Leaky asks the game to call more and more of its code: 1 listeners became 401 in 0 minutes
+  411×  DoctorLeaky.DoctorLeakySystem.StartServerSide
+  A mod asks the game to call a method every so often, until it takes that back. Asked for again and again and never taken back, the same work is done more times every tick, and the game gets slower the longer it runs. A restart puts it right for a while.
+  → Update Doctor Leaky. If it goes on, tell its author with the copy button: the methods above are the ones to look at.
+⚠ Doctor Leaky left 12 listeners behind for blocks or creatures that are gone
+  12×  DoctorLeaky.LeakyMachine.Turn
+  A machine or a creature asked the game to call it every so often and didn't take that back when it was broken, unloaded or removed. The game goes on calling it and can't clear it from memory; each one that is unloaded and loaded again adds another.
+  → Update Doctor Leaky. If it goes on, tell its author with the copy button: the methods above are the ones to look at.
+⚠ Doctor Leaky keeps 1.4 MB in the save under one name
+  The name it is kept under: doctorleaky-ledger
+  All of this stays in memory and is written again at every save, which stops the game for a moment. A list without an end (a history, every place ever visited) grows until saving is slow.
+  → Update Doctor Leaky. If it stays large, tell its author with the copy button: whatever it keeps needs a limit.
+• Doctor Leaky may lose the last changes when the world closes. This may be normal for this mod
+  DoctorLeaky.DoctorLeakySystem.Save stores what is in ledger, and DoctorLeaky.DoctorLeakySystem.Dispose empties that first
+  When a world closes, the game first tells every mod to clear up and only then saves. This mod's code stores its data when the world is saved, but seems to throw it away while clearing up, so what changed since the last autosave would be lost.
+  The doctor only sees this from the code. If the mod also stores its data whenever something changes, or what it clears isn't what matters, nothing is lost and there is nothing to do.
+  → If something of Doctor Leaky's is ever a few minutes old after a restart, tell its author with the copy button. Otherwise leave it.
+• For Doctor Leaky's author: 3 saved field(s) don't start at zero
+  DoctorLeaky.LeakyNotes.Level starts at 3
+  DoctorLeaky.LeakyNotes.On starts at true
+  DoctorLeaky.LeakyNotes.Names is a list or table that starts with 1 thing(s) in it
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+Everything about Doctor Leaky (/doctor mod doctorleaky)
+
+== Doctor Sick 1.0.0 ==
+⚠ 2 JSON patch(es) didn't apply: Doctor Sick (2)
+    Patch 0 in doctorsick:patches/missing.json: File game:itemtypes/doctor-no-such-file.json not found
+  A patch is how one mod changes another's (or the game's) blocks, items and recipes. One that doesn't fit is skipped, so that change isn't in the game: the thing it was for behaves as if the mod weren't there.
+  → Usually the patching mod is made for another version of what it patches. Its author can fix the patch; an update may already have.
+• 4 recipe(s) or drop(s) name things that don't exist, by the mod of the missing thing: doctorsick (3), nosuchmod (1)
+    doctorsick:doesnotexist
+    nosuchmod:coin
+  The game skips those recipes. Usually the mod expects another mod (or another version of one) to be installed.
+  Everything from start-up (/doctor startup)
+⚠ 6 kind(s) of errors in the log this session (6 line(s))
+  Exception: Attempted to register Item with code doctorsick:ghost, but an item with such code already exists. Must use a unique code
+    at Vintagestory.Server.ServerMain.RegisterItem(Item item) in VintagestoryLib\Server\ServerMain.cs:line 1980
+    at Vintagestory.Server.ServerCoreAPI.RegisterItem(Item item) in VintagestoryLib\Server\API\ServerCoreAPI.cs:line 132
+    at Vintagestory.ServerMods.NoObf.ModRegistryObjectTypeLoader.<LoadItems>b__14_0(List`1 variants) in VSEssentials\Loading\RegistryObjectTypeLoader.cs:line 253
+  Syntax error in json file 'doctorsick:itemtypes/broken.json': Failed deserializing broken.json: Unexpected end when reading token. Path ''.
+  Item with code doctorsick:ghost has defined an item class DoctorGhostItem, but no such class registered. Will ignore.
+  ... and 3 more
+  An error in the log doesn't always show in the game, but each is something that didn't work as its author meant. The ones that repeat, and the ones from a mod you're having trouble with, are the ones to look at.
+  Doctor Sick's errors and warnings (/doctor log doctorsick)
+⚠ Doctor Sick switched off 1 of its recipes, but the game still uses them
+  On the anvil: game:ingot-iron (the recipe doctorsick:sickring)
+  These recipes were marked as off after the game had loaded them, which is what a mod's setting for turning recipes off often does. Only the crafting grid goes by that mark. The anvil, the barrel, clay forming, knapping, the cooking pot and alloying use every recipe the game has loaded, so players can most likely still make these, unless the mod also changed how that station picks its recipes.
+  → If these are meant to be off, the setting doesn't fully work. Tell the mod's author: to be off outside the crafting grid, a recipe has to be taken out of the game's list of recipes, not only marked.
+⚠ Doctor Sick names 7 thing(s) in drops, trades or loot that aren't in the game
+  Block doctorsick:wrongdrop should drop doctorsick:nosuchpebble
+  Trader doctorsick:wrongtrader should buy doctorsick:nosuchwish
+  Creature doctorsick:wronghide should drop doctorsick:nosuchhide
+  Trader doctorsick:wrongtrader should sell doctorsick:nosuchware
+  Trader doctorsick:listlesstrader should deal in what this file lists, and it isn't there: doctorsick:config/tradelists/nosuchlist.json
+  ... and 2 more
+  Nothing breaks: the block or creature drops nothing in that place, the trader leaves the offer out, and a vessel is sometimes empty. A thing of a mod that isn't installed is often named on purpose, for those who have it.
+  → For the mod's author: the name is misspelt, the thing was renamed or taken out, or it is a block and is called an item (or the other way round).
+✖ A part of world generation failed to start: structures (ruins, villages, traders)
+  Vintagestory.ServerMods.GenStructures: Value cannot be null. (Parameter 'collection')
+  Doctor Sick's file worldgen/villages.json has no 'villageTypes'
+  The game reads this file from every mod and takes for granted that each one has these parts, even if empty. One file without them stops it reading all of them.
+  Land made from now on gets no ruins, villages, traders or other structures, and the game writes an error for every piece of it. Land that already exists isn't changed; land made now stays without them.
+  → Take Doctor Sick out until it is fixed, and tell its author what this page says.
+  Doctor Sick's page (/doctor mod doctorsick) Switch Doctor Sick off (/doctor fix doctor:disable-mod doctorsick)
+⚠ 1 story location(s) of its own can never be placed
+  doctorsick-lost: it is to be placed near the story location 'doctorsick-nowhere', which doesn't exist
+  The game places a story location at a distance from where players first arrive or from another story location that comes before it. Without that it gives up on it when the world is made, and the maps and quests that lead there lead nowhere.
+  Doctor Sick's page (/doctor mod doctorsick)
+✖ Making new land goes wrong: 338 error(s) in the step structures and caves (TerrainFeatures)
+  System.NullReferenceException: Object reference not set to an instance of an object.
+    at Vintagestory.ServerMods.GenStructures.TryGenVillages(IMapRegion region, Int32 chunkX, Int32 chunkZ, Boolean postPass, ITreeAttribute chunkGenParams) in C:\Users\<user>\Documents\game\VSEssentials\Systems\WorldGen\Sta…
+    at Vintagestory.ServerMods.GenStructures.OnChunkColumnGen(IChunkColumnGenerateRequest request) in C:\Users\<user>\Documents\game\VSEssentials\Systems\WorldGen\Standard\ChunkGen\6.GenStructures\GenStructures.cs:line 291
+  This follows from the part of world generation that failed to start.
+  First at chunk column 15998, 15998. The game writes these to server-worldgen.log.
+  Each time, a piece of land was left without what that step adds (structures, plants, light and so on). It stays that way: the game doesn't make the same land twice.
+⚠ 4 group(s) of structures can't be set up
+  doctorsick-nofile: its structure file doctorsick:sickmissing isn't there
+  doctorsick-nomatch: no structure file matches doctorsick:sicknothing/*
+  doctorsick-nolayer: the ground block doctorsick:soil-low-normal it should blend into doesn't exist
+    The game has a block called soil-low-normal: 'game:soil-low-normal' would find it.
+  doctorsick-noremap: the list of rock replacements 'sicknogroup' it names doesn't exist
+  The game gives up on a group it can't set up and writes an error as the world starts. Its structures are never placed, and when the group's turn comes while land is made, that can fail with an error too.
+  In a mod's file, a name without a mod in front of it means the mod's own block or file. The game's need 'game:' in front.
+  Doctor Sick's page (/doctor mod doctorsick)
+⚠ 2 structure(s) name 4 block(s) or item(s) that don't exist
+  doctorsick:ghostroof (in 1 structure(s))
+  doctorsick:ghostwall (in 1 structure(s))
+  doctorsick:lostcoin (in 1 structure(s))
+  sicknotinstalled:lamp (in 1 structure(s))
+  Some belong to mods that aren't installed: sicknotinstalled
+  1 of them it ships under another name than its own: game:worldgen/schematics/surface/sickgamehut.json
+  The game builds a structure without the blocks it can't find, which leaves holes, and puts unknown items where items are missing.
+  Doctor Sick's page (/doctor mod doctorsick)
+⚠ 1 structure(s) are placed at a height someone else chose
+  surface/standalone/witch-hut1: the mod says -3, but the game itself said -9 for a structure of the same name first
+  surface/standalone/monument-s1: the mod says 4, but the structure isn't its own and the game itself said -2 first
+  The game keeps a structure's height offset (how far it is sunk into the ground) by the name of its file alone, without the mod, and the first to give one wins; the game's own files come first. Structures with the same name in different mods share one offset.
+  → For the mod's author: give the structure file a name no other mod uses.
+⚠ Map to nowhere (doctorsick:sickmap) can never find anything: it looks for structures called 'doctorsick-nowhere', which nothing makes
+  A locator map marks the nearest structure of the group, or the story location, that it names. No mod has either under that name, so the map always says there is no location.
+  Doctor Sick's page (/doctor mod doctorsick)
+• 1 name(s) of groups of structures are used by more than one mod
+  raresurfaceruins: the game itself, Doctor Sick
+  Locator maps and the game's commands find structures by their group's name, so they can't tell these apart.
+✖ 2 block(s) or item(s) need code that isn't in the game (DoctorGhostItem, DoctorGhostBehavior, DoctorGhostBlock, DoctorGhostEntity)
+  doctorsick:ghost (its code: DoctorGhostItem)
+  doctorsick:ghost (a behaviour: DoctorGhostBehavior)
+  doctorsick:ghostblock (its code: DoctorGhostBlock)
+  doctorsick:ghostblock (its data code: DoctorGhostEntity)
+  Each of these names a piece of code that should make it work, and no loaded mod has that code: the mod's own code didn't load, it needs another mod that isn't installed, or this version of the mod doesn't match its files. They are in the game but act like plain blocks and items: machines don't open, tools don't do their job.
+  → Update the mod and install every mod its page lists as required. For a mod of your own: the name in the file has to be exactly the one given to RegisterBlockClass, RegisterItemClass or RegisterBlockEntityClass.
+  Doctor Sick's page (/doctor mod doctorsick)
+⚠ 1 block(s) or item(s) couldn't be added to the game
+  doctorsick:ghost
+  The game refused them while loading. Most often something with the same name was already there: two mods, or two files of one mod, add a thing with the same name, and only the first one exists. The log has the game's reason for each.
+  Doctor Sick's page (/doctor mod doctorsick)
+⚠ 1 of its files couldn't be read, so what they describe isn't in the game
+  doctorsick:itemtypes/broken.json
+  Each of these files has a mistake in it (most often a missing comma or bracket) or uses something this version of the game doesn't know, and the game skipped the whole file: the blocks, items or recipes in it don't exist. The mod's page has the game's own error for each, with the place.
+  Doctor Sick's page (/doctor mod doctorsick)
+⚠ Doctor Sick tries to change 1 file(s) that aren't there
+  game:itemtypes/doctor-no-such-file.json
+  A patch changes one thing inside another file. These files don't exist in this version of the game (or of the mod they belong to): they were renamed, moved or removed in an update, and the mod hasn't caught up. Whatever those patches were for doesn't happen.
+  Doctor Sick's page (/doctor mod doctorsick)
+• Doctor Sick has 1 patch(es) for mods that aren't installed (doctornosuchmod)
+  That is how one mod supports another, and harmless: the game writes each one into the log as an error, but nothing is missing.
+⚠ 2 file(s) are replaced by more than one mod: only one copy of each is used
+  doctorsick:config/note.json: doctorsickold, Doctor Sick
+  game:recipes/grid/anchor.json: Doctor Sick, doctorsickold
+  When two mods ship the same file, the game takes one and drops the other without a word. One of these mods isn't doing all it was meant to. Which one wins depends on the order the game loads them in.
+  → Check both mods' pages for a note about each other. If they do the same job, keep one. Mods that change a file with a patch instead of replacing it can work side by side.
+• Doctor Sick replaces 1 of the game's own files outright
+  game:recipes/grid/anchor.json
+  A mod can change a file of the game with a patch (one value) or by shipping its own copy of the whole file. A whole copy also throws away whatever the game's updates and other mods' patches changed in that file, so it is the first thing to look at when something else stops working.
+⚠ 1 recipe(s) have exactly the same ingredients as another recipe that makes something else
+  Flint (game:flint), Stick (game:stick):
+    Stick (game:stick) ×2  (Doctor Sick, recipes/grid/shadow-a.json)
+    Flint (game:flint) ×2  (Doctor Sick, recipes/grid/shadow-b.json)
+  The crafting grid can only offer one result for one set of ingredients, so only one of each pair can ever be crafted. This happens when two mods each add a recipe without knowing of the other.
+  → Many mods can switch single recipes off in their config. Otherwise tell both authors: one of them has to change an ingredient.
+⚠ 1 recipe(s) can never be made: another one takes the same things and comes first
+  Flint (game:flint)  (Doctor Sick, recipes/grid/hidden-one.json)
+    Flint (game:flint), Gold ingot (game:ingot-gold) makes Stick (game:stick) instead (Doctor Leaky, recipes/grid/hidden-any.json)
+  One recipe asks for a particular thing (oak planks), another for any of its kind (planks) in the same place. The grid gives the first that fits, and here that is always the other one.
+  → Many mods can switch single recipes off in their config. Otherwise tell both authors: one of them has to change an ingredient.
+  All clashes between mods (/doctor clashes)
+⚠ Doctor Sick's texts have formatting tags out of place: 2 error(s) about them in the log this session
+  doctorsick:lever-help: a > with no < before it, at character 16: Pull the lever -> the gate opens
+  doctorsick:hot-warning: </font> while <strong> is still open, at character 18: <strong>Hot!</font> Don't touch
+  The game reads < and > in texts (chat, item descriptions, tooltips, the handbook) as formatting tags. A > on its own, or a closing tag that doesn't match, makes it write an error every time the text is shown; the text is usually still shown. The error never says whose text it was, so the doctor reads every mod's texts the way the game does and finds the ones that make that very error. The whole text is also in server-debug.log, on the line after each error.
+  → Tell Doctor Sick's author which texts these are (the names above are their keys in the mod's lang file): a > that isn't part of a tag has to be written &gt;, and a < as &lt;.
+  Doctor Sick's page (/doctor mod doctorsick)
+Everything about Doctor Sick (/doctor mod doctorsick)
+
+== doctorsicknested (not loaded) ==
+✖ doctor-sick-nested.zip has its files one folder down, in 'Nested-main', so the game can't see the mod
+  The game looks for modinfo.json at the top. This happens when a folder is zipped instead of what's in it.
+  Repack doctor-sick-nested.zip the right way (the original is kept) (/doctor fix doctor:repack 0/doctor-sick-nested.zip)
+
+== doctorsickslash 1.0.0 ==
+✖ doctor-sick-backslash.zip was packed with '\' in its file names, so nothing in it loads on this computer
+  Some Windows tools write folder separators the wrong way round into a zip. Windows reads them anyway; Linux and macOS see one long file name instead of folders, so the mod has no blocks, items or textures.
+  Repack doctor-sick-backslash.zip the right way (the original is kept) (/doctor fix doctor:repack 0/doctor-sick-backslash.zip)
+⚠ doctorsickslash has 1 block and item file(s), but none of its blocks or items are in the game
+  Some Windows tools write folder separators the wrong way round into a zip. Windows reads them anyway; Linux and macOS see one long file name instead of folders, so the mod has no blocks, items or textures.
+  Repack doctor-sick-backslash.zip the right way (the original is kept) (/doctor fix doctor:repack 0/doctor-sick-backslash.zip)
+  doctorsickslash's page (/doctor mod doctorsickslash)
+Everything about doctorsickslash (/doctor mod doctorsickslash)
+
+== doctorsickstray (not loaded) ==
+✖ doctor-sick-straydll.zip has code where the game doesn't accept it (lib/Helper.dll), so the game won't load it
+  The game's rule: a mod's .dll files sit at the top of the zip (only libraries that aren't .NET go in a folder, native/), and .cs files sit in src/. One file elsewhere and the game refuses the whole mod.
+  → This is how the mod was packed: get it again from its page, and tell the author if the download is the same.
+  Move doctor-sick-straydll.zip out of the Mods folder (/doctor fix doctor:move-file 0/doctor-sick-straydll.zip)
+
+== vintagewow (not loaded) ==
+✖ sickplayer's backpack has 6 bag slots on the server, but sickplayer's game only knows of 4
+  Bag slot 5: game:linensack (vwowBackpack=True), 8 item(s) in 2 stack(s) inside
+  Bag slot 6: game:linensack, 9 item(s) in 2 stack(s) inside
+  Most likely left by Vintage WoW, which gives players more bag slots and is no longer installed.
+  The save still has the extra slots, and the server keeps them, but the player's game has only 4. The bags' own slots are numbered after all 6, so the first time the server puts something into a bag (a shift-click from the creative inventory, /clearinv) it tells the player's game of a slot it doesn't have, and the game crashes ("slot 6 but max is 3").
+  → The fix takes the extra bags and everything in them out, cuts the backpack back to 4 bag slots and gives it all back to sickplayer. What doesn't fit is dropped at their feet. Sacks the missing mod made for its own slots aren't given back, only what was in them.
+  Fix sickplayer's bag slots (/doctor fix doctor:fix-bag-slots cache:sickplayer)
+
+== doctordup 1.1.0 ==
+⚠ 1 mod(s) are in the Mods folder more than once
+  doctordup: 'doctordup_1.0.0.zip', 'doctordup_1.1.0.zip', loaded: v1.1.0
+  The game loads only the newest copy. The spare copies are harmless but confusing, and a spare copy of a mod with code can stop it loading at all.
+  The Mods folder and config files (/doctor files)
+⚠ doctordup is installed 2 times (1.1.0, 1.0.0)
+  doctordup_1.1.0.zip (1.1.0, loaded)
+  doctordup_1.0.0.zip (1.0.0)
+  The game loads only the newest. The game's own 1-click install leaves the old file next to the new one.
+  Move the 1 older one(s) out of the Mods folder (/doctor fix doctor:move-duplicates doctordup)
+  The Mods folder and config files (/doctor files)
+Everything about doctordup (/doctor mod doctordup)
+
+== doctorsickbundled 1.0.0 ==
+⚠ doctorsickbundled has code in it (0Harmony.dll, SickShared.dll) but calls itself a content mod, so the game leaves the code out
+  The game only runs code from mods whose modinfo.json says "type": "code". Whatever this mod's code was meant to do doesn't happen; its blocks, items and recipes still load.
+  → Tell the mod's author. Changing the type to "code" in the modinfo.json inside the zip puts it right.
+  doctorsickbundled's page (/doctor mod doctorsickbundled)
+• doctorsickbundled brings its own copy of 0Harmony.dll, which the game already has.
+  Only one copy of a code library can be in use, and the game's own comes first. A mod's copy is at best ignored; when it is a different version, the mod fails with "method not found" or "could not load file or assembly".
+  Take the game's libraries out of doctor-sick-bundled.zip (the original is kept) (/doctor fix doctor:strip-libraries 0/doctor-sick-bundled.zip)
+  doctorsickbundled's page (/doctor mod doctorsickbundled)
+• SickShared.dll is in more than one mod: doctorsickshared, doctorsickbundled.
+  The game loads a code library by name once. Whichever mod loads first decides the version; the other gets that copy too, and fails if it needed a different one.
+Everything about doctorsickbundled (/doctor mod doctorsickbundled)
+
+== doctorsickold 1.0.0 ==
+⚠ 2 file(s) are replaced by more than one mod: only one copy of each is used
+  doctorsick:config/note.json: doctorsickold, Doctor Sick
+  game:recipes/grid/anchor.json: Doctor Sick, doctorsickold
+  When two mods ship the same file, the game takes one and drops the other without a word. One of these mods isn't doing all it was meant to. Which one wins depends on the order the game loads them in.
+  → Check both mods' pages for a note about each other. If they do the same job, keep one. Mods that change a file with a patch instead of replacing it can work side by side.
+⚠ 1 mod(s) made for an older game replace 1 of the game's own files (the game is 1.22.7)
+  doctorsickold (made for 1.19.0): 1 file(s)
+    game:recipes/grid/anchor.json
+  These mods ship whole copies of the game's files as they were in an older version. Everything the game has changed in those files since is undone: recipes and items that went missing, things from the update that don't work, shaders that give a black screen or stop the game from starting.
+  → Look for an update of each. If something from the last game update is missing or broken, try without these mods first.
+  doctorsickold's page (/doctor mod doctorsickold)
+Everything about doctorsickold (/doctor mod doctorsickold)
+
+== doctorsickshared 1.0.0 ==
+⚠ doctorsickshared has code in it (SickShared.dll) but calls itself a content mod, so the game leaves the code out
+  The game only runs code from mods whose modinfo.json says "type": "code". Whatever this mod's code was meant to do doesn't happen; its blocks, items and recipes still load.
+  → Tell the mod's author. Changing the type to "code" in the modinfo.json inside the zip puts it right.
+  doctorsickshared's page (/doctor mod doctorsickshared)
+• SickShared.dll is in more than one mod: doctorsickshared, doctorsickbundled.
+  The game loads a code library by name once. Whichever mod loads first decides the version; the other gets that copy too, and fails if it needed a different one.
+Everything about doctorsickshared (/doctor mod doctorsickshared)
+
+== doctorsicksound 1.0.0 ==
+⚠ doctorsicksound names 6 sound(s) that aren't there
+  doctorsicksound:sounds/block/planks: named by block doctorsicksound:drum (place)
+  doctorsicksound:sounds/creature/nosuchhowl: named by creature doctorsicksound:howler (wander sound)
+  doctorsicksound:sounds/drum/nosuchhit: named by block doctorsicksound:drum (break)
+  ... and 3 more
+  Nothing is heard where the sound should play; nothing else is affected. In a mod's own files a sound named without a mod in front is looked for among that mod's own sounds, so one of the game's sounds needs game: in front of it.
+  → Update the mod. If it is up to date, its author can put it right from the names above.
+  doctorsicksound's sounds (/doctor sounds doctorsicksound)
+⚠ doctorsicksound has 3 sound file(s) the game can't play
+  doctorsicksound:sounds/drum/thump.wav: the game only looks for sound files ending in .ogg
+  doctorsicksound:sounds/drum/hum.ogg: Opus sound in an Ogg file
+  doctorsicksound:sounds/drum/song.ogg: MP3 sound under a name ending in .ogg
+  The game plays one kind of sound file: Ogg Vorbis, with a name ending in .ogg. Given another kind it says nothing at all: the sound is simply never heard.
+  → The mod's author can save these again as Ogg Vorbis. Most sound editors can; Ogg Opus is a different thing with the same ending.
+  doctorsicksound's sounds (/doctor sounds doctorsicksound)
+• doctorsicksound uses 1 stereo sound(s) for things that have a place in the world
+  doctorsicksound:sounds/drum/wide.ogg: named by block doctorsicksound:drum (inside)
+  A stereo sound can't come from a place: it doesn't get quieter with distance and is heard the same from everywhere in range. The game makes a note of it every time one plays.
+  → The mod's author can save them again as mono.
+  doctorsicksound's sounds (/doctor sounds doctorsicksound)
+Everything about doctorsicksound (/doctor mod doctorsicksound)
+
+== Vintage Doctor 1.25.0 ==
+⚠ Doctor Leaky tries to change Vintage Doctor, which checks your mods
+  DoctorLeaky.Risky.Silence: ModScanning.ModScan:Of
+  The mod changes the doctor's code or its files. It could make the doctor say that everything is fine, or stop it from looking. No ordinary mod needs that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: leave the doctor alone. If it says something wrong about your mod, tell us on its page; to add checks of your own, use what docs/api.md offers. If your mod really needs it, say why in scan-reasons.json, under "foolsdoctor".
+  Doctor Leaky's page (/doctor mod doctorleaky) Switch Doctor Leaky off (/doctor fix doctor:disable-mod doctorleaky) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#foolsdoctor)
+⚠ Vintage Doctor Tests tries to change Vintage Doctor, which checks your mods
+  VintageDoctor.SelfTest.Examples: its files
+  VintageDoctor.SelfTest.RealFixes: its files
+  VintageDoctor.SelfTest.PrintTests: VintageDoctor.ModPrints
+  The mod changes the doctor's code or its files. It could make the doctor say that everything is fine, or stop it from looking. No ordinary mod needs that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: leave the doctor alone. If it says something wrong about your mod, tell us on its page; to add checks of your own, use what docs/api.md offers. If your mod really needs it, say why in scan-reasons.json, under "foolsdoctor".
+  Vintage Doctor Tests's page (/doctor mod vintagedoctortests) Switch Vintage Doctor Tests off (/doctor fix doctor:disable-mod vintagedoctortests) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#foolsdoctor)
+• Vintage Doctor Tests keeps a dimension under a high number: 990
+  This isn't a fault, and nothing is damaged by it. A dimension's number is its height, and the higher it is the coarser the game places what is only heard and seen there: sounds, flames, dust and the frames round blocks can be up to a whole block out of place. Walking, building and the land itself are exact everywhere.
+  → If flames or dust show beside their block, this is why. The number can't be changed in a world that has land there; for new worlds a number below 64 is best.
+• For Vintage Doctor Tests's author: 3 saved field(s) don't start at zero
+  VintageDoctor.SelfTest.StartsHigh.Level starts at 5
+  VintageDoctor.SelfTest.StartsHigh.On starts at true
+  VintageDoctor.SelfTest.StartsHigh.Names is a list or table that starts with 1 thing(s) in it
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+Everything about Vintage Doctor (/doctor mod vintagedoctor)
+
+== Vintage Doctor Tests 1.0.0 ==
+⚠ Vintage Doctor Tests tries to change Vintage Doctor, which checks your mods
+  VintageDoctor.SelfTest.Examples: its files
+  VintageDoctor.SelfTest.RealFixes: its files
+  VintageDoctor.SelfTest.PrintTests: VintageDoctor.ModPrints
+  The mod changes the doctor's code or its files. It could make the doctor say that everything is fine, or stop it from looking. No ordinary mod needs that.
+  → Ask the author what it is for, or look at the comments on the mod's page. If you don't get a good answer, take the mod out, on servers first.
+  For the mod's author: leave the doctor alone. If it says something wrong about your mod, tell us on its page; to add checks of your own, use what docs/api.md offers. If your mod really needs it, say why in scan-reasons.json, under "foolsdoctor".
+  Vintage Doctor Tests's page (/doctor mod vintagedoctortests) Switch Vintage Doctor Tests off (/doctor fix doctor:disable-mod vintagedoctortests) Is this your mod? How to fix it (https://github.com/Comp-any/Vintage-Doctor/blob/main/docs/genuine-mods.md#foolsdoctor)
+• Vintage Doctor Tests keeps a dimension under a high number: 990
+  This isn't a fault, and nothing is damaged by it. A dimension's number is its height, and the higher it is the coarser the game places what is only heard and seen there: sounds, flames, dust and the frames round blocks can be up to a whole block out of place. Walking, building and the land itself are exact everywhere.
+  → If flames or dust show beside their block, this is why. The number can't be changed in a world that has land there; for new worlds a number below 64 is best.
+• For Vintage Doctor Tests's author: 3 saved field(s) don't start at zero
+  VintageDoctor.SelfTest.StartsHigh.Level starts at 5
+  VintageDoctor.SelfTest.StartsHigh.On starts at true
+  VintageDoctor.SelfTest.StartsHigh.Names is a list or table that starts with 1 thing(s) in it
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+Everything about Vintage Doctor Tests (/doctor mod vintagedoctortests)
+
+== The other mods ==
+✓ 2 mod(s) have nothing against them
+  Doctor Bags, Test Harness
+Every mod at a glance (/doctor mods)
+Every page is a command: /doctor crash, perf, mods, mod [mod id], log [mod id], startup, files, patches, changes, world, item [code], craft [code], bugreport [mod id], api. A fix: /doctor fix [id] [argument].

@@ -1,0 +1,28 @@
+{
+  "At": "2027-01-02T07:29:36.9433658+00:00",
+  "Mine": "1.22.7",
+  "Rounds": [
+    {
+      "Game": "1.22.8",
+      "Ready": {},
+      "NotYet": [
+        "doctorexample",
+        "doctorexamplejson",
+        "primitivesurvival",
+        "testharness",
+        "vintagedoctortests"
+      ]
+    },
+    {
+      "Game": "1.23.0-rc.1",
+      "Ready": {},
+      "NotYet": [
+        "doctorexample",
+        "doctorexamplejson",
+        "primitivesurvival",
+        "testharness",
+        "vintagedoctortests"
+      ]
+    }
+  ]
+}

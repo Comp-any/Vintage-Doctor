@@ -1,0 +1,219 @@
+{
+  "doctorbags": {
+    "Version": "1.0.0",
+    "Seen": "2026-12-03 10:00",
+    "Files": {},
+    "Abilities": [],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "doctorcrashy": {
+    "Version": "1.0.0",
+    "Seen": "2026-12-03 10:00",
+    "Files": {},
+    "Abilities": [],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "doctordup": {
+    "Version": "1.1.0",
+    "Seen": "2026-12-03 10:00",
+    "Files": {
+      "1.1.0": "27F1075872F7AB71713E20E4D18FACC3583BF9A794122EB6401A9EB1665BB1B8"
+    },
+    "Abilities": [],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "doctorleaky": {
+    "Version": "1.0.0",
+    "Seen": "2026-12-03 10:00",
+    "Files": {
+      "1.0.0": "two"
+    },
+    "Abilities": [
+      "remotecommands",
+      "downloadrun",
+      "closesothers",
+      "hiddenrisk",
+      "hidescrash",
+      "fetchrun",
+      "autostart",
+      "hiddencalls",
+      "webhook",
+      "foolsdoctor",
+      "rewritescode",
+      "changesmods",
+      "partcommands",
+      "web",
+      "programs",
+      "loadcode",
+      "native",
+      "userfolders",
+      "closes",
+      "readscode",
+      "crashlogs",
+      "hidden",
+      "oddaddress",
+      "outsideprogram",
+      "modfiles",
+      "files",
+      "patchesgame",
+      "commands",
+      "clipboard",
+      "rights",
+      "server"
+    ],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "doctorsick": {
+    "Version": "1.0.0",
+    "Seen": "2026-12-03 10:00",
+    "Files": {},
+    "Abilities": [],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "doctorsickbundled": {
+    "Version": "1.0.0",
+    "Seen": "2026-12-03 10:00",
+    "Files": {
+      "1.0.0": "9BB56094B406A81DF7418DA0602A2314AA3EB948D11FAA4198584DEFCF88E6C0"
+    },
+    "Abilities": [],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "doctorsickold": {
+    "Version": "1.0.0",
+    "Seen": "2026-12-03 10:00",
+    "Files": {
+      "1.0.0": "A4D2B95BA99BA7745CC3B3CF424C0F55DB38CAEB34FFD4813E0071679265AF36"
+    },
+    "Abilities": [],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "doctorsickshared": {
+    "Version": "1.0.0",
+    "Seen": "2026-12-03 10:00",
+    "Files": {
+      "1.0.0": "FA37F5A2BF4225C70347E232C8EE685636C03FA5E620BE29D83460A0A66922BF"
+    },
+    "Abilities": [],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "doctorsickslash": {
+    "Version": "1.0.0",
+    "Seen": "2026-12-03 10:00",
+    "Files": {
+      "1.0.0": "0FDE32D32B2BEC9174F99BC53C97B6BFF5E7D69E0803C695FAD7763459E9FC0E"
+    },
+    "Abilities": [],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "doctorsicksound": {
+    "Version": "1.0.0",
+    "Seen": "2026-12-03 10:00",
+    "Files": {
+      "1.0.0": "CB6563CA7953D3473BF04B26B7017CA5FD55F155593A5E80949C7F5A3E12BA4F"
+    },
+    "Abilities": [
+      "wrongkind"
+    ],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "testharness": {
+    "Version": "1.0.0",
+    "Seen": "2026-12-03 10:00",
+    "Files": {
+      "1.0.0": "2EDE843BF5DCAEA3274FF7954CB3B5DCF660E139D75ED519F395427A3ED1736B"
+    },
+    "Abilities": [
+      "closes",
+      "files",
+      "scriptengine"
+    ],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "vintagedoctor": {
+    "Version": "1.25.0",
+    "Seen": "2026-12-03 10:00",
+    "Files": {
+      "1.25.0": "58D3D83A3636FF964369BCC063396A622A076C4ADAB6163FBCD2455B725166C7"
+    },
+    "Abilities": [
+      "web",
+      "programs",
+      "readscode",
+      "crashlogs",
+      "modfiles",
+      "files",
+      "commands",
+      "stops",
+      "openslink"
+    ],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  },
+  "vintagedoctortests": {
+    "Version": "1.0.0",
+    "Seen": "2026-12-03 10:00",
+    "Files": {
+      "1.0.0": "06C6DDE0E968A9939F22CA33B5DC4E47F57345ADED7C83D2F2395D6946C424F3"
+    },
+    "Abilities": [
+      "foolsdoctor",
+      "crashlogs",
+      "modfiles",
+      "files",
+      "commands"
+    ],
+    "Scan": 8,
+    "Whole": true,
+    "New": [],
+    "NewSince": null,
+    "Changed": null
+  }
+}

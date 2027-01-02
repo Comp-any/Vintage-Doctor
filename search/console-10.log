@@ -1,0 +1,54 @@
+2.1.2027 07:35:38 [Server Notification] Server logger started.
+2.1.2027 07:35:38 [Server Notification] Game Version: v1.22.7 (Stable)
+2.1.2027 07:35:39 [Server Notification] C# Framework: .net 10.0.16
+2.1.2027 07:35:39 [Server Notification] Zstd Version: 1.5.7
+2.1.2027 07:35:39 [Server Notification] Operating System: Linux (Ubuntu 26.04.1 LTS) [Kernel 7.0.0.1024]
+2.1.2027 07:35:39 [Server Notification] CPU Cores: 4
+2.1.2027 07:35:39 [Server Notification] CPU: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+2.1.2027 07:35:39 [Server Notification] Available RAM: 15982 MB
+2.1.2027 07:35:39 [Server Event] Launching server...
+2.1.2027 07:35:39 [Server Event] Server v1.22.7, network v1.22.6, api v1.22.0
+2.1.2027 07:35:39 [Server Notification] Entering runphase Initialization
+2.1.2027 07:35:39 [Server Event] Loading configuration...
+2.1.2027 07:35:39 [Server Notification] Entering runphase Configuration
+2.1.2027 07:35:39 [Server Notification] Loading savegame
+2.1.2027 07:35:39 [Server Notification] Loaded existing save game data. Playstyle: surviveandbuild, Playstyle Lang code: surviveandbuild-bands, WorldType: standard
+2.1.2027 07:35:39 [Server Notification] Savegame ~/work/Vintage-Doctor/Vintage-Doctor/data-search/Saves/default.vcdbs loaded
+2.1.2027 07:35:39 [Server Notification] World size = 1024000 256 1024000
+2.1.2027 07:35:39 [Server Notification] Start discovering assets
+2.1.2027 07:35:39 [Server Notification] Found 2 base assets in category blocktypes
+2.1.2027 07:35:39 [Server Notification] Found 0 base assets in category itemtypes
+2.1.2027 07:35:39 [Server Notification] Found 35 base assets in category lang
+2.1.2027 07:35:39 [Server Notification] Found 0 base assets in category patches
+2.1.2027 07:35:39 [Server Notification] Found 24 base assets in category config
+2.1.2027 07:35:39 [Server Notification] Found 0 base assets in category worldproperties
+2.1.2027 07:35:39 [Server Notification] Found 1 base assets in category sounds
+2.1.2027 07:35:39 [Server Notification] Found 230 base assets in category shapes
+2.1.2027 07:35:39 [Server Notification] Found 21 base assets in category textures
+2.1.2027 07:35:39 [Server Notification] Found 0 base assets in category recipes
+2.1.2027 07:35:39 [Server Notification] Found 0 base assets in category worldgen
+2.1.2027 07:35:39 [Server Notification] Found 3 base assets in category entities
+2.1.2027 07:35:39 [Server Notification] Found 316 base assets in total
+2.1.2027 07:35:39 [Server Event] Building assets...
+2.1.2027 07:35:39 [Server Notification] Entering runphase LoadAssets
+2.1.2027 07:35:39 [Server Notification] Will search the following paths for mods:
+2.1.2027 07:35:39 [Server Notification]     ~/work/Vintage-Doctor/Vintage-Doctor/vsdata-game/Mods
+2.1.2027 07:35:39 [Server Notification]     ~/work/Vintage-Doctor/Vintage-Doctor/data-search/Mods
+2.1.2027 07:35:39 [Server Notification] Found 10 mods (2 disabled)
+2.1.2027 07:35:39 [Server Notification] Mods, sorted by dependency: game, halfa, halfb, halfc, halflib, vintagedoctor, creative, survival
+2.1.2027 07:35:39 [Server Notification] Instantiated 149 mod systems from 8 enabled mods
+2.1.2027 07:35:39 [Server Notification] External Origins in load order: modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vsdata-game/assets/creative/, modorigin@~/work/Vintage-Doctor/Vintage-Doctor/vsdata-game/assets/survival/, mod@vintagedoctor_1.25.0.zip
+2.1.2027 07:35:39 [Server Notification] Found 541 external assets in category blocktypes
+2.1.2027 07:35:39 [Server Notification] Found 315 external assets in category itemtypes
+2.1.2027 07:35:39 [Server Notification] Found 1 external assets in category lang
+2.1.2027 07:35:39 [Server Notification] Found 10 external assets in category patches
+2.1.2027 07:35:39 [Server Notification] Found 129 external assets in category config
+2.1.2027 07:35:39 [Server Notification] Found 25 external assets in category worldproperties
+2.1.2027 07:35:39 [Server Notification] Found 1 external assets in category sounds
+2.1.2027 07:35:39 [Server Notification] Found 6123 external assets in category shapes
+2.1.2027 07:35:39 [Server Notification] Found 25 external assets in category textures
+2.1.2027 07:35:39 [Server Notification] Found 419 external assets in category recipes
+2.1.2027 07:35:39 [Server Notification] Found 1455 external assets in category worldgen
+2.1.2027 07:35:39 [Server Notification] Found 74 external assets in category entities
+2.1.2027 07:35:39 [Server Notification] Found 0 external assets in category compatibility
+2.1.2027 07:35:39 [Server Notification] Reloaded lang file with mod assets
