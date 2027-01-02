@@ -15,29 +15,15 @@ using VintageDoctor.API;
 namespace VintageDoctor
 {
     /// <summary>
-    /// The doctor examining itself on a real server (the CI run sets SelfTestOnStart): made-up logs, crash reports,
+    /// The doctor examined on a real server (TestList.cs has the tests the harness runs): made-up logs, crash reports,
     /// Mods folders and config files with known faults go through the same readers and fixes the players get, every
     /// page is built from the real server's own logs, and the API is used the way another mod would. Results go to
     /// ModData/vintagedoctor/selftest (selftest.txt and one text per page).
     /// </summary>
-    public static partial class SelfTest
+    static partial class SelfTest
     {
-        sealed class Run_
-        {
-            public readonly List<string> Lines = new List<string>();
-            public int Passed, Failed;
-            public void Check(string name, bool ok, string detail = null)
-            {
-                if (ok) Passed++; else Failed++;
-                Lines.Add((ok ? "PASS " : "FAIL ") + name + (string.IsNullOrEmpty(detail) ? "" : " (" + detail + ")"));
-            }
-            public void Skip(string name, string why) => Lines.Add("SKIP " + name + " (" + why + ")");
-            public void Guard(string name, Action body)
-            {
-                try { body(); }
-                catch (Exception e) { Check(name, false, "threw " + e.GetType().Name + ": " + e.Message + " @ " + (e.StackTrace ?? "").Split('\n').FirstOrDefault()?.Trim()); }
-            }
-        }
+        /// <summary>The mod this code is in: what the doctor traces to these tests it has to tell to them, not to the doctor.</summary>
+        const string Here = "vintagedoctortests";
 
         const string FixtureLog = @"21.11.2026 10:00:00 [Notification] Server logger started.
 21.11.2026 10:00:00 [Notification] Game Version: v1.22.7 (Stable)
@@ -104,179 +90,6 @@ Loaded Mods: game@1.22.7, creative@1.22.7, survival@1.22.7
 System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Version=1.0.0.0'. The system cannot find the file specified.
    at Vintagestory.Server.ServerMain.Process()
 ";
-
-        public static string Run(VintageDoctorSystem doctor, ICoreServerAPI sapi)
-        {
-            var t = new Run_();
-            string folder = Path.Combine(doctor.DataFolder, "selftest");
-            try { if (Directory.Exists(folder)) Directory.Delete(folder, true); } catch { }
-            Directory.CreateDirectory(folder);
-            bool ci = doctor.Config.SelfTestOnStart;
-
-            // The test run's second server is full of broken things on purpose: there, only those are looked at.
-            if (File.Exists(Path.Combine(Vintagestory.API.Config.GamePaths.ModConfig, SickMarker)))
-            {
-                t.Guard("the sick server", () => SickServer(t, doctor, sapi, folder));
-                // Making land is timed there too: one of the broken mods has a step in it that takes far too long.
-                bool timing = false;
-                t.Guard("timing land on the sick server", () =>
-                {
-                    timing = doctor.Land.Start(sapi, doctor.Snapshot());
-                    t.Check("sick land: the measured run starts, with timers around the steps", timing && doctor.Land.Running && doctor.Land.TimersInPlace >= 8, (doctor.Land.Error ?? "") + " " + doctor.Land.TimersInPlace + " timers");
-                });
-                if (!timing) { Finish(t, doctor, sapi, folder); return string.Join("\n", t.Lines); }
-                try { File.WriteAllText(Path.Combine(folder, "selftest-sync.txt"), string.Join("\n", t.Lines) + "\n" + t.Passed + " passed, " + t.Failed + " failed before land was timed\n"); } catch { }
-                WhenLandIsMeasured(doctor, sapi, () =>
-                {
-                    t.Guard("land on the sick server", () => MeasuredLand(t, doctor, sapi, folder, true));
-                    SickDimensionCare(t, doctor, sapi, folder, () => SickFirstThings(t, doctor, sapi, folder, () =>
-                    {
-                        Finish(t, doctor, sapi, folder);
-                        // Closed the way an owner does: the leaky mod writes down whether it is cleared up before it is asked to save.
-                        sapi.Event.RegisterCallback(_ => sapi.InjectConsole("/stop"), 3000);
-                    }));
-                });
-                return string.Join("\n", t.Lines) + "\n" + t.Passed + " passed, " + t.Failed + " failed so far; timing land follows";
-            }
-
-            t.Guard("small things", () => SmallThings(t));
-            t.Guard("the log reader", () => LogReader(t, doctor));
-            t.Guard("errors while the game runs", () => LiveErrors(t, doctor, folder));
-            t.Guard("the crash reader", () => CrashReader(t));
-            t.Guard("the Mods folder", () => ModsFolder(t, folder));
-            t.Guard("a Mods folder with two names", () => LinkedFolders(t, folder));
-            t.Guard("config files", () => ConfigFiles(t, folder));
-            t.Guard("known problems from JSON", () => KnownJson(t));
-            t.Guard("the API", () => Api(t, doctor, sapi));
-            t.Guard("mods as guests", () => Guests(t, doctor, sapi));
-            t.Guard("the pages", () => PagesOnRealServer(t, doctor, sapi, folder));
-            t.Guard("opening logs", () => OpeningLogs(t, doctor, sapi, folder));
-            t.Guard("code patches", () => SharedPatches(t, doctor, sapi));
-            t.Guard("formatting tags", () => FormattingTags(t, doctor, sapi, folder));
-            t.Guard("where the window opens, and folded sections", () => WindowRules(t));
-            t.Guard("a mod closing the game on purpose", () => AnnouncedClose(t, doctor, sapi));
-            t.Guard("the example mods", () => Examples(t, doctor, sapi, folder));
-            t.Guard("new land and dimensions", () => WorldGenAndDimensions(t, doctor, sapi, folder));
-            t.Guard("the log deep scan", () => DeepScanTests(t, doctor, sapi, folder));
-            t.Guard("sounds", () => SoundTests(t, doctor, sapi, folder));
-            t.Guard("bag slots the player's game doesn't know of", () => BagSlotTests(t, doctor, sapi, folder));
-            t.Guard("dimensions looked after", () => DimensionCareTests(t, doctor, sapi, folder));
-            t.Guard("the first sentence, copies of the world and places", () => FirstThingsTests(t, doctor, sapi, folder));
-            t.Guard("players stranded in a dimension", () => StrandedTests(t, doctor, sapi));
-            t.Guard("damaged light", () => LightTests(t, doctor, sapi));
-            t.Guard("recipes marked as off that the game still uses", () => SwitchedOffRecipeTests(t, doctor, sapi));
-            t.Guard("world settings the game only half keeps to", () => HalfKeptSettingsTests(t, doctor, sapi));
-            t.Guard("what piles up", () => PileTests(t, doctor, sapi, folder));
-            t.Guard("what mods leave behind and keep", () => LeakTests(t, doctor, sapi, folder));
-            t.Guard("the search for a bad mod, freezes, the next version, a mod taken out", () => ChangeTests(t, doctor, sapi, folder));
-            if (ci) t.Guard("fixes on the real server", () => RealFixes(t, doctor, sapi));
-            else t.Skip("fixes on the real server", "only with SelfTestOnStart");
-
-            // What is known so far, in case the server doesn't live to see the end.
-            try { File.WriteAllText(Path.Combine(folder, "selftest-sync.txt"), string.Join("\n", t.Lines) + "\n" + t.Passed + " passed, " + t.Failed + " failed before the profiler\n"); } catch { }
-
-            // A page and a fix of the example mod that it delivers half a second later, through the game's own ticks:
-            // asked for here, looked at when the profiler is done.
-            DoctorReport slowPage = null;
-            string slowFix = null;
-            bool withExample = doctor.Snapshot().Has("doctorexample");
-            if (withExample)
-            {
-                t.Guard("asking the example mod for what takes a while", () =>
-                {
-                    Evidence evNow = doctor.EvidenceNow(false);
-                    doctor.BuildPageThen(evNow, null, "en", "example-tanks", "slow", null, null, false, null, null, false, r => slowPage = r);
-                    doctor.RunFixThen("bus:doctorexample:slowfill", "", null, "en", evNow, null, o => slowFix = o);
-                    t.Check("example: a page and a fix that take a while aren't there at once", slowPage == null && slowFix == null, slowFix);
-                    sapi.InjectConsole("/doctor example-tanks slow");
-                });
-            }
-            Action whatCameLater = () =>
-            {
-                if (!withExample) return;
-                t.Guard("what the example mod delivered later", () =>
-                {
-                    string page = slowPage?.PlainText(sapi.World) ?? "";
-                    t.Check("example: the page came, through the game's own ticks", page.Contains("This page came a moment later") && page.Contains("== The example tanks =="), page.Replace("\n", " / "));
-                    t.Check("example: so did the fix's result", slowFix == "Filled 2 example tanks, slowly", slowFix);
-                    string last = File.ReadAllText(Path.Combine(doctor.DataFolder, "last-report-server.txt"));
-                    t.Check("example: asked for from the console, the page is written out when it comes", last.Contains("This page came a moment later"), First(last, "This page"));
-                    t.Check("example: nothing is still being waited for", doctor.WaitingRequests().Count == 0, string.Join(",", doctor.WaitingRequests()));
-                });
-            };
-
-            // Making land is timed too: a step of the self-test's own goes in first, to be found and traced to this mod.
-            t.Guard("timing land", () =>
-            {
-                sapi.Event.ChunkColumnGeneration(TestLandStep, EnumWorldGenPass.Vegetation, sapi.WorldManager.SaveGame.WorldType);
-                bool timing = doctor.Land.Start(sapi, doctor.Snapshot());
-                t.Check("land real: the measured run starts, with a timer around every step", timing && doctor.Land.Running && doctor.Land.TimersInPlace >= 10 && doctor.Land.Spots == 1,
-                    (doctor.Land.Error ?? "") + " " + doctor.Land.TimersInPlace + " timers");
-                t.Check("land real: a second run can't start while one is going", !doctor.Land.Start(sapi, doctor.Snapshot()) && doctor.RunFix("doctor:landmeasure", "", null, "en", doctor.EvidenceNow(false)).Contains("already going"));
-            });
-            Action landThenFinish = () => WhenLandIsMeasured(doctor, sapi, () =>
-            {
-                t.Guard("land on the real server", () => MeasuredLand(t, doctor, sapi, folder, false));
-                Finish(t, doctor, sapi, folder);
-            });
-
-            // The measured run takes a few seconds: its result is added when it is over, and the file written then.
-            bool netStarted = doctor.Net.Start(5);
-            t.Check("network: measuring starts, with the game's own count by kind switched on", netStarted && doctor.Net.GameCounting && doctor.Net.SecondsLeft >= 3, doctor.Net.MeasureError);
-            t.Check("network: counting mods' messages by channel is patched into both of the server's ways of sending them", NetWatch.ChannelPatches == 2, NetWatch.ChannelPatches + " patched");
-            bool started = doctor.Profile.Start(sapi.World, 5);
-            t.Check("the tick profiler starts", started, doctor.Profile.Error);
-            t.Check("while it runs it knows its seconds left, which go to the player's window with each page", !started || (doctor.Profile.Running && doctor.Profile.SecondsLeft >= 3 && doctor.Profile.SecondsLeft <= 5), doctor.Profile.SecondsLeft + " s left");
-            if (started)
-            {
-                sapi.Event.RegisterCallback(_ =>
-                {
-                    t.Guard("the tick profiler", () =>
-                    {
-                        TickProfile p = doctor.Profile;
-                        t.Check("the tick profiler finished with ticks", p.HasResult, "ticks " + p.Ticks + ", entries " + p.ByPath.Count + (p.Error != null ? ", " + p.Error : ""));
-                        var (all, work) = p.PerTick();
-                        t.Check("a tick's time was measured", all > 0, "all " + all.ToString("0.00") + " ms, work " + work.ToString("0.00") + " ms");
-                        DoctorReport r = doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicPerf, "");
-                        string text = r.PlainText(sapi.World);
-                        File.WriteAllText(Path.Combine(folder, "page-perf-profiled.txt"), text);
-                        t.Check("the performance page shows the measured run", text.Contains("ms") && text.Contains("%"), null);
-                        PlaceWatch places = doctor.Places;
-                        t.Check("places: the clocks went round the game's own calls, and out again", places.Clocks >= 8 && !places.Running && places.Error == null && places.Result != null && places.LandAfter.TryGetValue(0, out int land) && land > 0
-                            && !HarmonyLib.Harmony.GetAllPatchedMethods().Any(m => HarmonyLib.Harmony.GetPatchInfo(m)?.Transpilers.Any(p2 => p2.owner == "vintagedoctor.places") == true),
-                            places.Clocks + " clocks, " + places.Error + "; " + string.Join(", ", (places.Result ?? new Dictionary<int, PlaceWatch.Cost>()).Select(kv => kv.Key + ": " + string.Join("/", kv.Value.Calls))));
-                    });
-                    t.Guard("the network", () =>
-                    {
-                        NetWatch n = doctor.Net;
-                        t.Check("network: the traffic is sampled every second", n.Error == null && n.Seconds().Count >= 5, (n.Error ?? "") + " " + n.Seconds().Count + " seconds");
-                        t.Check("network: the measured run finished, and the game's count by kind is off again", n.HasResult && !n.GameCounting && n.MeasureError == null, n.MeasureError);
-                        DoctorReport r = doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicNetwork, "");
-                        string text = r.PlainText(sapi.World);
-                        File.WriteAllText(Path.Combine(folder, "page-network-measured.txt"), text);
-                        t.Check("network: the page shows the measured run and graphs", text.Contains("Measured over") && text.Contains("Last minute") && text.Contains("avg"), First(text, "Measured"));
-                        t.Check("network: the page has the measure button and the perf page a button to it", text.Contains("fix doctor:netmeasure")
-                            && doctor.BuildPage(doctor.EvidenceNow(false), null, "en", Checks.TopicPerf, "").PlainText(sapi.World).Contains("/doctor network"), null);
-                    });
-                    if (ci) t.Guard("what mods leave behind, sampled", () => LeakSamplesHealthy(t, doctor));
-                    whatCameLater();
-                    landThenFinish();
-                }, 8000);
-            }
-            else sapi.Event.RegisterCallback(_ => { whatCameLater(); landThenFinish(); }, 4000);
-            return string.Join("\n", t.Lines) + "\n" + t.Passed + " passed, " + t.Failed + " failed so far; the profiler's result follows in " + Anonymise.Short(Path.Combine(folder, "selftest.txt"));
-        }
-
-        static void Finish(Run_ t, VintageDoctorSystem doctor, ICoreServerAPI sapi, string folder)
-        {
-            string summary = "Self-test: " + t.Passed + " passed, " + t.Failed + " failed";
-            try { File.WriteAllText(Path.Combine(folder, "selftest.txt"), string.Join("\n", t.Lines) + "\n" + summary + "\n"); }
-            catch (Exception e) { sapi.Logger.Error("[vintagedoctor] Could not write the self-test's results: {0}", e.Message); }
-            if (t.Failed == 0) sapi.Logger.Notification("[vintagedoctor self-test] {0}", summary);
-            else sapi.Logger.Error("[vintagedoctor self-test] {0}: {1}", summary, string.Join(" | ", t.Lines.Where(l => l.StartsWith("FAIL", StringComparison.Ordinal)).Take(10)));
-            // The console command, as an admin would type it (its text lands in the server's console).
-            try { sapi.InjectConsole("/doctor"); sapi.InjectConsole("/doctor mods"); } catch (Exception e) { sapi.Logger.Warning("[vintagedoctor] /doctor from the console failed: {0}", e.Message); }
-        }
 
         static void SmallThings(Run_ t)
         {
@@ -1475,7 +1288,7 @@ Exception System.NullReferenceException: Object reference not set to an instance
 
 21.11.2026 10:00:07 [Worldgen] An error was thrown in pass Vegetation when generating chunk column X=16001,Z=15990 in world 'test' with seed 12345
 Exception System.IndexOutOfRangeException: Index was outside the bounds of the array.
-   at VintageDoctor.SelfTest.Run(VintageDoctorSystem doctor, ICoreServerAPI sapi) in x.cs:line 1
+   at VintageDoctor.VintageDoctorSystem.StartupScan() in x.cs:line 1
 
 
 21.11.2026 10:00:08 [Notification] Something else
@@ -1536,9 +1349,9 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             if (!sick)
             {
                 LandWatch.Step mine = r.Steps.FirstOrDefault(s => s.Type == "SelfTest" && s.Method == "TestLandStep");
-                t.Check(kind + "a step a mod added is timed and traced to that mod", mine != null && mine.Mod == DoctorApi.ModId && mine.Calls >= 1 && mine.Pass == "Vegetation" && mine.Ms >= 2.5 && testLandCalls >= mine.Calls,
+                t.Check(kind + "a step a mod added is timed and traced to that mod", mine != null && mine.Mod == Here && mine.Calls >= 1 && mine.Pass == "Vegetation" && mine.Ms >= 2.5 && testLandCalls >= mine.Calls,
                     mine == null ? "not among the steps" : mine.Calls + " calls, " + mine.Ms.ToString("0.00") + " ms, [" + mine.Mod + "]; called " + testLandCalls + " times in all");
-                t.Check(kind + "the page has that mod in its list by mod", world.Contains("By mod:") && Under(world, "Making new land").Contains("Vintage Doctor"), First(world, "By mod") + " / " + First(Under(world, "Making new land"), "Vintage Doctor"));
+                t.Check(kind + "the page has that mod in its list by mod", world.Contains("By mod:") && Under(world, "Making new land").Contains("Vintage Doctor Tests"), First(world, "By mod") + " / " + First(Under(world, "Making new land"), "Vintage Doctor"));
                 // Whether the game's own steps get through land that is only looked at: what this run finds out.
                 t.Check(kind + "no step threw an error on the test land", r.Errors == 0, Steps(r.Steps.Where(s => s.Errors > 0)));
                 t.Check(kind + "and the game wrote none about making land", ev.WorldGenLog != null && ev.WorldGenLog.Total == 0, ev.WorldGenLog == null ? "not read" : ev.WorldGenLog.Total + " error(s): "
@@ -1897,8 +1710,8 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             LandWatch.Step named = LandWatch.Describe((ChunkColumnGenerationDelegate)TestLandStep, "column", "Vegetation", doctor.Snapshot());
             ChunkColumnGenerationDelegate unnamed = request => { if (request == null) testLandCalls += 0; };
             LandWatch.Step lambda = LandWatch.Describe(unnamed, "column", "Terrain", doctor.Snapshot());
-            t.Check("land: a step is named by its class and method and traced to its mod, a nameless one by where it was written", named.Type == "SelfTest" && named.Method == "TestLandStep" && named.Mod == DoctorApi.ModId
-                && named.Name == "SelfTest.TestLandStep" && lambda.Type == "SelfTest" && lambda.Method == "WorldGenAndDimensions" && lambda.Mod == DoctorApi.ModId
+            t.Check("land: a step is named by its class and method and traced to its mod, a nameless one by where it was written", named.Type == "SelfTest" && named.Method == "TestLandStep" && named.Mod == Here
+                && named.Name == "SelfTest.TestLandStep" && lambda.Type == "SelfTest" && lambda.Method == "WorldGenAndDimensions" && lambda.Mod == Here
                 && LandWatch.Describe((ChunkColumnGenerationDelegate)TestLandStep, "column", "Vegetation", null).Mod == null, named.Name + " [" + named.Mod + "] / " + lambda.Name + " [" + lambda.Mod + "]");
 
             // ---- the real server: what the game itself holds, and a dimension made here
@@ -2350,8 +2163,8 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             t.Check("real: the server's log was read", ev.Log != null && ev.Log.Found && ev.Log.Error == null && ev.Log.GameVersion != null, ev.Log?.Error ?? (ev.Log?.Lines + " lines, " + ev.Log?.Issues.Count + " kinds of errors and warnings, read in " + ev.ReadMilliseconds + " ms"));
             t.Check("real: the Mods folders were looked through", ev.Folder != null && ev.Folder.Folders.Count > 0 && ev.Folder.Files.Any(f => f.ModId == DoctorApi.ModId && f.Loaded),
                 ev.Folder == null ? "none" : ev.Folder.Folders.Count + " folders, " + ev.Folder.Files.Count + " files");
-            t.Check("real: the doctor knows its own mod", ev.Mods.Get(DoctorApi.ModId) != null && ev.Mods.ModOfType(typeof(SelfTest).FullName) == DoctorApi.ModId
-                && ev.Mods.ModOfFrame("   at VintageDoctor.SelfTest.Run(VintageDoctorSystem doctor) in x.cs:line 1") == DoctorApi.ModId && ev.Mods.ModOfFrame("   at Vintagestory.Server.ServerMain.Process()") == null);
+            t.Check("real: the doctor knows its own mod", ev.Mods.Get(DoctorApi.ModId) != null && ev.Mods.ModOfType(typeof(VintageDoctorSystem).FullName) == DoctorApi.ModId && ev.Mods.ModOfType(typeof(SelfTest).FullName) == Here
+                && ev.Mods.ModOfFrame("   at VintageDoctor.VintageDoctorSystem.StartupScan() in x.cs:line 1") == DoctorApi.ModId && ev.Mods.ModOfFrame("   at Vintagestory.Server.ServerMain.Process()") == null);
             t.Check("real: the doctor's own list of known problems was read from its assets", doctor.Known.Sources.Any(s => s.StartsWith("vintagedoctor:")) && doctor.Known.Count > 0,
                 doctor.Known.Count + " known, sources: " + string.Join(", ", doctor.Known.Sources) + (doctor.Known.LoadErrors.Count > 0 ? "; errors: " + string.Join(" | ", doctor.Known.LoadErrors) : ""));
             t.Check("real: no known-problem list failed to load", doctor.Known.LoadErrors.Count == 0, string.Join(" | ", doctor.Known.LoadErrors));
@@ -2796,10 +2609,10 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
                 string patches = doctor.BuildPage(ev, null, "en", Checks.TopicPatches, "").PlainText(sapi.World);
                 File.WriteAllText(Path.Combine(folder, "page-patches-shared.txt"), patches);
                 t.Check("example: a place in the code that two real mods patch is named, with both mods and what each does there",
-                    patches.Contains("Doctor Example and Vintage Doctor change the same 1 place(s) in the game's code") && patches.Contains("SelfTest.SharedPlace: Doctor Example (runs after it), Vintage Doctor (runs before it)"),
+                    patches.Contains("Doctor Example and Vintage Doctor Tests change the same 1 place(s) in the game's code") && patches.Contains("SelfTest.SharedPlace: Doctor Example (runs after it), Vintage Doctor Tests (runs before it)"),
                     First(patches, "SharedPlace") + " / " + First(patches, "change the same"));
                 string its = doctor.BuildPage(ev, null, "en", Checks.TopicMod, "doctorexample").PlainText(sapi.World);
-                t.Check("example: the mod's own page says which of its places another mod is at", its.Contains("SelfTest.SharedPlace: runs after it; also changed by Vintage Doctor (runs before it)"), First(its, "SharedPlace"));
+                t.Check("example: the mod's own page says which of its places another mod is at", its.Contains("SelfTest.SharedPlace: runs after it; also changed by Vintage Doctor Tests (runs before it)"), First(its, "SharedPlace"));
                 string upNow = doctor.CheckUp(doctor.BuildPage(ev, null, "en", Pages.Overview, ""), ev, null, "en").PlainText(sapi.World);
                 t.Check("example: on the check-up that card is under both mods, not the game's", Under(upNow, "Doctor Example 1").Contains("change the same 1 place(s)") && Under(upNow, "Vintage Doctor " + doctor.DoctorVersion).Contains("change the same 1 place(s)")
                     && !Under(upNow, "The game (").Contains("change the same 1 place(s)"), First(Under(upNow, "Doctor Example 1"), "change the same") + " / " + First(Under(upNow, "Vintage Doctor " + doctor.DoctorVersion), "change the same"));
@@ -2962,7 +2775,7 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
                 PatchedForTheTest();
                 var twice = RepeatedPatch.Find(doctor.Snapshot()).Where(r => r.Method == "SelfTest.PatchForTheTest").ToList();
                 t.Check("patched twice: the second copy stays and both run", patchedRuns == 2, patchedRuns + " runs");
-                t.Check("patched twice: found, with the mod and the place, and not when it is there once", once && twice.Count == 1 && twice[0].Times == 2 && twice[0].Mod == "vintagedoctor" && twice[0].Place == "SelfTest.PatchedForTheTest", twice.Count + "");
+                t.Check("patched twice: found, with the mod and the place, and not when it is there once", once && twice.Count == 1 && twice[0].Times == 2 && twice[0].Mod == Here && twice[0].Place == "SelfTest.PatchedForTheTest", twice.Count + "");
             }
             finally { harmony.Unpatch(place, HarmonyLib.HarmonyPatchType.All, "vintagedoctor.selftest.twice"); }
 

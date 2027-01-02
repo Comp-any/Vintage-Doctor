@@ -10,7 +10,7 @@ using Vintagestory.API.Server;
 namespace VintageDoctor
 {
     /// <summary>The self-test's part for 1.23.0: the search's page, freezes, the next version of the game, what a mod taken out would cost, and changing back what the doctor changed.</summary>
-    public static partial class SelfTest
+    static partial class SelfTest
     {
         static readonly string[] AskedForOnly = { "for a bad mod", "switching off half", "next version of the game", "Mod DB can say", "would lose without", "would be lost without", "What the doctor changed", "Change it back", "stood still", "held the server up" };
 

@@ -7,3 +7,9 @@ release/
 .vscode/
 __pycache__/
 *.pyc
+vs/
+vsdata*/
+out/
+out-beside/
+ci/
+server-commands-*.txt

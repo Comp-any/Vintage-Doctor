@@ -43,8 +43,7 @@ namespace VintageDoctor
                         try { types = a.GetTypes(); }
                         catch (ReflectionTypeLoadException e) { types = e.Types.Where(t => t != null).ToArray(); }
                         catch { continue; }
-                        // (The self-test's own examples of it aren't anybody's mistake.)
-                        foreach (Type t in types.Where(t => t.DeclaringType != typeof(SelfTest))) { try { foreach (StartingValue v in Look(t)) { v.Mod = m.Id; found.Add(v); } } catch { } }
+                        foreach (Type t in types) { try { foreach (StartingValue v in Look(t)) { v.Mod = m.Id; found.Add(v); } } catch { } }
                     }
                 done.Add(mods, found);
                 return found;

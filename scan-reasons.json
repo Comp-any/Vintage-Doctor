@@ -6,6 +6,6 @@
   "crashlogs": "Reads crash reports to find out which mod caused a crash.",
   "modfiles": "Repairs or switches off a mod when you press the button for it. A copy is kept first.",
   "files": "Saves its notes, its reports and the backups it makes before it repairs something.",
-  "commands": "Runs the game's own backup command, and fixes that another mod offers, when you ask for them. Its self-test uses a few commands too.",
+  "commands": "Runs the game's own backup command, and fixes that another mod offers, when you ask for them.",
   "stops": "Closes the game's copy of a world again after looking into it."
 }

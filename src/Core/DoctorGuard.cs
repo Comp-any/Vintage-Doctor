@@ -118,8 +118,7 @@ namespace VintageDoctor
 
         static bool Matters(Type type, string name)
         {
-            // (The example mod shows on the doctor's own test how two mods patch one place.)
-            if (type.Assembly == Own) { while (type.DeclaringType != null) type = type.DeclaringType; return type != typeof(SelfTest); }
+            if (type.Assembly == Own) return true;   // (the doctor's tests are a mod of their own)
             // Of Harmony only what this look itself asks: some good mods mend other parts of it, such as UnpatchAll.
             if (type == typeof(Harmony)) return name == nameof(Harmony.GetAllPatchedMethods) || name == nameof(Harmony.GetPatchInfo);
             return type.Namespace != null && Tools.Any(t => type.Namespace == t || type.Namespace.StartsWith(t + ".", StringComparison.Ordinal));

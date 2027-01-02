@@ -40,7 +40,7 @@ namespace VintageDoctor
             {
                 // The test run can't wait half an hour: it samples twice a second. Its sick server judges six seconds.
                 Leak.IntervalMs = 500;
-                sickTest = System.IO.File.Exists(System.IO.Path.Combine(GamePaths.ModConfig, SelfTest.SickMarker));
+                sickTest = System.IO.File.Exists(System.IO.Path.Combine(GamePaths.ModConfig, SickMarker));
                 if (sickTest) Leak.WindowMinutes = 0.1;
             }
             api.Event.RegisterGameTickListener(_ => Leak.Tick(), Config.SelfTestOnStart ? 250 : 5000);
@@ -83,6 +83,9 @@ namespace VintageDoctor
             });
         }
 
+        /// <summary>A file in the ModConfig folder of the test run's sick server (tools/ci_sick_server.py).</summary>
+        internal const string SickMarker = "doctor-sick-server.marker";
+
         void StartupScan()
         {
             if (!Config.ScanAtStartup && !Config.SelfTestOnStart) return;
@@ -101,11 +104,6 @@ namespace VintageDoctor
                     }
                 }
                 catch (Exception e) { sapi.Logger.Warning("[vintagedoctor] The check-up after start-up failed: {0}", e); }
-                if (Config.SelfTestOnStart)
-                {
-                    try { SelfTest.Run(this, sapi); }
-                    catch (Exception e) { sapi.Logger.Error("[vintagedoctor] The self-test failed to run: {0}", e); }
-                }
             });
         }
 
@@ -381,11 +379,6 @@ namespace VintageDoctor
                         return TextCommandResult.Success(Lang.GetL(lang, "vintagedoctor:cmd-opening"));
                     }
                     if (!MaySeeServer(player)) return TextCommandResult.Error(Lang.GetL(lang, "vintagedoctor:cmd-noprivilege", Config.ServerReportPrivilege));
-                }
-                if (topic.Equals("selftest", StringComparison.OrdinalIgnoreCase))
-                {
-                    if (player != null && !MaySeeServer(player)) return TextCommandResult.Error(Lang.GetL(lang, "vintagedoctor:cmd-noprivilege", Config.ServerReportPrivilege));
-                    return TextCommandResult.Success(Out(SelfTest.Run(this, sapi)));
                 }
                 Evidence ev = EvidenceNow(true);
                 // A command has to answer at once. When a mod needs time for its fix or its page, the answer says so,

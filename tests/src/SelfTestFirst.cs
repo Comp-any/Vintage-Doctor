@@ -11,7 +11,7 @@ using Vintagestory.API.Server;
 namespace VintageDoctor
 {
     /// <summary>The self-test's part for the first sentence, copies of the world, places, blocks left behind and recipes never reached (1.22.0).</summary>
-    public static partial class SelfTest
+    static partial class SelfTest
     {
         static readonly string[] NewCards = { "copy of this world", "stands together", "holds the server up", "can never be made: another", "such blocks of", "Where do they stand" };
 
