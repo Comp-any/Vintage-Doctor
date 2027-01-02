@@ -1,0 +1,17 @@
+Archive:  /home/runner/work/Vintage-Doctor/Vintage-Doctor/out/vintagedoctor_1.26.0.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      670  2027-01-02 14:03   modinfo.json
+      857  2027-01-02 14:03   scan-reasons.json
+    16657  2027-01-02 14:03   modicon.png
+  1027584  2027-01-02 14:03   VintageDoctor.dll
+   363561  2027-01-02 14:03   VintageDoctor.xml
+        0  2027-01-02 14:03   assets/
+        0  2027-01-02 14:03   assets/vintagedoctor/
+        0  2027-01-02 14:03   assets/vintagedoctor/lang/
+   153146  2027-01-02 14:03   assets/vintagedoctor/lang/en.json
+        0  2027-01-02 14:03   assets/vintagedoctor/config/
+    45407  2027-01-02 14:03   assets/vintagedoctor/config/vintagedoctor.json
+       18  2027-01-02 14:03   moddb.json
+---------                     -------
+  1607900                     12 files

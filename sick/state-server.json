@@ -1,0 +1,27 @@
+{
+  "Sessions": [
+    {
+      "Time": "2027-01-02 14:05",
+      "GameVersion": "1.22.7",
+      "Mods": {
+        "doctorbags": "1.0.0",
+        "doctorcrashy": "1.0.0",
+        "doctordup": "1.1.0",
+        "doctorleaky": "1.0.0",
+        "doctorsick": "1.0.0",
+        "doctorsickbundled": "1.0.0",
+        "doctorsickold": "1.0.0",
+        "doctorsickshared": "1.0.0",
+        "doctorsickslash": "1.0.0",
+        "doctorsicksound": "1.0.0",
+        "testharness": "1.0.0",
+        "vintagedoctor": "1.26.0",
+        "vintagedoctortests": "1.0.0"
+      },
+      "CleanExit": true,
+      "ClosedBy": null,
+      "ClosedWhy": null
+    }
+  ],
+  "CrashLogBytes": 0
+}

@@ -1,0 +1,14 @@
+  Determining projects to restore...
+  Restored /home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/VintageDoctor.Tests.csproj (in 1 ms).
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/src/SelfTestLeaks.cs(28,41): warning CS0649: Field 'SelfTest.StartsHigh.Zero' is never assigned to, and will always have its default value 0 [/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/VintageDoctor.Tests.csproj]
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/src/SelfTestFirst.cs(202,129): warning CA2022: Avoid inexact read with 'System.IO.FileStream.Read(byte[], int, int)' (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2022) [/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/VintageDoctor.Tests.csproj]
+  VintageDoctor.Tests -> /home/runner/work/Vintage-Doctor/Vintage-Doctor/out-beside/built/tests/VintageDoctorTests.dll
+
+Build succeeded.
+
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/src/SelfTestLeaks.cs(28,41): warning CS0649: Field 'SelfTest.StartsHigh.Zero' is never assigned to, and will always have its default value 0 [/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/VintageDoctor.Tests.csproj]
+/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/src/SelfTestFirst.cs(202,129): warning CA2022: Avoid inexact read with 'System.IO.FileStream.Read(byte[], int, int)' (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2022) [/home/runner/work/Vintage-Doctor/Vintage-Doctor/tests/VintageDoctor.Tests.csproj]
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.32

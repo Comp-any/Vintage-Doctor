@@ -1,0 +1,9 @@
+== Find the bad mod by halves ==
+• Try 7: is the trouble still there? (after this about 1 more at most)
+  Off now (1): halfc
+  On now (4): halfa, halfb, halfd, halflib
+  Look long enough to be sure. A wrong answer leads to the wrong mod; you can take the last one back.
+  Yes, it's still there (/doctor fix doctor:search yes) No, it's gone (/doctor fix doctor:search no) Take my last answer back (/doctor fix doctor:search back) End the search, all mods on again (/doctor fix doctor:search end)
+• 1 world(s) were opened without some of their mods during this search
+  default.vcdbs: as it was before, in the Backups folder: default-2027-01-02_14-09-19-before-mod-search.vcdbs
+  To have it back as it was, close the game or server, put the copy in the Saves folder in place of the world's file, under the same name, and keep the other until you have seen that all is well.
