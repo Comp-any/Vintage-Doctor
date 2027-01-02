@@ -191,6 +191,9 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
 - **Creative tabs** (`TabPrint`): made the way the game fills its creative inventory (the self-test compares it with the game's own,
   place by place). The player's game sends its fingerprint with the check-up (`DoctorRequestPacket.Tabs`). Stacks with the same code
   but other contents aren't judged: the two sides may write the same contents differently.
+  A player's game gets the ready-made stacks as numbers, without the thing each is (`Collectible` is null until the game fills the tabs): look it up, or the
+  player's side counts too few and nine tabs "differ" (1.25.1, found by the user; the self-test writes the stacks out and reads them back for it).
+- **The game's version** is `RunningGame.Short` / `.Long` (1.25.1), never `GameVersion.ShortGameVersion`: that is a constant, and the compiler writes the version the doctor was built with into it.
 - **Fixes move, they don't delete**, with one exception the user asked for (1.10.1): `doctor:delete-crashes` deletes this side's
   crash log (`client-crash.log` / `server-crash.log`). After it `CrashReportsDeleted` resets the remembered size, so the next crash
   counts as new.
