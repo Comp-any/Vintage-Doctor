@@ -149,6 +149,7 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   beside the game's own lines in the debug logs (`tools/check_known.py` looks those lines up); `LoadClocks` puts clocks round what the game calls while it loads, from the doctor's `StartPre` until the world runs, then takes every one out.
   One set of clocks for the program: in single player the server starts them and the player's half writes the record. What the game did with a mod's things runs on several threads, so it is only a share of the step: shown with `~`.
   A place that isn't there in a new game version is listed on the page and fails a test. The player's side has only been tried as far as the clocks finding their places.
+  The doctor's own check-up after the start holds the server up too (0.7 s on the sick server; the user's big mod list had a 6.6 s tick that ended with it, cause not proven): its time is in the record as the doctor's, and in the debug log ("stood still for").
   Each of the doctor's checks that takes 200 ms or more is named in the debug log (`Checks.Guarded`).
 - **What else piles up** (1.18.0, `src/Core/PileWatch.cs`, `src/Checks/ChecksPiles.cs`, `SelfTest.PileTests`; on the same page `/doctor leaks`).
   `PileWatch.Look` once a minute: the event managers' handlers (whose block entity or creature is gone, over two looks), creature targets,
