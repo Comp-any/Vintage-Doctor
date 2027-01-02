@@ -116,7 +116,7 @@ namespace VintageDoctor
             }
 
             // Mods that ask for a newer game than the one running.
-            string game = GameVersion.ShortGameVersion;
+            string game = RunningGame.Short;
             var tooNew = scan.Files.Where(f => !string.IsNullOrEmpty(f.GameDep) && f.GameDep != "*" && f.ReadError == null && Versions.Compare(f.GameDep, game) > 0).ToList();
             if (tooNew.Count > 0)
             {

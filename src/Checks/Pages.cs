@@ -559,7 +559,7 @@ namespace VintageDoctor
         /// <summary>A section's heading: the mod's name and version, or what the Mods folder knows of a mod the game didn't load.</summary>
         static string SectionTitle(DoctorContext x, string key)
         {
-            if (key == DoctorReport.GameSection) return x.T("sec-game", GameVersion.ShortGameVersion);
+            if (key == DoctorReport.GameSection) return x.T("sec-game", RunningGame.Short);
             if (key == DoctorReport.RestSection) return x.T("sec-othermods");
             ModEntry m = x.Ev?.Mods?.Get(key);
             if (m != null) return string.IsNullOrEmpty(m.Version) ? m.Name : m.Name + " " + m.Version;
@@ -835,7 +835,7 @@ namespace VintageDoctor
 
             var sb = new StringBuilder();
             LogScan log = x.Ev.Log;
-            sb.Append("Vintage Doctor ").Append(x.Doctor.DoctorVersion).Append(" on Vintage Story ").Append(GameVersion.LongGameVersion).Append(", ")
+            sb.Append("Vintage Doctor ").Append(x.Doctor.DoctorVersion).Append(" on Vintage Story ").Append(RunningGame.Long).Append(", ")
               .Append(server ? (x.Doctor.IsDedicated ? "dedicated server" : "single player / hosted") : "client")
               .Append(", ").Append(DateTime.Now.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)).Append('\n');
             if (log != null && log.Found)

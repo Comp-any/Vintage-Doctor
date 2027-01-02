@@ -311,6 +311,8 @@ namespace VintageDoctor
                 entries.Add(cur);
             }
             Understand(entries, mods);
+            // Left out at an earlier try and there now (switched on, or installed since): nothing is wrong any more
+            if (mods != null) Skipped.RemoveAll(s => mods.Has(s.Mod));
         }
 
         /// <summary>An ordinary line: kept when it sounds like trouble (the log deep scan), the same line once with a count.</summary>
@@ -442,6 +444,8 @@ namespace VintageDoctor
                 {
                     depMod = Skipped.FirstOrDefault(s => s.Mod == tag);
                     if (depMod == null) Skipped.Add(depMod = new SkippedMod { Mod = tag });
+                    // Said anew at every try to load a world: the last time counts, not all of them together
+                    depMod.Needs.Clear();
                     continue;
                 }
                 if (text.StartsWith("The following mods where blocked from loading", StringComparison.Ordinal)) { blockedList = true; continue; }

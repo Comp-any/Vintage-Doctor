@@ -127,13 +127,13 @@ namespace VintageDoctor
             var added = now.Keys.Where(k => !prev.Mods.ContainsKey(k)).OrderBy(k => k, StringComparer.Ordinal).ToList();
             var removed = prev.Mods.Keys.Where(k => !now.ContainsKey(k)).OrderBy(k => k, StringComparer.Ordinal).ToList();
             var updated = now.Where(kv => prev.Mods.TryGetValue(kv.Key, out string v) && v != kv.Value).Select(kv => kv.Key).OrderBy(k => k, StringComparer.Ordinal).ToList();
-            bool game = !string.IsNullOrEmpty(prev.GameVersion) && prev.GameVersion != GameVersion.ShortGameVersion;
+            bool game = !string.IsNullOrEmpty(prev.GameVersion) && prev.GameVersion != RunningGame.Short;
             if (added.Count + removed.Count + updated.Count == 0 && !game)
             {
                 if (Listed(x, full)) x.Ok(x.T("changes-none", prev.Time));
                 return;
             }
-            x.Info(x.T("changes-title", prev.Time, added.Count, updated.Count, removed.Count) + (game ? " " + x.T("changes-game", prev.GameVersion, GameVersion.ShortGameVersion) : ""));
+            x.Info(x.T("changes-title", prev.Time, added.Count, updated.Count, removed.Count) + (game ? " " + x.T("changes-game", prev.GameVersion, RunningGame.Short) : ""));
             foreach (string id in updated.Take(full ? 60 : 8)) x.Detail(x.T("changes-updated", x.ModName(id), prev.Mods[id], now[id]));
             foreach (string id in added.Take(full ? 60 : 8)) x.Detail(x.T("changes-added", x.ModName(id), now[id]));
             foreach (string id in removed.Take(full ? 60 : 8)) x.Detail(x.T("changes-removed", id, prev.Mods[id]));
@@ -265,7 +265,7 @@ namespace VintageDoctor
                 bool missing = false;
                 foreach (var (dep, version) in m.Deps)
                 {
-                    if (dep == "game") { lines.Add(x.T("mod-dep-game", version.Length == 0 ? "*" : version, GameVersion.ShortGameVersion)); continue; }
+                    if (dep == "game") { lines.Add(x.T("mod-dep-game", version.Length == 0 ? "*" : version, RunningGame.Short)); continue; }
                     ModEntry d = mods.Get(dep);
                     if (d == null) { missing = true; lines.Add(x.T("mod-dep-missing", dep, version)); }
                     else lines.Add(x.T("mod-dep-ok", d.Name, version.Length == 0 ? "*" : version, d.Version));

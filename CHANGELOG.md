@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.25.1
+
+- **No more false alarm about creative tabs.** The doctor said that most tabs differ between your game and the server. It left things with ready-made contents out of the count on the player's side only.
+- **The game's version is the one you play.** The doctor showed the version it was built with (1.22.7 in a 1.22.8 game). Its checks of which game version a mod is for went by that too.
+- **A needed mod that is only switched off is called that.** The game says it is missing, and its download screen says it is already enabled, over and over. The doctor says to switch it on in the Mod Manager.
+- A mod that was left out at every try to load a world has each thing it needs listed once. When it is loaded by now, it isn't listed any more.
+- **A crash while a world is loaded as the one before is still closing is explained**, instead of sending you to the game's forum.
+
 ## 1.25.0
 
 More of what an antivirus does, on `/doctor safety` and the check-up. It still can't prove that a mod is safe or harmful, and the page says so.

@@ -2,6 +2,14 @@
   "//": "Log messages Vintage Doctor explains by itself, and (\"harmless\") ordinary lines that mean nothing however they sound, for the log deep scan. Other mods add their own with a file of the same name and shape in assets/<their mod id>/config/ (see docs/api.md). tools/check_known.py checks every text here against the game's own files.",
   "knownProblems": [
     {
+      "id": "server-log-closed",
+      "match": "Unable to log shutdown error because Logger is null",
+      "level": "info",
+      "title": "A world was loaded while the one before was still closing",
+      "explain": "The two share the server's log, and the first one closed it. The second one stopped for that. It is a fault in the game, not in a mod.",
+      "advice": "Nothing to do when your world is open now. Else wait a few seconds and load it again."
+    },
+    {
       "id": "light-two-writers",
       "match": "Likely code error! Compressing light mismatch",
       "level": "problem",

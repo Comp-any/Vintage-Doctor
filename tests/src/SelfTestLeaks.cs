@@ -159,6 +159,32 @@ namespace VintageDoctor
             });
             TabPrint sent = SerializerUtil.Deserialize<TabPrint>(SerializerUtil.Serialize(real));
             t.Check("tabs: sent over the network and compared, two sides that are alike have no difference", TabPrint.Compare(sent, TabPrint.Of(sapi.World.Blocks, sapi.World.Items)).Count == 0, SerializerUtil.Serialize(real).Length + " bytes");
+            // As a player's game has them: written and read again the way the server sends them, so no stack knows its thing yet.
+            var kept = new List<(CollectibleObject thing, CreativeTabAndStackList[] lists)>();
+            TabPrint received;
+            int unresolved = 0;
+            try
+            {
+                foreach (CollectibleObject c in sapi.World.Blocks.Cast<CollectibleObject>().Concat(sapi.World.Items))
+                {
+                    if (c?.Code == null || c.CreativeInventoryStacks == null) continue;
+                    kept.Add((c, c.CreativeInventoryStacks));
+                    c.CreativeInventoryStacks = c.CreativeInventoryStacks.Select(l =>
+                    {
+                        using var ms = new System.IO.MemoryStream();
+                        l.ToBytes(new System.IO.BinaryWriter(ms), sapi.ClassRegistry);
+                        ms.Position = 0;
+                        var back = new CreativeTabAndStackList();
+                        back.FromBytes(new System.IO.BinaryReader(ms), sapi.ClassRegistry);
+                        unresolved += back.Stacks.Count(s => s.ResolvedItemstack != null && s.ResolvedItemstack.Collectible == null);
+                        return back;
+                    }).ToArray();
+                }
+                received = TabPrint.Of(sapi.World.Blocks, sapi.World.Items);
+            }
+            finally { foreach (var (thing, lists) in kept) thing.CreativeInventoryStacks = lists; }
+            var falseAlarm = TabPrint.Compare(received, real);
+            t.Check("tabs: what a player's game gets from the server counts the same as on the server", unresolved > 50 && falseAlarm.Count == 0, unresolved + " stacks that don't know their thing; differences: " + string.Join(" | ", falseAlarm.Select(d => d.Tab + " " + d.Player + "/" + d.Server)));
             Block one = sapi.World.Blocks.First(b => b?.Code != null && b.CreativeInventoryTabs != null && b.CreativeInventoryTabs.Contains("general"));
             string[] was = one.CreativeInventoryTabs;
             TabPrint without;

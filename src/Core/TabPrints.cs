@@ -51,8 +51,22 @@ namespace VintageDoctor
         /// The tabs as the game fills them: the blocks sorted by material, then the items sorted by tool, each into the
         /// tabs it names, then its ready-made stacks. Reads only what no longer changes once the world has started.
         /// </summary>
+        /// <remarks>
+        /// A player's game gets the ready-made stacks from the server as numbers, and only looks up which thing each is
+        /// when it fills the tabs. So they are looked up here too; without that they were left out on the player's side
+        /// alone, and tabs that were alike were said to differ (until 1.25.1).
+        /// </remarks>
         public static TabPrint Of(IEnumerable<Block> blocks, IEnumerable<Item> items)
         {
+            var blockById = new Dictionary<int, CollectibleObject>();
+            var itemById = new Dictionary<int, CollectibleObject>();
+            foreach (Block b in blocks) if (b?.Code != null) blockById[b.BlockId] = b;
+            foreach (Item i in items) if (i?.Code != null) itemById[i.ItemId] = i;
+            CollectibleObject Thing(ItemStack stack)
+            {
+                if (stack == null) return null;
+                return (stack.Class == EnumItemClass.Block ? blockById : itemById).TryGetValue(stack.Id, out CollectibleObject c) ? c : stack.Collectible;
+            }
             var tabs = new List<string>();
             var parts = new Dictionary<(string tab, string domain), TabPart>();
             void Put(string tab, CollectibleObject c, ItemStack stack)
@@ -81,7 +95,8 @@ namespace VintageDoctor
                         foreach (JsonItemStack s in list.Stacks)
                         {
                             ItemStack stack = s?.ResolvedItemstack;
-                            if (stack?.Collectible?.Code != null) Put(tab, stack.Collectible, stack);
+                            CollectibleObject thing = Thing(stack);
+                            if (thing?.Code != null) Put(tab, thing, stack);
                         }
                 }
             }

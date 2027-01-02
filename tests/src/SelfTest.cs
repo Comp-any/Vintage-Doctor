@@ -184,6 +184,16 @@ System.IO.FileNotFoundException: Could not load file or assembly 'SomeLib, Versi
             t.Check("log: the game version", log.GameVersion == "v1.22.7 (Stable)", log.GameVersion);
             t.Check("log: a mod left out for missing dependencies, with both reasons", log.Skipped.Count == 1 && log.Skipped[0].Mod == "needy" && log.Skipped[0].Needs.Count == 2
                 && log.Skipped[0].Needs[0].dep == "somelib@1.2.0" && log.Skipped[0].Needs[1].why.StartsWith("Version mismatch"), log.Skipped.Count + " skipped");
+            string loop = "2.1.2027 19:25:36 [Error] [farrelief] Could not resolve some dependencies:\n2.1.2027 19:25:36 [Error] [farrelief]     sampler@1.3.0 - Missing\n";
+            LogScan tries = LogScan.FromText(loop + "2.1.2027 19:25:40 [Notification] Back at the main menu\n" + loop + loop, doctor.Snapshot());
+            t.Check("log: a mod left out at every try to load a world has each need once", tries.Skipped.Count == 1 && tries.Skipped[0].Needs.Count == 1, string.Join(",", tries.Skipped.SelectMany(s => s.Needs).Select(n => n.dep)));
+            LogScan there = LogScan.FromText(loop.Replace("farrelief", "vintagedoctor"), doctor.Snapshot());
+            t.Check("log: a mod left out at an earlier try that is loaded now isn't told any more", there.Skipped.Count == 0, there.Skipped.Count + " skipped");
+            t.Check("left out: a needed mod that is only switched off is known, whatever version is off", Checks.NamesSwitchedOff(new[] { null, "Sampler@1.3.0" }, "sampler@1.2.0") && !Checks.NamesSwitchedOff(new[] { "samplerplus@1.3.0" }, "sampler@1.2.0") && !Checks.NamesSwitchedOff(null, "sampler@1.2.0"));
+            var closing = new List<string> { "at Vintagestory.Server.ServerMain.Stop(String reason, EnumExitMode exitMode) in VintagestoryLib\\Server\\ServerMain.cs:line 1151", "at Vintagestory.Client.ClientProgram.ServerThreadStart() in VintagestoryLib\\Client\\ClientProgram.cs:line 531" };
+            t.Check("crash: a world loaded while the one before was closing is told from others", Checks.IsRestartCrash(closing) && !Checks.IsRestartCrash(closing.Skip(1).ToList()) && !Checks.IsRestartCrash(null));
+            string gameFile = System.Diagnostics.FileVersionInfo.GetVersionInfo(typeof(Vintagestory.API.Config.GameVersion).Assembly.Location).FileVersion ?? "";
+            t.Check("the game's version is that of the game that runs, not of the one the doctor was built with", RunningGame.Short == (string)typeof(Vintagestory.API.Config.GameVersion).GetField("ShortGameVersion").GetRawConstantValue() && RunningGame.Long.Contains(RunningGame.Short), RunningGame.Short + " / " + RunningGame.Long + " / file " + gameFile);
             t.Check("log: a blocked mod", log.Blocked.Count == 1 && log.Blocked[0].StartsWith("badmod@1.0.0"), string.Join(";", log.Blocked));
             t.Check("log: a mod id installed twice", log.DuplicateIds.Count == 1 && log.DuplicateIds[0].StartsWith("twice"), string.Join(";", log.DuplicateIds));
             t.Check("log: mods found and disabled", log.ModsFound == 9 && log.ModsDisabled == 1, log.ModsFound + "/" + log.ModsDisabled);

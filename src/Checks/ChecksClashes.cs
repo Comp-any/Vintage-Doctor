@@ -404,7 +404,7 @@ namespace VintageDoctor
             }
 
             // The game's own files replaced whole: a warning when the mod was made for an older game.
-            string game = GameVersion.ShortGameVersion;
+            string game = RunningGame.Short;
             Versions.MajorMinor(game, out int gameMajor, out int gameMinor);
             var old = new List<(ModFile f, List<string> replaced)>();
             foreach (ModFile f in files)
@@ -443,7 +443,7 @@ namespace VintageDoctor
         /// <summary>Mods with code that were made for an older version of the game and have errors now: the ones to update first.</summary>
         public static void OldCodeMods(DoctorContext x, bool full)
         {
-            string game = GameVersion.ShortGameVersion;
+            string game = RunningGame.Short;
             if (!Versions.MajorMinor(game, out int gameMajor, out int gameMinor)) return;
             var old = new List<(ModEntry mod, string made, bool errors)>();
             foreach (ModEntry m in x.Ev.Mods.UserMods)

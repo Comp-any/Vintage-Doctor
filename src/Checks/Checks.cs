@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using VintageDoctor.API;
@@ -153,7 +154,7 @@ namespace VintageDoctor
             if (c.Message.Length > 0) x.Detail(LogScan.Shorten(c.ExceptionType + (c.ExceptionType.Length > 0 ? ": " : "") + c.Message, 400));
             string why = Why(x, c.ExceptionType + " " + c.Message, c.Stack);
             if (why != null) x.Explain(why);
-            if (c.GameVersion != null && !string.Equals(c.GameVersion, GameVersion.LongGameVersion, StringComparison.Ordinal)) x.Detail(x.T("crash-othergame", c.GameVersion, GameVersion.LongGameVersion));
+            if (c.GameVersion != null && !string.Equals(c.GameVersion, RunningGame.Long, StringComparison.Ordinal)) x.Detail(x.T("crash-othergame", c.GameVersion, RunningGame.Long));
 
             foreach (string id in culprits)
             {
@@ -163,7 +164,8 @@ namespace VintageDoctor
                 else if (then != null && then != now.Version) x.Detail(x.T("crash-mod-updated", now.Name, then, now.Version));
                 else x.Detail(x.T("crash-mod-same", now.Name, now.Version));
             }
-            if (culprits.Count == 0) x.Explain(x.T("crash-nomod"));
+            bool restarted = culprits.Count == 0 && IsRestartCrash(c.Stack);
+            if (culprits.Count == 0) x.Explain(restarted ? x.T("crash-restart") : x.T("crash-nomod"));
             if (c.HarmonyIds.Count > 0) x.Detail(x.T("crash-harmony", string.Join(", ", c.HarmonyIds.Take(8))));
             int frames = full || latest ? 6 : 3;
             foreach (string frame in c.Stack.Take(frames)) x.Detail(LogScan.Shorten(Anonymise.Line(frame), 220), 2);
@@ -175,12 +177,19 @@ namespace VintageDoctor
                 x.Advice(anyUpdated ? x.T("crash-advice-updated") : x.T("crash-advice-mod"));
                 foreach (string id in culprits.Take(3)) ModButtons(x, id, x.Ev.Mods?.Get(id) != null);
             }
-            else x.Advice(x.T("crash-advice-nomod"));
+            else x.Advice(restarted ? x.T("crash-advice-restart") : x.T("crash-advice-nomod"));
             BagSlotCrashButton(x, c.Message);
             // The latest crash's card has the buttons for the file all of them are in: open it, or delete it.
             if (latest) x.Buttons(DoctorReport.Open("bugreport", "", x.T("btn-bugreport")), x.LogToken(x.CrashLogName),
                 x.FixToken("doctor:delete-crashes", "", scan.Entries.Count > 1 ? x.T("btn-delete-crashes", scan.Entries.Count) : x.T("btn-delete-crash")));
         }
+
+        /// <summary>
+        /// A world's built-in server that failed in its own closing down: what is left when a world is loaded while the one
+        /// before is still closing (after a mod was missing, for one). The two share the server's log, the first closes it.
+        /// </summary>
+        internal static bool IsRestartCrash(IList<string> stack) =>
+            stack != null && stack.Count >= 2 && stack[0].Contains("Vintagestory.Server.ServerMain.Stop(") && stack[1].Contains("ClientProgram.ServerThreadStart(");
 
         static string ShortType(string type)
         {
@@ -270,8 +279,9 @@ namespace VintageDoctor
                 if (!full && log.Skipped.Count > 6) list += ", …";
                 x.Warn(x.T("start-skipped", log.Skipped.Count, list));
                 x.Explain(x.T("start-skipped-why"));
-                x.Advice(x.T("start-skipped-advice"));
-                var missing = log.Skipped.SelectMany(s => s.Needs).Where(n => n.why.StartsWith("Missing", StringComparison.OrdinalIgnoreCase)).Select(n => n.dep.Split('@')[0]).Distinct().Take(6).ToList();
+                bool anyOff = log.Skipped.SelectMany(s => s.Needs).Any(n => n.why.StartsWith("Missing", StringComparison.OrdinalIgnoreCase) && IsSwitchedOff(x, n.dep));
+                x.Advice(anyOff ? x.T("start-skipped-advice-off") : x.T("start-skipped-advice"));
+                var missing = log.Skipped.SelectMany(s => s.Needs).Where(n => n.why.StartsWith("Missing", StringComparison.OrdinalIgnoreCase) && !IsSwitchedOff(x, n.dep)).Select(n => n.dep.Split('@')[0]).Distinct().Take(6).ToList();
                 if (missing.Count > 0) x.Buttons(missing.Select(id => DoctorReport.Url(ModDbSearch(id), x.T("btn-find", id))).ToArray());
             }
             if (log.Blocked.Count > 0)
@@ -367,9 +377,26 @@ namespace VintageDoctor
             return null;
         }
 
+        /// <summary>
+        /// Whether a mod the game calls missing is only switched off in the Mod Manager. The game doesn't say so, and its
+        /// own download screen calls such a mod already enabled, so the player goes round in circles.
+        /// </summary>
+        static bool IsSwitchedOff(DoctorContext x, string dep)
+        {
+            if (!(x.Api is ICoreClientAPI capi)) return false;
+            try { return NamesSwitchedOff(capi.Settings.Strings.Get("disabledMods", null), dep); }
+            catch { return false; }
+        }
+
+        internal static bool NamesSwitchedOff(IEnumerable<string> off, string dep)
+        {
+            string id = (dep ?? "").Split('@')[0];
+            return off != null && id.Length > 0 && off.Any(o => o != null && string.Equals(o.Split('@')[0], id, StringComparison.OrdinalIgnoreCase));
+        }
+
         static string Need(DoctorContext x, (string dep, string why) n)
         {
-            if (n.why.StartsWith("Missing", StringComparison.OrdinalIgnoreCase)) return n.dep;
+            if (n.why.StartsWith("Missing", StringComparison.OrdinalIgnoreCase)) return IsSwitchedOff(x, n.dep) ? x.T("start-need-off", n.dep) : n.dep;
             if (n.why.StartsWith("Version mismatch", StringComparison.OrdinalIgnoreCase)) return x.T("start-need-version", n.dep, n.why.Replace("Version mismatch", "").Trim(' ', '(', ')').Replace("has ", ""));
             return n.dep + " (" + n.why + ")";
         }

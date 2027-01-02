@@ -527,7 +527,7 @@ namespace VintageDoctor
                 thisSession = new SessionRecord
                 {
                     Time = DateTime.Now.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture),
-                    GameVersion = GameVersion.ShortGameVersion
+                    GameVersion = RunningGame.Short
                 };
                 foreach (ModEntry m in Snapshot().UserMods) thisSession.Mods[m.Id] = m.Version;
                 // In single player the player's half looks after the mods, and the server in the same program leaves them alone.

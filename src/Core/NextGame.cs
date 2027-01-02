@@ -45,7 +45,7 @@ namespace VintageDoctor
         {
             file = Path.Combine(folder, "next-game.json");
             try { if (File.Exists(file)) Last = JsonConvert.DeserializeObject<Answer>(File.ReadAllText(file)); } catch { }
-            if (Last != null && (Last.Mine != GameVersion.ShortGameVersion || Last.Rounds == null || Last.Rounds.Any(r => r?.Ready == null || r.NotYet == null))) Last = null;
+            if (Last != null && (Last.Mine != RunningGame.Short || Last.Rounds == null || Last.Rounds.Any(r => r?.Ready == null || r.NotYet == null))) Last = null;
         }
 
         /// <summary>The answer that is kept still counts for these mods.</summary>
@@ -104,7 +104,7 @@ namespace VintageDoctor
                     using var web = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
                     web.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "VintageDoctor/" + doctor);
                     JObject all = JObject.Parse(await web.GetStringAsync(Versions));
-                    var a = new Answer { At = DateTime.Now, Mine = GameVersion.ShortGameVersion };
+                    var a = new Answer { At = DateTime.Now, Mine = RunningGame.Short };
                     foreach (string game in NextOf(a.Mine, (all["gameversions"] as JArray ?? throw new FormatException("the list of versions isn't what it was")).Select(v => (string)v["name"])))
                     {
                         var round = new Round { Game = game };
