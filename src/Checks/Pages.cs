@@ -25,7 +25,7 @@ namespace VintageDoctor
         public static readonly string[] Topics =
         {
             Overview, Checks.TopicCrash, Checks.TopicStartup, Checks.TopicLog, Checks.TopicMods, Checks.TopicMod, Checks.TopicPerf, Checks.TopicFiles,
-            Checks.TopicPatches, Checks.TopicClashes, Checks.TopicChanges, Checks.TopicWorld, Checks.TopicItem, Checks.TopicBlock, Checks.TopicCraft, Checks.TopicHotkeys, Checks.TopicLeaks, Checks.TopicSafety, Checks.TopicNetwork, Checks.TopicSearch, Checks.TopicUndo, Checks.TopicNext, Checks.TopicWithout, Checks.TopicDeepScan, Checks.TopicSounds, BugReportTopic, Api
+            Checks.TopicPatches, Checks.TopicClashes, Checks.TopicChanges, Checks.TopicWorld, Checks.TopicItem, Checks.TopicBlock, Checks.TopicCraft, Checks.TopicHotkeys, Checks.TopicLeaks, Checks.TopicSafety, Checks.TopicNetwork, Checks.TopicSearch, Checks.TopicUndo, Checks.TopicNext, Checks.TopicWithout, Checks.TopicDeepScan, Checks.TopicSounds, Checks.TopicLoad, BugReportTopic, Api
         };
 
         public static string Canonical(string topic)
@@ -54,6 +54,7 @@ namespace VintageDoctor
                 case "changes-made": case "fixes": case "putback": case "restore": return Checks.TopicUndo;
                 case "next": case "nextversion": case "ready": case "gameupdate": return Checks.TopicNext;
                 case "sound": case "audio": case "music": return Checks.TopicSounds;
+                case "loading": case "loadtime": case "loadtimes": case "load-time": case "slowstart": return Checks.TopicLoad;
                 case "report": case "bug": return BugReportTopic;
                 default: return topic;
             }
@@ -139,6 +140,7 @@ namespace VintageDoctor
                     // The traffic in a card, with the button to its own page.
                     if (!(server && x.SameProcess)) Checks.Guarded(x, "network", () => { x.Section(x.T("sec-net")); Checks.Network(x, false); });
                     break;
+                case Checks.TopicLoad: if (!(server && x.SameProcess)) Checks.Guarded(x, "load times", () => Checks.LoadPage(x)); break;
                 case Checks.TopicNetwork: Checks.Guarded(x, "network", () => Checks.Network(x, true)); break;
                 case Checks.TopicLeaks: Checks.Leaks(x); break;
                 case Checks.TopicSafety: Checks.Guarded(x, "what mods can do", () => Checks.CanDo(x, true)); break;
@@ -755,6 +757,7 @@ namespace VintageDoctor
             Line(x.T("questions-help"));   // plain text: a note under the last card would be taken for one of its details
             Line(DoctorReport.Open(Checks.TopicCrash, "", x.T("q-crash")));
             Line(DoctorReport.Open(Checks.TopicPerf, "", x.T("q-perf")));
+            Line(DoctorReport.Open(Checks.TopicLoad, "", x.T("q-load")));
             Line(DoctorReport.Open(Checks.TopicNetwork, "", x.T("q-network")));
             Line(DoctorReport.Open(Checks.TopicLeaks, "", x.T("q-leaks")));
             Line(DoctorReport.Open(Checks.TopicSafety, "", x.T("q-safety")));

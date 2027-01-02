@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.26.0
+
+- **What took the time when your world loaded.** A new page, `/doctor load` (also a line on the game's part of the check-up), with a bar for each step of the last start, longest first: the server, models, textures, drawing blocks, the handbook and so on.
+- **By mod, where that can be measured.** Each mod's own start-up code is timed. What the game did with each mod's blocks, items, models and textures is an estimate, marked with a ~. For mod authors it names the slowest part of each mod.
+- **Your last ten starts are remembered**, so you can see whether a new mod made loading slower.
+- The page says what it can't tell: finding files, recipes and sounds aren't split by mod.
+- A dedicated server shows its own start.
+- When one of the doctor's own checks holds the game up for a fifth of a second or more, it notes which one in the debug log.
+
 ## 1.25.1
 
 - **A "Mod safety" button at the top of the window.** It opens the page about what your mods' code is able to do, from every page. Before, it was a line at the end of the check-up.

@@ -13,7 +13,7 @@ match anything, and nothing would say so.
 Entries with "source": "other" are left alone (a message of .NET itself or of a mod), and so are regular
 expressions and the list "harmlessFromMods".
 """
-import glob, json, os, sys
+import glob, json, os, re, sys
 
 
 def game_texts(folder):
@@ -74,6 +74,18 @@ def main():
         if not found(text):
             problems.append("harmless: the game has no text \"%s\"" % text)
     skipped += len(data.get("harmlessFromMods", []))
+
+    # The lines a start is measured by (src/Core/LoadTimes.cs). "Entering runphase X" and "Done X" are put together by the game.
+    source = open(os.path.join(here, "..", "src", "Core", "LoadTimes.cs"), encoding="utf-8").read()
+    source = source[source.index("// load-lines-begin"):source.index("// load-lines-end")]
+    lines = [t for t in re.findall(r'"([^"]+)"', source) if " " in t]
+    if len(lines) != 14:
+        problems.append("load lines: %d found in LoadTimes.cs, not 14" % len(lines))
+    for text in lines:
+        checked += 1
+        parts = ["Entering runphase "] if text.startswith("Entering runphase ") else ["block shape loading"] if text == "Done block shape loading" else [text]
+        if not all(found(p) for p in parts):
+            problems.append("load lines: the game has no text \"%s\"" % text)
 
     for p in problems:
         print(p)

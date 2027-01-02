@@ -29,6 +29,9 @@ namespace VintageDoctor
             serverChannel = api.Network.GetChannel(Channel);
             serverChannel.SetMessageHandler<DoctorRequestPacket>(OnRequest);
             BeginSession();
+            OpenLoads();
+            long loadTick = 0;
+            loadTick = api.Event.RegisterGameTickListener(_ => { api.Event.UnregisterGameTickListener(loadTick); ServerLoaded(); }, 1);
             Net = new NetWatch(api);
             Piles = new PileWatch(api, Snapshot);
             api.Event.RegisterGameTickListener(_ => Piles.Look(), 60000);
@@ -93,10 +96,13 @@ namespace VintageDoctor
             {
                 try
                 {
+                    long began = LoadClocks.Clock();
                     DoctorReport r = BuildPage(ev, null, "en", Pages.Overview, "");
                     StartupProblems = r.Problems;
                     StartupWarnings = r.Warnings;
                     SaveText("startup-checkup.txt", CheckUp(r, ev, null, "en").PlainText(sapi.World));
+                    LoadClocks.Mine(true, "VintageDoctorSystem, check-up after start-up", began);
+                    sapi.Logger.VerboseDebug("[vintagedoctor] The server stood still for {0} ms for the check-up after start-up", (LoadClocks.Clock() - began) * 1000 / System.Diagnostics.Stopwatch.Frequency);
                     if (Config.ScanAtStartup)
                     {
                         if (StartupProblems + StartupWarnings == 0) sapi.Logger.Notification("[vintagedoctor] Check-up after start-up: nothing wrong ({0} ms to read the logs and folders).", ev.ReadMilliseconds);

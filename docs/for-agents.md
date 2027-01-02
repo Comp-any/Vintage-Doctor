@@ -47,7 +47,7 @@ button that copies it all for a report.
   said once. The server's half needs the `controlserver` privilege.
 - **Pages** (each also a command, `/doctor <page> [argument]`):
   - `crash`, `perf`, `mods`, `mod <id>`, `log [id]`, `startup`, `files`, `patches`, `clashes`, `changes`, `world`;
-  - `item [code]`, `block`, `craft [code]`, `hotkeys`, `network`, `leaks`, `safety`, `search`, `undo`, `nextgame`, `without <id>`, `bugreport [id]`, `api`;
+  - `item [code]`, `block`, `craft [code]`, `hotkeys`, `network`, `load`, `leaks`, `safety`, `search`, `undo`, `nextgame`, `without <id>`, `bugreport [id]`, `api`;
   - plus any page a mod adds (`emc`, `farrelief`).
 
   `/doctor fix <id> [argument]` runs a fix.
@@ -86,6 +86,9 @@ button that copies it all for a report.
   - versions against the server's.
 - **Formatting tags:** the game's "Found closing tag..." log errors, traced to the mod text or command help that makes
   exactly that error. Also chat lines that break the chat window, with **Clear the chat**.
+- **What took long when the world loaded** (1.26.0, page `load`): the steps of the last start, each mod's own code (start-up steps,
+  the server's stages, listeners called while loading, `OnLoaded`) in seconds with its slowest part, and each mod's share of reading types, models,
+  textures and drawing blocks. Work in a thread of the mod's own only counts where the game waits for it.
 - **What mods leave behind** (1.17.0, page `leaks`): creatures and tick listeners that only grow, listeners of things that
   are gone, big or growing entries in the save, map marks nobody owns, saved classes whose fields don't start at zero,
   data thrown away before the closing save. Code: `src/Core/LeakWatch.cs`, `TickListeners.cs`, `SaveData.cs`,

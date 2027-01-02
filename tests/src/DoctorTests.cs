@@ -30,7 +30,14 @@ namespace VintageDoctor
 
         ICoreServerAPI sapi;
         public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
-        public override void StartServerSide(ICoreServerAPI api) => sapi = api;
+        public override void StartServerSide(ICoreServerAPI api)
+        {
+            sapi = api;
+            // (a slow start, for the page about what took long: one part while mods start, one when the server opens)
+            System.Threading.Thread.Sleep(150);
+            api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () => System.Threading.Thread.Sleep(150));
+        }
+
 
         public override Ctx NewContext()
         {

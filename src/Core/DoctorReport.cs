@@ -93,6 +93,14 @@ namespace VintageDoctor
             return Token("graph", Join(first) + (second != null && second.Count > 0 ? ";" + Join(second) : ""), unit, label);
         }
 
+        /// <summary>
+        /// A bar (1.26.0): how long something took, beside the longest of its list. It is a graph with the unit "s", or "~s" where the time is worked out and not measured; elsewhere the seconds and the words.
+        /// </summary>
+        public static string Bar(string label, double seconds, double longest, bool about = false) => Graph(label, about ? "~s" : "s", new[] { seconds }, new[] { longest });
+        public static bool IsBar(string unit) => unit == "s" || unit == "~s";
+        /// <summary>"9.6 s", "about 9.6 s".</summary>
+        public static string BarNumber(double v, string unit) => (unit == "~s" ? "~" : "") + v.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " s";
+
         /// <summary>A graph token's lines of numbers.</summary>
         public static List<List<double>> GraphValues(string target)
         {
@@ -184,6 +192,7 @@ namespace VintageDoctor
                     {
                         var lines = GraphValues(target).Where(v => v.Count > 0).ToList();
                         if (lines.Count == 0) return label;
+                        if (IsBar(arg)) return BarNumber(lines[0][0], arg).PadLeft(8) + "  " + label;
                         return label + ": " + string.Join(" / ", lines.Select(v => GraphNumber(v[v.Count - 1], arg) + " (avg " + GraphNumber(v.Average(), arg) + ", top " + GraphNumber(v.Max(), arg) + ")"));
                     }
                 default: return label;

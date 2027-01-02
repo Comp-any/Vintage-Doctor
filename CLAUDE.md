@@ -145,6 +145,11 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   test runs sample twice a second (`SelfTestOnStart`), the sick server judges six seconds. `TickListeners` reads the game's lists of
   listeners by name; what belongs to a block entity or creature isn't judged by growth but by whether its owner is still in the world.
   `SaveData` finds an entry's mod by its name, else by which mod's DLL holds that name; sizes by session are in `save-sizes.json`.
+- **What took long when the world loaded** (1.26.0, `src/Core/LoadTimes.cs`, `LoadClocks.cs`, `src/Checks/ChecksLoad.cs`, tests in `tests/src/SelfTestLoad.cs`, pictures `tools/windows/load.cs`). `LoadTimes` reads the steps from the times
+  beside the game's own lines in the debug logs (`tools/check_known.py` looks those lines up); `LoadClocks` puts clocks round what the game calls while it loads, from the doctor's `StartPre` until the world runs, then takes every one out.
+  One set of clocks for the program: in single player the server starts them and the player's half writes the record. What the game did with a mod's things runs on several threads, so it is only a share of the step: shown with `~`.
+  A place that isn't there in a new game version is listed on the page and fails a test. The player's side has only been tried as far as the clocks finding their places.
+  Each of the doctor's checks that takes 200 ms or more is named in the debug log (`Checks.Guarded`).
 - **What else piles up** (1.18.0, `src/Core/PileWatch.cs`, `src/Checks/ChecksPiles.cs`, `SelfTest.PileTests`; on the same page `/doctor leaks`).
   `PileWatch.Look` once a minute: the event managers' handlers (whose block entity or creature is gone, over two looks), creature targets,
   renderers, lights, particle makers, shared stores, sounds. `LeakLines` reads the game's "is leaking memory, missing call to Dispose"

@@ -848,8 +848,34 @@ namespace VintageDoctor
         {
             List<List<double>> lines = DoctorReport.GraphValues(values);
             string title = GameFont.Drawable(label);
+            if (DoctorReport.IsBar(unit)) return AddBar(c, parent, lines, unit, title, x, y - 4, width);
             Canvas(c, In(parent, ElementBounds.Fixed(x, y, width, GraphH)), (ctx, b) => DrawGraph(ctx, b, lines, unit, title));
             return y + GraphH + 6;
+        }
+
+        /// <summary>A bar (1.26.0): the name, the bar beside the longest of its list, and the seconds. A time that was worked out has a paler bar and "~" before it.</summary>
+        double AddBar(GuiComposer c, ElementBounds parent, List<List<double>> values, string unit, string title, double x, double y, double width)
+        {
+            const double h = 22, name = 330, number = 66;
+            double v = values.Count > 0 && values[0].Count > 0 ? values[0][0] : 0, most = values.Count > 1 && values[1].Count > 0 ? values[1][0] : v;
+            CairoFont font = CairoFont.WhiteSmallText();
+            string shown = title;
+            while (shown.Length > 4 && TextWidth(font, shown) > name - 12) shown = shown.Substring(0, shown.Length - 2).TrimEnd() + "…";
+            AddText(c, parent, shown, font, x, y, name);
+            bool about = unit != "s";
+            double part = most <= 0 ? 0 : Math.Max(0, Math.Min(1, v / most));
+            Canvas(c, In(parent, ElementBounds.Fixed(x + name, y + 5, width - name - number - 10, h - 9)), (ctx, b) =>
+            {
+                ctx.SetSourceRGBA(0, 0, 0, 0.4);
+                GuiElement.RoundRectangle(ctx, 0, 0, b.OuterWidth, b.OuterHeight, GuiElement.scaled(2));
+                ctx.Fill();
+                ctx.SetSourceRGBA(0.45, 0.68, 0.88, about ? 0.5 : 0.85);
+                GuiElement.RoundRectangle(ctx, 0, 0, Math.Max(GuiElement.scaled(3), b.OuterWidth * part), b.OuterHeight, GuiElement.scaled(2));
+                ctx.Fill();
+            });
+            string seconds = DoctorReport.BarNumber(v, unit);
+            AddText(c, parent, seconds, font, x + width - TextWidth(font, seconds) - 4, y, number);
+            return y + h;
         }
 
         /// <summary>A graph: a dark panel, a line per series (orange then blue), the highest value at the top left and the title.</summary>

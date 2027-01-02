@@ -95,6 +95,8 @@ namespace VintageDoctor
         [QuickTest] static void T29_Leak(Ctx c) => Healthy(c, t => LeakTests(t, Doctor, c.Sapi, Folder));
         /// <summary>The search for a bad mod, freezes, the next version, a mod taken out.</summary>
         [QuickTest] static void T30_Change(Ctx c) => Healthy(c, t => ChangeTests(t, Doctor, c.Sapi, Folder));
+        /// <summary>What took long when the world was loaded.</summary>
+        [QuickTest] static void T30_Load(Ctx c) => Healthy(c, t => LoadTests(t, Doctor, c.Sapi, Folder));
         /// <summary>Fixes on the real server.</summary>
         [QuickTest] static void T31_RealFixes(Ctx c) => Healthy(c, t => RealFixes(t, Doctor, c.Sapi));
 

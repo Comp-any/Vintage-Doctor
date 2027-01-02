@@ -101,6 +101,7 @@ namespace VintageDoctor
         /// <summary>Runs one of the doctor's own checks; if it throws, the page says so and carries on.</summary>
         public static void Guarded(DoctorContext x, string name, Action check)
         {
+            long began = LoadClocks.Clock();
             try { check(); }
             catch (Exception e)
             {
@@ -108,6 +109,9 @@ namespace VintageDoctor
                 x.Warn(x.T("check-crashed", name, e.GetType().Name + ": " + e.Message));
                 try { x.Api.Logger.Warning("[vintagedoctor] The check '{0}' failed: {1}", name, e); } catch { }
             }
+            // (the game stands still for as long: it is in the debug log which check that was)
+            double ms = (LoadClocks.Clock() - began) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+            if (ms >= 200) try { x.Api.Logger.VerboseDebug("[vintagedoctor] The check '{0}' took {1} ms", name, (int)ms); } catch { }
         }
 
         // ---------------------------------------------------------------- crashes

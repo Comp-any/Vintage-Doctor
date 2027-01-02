@@ -112,6 +112,7 @@ namespace VintageDoctor
             try { DataFolder = api.GetOrCreateDataPath(Path.Combine("ModData", DoctorApi.ModId)); }
             catch { DataFolder = Path.Combine(GamePaths.DataPath, "ModData", DoctorApi.ModId); }
             LoadConfig();
+            BeginLoad();
             try { ScanLists = ScanTrial.Lists(); StartedWith = DoctorGuard.Note(ModSnapshot.Take(api), DateTime.Now.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture)); }
             catch (Exception e) { api.Logger.Warning("[vintagedoctor] Could not take note of the mods at the start: {0}", e.Message); }
             if (api is ICoreServerAPI server) SearchAtStart(server);
@@ -597,6 +598,8 @@ namespace VintageDoctor
             try { Land?.Stop(); } catch { }
             try { SavedLand?.Dispose(); } catch { }
             Freezes?.Stop();
+            // (a start that came to nothing, or was left within its first seconds, leaves its clocks in)
+            if (!loadNoted || api?.Side == EnumAppSide.Client) LoadClocks.Remove();
             try { LeakTrace.Stop(); } catch { }
             // Only a weak note is kept, to see later whether something still holds this world.
             if (api?.Side == EnumAppSide.Client) OldWorlds.Leaving(api.World);

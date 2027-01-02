@@ -50,6 +50,8 @@ namespace VintageDoctor
             clientChannel.SetMessageHandler<DoctorReportPacket>(OnServerReport);
             clientChannel.SetMessageHandler<DoctorOpenPacket>(p => OpenDoctor(p?.Topic ?? "", p?.Arg ?? ""));
             BeginSession();
+            OpenLoads();
+            api.Event.LevelFinalize += ClientLoaded;
             Net = new NetWatch(api);
             Piles = new PileWatch(api, Snapshot);
             api.Event.RegisterGameTickListener(_ => Piles.Look(), 60000);
