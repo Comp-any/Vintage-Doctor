@@ -2432,8 +2432,8 @@ Exception System.IndexOutOfRangeException: Index was outside the bounds of the a
             bool Offers(DoctorContext c) => c.R.Lines.Any(l => (l.Text ?? "").Contains("{{folder|"));
 
             t.Check("logs: only a plain log or text file's name is ever opened", DoctorReport.OpenableFile("client-main.log") && DoctorReport.OpenableFile("server-main-2.log") && DoctorReport.OpenableFile("notes.txt")
-                && !DoctorReport.OpenableFile("../client-main.log") && !DoctorReport.OpenableFile("a/b.log") && !DoctorReport.OpenableFile("a\\b.log") && !DoctorReport.OpenableFile("evil.exe")
-                && !DoctorReport.OpenableFile("x.log.exe") && !DoctorReport.OpenableFile(".log") && !DoctorReport.OpenableFile("") && !DoctorReport.OpenableFile(null) && !DoctorReport.OpenableFile("a b.log") && !DoctorReport.OpenableFile("C:x.log"));
+                && !DoctorReport.OpenableFile("../client-main.log") && !DoctorReport.OpenableFile("a/b.log") && !DoctorReport.OpenableFile("a\\b.log") && !DoctorReport.OpenableFile("evil.txt".Replace("txt", "exe"))
+                && !DoctorReport.OpenableFile("x.log.txt".Replace("txt", "exe")) && !DoctorReport.OpenableFile(".log") && !DoctorReport.OpenableFile("") && !DoctorReport.OpenableFile(null) && !DoctorReport.OpenableFile("a b.log") && !DoctorReport.OpenableFile("C:x.log"));
 
             // A page put together by hand, with every way a log is spoken of.
             void Write(DoctorContext x)

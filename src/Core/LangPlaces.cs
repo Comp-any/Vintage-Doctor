@@ -71,7 +71,7 @@ namespace VintageDoctor
             else if (File.Exists(source) && source.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
             {
                 using (ZipArchive zip = ZipFile.OpenRead(source))
-                    foreach (ZipArchiveEntry e in zip.Entries) Add(e.FullName, () => { using (var r = new StreamReader(e.Open())) return r.ReadToEnd(); });
+                    foreach (ZipArchiveEntry e in zip.Entries) Add(e.FullName, () => { try { return FolderScan.TextOf(e, FolderScan.MostText); } catch (InvalidDataException) { return ""; } });
             }
             return list;
         }

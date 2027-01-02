@@ -23,10 +23,12 @@ static class Program
             Console.WriteLine("== " + Path.GetFileName(path) + "  (" + scan.CodeFiles + " code files, " + watch.ElapsedMilliseconds + " ms)" + (scan.Error != null ? "  ERROR " + scan.Error : ""));
             foreach (ModAbility a in scan.Abilities)
             {
-                Console.WriteLine("  " + (a.Warn ? "WARN " : "     ") + a.Id + ": " + string.Join(" | ", a.Seen));
+                Console.WriteLine("  " + (a.Warn ? "WARN " : "     ") + a.Id + ": " + string.Join(" | ", a.Seen) + (a.Library != null ? "  [only in " + a.Library + "]" : ""));
+                if (a.Reason != null) Console.WriteLine("          author says: " + a.Reason);
                 counts.TryGetValue(a.Id, out int n);
                 counts[a.Id] = n + 1;
             }
+            foreach (string r in scan.ReasonTrouble) Console.WriteLine("       " + ModScan.ReasonsFile + ": " + r);
             foreach (string u in scan.Unread) Console.WriteLine("       unread: " + u);
             if (scan.Warnings.Any()) warned.Add(Path.GetFileName(path) + ": " + string.Join(", ", scan.Warnings.Select(a => a.Id)));
         }

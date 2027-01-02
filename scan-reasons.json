@@ -1,0 +1,11 @@
+{
+  "web": "Asks the Mod DB and GitHub whether there are newer versions of your mods.",
+  "programs": "Opens a log or a folder in your computer's own program when you press its button.",
+  "openslink": "Opens a mod's page or a guide when you press its button.",
+  "readscode": "Looks at what your mods are able to do, which is how this page is made. The mods' code is only read, never run.",
+  "crashlogs": "Reads crash reports to find out which mod caused a crash.",
+  "modfiles": "Repairs or switches off a mod when you press the button for it. A copy is kept first.",
+  "files": "Saves its notes, its reports and the backups it makes before it repairs something.",
+  "commands": "Runs the game's own backup command, and fixes that another mod offers, when you ask for them. Its self-test uses a few commands too.",
+  "stops": "Closes the game's copy of a world again after looking into it."
+}

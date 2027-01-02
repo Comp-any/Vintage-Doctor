@@ -295,6 +295,35 @@ namespace VintageDoctor
             catch { }
         }
 
+        /// <summary>More than any mod needs. What a zip says about a file's size isn't gone by: a small zip can hold a file that fills the memory or the disk.</summary>
+        public const int MostModInfo = 1024 * 1024, MostText = 16 * 1024 * 1024;
+        public const long MostUnpacked = 2048L * 1024 * 1024;
+
+        /// <summary>A text file out of a zip, when it isn't larger than it may be.</summary>
+        public static string TextOf(ZipArchiveEntry e, int most)
+        {
+            using Stream from = e.Open();
+            using var into = new MemoryStream();
+            Copy(from, into, most, e.FullName);
+            into.Position = 0;
+            using var reader = new StreamReader(into);
+            return reader.ReadToEnd();
+        }
+
+        /// <summary>Copies a piece at a time and stops when it becomes too much. Returns how much it was.</summary>
+        public static long Copy(Stream from, Stream to, long most, string name)
+        {
+            var some = new byte[81920];
+            long all = 0;
+            int n;
+            while ((n = from.Read(some, 0, some.Length)) > 0)
+            {
+                if ((all += n) > most) throw new InvalidDataException(name + " is too large");
+                to.Write(some, 0, n);
+            }
+            return all;
+        }
+
         static void ReadZip(ModFile f)
         {
             try
@@ -312,8 +341,7 @@ namespace VintageDoctor
                 f.Entries = names.Count;
                 if (infoEntry != null)
                 {
-                    using var reader = new StreamReader(infoEntry.Open());
-                    ReadModInfo(f, reader.ReadToEnd());
+                    ReadModInfo(f, TextOf(infoEntry, MostModInfo));
                 }
                 else
                 {
@@ -323,7 +351,7 @@ namespace VintageDoctor
                     {
                         f.NestedFolder = nested[0].Substring(0, nested[0].IndexOf('/'));
                         ZipArchiveEntry inner = zip.Entries.FirstOrDefault(e => string.Equals(e.FullName.Replace('\\', '/'), nested[0], StringComparison.OrdinalIgnoreCase));
-                        if (inner != null) { using var reader = new StreamReader(inner.Open()); ReadModInfo(f, reader.ReadToEnd()); }
+                        if (inner != null) ReadModInfo(f, TextOf(inner, MostModInfo));
                     }
                     else if (files.Count == 1 && files[0].EndsWith(".zip", StringComparison.OrdinalIgnoreCase)) f.InnerZip = files[0];
                     else f.NoModInfo = true;
@@ -387,6 +415,9 @@ namespace VintageDoctor
             using (ZipArchive dst = ZipFile.Open(temp, ZipArchiveMode.Create))
             {
                 var seen = new HashSet<string>(StringComparer.Ordinal);
+                long left = MostUnpacked;
+                try
+                {
                 foreach (ZipArchiveEntry e in src.Entries)
                 {
                     string name = e.FullName.Replace('\\', '/');
@@ -396,14 +427,16 @@ namespace VintageDoctor
                         name = name.Substring(strip.Length);
                     }
                     if (name != e.FullName) changed++;
-                    if (name.Length == 0 || name.EndsWith("/", StringComparison.Ordinal) || !seen.Add(name)) continue;
+                    if (name.Length == 0 || name.EndsWith("/", StringComparison.Ordinal) || name.StartsWith("/", StringComparison.Ordinal) || name.Split('/').Contains("..") || !seen.Add(name)) continue;
                     if (drop != null && drop(name)) { changed++; continue; }
                     ZipArchiveEntry copy = dst.CreateEntry(name, CompressionLevel.Optimal);
                     copy.LastWriteTime = e.LastWriteTime;
                     using Stream from = e.Open();
                     using Stream to = copy.Open();
-                    from.CopyTo(to);
+                    left -= Copy(from, to, left, name);
                 }
+                }
+                catch { dst.Dispose(); File.Delete(temp); throw; }
             }
             // The new file has to be a mod before the old one is touched.
             var check = new ModFile { Path = temp, Name = System.IO.Path.GetFileName(zipPath), Kind = "zip" };
@@ -493,11 +526,13 @@ namespace VintageDoctor
             {
                 using ZipArchive zip = ZipFile.OpenRead(path);
                 byte[] buffer = new byte[81920];
+                long all = 0;
                 foreach (ZipArchiveEntry e in zip.Entries)
                 {
                     if (e.FullName.EndsWith("/", StringComparison.Ordinal)) continue;
                     using Stream s = e.Open();
-                    while (s.Read(buffer, 0, buffer.Length) > 0) { }
+                    // (A zip made to unpack without end isn't damaged, and what mods are able to do has a warning for it.)
+                    for (int n; (n = s.Read(buffer, 0, buffer.Length)) > 0; ) if ((all += n) > MostUnpacked) return null;
                 }
                 return null;
             }

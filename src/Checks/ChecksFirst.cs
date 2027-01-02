@@ -11,7 +11,7 @@ namespace VintageDoctor
         /// <summary>Buttons that only look, measure or tidy up: having one doesn't mean that the card can be dealt with.</summary>
         static readonly HashSet<string> OnlyLooks = new HashSet<string>(StringComparer.Ordinal)
         {
-            "doctor:profile", "doctor:netmeasure", "doctor:landmeasure", "doctor:leaktrace", "doctor:delete-crashes", "doctor:count-land", "doctor:check-backup", "doctor:count-left", "doctor:count-mod", "doctor:ask-moddb"
+            "doctor:profile", "doctor:netmeasure", "doctor:landmeasure", "doctor:leaktrace", "doctor:delete-crashes", "doctor:count-land", "doctor:check-backup", "doctor:count-left", "doctor:count-mod", "doctor:ask-moddb", "doctor:mod-known"
         };
 
         /// <summary>What a player can do about a card (lines <paramref name="at"/> up to <paramref name="end"/>): 2 there is a button that mends it, 1 it says what to do, 0 neither.</summary>

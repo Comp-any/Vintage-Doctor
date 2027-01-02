@@ -5,7 +5,7 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
 
 - **Author in modinfo.json is always "demonic69"**, never comp-any. Never add unknown keys to modinfo.json (the Mod DB
   rejects the release); a Mod DB page number goes in `moddb.json` (`{ "page": N }`) next to it, and the build puts it in the zip.
-- **No .NET or game in a session.** `.github/workflows/build.yml` compiles against the real server, runs a server with
+- **.NET and the game can be had in a session** (Base's `kit/docs/no-build.md`): try everything there before a push. `.github/workflows/build.yml` compiles against the real server, runs a server with
   the mod, the two example mods and a few real ones, and the mod's self-test (`src/SelfTest.cs`). Job logs can't be read
   from a session, so everything is pushed to the branch `ci-results-<branch>` (build.log, selftest.txt, every page as
   text, the server's log, the zip). Read that branch after a run.
@@ -17,8 +17,8 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   `gh workflow run build.yml -R Comp-any/Vintage-Doctor --ref main -f release=true`. Publish every version whose run passes.
 - **One run for a release:** a push to main builds by itself and the release run builds again. So let the last commit pushed to main
   (a line of notes will do) say `[skip ci]`, and start only the release run. A push to `ci/scan...` only scans popular mods.
-- **Waiting for a run:** `timeout 30 gh run watch <id> -R Comp-any/Vintage-Doctor --interval 30 --exit-status`, repeated.
-  Never the default interval (it uses up the account's GitHub limit) and never an `until` loop on `gh api`.
+- **Never wait for a run or a test** (the user, 2027-01-02; Base's `kit/docs/house-rules.md`): ask once, at most once a minute, with other work in between, or end the turn and say what is still running.
+  Never an `until` loop on `gh api`, which uses up the account's GitHub limit.
 - **Texts** live in `assets/vintagedoctor/lang/en.json`; `python3 tools/check_lang.py` checks every text the code
   uses is there with the right number of `{n}` places. The workflow runs it first.
 - **Game internals** the doctor relies on (the crash report's format, the mod loader's messages, the profiler's
@@ -175,6 +175,13 @@ and fixes what it can. More is in the "vintage story mods" project doc `claude/v
   Base's pack `modscan`, and Vintage Auto Update has it too (holds downloads back). Change all three together, byte for byte the same. Warnings are combinations that are rarely innocent; the rest is
   only listed. Before changing what warns, push the branch as `ci/scan-...`: `scan-popular.yml` scans the Mod DB's 200 most downloaded
   mods and every release of a known bad one (results on `ci-results-scan`), and a warning on a well-known mod is most likely a false alarm.
+  Since 1.25.0 a file is read a piece at a time (`Seekable`: over 16 MB by way of a temporary file), and whatever isn't read goes in `Unread`: **never skip anything silently**, the check-up says "couldn't be checked all the way" by it.
+  Libraries many mods bring (Newtonsoft.Json, say) are in the game's `Lib` folder: run `tools/ScanMods` over that too before trusting a new warning.
+  `ModPrints` (`mod-prints-<side>.json`) remembers abilities and fingerprints; raising `ModScan.Version` makes it start over without calling anything new. Each side speaks for the files on its own computer; don't bring `Mine` back there.
+  `ScanTrial` tries the scan on a made-up bad mod and remembers the size of the scan's lists: when a rule its sample relies on is renamed, change `Wanted` too.
+  `DoctorGuard` looks for patches on the doctor and on what it scans with. Every mod has the same rights in the game, so it can't be made certain: don't let a text promise that.
+  **Anything new in `ModScan.Ids` goes in `docs/what-it-finds.md` too**, in the words of its `can-` text (`tools/check_lang.py` checks).
+  **A new warning needs** `can-`, `why-` and `author-` texts and a heading with its id in `docs/genuine-mods.md` (the card's button goes there; `tools/check_lang.py` checks).
   Risky code to find is in `tests/mods/DoctorLeaky/Risky.cs`. Never put a mod's code on a branch here, only names of functions it uses.
 - **Closing a world** (`SaveOnClose`): mods' `Dispose` runs first, then the save event is still sent to them. So a mod with **no**
   Dispose loses nothing; one whose Dispose empties what its save code reads does. The check reads both methods' code for that. The

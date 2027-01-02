@@ -131,6 +131,22 @@ def main():
             if ".WithDescription(" in line or ".WithAdditionalInformation(" in line or ".WithExamples(" in line:
                 if any(c in t for t in literals(line) for c in "<>"):
                     problems.append(f"{path}:{number}: < or > in a command's help text; the game shows it as formatted text (write [id])")
+    # Every warning about what a mod can do has its place in the guide for authors, which its card's button opens.
+    scan = open("src/Shared/ModScan.cs", encoding="utf-8").read()
+    warnings = re.findall(r'"([a-z]+)"', re.search(r"Ids =\s*\{(.*?)// warnings", scan, re.S).group(1)) + ["partly"]
+    guide = open("docs/genuine-mods.md", encoding="utf-8").read()
+    finds = open("docs/what-it-finds.md", encoding="utf-8").read()
+    for i in re.findall(r'"([a-z]+)"', re.search(r"Ids =\s*\{(.*?)\n        \};", scan, re.S).group(1)):
+        if "can-" + i not in lang: problems.append(f"missing: can-{i}")
+        elif lang["can-" + i] not in finds: problems.append(f"docs/what-it-finds.md: '{lang['can-' + i]}' ({i}) isn't in it")
+    headings = set(re.findall(r"(?m)^## (\w+)$", guide))
+    for i, name in ((i, f"| `{i}` |") for i in re.findall(r'"([a-z]+)"', re.search(r"Ids =\s*\{(.*?)\n        \};", scan, re.S).group(1))):
+        if name not in guide or lang.get("can-" + i, "?") not in guide: problems.append(f"docs/genuine-mods.md, Say why: no row for '{i}' with its text")
+    for name in json.load(open("scan-reasons.json", encoding="utf-8")):
+        if f"| `{name}` |" not in guide: problems.append(f"scan-reasons.json: '{name}' isn't a name the scan knows")
+    for w in warnings:
+        if w not in headings: problems.append(f"docs/genuine-mods.md: no heading for the warning '{w}'")
+        if w != "partly" and "author-" + w not in lang: problems.append(f"missing: author-{w}")
     for p in problems: print(p)
     print(f"{len(used)} texts used, {len(lang)} in the file, {len(problems)} problems")
     return 1 if problems else 0

@@ -31,6 +31,7 @@ namespace VintageDoctor
             Add("doctor:move-duplicates", MoveDuplicates);
             Add("doctor:unwrap", Unwrap);
             Add("doctor:disable-mod", DisableMod);
+            Add(Checks.FixModKnown, x => x.Doctor.Prints?.Known(x.Argument) == true ? x.T("fix-mod-known", x.Ev?.Mods?.NameOf(x.Argument) ?? x.Argument) : x.Failed(x.T("fix-mod-known-none")));
             Add("doctor:delete-crashes", DeleteCrashes);
             Add("doctor:profile", Profile);
             Add(Checks.FixSearch, Checks.SearchRun);
@@ -159,12 +160,18 @@ namespace VintageDoctor
             string target = Path.Combine(f.Folder, innerName);
             if (string.Equals(Path.GetFullPath(target), Path.GetFullPath(f.Path), StringComparison.OrdinalIgnoreCase)) target = Path.Combine(f.Folder, Path.GetFileNameWithoutExtension(innerName) + "-inner.zip");
             if (File.Exists(target)) return x.Failed(x.T("fix-exists", Path.GetFileName(target)));
-            using (ZipArchive zip = ZipFile.OpenRead(f.Path))
+            try
             {
+                using ZipArchive zip = ZipFile.OpenRead(f.Path);
                 ZipArchiveEntry entry = zip.Entries.First(e => e.FullName == f.InnerZip || e.FullName.Replace('\\', '/') == f.InnerZip);
                 using Stream from = entry.Open();
                 using FileStream to = File.Create(target);
-                from.CopyTo(to);
+                FolderScan.Copy(from, to, FolderScan.MostUnpacked, f.InnerZip);
+            }
+            catch (InvalidDataException)
+            {
+                File.Delete(target);
+                return x.Failed(x.T("fix-unwrap-bad", f.InnerZip));
             }
             ModFile inner = FolderScan.Look(target);
             if (inner == null || inner.Broken)

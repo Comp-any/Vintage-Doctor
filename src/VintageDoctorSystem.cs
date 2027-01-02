@@ -77,6 +77,16 @@ namespace VintageDoctor
 
         // What this session started from (read once per side at start).
         public SessionRecord PreviousSession { get; internal set; }
+        /// <summary>What the doctor remembers of the mods' files and abilities (1.25.0); null where the other half of the game does that.</summary>
+        internal ModPrints Prints { get; private set; }
+        /// <summary>The mods as they were when this side started; null when that couldn't be looked at.</summary>
+        internal List<DoctorGuard.Started> StartedWith { get; private set; }
+        /// <summary>What the scan's lists held when this side started (<see cref="ScanTrial.Lists"/>).</summary>
+        internal string ScanLists { get; private set; }
+        /// <summary>The ids on the game's list of mods at this moment.</summary>
+        internal List<string> ListedNow() => api.ModLoader.Mods.Where(m => m?.Info?.ModID != null).Select(m => m.Info.ModID).ToList();
+        /// <summary>Every side of the doctor that runs in this program: in single player the server's half and the player's.</summary>
+        internal static List<VintageDoctorSystem> Sides() { lock (live) return live.ToList(); }
         public bool PreviousUnclean { get; private set; }
         public string PreviousSessionTime => PreviousSession?.Time;
         public bool NewCrashThisSession { get; private set; }
@@ -102,6 +112,8 @@ namespace VintageDoctor
             try { DataFolder = api.GetOrCreateDataPath(Path.Combine("ModData", DoctorApi.ModId)); }
             catch { DataFolder = Path.Combine(GamePaths.DataPath, "ModData", DoctorApi.ModId); }
             LoadConfig();
+            try { ScanLists = ScanTrial.Lists(); StartedWith = DoctorGuard.Note(ModSnapshot.Take(api), DateTime.Now.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture)); }
+            catch (Exception e) { api.Logger.Warning("[vintagedoctor] Could not take note of the mods at the start: {0}", e.Message); }
             if (api is ICoreServerAPI server) SearchAtStart(server);
         }
 
@@ -518,7 +530,13 @@ namespace VintageDoctor
                     GameVersion = GameVersion.ShortGameVersion
                 };
                 foreach (ModEntry m in Snapshot().UserMods) thisSession.Mods[m.Id] = m.Version;
-                ModScans.Warm(Snapshot());
+                // In single player the player's half looks after the mods, and the server in the same program leaves them alone.
+                if (api.Side == EnumAppSide.Client || (api as Vintagestory.API.Server.ICoreServerAPI)?.Server.IsDedicated == true)
+                {
+                    Prints = new ModPrints(Path.Combine(DataFolder, "mod-prints-" + (api.Side == EnumAppSide.Server ? "server" : "client") + ".json"));
+                    if (Prints.Trouble != null) api.Logger.Warning("[vintagedoctor] Could not read what was remembered about the mods: {0}", Prints.Trouble);
+                    Prints.Start(this, Snapshot(), thisSession.Time);
+                }
                 state.Sessions.Add(thisSession);
                 while (state.Sessions.Count > 12) state.Sessions.RemoveAt(0);
                 state.Save(statePath);

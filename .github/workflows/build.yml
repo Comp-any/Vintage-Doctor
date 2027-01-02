@@ -108,7 +108,7 @@ jobs:
       - name: Zip the mod
         run: |
           set -e
-          files="modinfo.json modicon.png VintageDoctor.dll VintageDoctor.xml assets"
+          files="modinfo.json scan-reasons.json modicon.png VintageDoctor.dll VintageDoctor.xml assets"
           [ -f bin/Release/Mods/vintagedoctor/moddb.json ] && files="$files moddb.json"
           (cd bin/Release/Mods/vintagedoctor && zip -qr "$GITHUB_WORKSPACE/results/vintagedoctor_${VERSION}.zip" $files)
           unzip -l "results/vintagedoctor_${VERSION}.zip" | tee results/zip-contents.txt
