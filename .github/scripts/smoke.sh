@@ -28,7 +28,8 @@ if [ "$ROUND" = linked ] || [ "$ROUND" = search ]; then
   # (a game folder of its own: the first puts mods into the game's own Mods folder)
   rm -rf vsdata-game && mkdir vsdata-game && cp -al "$(readlink -f vs)/." vsdata-game/ || exit 1
   rm -rf "data-$ROUND"
-  timeout 900 bash "tools/ci_${ROUND}_server.sh" "$ROOT/vsdata-game" "$ZIP" "$ROOT/ci" > "$OUT/script.log" 2>&1
+  # (only against one that hangs: about eight minutes on GitHub, over fifteen in a session with others at work)
+  timeout 1800 bash "tools/ci_${ROUND}_server.sh" "$ROOT/vsdata-game" "$ZIP" "$ROOT/ci" > "$OUT/script.log" 2>&1
   rm -rf vsdata-game "data-$ROUND"
   cat "$OUT/verdict.txt"
   [ -s "$OUT/verdict.txt" ] || fail "it never ran"
